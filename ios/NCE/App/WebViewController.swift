@@ -145,9 +145,16 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     _ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
   ) {
-    // <a download>（feat-backup 导出等）→ WKDownload
+    // <a download>（feat-backup 导出等）→ WKDownload；只放行 app:// 和 blob:，其余 scheme 一律取消
     if navigationAction.shouldPerformDownload {
-      decisionHandler(.download)
+      let url = navigationAction.request.url
+      if Self.isDownloadAllowed(url) {
+        decisionHandler(.download)
+      } else {
+        AppLog.shared.warn(
+          Self.logCategory, "已取消非 app/blob 的下载：\(String((url?.absoluteString ?? "nil").prefix(200)))")
+        decisionHandler(.cancel)
+      }
       return
     }
     let url = navigationAction.request.url
@@ -165,6 +172,16 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
       Self.logCategory, "已取消非 app:// 的导航：\(url?.absoluteString ?? "nil")",
       ctx: ["mainFrame": navigationAction.targetFrame?.isMainFrame ?? false])
     decisionHandler(.cancel)
+  }
+
+  /// 允许下载的来源：app://localhost 和 blob:（页面的 `<a download>` 都用 URL.createObjectURL 生成的 blob）
+  static func isDownloadAllowed(_ url: URL?) -> Bool {
+    guard let url, let scheme = url.scheme?.lowercased() else { return false }
+    switch scheme {
+    case AppConfig.scheme: return url.host == AppConfig.host
+    case "blob": return true
+    default: return false
+    }
   }
 
   func webView(
