@@ -1278,7 +1278,7 @@ async function renderHome() {
     (showGuide
       ? `<div class="home-guide">
           <div class="hg-body">
-            <div class="hg-title">👋 欢迎使用新概念英语练习系统</div>
+            <div class="hg-title">👋 欢迎使用英语学习库</div>
             <p class="hg-line"><b>学</b>　教材、原声课文、词典　·　<b>练</b>　刷题、听写、句型、情景对话</p>
             <p class="hg-line"><b>复习</b>　错题间隔复习、单词背诵　·　<b>我的</b>　统计、计划、备份</p>
             <p class="hg-tip">推荐路径：今日学习 → 教材学习 → 刷题练习 → 间隔复习 · <a href="/help.html" class="hg-help-link">📖 完整使用说明</a></p>

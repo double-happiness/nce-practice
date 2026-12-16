@@ -41,7 +41,7 @@
   // ---------- 每日学习提醒 ----------
   var REMINDER_KEY = 'nce-reminder';
   var FIRED_KEY = 'nce-reminder-fired'; // 当天是否已提醒过(仅本浏览器,无需跨设备)
-  var REMINDER_TITLE = '📘 新概念英语练习';
+  var REMINDER_TITLE = '📘 英语学习库';
   var REMINDER_BODY = '今天的听说读写还没完成哦,来学一会吧~';
 
   function pad2(n) { return n < 10 ? '0' + n : String(n); }

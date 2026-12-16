@@ -457,7 +457,7 @@
     obMask.className = 'lv-ob-mask';
     obMask.innerHTML =
       '<div class="lv-ob-card">' +
-      '<div class="lv-ob-title">👋 欢迎来到新概念英语练习系统</div>' +
+      '<div class="lv-ob-title">👋 欢迎来到英语学习库</div>' +
       '<div class="lv-ob-desc">先告诉我们你的起点，我们会为你选好每日计划：</div>' +
       '<button class="lv-ob-opt" data-choice="starter"><b>🌱 我是零基础</b><span class="d">从 NCE1 第 1 课开始，读 → 听 → 说 → 写 → 记 一步步来</span></button>' +
       '<button class="lv-ob-opt" data-choice="medium"><b>📚 我有基础</b><span class="d">先做 5 分钟词汇量测试，定位适合的起点</span></button>' +
