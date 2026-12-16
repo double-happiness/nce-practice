@@ -38,6 +38,8 @@
   const RESTORE_TIMEOUT_MS = 310000;
   const FS_READ_TIMEOUT_MS = 30000;
   const RELOAD_FALLBACK_MS = 3000;
+  const RESTORE_UNKNOWN_TEXT =
+    '恢复用了太长时间，还不知道有没有成功。请从后台退出 App，再重新打开，查看学习数据是不是已经恢复。'; // 与 boot.js 相同
   const SNAPSHOT_KIND_LABEL = { daily: '每日', 'pre-import': '导入前', 'pre-restore': '恢复前', manual: '手动' };
   const SECTIONS = [
     ['version', '版本'],
@@ -549,10 +551,15 @@
         return true;
       },
       (error) => {
+        message.className = 'ap-msg ap-bad';
+        if (errorCode(error) === 'E_TIMEOUT') {
+          // 只是没等到结果：原生可能还在恢复，随后仍会成功并重新加载页面。按钮保持禁用，免得再排一次恢复
+          message.textContent = RESTORE_UNKNOWN_TEXT;
+          return false;
+        }
         buttons.forEach((b) => {
           b.disabled = false;
         });
-        message.className = 'ap-msg ap-bad';
         message.textContent = `恢复失败（${errorCode(error)}）：${errorMessage(error)}。当前数据没有改动。`;
         return false;
       }

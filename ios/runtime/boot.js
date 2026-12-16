@@ -301,6 +301,8 @@
   var FATAL_RESTORE_TIMEOUT_MS = 310000;
   var FATAL_LIST_TIMEOUT_MS = 30000;
   var FATAL_RELOAD_FALLBACK_MS = 3000;
+  var RESTORE_UNKNOWN_TEXT =
+    '恢复用了太长时间，还不知道有没有成功。请从后台退出 App，再重新打开，查看学习数据是不是已经恢复。'; // 与 app-panel.js 相同
   var SNAPSHOT_KIND_LABEL = { daily: '每日', 'pre-import': '导入前', 'pre-restore': '恢复前', manual: '手动' };
 
   function fatalErrorCode(e) {
@@ -430,6 +432,11 @@
             return true;
           },
           function (e) {
+            if (fatalErrorCode(e) === 'E_TIMEOUT') {
+              // 只是没等到结果：原生可能还在恢复，随后仍会成功并重新加载页面。按钮保持禁用，免得再排一次恢复
+              say(RESTORE_UNKNOWN_TEXT, true);
+              return false;
+            }
             restoreButtons.forEach(function (b) {
               b.disabled = false;
             });

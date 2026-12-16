@@ -468,6 +468,7 @@ sequenceDiagram
   - **替换是一步完成的**：快照副本先改名成 `overlay/.restore-old-<uuid>`，再用 `renamex_np(RENAME_SWAP)` 和 `data` 交换，没有「`data` 不存在」的瞬间。卷不支持交换时退回分两次改名，失败就回滚。
   - **找回**：装载 overlay、提交、做快照、恢复之前都先检查。`data` 不存在（或只剩空目录和临时文件），而 `.restore-old-*` 里有用户文件，就把最后挪走的那份改名回 `data`；挪不回来就报错（页面进入 fatal），不返回 `fresh: true`。处理的是旧版 App 分两次改名时被杀、以及回滚失败的残留。
   - **收尾**：恢复成功后和每次启动时处理 `.restore-old-*`。先把回收站搬回 `data`（合并，同名的换名字，不覆盖），再逐字节核对其余文件是否都在某一份快照里；都在才删，不在就先另存成一份 `pre-restore` 快照再删。任何一步失败都保留原目录，下次启动再试。
+  - **超时**：`fs.snapshots.restore` 超过 300 s 没返回（`E_TIMEOUT`）时结果未知，原生随后仍可能恢复成功。页面提示用户退出 App 重新打开查看，不说「数据没有改动」，恢复按钮保持禁用。
   - **代价**：恢复到一份空快照，又恰好在收尾之前被杀，重启后看到的是恢复前的数据，需要再恢复一次。
 - `Documents` 开启 `UIFileSharingEnabled` 和 `LSSupportsOpeningDocumentsInPlace`（官方 Info.plist 键），快照和导出的备份在「文件」App 里可以看到，也能 AirDrop 到 Mac。
 

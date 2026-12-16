@@ -632,8 +632,26 @@ async function appPanelSuite() {
     const buttons = sectionOf(panel, 'snapshots').querySelectorAll('button[data-ap-snapshot]');
     buttons[0].click();
     await new Promise((resolve) => setTimeout(resolve, 10));
-    assert.match(sectionOf(panel, 'snapshots').querySelector('[data-ap-role="restore-msg"]').textContent, /恢复失败（E_NOT_FOUND）/);
+    assert.match(sectionOf(panel, 'snapshots').querySelector('[data-ap-role="restore-msg"]').textContent, /恢复失败（E_NOT_FOUND）.*当前数据没有改动/);
     assert.ok(buttons.every((b) => !b.disabled));
+  });
+
+  await test('恢复超时：说明结果未知、请重新打开 App 查看，不说「没有改动」；按钮保持禁用，免得再排一次恢复', async () => {
+    const handlers = Object.assign({}, OK_HANDLERS, {
+      'fs.snapshots.restore': () => {
+        throw Object.assign(new Error('操作 fs.snapshots.restore 超时（300 秒内没有返回）'), { code: 'E_TIMEOUT' });
+      },
+    });
+    const win = makeWindow({ app: fakeApp(handlers), readyState: 'complete' });
+    appPanel.install(win);
+    const panel = await openPanel(win);
+    const buttons = sectionOf(panel, 'snapshots').querySelectorAll('button[data-ap-snapshot]');
+    buttons[0].click();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    const text = sectionOf(panel, 'snapshots').querySelector('[data-ap-role="restore-msg"]').textContent;
+    assert.match(text, /不知道有没有成功.*重新打开/);
+    assert.doesNotMatch(text, /恢复失败|没有改动/);
+    assert.ok(buttons.every((b) => b.disabled));
   });
 
   await test('语音识别不可用、权限被拒：显示原因和设置指引', async () => {
@@ -805,8 +823,25 @@ async function fatalOverlaySuite() {
     const buttons = rt.overlay.querySelectorAll('button[data-snapshot]');
     buttons[0].click();
     await rt.settle();
-    assert.match(rt.msg(), /恢复失败（E_NOT_FOUND）：快照不存在/);
+    assert.match(rt.msg(), /恢复失败（E_NOT_FOUND）：快照不存在。当前数据没有改动/);
     assert.ok(buttons.every((b) => !b.disabled));
+  });
+
+  await test('恢复超时：说明结果未知、请重新打开 App 查看；按钮保持禁用', async () => {
+    const rt = await bootFatal({
+      'fs.snapshots.list': () => ({ items: SNAPSHOT_ITEMS }),
+      'fs.snapshots.restore': () => {
+        throw Object.assign(new Error('操作 fs.snapshots.restore 超时（300 秒内没有返回）'), { code: 'E_TIMEOUT' });
+      },
+    });
+    rt.overlay.querySelector('[data-role="fatal-snapshots"]').click();
+    await rt.settle();
+    const buttons = rt.overlay.querySelectorAll('button[data-snapshot]');
+    buttons[0].click();
+    await rt.settle();
+    assert.match(rt.msg(), /不知道有没有成功.*重新打开/);
+    assert.doesNotMatch(rt.msg(), /恢复失败|没有改动/);
+    assert.ok(buttons.every((b) => b.disabled));
   });
 
   await test('快照列表读取失败、没有快照时给出说明', async () => {
