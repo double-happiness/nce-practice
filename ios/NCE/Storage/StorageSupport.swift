@@ -10,6 +10,8 @@ enum StorageErrorCode {
   static let io = "E_IO"
   static let noSpace = "E_NO_SPACE"
   static let notFound = "E_NOT_FOUND"
+  /// 快照刚恢复、页面重新加载之前拒绝写入（与 BridgeErrorCode.restored 相同）
+  static let restored = "E_RESTORED"
 }
 
 struct StorageError: Error, CustomStringConvertible, Equatable {

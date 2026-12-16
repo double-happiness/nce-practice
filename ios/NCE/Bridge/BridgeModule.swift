@@ -15,6 +15,8 @@ enum BridgeErrorCode {
   static let busy = "E_BUSY"
   static let denied = "E_DENIED"
   static let unsupported = "E_UNSUPPORTED"
+  /// 快照刚恢复、页面重新加载之前，原生拒绝旧页面的 fs.commit（local-api 收到后停止提交、不重试）
+  static let restored = "E_RESTORED"
   /// op 不在白名单里
   static let unknownOp = "E_UNKNOWN_OP"
   /// 消息不是来自主 frame 的 app://localhost

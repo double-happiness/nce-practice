@@ -5,7 +5,7 @@ import UIKit
 final class StorageBridge: BridgeModule {
   let namespaces = ["fs"]
   let ops: Set<String> = [
-    "fs.commit",  // { batchId, ops } → { batchId, bytes }；E_BAD_ARGS / E_PATH / E_IO / E_NO_SPACE
+    "fs.commit",  // { batchId, ops } → { batchId, bytes }；E_BAD_ARGS / E_PATH / E_IO / E_NO_SPACE / E_RESTORED
     "fs.snapshot",  // { reason: 'pre-import' | 'manual' } → { id, path }；E_IO
     "fs.snapshots.list",  // → { items: [{ id, kind, createdAt, bytes }] }
     "fs.snapshots.restore",  // { id } → { restored: true }，随后 host.reloadWebView()；E_NOT_FOUND / E_IO

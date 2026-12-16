@@ -160,7 +160,10 @@ final class OverlayStore {
   func commitOnQueue(batchId: String, operations: [Operation]) throws -> CommitResult {
     dispatchPrecondition(condition: .onQueue(queue))
     if awaitingReload {
-      throw StorageError.io("快照刚恢复，页面重新加载之前不接受写入（批次 \(batchId) 已拒绝）")
+      // 专用错误码：local-api 按码识别，不再依赖消息前缀
+      throw StorageError(
+        code: StorageErrorCode.restored,
+        message: "快照刚恢复，页面重新加载之前不接受写入（批次 \(batchId) 已拒绝）")
     }
     for (index, operation) in operations.enumerated() {
       do {

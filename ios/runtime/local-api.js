@@ -22,7 +22,7 @@
 //   只读请求（GET/HEAD）不排在别人的落盘后面：只有这次请求自己产生了写入才等待。
 // 页面卸载（切档案、导入备份后整页刷新）时还有没落盘的批次：flushOnUnload() 把它直接交给原生、不等回复，
 //   原生串行队列保证下一次启动读 overlay 排在这次写之后（§5.3-6）。
-// 恢复快照（T6）：原生恢复后会 reload 页面，reload 之前拒绝这个旧页面的 commit（E_IO，消息以「快照刚恢复」开头），
+// 恢复快照（T6）：原生恢复后会 reload 页面，reload 之前拒绝这个旧页面的 commit（E_RESTORED；旧版原生是 E_IO + 消息前缀「快照刚恢复」），
 //   防止旧数据覆盖刚恢复的内容。这是预期情况：收到这种拒绝、或页面自己发起的 fs.snapshots.restore 成功后
 //   （boot 调 suspendCommits），之后的改动只留在内存、不再提交，不进重试队列，也不进入 degraded。
 (function (root, factory) {
@@ -66,11 +66,14 @@
 
   function noop() {}
 
-  // 原生在「快照已恢复、页面还没重新加载」期间拒绝 commit 的错误（ios/NCE/Storage/OverlayStore.swift commitOnQueue）。
-  // T6 没有给它单独的错误码，只能认 E_IO + 消息前缀；原生改成专用错误码时在这里加上即可
+  // 原生在「快照已恢复、页面还没重新加载」期间拒绝 commit 的错误（ios/NCE/Storage/OverlayStore.swift commitOnQueue）：
+  // 按专用错误码 E_RESTORED 识别；旧版原生回 E_IO + 消息前缀「快照刚恢复」，保留兼容
+  var RESTORE_REJECT_CODE = 'E_RESTORED';
   var RESTORE_REJECT_RE = /^快照刚恢复/;
   function isRestoreRejection(err) {
-    return !!err && err.code === 'E_IO' && RESTORE_REJECT_RE.test(String(err.message || ''));
+    if (!err) return false;
+    if (err.code === RESTORE_REJECT_CODE) return true;
+    return err.code === 'E_IO' && RESTORE_REJECT_RE.test(String(err.message || ''));
   }
 
   function errorText(e) {

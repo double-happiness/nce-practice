@@ -680,10 +680,10 @@ final class StorageTests: XCTestCase {
         $0.hasPrefix(".")
       })
 
-    // 页面重新装载 overlay 之前，旧页面的 commit 一律拒绝；装载后恢复正常
+    // 页面重新装载 overlay 之前，旧页面的 commit 一律拒绝（专用码 E_RESTORED）；装载后恢复正常
     assertFailure(
       commit(store, [.write(path: "data/profiles/default/progress.json", text: "stale")]),
-      code: StorageErrorCode.io)
+      code: StorageErrorCode.restored)
     let pack = try PackTestDecoder.decode(try loadPack(store).data)
     XCTAssertEqual(pack.text("data/profiles/default/progress.json"), "A")
     XCTAssertNil(pack.text("data/profiles/default/new.json"))

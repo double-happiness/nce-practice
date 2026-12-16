@@ -212,7 +212,7 @@ function createNative(initial) {
       const record = { batchId: args.batchId, ops: args.ops, startAt: now(), doneAt: null, ok: false, error: null };
       native.commits.push(record);
       try {
-        if (native.awaitingReload) throw coded('E_IO', `快照刚恢复，页面重新加载之前不接受写入（批次 ${args.batchId} 已拒绝）`);
+        if (native.awaitingReload) throw coded('E_RESTORED', `快照刚恢复，页面重新加载之前不接受写入（批次 ${args.batchId} 已拒绝）`);
         if (native.commitHook) await native.commitHook(args, record);
         native.applyOps(args.ops);
       } catch (e) {
@@ -1039,6 +1039,28 @@ test('local-api：快照恢复后原生拒绝旧页面的 commit——预期情�
   await delay(30);
   assert.strictEqual(m.native.commits.length, sent, '之后的改动不再提交（页面即将重新加载）');
   assert.ok(!m.native.files.has('data/x.json'));
+});
+
+test('local-api：快照恢复后的拒绝按专用错误码 E_RESTORED 识别，旧版原生的 E_IO + 前缀仍兼容', async () => {
+  const message = '快照刚恢复，页面重新加载之前不接受写入（批次 b1 已拒绝）';
+  assert.ok(localApiLib.isRestoreRejection(coded('E_RESTORED', message)));
+  assert.ok(localApiLib.isRestoreRejection(coded('E_RESTORED', '任意说明')), '按码识别，不看消息');
+  assert.ok(localApiLib.isRestoreRejection(coded('E_IO', message)), '旧版原生');
+  assert.ok(!localApiLib.isRestoreRejection(coded('E_PATH', message)), '别的码带同样前缀不算');
+  assert.ok(!localApiLib.isRestoreRejection(null));
+  // 旧版原生（E_IO + 前缀）端到端：照样停止提交、不重试、不 degraded
+  const m = miniRuntime({ retryBaseMs: 10 });
+  await m.api.init();
+  m.native.commitHook = async (args) => {
+    throw coded('E_IO', `快照刚恢复，页面重新加载之前不接受写入（批次 ${args.batchId} 已拒绝）`);
+  };
+  const res = await m.api.dispatch(writeReq(1));
+  assert.strictEqual(res.status, 200);
+  const st = m.api.status();
+  assert.strictEqual(st.state, 'ready', '不进入 degraded');
+  assert.strictEqual(st.commitsSuspended, 'snapshot-restored');
+  assert.strictEqual(st.retryScheduled, false, '不进重试队列');
+  assert.ok(!m.states.some((x) => x.state === 'degraded'));
 });
 
 test('local-api：core.js 加载失败时 init 失败；其他路由失败只记下来', async () => {
