@@ -1,11 +1,13 @@
 'use strict';
 /*
- * ios-package.js —— iPhone 离线 App 出包：预检 → stage → xcodegen → xcodebuild archive → 导出 IPA → 校验 →（可选）装机 / 上传
+ * ios-package.js —— iPhone 离线 App 出包与装机
+ *   出 IPA：预检 → stage → xcodegen → xcodebuild archive → 导出 IPA → 校验 →（可选）上传
+ *   装手机：预检 → stage → xcodegen → xcodebuild build（目标是那台 iPhone）→ 校验 .app → devicectl 安装、启动
  * （依据 docs/design/ios-standalone-app-20261216.md §6.5、§11.3、§11.4；只用 Node 标准库，外部命令只有 Xcode 自带工具和 xcodegen）
  *
  * 用法：
  *   npm run ios:package                     开发签名出包（--method development），IPA 放在 ios/build/ipa/
- *   npm run ios:device                      开发签名出包，再装到用数据线连着的 iPhone 上并启动（即 --install）
+ *   npm run ios:device                      开发签名构建，装到用数据线连着的 iPhone 上并启动（即 --install，不产出 IPA）
  *   node scripts/ios-package.js --unsigned  不签名出包，只做结构校验（这个 IPA 不能装到手机上）
  *   node scripts/ios-package.js --verify [--ipa <文件>]
  *                                           不构建，只校验已有的 IPA（默认 ios/build/ipa/ 下最新的一个）
@@ -17,7 +19,7 @@
  *   --team <Team ID>      签名团队，也可以用环境变量 NCE_TEAM_ID；不指定时从钥匙串里 Apple Development 证书的 OU 读出
  *   --bundle-id <id>      覆盖 Bundle ID（默认取 ios/project.yml 的 NCE_BUNDLE_ID）；免费账号报 ID 冲突时加后缀重试
  *   --unsigned            CODE_SIGNING_ALLOWED=NO 归档，打成未签名 IPA，只用来校验结构
- *   --install             出包后用 devicectl 装到 iPhone 并启动（只支持 development、ad-hoc）
+ *   --install             构建后用 devicectl 装到 iPhone 并启动（只支持 development、ad-hoc；ad-hoc 必须先归档导出，再装导出的包）
  *   --device <名称|UDID|identifier>
  *                         连着多台设备时指定一台（配合 --install）
  *   --upload              上传到 TestFlight（隐含 --method app-store-connect；需要付费账号和 App Store Connect API key，
@@ -33,14 +35,16 @@
  *   ExportOptions-<方式>.plist   由脚本按参数生成（不用入库模板：内容取决于 Team、导出方式，值都是运行时才知道的）
  *   export/<方式>/                xcodebuild -exportArchive 的原始输出（DistributionSummary.plist、Packaging.log 等）
  *   verify/                       校验时解压的 IPA；校验通过后删除，没通过时保留供排查
+ *   DerivedData-device/           --install 的构建目录，装到手机上的是其中的 Build/Products/Release-iphoneos/NCE.app
  *   last-install.json             上次装机用的 Bundle ID，换了 ID 时提醒（换 ID 等于装成另一个 App，数据不互通）
  *
  * 版本号：CFBundleShortVersionString = package.json 的 version；CFBundleVersion = git 提交数（单调递增）。
  * 两者都通过 build settings（MARKETING_VERSION、CURRENT_PROJECT_VERSION）传给 xcodebuild，不改 project.yml。
  * Bundle ID 通过 NCE_BUNDLE_ID 覆盖：project.yml 里 PRODUCT_BUNDLE_IDENTIFIER = $(NCE_BUNDLE_ID)，测试目标随之变化。
  *
- * 归档目标默认是 generic/platform=iOS；带 --install 时改用连着的那台 iPhone 并加 -allowProvisioningDeviceRegistration，
- * 让 xcodebuild 自动把它注册进 Team（免费账号没有已注册设备时生成不了描述文件；generic 目标不会注册设备）。
+ * 为什么 --install 用 build 而不是 archive：archive 不管 -destination 写的是哪台设备，实际都按「Any iOS Device」签名，
+ * -allowProvisioningDeviceRegistration 不起作用；Team 里还没有设备时（免费账号首次装机）就生成不了描述文件。
+ * build 动作以那台 iPhone 为目标，会自动把它注册进 Team，也省掉了归档和导出。
  */
 
 const fs = require('node:fs');
@@ -58,6 +62,7 @@ const BUILD_DIR = path.join(IOS_DIR, 'build');
 const PROJECT = path.join(IOS_DIR, 'NCE.xcodeproj');
 const PROJECT_YML = path.join(IOS_DIR, 'project.yml');
 const DERIVED_DATA = path.join(BUILD_DIR, 'DerivedData');
+const DEVICE_DERIVED_DATA = path.join(BUILD_DIR, 'DerivedData-device');
 const STAGE_OUT = path.join(BUILD_DIR, 'app');
 const ARCHIVE_DIR = path.join(BUILD_DIR, 'archive');
 const IPA_DIR = path.join(BUILD_DIR, 'ipa');
@@ -92,7 +97,7 @@ const USAGE = `用法：node scripts/ios-package.js [选项]
   --team <Team ID>            签名团队（也可用环境变量 NCE_TEAM_ID），默认从开发证书读出
   --bundle-id <id>            覆盖 Bundle ID（默认 ios/project.yml 的 NCE_BUNDLE_ID）
   --unsigned                  不签名，只出结构校验用的 IPA（不能装到手机）
-  --install                   出包后装到连着的 iPhone 并启动
+  --install                   构建后直接装到连着的 iPhone 并启动（首次装机会自动注册这台设备）
   --device <名称|UDID>        多台设备时指定一台（配合 --install）
   --upload                    上传 TestFlight（需付费账号与 ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_PATH，未验证）
   --verify [--ipa <文件>]     不构建，只校验已有 IPA（默认最新的一个）
@@ -482,6 +487,8 @@ function checkDevice(wanted) {
   if (['unavailable', 'invalid'].includes(device.tunnelState)) {
     problems.push(`现在连不上（tunnelState=${device.tunnelState}）：数据线没插好、iPhone 锁着，或者还没点「信任此电脑」`);
   }
+  // 构建目标和设备注册都要用 UDID
+  if (!device.udid) problems.push('读不到 UDID（信任电脑之后才读得到）');
   if (device.bootState && device.bootState !== 'booted') problems.push(`设备没有正常开机（bootState=${device.bootState}）`);
   if (device.developerModeStatus && device.developerModeStatus !== 'enabled') {
     problems.push(`开发者模式没打开（developerModeStatus=${device.developerModeStatus}）`);
@@ -543,6 +550,22 @@ function runXcodegen() {
   run('xcodegen', ['generate', '--spec', PROJECT_YML], { inherit: true });
 }
 
+const NO_DEVICES_IN_TEAM = /has no devices from which to generate a provisioning profile|no devices registered/i;
+
+function noDevicesHints(ctx) {
+  if (ctx.install && ctx.method === 'development') {
+    return [
+      `Team ${ctx.team.teamId} 里没有设备，这次也没能自动注册「${ctx.device.name}」（UDID ${ctx.device.udid}）：确认 iPhone 已解锁、数据线连着，Xcode → Settings → Accounts 里这个 Apple ID 没有提示重新登录，然后重试`,
+      '还不行就 npm run ios:gen 后用 Xcode 打开 ios/NCE.xcodeproj，选中这台 iPhone Run 一次，由 Xcode 注册',
+    ];
+  }
+  return [
+    `Team ${ctx.team.teamId} 里还没有注册过设备，归档和导出不会自动注册。先连上 iPhone 运行一次：npm run ios:device（会注册这台 iPhone 并装上 App），再回来出 IPA`,
+    '只想注册、不想安装，可以先做一次注册构建（UDID 在 Xcode → Window → Devices and Simulators 里看）：',
+    `  xcodebuild -project ios/NCE.xcodeproj -scheme NCE -configuration Release -destination 'id=<UDID>' -derivedDataPath ios/build/DerivedData-device -allowProvisioningUpdates -allowProvisioningDeviceRegistration DEVELOPMENT_TEAM=${ctx.team.teamId} CODE_SIGN_STYLE=Automatic NCE_BUNDLE_ID=${ctx.bundleId} build`,
+  ];
+}
+
 /** xcodebuild 签名相关报错 → 中文做法 */
 function signingHints(output, ctx) {
   const npmScript = ctx.install ? 'ios:device' : 'ios:package';
@@ -560,10 +583,7 @@ function signingHints(output, ctx) {
       re: /No Accounts|No account for team|Add a new account in (the )?Accounts settings|not signed in|session has expired/i,
       hints: ['Xcode 里没有登录这个 Team 的 Apple ID（或登录已过期）：Xcode → Settings → Accounts 登录后重试'],
     },
-    {
-      re: /has no devices from which to generate a provisioning profile|no devices registered/i,
-      hints: ['Team 里还没有注册过设备：连上 iPhone 运行 npm run ios:device（会自动注册这台 iPhone），或在 Xcode 里选中这台 iPhone Run 一次'],
-    },
+    { re: NO_DEVICES_IN_TEAM, hints: noDevicesHints(ctx) },
     {
       re: /maximum (number|count) of|reached the (maximum|limit)|limit of \d+ /i,
       hints: ['碰到免费账号限额（每 7 天最多注册 10 个 App ID，每台设备最多 3 个自签 App）：沿用之前成功过的 Bundle ID，或删掉手机上别的自签 App，或等几天'],
@@ -574,6 +594,8 @@ function signingHints(output, ctx) {
     },
     {
       re: /No profiles for|requires a provisioning profile|Provisioning profile .* doesn't/i,
+      // Team 里没有设备时也会附带报 No profiles for，根因是前者，不再重复给这条
+      unless: NO_DEVICES_IN_TEAM,
       hints: [
         '描述文件没能自动生成：确认 Xcode 已登录对应的 Apple ID、--team 选对了，再重试',
         '还不行就 npm run ios:gen 后用 Xcode 打开 ios/NCE.xcodeproj，在 NCE 目标的 Signing & Capabilities 里看具体原因',
@@ -585,46 +607,62 @@ function signingHints(output, ctx) {
     },
   ];
   const hints = [];
-  for (const rule of rules) if (rule.re.test(output)) hints.push(...rule.hints);
+  for (const rule of rules) if (rule.re.test(output) && !(rule.unless && rule.unless.test(output))) hints.push(...rule.hints);
   if (!hints.length) hints.push('看上面 xcodebuild 输出里的 error: 行；签名问题可以 npm run ios:gen 后在 Xcode 的 Signing & Capabilities 里看得更清楚');
   return hints;
+}
+
+/** archive 和 build 共用的 build settings */
+function buildSettings(ctx) {
+  const settings = [`MARKETING_VERSION=${ctx.version}`, `CURRENT_PROJECT_VERSION=${ctx.build}`, `NCE_BUNDLE_ID=${ctx.bundleId}`];
+  if (ctx.unsigned) return [...settings, 'CODE_SIGNING_ALLOWED=NO'];
+  return [...settings, 'CODE_SIGN_STYLE=Automatic', `DEVELOPMENT_TEAM=${ctx.team.teamId}`];
+}
+
+async function runXcodebuild(action, args, ctx) {
+  log(`xcodebuild ${action}：Release，${args[args.indexOf('-destination') + 1]}，${ctx.unsigned ? '不签名' : `自动签名，Team ${ctx.team.teamId}`}`);
+  log('（-quiet 模式只输出警告和错误，中途没有输出是正常的；要把约 580 MB 资源拷进 App，第一次可能要几分钟）');
+  // NCE_NODE：让 Xcode 的 preBuildScripts（再跑一次 ios-stage.js）用同一个 node
+  const result = await runStreaming('xcodebuild', [...args, '-quiet', ...buildSettings(ctx), action], { env: { ...process.env, NCE_NODE: ctx.nodePath } });
+  if (result.status !== 0) {
+    throw new PackageError(`xcodebuild ${action} 失败（退出码 ${result.status}${result.signal ? `，信号 ${result.signal}` : ''}）`, ctx.unsigned ? ['看上面 xcodebuild 输出里的 error: 行'] : signingHints(result.output, ctx));
+  }
+  return collectWarnings(result.output);
 }
 
 async function archive(ctx) {
   const archivePath = path.join(ARCHIVE_DIR, `NCE-${ctx.version}-${ctx.build}${ctx.unsigned ? '-unsigned' : ''}.xcarchive`);
   fs.rmSync(archivePath, { recursive: true, force: true });
   fs.mkdirSync(ARCHIVE_DIR, { recursive: true });
-  const destination = ctx.device && ctx.device.udid ? `platform=iOS,id=${ctx.device.udid}` : 'generic/platform=iOS';
   const args = [
     '-project', PROJECT,
     '-scheme', SCHEME,
     '-configuration', 'Release',
-    '-destination', destination,
+    '-destination', 'generic/platform=iOS',
     '-archivePath', archivePath,
     '-derivedDataPath', DERIVED_DATA,
-    '-quiet',
   ];
-  if (!ctx.unsigned) {
-    args.push('-allowProvisioningUpdates');
-    if (ctx.device && ctx.device.udid) args.push('-allowProvisioningDeviceRegistration');
-    args.push(...authArgs(ctx.ascKey));
-  }
-  args.push(`MARKETING_VERSION=${ctx.version}`, `CURRENT_PROJECT_VERSION=${ctx.build}`, `NCE_BUNDLE_ID=${ctx.bundleId}`);
-  if (ctx.unsigned) args.push('CODE_SIGNING_ALLOWED=NO');
-  else args.push('CODE_SIGN_STYLE=Automatic', `DEVELOPMENT_TEAM=${ctx.team.teamId}`);
-  args.push('archive');
-
-  log(`xcodebuild archive：Release，${destination}，${ctx.unsigned ? '不签名' : `自动签名，Team ${ctx.team.teamId}`}`);
-  log('（-quiet 模式只输出警告和错误；要把约 580 MB 资源拷进 App，通常需要几分钟）');
-  // NCE_NODE：让 Xcode 的 preBuildScripts（再跑一次 ios-stage.js）用同一个 node
-  const result = await runStreaming('xcodebuild', args, { env: { ...process.env, NCE_NODE: ctx.nodePath } });
-  const warnings = collectWarnings(result.output);
-  if (result.status !== 0) {
-    throw new PackageError(`xcodebuild archive 失败（退出码 ${result.status}${result.signal ? `，信号 ${result.signal}` : ''}）`, ctx.unsigned ? ['看上面 xcodebuild 输出里的 error: 行'] : signingHints(result.output, ctx));
-  }
+  if (!ctx.unsigned) args.push('-allowProvisioningUpdates', ...authArgs(ctx.ascKey));
+  const warnings = await runXcodebuild('archive', args, ctx);
   const appPath = path.join(archivePath, 'Products', 'Applications', 'NCE.app');
   if (!fs.existsSync(appPath)) throw new PackageError(`归档完成，但找不到 ${rel(appPath)}`);
   return { archivePath, appPath, warnings };
+}
+
+/** 以那台 iPhone 为目标构建：设备没注册过时由 xcodebuild 注册进 Team，再生成描述文件 */
+async function buildForDevice(ctx) {
+  const warnings = await runXcodebuild('build', [
+    '-project', PROJECT,
+    '-scheme', SCHEME,
+    '-configuration', 'Release',
+    '-destination', `id=${ctx.device.udid}`,
+    '-derivedDataPath', DEVICE_DERIVED_DATA,
+    '-allowProvisioningUpdates',
+    '-allowProvisioningDeviceRegistration',
+  ], ctx);
+  const appPath = path.join(DEVICE_DERIVED_DATA, 'Build', 'Products', 'Release-iphoneos', 'NCE.app');
+  if (!fs.existsSync(appPath)) throw new PackageError(`构建完成，但找不到 ${rel(appPath)}`);
+  return { appPath, warnings };
 }
 
 /** 读 stage 输出的 pack-report.json，并确认报告和 content.pack 文件本身对得上 */
@@ -772,6 +810,11 @@ function readProvisioningProfile(file) {
     const result = run('plutil', ['-extract', key, 'raw', '-o', '-', '-'], { input: decoded, allowFail: true });
     return result.status === 0 ? result.stdout.trim() : '';
   };
+  // App Store 描述文件没有 ProvisionedDevices，plutil 会返回非 0
+  const readDeviceUdids = () => {
+    const result = run('plutil', ['-extract', 'ProvisionedDevices', 'json', '-o', '-', '-'], { input: decoded, allowFail: true });
+    return result.status === 0 ? JSON.parse(result.stdout) : [];
+  };
   const created = get('CreationDate');
   const expires = get('ExpirationDate');
   const validDays = (Date.parse(expires) - Date.parse(created)) / 86400000;
@@ -783,7 +826,7 @@ function readProvisioningProfile(file) {
     created,
     expires,
     validDays,
-    devices: Number(get('ProvisionedDevices')) || 0,
+    deviceUdids: readDeviceUdids(),
     allDevices: get('ProvisionsAllDevices') === 'true',
     getTaskAllow: get('Entitlements.get-task-allow') === 'true',
     freeAccount: Number.isFinite(validDays) && validDays <= FREE_PROFILE_MAX_DAYS,
@@ -791,31 +834,42 @@ function readProvisioningProfile(file) {
 }
 
 /**
- * 解压 IPA 并逐项核对。expect 来自出包信息（.json）：bundleId、displayName、version、build、minOS、packSha1、buildId、signed、team。
- * 返回 { ok, checks, appPath, ipaBytes, appBytes, appFiles, profile }；appPath 在调用方清理 VERIFY_DIR 之前有效。
+ * 解压 IPA，核对结构后交给 verifyApp 逐项核对。expect 来自出包信息（.json），字段见 verifyApp。
+ * 返回 verifyApp 的结果加 ipaBytes；appPath 在调用方清理 VERIFY_DIR 之前有效。
  */
 function verifyIpa(ipaPath, expect) {
-  const checks = [];
-  const check = (name, ok, detail) => checks.push({ name, ok: !!ok, detail });
-  const result = { ok: false, checks, appPath: '', ipaBytes: fs.statSync(ipaPath).size, appBytes: 0, appFiles: 0, profile: null };
-
-  // 1. IPA 结构
+  const ipaBytes = fs.statSync(ipaPath).size;
   const listing = run('unzip', ['-Z1', ipaPath]).stdout.split('\n').filter(Boolean);
   const topLevel = [...new Set(listing.map((entry) => entry.split('/')[0]))];
   const apps = [...new Set(listing.map((entry) => (entry.match(/^Payload\/([^/]+\.app)\//) || [])[1]).filter(Boolean))];
-  check('IPA 结构：根目录只有 Payload/，里面正好 1 个 .app', topLevel.every((t) => IPA_TOP_LEVEL_ALLOWED.has(t)) && apps.length === 1, `根目录 ${topLevel.join(', ')}；App ${apps.join(', ') || '无'}；${listing.length} 个条目`);
-  if (apps.length !== 1) return result;
+  const structure = {
+    name: 'IPA 结构：根目录只有 Payload/，里面正好 1 个 .app',
+    ok: topLevel.every((t) => IPA_TOP_LEVEL_ALLOWED.has(t)) && apps.length === 1,
+    detail: `根目录 ${topLevel.join(', ')}；App ${apps.join(', ') || '无'}；${listing.length} 个条目`,
+  };
+  if (apps.length !== 1) return { ok: false, checks: [structure], appPath: '', ipaBytes, appBytes: 0, appFiles: 0, profile: null };
 
   fs.rmSync(VERIFY_DIR, { recursive: true, force: true });
   fs.mkdirSync(VERIFY_DIR, { recursive: true });
   run('ditto', ['-x', '-k', ipaPath, VERIFY_DIR]);
-  const appPath = path.join(VERIFY_DIR, 'Payload', apps[0]);
-  result.appPath = appPath;
+  const result = verifyApp(path.join(VERIFY_DIR, 'Payload', apps[0]), expect);
+  return { ...result, ok: structure.ok && result.ok, checks: [structure, ...result.checks], ipaBytes };
+}
+
+/**
+ * 逐项核对 .app（IPA 里解压出来的，或者 --install 刚构建好的）。
+ * expect：bundleId、displayName、version、build、minOS、packSha1、buildId、signed、team；deviceUdid 可选，给了就核对描述文件包含这台设备。
+ * 返回 { ok, checks, appPath, appBytes, appFiles, profile }。
+ */
+function verifyApp(appPath, expect) {
+  const checks = [];
+  const check = (name, ok, detail) => checks.push({ name, ok: !!ok, detail });
+  const result = { ok: false, checks, appPath, appBytes: 0, appFiles: 0, profile: null };
   const tree = walkTree(appPath);
   result.appFiles = tree.filter((e) => !e.dir).length;
   result.appBytes = tree.reduce((sum, e) => sum + e.size, 0);
 
-  // 2. Info.plist
+  // 1. Info.plist
   const info = JSON.parse(run('plutil', ['-convert', 'json', '-o', '-', path.join(appPath, 'Info.plist')]).stdout);
   const expectInfo = [
     ['CFBundleDisplayName', expect.displayName, '显示名'],
@@ -834,7 +888,7 @@ function verifyIpa(ipaPath, expect) {
   const unresolved = Object.entries(info).filter(([, v]) => typeof v === 'string' && v.includes('$(')).map(([k]) => k);
   check('Info.plist 没有未展开的 $(…) 变量', !unresolved.length, unresolved.join(', ') || '无');
 
-  // 3. 可执行文件架构
+  // 2. 可执行文件架构
   const executable = path.join(appPath, info.CFBundleExecutable || 'NCE');
   if (fs.existsSync(executable)) {
     const archs = run('lipo', ['-archs', executable]).stdout.trim();
@@ -845,7 +899,7 @@ function verifyIpa(ipaPath, expect) {
     check('可执行文件存在', false, `找不到 ${info.CFBundleExecutable}`);
   }
 
-  // 4. content.pack 与 stage 输出一致
+  // 3. content.pack 与 stage 输出一致
   const packPath = path.join(appPath, 'app', 'content.pack');
   let packPaths = [];
   if (fs.existsSync(packPath)) {
@@ -872,7 +926,7 @@ function verifyIpa(ipaPath, expect) {
     check('App 里有 app/userscripts.json', false, '缺失或不是合法 JSON');
   }
 
-  // 5. 原声 MP3：数量、文件名与仓库一致，都是真实音频
+  // 4. 原声 MP3：数量、文件名与仓库一致，都是真实音频
   const sourceSizes = new Map(
     fs.readdirSync(SOURCE_AUDIO_DIR).filter((n) => n.endsWith('.mp3')).map((n) => [n, fs.statSync(path.join(SOURCE_AUDIO_DIR, n)).size]),
   );
@@ -894,11 +948,11 @@ function verifyIpa(ipaPath, expect) {
   }
   check('原声 MP3 都是真实音频（没有 LFS 指针和空文件，大小与仓库一致）', !badMp3.length && appMp3.length > 0, badMp3.length ? badMp3.slice(0, 5).join('；') : `${formatBytes(mp3Bytes)}`);
 
-  // 6. 隐私：整个 .app 和 content.pack 条目里都没有用户数据和密钥
+  // 5. 隐私：整个 .app 和 content.pack 条目里都没有用户数据和密钥
   const hits = [...forbiddenHits(tree.map((e) => e.rel)), ...forbiddenHits(packPaths).map((h) => `content.pack:${h}`)];
   check('包里没有 data/profiles、data/backups、.env（含 content.pack 条目）', !hits.length, hits.length ? hits.slice(0, 5).join('；') : `查了 ${tree.length} 个路径和 ${packPaths.length} 个 pack 条目`);
 
-  // 7. 签名
+  // 6. 签名
   const profilePath = path.join(appPath, 'embedded.mobileprovision');
   if (expect.signed) {
     const codesign = run('codesign', ['--verify', '--deep', '--strict', appPath], { allowFail: true });
@@ -906,6 +960,10 @@ function verifyIpa(ipaPath, expect) {
     if (fs.existsSync(profilePath)) {
       result.profile = readProvisioningProfile(profilePath);
       check('描述文件属于本次的 Team', !expect.team || result.profile.teamId === expect.team, `${result.profile.teamId}（${result.profile.name}）`);
+      if (expect.deviceUdid) {
+        const { deviceUdids, allDevices } = result.profile;
+        check('描述文件包含这台 iPhone（已注册进 Team）', allDevices || deviceUdids.includes(expect.deviceUdid), `${expect.deviceUdid}；描述文件里共 ${deviceUdids.length} 台设备`);
+      }
     } else {
       check('含描述文件 embedded.mobileprovision', false, '缺失');
     }
@@ -921,7 +979,7 @@ function verifyIpa(ipaPath, expect) {
 function printChecks(verification) {
   const passed = verification.checks.filter((c) => c.ok).length;
   for (const c of verification.checks) console.log(`${PREFIX}   [${c.ok ? '通过' : '失败'}] ${c.name}：${c.detail}`);
-  log(`校验结果：${passed}/${verification.checks.length} 项通过；IPA ${formatBytes(verification.ipaBytes)}，.app ${formatBytes(verification.appBytes)}（${verification.appFiles} 个文件）`);
+  log(`校验结果：${passed}/${verification.checks.length} 项通过；${verification.ipaBytes ? `IPA ${formatBytes(verification.ipaBytes)}，` : ''}.app ${formatBytes(verification.appBytes)}（${verification.appFiles} 个文件）`);
 }
 
 // ---------- 安装、上传 ----------
@@ -989,21 +1047,35 @@ async function uploadToTestFlight(ipaPath, ascKey) {
 }
 
 // ---------- 摘要 ----------
+function describeTimeLeft(iso) {
+  const hours = Math.floor((Date.parse(iso) - Date.now()) / 3600000);
+  if (hours < 0) return '已过期';
+  return `还剩约 ${Math.floor(hours / 24)} 天 ${hours % 24} 小时`;
+}
+
 function printProfileBanner(profile) {
   const bar = '='.repeat(72);
   console.log(`\n${bar}`);
-  console.log('  免费 Apple ID（Personal Team）签名：描述文件 7 天后过期');
-  console.log(`  过期时间：${formatLocalTime(profile.expires)}`);
-  console.log('  过期后 App 打不开（数据还在沙盒里），到期前连上 Mac 重新运行：npm run ios:device');
-  console.log('  备考期间日常依赖之前，建议换付费账号（设计 §11.4，D2）');
+  console.log(`  App 到期时间：${formatLocalTime(profile.expires)}（${describeTimeLeft(profile.expires)}）`);
+  if (profile.freeAccount) {
+    console.log('  免费 Apple ID（Personal Team）签名，描述文件有效期只有 7 天');
+    console.log('  过期后 App 打不开（数据还在沙盒里，不要删 App），连上 Mac 重新运行：npm run ios:device');
+    // Xcode 会沿用本机还没过期的描述文件，所以重装一次不一定从当天重新算 7 天
+    if (Date.now() - Date.parse(profile.created) > 86400000) {
+      console.log(`  注意：这次沿用了 ${formatLocalTime(profile.created)} 生成的描述文件，到期时间没有顺延，以上面的时间为准`);
+    }
+    console.log('  备考期间日常依赖之前，建议换付费账号（设计 §11.4，D2）');
+  } else {
+    console.log('  到期前连上 Mac 重新运行 npm run ios:device 即可续期');
+  }
   console.log(bar);
 }
 
 function printSummary(s) {
   step('摘要');
   const row = (label, value) => console.log(`  ${label}：${value}`);
-  row('IPA', `${rel(s.ipaPath)}（${formatBytes(s.verification.ipaBytes)}）`);
-  row('.app', `${formatBytes(s.verification.appBytes)}，${s.verification.appFiles} 个文件`);
+  if (s.ipaPath) row('IPA', `${rel(s.ipaPath)}（${formatBytes(s.verification.ipaBytes)}）`);
+  row('.app', `${s.ipaPath ? '' : `${rel(s.verification.appPath)}，`}${formatBytes(s.verification.appBytes)}，${s.verification.appFiles} 个文件`);
   row('Bundle ID', s.meta.bundleId);
   row('显示名', s.meta.displayName);
   row('版本', `${s.meta.version}（build ${s.meta.build}），buildId ${s.meta.buildId}`);
@@ -1011,10 +1083,9 @@ function printSummary(s) {
   row('签名', s.meta.signed ? `Automatic，${METHODS[s.meta.method].label}` : '未签名：只用于结构校验，不能直接装到 iPhone 上');
   if (s.verification.profile) {
     const p = s.verification.profile;
-    const left = Math.floor((Date.parse(p.expires) - Date.now()) / 86400000);
-    row('描述文件', `${p.name}，${formatLocalTime(p.expires)} 过期（还剩约 ${left} 天）${p.freeAccount ? '，免费账号' : ''}`);
+    row('描述文件', `${p.name}，${formatLocalTime(p.expires)} 过期（${describeTimeLeft(p.expires)}）${p.freeAccount ? '，免费账号' : ''}`);
   }
-  row('归档', rel(s.archivePath));
+  if (s.archivePath) row('归档', rel(s.archivePath));
   row('构建警告', `${s.warnings.length} 条${s.warnings.length ? `：\n    ${s.warnings.join('\n    ')}` : ''}`);
   row('校验', `${s.verification.checks.filter((c) => c.ok).length}/${s.verification.checks.length} 项通过`);
   if (s.install) {
@@ -1025,10 +1096,50 @@ function printSummary(s) {
   if (!s.meta.signed) {
     console.log('\n  要装到 iPhone：先在 Xcode → Settings → Accounts 登录 Apple ID 并生成 Apple Development 证书，再运行 npm run ios:device');
   }
-  if (s.verification.profile && s.verification.profile.freeAccount) printProfileBanner(s.verification.profile);
+  if (s.verification.profile && (s.install || s.verification.profile.freeAccount)) printProfileBanner(s.verification.profile);
 }
 
 // ---------- 主流程 ----------
+/** 出包信息：IPA 的核对值写进同名 .json，--install 时直接拿来核对刚构建的 .app */
+function packageMeta(ctx, project, stage) {
+  return {
+    format: 'nce-ios-package/1',
+    createdAt: new Date().toISOString(),
+    method: ctx.method,
+    signed: !ctx.unsigned,
+    team: ctx.team ? ctx.team.teamId : null,
+    bundleId: ctx.bundleId,
+    displayName: project.displayName,
+    version: ctx.version,
+    build: ctx.build,
+    minOS: project.minOS,
+    buildId: stage.buildId,
+    packSha1: stage.packSha1,
+    packBytes: stage.packBytes,
+  };
+}
+
+/** --install（开发签名）：以那台 iPhone 为目标构建 → 校验 .app → 安装并启动，不归档、不产出 IPA */
+async function buildAndInstall(ctx, project) {
+  step('构建（xcodebuild build，目标是这台 iPhone）');
+  const { appPath, warnings } = await buildForDevice(ctx);
+  const meta = packageMeta(ctx, project, readStageReport());
+
+  step('校验 .app');
+  const verification = verifyApp(appPath, { ...meta, deviceUdid: ctx.device.udid });
+  printChecks(verification);
+  if (!verification.ok) {
+    throw new PackageError(`构建出的 App 校验没通过（${verification.checks.filter((c) => !c.ok).length} 项失败），没有安装到 iPhone`, [
+      `App 在 ${rel(appPath)}，供排查；怀疑是增量构建的残留时，删掉 ${rel(DEVICE_DERIVED_DATA)}/ 再重新运行`,
+    ]);
+  }
+
+  step('安装到 iPhone（devicectl）');
+  const install = await installAndLaunch(ctx.device, appPath, ctx.bundleId, verification.appBytes);
+  printSummary({ meta, verification, warnings, team: ctx.team, install, device: ctx.device });
+  return install.launched || install.needsUser ? 0 : 1;
+}
+
 async function packageApp(options) {
   step('预检');
   const project = readProjectConfig();
@@ -1089,27 +1200,15 @@ async function packageApp(options) {
   runStage(ctx.nodePath);
   step('生成工程（npm run ios:gen）');
   runXcodegen();
+  // ad-hoc 的描述文件只有导出时才用得上，仍走归档 + 导出，再装导出的包
+  if (options.install && ctx.method === 'development') return buildAndInstall(ctx, project);
+
   step('归档（xcodebuild archive）');
   const archived = await archive(ctx);
   const stage = readStageReport();
   const warnings = [...archived.warnings];
 
-  const meta = {
-    format: 'nce-ios-package/1',
-    createdAt: new Date().toISOString(),
-    method: ctx.method,
-    signed: !ctx.unsigned,
-    team: ctx.team ? ctx.team.teamId : null,
-    bundleId: ctx.bundleId,
-    displayName: project.displayName,
-    version: ctx.version,
-    build: ctx.build,
-    minOS: project.minOS,
-    buildId: stage.buildId,
-    packSha1: stage.packSha1,
-    packBytes: stage.packBytes,
-    archive: rel(archived.archivePath),
-  };
+  const meta = { ...packageMeta(ctx, project, stage), archive: rel(archived.archivePath) };
   fs.mkdirSync(IPA_DIR, { recursive: true });
   const ipaPath = path.join(IPA_DIR, `${ipaBaseName(meta)}.ipa`);
   if (ctx.unsigned) {
