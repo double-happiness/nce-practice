@@ -148,7 +148,10 @@ final class AppSchemeHandler: NSObject, WKURLSchemeHandler {
     case unsatisfiable
   }
 
-  /// 解析单段 Range：bytes=a-b / bytes=a- / bytes=-n；多段或无法解析时按无 Range 处理（返回 200 全量，RFC 允许）
+  /// 解析单段 Range（RFC 7233）：bytes=a-b / bytes=a- / bytes=-n。
+  /// - 语法非法（不认识的单位、数字位置不是纯数字、缺数字、last < first）→ `.none`：忽略 Range，返回 200 全量（§2.1、§3.1）
+  /// - 多段 → `.none`（RFC 允许服务器忽略 Range）
+  /// - 语法合法但无法满足（first ≥ 文件长度、bytes=-0、空文件）→ `.unsatisfiable`：416
   static func parseRange(_ header: String?, fileSize: Int64) -> RangeResult {
     guard let header = header?.trimmingCharacters(in: .whitespaces),
       header.lowercased().hasPrefix("bytes="), !header.contains(",")
@@ -160,18 +163,24 @@ final class AppSchemeHandler: NSObject, WKURLSchemeHandler {
     let endText = parts[1].trimmingCharacters(in: .whitespaces)
     if startText.isEmpty {
       // 后缀范围：最后 n 字节
-      guard let suffix = Int64(endText), suffix > 0 else { return .unsatisfiable }
-      if fileSize == 0 { return .unsatisfiable }
+      guard let suffix = parseDigits(endText) else { return .none }
+      if suffix == 0 || fileSize == 0 { return .unsatisfiable }
       return .satisfiable(start: max(0, fileSize - suffix), end: fileSize - 1)
     }
-    guard let start = Int64(startText), start >= 0 else { return .none }
-    if start >= fileSize { return .unsatisfiable }
+    guard let start = parseDigits(startText) else { return .none }
     var end = fileSize - 1
     if !endText.isEmpty {
-      guard let parsedEnd = Int64(endText), parsedEnd >= start else { return .none }
+      guard let parsedEnd = parseDigits(endText), parsedEnd >= start else { return .none }
       end = min(parsedEnd, fileSize - 1)
     }
+    if start >= fileSize { return .unsatisfiable }
     return .satisfiable(start: start, end: end)
+  }
+
+  /// RFC 的 1*DIGIT：只认 ASCII 数字（Int64("+5") 这类写法不算）；超出 Int64 时取 Int64.max（语法仍合法）
+  static func parseDigits(_ text: String) -> Int64? {
+    guard !text.isEmpty, text.utf8.allSatisfy({ $0 >= 0x30 && $0 <= 0x39 }) else { return nil }
+    return Int64(text) ?? Int64.max
   }
 
   static func mimeType(forExtension rawExtension: String) -> String {

@@ -1,3 +1,4 @@
+import WebKit
 import XCTest
 
 @testable import NCE
@@ -23,6 +24,70 @@ final class SchemeHandlerTests: XCTestCase {
     XCTAssertEqual(AppSchemeHandler.parseRange("bytes=5-3", fileSize: size), .none)
     XCTAssertEqual(AppSchemeHandler.parseRange("items=0-1", fileSize: size), .none)
     XCTAssertEqual(AppSchemeHandler.parseRange("bytes=0-", fileSize: 0), .unsatisfiable)
+  }
+
+  /// RFC 7233：语法非法的 Range 忽略（200 全量），语法合法但越界的才 416
+  func testParseRangeSyntaxInvalidIsIgnored() {
+    let size: Int64 = 1000
+    for header in [
+      "bytes=-abc", "bytes=abc-", "bytes=1-abc", "bytes=-", "bytes=", "bytes=5",
+      "bytes=+5-10", "bytes=--5", "bytes=0x10-", "bytes=-+5", "bytes=1.5-2", "bytes=２-3",
+      "bytes=2000-abc",
+    ] {
+      XCTAssertEqual(AppSchemeHandler.parseRange(header, fileSize: size), .none, header)
+    }
+    // 语法合法：越界 → 416；很大的数按越界或取到文件末尾处理
+    XCTAssertEqual(AppSchemeHandler.parseRange("bytes=2000-", fileSize: size), .unsatisfiable)
+    XCTAssertEqual(AppSchemeHandler.parseRange("bytes=2000-3000", fileSize: size), .unsatisfiable)
+    XCTAssertEqual(
+      AppSchemeHandler.parseRange("bytes=99999999999999999999-", fileSize: size), .unsatisfiable)
+    XCTAssertEqual(
+      AppSchemeHandler.parseRange("bytes=0-99999999999999999999", fileSize: size),
+      .satisfiable(start: 0, end: 999))
+    XCTAssertEqual(
+      AppSchemeHandler.parseRange("bytes=-99999999999999999999", fileSize: size),
+      .satisfiable(start: 0, end: 999))
+    XCTAssertEqual(
+      AppSchemeHandler.parseRange("Bytes=007-008", fileSize: size), .satisfiable(start: 7, end: 8))
+  }
+
+  /// 端到端：经 AppSchemeHandler 发出的状态码、Content-Range 与响应体
+  func testRangeStatusEndToEnd() throws {
+    let root = FileManager.default.temporaryDirectory
+      .appendingPathComponent("nce-range-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let content = Data((0..<1000).map { UInt8($0 % 256) })
+    try content.write(to: root.appendingPathComponent("a.mp3"))
+    let handler = AppSchemeHandler(publicRoot: root, appRoot: nil)
+    let webView = WKWebView(frame: .zero)
+
+    func request(_ range: String?) -> FakeSchemeTask {
+      let task = FakeSchemeTask(path: "/a.mp3", headers: range.map { ["Range": $0] } ?? [:])
+      run(task, on: handler, webView: webView)
+      XCTAssertEqual(task.finishCount, 1, range ?? "无 Range")
+      XCTAssertTrue(task.failures.isEmpty, range ?? "无 Range")
+      return task
+    }
+
+    for range in [nil, "bytes=-abc", "bytes=abc-", "bytes=5-3"] {
+      let task = request(range)
+      XCTAssertEqual(task.status, 200, range ?? "无 Range")
+      XCTAssertNil(task.header("Content-Range"), range ?? "无 Range")
+      XCTAssertEqual(task.body, content, range ?? "无 Range")
+    }
+
+    let partial = request("bytes=10-19")
+    XCTAssertEqual(partial.status, 206)
+    XCTAssertEqual(partial.header("Content-Range"), "bytes 10-19/1000")
+    XCTAssertEqual(partial.body, content.subdata(in: 10..<20))
+
+    for range in ["bytes=1000-", "bytes=-0"] {
+      let task = request(range)
+      XCTAssertEqual(task.status, 416, range)
+      XCTAssertEqual(task.header("Content-Range"), "bytes */1000", range)
+      XCTAssertTrue(task.body.isEmpty, range)
+    }
   }
 
   func testResolveFileRejectsEscape() throws {
