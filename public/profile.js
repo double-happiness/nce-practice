@@ -12,6 +12,17 @@
     } : undefined).then(function (r) { return r.json(); });
   }
 
+  // 删除确认的提示。数据都移入回收目录（lib/profile.js 的 remove），但怎么找回两边不同：
+  // 网页版可以去 data/profiles/.trash/ 手工拷回；iPhone App（运行时注入 window.__NCE_APP__）里没有文件可翻，
+  // 回收站也不进快照，只能在 App 信息页把数据整体恢复到删除前的某份快照（设计 §5.4、§5.5），会连带其他档案一起回退
+  function removeConfirmText(name) {
+    if (window.__NCE_APP__) {
+      return '删除档案「' + name + '」？删除后要找回，只能在 App 信息页恢复删除前的快照' +
+        '（每天第一次打开 App 时自动做一份）；恢复会让所有档案一起回到快照时的状态。';
+    }
+    return '删除档案「' + name + '」？其学习数据将移入 data/profiles/.trash/，可手工找回。';
+  }
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -64,7 +75,7 @@
         del.title = '删除该档案（数据会移入回收目录）';
         del.onclick = function (e) {
           e.stopPropagation();
-          if (!confirm('删除档案「' + p.name + '」？其学习数据将移入 data/profiles/.trash/，可手工找回。')) return;
+          if (!confirm(removeConfirmText(p.name))) return;
           api('/api/profile/remove', { id: p.id }).then(function (r) {
             if (r.error) { alert(r.error); return; }
             location.reload();
