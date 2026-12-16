@@ -212,7 +212,18 @@ test('读：overlay 优先于 base；错误码与 message 格式同 Node', () =>
   assert.strictEqual(e.errno, -2);
   assert.strictEqual(e.syscall, 'open');
   assert.strictEqual(e.path, '/nce/data/nope.json');
-  expectCode(() => vfs.readFile('/nce/data'), 'EISDIR');
+  // 读目录：与 Node 原生 readFileSync(目录) 对拍（message 不带路径、没有 path 属性，errno/syscall 相同）
+  const dirErr = expectCode(() => vfs.readFile('/nce/data'), 'EISDIR');
+  let nodeDirErr = null;
+  try {
+    fs.readFileSync(os.tmpdir(), 'utf8');
+  } catch (err) {
+    nodeDirErr = err;
+  }
+  assert.ok(nodeDirErr, 'Node 读目录应抛错');
+  assert.strictEqual(dirErr.message, 'EISDIR: illegal operation on a directory, read');
+  for (const key of ['message', 'code', 'errno', 'syscall']) assert.strictEqual(dirErr[key], nodeDirErr[key], `EISDIR 的 ${key} 应与 Node 一致`);
+  assert.strictEqual('path' in dirErr, 'path' in nodeDirErr, 'EISDIR 是否带 path 应与 Node 一致');
   expectCode(() => vfs.readFile('/nce/data/meta.json/x'), 'ENOTDIR');
   assert.strictEqual(vfs.exists('/nce/data'), true);
   assert.strictEqual(vfs.exists('/nce/data/meta.json'), true);

@@ -11,7 +11,8 @@
 // - 启动安全阀（§5.3-7）：mountOverlay 成功之前、或 failOverlay 之后，任何写操作都抛错，
 //   防止「读不到用户数据 → 当成首次启动 → 写出默认 profiles.json 覆盖真实数据」。
 //
-// 错误对象和 Node 一致：带 code / errno / syscall / path，message 形如 "ENOENT: no such file or directory, open '<p>'"。
+// 错误对象和 Node 一致：带 code / errno / syscall / path，message 形如 "ENOENT: no such file or directory, open '<p>'"；
+// 例外同 Node：readFile 读到目录时是 "EISDIR: illegal operation on a directory, read"，不带 path。
 // App 专有错误码：E_PATH（路径越界或含非法字符）、E_OVERLAY_NOT_READY、E_OVERLAY_FAILED、E_OVERLAY_BAD、
 // E_STATE（调用顺序不对）、E_APP_UNSUPPORTED（lib 没用到、VFS 也没实现的语义）、E_NO_COMMIT。
 //
@@ -34,14 +35,17 @@
     ENOTEMPTY: 'directory not empty',
   };
 
+  // path 传 undefined 时 message 和属性里都不带路径：Node 对目录调 readFileSync 时 open 已成功、
+  // 在 read 阶段报 EISDIR，报错就是 "EISDIR: illegal operation on a directory, read"，没有 path
   function fsError(code, syscall, path, dest) {
-    let message = `${code}: ${DESCRIPTION[code]}, ${syscall} '${path}'`;
+    let message = `${code}: ${DESCRIPTION[code]}, ${syscall}`;
+    if (path !== undefined) message += ` '${path}'`;
     if (dest !== undefined) message += ` -> '${dest}'`;
     const error = new Error(message);
     error.errno = ERRNO[code];
     error.code = code;
     error.syscall = syscall;
-    error.path = path;
+    if (path !== undefined) error.path = path;
     if (dest !== undefined) error.dest = dest;
     return error;
   }
@@ -343,7 +347,7 @@
       const rel = toRel(p, 'open');
       if (overlay.files.has(rel)) return overlay.files.get(rel);
       if (base.files.has(rel)) return base.files.get(rel);
-      if (isDir(rel)) throw fsError('EISDIR', 'read', p);
+      if (isDir(rel)) throw fsError('EISDIR', 'read');
       throw fsError(missingCode(rel), 'open', p);
     }
 
