@@ -169,10 +169,12 @@
   };
 
   // ---------- 离线下载（设置卡「📥 离线下载」区）----------
-  // 原理：页面对目标 URL 发普通 fetch()（不带 Range），由 sw.js 负责写缓存：
-  //   /api/ 是 network-first，成功响应即缓存；/audio/nce/、/audio/pronunc/ 是 cache-first，未命中时整文件取回并缓存。
-  // 本模块不直接写缓存，也不写死缓存名（音频缓存名由 sw.js 管理，可能调整），
-  // 是否已下载一律用 caches.match(url) 跨全部缓存判断。
+  // 原理：页面只发请求，缓存由 sw.js 写，本模块不直接写缓存、也不写死缓存名：
+  // - 按册下载逐课调用 app.js 的 NCE.offlineLesson.download（与播放条「⬇ 离线下载本课」同一套逻辑）：
+  //   课程数据带 X-NCE-Offline: 1 请求，SW 另存到不随发版清空的离线缓存；MP3 不带 Range 整文件写进音频缓存。
+  //   是否已下载用 NCE.offlineLesson.isOffline 判断，课程 URL 清单只在 app.js 维护一份。
+  // - 真人发音：对 /audio/pronunc/*.mp3 发不带 Range 的 fetch()，SW 整文件写进音频缓存（与发版解耦），
+  //   是否已下载用 caches.match(url) 跨全部缓存判断。
   // 卡片挂在「学习计划」页的「⏰ 学习提醒」卡后面（该卡由 feat-plan.js 渲染），页面重绘后自动重新挂上；
   // 下载任务和进度保存在本模块里，不随重绘丢失。
   var OFF_CONCURRENCY = 3; // 同时下载的文件数
@@ -181,8 +183,11 @@
   var OFF_CACHE_WAIT_MS = 4000; // fetch 完成后，等 SW 把响应写进缓存的最长时间
   // 各册原声 MP3 合计体积（public/audio/nce 实测，2026-12），只用于展示；未列出的册显示「体积未知」
   var BOOK_AUDIO_MB = { 1: 91.6, 2: 150.9, 3: 167.9, 4: 141.1 };
-  // 打开任意一课都会请求的共享接口（app.js 的 init / loadLessons / openLesson），下载时顺带刷新一份
-  var OFF_SHARED_API = ['/api/meta', '/api/stats/lesson', '/api/vocab/stars'];
+  // 不属于某一课、但只靠缓存启动时要用的接口（app.js init 与本卡的册列表都读 /api/meta）。
+  // 每课的课程数据和生词星标、各课正确率由 NCE.offlineLesson.download 负责，这里不重复。
+  var OFF_SHARED_API = ['/api/meta'];
+  // 与 sw.js 的 OFFLINE_HEADER 一致：带这个头的 /api/ 请求另存到不随发版清空的离线缓存
+  var OFF_DATA_HEADER = 'X-NCE-Offline';
   var PRONUNC_INDEX_URL = '/audio/pronunc-index.json';
   var PRONUNC_AUDIO_MB = 18.1; // public/audio/pronunc 实测合计（2026-12），只用于展示
 
@@ -282,6 +287,10 @@
     return '';
   }
 
+  function rowProblem(row) {
+    return offSupportProblem() || (row && row.kind === 'book' ? offlineLessonProblem() : '');
+  }
+
   // 跨全部缓存查找；查找出错按未命中处理（只影响统计，不影响下载）
   function cachedResponse(url) {
     if (!('caches' in window)) return Promise.resolve(undefined);
@@ -351,7 +360,8 @@
   }
 
   // 确保 url 已在缓存里，返回一个可读的 Response（缓存命中的，或刚取回的副本）。
-  // opts.fresh：即使已缓存也重新取一次（用于目录、共享接口这类会变的数据）；opts.audio：校验是真音频。
+  // opts.fresh：即使已缓存也重新取一次（用于目录、共享接口这类会变的数据）；opts.audio：校验是真音频；
+  // opts.keep：带离线下载请求头，让 SW 另存到不随发版清空的缓存（只对 /api/ 有效）。
   function fetchIntoCache(url, signal, opts) {
     opts = opts || {};
     var lookup = opts.fresh ? Promise.resolve(undefined) : cachedResponse(url);
@@ -359,7 +369,12 @@
       .then(function (hit) {
         if (hit) return hit;
         if (signal && signal.aborted) throw abortError();
-        return fetch(url, { signal: signal, credentials: 'same-origin' }).then(function (resp) {
+        var init = { signal: signal, credentials: 'same-origin' };
+        if (opts.keep) {
+          init.headers = {};
+          init.headers[OFF_DATA_HEADER] = '1';
+        }
+        return fetch(url, init).then(function (resp) {
           if (!resp.ok) return responseError(resp, url).then(function (err) { throw err; });
           var copy = resp.clone();
           return resp
@@ -409,39 +424,29 @@
     }).then(function () { return flags; });
   }
 
-  // ---- 按册：一课 = 课程详情 + 课文原文 + 原声 LRC + 原声 MP3（与 app.js openLesson 请求的接口一致）----
-  function lessonUrls(book, lesson) {
-    var tail = '/' + book + '/' + lesson;
-    return { lesson: '/api/lesson' + tail, text: '/api/lesson-text' + tail, official: '/api/official' + tail };
+  // ---- 按册：逐课复用 app.js 的 NCE.offlineLesson（课程 URL 清单、下载与「已离线」判断都在那边）----
+  function offlineLessonApi() {
+    var api = window.NCE && window.NCE.offlineLesson;
+    return api && typeof api.download === 'function' && typeof api.isOffline === 'function' ? api : null;
   }
 
-  function isLessonCached(book, lesson) {
-    var u = lessonUrls(book, lesson);
-    return Promise.all([cachedResponse(u.lesson), cachedResponse(u.text), cachedResponse(u.official)]).then(function (hits) {
-      if (!hits[0] || !hits[1] || !hits[2]) return false;
-      // MP3 路径以原声接口返回的 audio 为准，不按命名规则拼
-      return hits[2].json().then(
-        function (official) {
-          if (!official || !official.audio) return true; // 该课没有原声，课程数据齐了就算下载完
-          return cachedResponse(official.audio).then(function (hit) { return !!hit; });
-        },
+  function offlineLessonProblem() {
+    return offlineLessonApi() ? '' : '离线下载模块未加载（页面脚本版本不一致），请刷新页面后再试';
+  }
+
+  // isOffline 需要本课 MP3 路径：从已缓存的原声接口响应里读（离线也能读），不按命名规则拼
+  function isBookLessonOffline(book, lesson) {
+    var api = offlineLessonApi();
+    var urls = typeof api.dataUrls === 'function' ? api.dataUrls(book, lesson) : [];
+    var officialUrl = urls.filter(function (u) { return u.indexOf('/api/official/') === 0; })[0];
+    if (!officialUrl) return api.isOffline(book, lesson, null);
+    return cachedResponse(officialUrl).then(function (hit) {
+      if (!hit) return false; // 原声接口都没缓存，课程数据肯定不全
+      return hit.json().then(
+        function (official) { return api.isOffline(book, lesson, (official && official.audio) || null); },
         function () { return false; }
       );
     });
-  }
-
-  function lessonUnit(book, lesson) {
-    var u = lessonUrls(book, lesson);
-    return function (signal) {
-      return fetchIntoCache(u.lesson, signal)
-        .then(function () { return fetchIntoCache(u.text, signal); })
-        .then(function () { return fetchIntoCache(u.official, signal); })
-        .then(function (resp) { return resp.json(); })
-        .then(function (official) {
-          if (!official || !official.audio) return undefined;
-          return fetchIntoCache(official.audio, signal, { audio: true });
-        });
-    };
   }
 
   function listBookLessons(book) {
@@ -452,7 +457,7 @@
 
   function checkBook(row) {
     return listBookLessons(row.book).then(function (lessons) {
-      return cachedFlags(lessons, function (n) { return isLessonCached(row.book, n); }).then(function (flags) {
+      return cachedFlags(lessons, function (n) { return isBookLessonOffline(row.book, n); }).then(function (flags) {
         row.total = lessons.length;
         row.cached = flags.filter(Boolean).length;
       });
@@ -460,30 +465,30 @@
   }
 
   function prepareBook(row, job) {
+    var api = offlineLessonApi();
     var signal = job.controller.signal;
     var book = row.book;
-    // 本册目录每次都取最新（与 app.js loadLessons 请求的 URL 完全一致，SW 按 URL 缓存）
-    return fetchIntoCache('/api/lessons?book=' + book, signal, { fresh: true })
-      .then(function (resp) { return resp.json(); })
-      .then(function (data) {
-        var lessons = ((data && data.lessons) || []).map(function (l) { return l.lesson; });
-        // 共享接口失败只记录，不影响课程本身的下载
-        var shared = eachLimit(OFF_SHARED_API, OFF_CONCURRENCY, function (url) {
-          return fetchIntoCache(url, signal, { fresh: true }).then(null, function (err) {
-            if (!isAbortError(err)) job.failures.push({ label: '共享数据', url: url, reason: err.message });
-          });
-        });
-        return shared
-          .then(function () {
-            return cachedFlags(lessons, function (n) { return isLessonCached(book, n); });
-          })
-          .then(function (flags) {
-            var units = [];
-            lessons.forEach(function (n, i) {
-              if (!flags[i]) units.push({ label: '第 ' + book + ' 册第 ' + n + ' 课', run: lessonUnit(book, n) });
+    // 共享接口失败只记录，不影响课程本身的下载
+    var shared = eachLimit(OFF_SHARED_API, OFF_CONCURRENCY, function (url) {
+      return fetchIntoCache(url, signal, { fresh: true, keep: true }).then(null, function (err) {
+        if (!isAbortError(err)) job.failures.push({ label: '共享数据', url: url, reason: err.message });
+      });
+    });
+    return Promise.all([listBookLessons(book), shared])
+      .then(function (results) {
+        var lessons = results[0];
+        return cachedFlags(lessons, function (n) { return isBookLessonOffline(book, n); }).then(function (flags) {
+          var units = [];
+          lessons.forEach(function (n, i) {
+            if (flags[i]) return;
+            units.push({
+              label: '第 ' + book + ' 册第 ' + n + ' 课',
+              // download 不支持中断：取消后不再领取新课，进行中的课下完即停
+              run: function () { return api.download(book, n); },
             });
-            return { total: lessons.length, done: lessons.length - units.length, units: units };
           });
+          return { total: lessons.length, done: lessons.length - units.length, units: units };
+        });
       });
   }
 
@@ -591,6 +596,11 @@
 
   function checkRow(row) {
     if (row.job || !('caches' in window)) return Promise.resolve();
+    if (row.kind === 'book' && offlineLessonProblem()) {
+      row.error = offlineLessonProblem();
+      renderRow(row);
+      return Promise.resolve();
+    }
     row.checking = true;
     renderRow(row);
     var check = row.kind === 'book' ? checkBook(row) : checkPronunc(row);
@@ -629,7 +639,7 @@
   // ---- 下载任务 ----
   function startJob(row) {
     if (!row || row.job || off.activeJob) return;
-    var problem = offSupportProblem();
+    var problem = rowProblem(row);
     if (problem) {
       offToast(problem, 'warn');
       renderAll();
@@ -1025,10 +1035,10 @@
     var pct = total > 0 && done != null ? Math.min(100, Math.round((done / total) * 100)) : 0;
 
     var msg = { text: '', cls: '' };
-    var problem = offSupportProblem();
+    var problem = rowProblem(row);
     if (job) {
       msg.text = job.cancelled
-        ? '正在停止…'
+        ? '正在停止…' + (row.kind === 'book' ? '（进行中的课下完就停，最多 ' + OFF_CONCURRENCY + ' 课）' : '')
         : '下载中（同时最多 ' + OFF_CONCURRENCY + ' 个文件）。可以先去别的页面学习，但不要关闭或刷新本页' +
           (job.failures.length ? '；已有 ' + job.failures.length + ' 项失败，结束后可重试' : '');
       msg.cls = job.failures.length ? 'warn' : '';
