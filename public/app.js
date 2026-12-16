@@ -671,6 +671,11 @@ function speakSequence(list) {
   stopAllSpeakAudio();
   if (!window.speechSynthesis) return;
   try { speechSynthesis.resume(); } catch (e) {}
+  // 离线又没有本地英文声音：和 speakWithTts 一样不交给浏览器（必然失败），只给一次安装语音的说明
+  if (ttsOfflineNoLocalVoice()) {
+    toastSpeakFail();
+    return;
+  }
   list.map(enOnly).filter(Boolean).forEach((t) => {
     speechSynthesis.speak(makeUtterance(t, 0.95));
   });
@@ -683,6 +688,11 @@ function speakLines(lines, onEnd) {
   }
   stopAllSpeakAudio();
   try { speechSynthesis.resume(); } catch (e) {}
+  if (ttsOfflineNoLocalVoice()) {
+    toastSpeakFail();
+    if (onEnd) onEnd();
+    return;
+  }
   const items = (lines || []).map(enOnly).filter(Boolean);
   if (!items.length) { if (onEnd) onEnd(); return; }
   let i = 0;
