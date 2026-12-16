@@ -1873,7 +1873,8 @@ function filterToc() {
 // 加载指定册的课程目录到左侧边栏（同时拉每课练习正确率，做目录角标）
 async function loadLessons(book) {
   const [data, statsRes] = await Promise.all([
-    api('/api/lessons?book=' + book).catch(() => ({ lessons: [] })),
+    // 请求失败（离线且目录没缓存 / 服务连不上）要和「真没有课」区分开，别显示成「暂未收录」
+    api('/api/lessons?book=' + book).catch(() => ({ lessons: [], failed: true })),
     api('/api/stats/lesson').catch(() => ({ lessons: [] })),
   ]);
   state.lessonStats = {};
@@ -1890,7 +1891,9 @@ async function loadLessons(book) {
   updateTocProgress();
 
   if (!data.lessons.length) {
-    box.innerHTML = '<p class="hint">该册课程内容暂未收录，敬请期待。</p>';
+    box.innerHTML = data.failed
+      ? `<p class="hint">本册目录加载失败：${navigator.onLine ? '无法连接本机服务（npm start 是否在运行？）' : '当前离线，且本册目录还没有缓存'}。联网时打开过的课，断网后也能打开。</p>`
+      : '<p class="hint">该册课程内容暂未收录，敬请期待。</p>';
     return;
   }
   const viewed = loadViewedLessons();
@@ -1919,8 +1922,22 @@ async function loadLessons(book) {
   // 书签行为：目录就绪后自动翻到上次学习的课
   const last = loadLastLesson();
   if (last && last.book === book && data.lessons.some((x) => x.lesson === last.lesson)) {
-    openLesson(book, last.lesson);
+    autoOpenLastLesson(book, last.lesson);
   }
+}
+
+// 自动翻到上次学的课。断网且这课没缓存时不打开：用户什么都没点，不该一启动就弹「当前离线」
+async function autoOpenLastLesson(book, lesson) {
+  if (!navigator.onLine && window.caches) {
+    let hit = null;
+    try {
+      hit = await caches.match(`/api/lesson/${book}/${lesson}`);
+    } catch (e) {
+      console.warn('[learn] 查询课程缓存失败', e);
+    }
+    if (!hit) return;
+  }
+  openLesson(book, lesson);
 }
 
 // 「已掌握」按钮的文案/样式跟随当前课的打标状态
