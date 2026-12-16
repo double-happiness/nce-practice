@@ -183,9 +183,11 @@
   var BOOK_AUDIO_MB = { 1: 91.6, 2: 150.9, 3: 167.9, 4: 141.1 };
   // 打开任意一课都会请求的共享接口（app.js 的 init / loadLessons / openLesson），下载时顺带刷新一份
   var OFF_SHARED_API = ['/api/meta', '/api/stats/lesson', '/api/vocab/stars'];
+  var PRONUNC_INDEX_URL = '/audio/pronunc-index.json';
+  var PRONUNC_AUDIO_MB = 18.1; // public/audio/pronunc 实测合计（2026-12），只用于展示
 
   var off = {
-    rows: {}, // key（'b1'、'b2'…）→ 行状态
+    rows: {}, // key（'b1'…、'pronunc'）→ 行状态
     booksLoaded: false,
     listError: '',
     activeJob: null, // 同一时间只跑一个下载任务，避免超过并发上限
@@ -215,7 +217,7 @@
 
   var OFF_CARD_HTML =
     '<h3>📥 离线下载</h3>' +
-    '<div class="pln-note">联网时把各册原声 MP3、课文和单词语法等课程数据提前存进<b>本浏览器</b>。' +
+    '<div class="pln-note">联网时把各册原声 MP3、课文和单词语法等课程数据、真人单词发音提前存进<b>本浏览器</b>。' +
     '之后断网，甚至本机服务没开（只要浏览器还能打开本站的离线页面），也能打开已下载的课、播放原声。' +
     '内容只存在当前浏览器里：换浏览器、清除站点数据后需要重新下载。</div>' +
     '<div class="pwa-off-net" id="pwa-off-net"></div>' +
@@ -465,6 +467,54 @@
       });
   }
 
+  // ---- 真人单词发音整包：文件清单来自 pronunc-index.json（SW 预缓存，离线也能读）----
+  function listPronuncFiles() {
+    return fetchJson(PRONUNC_INDEX_URL).then(function (index) {
+      var seen = {};
+      var files = [];
+      Object.keys(index || {}).forEach(function (word) {
+        if (word === '_meta') return;
+        var file = index[word] && index[word].file;
+        if (typeof file !== 'string' || file.indexOf('/audio/pronunc/') !== 0 || seen[file]) return;
+        seen[file] = true; // 个别词共用同一个文件
+        files.push(file);
+      });
+      return files;
+    });
+  }
+
+  function pronuncTitle(count) {
+    return '真人单词发音（' + (count ? count + ' 个，' : '') + '约 ' + PRONUNC_AUDIO_MB + 'MB）';
+  }
+
+  function checkPronunc(row) {
+    return listPronuncFiles().then(function (files) {
+      return cachedFlags(files, cachedResponse).then(function (flags) {
+        row.total = files.length;
+        row.title = pronuncTitle(files.length);
+        row.cached = flags.filter(Boolean).length;
+      });
+    });
+  }
+
+  function preparePronunc(row) {
+    return listPronuncFiles().then(function (files) {
+      row.total = files.length;
+      row.title = pronuncTitle(files.length);
+      return cachedFlags(files, cachedResponse).then(function (flags) {
+        var units = [];
+        files.forEach(function (file, i) {
+          if (flags[i]) return;
+          units.push({
+            label: file.split('/').pop(),
+            run: function (signal) { return fetchIntoCache(file, signal, { audio: true }); },
+          });
+        });
+        return { total: files.length, done: files.length - units.length, units: units };
+      });
+    });
+  }
+
   // ---- 行（册）列表与统计 ----
   function ensureRow(key, props) {
     var row = off.rows[key];
@@ -513,6 +563,9 @@
         )
       );
     }
+    if (!off.rows.pronunc) {
+      ensureRow('pronunc', { kind: 'pronunc', sort: 1000, title: pronuncTitle(0), unit: '个', sizeMB: PRONUNC_AUDIO_MB });
+    }
     return Promise.all(tasks);
   }
 
@@ -520,7 +573,7 @@
     if (row.job || !('caches' in window)) return Promise.resolve();
     row.checking = true;
     renderRow(row);
-    var check = checkBook(row);
+    var check = row.kind === 'book' ? checkBook(row) : checkPronunc(row);
     return check
       .then(
         function () { row.error = ''; },
@@ -582,7 +635,7 @@
     row.error = '';
     off.activeJob = job;
     renderAll();
-    var prepare = prepareBook(row, job);
+    var prepare = row.kind === 'book' ? prepareBook(row, job) : preparePronunc(row, job);
     prepare
       .then(function (plan) {
         job.total = plan.total;
