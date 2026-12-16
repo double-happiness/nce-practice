@@ -2016,11 +2016,97 @@ function fmtAudioTime(sec) {
   return m + ':' + String(s).padStart(2, '0');
 }
 
-function toastOfficialAudioFail() {
-  toast(
-    '原声无法播放。请确认已执行 git lfs pull，并硬刷新页面（Cmd+Shift+R）以清除旧音频缓存。',
-    'warn'
-  );
+// 原声 MP3 失败后的诊断结果：
+//   offline     当前离线，且本课原声没缓存 / 没下载
+//   unreachable 联网但连不上本机服务（npm start 停了），或 Service Worker 报网络失败
+//   not-audio   拿到了响应但不是音频（多为未执行 git lfs pull 的指针文件）
+//   missing     文件不存在（404）
+//   retry       文件本身可用：多为一次性加载错误，可换 URL 重试一次
+const OFFICIAL_FAIL_SHORT = {
+  offline: '当前离线，本课原声尚未下载',
+  unreachable: '无法连接本机服务',
+  'not-audio': '原声文件不是有效音频（可能未执行 git lfs pull）',
+  missing: '原声文件不存在',
+  retry: '原声加载失败',
+};
+const OFFICIAL_FAIL_TOAST = {
+  offline: '当前离线，本课原声尚未缓存。联网时打开或播放过的课，断网后也能播放。',
+  unreachable: '无法连接本机服务，原声加载失败。请确认 npm start 仍在运行；已离线下载的课不受影响。',
+  'not-audio': '原声文件不是有效音频（多为 Git LFS 指针）。请执行 git lfs pull，再硬刷新页面（Cmd+Shift+R）。',
+  missing: '原声文件不存在（404）。请确认 public/audio/nce/ 下有本课 MP3，或运行 npm run import:official。',
+  retry: '原声播放失败，请稍后重试。',
+};
+const LFS_POINTER_PREFIX = 'version https://git-lfs';
+const OFFICIAL_PROBE_TIMEOUT_MS = 4000;
+
+// Chrome 在同一页面里按 URL 共享媒体数据：页面被 Service Worker 接管前（首次安装、旧版 SW 直通网络）
+// 已从网络预加载过的 MP3，之后再经 SW 取区间会因数据来源混用报 PIPELINE_ERROR_READ，load() 也救不回来。
+// 诊断确认文件本身可用时，给原声 URL 加一个查询串换个缓存键重试（SW 按路径缓存，不受查询串影响）。
+let officialAudioBust = '';
+function officialAudioSrc(path) {
+  if (!officialAudioBust || !path) return path;
+  return path + (path.indexOf('?') >= 0 ? '&' : '?') + officialAudioBust;
+}
+function bustOfficialAudioUrl() {
+  officialAudioBust = 'r=' + Date.now().toString(36);
+}
+
+function officialAudioPath(src) {
+  try { return new URL(src, location.href).pathname; } catch (e) { return src; }
+}
+
+// 读响应开头几个字节判断是否 LFS 指针；读完即取消，不把整个 MP3 读进内存
+async function responseLooksLikeLfsPointer(r) {
+  if (!r.body || !r.body.getReader) return false;
+  const reader = r.body.getReader();
+  try {
+    const first = await reader.read();
+    const bytes = first && first.value ? first.value.slice(0, LFS_POINTER_PREFIX.length) : new Uint8Array(0);
+    return new TextDecoder().decode(bytes) === LFS_POINTER_PREFIX;
+  } finally {
+    reader.cancel().catch(() => {});
+  }
+}
+
+// 原声加载失败后探测一次原因（结果见 OFFICIAL_FAIL_SHORT 的键）
+async function diagnoseOfficialAudio(src) {
+  const path = officialAudioPath(src);
+  try {
+    if (window.caches && (await caches.match(path))) return 'retry'; // 已缓存却失败：一次性错误
+  } catch (e) {
+    console.warn('[official] 查询音频缓存失败', e);
+  }
+  if (!navigator.onLine) return 'offline';
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), OFFICIAL_PROBE_TIMEOUT_MS) : null;
+  try {
+    const r = await fetch(path, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+    const swErr = r.headers.get('X-NCE-Audio-Error');
+    if (swErr === 'network') return 'unreachable';
+    if (swErr === 'not-audio') return 'not-audio';
+    if (r.status === 404) return 'missing';
+    if (!r.ok) return 'unreachable';
+    const type = (r.headers.get('content-type') || '').toLowerCase();
+    if (type && type.indexOf('audio/') !== 0 && type.indexOf('application/octet-stream') !== 0) {
+      if (r.body) r.body.cancel().catch(() => {});
+      return 'not-audio';
+    }
+    return (await responseLooksLikeLfsPointer(r)) ? 'not-audio' : 'retry';
+  } catch (e) {
+    return navigator.onLine ? 'unreachable' : 'offline';
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+// 同一原因 4 秒内只提示一次（play().catch 与 audio.onerror 常常同时触发）
+let lastOfficialFailToast = { reason: '', ts: 0 };
+function toastOfficialAudioFail(reason) {
+  const key = OFFICIAL_FAIL_TOAST[reason] ? reason : 'retry';
+  const now = Date.now();
+  if (lastOfficialFailToast.reason === key && now - lastOfficialFailToast.ts < 4000) return;
+  lastOfficialFailToast = { reason: key, ts: now };
+  toast(OFFICIAL_FAIL_TOAST[key], 'warn');
 }
 
 function renderOfficialPassage(p) {
@@ -2032,7 +2118,7 @@ function renderOfficialPassage(p) {
     `<div class="official-player">` +
     `<button type="button" class="btn primary small" id="officialPlayBtn">▶ 播放原声</button>` +
     `<span class="official-time" id="officialTime">0:00</span>` +
-    `<audio id="officialAudio" src="${escapeAttr(p.audio)}" preload="metadata"></audio>` +
+    `<audio id="officialAudio" src="${escapeAttr(officialAudioSrc(p.audio))}" preload="metadata"></audio>` +
     `</div>` +
     `<div class="passage official-passage">${lines || escapeHtml(p.en || '')}</div>`
   );
@@ -2058,6 +2144,51 @@ function bindOfficialPassage(view) {
     if (timeEl) timeEl.textContent = fmtAudioTime(t);
   }
 
+  // 只有用户点了播放 / 点了句子才提示失败：打开课时 preload 失败（如首页自动打开上次课、断网）不打扰
+  let userWantsPlay = false;
+  let failHandled = false; // play().catch 与 onerror 会对同一次失败各触发一次，只处理一次
+  let bustRetried = false;
+  const audioPath = state.currentOfficialPassage && state.currentOfficialPassage.audio
+    ? state.currentOfficialPassage.audio
+    : officialAudioPath(audio.getAttribute('src'));
+
+  function startPlay(seekTo) {
+    userWantsPlay = true;
+    failHandled = false;
+    // 之前加载失败过（离线时预加载、服务曾经停了）：重新加载，否则 play() 会立刻失败
+    if (audio.error) audio.src = officialAudioSrc(audioPath);
+    if (seekTo != null) audio.currentTime = seekTo;
+    audio.play().then(function () {
+      playBtn.textContent = '⏸ 暂停';
+    }).catch(function (e) {
+      if (e && e.name === 'AbortError') return; // 被暂停 / 切课打断，不是失败
+      if (e && e.name === 'NotAllowedError') {
+        playBtn.textContent = '▶ 播放原声';
+        toast('浏览器阻止了播放，请再点一次「▶ 播放原声」', 'warn');
+        return;
+      }
+      handleFail();
+    });
+  }
+
+  function handleFail() {
+    playBtn.textContent = '▶ 播放原声';
+    if (failHandled || !userWantsPlay) return;
+    failHandled = true;
+    const resumeAt = audio.currentTime || 0;
+    diagnoseOfficialAudio(audioPath).then(function (reason) {
+      if (!audio.isConnected) return; // 已切课 / 切子页，播放器已不在页面上
+      if (reason === 'retry' && !bustRetried) {
+        bustRetried = true;
+        bustOfficialAudioUrl();
+        audio.src = officialAudioSrc(audioPath);
+        startPlay(resumeAt);
+        return;
+      }
+      toastOfficialAudioFail(reason);
+    });
+  }
+
   playBtn.onclick = function () {
     stopAllSpeakAudio();
     if (!audio.paused && !audio.ended) {
@@ -2065,19 +2196,10 @@ function bindOfficialPassage(view) {
       playBtn.textContent = '▶ 播放原声';
       return;
     }
-    if (audio.ended) audio.currentTime = 0;
-    audio.play().then(function () {
-      playBtn.textContent = '⏸ 暂停';
-    }).catch(function () {
-      playBtn.textContent = '▶ 播放原声';
-      toastOfficialAudioFail();
-    });
+    startPlay(audio.ended ? 0 : null);
   };
 
-  audio.onerror = function () {
-    playBtn.textContent = '▶ 播放原声';
-    toastOfficialAudioFail();
-  };
+  audio.onerror = handleFail;
 
   audio.ontimeupdate = syncHighlight;
   audio.onended = function () {
@@ -2098,8 +2220,7 @@ function bindOfficialPassage(view) {
     }
     el.onclick = function () {
       stopAllSpeakAudio();
-      audio.currentTime = Number(el.dataset.t) || 0;
-      audio.play().catch(function () {});
+      startPlay(Number(el.dataset.t) || 0);
       playBtn.textContent = '⏸ 暂停';
       lines.forEach((x) => x.classList.remove('active'));
       el.classList.add('active');
