@@ -6,6 +6,7 @@
 //   语音不出本机；本机只有 command（短句）精度，长段口语可能识别不全，转写框和流利度卡标「仅供参考」。
 // - 否则走 Chrome 云端识别：需联网，语音由浏览器发往 Google 语音识别服务。
 // - 本机识别失败（语言包实际不可用）时：在线退回云端并提示，离线只录音。
+// - iPhone 独立 App（window.__NCE_APP__）：识别始终由原生在本机完成，没有云端可退；出错只影响本题，下一题重新尝试。
 // 不支持 / 离线且无本机包 / 被拒绝时降级为只录音。转写与指标随自评一起提交。
 // 自评提交可离线排队：服务连不上时由 NCE.outbox 暂存到本机、恢复后自动补传（服务端按 clientId 去重），
 // 结果页先显示本地预览 Band 并标「未同步」；录音不进队列（仍只在内存）。
@@ -27,6 +28,7 @@
   // ---- 实时转写与流利度统计的口径 ----
   // 与情景对话一致用 en-US：Chrome 对 en-GB 的识别支持较差（口音不影响，只是识别模型）
   const ASR_LANG = 'en-US';
+  const IN_APP = !!window.__NCE_APP__; // iPhone 独立 App：识别始终在本机，文案不提云端和下载
   const LONG_PAUSE_MS = 3000; // 相邻两次识别结果的间隔超过 3 秒算一次长停顿
   const MAX_TRANSCRIPT = 6000; // 与后端 lib/ielts.js 的 MAX_TRANSCRIPT 一致
   // 与后端指标白名单的上限一致；极端值（如只说了 1 秒）夹到上限，避免整份自评提交被 400
@@ -217,7 +219,7 @@
   // 点了会很快完成）；本机识别报过不可用时允许重新下载
   function installBtnHtml(lock) {
     const L = localAsr();
-    if (!L) return '';
+    if (!L || IN_APP) return '';
     const s = L.status(ASR_LANG);
     if (s === 'downloading') return ' <button type="button" class="btn small ies-asr-install" disabled>⏳ 正在下载离线识别包…</button>';
     if (!isOnline() || !(s === 'downloadable' || (asr.localFailed && s === 'available'))) return '';
@@ -393,8 +395,20 @@
     }
     return '当前离线：Chrome 的语音识别需要联网，作答只录音、不转写。';
   }
+  // App 里能不能开转写：与联网无关，不存在云端这条路，local 恒为 true
+  function appAsrAvailability() {
+    const L = localAsr();
+    const no = (code, msg) => ({ ok: false, code, local: true, msg });
+    if (!recCtor() || !L) return no('unsupported', '本机语音识别没有启动，作答只录音、不转写；重新打开 App 后再试。');
+    if (!asrEnabled()) return no('off', '实时转写默认关闭，作答只录音。勾选「实时转写」可开启：识别在本机完成，语音不上传。录音文件本身仍只留在本页内存。');
+    if (L.status(ASR_LANG) === 'unavailable') {
+      return no('unavailable', '这台 iPhone 现在不能离线识别英语，作答只录音、不转写。可以到「设置 → 通用 → 键盘」打开「启用听写」，等系统准备好英语识别后再试。');
+    }
+    return { ok: true, code: 'ok', local: true, msg: '' };
+  }
   // 现在能不能开转写；不能时给出降级原因（只录音）。local 表示这一轮会用本机识别
   function asrAvailability() {
+    if (IN_APP) return appAsrAvailability();
     if (!recCtor()) return { ok: false, code: 'unsupported', local: false, msg: '当前浏览器不支持语音识别（Web Speech API），作答只录音、不转写；Chrome 或 Edge 可用。' };
     const local = localUsable();
     if (!asrEnabled()) {
@@ -408,7 +422,15 @@
     if (!local && !isOnline()) return { ok: false, code: 'offline', local, msg: offlineMsg() };
     return { ok: true, code: 'ok', local, msg: '' };
   }
+  function appAsrErrorMsg(code) {
+    if (code === 'not-allowed' || code === 'service-not-allowed') return '没有麦克风或语音识别权限，本题只录音、不转写。';
+    if (code === 'audio-capture') return '语音识别暂时用不了麦克风（可能被占用），本题只录音、不转写。';
+    if (code === 'restart-loop') return '语音识别反复中断，本题后面只录音、不转写。';
+    if (code === 'init-failed' || code === 'start-failed') return '语音识别启动失败，本题只录音、不转写。';
+    return '本机语音识别暂时不可用，本题只录音、不转写。';
+  }
   function asrErrorMsg(code) {
+    if (IN_APP) return appAsrErrorMsg(code);
     if (code === 'not-allowed' || code === 'service-not-allowed') {
       return '语音识别被拒绝（麦克风权限或浏览器的识别服务不可用），只录音不转写；在地址栏允许麦克风后刷新可重试。';
     }
@@ -465,10 +487,11 @@
     asrDetach(r); // 先解绑：abort 之后异步到达的 error / end 事件不会再触发重启
     try { r.abort(); } catch (e) { /* 已停止的实例 abort 会抛，忽略 */ }
   }
-  // 记下降级原因；sticky（权限 / 服务被拒）本页不再尝试，其余只到本轮结束
+  // 记下降级原因；sticky（权限 / 服务被拒）本页不再尝试，其余只到本轮结束。
+  // App 里没有云端可退，出错多半是暂时的（识别器忙、麦克风被占用）：只停本题，下一题重新尝试
   function asrBlock(step, code, sticky) {
     const msg = asrErrorMsg(code);
-    asr.blocked = { code, msg, sticky: !!sticky };
+    if (!IN_APP) asr.blocked = { code, msg, sticky: !!sticky };
     if (step && step.asr) {
       step.asr.fatal = code;
       step.asr.error = msg;
@@ -488,6 +511,7 @@
     const avail = asrAvailability();
     if (!avail.ok) {
       step.asr.error = avail.msg;
+      if (avail.code === 'unavailable') localAsr().refresh(ASR_LANG); // 重新查一次，恢复后下一题就能转写
       if (avail.code !== 'off' && avail.code !== 'unsupported' && !asr.warned) {
         asr.warned = true;
         NCE.toast(avail.msg, 'warn');
@@ -521,6 +545,7 @@
       paintTranscript(step);
       return;
     }
+    if (IN_APP) local = true; // polyfill 一律本机识别，与 processLocally 有没有设上无关
     if (avail.local && !local && !isOnline()) {
       // 设不上 processLocally，离线又走不了云端：本页不再尝试本机识别，本题只录音
       asr.localFailed = true;
@@ -588,6 +613,13 @@
     // 本机识别报「语言包不可用」（实测 language-not-supported，MDN 写 service-not-allowed）：之后不会再有 end 事件，
     // 这里自己收尾；本页不再用本机，在线就退回云端继续本题，离线只录音
     const L = localAsr();
+    if (IN_APP) {
+      if (L && L.isLocalUnavailableError(code)) L.refresh(ASR_LANG);
+      asrBlock(step, code, false);
+      asrStop();
+      paintTranscript(step);
+      return;
+    }
     if (asr.local && L && L.isLocalUnavailableError(code)) {
       asr.localFailed = true;
       asrStop();

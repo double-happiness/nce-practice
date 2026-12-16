@@ -24,11 +24,15 @@
 //   NCE.localAsr.install(lang)                 安装语言包并等到可用，返回 Promise<true>；失败时 reject 带中文 message
 //   NCE.localAsr.handleInstallClick(btn, opts) 现成的按钮点击处理：禁用按钮、显示进度、成功/失败提示
 //   NCE.localAsr.onChange(fn)                  状态变化回调 fn(lang, status)
+//
+// iPhone 独立 App（运行时注入 window.__NCE_APP__）：SpeechRecognition 由 ios/runtime/speech-polyfill.js 提供，识别始终由原生
+// 在本机完成，和联网与否无关；没有云端可退，也没有语言包可下载，状态只有 available / unavailable / unknown。
 (function () {
   var NCE = window.NCE;
   if (!NCE) return;
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var IN_APP = !!window.__NCE_APP__;
   var DEFAULT_LANG = 'en-US';
   var QUALITY = 'command';
   var POLL_MS = 2000;
@@ -86,12 +90,13 @@
 
   function canRecognize(lang) {
     if (!SR) return false;
+    if (IN_APP) return supported && status(lang) !== 'unavailable'; // 还没查回来也先试，真不行时识别会报错
     if (navigator.onLine) return true;
     return isReady(lang);
   }
 
   function applyTo(rec, lang) {
-    if (!rec || !isReady(lang)) return false;
+    if (!rec || !(IN_APP ? supported : isReady(lang))) return false;
     try {
       rec.processLocally = true;
       return rec.processLocally === true;
@@ -130,8 +135,20 @@
     });
   }
 
+  // App：没有语言包可下载，install() 只请求权限并确认本机可用；失败时 polyfill 给的 message 已带设置指引
+  function installInApp(lang) {
+    if (!supported) return Promise.reject(new Error('本机语音识别没有启动，请重新打开 App 后再试'));
+    return SR.install({ langs: [lang], quality: QUALITY })
+      .then(function () { return refresh(lang); })
+      .then(function (s) {
+        if (s !== 'available') throw new Error('本机语音识别暂时不可用，请稍后再试');
+        return true;
+      });
+  }
+
   function install(lang) {
     lang = langOf(lang);
+    if (IN_APP) return installInApp(lang);
     if (!supported) {
       return Promise.reject(new Error('当前浏览器不支持本机离线识别（需要较新的 Chrome 桌面版）'));
     }
@@ -167,7 +184,7 @@
     var original = btn ? btn.textContent : '';
     if (btn) {
       btn.disabled = true;
-      btn.textContent = '⏳ 正在下载离线识别包（约 60MB）…';
+      btn.textContent = IN_APP ? '⏳ 正在检查本机识别…' : '⏳ 正在下载离线识别包（约 60MB）…';
     }
     return install(lang).then(
       function () {

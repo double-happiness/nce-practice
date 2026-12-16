@@ -352,6 +352,8 @@
 
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var ASR_LANG = 'en-US'; // en-GB 识别支持差，统一 en-US
+  // iPhone 独立 App（运行时注入 window.__NCE_APP__）：识别始终由原生在本机完成，和联网无关，没有云端可退、也没有语言包可下载
+  var IN_APP = !!window.__NCE_APP__;
   var activeRec = null; // 当前识别实例；切轮 / 切页时必须 abort，避免泄漏
   var ttsWaitTimer = null; // 跟读前等 TTS 播完的轮询定时器
   var activeRecording = null; // 离线跟读录音 { recorder, stream, timer, discard }
@@ -388,7 +390,15 @@
     if (cancel) cancel();
   }
 
+  function appRecErrorMsg(code) {
+    if (code === 'not-allowed' || code === 'service-not-allowed') return '没有麦克风或语音识别权限，请允许后重试';
+    if (code === 'no-speech') return '没听到声音，请靠近麦克风大声说一次';
+    if (code === 'audio-capture') return '暂时用不了麦克风（可能被占用），请稍后再试';
+    return '本机语音识别暂时不可用，请稍后再试或改用键盘输入';
+  }
+
   function recErrorMsg(code) {
+    if (IN_APP) return appRecErrorMsg(code);
     if (code === 'not-allowed' || code === 'service-not-allowed') {
       return '麦克风权限被拒绝，请在浏览器地址栏允许使用麦克风后重试';
     }
@@ -405,7 +415,23 @@
 
   // 现在能不能识别：本机识别包可用 → 离线也能；否则要联网走 Chrome 云端识别
   function speechRecUsable() {
+    if (IN_APP) return appAsrStarted() && NCE.localAsr.canRecognize(ASR_LANG);
     return !!SpeechRec && (localAsrReady() || navigator.onLine);
+  }
+
+  // App：本机识别（speech-polyfill）装好了没有
+  function appAsrStarted() {
+    return !!(SpeechRec && NCE.localAsr && NCE.localAsr.supported);
+  }
+
+  // 「开口说」能不能点：App 里就算上次查到不可用也让用户再试，真不行时原生会在错误里说明原因
+  function canTryVoice() {
+    return IN_APP ? appAsrStarted() : speechRecUsable();
+  }
+
+  // App：上次查到不可用时重新查一次（可能刚装好听写模型，或只是暂时不可用）
+  function recheckAppAsr() {
+    if (IN_APP && appAsrStarted() && !localAsrReady()) NCE.localAsr.refresh(ASR_LANG);
   }
 
   function hasRecorder() {
@@ -413,6 +439,10 @@
   }
 
   function warnOfflineRec() {
+    if (IN_APP) {
+      NCE.toast('本机语音识别没有启动，请改用键盘输入；重新打开 App 后再试', 'warn');
+      return;
+    }
     var tip = NCE.localAsr && NCE.localAsr.status(ASR_LANG) === 'downloadable'
       ? '；联网时可点「⬇ 启用离线识别」下载本机识别包'
       : '';
@@ -440,8 +470,8 @@
   function startVoice(opts) {
     opts = opts || {};
     stopVoice();
-    var useLocal = localAsrReady();
-    if (!useLocal && !navigator.onLine) {
+    var useLocal = IN_APP ? appAsrStarted() : localAsrReady();
+    if (!useLocal && (IN_APP || !navigator.onLine)) {
       warnOfflineRec();
       if (opts.onEnd) opts.onEnd();
       return;
@@ -489,6 +519,11 @@
       var code = ev.error;
       if (code === 'aborted') return finish(); // 主动停止，不打扰
       if (phrased && code === 'phrases-not-supported') return retry(true, false);
+      if (IN_APP) {
+        if (NCE.localAsr.isLocalUnavailableError(code)) NCE.localAsr.refresh(ASR_LANG);
+        NCE.toast(recErrorMsg(code), 'warn');
+        return finish();
+      }
       if (local && NCE.localAsr.isLocalUnavailableError(code)) {
         NCE.localAsr.refresh(ASR_LANG); // 本机包实际不可用（未装好 / 被浏览器收回），刷新状态
         if (navigator.onLine) return retry(false, false);
@@ -506,7 +541,7 @@
     } catch (e) {
       activeRec = null;
       finished = true;
-      if (local && navigator.onLine) {
+      if (local && navigator.onLine && !IN_APP) {
         runRecognition(opts, false, false);
         return;
       }
@@ -585,9 +620,12 @@
     return Math.max(4000, Math.min(15000, words * 600 + 2500));
   }
 
+  // 跟读降级成录音时说明原因：App 里不能识别和断网没有关系
+  var NO_REC_TEXT = IN_APP ? '本机识别暂时不可用' : '离线无法识别';
+
   // ---------- 按钮状态 ----------
   function asrInstallBtnHtml() {
-    if (!SpeechRec || !NCE.localAsr || !NCE.localAsr.supported) return '';
+    if (IN_APP || !SpeechRec || !NCE.localAsr || !NCE.localAsr.supported) return '';
     return '<button class="dlg-btn mini" id="dlg-asr-install" type="button" hidden>⬇ 启用离线识别（约 60MB）</button>';
   }
 
@@ -621,6 +659,7 @@
     if (shadow) {
       shadow.classList.remove('offline'); // 离线也能用：至少播标准音
       if (canRec) shadow.title = localAsrReady() ? '本机离线识别（语音不出本机）' : '';
+      else if (IN_APP) shadow.title = NO_REC_TEXT + '：先听标准音，再录下你的跟读回放对比';
       else shadow.title = hasRecorder() ? '离线：先听标准音，再录下你的跟读回放对比' : '离线：播放标准音，跟着读';
     }
     var inst = document.getElementById('dlg-asr-install');
@@ -2098,7 +2137,7 @@
         };
         var renderShadowReview = function (url) {
           shadowFb.innerHTML =
-            '<div>📼 离线跟读回放（不识别、不计分、不上报），和标准音对比一下：</div>' +
+            '<div>📼 ' + (IN_APP ? '' : '离线') + '跟读回放（不识别、不计分、不上报），和标准音对比一下：</div>' +
             '<div class="dlg-actions" style="margin-top:6px">' +
             '<button class="dlg-btn mini" type="button" id="dlg-play-mine">▶ 我的跟读</button>' +
             '<button class="dlg-btn mini" type="button" id="dlg-play-std">🔊 标准音</button>' +
@@ -2131,7 +2170,7 @@
         var shadowOffline = function () {
           if (!hasRecorder()) {
             resetShadowBtn();
-            shadowFb.innerHTML = '<span>离线无法识别：跟着标准音读一遍，自己对照（可点 🔊 朗读 再听）</span>';
+            shadowFb.innerHTML = '<span>' + NO_REC_TEXT + '：跟着标准音读一遍，自己对照（可点 🔊 朗读 再听）</span>';
             return;
           }
           voiceCancel = cancelShadow; // 覆盖等麦克风授权和录音中两段
@@ -2139,7 +2178,7 @@
             maxMs: recordLimitMs(turn.en),
             onStart: function () {
               shadowBtn.textContent = '⏺ 录音中…点击结束';
-              shadowFb.innerHTML = '<span>离线无法识别：正在录下你的跟读，结束后可回放对比</span>';
+              shadowFb.innerHTML = '<span>' + NO_REC_TEXT + '：正在录下你的跟读，结束后可回放对比</span>';
             },
             onDone: function (url) {
               clearShadowCancel();
@@ -2173,6 +2212,7 @@
             return;
           }
           shadowFb.innerHTML = '';
+          recheckAppAsr(); // 播标准音的时间足够查完，播完时按最新状态决定识别还是录音
           shadowBtn.textContent = '🔊 听标准音…';
           shadowBtn.classList.add('rec');
           NCE.speak(turn.en);
@@ -2318,7 +2358,8 @@
       // 开口说：识别结果填入输入框并直接走 doGrade 判分链路（判分有口语等价容忍）
       if (micBtn) {
         micBtn.onclick = function () {
-          if (!speechRecUsable()) {
+          recheckAppAsr();
+          if (!canTryVoice()) {
             warnOfflineRec(); // 离线且没有本机识别包：提示改用键盘
             input.focus();
             return;

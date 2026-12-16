@@ -10,7 +10,8 @@
  *   - feat-dialogue 的用法（非连续）：phrases → contextualStrings，收到一次最终结果后发 end；
  *   - ielts-speaking 的用法（continuous + interim）：结果列表累积，stop 后发 end，abort 先 error:aborted 再 end；
  *   - 同一实例可以重复 start()（含在 onend 里重启），识别中再 start 抛 InvalidStateError；
- *   - 错误码对照、抢占、超时兜底、原生回复与事件的到达顺序、页面卸载、自动安装与卸载、结果对象形状。
+ *   - 错误码对照、抢占、超时兜底、原生回复与事件的到达顺序、页面卸载、自动安装与卸载、结果对象形状；
+ *   - 情景对话和雅思口语两个页面在 App / 网页版里的识别提示（用例在 test-speech-pages.js，也可以单独运行）。
  *
  * 原生一侧用假桥（接口同设计 §8.3 的 bridge-client：call / on / _emit），行为模拟 ios/NCE/Bridge/SpeechBridge.swift。
  * 不需要 Xcode，不写任何文件。
@@ -871,6 +872,9 @@ test('自动安装：App 页面里有 __NCE_APP__.bridge 才安装；不在 App 
 
   assert.throws(() => polyfill.install(createWindow(), {}), TypeError);
 });
+
+// ---------- 两个页面的识别提示 ----------
+tests.push(...require('./test-speech-pages').tests);
 
 // ---------- 运行 ----------
 async function main() {
