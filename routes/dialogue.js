@@ -44,6 +44,23 @@ router.get('/dialogue/list', (req, res) => {
   res.json({ count: list.length, dialogues: list.map((d) => publicSummary(d, allDialogues())) });
 });
 
+// GET /dialogue/stats —— 累计练习统计
+// 必须注册在 /dialogue/:id 之前：Express 按注册顺序匹配，放在后面会被 :id 截走（stats 当成对话 id → 404）
+router.get('/dialogue/stats', (req, res) => {
+  const db = load();
+  const attempts = db.attempts || [];
+  const total = attempts.length;
+  const correct = attempts.filter((a) => a.correct).length;
+  const completed = Object.keys(db.completed || {}).length;
+  res.json({
+    total,
+    correct,
+    accuracy: total ? Math.round((correct / total) * 100) : 0,
+    completed,
+    completedMap: db.completed || {},
+  });
+});
+
 // GET /dialogue/:id —— 单条对话（学习者台词隐藏英文）
 router.get('/dialogue/:id', (req, res) => {
   const d = data.getDLGMAP().get(req.params.id);
@@ -95,22 +112,6 @@ router.post('/dialogue/complete', (req, res) => {
   };
   save(db);
   res.json(db.completed[id]);
-});
-
-// GET /dialogue/stats —— 累计练习统计
-router.get('/dialogue/stats', (req, res) => {
-  const db = load();
-  const attempts = db.attempts || [];
-  const total = attempts.length;
-  const correct = attempts.filter((a) => a.correct).length;
-  const completed = Object.keys(db.completed || {}).length;
-  res.json({
-    total,
-    correct,
-    accuracy: total ? Math.round((correct / total) * 100) : 0,
-    completed,
-    completedMap: db.completed || {},
-  });
 });
 
 module.exports = router;
