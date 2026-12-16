@@ -810,6 +810,7 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 | （路由层，任意 op） | — | — | `E_UNKNOWN_OP`：op 不在白名单里，消息不会交给模块处理 | T0 |
 | （路由层，任意 op） | — | — | `E_FORBIDDEN`：消息不是来自主 frame 的 `app://localhost` | T0 |
 | （接口桩的 op） | — | — | `E_TODO`：接口桩，对应任务还没实现，消息形如 `E_TODO: TODO(T6)：fs.commit 尚未实现`；只给接口桩用 | T0 |
+| （路由层，任意 op） | — | — | `E_TIMEOUT`：op 超过看门狗时长还没回复，路由代为回复，之后迟到的回复被忽略。默认 30 s；模块用 `replyTimeout(for:)` 按 op 覆盖：`fs.*` 120 s、`fs.snapshots.restore` 300 s，`log`、`logs.export`、`speech.start`、`speech.availability` 不设超时。另外，模块没调 `reply` 就被释放时，路由回 `E_IO: 内部错误，操作未返回` | T0 |
 | `fs.commit` | — | — | `E_RESTORED`：快照刚恢复、页面重新加载之前，原生拒绝旧页面的写入；local-api 收到后停止提交，不重试、不进 degraded（旧版原生回 `E_IO` + 消息前缀「快照刚恢复」，local-api 仍兼容） | T6 |
 
 **原生调 JS（事件）**：`webView.callAsyncJavaScript("window.__NCE_APP__.bridge._emit(channel, payload)", arguments:…, in: .page)`（官方 API，iOS 14+）。参数走 arguments 传递，不拼接字符串。
