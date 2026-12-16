@@ -19,6 +19,10 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
   /// 内容进程终止后的自动恢复：60 s 内最多 3 次，超过就停下提示，避免无限重载
   private var contentProcessRestarts = RestartLimiter(maxCount: 3, window: 60)
   private var fatalLabel: UILabel?
+  /// 状态栏后面的背景条，颜色和状态栏文字深浅跟页面顶栏走（见 StatusBarBackdrop）
+  private let statusBarBackdrop = StatusBarBackdrop()
+
+  override var preferredStatusBarStyle: UIStatusBarStyle { statusBarBackdrop.statusBarStyle }
 
   override func viewDidLoad() {
     super.viewDidLoad()
@@ -60,12 +64,15 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     webView.navigationDelegate = self
     webView.allowsBackForwardNavigationGestures = true  // hash 路由可以左滑返回
     webView.allowsLinkPreview = false
-    // 安全区域：页面没有 viewport-fit=cover，WebKit 自动把内容排在刘海和 Home 条之内，这里保持默认的自动内边距
+    // 安全区域：页面没有 viewport-fit=cover，WebKit 把布局视口排在状态栏之下，这里保持默认的自动内边距；
+    // 滚动内容仍会滑进状态栏后面，由下面的 statusBarBackdrop 盖住
     webView.scrollView.contentInsetAdjustmentBehavior = .automatic
     #if DEBUG
       webView.isInspectable = true  // Mac 的 Safari「开发」菜单可以调试
     #endif
     view.addSubview(webView)
+    statusBarBackdrop.onStyleChange = { [weak self] in self?.setNeedsStatusBarAppearanceUpdate() }
+    statusBarBackdrop.install(in: view, above: webView)
 
     router.webView = webView
     router.presenter = self

@@ -109,3 +109,12 @@ html[data-theme=midnight] .r-card.bad { background: linear-gradient(90deg, rgba(
 html[data-theme=midnight] .q-tag { color: #8be9ff; border-color: rgba(34, 211, 238, .3); }
 /* 深色下书本作为「桌面上的一本纸书」，加投影更立体 */
 html[data-theme=midnight] .book { box-shadow: 2px 2px 0 rgba(0,0,0,.2), 0 26px 60px rgba(0, 0, 0, .6); }
+
+/* ================= iPhone 独立 App：状态栏那一条的颜色 =================
+   App 里状态栏后面由原生补一条背景（ios/NCE/App/WebViewController.swift），颜色取 WKWebView 的
+   underPageBackgroundColor，也就是页面根元素的背景色；状态栏文字的深浅也按这个颜色定。
+   这里把根元素背景色设成顶栏在当前主题下实际呈现的颜色（顶栏的半透明底色叠在 --bg 上），状态栏和顶栏连成一片。
+   比例与 .topbar 的底色保持一致：默认 rgba(255,255,255,.78)，深色玻璃 rgba(13,17,32,.6)。
+   只在 ios/runtime/boot.js 给 <html> 加了 nce-app 时生效，网页版没有这个 class，不受影响。 */
+html.nce-app { background-color: color-mix(in srgb, #fff 78%, var(--bg)); }
+html.nce-app[data-theme=midnight] { background-color: color-mix(in srgb, rgb(13 17 32) 60%, var(--bg)); }

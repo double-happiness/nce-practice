@@ -2,7 +2,8 @@
 // iOS App 运行时：冷启动编排（设计 docs/design/ios-standalone-app-20261216.md §3.3、§3.5、§5.3-7、§5.4、§8.3、§9.1）。
 //
 // document start 时同步完成（早于所有页面脚本）：
-//   建 window.__NCE_APP__（state=booting，ready 为 Promise）→ console.error/warn 与未捕获异常转发原生日志
+//   建 window.__NCE_APP__（state=booting，ready 为 Promise）→ <html> 加 nce-app class（App 专属样式的开关）
+//   → console.error/warn 与未捕获异常转发原生日志
 //   → navigator.onLine 固定为 true 并吞掉 online/offline 事件 → 提供 nce_pid cookie → 替换 fetch（/api 请求先排队）。
 // 随后异步：
 //   并行读 /__app/content.pack 与 /__native/fs/pack → 启动安全阀（overlay 必须带布尔 fresh 标记；fresh: false 时
@@ -42,6 +43,8 @@
   var BANNER_TEXT = '学习记录暂时没存到手机存储，正在重试，请先别强制退出 App'; // §5.3-3 的文案
   var PROFILES_META = 'data/profiles/profiles.json';
   var FATAL_ID = 'nce-app-fatal';
+  // <html> 上的 App 模式标记：public/ 的样式只在这个 class 下写 App 专属规则（状态栏背景色等），网页版没有它
+  var APP_CLASS = 'nce-app';
   var LIB_KEYS = {
     bridgeClient: ['bridgeClient', 'bridge-client'],
     packFormat: ['packFormat', 'pack-format'],
@@ -114,6 +117,14 @@
   // ---------------------------------------------------------------------------
   // 环境适配（§3.3）
   // ---------------------------------------------------------------------------
+  // document start 时 <html> 已经建好（WKUserScript 的约定），早于页面样式生效；失败只影响样式，不影响启动
+  function markAppDocument(win) {
+    try {
+      var el = win.document && win.document.documentElement;
+      if (el && el.classList) el.classList.add(APP_CLASS);
+    } catch (e) { /* 只影响样式 */ }
+  }
+
   // navigator.onLine 固定为 true：App 网页层不需要外网，按「在线、服务可达」这条路径运行
   function pinOnline(win) {
     var nav = win.navigator;
@@ -582,6 +593,7 @@
       },
     };
     win.__NCE_APP__ = app;
+    markAppDocument(win);
 
     var log = installNativeLog(win, bridge);
     var localApi = null;
@@ -759,6 +771,7 @@
 
   return {
     PID_KEY: PID_KEY,
+    APP_CLASS: APP_CLASS,
     start: boot, // T0 接口桩约定的名字
     boot: boot,
     assembleRuntime: assembleRuntime,
