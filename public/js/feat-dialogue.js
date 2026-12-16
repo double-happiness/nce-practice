@@ -134,20 +134,104 @@
     return window.NCEDialogueOffline || null;
   }
 
-  function dlgApi(apiFn, offlineFn) {
-    var off = offlineDlg();
-    if (!navigator.onLine && off) return offlineFn(off);
-    return apiFn().catch(function () {
-      if (!off) throw new Error('offline');
-      return offlineFn(off);
+  // 本机服务可达性：null 未知 / true / false。
+  // navigator.onLine 只反映「有没有外网」，本项目的服务就在 localhost，断外网时服务照样可用（场景 A），
+  // 所以一律先请求服务，网络失败（或超时、SW 无缓存的 503）才回退离线包。
+  var SERVER_TIMEOUT_MS = 1500;
+  var GRADE_TIMEOUT_MS = 3000; // 判分要写文件，比只读接口多留一点时间
+  var serverReachable = null;
+  var reachListeners = [];
+
+  function setServerReachable(ok) {
+    if (serverReachable === ok) return;
+    serverReachable = ok;
+    reachListeners.forEach(function (fn) {
+      try { fn(ok); } catch (e) { console.error('[dialogue] 可达性回调出错', e); }
     });
   }
 
-  var offlineMode = false;
+  function isOfflineMode() {
+    return serverReachable === false;
+  }
 
-  function markOfflineMeta(m) {
-    offlineMode = !!(m && m.offline);
-    return m;
+  function fetchWithTimeout(url, init, timeoutMs) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl
+      ? setTimeout(function () { ctrl.abort(); }, timeoutMs || SERVER_TIMEOUT_MS)
+      : null;
+    var opts = Object.assign({}, init || {});
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(
+      function (r) {
+        if (timer) clearTimeout(timer);
+        return r;
+      },
+      function (e) {
+        if (timer) clearTimeout(timer);
+        throw e;
+      }
+    );
+  }
+
+  // 直接请求本机服务并带超时；不走 NCE.api，避免回退离线包时还弹红色「网络请求失败」toast。
+  // 网络失败 / 超时 → err.network=true；服务端报错 → err.status
+  function serverJson(url, init, timeoutMs) {
+    return fetchWithTimeout(url, init, timeoutMs).then(
+      function (r) {
+        return r
+          .json()
+          .catch(function () { return {}; })
+          .then(function (j) {
+            if (!r.ok) {
+              var err = new Error((j && j.error) || '请求失败（' + r.status + '）');
+              err.status = r.status;
+              throw err;
+            }
+            return j;
+          });
+      },
+      function (e) {
+        var err = new Error(e && e.name === 'AbortError' ? '本机服务响应超时' : '本机服务连不上');
+        err.network = true;
+        throw err;
+      }
+    );
+  }
+
+  // 网络失败、超时、5xx（含 SW 离线且无缓存时返回的 503）视为服务不可达；4xx 是真实业务错误
+  function isUnreachableError(err) {
+    return !!(err && (err.network || err.status >= 500));
+  }
+
+  // 探测服务是否真的可达：HEAD 请求不经 SW（sw.js 只拦 GET），SW 缓存的旧数据不会让它误判为在线
+  function probeServer() {
+    return fetchWithTimeout('/api/dialogue/stats', { method: 'HEAD', cache: 'no-store' }).then(
+      function () {
+        setServerReachable(true);
+        return true;
+      },
+      function () {
+        setServerReachable(false);
+        return false;
+      }
+    );
+  }
+
+  // 先请求服务，不可达再回退离线包。GET 可能由 SW 缓存应答，所以成功不代表服务在线，可达性以 probeServer 为准
+  function dlgApi(url, offlineFn, init, timeoutMs) {
+    var off = offlineDlg();
+    return serverJson(url, init, timeoutMs).then(
+      function (data) {
+        if (init && init.method && init.method !== 'GET') setServerReachable(true);
+        return data;
+      },
+      function (err) {
+        if (!isUnreachableError(err)) throw err;
+        if (err.network || err.status === 503) setServerReachable(false);
+        if (!off) throw err;
+        return offlineFn(off);
+      }
+    );
   }
 
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -448,39 +532,48 @@
       highlightId: null,
       practicing: false,
       expandedGroups: {},
+      lastStats: undefined,
+      renderHist: null,
     };
+    probeServer();
 
     function loadMeta() {
-      return dlgApi(
-        function () { return NCE.api('/api/dialogue/meta'); },
-        function (off) { return off.getMeta(); },
-      ).then(function (m) {
-        metaCache = metaWithGroups(markOfflineMeta(m));
+      return dlgApi('/api/dialogue/meta', function (off) { return off.getMeta(); }).then(function (m) {
+        metaCache = metaWithGroups(m);
         return metaCache;
       });
     }
 
+    // 页头：离线标签按 probeServer 的真实结果显示（SW 可能用缓存的旧统计应答，GET 成功不代表在线）
+    function renderHist() {
+      if (dlgUi.lastStats === undefined) return; // 统计还没返回，等 loadStats 渲染
+      var s = dlgUi.lastStats;
+      var head = '💬 <b>情景对话</b> —— 左侧先选大类，再选具体场景，右侧挑选对话练习。';
+      var tag = isOfflineMode()
+        ? ' <span style="color:#b45309">（离线模式 · 练习记录暂不同步）</span>'
+        : '';
+      var body;
+      if (s && s.total) {
+        body = ' 累计 <b>' + s.total + '</b> 句 · 正确率 <b>' + s.accuracy + '%</b> · 完成 <b>' + s.completed + '</b> 篇。';
+      } else if (s && s.offline) {
+        body = ' 离线时暂时看不到累计统计。';
+      } else {
+        body = ' 还没有记录，来试试吧！';
+      }
+      hist.innerHTML = head + tag + body;
+    }
+    dlgUi.renderHist = renderHist;
+
     function loadStats() {
-      return dlgApi(
-        function () { return NCE.api('/api/dialogue/stats'); },
-        function (off) { return off.getStats(); },
-      )
+      return dlgApi('/api/dialogue/stats', function (off) { return off.getStats(); })
         .then(function (s) {
-          if (s && s.offline) offlineMode = true;
-          if (s && s.total) {
-            hist.innerHTML =
-              '💬 <b>情景对话</b> —— 左侧先选大类，再选具体场景，右侧挑选对话练习。' +
-              (offlineMode ? ' <span style="color:#b45309">（离线模式 · 练习记录暂不同步）</span>' : '') +
-              ' 累计 <b>' + s.total + '</b> 句 · 正确率 <b>' + s.accuracy + '%</b> · 完成 <b>' + s.completed + '</b> 篇。';
-          } else {
-            hist.innerHTML =
-              '💬 <b>情景对话</b> —— 左侧先选大类，再选具体场景，右侧挑选对话练习。' +
-              (offlineMode ? ' <span style="color:#b45309">（离线模式 · 练习记录暂不同步）</span>' : '') +
-              ' 还没有记录，来试试吧！';
-          }
+          dlgUi.lastStats = s || null;
+          renderHist();
           dlgUi.completedMap = (s && s.completedMap) || {};
         })
-        .catch(function () {});
+        .catch(function (e) {
+          console.warn('[dialogue] 读取练习统计失败', e);
+        });
     }
 
     function categoryKeys(m) {
@@ -703,25 +796,17 @@
       var qs = '?category=' + encodeURIComponent(dlgUi.category);
       dlgUi.stage.innerHTML = '<div class="dlg-hint">加载对话列表…</div>';
       Promise.all([
-        dlgApi(
-          function () { return NCE.api('/api/dialogue/list' + qs); },
-          function (off) { return off.listDialogues(dlgUi.category); },
-        ),
-        metaCache ? Promise.resolve(metaCache) : dlgApi(
-          function () { return NCE.api('/api/dialogue/meta'); },
-          function (off) { return off.getMeta().then(markOfflineMeta); },
-        ),
-        dlgApi(
-          function () { return NCE.api('/api/dialogue/stats'); },
-          function (off) { return off.getStats(); },
-        ).catch(function () {
+        dlgApi('/api/dialogue/list' + qs, function (off) { return off.listDialogues(dlgUi.category); }),
+        metaCache
+          ? Promise.resolve(metaCache)
+          : dlgApi('/api/dialogue/meta', function (off) { return off.getMeta(); }),
+        dlgApi('/api/dialogue/stats', function (off) { return off.getStats(); }).catch(function () {
           return null;
         }),
       ])
         .then(function (res) {
           var d = res[0];
           var meta = res[1] || metaCache;
-          if (d && d.offline) offlineMode = true;
           if (meta && meta.chains) metaCache = meta;
           if (res[2] && res[2].completedMap) dlgUi.completedMap = res[2].completedMap;
 
@@ -840,12 +925,8 @@
       saveDlgBookmark({ category: dlgUi.category, dialogueId: id });
       dlgUi.highlightId = id;
       dlgUi.stage.innerHTML = '<div class="dlg-hint">加载对话…</div>';
-      dlgApi(
-        function () { return NCE.api('/api/dialogue/' + encodeURIComponent(id)); },
-        function (off) { return off.getDialogue(id); },
-      )
+      dlgApi('/api/dialogue/' + encodeURIComponent(id), function (off) { return off.getDialogue(id); })
         .then(function (dlg) {
-          if (dlg && dlg.offline) offlineMode = true;
           if (!dlg || !dlg.turns || !dlg.turns.length) {
             NCE.toast('对话内容为空', 'warn');
             showList();
@@ -1097,14 +1178,14 @@
         setBusy(true);
 
         dlgApi(
-          function () {
-            return NCE.api('/api/dialogue/grade', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ id: dlg.id, turn: turn.index, response: val || '' }),
-            });
-          },
+          '/api/dialogue/grade',
           function (off) { return off.gradeDialogue(dlg.id, turn.index, val || ''); },
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: dlg.id, turn: turn.index, response: val || '' }),
+          },
+          GRADE_TIMEOUT_MS
         )
           .then(function (r) {
             if (!r || r.error) {
@@ -1113,10 +1194,10 @@
               setBusy(false);
               return;
             }
-            if (r.offline) offlineMode = true;
             tally.total++;
             if (r.correct) tally.correct++;
-            else if (r.srsKey && !offlineMode) {
+            else if (r.srsKey) {
+              // srsKey 只在服务端判分时返回，离线判分为 null
               NCE.api('/api/srs/add', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -1127,7 +1208,7 @@
           })
           .catch(function (e) {
             console.error('[dialogue] 判分失败', e);
-            NCE.toast('判分失败，请稍后重试', 'error');
+            NCE.toast(e && e.status ? e.message : '判分失败，请稍后重试', 'error');
             graded = false;
             setBusy(false);
           });
@@ -1280,11 +1361,19 @@
     document.querySelectorAll('#dlg-mic, #dlg-shadow').forEach(function (btn) {
       markRecOffline(btn, false);
     });
+    probeServer();
   });
   window.addEventListener('offline', function () {
     document.querySelectorAll('#dlg-mic, #dlg-shadow').forEach(function (btn) {
       markRecOffline(btn, true);
     });
+    // 断外网不等于本机服务不可达（场景 A），重新探测一次再决定页头标签
+    probeServer();
+  });
+
+  // 可达性变化时刷新页头的离线标签
+  reachListeners.push(function () {
+    if (dlgUi && dlgUi.renderHist) dlgUi.renderHist();
   });
 
   NCE.registerFeature({
