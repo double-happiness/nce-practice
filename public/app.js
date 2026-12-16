@@ -1810,15 +1810,29 @@ function toggleLessonCheckin(book, lesson) {
   if (on) {
     map[key] = todayStr();
     // 打卡计入学习计划（连续打卡 / 热力图）；失败不阻断本地打卡
-    api('/api/activity/log', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ source: 'lesson', correct: true }),
-    }).catch(() => {});
+    logLessonCheckinActivity();
   } else {
     delete map[key];
   }
   NCEStore.set('nce-checkin-lessons', map);
   return on;
+}
+// 打卡活动走离线补传队列（js/offline-outbox.js）：断网 / 本机服务连不上时暂存，恢复后补传，
+// 服务端按 clientId 去重、按打卡时间入账；本地打卡状态已由 NCEStore 保存，这里不弹提示
+function logLessonCheckinActivity() {
+  const body = { source: 'lesson', correct: true };
+  const outbox = window.NCE && window.NCE.outbox;
+  if (outbox) {
+    outbox
+      .post('/api/activity/log', body, { kind: 'activity', label: '打卡', silent: true })
+      .catch((e) => console.warn('[checkin] 打卡活动上报被服务端拒绝', e));
+    return;
+  }
+  console.warn('[checkin] NCE.outbox 未加载，打卡活动直接上报，离线时不会补传');
+  api('/api/activity/log', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).catch((e) => console.warn('[checkin] 打卡活动上报失败', e));
 }
 // 「打卡本课」按钮文案/样式跟随当前课的打卡状态
 function updateCheckinBtn(l) {
