@@ -38,6 +38,7 @@
  *       skills 中 key 为 write 的 done 随雅思写作提交 +1（key 为 speak 的 done 随口语提交 +1）。
  *   A15 /api/backup/export 返回 { data: { ielts: {...} } }，ielts.writings 为数组。
  *   A16 speaking submit 的 part 与题目 part 不一致、未知 itemId 返回 400/404；notes 可缺省。
+ *       带合法 clientId 的重复提交（离线补传重放）返回 { ok, duplicate: true }，不再记录。
  *   A17 GET /ielts/vocab 的 limit 超大时不会报错；条目带 topic/cefr/key/level 字段。
  */
 
@@ -904,6 +905,32 @@ test('speaking: 文件里 transcript / metrics 不合法的记录被过滤，合
       j.speakings = (j.speakings || []).filter((r) => !/^(bad|ok)-tx-/.test(String(r.id)));
     });
   }
+});
+
+test('speaking: 带 clientId 的离线补传重放只记一次（第二次返回 duplicate），学习活动也只记一次', async () => {
+  const clientId = 'spk' + Date.now().toString(36) + 'abcdef';
+  const before = await speakingCount();
+  const ovBefore = (await overview()).todayBySource['ielts-speaking'] || 0;
+  const r1 = isOk(await speakSubmit({ clientId, clientTs: Date.now() }));
+  assert.ok(r1.entry && r1.entry.id, '首次提交应返回 entry');
+  assert.ok(!('clientId' in r1.entry), 'clientId 不写进记录');
+  const r2 = isOk(await speakSubmit({ clientId, clientTs: Date.now() }));
+  assert.strictEqual(r2.duplicate, true, '重放应返回 duplicate: true');
+  assert.ok(!r2.entry, '重放不应再生成记录');
+  assert.strictEqual(await speakingCount(), before + 1, '同一 clientId 只记 1 条');
+  assert.strictEqual((await overview()).todayBySource['ielts-speaking'] || 0, ovBefore + 1, '学习活动只 +1');
+});
+
+test('speaking: clientId 格式不合法时忽略（照常记录、不去重）；非法请求体不登记 clientId', async () => {
+  const before = await speakingCount();
+  isOk(await speakSubmit({ clientId: 'bad id!' }));
+  isOk(await speakSubmit({ clientId: 'bad id!' }));
+  assert.strictEqual(await speakingCount(), before + 2, '不合法的 clientId 不参与去重');
+  const clientId = 'spkbad' + Date.now().toString(36);
+  isErr400(await speakSubmit({ clientId, durationSec: -1 }));
+  const r = isOk(await speakSubmit({ clientId }));
+  assert.ok(r.entry && !r.duplicate, '400 的那次不应占用 clientId');
+  assert.strictEqual(await speakingCount(), before + 3);
 });
 
 // =====================================================================

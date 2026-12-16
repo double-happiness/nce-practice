@@ -10,6 +10,7 @@ const listening = require('../lib/ielts-listening');
 const reading = require('../lib/ielts-reading');
 const estimate = require('../lib/ielts-estimate');
 const activity = require('../lib/activity');
+const dedupe = require('../lib/client-dedupe');
 const profile = require('../lib/profile');
 const { buildLookupDict } = require('../lib/wordlookup');
 const { readJSON } = require('../lib/store');
@@ -22,6 +23,15 @@ function recordActivity(correct, source) {
     activity.record(correct, source);
   } catch (e) {
     console.error(`[ielts] 学习活动记录失败 source=${source}: ${e.message}`);
+  }
+}
+
+// 记下已处理的离线补传 clientId；写失败只打日志：记录已落盘，返回 500 反而会让客户端重放出重复记录
+function rememberClientId(clientId, source) {
+  try {
+    dedupe.remember(clientId);
+  } catch (e) {
+    console.error(`[ielts] clientId 去重记录写入失败 source=${source}: ${e.message}`);
   }
 }
 
@@ -495,11 +505,13 @@ router.get('/ielts/speaking/:id', (req, res) => {
   res.json(s);
 });
 
-// POST /ielts/speaking/submit  body { itemId, part, durationSec, selfScores, notes, transcript?, metrics? }
+// POST /ielts/speaking/submit  body { itemId, part, durationSec, selfScores, notes, transcript?, metrics?, clientId? }
 // transcript：语音识别转写（≤ 6000 字符）；metrics：流利度指标，只收白名单数值字段（规则见 lib/ielts.js）
+// clientId：前端离线补传队列（NCE.outbox）生成的幂等键；同一 clientId 重放只记一次，重复时返回 { ok, duplicate: true }
 router.post('/ielts/speaking/submit', (req, res) => {
   const body = req.body;
   if (!isPlainObject(body)) return bad(res, '请求体必须是 JSON 对象');
+  if (dedupe.seen(body.clientId)) return res.json({ ok: true, duplicate: true });
   if (typeof body.itemId !== 'string' || !ID_RE.test(body.itemId)) return bad(res, 'itemId 非法');
   const item = ielts.getSpeaking(body.itemId);
   if (!item) return bad(res, `itemId 不存在：${body.itemId}`);
@@ -544,6 +556,7 @@ router.post('/ielts/speaking/submit', (req, res) => {
   const user = ielts.loadUser();
   user.speakings.push(entry);
   ielts.saveUser(user);
+  rememberClientId(body.clientId, 'ielts-speaking');
   recordActivity(true, 'ielts-speaking');
   res.json({ ok: true, entry, band: entry.band });
 });
