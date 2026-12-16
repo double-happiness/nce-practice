@@ -52,6 +52,8 @@
     localApi: ['localApi', 'local-api'],
   };
 
+  function noopFn() {}
+
   function errorText(e) {
     return e && e.message ? e.message : String(e);
   }
@@ -429,7 +431,7 @@
       error: null,
       version: { app: null, pack: null, ios: null },
       bridge: bridge
-        ? { call: bridge.call, post: bridge.post, on: bridge.on, _emit: bridge._emit }
+        ? { call: appCall, post: bridge.post, on: bridge.on, _emit: bridge._emit }
         : { call: function () { return Promise.reject(new Error('原生桥不可用')); }, post: function () { return false; }, on: function () { return function () {}; }, _emit: function () { return 0; } },
       metrics: {
         bootStart: now(),
@@ -445,6 +447,21 @@
 
     var log = installNativeLog(win, bridge);
     var localApi = null;
+
+    // 页面发起的恢复快照成功后，原生马上 reload 页面，并在 reload 前拒绝这个页面的 commit：
+    // 先一步停掉提交，免得之后的写入被拒、误进 degraded（local-api 也会按拒绝的错误识别，双保险）
+    function appCall(op, args, callOptions) {
+      var p = bridge.call(op, args, callOptions);
+      if (op === 'fs.snapshots.restore') {
+        p.then(
+          function () {
+            if (localApi) localApi.suspendCommits('snapshot-restored');
+          },
+          noopFn
+        );
+      }
+      return p;
+    }
 
     function fail(e) {
       if (app.state === 'fatal') return;

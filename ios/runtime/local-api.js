@@ -22,6 +22,9 @@
 //   只读请求（GET/HEAD）不排在别人的落盘后面：只有这次请求自己产生了写入才等待。
 // 页面卸载（切档案、导入备份后整页刷新）时还有没落盘的批次：flushOnUnload() 把它直接交给原生、不等回复，
 //   原生串行队列保证下一次启动读 overlay 排在这次写之后（§5.3-6）。
+// 恢复快照（T6）：原生恢复后会 reload 页面，reload 之前拒绝这个旧页面的 commit（E_IO，消息以「快照刚恢复」开头），
+//   防止旧数据覆盖刚恢复的内容。这是预期情况：收到这种拒绝、或页面自己发起的 fs.snapshots.restore 成功后
+//   （boot 调 suspendCommits），之后的改动只留在内存、不再提交，不进重试队列，也不进入 degraded。
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = factory(require('./mini-express.js'));
@@ -62,6 +65,13 @@
   };
 
   function noop() {}
+
+  // 原生在「快照已恢复、页面还没重新加载」期间拒绝 commit 的错误（ios/NCE/Storage/OverlayStore.swift commitOnQueue）。
+  // T6 没有给它单独的错误码，只能认 E_IO + 消息前缀；原生改成专用错误码时在这里加上即可
+  var RESTORE_REJECT_RE = /^快照刚恢复/;
+  function isRestoreRejection(err) {
+    return !!err && err.code === 'E_IO' && RESTORE_REJECT_RE.test(String(err.message || ''));
+  }
 
   function errorText(e) {
     return e && e.message ? e.message : String(e);
@@ -139,6 +149,7 @@
     var slowWaits = 0; // 等待超时、但提交还没结束的个数
     var lastError = null;
     var committed = 0;
+    var suspended = null; // 非 null 时不再提交（值是原因，如 'snapshot-restored'），等页面重新加载
 
     function enqueue(fn) {
       var p = chain.then(fn);
@@ -165,8 +176,24 @@
       }, retryDelay);
     }
 
+    // 停止提交：清掉重试和失败状态（不算 degraded），待落盘的改动直接丢弃（页面马上重新加载，内容以原生为准）
+    function suspend(reason) {
+      if (suspended) return;
+      suspended = reason || 'suspended';
+      clearRetry();
+      failing = false;
+      if (cfg.vfs) cfg.vfs.takeBatch();
+      cfg.log('warn', '停止向原生提交改动（' + suspended + '），等页面重新加载');
+      changed();
+    }
+
     // 失败的批次放回 VFS 的待落盘队列（内存保留新值），之后的提交或定时重试会把它和新改动合并后一起提交
     function onFailure(batch, err) {
+      if (isRestoreRejection(err)) {
+        // 快照刚恢复、页面即将重新加载：预期内的拒绝，不重试、不 degraded
+        suspend('snapshot-restored');
+        return { ok: false, suspended: true, error: err };
+      }
       var code = (err && err.code) || 'E_NATIVE';
       var suspicious = !!NON_RETRYABLE_COMMIT_ERRORS[code];
       lastError = {
@@ -199,6 +226,7 @@
       if (!cfg.vfs) return { ok: true, empty: true };
       var batch = cfg.vfs.takeBatch();
       if (!batch || !batch.ops || !batch.ops.length) return { ok: true, empty: true };
+      if (suspended) return { ok: false, suspended: true }; // 改动只留在内存（批次已取出丢弃）
       inFlight++;
       changed();
       return Promise.resolve()
@@ -251,7 +279,8 @@
 
     function status() {
       return {
-        degraded: failing || slowWaits > 0,
+        degraded: !suspended && (failing || slowWaits > 0),
+        suspended: suspended,
         inFlight: inFlight,
         retryScheduled: !!retryTimer,
         retryDelayMs: retryDelay,
@@ -267,6 +296,7 @@
       if (!cfg.vfs) return null;
       var batch = cfg.vfs.takeBatch();
       if (!batch || !batch.ops || !batch.ops.length) return null;
+      if (suspended) return null; // 快照恢复后的旧页面：原生会拒绝，也不该覆盖恢复的数据
       clearRetry();
       try {
         Promise.resolve(cfg.bridge.call('fs.commit', batch, { timeoutMs: 0 })).then(noop, function (e) {
@@ -278,7 +308,7 @@
       return batch;
     }
 
-    return { flush: flush, status: status, flushOnUnload: flushOnUnload };
+    return { flush: flush, status: status, flushOnUnload: flushOnUnload, suspend: suspend };
   }
 
   // ---------------------------------------------------------------------------
@@ -491,6 +521,7 @@
         pendingWrites: hasPendingWrites(), // 重试队列（VFS 待落盘）非空
         lastCommitError: st.lastError,
         committed: st.committed,
+        commitsSuspended: st.suspended, // 非 null：快照已恢复，等页面重新加载，改动不再提交
       };
     }
 
@@ -504,6 +535,7 @@
         return committer.flush(waitMs);
       },
       flushOnUnload: committer.flushOnUnload,
+      suspendCommits: committer.suspend,
     };
   }
 
@@ -650,6 +682,7 @@
     createAppHooks: createAppHooks,
     installFetchInterceptor: installFetchInterceptor,
     isLocalApiUrl: isLocalApiUrl,
+    isRestoreRejection: isRestoreRejection,
     jsonResult: jsonResult,
   };
 });
