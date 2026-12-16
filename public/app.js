@@ -1973,8 +1973,13 @@ async function loadLessons(book) {
   }
 }
 
+// openLesson 的请求序号：几次打开的请求并发时，只渲染最后发起的那次，慢请求不会把页面盖回旧的课
+let openLessonSeq = 0;
+
 // 自动翻到上次学的课。断网且这课没缓存时不打开：用户什么都没点，不该一启动就弹「当前离线」
 async function autoOpenLastLesson(book, lesson) {
+  // 自动打开优先级最低：等缓存查询期间若已有别的 openLesson（goToLesson、深链、用户点击），就不再覆盖它
+  const seqAtStart = openLessonSeq;
   if (!navigator.onLine && window.caches) {
     let hit = null;
     try {
@@ -1984,6 +1989,7 @@ async function autoOpenLastLesson(book, lesson) {
     }
     if (!hit) return;
   }
+  if (openLessonSeq !== seqAtStart) return;
   openLesson(book, lesson);
 }
 
@@ -2580,6 +2586,7 @@ function bindArticle(l) {
 }
 
 async function openLesson(book, lesson, opts) {
+  const seq = ++openLessonSeq;
   let l, starsRes, textRes, officialRes;
   try {
     [l, starsRes, textRes, officialRes] = await Promise.all([
@@ -2591,6 +2598,7 @@ async function openLesson(book, lesson, opts) {
   } catch (e) {
     return; // api() 已 toast 具体错误（如「该课程尚未收录」）
   }
+  if (seq !== openLessonSeq) return; // 等数据期间又打开了别的课：以后发起的为准
   state.currentLesson = l;
   state.currentLessonText = (textRes && textRes.text) || null;
   state.currentOfficialPassage = (officialRes && officialRes.en && !officialRes.error) ? officialRes : null;
