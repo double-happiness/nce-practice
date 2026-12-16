@@ -649,8 +649,9 @@ function speak(text, opts) {
         toast('本句无法匹配原声片段，请确认教材原文与录音一致', 'warn');
         return;
       }
-      // 匹配到了片段但 MP3 播不了（多为离线未缓存 / 服务连不上）：退到 TTS 并说明原因，不再完全无声
-      toastOfficialFallback(reason, '，已改用 TTS 朗读');
+      // 匹配到了片段但 MP3 播不了（多为离线未缓存 / 服务连不上）：退到 TTS 并说明原因，不再完全无声。
+      // 离线又没有本地英文声音时 TTS 也读不了：只让 speakWithTts 给出安装语音的说明，不再叠一条「已改用 TTS」
+      if (!ttsOfflineNoLocalVoice()) toastOfficialFallback(reason, '，已改用 TTS 朗读');
       speakWithTts(t);
     };
     if (trySpeakOfficial(t, onFail)) return;
@@ -745,8 +746,8 @@ function playPassageFullOfficial(p, lines, onEnd, isRetry) {
         playPassageFullOfficial(p, lines, onEnd, true);
         return;
       }
-      toastOfficialFallback(reason, '，已改用 TTS 朗读全文');
-      speakLines(lines, onEnd);
+      if (!ttsOfflineNoLocalVoice()) toastOfficialFallback(reason, '，已改用 TTS 朗读全文');
+      speakLines(lines, onEnd); // 离线无本地声音时由 speakLines 给出安装语音的说明并回调 onEnd
     });
   }
   a.onended = function () { if (onEnd) onEnd(); };
