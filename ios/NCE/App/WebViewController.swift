@@ -25,9 +25,11 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     let schemeHandler = AppSchemeHandler(publicRoot: publicRoot, appRoot: AppPaths.bundleApp)
     self.schemeHandler = schemeHandler
 
-    // 桥模块：T0 实现 CoreBridge、SelftestBridge
+    // 桥模块：T0 实现 CoreBridge、SelftestBridge；StorageBridge（T6）、SpeechBridge（T7）当前是接口桩
     router.register(CoreBridge())
     router.register(SelftestBridge())
+    router.register(StorageBridge())
+    router.register(SpeechBridge())
     router.registerNativeRoutes(on: schemeHandler)
 
     let config = WKWebViewConfiguration()

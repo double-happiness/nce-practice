@@ -33,6 +33,14 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     configureAudioSession()
 
+    // 每日快照（§3.5、§5.5）：在加载 WebView 之前做；T6 实现 SnapshotManager 后这里自动生效
+    do {
+      try SnapshotManager.shared.ensureDailySnapshot()
+    } catch let error as TodoError {
+      AppLog.shared.info("app", "跳过每日快照：\(error)")
+    } catch {
+      AppLog.shared.error("app", "每日快照失败：\(String(describing: error))")
+    }
     return true
   }
 
