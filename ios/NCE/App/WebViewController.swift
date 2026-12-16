@@ -12,6 +12,9 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
   private var schemeHandler: AppSchemeHandler?
   private let router = BridgeRouter()
   private let downloads = DownloadCoordinator()
+  /// 内容进程终止后的自动恢复：60 s 内最多 3 次，超过就停下提示，避免无限重载
+  private var contentProcessRestarts = RestartLimiter(maxCount: 3, window: 60)
+  private var fatalLabel: UILabel?
 
   override func viewDidLoad() {
     super.viewDidLoad()
@@ -124,7 +127,13 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     }
   }
 
+  /// 隐藏网页、显示一行致命错误提示；重复调用时只更新文字
   private func showFatal(_ message: String) {
+    webView?.isHidden = true
+    if let fatalLabel {
+      fatalLabel.text = message
+      return
+    }
     let label = UILabel()
     label.text = message
     label.numberOfLines = 0
@@ -137,6 +146,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
       label.leadingAnchor.constraint(greaterThanOrEqualTo: view.layoutMarginsGuide.leadingAnchor),
       label.trailingAnchor.constraint(lessThanOrEqualTo: view.layoutMarginsGuide.trailingAnchor),
     ])
+    fatalLabel = label
   }
 
   // MARK: - 导航策略与下载
@@ -216,10 +226,40 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
       "\(prefix)：\(nsError.domain) \(nsError.code) \(nsError.localizedDescription)")
   }
 
-  /// WebContent 进程被系统回收（内存压力）时页面会白屏，必须重新加载（R17）
+  /// WebContent 进程被系统回收（内存压力）时页面会白屏，必须重新加载（R17）。
+  /// 进程在首个页面提交前就终止时 webView.url 为 nil，reload() 什么都不做，要重新 load 起始页；
+  /// 短时间内反复终止（崩溃循环）时不再重载，改为提示。
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-    AppLog.shared.warn(Self.logCategory, "网页内容进程已终止，重新加载")
-    webView.reload()
+    switch Self.recoveryAction(
+      currentURL: webView.url, limiter: &contentProcessRestarts, now: Date())
+    {
+    case .reload:
+      AppLog.shared.warn(Self.logCategory, "网页内容进程已终止，重新加载")
+      webView.reload()
+    case .loadStart:
+      AppLog.shared.warn(Self.logCategory, "网页内容进程已终止，页面地址为空，重新加载起始页")
+      webView.load(URLRequest(url: AppConfig.startURL))
+    case .giveUp:
+      AppLog.shared.error(
+        Self.logCategory,
+        "网页内容进程 \(Int(contentProcessRestarts.window)) 秒内终止超过 \(contentProcessRestarts.maxCount) 次，停止自动重载"
+      )
+      showFatal("页面反复崩溃，已停止自动重新加载。请从后台退出 App 后重新打开。")
+    }
+  }
+
+  enum ContentProcessRecovery: Equatable {
+    case reload
+    case loadStart
+    case giveUp
+  }
+
+  /// 内容进程终止后怎么恢复：超过重载上限 → giveUp；页面地址为空 → loadStart；否则 reload
+  static func recoveryAction(currentURL: URL?, limiter: inout RestartLimiter, now: Date)
+    -> ContentProcessRecovery
+  {
+    guard limiter.record(at: now) else { return .giveUp }
+    return currentURL == nil ? .loadStart : .reload
   }
 
   // MARK: - WKUIDelegate：权限、新窗口、JS 对话框
@@ -292,5 +332,25 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
       AppLog.shared.warn(Self.logCategory, "无法弹出 JS 对话框，按取消处理")
       fallback()
     }
+  }
+}
+
+/// 滑动窗口计数：window 秒内最多允许 maxCount 次
+struct RestartLimiter {
+  let maxCount: Int
+  let window: TimeInterval
+  private(set) var timestamps: [Date] = []
+
+  init(maxCount: Int, window: TimeInterval) {
+    self.maxCount = maxCount
+    self.window = window
+  }
+
+  /// 记一次，返回这次是否仍在上限之内；超限的那次不计入
+  mutating func record(at now: Date) -> Bool {
+    timestamps.removeAll { now.timeIntervalSince($0) >= window }
+    guard timestamps.count < maxCount else { return false }
+    timestamps.append(now)
+    return true
   }
 }
