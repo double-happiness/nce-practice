@@ -180,6 +180,53 @@ test('stats 汇总补传后的记录', async () => {
   assert.strictEqual(r.body.completedMap[DLG].count, 2);
 });
 
+// 让某个档案文件写不进去：在它的位置建同名目录（rename 覆盖目录会抛 EISDIR），fn 结束后恢复
+async function withUnwritable(name, fn) {
+  const target = path.join(TMP, name);
+  const backup = `${target}.bak`;
+  if (fs.existsSync(target)) fs.renameSync(target, backup);
+  fs.mkdirSync(target);
+  const origError = console.error;
+  console.error = () => {}; // 写失败日志是预期内的，测试输出里不刷屏
+  try {
+    await fn();
+  } finally {
+    console.error = origError;
+    fs.rmSync(target, { recursive: true, force: true });
+    for (const f of fs.readdirSync(TMP)) if (f.startsWith(`${name}.tmp.`)) fs.rmSync(path.join(TMP, f), { force: true });
+    if (fs.existsSync(backup)) fs.renameSync(backup, target);
+  }
+}
+
+test('去重表写失败时 grade / complete / activity 仍返回 200，记录照常落盘', async () => {
+  await withUnwritable('client-ids.json', async () => {
+    const n = attempts().length;
+    const g = await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x', clientId: cid('rm1') });
+    assert.strictEqual(g.status, 200, JSON.stringify(g.body));
+    assert.strictEqual(g.body.correct, false);
+    assert.strictEqual(attempts().length, n + 1);
+    const countBefore = completed(DLG).count;
+    const c = await call('POST', '/api/dialogue/complete', { id: DLG, correct: 1, total: 2, clientId: cid('rm2') });
+    assert.strictEqual(c.status, 200, JSON.stringify(c.body));
+    assert.strictEqual(completed(DLG).count, countBefore + 1);
+    const actBefore = activityLog('words').length;
+    const a = await call('POST', '/api/activity/log', { correct: true, source: 'words', clientId: cid('rm3') });
+    assert.strictEqual(a.status, 200, JSON.stringify(a.body));
+    assert.strictEqual(activityLog('words').length, actBefore + 1);
+  });
+});
+
+test('grade：attempts 已落盘后学习活动写失败也返回 200', async () => {
+  const n = attempts().length;
+  await withUnwritable('activity.json', async () => {
+    const g = await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x', clientId: cid('rm4') });
+    assert.strictEqual(g.status, 200, JSON.stringify(g.body));
+  });
+  assert.strictEqual(attempts().length, n + 1);
+  const again = await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x', clientId: cid('rm4') });
+  assert.strictEqual(again.body.duplicate, true, '去重表照常登记，重放不再重复记录');
+});
+
 (async () => {
   const app = express();
   app.use(express.json());

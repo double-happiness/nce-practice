@@ -935,6 +935,25 @@ test('speaking: clientId 格式不合法时忽略（照常记录、不去重）�
   assert.strictEqual(await speakingCount(), before + 3);
 });
 
+test('speaking: 去重表（client-ids.json）写失败时仍返回 200，记录照常落盘', async () => {
+  const f = path.join(PROFILES_DIR, ctx.tempId, 'client-ids.json');
+  const bak = `${f}.bak-test`;
+  if (fs.existsSync(f)) fs.renameSync(f, bak);
+  fs.mkdirSync(f); // 同名目录让原子写的 rename 失败
+  try {
+    const before = await speakingCount();
+    const r = isOk(await speakSubmit({ clientId: 'spkrm' + Date.now().toString(36) + 'ab' }), '去重表写失败');
+    assert.ok(r.entry && r.entry.id);
+    assert.strictEqual(await speakingCount(), before + 1);
+  } finally {
+    fs.rmSync(f, { recursive: true, force: true });
+    for (const x of fs.readdirSync(path.dirname(f))) {
+      if (x.startsWith('client-ids.json.tmp.')) fs.rmSync(path.join(path.dirname(f), x), { force: true });
+    }
+    if (fs.existsSync(bak)) fs.renameSync(bak, f);
+  }
+});
+
 test('speaking: 离线补传按 clientTs 落账（记录、学习活动日历、ielts.json 按 ts 有序），不可信的 clientTs 用服务器时间', async () => {
   const DAY = 24 * 3600 * 1000;
   const clientTs = Date.now() - 2 * DAY;

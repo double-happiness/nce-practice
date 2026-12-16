@@ -18,7 +18,7 @@ router.post('/activity/log', (req, res) => {
   }
   if (dedupe.seen(body.clientId)) return res.json({ ok: true, duplicate: true });
   activity.record(!!body.correct, source, recordTime(body.clientTs)); // 落账规则见 lib/client-ts.js
-  dedupe.remember(body.clientId);
+  dedupe.rememberSafe(body.clientId, `activity-${source}`); // 活动已落盘，去重表写失败不返回 500
   res.json({ ok: true });
 });
 

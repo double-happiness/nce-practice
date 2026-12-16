@@ -28,15 +28,6 @@ function recordActivity(correct, source, ts) {
   }
 }
 
-// 记下已处理的离线补传 clientId；写失败只打日志：记录已落盘，返回 500 反而会让客户端重放出重复记录
-function rememberClientId(clientId, source) {
-  try {
-    dedupe.remember(clientId);
-  } catch (e) {
-    console.error(`[ielts] clientId 去重记录写入失败 source=${source}: ${e.message}`);
-  }
-}
-
 // ---- 枚举（与设计文档 §3 保持一致）----
 const TOPICS = {
   academic: '学术通用',
@@ -568,7 +559,7 @@ router.post('/ielts/speaking/submit', (req, res) => {
   const user = ielts.loadUser();
   insertByTs(user.speakings, entry);
   ielts.saveUser(user);
-  rememberClientId(body.clientId, 'ielts-speaking');
+  dedupe.rememberSafe(body.clientId, 'ielts-speaking'); // 记录已落盘，去重表写失败只打日志
   recordActivity(true, 'ielts-speaking', entry.ts);
   res.json({ ok: true, entry, band: entry.band });
 });

@@ -99,8 +99,13 @@ router.post('/dialogue/grade', (req, res) => {
   const db = load();
   db.attempts.push({ id, turn: idx, correct, ts });
   save(db);
-  activity.logBatch([{ ts, correct, source: 'dialogue' }]);
-  dedupe.remember(clientId);
+  // attempts 已落盘：后面两步写失败只打日志，返回 500 会让 outbox 重放出重复的 attempts
+  dedupe.rememberSafe(clientId, 'dialogue-grade');
+  try {
+    activity.logBatch([{ ts, correct, source: 'dialogue' }]);
+  } catch (e) {
+    console.error(`[dialogue] 学习活动记录失败: ${e.message}`);
+  }
 
   res.json(result);
 });
@@ -123,7 +128,7 @@ router.post('/dialogue/complete', (req, res) => {
     ts: isLatest ? ts : prev.ts,
   };
   save(db);
-  dedupe.remember(clientId);
+  dedupe.rememberSafe(clientId, 'dialogue-complete'); // 完成记录已落盘，去重表写失败不返回 500
   res.json(db.completed[id]);
 });
 
