@@ -12,6 +12,22 @@ final class AudioSessionTests: XCTestCase {
     XCTAssertEqual(session.mode, .spokenAudio)
   }
 
+  /// 和 SpeechBridge 里 RecordingAudioSession 相同的调用顺序：从启动时的状态（只设了类别、App 没主动激活）
+  /// 切到 playAndRecord 并激活，再恢复成 playback/spokenAudio 并激活。
+  /// 确认启动时不 setActive 不影响 T7 识别时的切换与恢复（RecordingAudioSession 是 private，这里按同样的参数重放）
+  func testRecordingSwitchAndRestoreFromLaunchState() throws {
+    let session = AVAudioSession.sharedInstance()
+    XCTAssertEqual(session.category, .playback)
+    try session.setCategory(
+      .playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
+    try session.setActive(true)
+    XCTAssertEqual(session.category, .playAndRecord)
+    try session.setCategory(.playback, mode: .spokenAudio)
+    try session.setActive(true)
+    XCTAssertEqual(session.category, .playback)
+    XCTAssertEqual(session.mode, .spokenAudio)
+  }
+
   func testDescribeInterruptionBegan() {
     let entry = AppDelegate.describeInterruption([
       AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue,
