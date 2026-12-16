@@ -1061,8 +1061,17 @@
     startBtn.hidden = !!job;
     cancelBtn.hidden = !job;
     cancelBtn.disabled = !!(job && job.cancelled);
-    var hasFailures = !!(row.result && row.result.failures.length);
-    startBtn.textContent = complete ? '✓ 已下载' : hasFailures ? '重试失败项' : done > 0 ? '继续' : '下载';
+    // 按钮做的事其实都是「把没下的补齐」（失败项也算没下）；只有其余都已下完、只剩失败项时才叫「重试失败项」，
+    // 否则（如中途取消）叫「继续」并注明含几项重试，和取消后的提示「点『继续』可接着下载」一致
+    var failCount = row.result && row.result.failures ? row.result.failures.length : 0;
+    var onlyFailuresLeft = failCount > 0 && total > 0 && done != null && done + failCount >= total;
+    startBtn.textContent = complete
+      ? '✓ 已下载'
+      : onlyFailuresLeft
+        ? '重试失败项'
+        : failCount
+          ? '继续（含重试 ' + failCount + ' 项失败）'
+          : done > 0 ? '继续' : '下载';
     var why = '';
     if (complete) why = '已全部下载';
     else if (problem) why = problem;
