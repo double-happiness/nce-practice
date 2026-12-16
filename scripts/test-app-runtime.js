@@ -1115,7 +1115,7 @@ test('boot：document start 同步建好 __NCE_APP__、固定 onLine、提供 nc
   await waitFor(() => app.version.app === '1.0 (7)', 1000, 'env.info');
   // 全部路由挂上，按文件名排序
   const routes = rt.localApi().routes();
-  assert.strictEqual(routes.length, 117, `路由数 ${routes.length}`);
+  assert.strictEqual(routes.length, 118, `路由数 ${routes.length}`);
   const files = rt.localApi().status().mounted;
   assert.deepStrictEqual(files, files.slice().sort());
   assert.strictEqual(files.length, 29);
@@ -1736,6 +1736,8 @@ function buildCorpus() {
   });
   get('dialogue/:id 不存在 404', '/api/dialogue/no-such-dialogue');
   get('dialogue/:id 参数解码失败 500', '/api/dialogue/%E0%A4%A');
+  get('dialogue/:id/script', (c) => `/api/dialogue/${encodeURIComponent(c.dlgId)}/script`);
+  get('dialogue/:id/script 不存在 404', '/api/dialogue/no-such-dialogue/script');
   post('dialogue/grade', '/api/dialogue/grade', (c) => ({ id: c.dlgId, turn: c.dlgTurn, response: 'Hello, nice to meet you.', clientId: 'dlg-1', clientTs: c.now - 30000 }));
   post('dialogue/grade 重放', '/api/dialogue/grade', (c) => ({ id: c.dlgId, turn: c.dlgTurn, response: 'Hello, nice to meet you.', clientId: 'dlg-1', clientTs: c.now - 30000 }));
   post('dialogue/grade turn 越界 400', '/api/dialogue/grade', (c) => ({ id: c.dlgId, turn: 999 }));
@@ -2111,7 +2113,7 @@ test('对拍：同一份请求语料在 App 运行时与真实 Express 上逐条
 // 只能走到错误路径的端点：写作 AI 批改在 App 里关闭（MVP，D4），两边都按「未开启」返回错误
 const EXPECTED_NO_2XX = ['POST /api/ielts/writing/:id/ai-review'];
 
-test('对拍：覆盖全部 117 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
+test('对拍：覆盖全部 118 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
   assert.ok(parity.routes, '依赖上一项对拍');
   const missing = parity.routes.filter((r) => !r.hits).map((r) => `${r.method} ${r.path}`);
   const noOk = parity.routes.filter((r) => r.hits && !r.ok && !EXPECTED_NO_2XX.includes(`${r.method} ${r.path}`)).map((r) => `${r.method} ${r.path}`);
