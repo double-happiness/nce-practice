@@ -1,0 +1,52 @@
+# xcodegen 工程描述：生成 NCESpike.xcodeproj（纯 Swift，无第三方依赖）
+# 生成：xcodegen generate --spec project.yml
+name: NCESpike
+options:
+  bundleIdPrefix: local.spike
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"   # 只跑模拟器，不签名
+    CODE_SIGN_IDENTITY: ""
+    DEVELOPMENT_TEAM: ""
+targets:
+  NCESpike:
+    type: application
+    platform: iOS
+    sources:
+      - path: Spike
+      # www 作为 folder reference 整体拷进 bundle，保留目录结构
+      - path: www
+        type: folder
+        buildPhase: resources
+      # 项目真实前端 public/ 的拷贝（不含大批 MP3），-real 启动参数时加载
+      - path: www-real
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.spike.ncespike
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: Spike/Info.plist
+    info:
+      path: Spike/Info.plist
+      properties:
+        CFBundleDisplayName: NCESpike
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        NSMicrophoneUsageDescription: 跟读与口语练习需要录音
+        NSSpeechRecognitionUsageDescription: 口语练习需要把你的发音转成文字
+        UIBackgroundModes: [audio]
