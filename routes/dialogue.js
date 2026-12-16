@@ -11,6 +11,7 @@ const { publicDialogue, publicSummary, buildMeta, isLearnerTurn } = require('../
 const activity = require('../lib/activity');
 const dlgSrs = require('../lib/dialogue-srs');
 const dedupe = require('../lib/client-dedupe');
+const { recordTime } = require('../lib/client-ts');
 
 const router = express.Router();
 
@@ -30,17 +31,6 @@ function save(obj) {
 
 function allDialogues() {
   return data.getDialogues();
-}
-
-// 离线补传（public/js/offline-outbox.js）会带上作答发生时的 clientTs：记录按真实练习时间落账。
-// 只接受「2020 年以后、不晚于服务器时间 5 分钟」的值，其余（缺失、乱填、时钟偏差过大）用服务器时间。
-const MIN_CLIENT_TS = Date.UTC(2020, 0, 1);
-const MAX_CLIENT_SKEW_MS = 5 * 60 * 1000;
-function recordTime(body) {
-  const now = Date.now();
-  const ts = Number(body && body.clientTs);
-  if (!Number.isFinite(ts) || ts < MIN_CLIENT_TS || ts > now + MAX_CLIENT_SKEW_MS) return now;
-  return Math.min(Math.round(ts), now);
 }
 
 // GET /dialogue/meta —— 场景分类与对话数量
@@ -84,7 +74,7 @@ router.get('/dialogue/:id', (req, res) => {
 // 服务端按原文判分并记 attempts / activity。离线补传的作答同样走这里（服务端重判，结果与在线一致），
 // 带 clientId 的重放只记一次。错句进 SRS 由前端拿 srsKey 调 /srs/add（离线时前端把它也排进补传队列）。
 router.post('/dialogue/grade', (req, res) => {
-  const { id, turn, response, clientId } = req.body || {};
+  const { id, turn, response, clientId, clientTs } = req.body || {};
   const d = data.getDLGMAP().get(id);
   if (!d) return res.status(404).json({ error: '对话不存在' });
   const idx = Number(turn);
@@ -105,7 +95,7 @@ router.post('/dialogue/grade', (req, res) => {
   };
   if (dedupe.seen(clientId)) return res.json({ ...result, duplicate: true });
 
-  const ts = recordTime(req.body);
+  const ts = recordTime(clientTs);
   const db = load();
   db.attempts.push({ id, turn: idx, correct, ts });
   save(db);
@@ -118,13 +108,13 @@ router.post('/dialogue/grade', (req, res) => {
 // POST /dialogue/complete  body { id, correct, total, clientId?, clientTs? }
 // 带 clientId 的离线补传只记一次；补传的完成时间早于已有记录时只累加次数、更新最佳，不覆盖「最近一次」
 router.post('/dialogue/complete', (req, res) => {
-  const { id, correct, total, clientId } = req.body || {};
+  const { id, correct, total, clientId, clientTs } = req.body || {};
   if (!id) return res.status(400).json({ error: '缺少 id' });
   const db = load();
   if (dedupe.seen(clientId)) return res.json({ ...(db.completed[id] || {}), duplicate: true });
   const prev = db.completed[id] || { count: 0, best: 0 };
   const score = total > 0 ? Math.round((correct / total) * 100) : 0;
-  const ts = recordTime(req.body);
+  const ts = recordTime(clientTs);
   const isLatest = !prev.ts || ts >= prev.ts;
   db.completed[id] = {
     count: prev.count + 1,

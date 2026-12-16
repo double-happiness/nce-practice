@@ -1,6 +1,6 @@
 'use strict';
-// 情景对话接口回归（离线补传去重 / 记录时间 / stats 路由）：node scripts/test-dialogue-sync.js
-// 隔离：进程内挂载 routes/dialogue.js，并把 lib/profile 的 file() 指到系统临时目录，
+// 情景对话 / 学习活动接口回归（离线补传去重 / 记录时间 / stats 路由）：node scripts/test-dialogue-sync.js
+// 隔离：进程内挂载 routes/dialogue.js、routes/activity.js，并把 lib/profile 的 file() 指到系统临时目录，
 // 不读写 data/profiles 下任何真实学习数据；结束后删除临时目录。
 
 const assert = require('node:assert');
@@ -14,6 +14,7 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nce-dialogue-sync-'));
 profile.file = (name) => path.join(TMP, name);
 
 const router = require('../routes/dialogue');
+const activityRouter = require('../routes/activity');
 
 const readJ = (name, fb) => {
   try {
@@ -24,7 +25,8 @@ const readJ = (name, fb) => {
 };
 const attempts = () => readJ('dialogues.json', { attempts: [] }).attempts;
 const completed = (id) => readJ('dialogues.json', { completed: {} }).completed[id];
-const activityLog = () => readJ('activity.json', { log: [] }).log.filter((e) => e.source === 'dialogue');
+const activityLog = (source = 'dialogue') => readJ('activity.json', { log: [] }).log.filter((e) => e.source === source);
+const DAY = 24 * 3600 * 1000;
 
 const DLG = 'dlg-it-01';
 const TURN = 5; // 标准答案 "Thanks. That's all from me."
@@ -100,6 +102,40 @@ test('clientTs 超前或非法时用服务器时间', async () => {
   for (const a of list) assert.ok(a.ts >= before && a.ts <= Date.now() + 10, `ts=${a.ts}`);
 });
 
+test('clientTs 早于 90 天用服务器时间，90 天内按 clientTs（规则见 lib/client-ts.js）', async () => {
+  const old = Date.now() - 91 * DAY;
+  const recent = Date.now() - 89 * DAY;
+  const before = Date.now();
+  await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x', clientId: cid('old'), clientTs: old });
+  const a = attempts().at(-1);
+  assert.ok(a.ts >= before && a.ts <= Date.now() + 10, `91 天前应改用服务器时间，ts=${a.ts}`);
+  await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x', clientId: cid('recent'), clientTs: recent });
+  assert.strictEqual(attempts().at(-1).ts, recent);
+  assert.strictEqual(activityLog().at(-1).ts, recent);
+});
+
+test('activity/log：clientTs 规则与情景对话一致，同一 clientId 只记一次', async () => {
+  const ts = Date.now() - 2 * 3600 * 1000;
+  const body = { correct: true, source: 'dictation', clientId: cid('act1'), clientTs: ts };
+  const r1 = await call('POST', '/api/activity/log', body);
+  const r2 = await call('POST', '/api/activity/log', body);
+  assert.strictEqual(r1.status, 200);
+  assert.strictEqual(r2.body.duplicate, true);
+  assert.strictEqual(activityLog('dictation').length, 1);
+  assert.strictEqual(activityLog('dictation')[0].ts, ts);
+  const before = Date.now();
+  // 超前 1 分钟（时钟偏差容忍内）→ 截到当前；字符串 / 91 天前 → 服务器时间
+  for (const [i, clientTs] of [Date.now() + 60000, String(ts), Date.now() - 91 * DAY].entries()) {
+    await call('POST', '/api/activity/log', { correct: false, source: 'dictation', clientId: cid(`act2${i}`), clientTs });
+  }
+  for (const e of activityLog('dictation').slice(1)) {
+    assert.ok(e.ts >= before && e.ts <= Date.now(), `应落在服务器当前时间，ts=${e.ts}`);
+  }
+  const bad = await call('POST', '/api/activity/log', { correct: true, source: 'hack' });
+  assert.strictEqual(bad.status, 400);
+  assert.ok(bad.body.error);
+});
+
 test('不带 clientId 的老调用方保持原行为（每次都记）', async () => {
   const n = attempts().length;
   await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x' });
@@ -148,6 +184,7 @@ test('stats 汇总补传后的记录', async () => {
   const app = express();
   app.use(express.json());
   app.use('/api', router);
+  app.use('/api', activityRouter);
   const server = app.listen(0);
   await new Promise((r) => server.once('listening', r));
   base = `http://127.0.0.1:${server.address().port}`;
