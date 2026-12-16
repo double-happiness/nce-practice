@@ -5,7 +5,9 @@ import WebKit
 /// 校验来源 → 解析 { op, args } → 按命名空间分发给 BridgeModule → 按 §8.4 的格式回复。
 final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost {
   static let handlerName = "nce"
-  private static let logCategory = "bridge"
+  /// 看门狗默认时长：模块不覆盖 `replyTimeout(for:)` 时，op 超过 30 s 没回复就回 E_TIMEOUT
+  static let defaultReplyTimeout: TimeInterval = 30
+  fileprivate static let logCategory = "bridge"
   /// op 名只允许小写字母、数字和点，最长 64
   private static let opPattern = try! NSRegularExpression(
     pattern: "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$")
@@ -45,7 +47,9 @@ final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost 
     _ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
     replyHandler: @escaping (Any?, String?) -> Void
   ) {
-    let reply = ReplyOnce(replyHandler)
+    // op 还没校验，只取前 64 个字符用于日志
+    let rawOp = (message.body as? [String: Any])?["op"] as? String ?? "?"
+    let reply = BridgeReply(op: String(rawOp.prefix(64)), replyHandler)
 
     // 1. 来源：只接受主 frame、app://localhost（§12.1）
     let origin = message.frameInfo.securityOrigin
@@ -90,9 +94,16 @@ final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost 
       reply.send(.failure(BridgeError(code: BridgeErrorCode.unknownOp, message: "不支持的操作 \(op)")))
       return
     }
-    module.handle(BridgeCall(op: op, args: args)) { result in
+    Self.dispatch(BridgeCall(op: op, args: args), to: module, reply: reply)
+  }
+
+  /// 把调用交给模块，并按模块为这个 op 声明的时限挂看门狗。主线程调用。
+  /// 模块持有的只是下面这个闭包；闭包被丢掉而没调用时，BridgeReply 随之释放并补 E_IO。
+  static func dispatch(_ call: BridgeCall, to module: BridgeModule, reply: BridgeReply) {
+    if let timeout = module.replyTimeout(for: call.op) { reply.armWatchdog(after: timeout) }
+    module.handle(call) { result in
       if case .failure(let error) = result, error.code != BridgeErrorCode.todo {
-        AppLog.shared.warn(Self.logCategory, "\(op) 失败：\(error.replyText)")
+        AppLog.shared.warn(logCategory, "\(call.op) 失败：\(error.replyText)")
       }
       reply.send(result)
     }
@@ -125,12 +136,43 @@ final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost 
   }
 }
 
-/// 保证 replyHandler 恰好调用一次，并且在主线程调用
-private final class ReplyOnce {
-  private var handler: ((Any?, String?) -> Void)?
+/// 一次 JS → 原生调用的回复：保证 replyHandler 恰好调用一次，并且在主线程调用。
+/// 除了防重复回复，还兜底两种漏回复：
+/// - 看门狗：`armWatchdog(after:)` 之后到点还没回复，回 `E_TIMEOUT`，之后迟到的回复被忽略；
+/// - 释放：最后一个引用消失时还没回复（模块把 reply 闭包丢了），在 deinit 里补 `E_IO`。
+final class BridgeReply {
+  /// deinit 时补的错误
+  static let droppedError = BridgeError.io("内部错误，操作未返回")
 
-  init(_ handler: @escaping (Any?, String?) -> Void) {
+  let op: String
+  /// 只在主线程读写；deinit 时已经没有别的引用，可以直接读
+  private var handler: ((Any?, String?) -> Void)?
+  private var timedOut = false
+  private var watchdog: DispatchWorkItem?
+
+  init(op: String, _ handler: @escaping (Any?, String?) -> Void) {
+    self.op = op
     self.handler = handler
+  }
+
+  deinit {
+    watchdog?.cancel()
+    guard let handler else { return }
+    AppLog.shared.error(BridgeRouter.logCategory, "\(op) 没有回复就被释放，已补 E_IO")
+    let text = Self.droppedError.replyText
+    if Thread.isMainThread {
+      handler(nil, text)
+    } else {
+      DispatchQueue.main.async { handler(nil, text) }
+    }
+  }
+
+  /// 挂看门狗。主线程调用；只持有自身的弱引用，不影响 deinit 兜底
+  func armWatchdog(after seconds: TimeInterval) {
+    watchdog?.cancel()
+    let item = DispatchWorkItem { [weak self] in self?.fireTimeout(after: seconds) }
+    watchdog = item
+    DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: item)
   }
 
   func send(_ result: BridgeResult) {
@@ -139,10 +181,31 @@ private final class ReplyOnce {
       return
     }
     guard let handler else {
-      AppLog.shared.error("bridge", "同一次调用重复回复，已忽略")
+      if timedOut {
+        AppLog.shared.warn(BridgeRouter.logCategory, "\(op) 超时后才回复，已忽略")
+      } else {
+        AppLog.shared.error(BridgeRouter.logCategory, "\(op) 重复回复，已忽略")
+      }
       return
     }
+    deliver(result, via: handler)
+  }
+
+  private func fireTimeout(after seconds: TimeInterval) {
+    guard let handler else { return }
+    timedOut = true
+    let limit = String(format: "%g", seconds)
+    AppLog.shared.error(BridgeRouter.logCategory, "\(op) 超过 \(limit) 秒没有回复，已回 E_TIMEOUT")
+    deliver(
+      .failure(
+        BridgeError(code: BridgeErrorCode.timeout, message: "操作 \(op) 超时（\(limit) 秒内没有返回）")),
+      via: handler)
+  }
+
+  private func deliver(_ result: BridgeResult, via handler: (Any?, String?) -> Void) {
     self.handler = nil
+    watchdog?.cancel()
+    watchdog = nil
     switch result {
     case .success(let value):
       handler(value ?? NSNull(), nil)
@@ -161,6 +224,15 @@ final class CoreBridge: BridgeModule {
 
   func attach(host: BridgeHost) {
     self.host = host
+  }
+
+  func replyTimeout(for op: String) -> TimeInterval? {
+    switch op {
+    // log 同步回复，页面也不等；logs.export 要等用户关闭分享面板，不能被看门狗打断
+    // （漏回复仍由 BridgeReply 的 deinit 兜底）
+    case "log", "logs.export": return nil
+    default: return BridgeRouter.defaultReplyTimeout
+    }
   }
 
   func handle(_ call: BridgeCall, reply: @escaping (BridgeResult) -> Void) {

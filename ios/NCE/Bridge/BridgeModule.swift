@@ -19,6 +19,8 @@ enum BridgeErrorCode {
   static let unknownOp = "E_UNKNOWN_OP"
   /// 消息不是来自主 frame 的 app://localhost
   static let forbidden = "E_FORBIDDEN"
+  /// 路由层看门狗：op 在模块声明的时限内没有回复（§8.4 表里没有超时码，这里补一个）
+  static let timeout = "E_TIMEOUT"
   /// 接口桩：对应任务还没实现
   static let todo = "E_TODO"
 }
@@ -80,17 +82,23 @@ protocol BridgeModule: AnyObject {
   var namespaces: [String] { get }
   /// op 白名单（完整 op 名）；不在里面的 op 由路由回复 E_UNKNOWN_OP，不会到达 handle
   var ops: Set<String> { get }
-  /// 在主线程被调用。`reply` 可以在任意线程调用，必须且只能调用一次
+  /// 在主线程被调用。`reply` 可以在任意线程调用，必须且只能调用一次。
+  /// 兜底：超过 `replyTimeout(for:)` 还没回复，路由回 E_TIMEOUT；`reply` 没被调用就被释放，路由回 E_IO
   func handle(_ call: BridgeCall, reply: @escaping (BridgeResult) -> Void)
   /// 注册到 app://localhost/__native/ 下的路由（默认没有）
   func nativeRoutes() -> [NativeRoute]
   /// 注册时由路由调用一次，模块可以保存 host（弱引用）用来发事件
   func attach(host: BridgeHost)
+  /// 看门狗时长（秒）：op 在这段时间内没有回复，路由回 `E_TIMEOUT`，之后迟到的回复被忽略。
+  /// 默认 `BridgeRouter.defaultReplyTimeout`（30 s）；返回 nil 表示不设超时（例如要等用户关闭分享面板的 logs.export）。
+  /// 有长操作的模块（快照恢复、语音会话等）按 op 覆盖这个方法。
+  func replyTimeout(for op: String) -> TimeInterval?
 }
 
 extension BridgeModule {
   func nativeRoutes() -> [NativeRoute] { [] }
   func attach(host: BridgeHost) {}
+  func replyTimeout(for op: String) -> TimeInterval? { BridgeRouter.defaultReplyTimeout }
 }
 
 /// 参数读取与类型校验，失败时抛 E_BAD_ARGS
