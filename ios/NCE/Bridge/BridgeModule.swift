@@ -95,12 +95,16 @@ protocol BridgeModule: AnyObject {
   /// 默认 `BridgeRouter.defaultReplyTimeout`（30 s）；返回 nil 表示不设超时（例如要等用户关闭分享面板的 logs.export）。
   /// 有长操作的模块（快照恢复、语音会话等）按 op 覆盖这个方法。
   func replyTimeout(for op: String) -> TimeInterval?
+  /// 页面没有经过正常卸载就没了（网页内容进程被系统终止）：替旧页面收尾（停麦克风、丢弃等待中的请求）。
+  /// 主线程调用，此时新页面还没有开始加载。正常的 reload 不会触发：旧页面会收到 pagehide，由页面脚本自己收尾。
+  func pageDidReset()
 }
 
 extension BridgeModule {
   func nativeRoutes() -> [NativeRoute] { [] }
   func attach(host: BridgeHost) {}
   func replyTimeout(for op: String) -> TimeInterval? { BridgeRouter.defaultReplyTimeout }
+  func pageDidReset() {}
 }
 
 /// 参数读取与类型校验，失败时抛 E_BAD_ARGS

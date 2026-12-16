@@ -37,6 +37,11 @@ final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost 
     }
   }
 
+  /// 网页内容进程终止时由 WebViewController 在重新加载之前调用，转发给各模块
+  func notifyPageDidReset() {
+    for module in modules { module.pageDidReset() }
+  }
+
   static func namespace(of op: String) -> String {
     op.split(separator: ".", maxSplits: 1).first.map(String.init) ?? op
   }

@@ -313,6 +313,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
   /// 进程在首个页面提交前就终止时 webView.url 为 nil，reload() 什么都不做，要重新 load 起始页；
   /// 短时间内反复终止（崩溃循环）时不再重载，改为提示。
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+    router.notifyPageDidReset()  // 页面发不出 pagehide，先让桥模块替它收尾（停麦克风等）
     switch Self.recoveryAction(
       currentURL: webView.url, limiter: &contentProcessRestarts, now: Date())
     {

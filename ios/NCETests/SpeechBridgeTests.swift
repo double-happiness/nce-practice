@@ -1,8 +1,9 @@
+import Speech
 import XCTest
 
 @testable import NCE
 
-/// SpeechBridge 里不需要麦克风就能验证的部分：开始前的检查与错误码
+/// SpeechBridge 里不需要麦克风就能验证的部分：开始前的检查与错误码、页面重置时的收尾
 final class SpeechBridgeTests: XCTestCase {
   // MARK: - 错误码：暂时不能开始（可重试）和这台设备不支持要分开
 
@@ -39,5 +40,34 @@ final class SpeechBridgeTests: XCTestCase {
     XCTAssertEqual(errors.map(\.code), [BridgeErrorCode.unsupported])
     XCTAssertEqual(
       SpeechBridge.availabilityReport(lang: "xx-XX")["reason"] as? String, "locale-unsupported")
+  }
+
+  // MARK: - 网页内容进程终止
+
+  /// 还没开始采集的会话（不碰麦克风），接到 bridge 的回调上
+  private func makeIdleSession(_ bridge: SpeechBridge, id: String) throws
+    -> SpeechRecognitionSession
+  {
+    let recognizer = try XCTUnwrap(SFSpeechRecognizer(locale: Locale(identifier: "en-US")))
+    let options = try SpeechBridge.parseStartOptions([
+      "sessionId": id, "lang": "en-US", "continuous": true,
+    ])
+    return bridge.makeSession(options: options, recognizer: recognizer)
+  }
+
+  func testPageDidResetAbortsActiveSession() throws {
+    let bridge = SpeechBridge()
+    let session = try makeIdleSession(bridge, id: "old-1")
+    bridge.active = session
+    bridge.pageDidReset()
+    XCTAssertTrue(session.finished, "旧页面没了，识别必须停下，不能等 30 秒空闲超时")
+    XCTAssertNil(bridge.active)
+  }
+
+  func testPageDidResetDropsPendingStart() {
+    let bridge = SpeechBridge()
+    bridge.pendingStart = PendingStart(sessionId: "old-1")
+    bridge.pageDidReset()
+    XCTAssertNil(bridge.pendingStart, "等权限的 start 也要作废，不能替已经不在的页面开始识别")
   }
 }

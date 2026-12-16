@@ -43,8 +43,8 @@ final class SpeechBridge: BridgeModule {
 
   private weak var host: BridgeHost?
   /// 已收到 start、正在等权限的会话（同一时刻最多一个）
-  private var pendingStart: PendingStart?
-  private var active: SpeechRecognitionSession?
+  var pendingStart: PendingStart?
+  var active: SpeechRecognitionSession?
   private let audioSession = RecordingAudioSession()
   private var observers: [NSObjectProtocol] = []
 
@@ -217,14 +217,7 @@ final class SpeechBridge: BridgeModule {
           message: "音频会话被占用（例如正在通话）：\(error.localizedDescription)"))
     }
 
-    let session = SpeechRecognitionSession(
-      options: options, recognizer: recognizer,
-      emit: { [weak self] payload in
-        self?.host?.emit(channel: Self.channel, payload: payload)
-      },
-      onFinish: { [weak self] session in
-        self?.sessionDidFinish(session)
-      })
+    let session = makeSession(options: options, recognizer: recognizer)
     do {
       try session.begin()
     } catch {
@@ -260,6 +253,20 @@ final class SpeechBridge: BridgeModule {
     return nil
   }
 
+  /// 建一个还没开始采集的会话：事件发给页面，结束时回到 sessionDidFinish
+  func makeSession(options: SpeechRecognitionSession.Options, recognizer: SFSpeechRecognizer)
+    -> SpeechRecognitionSession
+  {
+    SpeechRecognitionSession(
+      options: options, recognizer: recognizer,
+      emit: { [weak self] payload in
+        self?.host?.emit(channel: Self.channel, payload: payload)
+      },
+      onFinish: { [weak self] session in
+        self?.sessionDidFinish(session)
+      })
+  }
+
   private func sessionDidFinish(_ session: SpeechRecognitionSession) {
     if active === session { active = nil }
     audioSession.scheduleRestore(after: RecordingAudioSession.restoreDelay)
@@ -279,6 +286,19 @@ final class SpeechBridge: BridgeModule {
     } else {
       session.requestStop()
     }
+  }
+
+  // MARK: - 页面重置
+
+  /// 网页内容进程被系统终止：旧页面的 pagehide 发不出来，没人会再 stop / abort，
+  /// 不管的话麦克风要开到空闲超时，一直有人说话就一直续下去。
+  /// 正在等权限的 start 也作废，免得用户点完权限框后替一个已经不存在的页面开始识别。
+  func pageDidReset() {
+    pendingStart = nil
+    guard let session = active else { return }
+    AppLog.shared.warn(
+      Self.logCategory, "网页内容进程已终止，中止识别", ctx: ["sessionId": session.options.sessionId])
+    session.finish(error: nil, message: nil, deliverPending: false)
   }
 
   // MARK: - 系统事件：来电等打断、媒体服务重置、进入后台
@@ -424,7 +444,7 @@ enum SpeechErrorCode {
 }
 
 /// 等权限的 start（用对象身份判断是否已被取消）
-private final class PendingStart {
+final class PendingStart {
   let sessionId: String
 
   init(sessionId: String) {
