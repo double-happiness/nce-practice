@@ -4,11 +4,11 @@
 //   GET  /api/vocab-test/overview?book=X  听/读/总词汇量（routes/vocaboverview.js）
 //   GET  /api/vocab-test/trend?book=X     词汇量趋势点（routes/vocaboverview.js）
 //   GET  /api/plan/overview               streak / skills / level（routes/plan.js）
-//   GET  /api/progress                    刷题总量 / 正确率（server.js）
+//   GET  /api/progress                    刷题总量 / 正确率（routes/core.js）
 //   GET  /api/stats/overview              薄弱语法点（routes/stats.js）
 //   GET  /api/stats/training              对话正确率 / 句型薄弱（routes/stats.js）
 //   GET  /api/transform/stats             句型转换总正确率（routes/transform.js）
-//   GET  /api/meta                        各册课数（server.js）
+//   GET  /api/meta                        各册课数（routes/core.js）
 //   POST /api/plan/level {level}          写入水平预设 starter/medium/sprint（routes/plan.js）
 //   GET  /api/ielts/summary               雅思听说读写四项近 3 次均分、总分估算、词汇诊断（routes/ielts.js，静默请求，失败不显示）
 (function () {
