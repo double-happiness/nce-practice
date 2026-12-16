@@ -280,7 +280,7 @@ final class CoreBridge: BridgeModule {
     }
   }
 
-  /// 把 Documents/Logs 下的日志交给分享面板；用户关闭面板后回复 { shared }
+  /// 把 Documents/Logs 下的日志交给分享面板；用户关闭面板后回复 { shared }，弹不出来回 E_IO
   private func exportLogs(reply: @escaping (BridgeResult) -> Void) {
     AppLog.shared.flush { [weak self] in
       let files = AppLog.shared.logFiles()
@@ -292,8 +292,13 @@ final class CoreBridge: BridgeModule {
         reply(.failure(.io("当前没有可用的界面来弹出分享面板")))
         return
       }
-      ShareSheet.present(urls: files, from: presenter) { completed in
-        reply(.success(["shared": completed]))
+      ShareSheet.present(urls: files, from: presenter) { outcome in
+        switch outcome {
+        case .dismissed(let completed):
+          reply(.success(["shared": completed]))
+        case .presentFailed:
+          reply(.failure(.io("分享面板弹不出来（界面不在前台或被其他弹窗占用）")))
+        }
       }
     }
   }

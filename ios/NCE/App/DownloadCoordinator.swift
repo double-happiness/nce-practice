@@ -44,8 +44,15 @@ final class DownloadCoordinator: NSObject, WKDownloadDelegate {
     let size = (try? destination.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? -1
     AppLog.shared.info(
       Self.logCategory, "下载完成 Exports/\(destination.lastPathComponent)", ctx: ["bytes": size])
-    ShareSheet.present(urls: [destination], from: presenter) { completed in
-      AppLog.shared.info(Self.logCategory, "分享面板关闭", ctx: ["completed": completed])
+    ShareSheet.present(urls: [destination], from: presenter) { outcome in
+      switch outcome {
+      case .dismissed(let completed):
+        AppLog.shared.info(Self.logCategory, "分享面板关闭", ctx: ["completed": completed])
+      case .presentFailed:
+        // 文件已经在 Documents/Exports/，用户仍可在「文件」App 里找到
+        AppLog.shared.error(
+          Self.logCategory, "分享面板弹不出来，文件留在 Exports/\(destination.lastPathComponent)")
+      }
     }
   }
 
@@ -95,9 +102,17 @@ final class DownloadCoordinator: NSObject, WKDownloadDelegate {
 
 /// 系统分享面板（导出备份、导出日志共用）
 enum ShareSheet {
-  /// 弹出分享面板；用户关闭后在主线程回调 completed（是否完成了某个分享动作）
+  enum Outcome: Equatable {
+    /// 用户关闭了面板；completed 表示是否完成了某个分享动作
+    case dismissed(completed: Bool)
+    /// 面板弹不出来（界面不在窗口上，或多次重试仍被 UIKit 拒绝）
+    case presentFailed
+  }
+
+  /// 弹出分享面板，在主线程回调结果：用户关闭面板后是 `.dismissed`，弹不出来是 `.presentFailed`。
+  /// 面板被 UIKit 静默丢弃时 completion 不会被调用，随控制器一起释放（桥的 BridgeReply 会兜底回 E_IO）。
   static func present(
-    urls: [URL], from presenter: UIViewController?, completion: @escaping (Bool) -> Void
+    urls: [URL], from presenter: UIViewController?, completion: @escaping (Outcome) -> Void
   ) {
     let controller = UIActivityViewController(activityItems: urls, applicationActivities: nil)
     controller.completionWithItemsHandler = { activity, completed, _, error in
@@ -105,11 +120,11 @@ enum ShareSheet {
         AppLog.shared.error(
           "download", "分享失败（\(activity?.rawValue ?? "")）：\(String(describing: error))")
       }
-      DispatchQueue.main.async { completion(completed) }
+      DispatchQueue.main.async { completion(.dismissed(completed: completed)) }
     }
     presentSafely(controller, from: presenter) {
       AppLog.shared.error("download", "没有可用的界面来弹出分享面板")
-      completion(false)
+      completion(.presentFailed)
     }
     AppLog.shared.info("download", "弹出分享面板", ctx: ["files": urls.map(\.lastPathComponent)])
   }
