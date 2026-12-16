@@ -18,6 +18,8 @@
  *                         导出方式，默认 development；ad-hoc、app-store-connect 需要付费账号
  *   --team <Team ID>      签名团队，也可以用环境变量 NCE_TEAM_ID；不指定时从钥匙串里 Apple Development 证书的 OU 读出
  *                         （只认 Apple WWDR 签发的证书，自签名证书跳过）；有多个团队时必须指定
+ *   --fix-wwdr            签名身份因为缺 Apple WWDR G3 中间证书而无效时，从 Apple 官网下载它，核对 SHA-256 指纹和证书链后
+ *                         导入 login 钥匙串，再继续往下做；不加这个选项时只提示，不改钥匙串
  *   --bundle-id <id>      覆盖 Bundle ID（默认取 ios/project.yml 的 NCE_BUNDLE_ID）；免费账号报 ID 冲突时加后缀重试
  *   --unsigned            CODE_SIGNING_ALLOWED=NO 归档，打成未签名 IPA，只用来校验结构
  *   --install             构建后用 devicectl 装到 iPhone 并启动（只支持 development、ad-hoc；ad-hoc 必须先归档导出，再装导出的包）
@@ -84,6 +86,12 @@ const METHODS = {
 const DEV_IDENTITY_PREFIXES = ['Apple Development', 'iPhone Developer'];
 // 给开发者签发证书的 Apple 中间 CA；G3、G6 等各代的 CN 相同，用 OU 区分
 const WWDR_NAME = 'Apple Worldwide Developer Relations Certification Authority';
+// 签发 Apple Development 证书的那一代；缺了它，证书链接不到 Apple Root CA，签名身份就无效。到期日 2030-02-20
+const WWDR_G3 = {
+  url: 'https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer',
+  sha256: 'DC:F2:18:78:C7:7F:41:98:E4:B4:61:4F:03:D6:96:D8:9C:66:C6:60:08:D4:24:4E:1B:99:16:1A:AC:91:60:1F',
+};
+const SYSTEM_ROOTS_KEYCHAIN = '/System/Library/Keychains/SystemRootCertificates.keychain';
 const LFS_POINTER_PREFIX = 'version https://git-lfs';
 // 免费账号的描述文件有效期是 7 天；付费账号约 1 年。按「有效期不超过 8 天」判定为免费账号，留 1 天余量
 const FREE_PROFILE_MAX_DAYS = 8;
@@ -98,6 +106,7 @@ const IPA_TOP_LEVEL_ALLOWED = new Set(['Payload', 'SwiftSupport', 'Symbols', 'BC
 const USAGE = `用法：node scripts/ios-package.js [选项]
   --method <development|ad-hoc|app-store-connect>  导出方式，默认 development
   --team <Team ID>            签名团队（也可用环境变量 NCE_TEAM_ID），默认从开发证书读出
+  --fix-wwdr                  缺 Apple WWDR G3 中间证书时下载、核验并导入 login 钥匙串（默认只提示，不改钥匙串）
   --bundle-id <id>            覆盖 Bundle ID（默认 ios/project.yml 的 NCE_BUNDLE_ID）
   --unsigned                  不签名，只出结构校验用的 IPA（不能装到手机）
   --install                   构建后直接装到连着的 iPhone 并启动（首次装机会自动注册这台设备）
@@ -201,6 +210,7 @@ function parseOptions(argv) {
     options: {
       method: { type: 'string' },
       team: { type: 'string' },
+      'fix-wwdr': { type: 'boolean' },
       'bundle-id': { type: 'string' },
       unsigned: { type: 'boolean' },
       install: { type: 'boolean' },
@@ -224,12 +234,13 @@ function parseOptions(argv) {
     bundleId: values['bundle-id'],
     method: values.method,
     team: values.team,
+    fixWwdr: !!values['fix-wwdr'],
   };
   if (options.help) return options;
 
   if (options.ipa !== undefined && !options.verifyOnly) throw new Error('--ipa 只能和 --verify 一起用');
   if (options.verifyOnly) {
-    const extra = ['method', 'team', 'bundle-id', 'unsigned', 'install', 'device', 'upload'].filter((key) => values[key] !== undefined);
+    const extra = ['method', 'team', 'fix-wwdr', 'bundle-id', 'unsigned', 'install', 'device', 'upload'].filter((key) => values[key] !== undefined);
     if (extra.length) throw new Error(`--verify 只校验已有 IPA，不能再带 ${extra.map((key) => `--${key}`).join('、')}`);
     return options;
   }
@@ -238,7 +249,7 @@ function parseOptions(argv) {
     throw new Error(`--method 只能是 ${Object.keys(METHODS).join(' / ')}，收到「${options.method}」`);
   }
   if (options.unsigned) {
-    const conflicts = ['method', 'team', 'install', 'device', 'upload'].filter((key) => values[key] !== undefined);
+    const conflicts = ['method', 'team', 'fix-wwdr', 'install', 'device', 'upload'].filter((key) => values[key] !== undefined);
     if (conflicts.length) throw new Error(`--unsigned 不签名，不能再带 ${conflicts.map((key) => `--${key}`).join('、')}`);
   }
   if (options.upload) {
@@ -357,9 +368,9 @@ function subjectField(subject, key) {
   return '';
 }
 
-/** 钥匙串里名称包含 commonName 的证书（只读公开部分） */
-function readKeychainCerts(commonName) {
-  const pem = run('security', ['find-certificate', '-a', '-c', commonName, '-p'], { allowFail: true }).stdout;
+/** 钥匙串里名称包含 commonName 的证书（只读公开部分）；不指定 keychain 时查默认搜索列表 */
+function readKeychainCerts(commonName, keychain) {
+  const pem = run('security', ['find-certificate', '-a', '-c', commonName, '-p', ...(keychain ? [keychain] : [])], { allowFail: true }).stdout;
   const certs = [];
   for (const block of pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g) || []) {
     try {
@@ -376,41 +387,146 @@ function isIssuedByWwdr(cert) {
 }
 
 /**
- * 钥匙串里有效的开发签名身份；Team ID 取证书 subject 的 OU（证书名括号里的是个人 ID，不是 Team ID）。
+ * 钥匙串里的开发签名身份，分成有效（usable）、无效（invalid，证书和私钥都在，但 security 不认）、
+ * 不是 Apple 签发的（foreign）三组。
+ * Team ID 取证书 subject 的 OU（证书名括号里的是个人 ID，不是 Team ID）。
  * 证书名和 OU 谁都能写，自签名的测试证书也可能叫「Apple Development: …」，所以只认 Apple WWDR 签发的。
  */
-function listDevelopmentIdentities() {
-  const output = run('security', ['find-identity', '-v', '-p', 'codesigning']).stdout;
-  const identities = [];
-  for (const match of output.matchAll(/^\s*\d+\)\s+([0-9A-F]{40})\s+"([^"]+)"/gm)) {
-    if (DEV_IDENTITY_PREFIXES.some((prefix) => match[2].startsWith(`${prefix}:`))) {
-      identities.push({ sha1: match[1], name: match[2], team: '', teamName: '' });
-    }
+function inspectDevelopmentIdentities() {
+  // 形如「  1) <SHA-1> "Apple Development: …" (CSSMERR_TP_NOT_TRUSTED)」，有效的没有末尾的错误码
+  const find = (flags) => {
+    const output = run('security', ['find-identity', ...flags, '-p', 'codesigning']).stdout;
+    const found = [...output.matchAll(/^\s*\d+\)\s+([0-9A-F]{40})\s+"([^"]+)"(?:\s+\((\w+)\))?/gm)];
+    return found.filter((m) => DEV_IDENTITY_PREFIXES.some((prefix) => m[2].startsWith(`${prefix}:`)));
+  };
+  const validSha1 = new Set(find(['-v']).map((m) => m[1]));
+  const identities = new Map();
+  for (const [, id, name, reason] of find([])) {
+    // 不带 -v 时，有效的身份会在「Valid identities only」一段里再列一次
+    if (!identities.has(id)) identities.set(id, { sha1: id, name, reason: reason || '', cert: null, team: '', teamName: '' });
   }
-  if (!identities.length) return identities;
+  const report = { usable: [], invalid: [], foreign: [] };
+  if (!identities.size) return report;
 
   const certsBySha1 = new Map();
-  for (const cert of DEV_IDENTITY_PREFIXES.flatMap(readKeychainCerts)) certsBySha1.set(cert.fingerprint.replace(/:/g, ''), cert);
-  return identities.filter((identity) => {
+  for (const cert of DEV_IDENTITY_PREFIXES.flatMap((prefix) => readKeychainCerts(prefix))) certsBySha1.set(cert.fingerprint.replace(/:/g, ''), cert);
+  for (const identity of identities.values()) {
     const cert = certsBySha1.get(identity.sha1);
-    if (!cert) return true; // 读不到证书内容时保留，由 resolveTeam 报「读不出 Team ID」
-    identity.team = subjectField(cert.subject, 'OU');
-    identity.teamName = subjectField(cert.subject, 'O');
-    if (isIssuedByWwdr(cert)) return true;
-    const issuer = cert.issuer === cert.subject ? '自签名' : `签发者是「${subjectField(cert.issuer, 'CN') || '未知'}」`;
-    warn(`跳过证书「${identity.name}」（OU=${identity.team || '空'}）：${issuer}，不是 Apple 签发的开发证书`);
-    return false;
-  });
+    // 读不到证书内容时照样保留，由 resolveTeam 报「读不出 Team ID」
+    if (cert) {
+      Object.assign(identity, { cert, team: subjectField(cert.subject, 'OU'), teamName: subjectField(cert.subject, 'O') });
+      if (!isIssuedByWwdr(cert)) {
+        report.foreign.push(identity);
+        continue;
+      }
+    }
+    (validSha1.has(identity.sha1) ? report.usable : report.invalid).push(identity);
+  }
+  return report;
 }
 
-function resolveTeam(requestedTeam) {
+function hasWwdrG3() {
+  return readKeychainCerts(WWDR_NAME).some((cert) => cert.fingerprint256 === WWDR_G3.sha256);
+}
+
+/** 签名身份为什么无效：expired 证书过期；missing-g3 缺 WWDR G3 中间证书；other 其它（看 security 的错误码） */
+function diagnoseIdentity(identity) {
+  if (identity.cert && Date.parse(identity.cert.validTo) < Date.now()) return 'expired';
+  if (identity.cert && subjectField(identity.cert.issuer, 'OU') === 'G3' && !hasWwdrG3()) return 'missing-g3';
+  return 'other';
+}
+
+function invalidIdentityError(identities, ctx) {
+  const causes = new Set();
+  const lines = identities.map((identity) => {
+    const cause = diagnoseIdentity(identity);
+    causes.add(cause);
+    const why = {
+      expired: () => `证书已于 ${formatLocalTime(identity.cert.validTo)} 过期`,
+      'missing-g3': () => '钥匙串里缺少签发它的 Apple WWDR G3 中间证书，证书链接不到 Apple Root CA',
+      other: () => `security 报 ${identity.reason || '无效，没有给出原因'}`,
+    }[cause]();
+    return `「${identity.name}」（Team ${identity.team || '未知'}）：${why}`;
+  });
+  const hints = [];
+  if (causes.has('missing-g3')) {
+    hints.push(
+      '一键修复：在原来的命令后面加上 --fix-wwdr，会从 Apple 官网下载 G3，核对 SHA-256 指纹和证书链后导入 login 钥匙串，再继续往下做：',
+      `  npm run ${ctx.install ? 'ios:device' : 'ios:package'} -- --fix-wwdr`,
+      `想自己动手：下载 ${WWDR_G3.url}，用 shasum -a 256 核对指纹是 ${WWDR_G3.sha256.replace(/:/g, '').toLowerCase()}，再双击导入「登录」钥匙串`,
+    );
+  }
+  if (causes.has('expired')) hints.push('重新生成证书：Xcode → Settings → Accounts 选中账号 → Manage Certificates… → 左下角 + → Apple Development');
+  if (causes.has('other')) {
+    hints.push(
+      '打开「钥匙串访问」，把这张证书和 Apple Worldwide Developer Relations 证书的「信任」都改回「使用系统默认」',
+      '确认签发它的中间证书在钥匙串里（证书「签发者」的 OU 写着是哪一代，可在 https://www.apple.com/certificateauthority/ 下载）',
+      '还不行（比如证书已被吊销）就在 Xcode → Settings → Accounts → Manage Certificates… 里重新生成 Apple Development 证书',
+    );
+  }
+  hints.push('修好后确认：security find-identity -v -p codesigning 能列出这张证书');
+  return new PackageError(`钥匙串里有 Apple Development 证书，但签名身份无效：\n   · ${lines.join('\n   · ')}`, hints);
+}
+
+/** 下载的证书必须和内置指纹一致，并且确实由系统内置的 Apple Root CA 签发；任何一项不符都不导入 */
+function assertGenuineG3(bytes) {
+  const g3 = new crypto.X509Certificate(bytes);
+  if (g3.fingerprint256 !== WWDR_G3.sha256) {
+    throw new PackageError(`下载到的证书 SHA-256 指纹不对，没有导入：\n   实际 ${g3.fingerprint256}\n   应为 ${WWDR_G3.sha256}`, ['可能被网络代理替换了内容：换个网络，或用浏览器从 https://www.apple.com/certificateauthority/ 下载后核对指纹']);
+  }
+  const root = readKeychainCerts('Apple Root CA', SYSTEM_ROOTS_KEYCHAIN).find((cert) => subjectField(cert.subject, 'CN') === 'Apple Root CA');
+  if (!root) throw new PackageError(`系统根证书库里找不到 Apple Root CA，没法核验证书链，没有导入（${SYSTEM_ROOTS_KEYCHAIN}）`);
+  if (!g3.checkIssued(root) || !g3.verify(root.publicKey)) throw new PackageError('下载到的证书不是 Apple Root CA 签发的，没有导入');
+  if (Date.parse(g3.validTo) < Date.now()) throw new PackageError(`WWDR G3 中间证书已于 ${formatLocalTime(g3.validTo)} 过期，没有导入`, ['在 https://www.apple.com/certificateauthority/ 查看新一代中间证书']);
+  return g3;
+}
+
+/** --fix-wwdr：唯一会改钥匙串的地方，只往 login 钥匙串加一张公开的中间证书 */
+function importWwdrG3() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nce-wwdr-'));
+  const file = path.join(tmp, 'AppleWWDRCAG3.cer');
+  try {
+    log(`--fix-wwdr：下载 ${WWDR_G3.url}`);
+    const download = run('curl', ['-fsSL', '--proto', '=https', '--proto-redir', '=https', '--max-time', '60', '-o', file, WWDR_G3.url], { allowFail: true });
+    if (download.status !== 0) {
+      throw new PackageError(`下载 WWDR G3 中间证书失败（curl 退出码 ${download.status}）：${tailLines(download.stderr, 3)}`, ['检查网络后重试，或用浏览器下载后双击导入「登录」钥匙串']);
+    }
+    const g3 = assertGenuineG3(fs.readFileSync(file));
+    log(`--fix-wwdr：SHA-256 指纹一致，由 Apple Root CA 签发，有效期到 ${formatLocalTime(g3.validTo)}`);
+    const keychain = run('security', ['login-keychain']).stdout.trim().replace(/^"|"$/g, '');
+    run('security', ['add-certificates', '-k', keychain, file]);
+    log(`--fix-wwdr：已导入 ${keychain}`);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** 选定签名团队；签名身份无效时给出原因，带 --fix-wwdr 且确实缺 G3 时先导入再重新检查 */
+function resolveTeam(ctx, { team: requestedTeam, fixWwdr }) {
   const loginHints = [
     '打开 Xcode → Settings（设置）→ Accounts，点左下角 + 登录 Apple ID（免费账号即可，会显示为「Personal Team」）',
     '选中这个账号 → Manage Certificates… → 左下角 + → Apple Development，生成开发证书',
     '确认：security find-identity -v -p codesigning 能列出 "Apple Development: …"，然后重新运行本命令',
     '只想先检查包的结构，可以运行：node scripts/ios-package.js --unsigned',
   ];
-  const identities = listDevelopmentIdentities();
+  const ofTeam = (list) => (requestedTeam ? list.filter((i) => i.team === requestedTeam) : list);
+  let report = inspectDevelopmentIdentities();
+  const canFix = !ofTeam(report.usable).length && ofTeam(report.invalid).some((i) => diagnoseIdentity(i) === 'missing-g3');
+  if (fixWwdr && canFix) {
+    importWwdrG3();
+    report = inspectDevelopmentIdentities();
+  } else if (fixWwdr) {
+    log(`--fix-wwdr：${ofTeam(report.usable).length ? '签名身份有效，不需要导入' : '签名身份的问题不是缺 WWDR G3 中间证书'}，没有改动钥匙串`);
+  }
+  for (const { name, team, cert } of report.foreign) {
+    const issuer = cert.issuer === cert.subject ? '自签名' : `签发者是「${subjectField(cert.issuer, 'CN') || '未知'}」`;
+    warn(`跳过证书「${name}」（OU=${team || '空'}）：${issuer}，不是 Apple 签发的开发证书`);
+  }
+  if (!ofTeam(report.usable).length && ofTeam(report.invalid).length) throw invalidIdentityError(ofTeam(report.invalid), ctx);
+
+  const identities = report.usable;
+  const ignored = report.invalid.filter((i) => !identities.some((usable) => usable.team === i.team));
+  if (ignored.length) warn(`另有无效的签名身份，没有采用：${ignored.map((i) => `「${i.name}」（Team ${i.team || '未知'}）`).join('、')}`);
   if (!identities.length) {
     throw new PackageError('钥匙串里没有可用的代码签名身份（Apple Development 证书），没法签名', loginHints);
   }
@@ -1196,7 +1312,7 @@ async function packageApp(options) {
   if (ctx.unsigned) {
     log('签名：不签名（--unsigned）');
   } else {
-    ctx.team = attempt('签名身份', () => resolveTeam(options.team));
+    ctx.team = attempt('签名身份', () => resolveTeam(ctx, options));
     if (ctx.team) log(`签名：Team ${ctx.team.teamId}（${ctx.team.teamName || '团队名未知'}），证书「${ctx.team.identity}」`);
   }
   if (options.upload) {
