@@ -14,7 +14,7 @@ iPhone 上的离线独立 App：Swift 写的壳（WKWebView + `app://` scheme ha
 ## 常用命令
 
 ```bash
-npm run ios:stage       # 生成 ios/build/app/（T0：拷贝 runtime/*.js、写 userscripts.json；content.pack 由 T3 实现）
+npm run ios:stage       # 校验后生成 ios/build/app/：content.pack（约 11.6 MB，67 个模块、327 个内容文件）、pack-report.json、userscripts.json、runtime/；构建出的 App 约 591 MB
 npm run ios:gen         # 由 ios/project.yml 生成 ios/NCE.xcodeproj（会覆盖已生成的工程）
 npm run ios:build:sim   # 模拟器构建（不签名）→ 启动模拟器 → 安装 → 启动 App
 npm run ios:test:sim    # 一键自测（T8）；T0 版只做到构建、安装、启动
