@@ -18,9 +18,11 @@ final class SpeechBridgeTests: XCTestCase {
 
   func testStartBlockerOrderAndCodes() {
     XCTAssertNil(
-      SpeechBridge.startBlocker(permission: .granted, inBackground: false, recognizerAvailable: true))
+      SpeechBridge.startBlocker(
+        permission: .granted, inBackground: false, recognizerAvailable: true))
     XCTAssertEqual(
-      SpeechBridge.startBlocker(permission: .granted, inBackground: true, recognizerAvailable: true)?
+      SpeechBridge.startBlocker(
+        permission: .granted, inBackground: true, recognizerAvailable: true)?
         .code, BridgeErrorCode.busy)
     // 没有权限优先于其他原因：页面要显示去设置里打开权限的指引
     let denied = SpeechBridge.startBlocker(

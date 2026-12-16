@@ -12,18 +12,25 @@ final class AudioSessionTests: XCTestCase {
     XCTAssertEqual(session.mode, .spokenAudio)
   }
 
-  /// 和 SpeechBridge 里 RecordingAudioSession 相同的调用顺序：从启动时的状态（只设了类别、App 没主动激活）
-  /// 切到 playAndRecord 并激活，再恢复成 playback/spokenAudio 并激活。
-  /// 确认启动时不 setActive 不影响 T7 识别时的切换与恢复（RecordingAudioSession 是 private，这里按同样的参数重放）
+  /// 用真实的 AVAudioSession 走一遍识别的切换：从启动时的状态（只设了类别、App 没主动激活）切到 playAndRecord
+  /// 并激活，结束后恢复成 playback/spokenAudio 并停用。什么时候恢复、停用见 RecordingAudioSessionTests
   func testRecordingSwitchAndRestoreFromLaunchState() throws {
+    final class QuietPage: BridgeHost {
+      var presenter: UIViewController?
+      func emit(channel: String, payload: [String: Any]) {}
+      func reloadWebView() {}
+      func queryPagePlayback(_ completion: @escaping (PagePlayback) -> Void) { completion(.quiet) }
+    }
     let session = AVAudioSession.sharedInstance()
     XCTAssertEqual(session.category, .playback)
-    try session.setCategory(
-      .playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
-    try session.setActive(true)
+    var checks: [DispatchWorkItem] = []
+    let page = QuietPage()
+    let recording = RecordingAudioSession(session: session, schedule: { checks.append($1) })
+    recording.host = page
+    try recording.enterRecording()
     XCTAssertEqual(session.category, .playAndRecord)
-    try session.setCategory(.playback, mode: .spokenAudio)
-    try session.setActive(true)
+    recording.scheduleRestore(after: 0)
+    while !checks.isEmpty { checks.removeFirst().perform() }
     XCTAssertEqual(session.category, .playback)
     XCTAssertEqual(session.mode, .spokenAudio)
   }

@@ -6,7 +6,8 @@ import UIKit
 /// speech.* 原生桥：SFSpeechRecognizer 本机离线识别（requiresOnDeviceRecognition），采集方案 S1（§7.3.2、§8.4）。
 ///
 /// - 麦克风由 AVAudioEngine 采集，送进 SFSpeechAudioBufferRecognitionRequest。识别期间音频会话切到 playAndRecord，
-///   结束后稍等一会儿再恢复成 AppDelegate 设的 playback/spokenAudio（口语页会在 end 之后立刻重启识别，避免来回切）。
+///   结束后稍等一会儿再恢复成 AppDelegate 设的 playback/spokenAudio（口语页会在 end 之后立刻重启识别，避免来回切），
+///   确认页面没在录音、没在出声后再停用会话（见 RecordingAudioSession）。
 /// - 同一时刻只有一个识别会话：新的 start 会中止旧会话（旧会话收到 error:aborted + end）；
 ///   上一个 start 还在等权限时再来 start 回 E_BUSY。
 /// - 端点检测看识别结果：1.2 s 没有新的中间结果算一句说完。非连续模式随即定稿并结束；连续模式在内部换一个新请求接着听，
@@ -324,6 +325,12 @@ final class SpeechBridge: BridgeModule {
       ) { [weak self] _ in
         self?.handleDidEnterBackground()
       })
+    observers.append(
+      center.addObserver(
+        forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main
+      ) { [weak self] _ in
+        self?.audioSession.appWillEnterForeground()
+      })
   }
 
   /// 来电、闹钟等打断：中止识别（页面按 aborted 处理：对话页静默收尾，口语页会尝试重启）
@@ -337,7 +344,7 @@ final class SpeechBridge: BridgeModule {
       error: SpeechErrorCode.aborted, message: "录音被系统打断（来电、闹钟等）", deliverPending: false)
   }
 
-  /// 媒体服务重置后引擎和会话配置都失效：结束识别，并把会话恢复成 playback
+  /// 媒体服务重置后引擎和会话配置都失效：结束识别，并把类别恢复成 playback
   private func handleMediaServicesReset() {
     AppLog.shared.warn(Self.logCategory, "媒体服务已重置")
     active?.finish(
@@ -545,32 +552,64 @@ protocol AudioSessionControlling: AnyObject {
 
 extension AVAudioSession: AudioSessionControlling {}
 
-/// 识别期间切到 playAndRecord，结束后延迟恢复成 playback/spokenAudio（AppDelegate 的默认配置）。
-/// 进入识别时会话已经是 playAndRecord（例如页面的 getUserMedia 正在录音）就不动它，结束后也不恢复。
-/// 识别结束时页面还在录音（先识别、后录音）就推迟恢复，等它录完。只在主线程使用。
+/// 识别期间切到 playAndRecord 并激活会话；结束后分两步还回去，期间只要又开始识别就取消。只在主线程使用。
+///
+/// 1. 恢复类别：切回 playback/spokenAudio（AppDelegate 的默认配置）。进入识别时会话已经是 playAndRecord
+///    （例如页面的 getUserMedia 正在录音）就不动它，结束后也不恢复；结束时页面还在录音就等它录完。
+/// 2. 释放会话：带 notifyOthersOnDeactivation 停用，被识别打断的其他 App（后台音乐）才会恢复。
+///    不停用的话会话一直被占着；恢复类别时也不再主动激活，WebKit 播放时会自己激活（同 AppDelegate）。
+///
+/// 停用前必须确认页面安静。AVAudioSession.h 对 setActive 的说明：调用前要先停掉所有在跑的 I/O；还有 I/O 在跑时
+/// 会话照样会被停用，只是返回 AVAudioSessionErrorCodeIsBusy，从 iOS 26 起连这个错误也不返回。
+/// 也就是说「先停用、出错再说」会把正在放的原声或 TTS 掐掉，而且事后无从得知。
+///
+/// 取舍：
+/// - 连续两次（间隔 2 s）都没在录音、没在出声才停用，音乐大约在识别结束 3 s 后恢复。对话练习里识别完马上有朗读，
+///   句子之间也有空档，只看一次会让后台音乐断断续续。
+/// - 查不到页面状态时按「可能在播」处理，多次查不到就放弃：宁可音乐不恢复，也不掐掉页面的声音。
+/// - 识别之后页面放过声音、App 又到了后台（锁屏播放，包括在锁屏上按了暂停）：会话归页面用，不停用；回到前台再看。
 final class RecordingAudioSession {
   /// 延迟执行（默认主队列 asyncAfter）；测试换成手动推进
   typealias Scheduler = (_ delay: TimeInterval, _ work: DispatchWorkItem) -> Void
 
-  /// 结束后多久恢复：口语页 end 之后会马上重启识别，期间不来回切换类别
+  /// 结束后多久恢复类别：口语页 end 之后会马上重启识别，期间不来回切换
   static let restoreDelay: TimeInterval = 1.0
-  /// 页面还在录音时，隔多久再看一次
+  /// 之后隔多久再看一次页面的录音和播放状态
   static let recheckInterval: TimeInterval = 2.0
+  /// 连续几次看到页面安静才停用会话
+  static let quietChecksBeforeRelease = 2
+  /// 连续几次查不到页面状态就放弃停用
+  static let maxUnknownChecks = 5
 
   weak var host: BridgeHost?
   private let session: AudioSessionControlling
+  private let isInBackground: () -> Bool
   private let schedule: Scheduler
   /// 类别是我们切成 playAndRecord 的，还没有恢复
   private var switched = false
+  /// 会话是我们激活的，还没有停用
+  private var holding = false
   private var pendingCheck: DispatchWorkItem?
+  /// 每次进入识别或重新安排检查都加 1：查询页面状态是异步的，回来时轮次变了就丢弃
+  private var round = 0
+  private var quietChecks = 0
+  private var unknownChecks = 0
+  /// 识别结束后页面放过声音
+  private var pagePlayed = false
+  /// 检查因为 App 在后台而停下，等回到前台
+  private var resumeInForeground = false
 
   init(
     session: AudioSessionControlling = AVAudioSession.sharedInstance(),
+    isInBackground: @escaping () -> Bool = {
+      UIApplication.shared.applicationState == .background
+    },
     schedule: @escaping Scheduler = {
       DispatchQueue.main.asyncAfter(deadline: .now() + $0, execute: $1)
     }
   ) {
     self.session = session
+    self.isInBackground = isInBackground
     self.schedule = schedule
   }
 
@@ -583,15 +622,28 @@ final class RecordingAudioSession {
       switched = true
     }
     try session.setActive(true, options: [])
+    holding = true
   }
 
+  /// 识别结束（或没能开始）后调用
   func scheduleRestore(after delay: TimeInterval) {
-    guard switched else { return }
+    guard switched || holding else { return }
+    quietChecks = 0
+    unknownChecks = 0
+    pagePlayed = false
     scheduleCheck(after: delay)
   }
 
+  /// 回到前台：在后台停下来的检查接着做（正在识别或没有要还的就什么也不做）
+  func appWillEnterForeground() {
+    guard resumeInForeground else { return }
+    scheduleRestore(after: Self.restoreDelay)
+  }
+
+  /// 媒体服务重置后会话回到系统默认、未激活：没有要停用的，只把类别设回来
   func restoreAfterMediaServicesReset() {
     cancelCheck()
+    holding = false
     switched = true
     check()
   }
@@ -606,24 +658,81 @@ final class RecordingAudioSession {
   }
 
   private func cancelCheck() {
+    round += 1
+    resumeInForeground = false
     pendingCheck?.cancel()
     pendingCheck = nil
   }
 
   private func check() {
     pendingCheck = nil
-    guard switched else { return }
-    // 页面还在录音：切走 playAndRecord 会让它录不到声音，等录完再恢复
-    guard host?.isPageCapturingMicrophone != true else {
+    guard switched || holding else { return }
+    // 页面还在录音：切走 playAndRecord 或停用会话都会让它录不到声音，等录完再说
+    guard !isPageCapturing else {
+      quietChecks = 0
       scheduleCheck(after: Self.recheckInterval)
       return
     }
-    switched = false
+    if switched { restoreCategory() }
+    guard holding else { return }
+    guard let host else { return }  // 页面都没了，拿不准，只恢复类别
+    let round = self.round
+    host.queryPagePlayback { [weak self] playback in
+      guard let self, self.round == round else { return }
+      self.handlePlayback(playback)
+    }
+  }
+
+  private var isPageCapturing: Bool { host?.isPageCapturingMicrophone == true }
+
+  private func handlePlayback(_ playback: PagePlayback) {
+    switch playback {
+    case .quiet:
+      quietChecks += 1
+      unknownChecks = 0
+    case .playing:
+      pagePlayed = true
+      quietChecks = 0
+      unknownChecks = 0
+    case .unknown:
+      quietChecks = 0
+      unknownChecks += 1
+      if unknownChecks >= Self.maxUnknownChecks {
+        AppLog.shared.warn("speech", "查不到页面的播放状态，不停用音频会话")
+        return
+      }
+    }
+    // 锁屏播放：会话归页面用，回到前台再看
+    if pagePlayed, isInBackground() {
+      resumeInForeground = true
+      return
+    }
+    // 查询是异步的，停用前再确认一次页面没有刚开始录音
+    if quietChecks >= Self.quietChecksBeforeRelease, !isPageCapturing {
+      release()
+    } else {
+      scheduleCheck(after: Self.recheckInterval)
+    }
+  }
+
+  private func restoreCategory() {
     do {
       try session.setCategory(.playback, mode: .spokenAudio, options: [])
-      try session.setActive(true, options: [])
+      switched = false
     } catch {
-      AppLog.shared.error("speech", "恢复音频会话（playback）失败：\(String(describing: error))")
+      // switched 保持 true：下一次检查或下一次识别结束时再试
+      AppLog.shared.error("speech", "恢复音频类别（playback）失败：\(String(describing: error))")
+    }
+  }
+
+  private func release() {
+    holding = false
+    do {
+      try session.setActive(false, options: .notifyOthersOnDeactivation)
+      AppLog.shared.info("speech", "识别结束，已释放音频会话")
+    } catch {
+      // IsBusy 表示会话已停用、但当时还有 I/O 在跑（页面恰好在这一刻开始出声）
+      AppLog.shared.error("speech", "释放音频会话出错：\(String(describing: error))")
     }
   }
 }

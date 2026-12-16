@@ -78,10 +78,20 @@ protocol BridgeHost: AnyObject {
   var presenter: UIViewController? { get }
   /// 页面是否正在用麦克风（getUserMedia，含静音状态）。语音识别结束后据此决定能不能切走录音类别
   var isPageCapturingMicrophone: Bool { get }
+  /// 页面此刻有没有在出声（<audio> 和 TTS）。主线程调用、主线程回调；页面没响应时可能一直不回调
+  func queryPagePlayback(_ completion: @escaping (PagePlayback) -> Void)
 }
 
 extension BridgeHost {
   var isPageCapturingMicrophone: Bool { false }
+  func queryPagePlayback(_ completion: @escaping (PagePlayback) -> Void) { completion(.unknown) }
+}
+
+/// 页面的播放状态。unknown：查不到（页面没加载好、内容进程刚终止等），调用方应按「可能在播」处理
+enum PagePlayback {
+  case quiet
+  case playing
+  case unknown
 }
 
 /// 原生桥模块：一个模块负责一个或多个 op 命名空间。

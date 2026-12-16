@@ -144,6 +144,50 @@ final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost 
     guard let webView else { return false }
     return webView.microphoneCaptureState != .none
   }
+
+  /// 媒体元素问 WebKit；TTS 不是媒体元素，requestMediaPlaybackState 的文档没说包含它，再问页面的 speechSynthesis
+  func queryPagePlayback(_ completion: @escaping (PagePlayback) -> Void) {
+    guard let webView else {
+      completion(.unknown)
+      return
+    }
+    webView.requestMediaPlaybackState { [weak webView] state in
+      switch state {
+      case .playing:
+        completion(.playing)
+      case .none, .paused, .suspended:
+        guard let webView else {
+          completion(.unknown)
+          return
+        }
+        Self.querySpeechSynthesis(in: webView, completion)
+      @unknown default:
+        completion(.unknown)
+      }
+    }
+  }
+
+  private static func querySpeechSynthesis(
+    in webView: WKWebView, _ completion: @escaping (PagePlayback) -> Void
+  ) {
+    let script = """
+      const tts = window.speechSynthesis;
+      return !!(tts && (tts.speaking || tts.pending));
+      """
+    webView.callAsyncJavaScript(script, arguments: [:], in: nil, in: .page) { result in
+      switch result {
+      case .success(let value):
+        guard let speaking = value as? Bool else {
+          completion(.unknown)
+          return
+        }
+        completion(speaking ? .playing : .quiet)
+      case .failure(let error):
+        AppLog.shared.warn(logCategory, "查询页面朗读状态失败：\(String(describing: error))")
+        completion(.unknown)
+      }
+    }
+  }
 }
 
 /// 一次 JS → 原生调用的回复：保证 replyHandler 恰好调用一次，并且在主线程调用。
