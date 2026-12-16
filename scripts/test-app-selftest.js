@@ -17,6 +17,9 @@
  * 二、app-panel × 假桥 + 最小 DOM 桩
  *      注册时机（DOMContentLoaded / load 兜底 / 网页版不注册）、全部分区渲染、E_TODO 降级为「暂不可用」、
  *      恢复快照的二次确认与失败恢复、语音识别不可用的指引、导出日志报错。
+ * 三、boot.js 的 fatal 遮罩 × 假桥 + 最小 DOM 桩
+ *      启动失败时遮罩上有「重试」「查看快照并恢复」「导出日志」；快照列表新的在前、恢复前确认、恢复成功与失败、
+ *      列表读取失败、导出日志都直接走原生桥（不经过已经 reject 一切的 /api）。
  */
 
 const assert = require('node:assert');
@@ -29,6 +32,16 @@ const { spawn } = require('node:child_process');
 const ROOT = path.join(__dirname, '..');
 const selftest = require('../ios/runtime/selftest.js');
 const appPanel = require('../ios/runtime/app-panel.js');
+const bootLib = require('../ios/runtime/boot.js');
+const RUNTIME_LIB = {
+  bridgeClient: require('../ios/runtime/bridge-client.js'),
+  packFormat: require('../ios/runtime/pack-format.js'),
+  cjsLoader: require('../ios/runtime/cjs-loader.js'),
+  vfs: require('../ios/runtime/vfs.js'),
+  nodeShims: require('../ios/runtime/node-shims.js'),
+  miniExpress: require('../ios/runtime/mini-express.js'),
+  localApi: require('../ios/runtime/local-api.js'),
+};
 const { createDocument } = require('./fixtures/app-panel-dom.js');
 
 const DEFAULT_PORT = 3895;
@@ -699,9 +712,139 @@ async function appPanelSuite() {
   });
 }
 
+// ---------------------------------------------------------------------------
+// boot.js 的 fatal 遮罩
+// ---------------------------------------------------------------------------
+/** 起一个读不到内容包的 boot（→ fatal），桥用 bridge-client 的假桥 */
+async function bootFatal(handlers) {
+  const doc = createDocument({ readyState: 'complete' });
+  const quiet = { error() {}, warn() {}, log() {} };
+  const win = {
+    document: doc,
+    navigator: {},
+    console: quiet,
+    performance,
+    URL,
+    Request,
+    Response,
+    Headers,
+    reloads: 0,
+    confirmAnswers: [],
+    confirmTexts: [],
+    location: { href: 'app://localhost/index.html', origin: 'app://localhost', protocol: 'app:', host: 'localhost' },
+    confirm(text) {
+      this.confirmTexts.push(text);
+      return this.confirmAnswers.length ? this.confirmAnswers.shift() : true;
+    },
+    addEventListener() {},
+    removeEventListener() {},
+    // 内容包读不到：启动失败进 fatal（overlay 装载失败的各种情形由 test:app-runtime 覆盖）
+    fetch: async () => new Response('missing', { status: 500 }),
+  };
+  win.location.reload = () => win.reloads++;
+  const bridge = RUNTIME_LIB.bridgeClient.createFakeBridge(Object.assign({ 'env.info': () => ({}), log: () => null }, handlers));
+  const app = bootLib.boot(win, { lib: RUNTIME_LIB, bridge });
+  await app.ready.catch(() => {});
+  assert.strictEqual(app.state, 'fatal');
+  const overlay = doc.getElementById('nce-app-fatal');
+  assert.ok(overlay, '应显示 fatal 遮罩');
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 10));
+  const ops = () => bridge.calls.map((c) => c.op).filter((op) => op !== 'log' && op !== 'env.info');
+  return { win, app, bridge, overlay, settle, ops, msg: () => overlay.querySelector('[data-role="fatal-msg"]').textContent };
+}
+
+const SNAPSHOT_ITEMS = [
+  { id: 'daily/2026-12-15', kind: 'daily', createdAt: Date.parse('2026-12-15T01:00:00Z'), bytes: 1048576 },
+  { id: 'pre-import-20261216-090000', kind: 'pre-import', createdAt: Date.parse('2026-12-16T01:00:00Z'), bytes: 2097152 },
+];
+
+async function fatalOverlaySuite() {
+  console.log('三、boot.js 的 fatal 遮罩');
+
+  await test('遮罩有「重试」「查看快照并恢复」「导出日志」，文案仍说明数据在手机里', async () => {
+    const rt = await bootFatal({});
+    const roles = rt.overlay.querySelectorAll('button').map((b) => b.getAttribute('data-role'));
+    assert.deepStrictEqual(roles, ['fatal-retry', 'fatal-snapshots', 'fatal-logs']);
+    assert.match(rt.overlay.textContent, /学习数据仍在手机里/);
+    rt.overlay.querySelector('[data-role="fatal-retry"]').click();
+    assert.strictEqual(rt.win.reloads, 1);
+  });
+
+  await test('查看快照：直接调 fs.snapshots.list，新的在前；确认后 fs.snapshots.restore，取消不调用', async () => {
+    const rt = await bootFatal({
+      'fs.snapshots.list': () => ({ items: SNAPSHOT_ITEMS }),
+      'fs.snapshots.restore': (args) => ({ restored: true, preRestoreId: 'pre-restore-20261216-120000', echo: args.id }),
+    });
+    rt.overlay.querySelector('[data-role="fatal-snapshots"]').click();
+    await rt.settle();
+    const buttons = rt.overlay.querySelectorAll('button[data-snapshot]');
+    assert.deepStrictEqual(buttons.map((b) => b.getAttribute('data-snapshot')), ['pre-import-20261216-090000', 'daily/2026-12-15']);
+    assert.match(rt.overlay.textContent, /导入前 · 2026-12-16/);
+    rt.win.confirmAnswers.push(false);
+    buttons[1].click();
+    await rt.settle();
+    assert.ok(!rt.ops().includes('fs.snapshots.restore'), '取消时不调用 restore');
+    assert.match(rt.win.confirmTexts[0], /每日 · 2026-12-15/);
+    buttons[1].click();
+    assert.ok(buttons.every((b) => b.disabled), '恢复中禁用按钮');
+    await rt.settle();
+    const restore = rt.bridge.calls.find((c) => c.op === 'fs.snapshots.restore');
+    assert.deepStrictEqual(restore.args, { id: 'daily/2026-12-15' });
+    assert.match(rt.msg(), /已恢复，恢复前的数据已另存为快照 pre-restore-20261216-120000/);
+  });
+
+  await test('恢复失败：显示错误码，按钮恢复可点', async () => {
+    const rt = await bootFatal({
+      'fs.snapshots.list': () => ({ items: SNAPSHOT_ITEMS }),
+      'fs.snapshots.restore': () => {
+        throw Object.assign(new Error('快照不存在'), { code: 'E_NOT_FOUND' });
+      },
+    });
+    rt.overlay.querySelector('[data-role="fatal-snapshots"]').click();
+    await rt.settle();
+    const buttons = rt.overlay.querySelectorAll('button[data-snapshot]');
+    buttons[0].click();
+    await rt.settle();
+    assert.match(rt.msg(), /恢复失败（E_NOT_FOUND）：快照不存在/);
+    assert.ok(buttons.every((b) => !b.disabled));
+  });
+
+  await test('快照列表读取失败、没有快照时给出说明', async () => {
+    const failing = await bootFatal({
+      'fs.snapshots.list': () => {
+        throw Object.assign(new Error('读不到快照目录'), { code: 'E_IO' });
+      },
+    });
+    failing.overlay.querySelector('[data-role="fatal-snapshots"]').click();
+    await failing.settle();
+    assert.match(failing.msg(), /读取快照失败（E_IO）/);
+    const empty = await bootFatal({ 'fs.snapshots.list': () => ({ items: [] }) });
+    empty.overlay.querySelector('[data-role="fatal-snapshots"]').click();
+    await empty.settle();
+    assert.match(empty.msg(), /还没有快照/);
+  });
+
+  await test('导出日志：直接调 logs.export，成功和失败都有提示', async () => {
+    const ok = await bootFatal({ 'logs.export': () => ({ shared: true }) });
+    ok.overlay.querySelector('[data-role="fatal-logs"]').click();
+    await ok.settle();
+    assert.deepStrictEqual(ok.ops(), ['logs.export']);
+    assert.match(ok.msg(), /日志已导出/);
+    const bad = await bootFatal({
+      'logs.export': () => {
+        throw Object.assign(new Error('还没有日志文件'), { code: 'E_IO' });
+      },
+    });
+    bad.overlay.querySelector('[data-role="fatal-logs"]').click();
+    await bad.settle();
+    assert.match(bad.msg(), /导出日志失败（E_IO）：还没有日志文件/);
+  });
+}
+
 (async () => {
   await selftestSuite();
   await appPanelSuite();
+  await fatalOverlaySuite();
   const failed = results.filter((r) => !r.ok);
   console.log(`\n${results.length - failed.length}/${results.length} 通过`);
   process.exit(failed.length ? 1 : 0);

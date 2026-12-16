@@ -284,6 +284,32 @@
     });
   }
 
+  // fatal 遮罩盖住整个页面、/api 全部 reject，用户进不了 App 信息页，所以「恢复到快照」和「导出日志」的入口放在遮罩上，
+  // 直接调原生桥（fs.snapshots.list / fs.snapshots.restore / logs.export），不经过 local-api。
+  // 原生看门狗：fs.snapshots.restore 300 s，多等 10 s 让原生的 E_TIMEOUT 显示出来；列表只等 30 s
+  var FATAL_RESTORE_TIMEOUT_MS = 310000;
+  var FATAL_LIST_TIMEOUT_MS = 30000;
+  var FATAL_RELOAD_FALLBACK_MS = 3000;
+  var SNAPSHOT_KIND_LABEL = { daily: '每日', 'pre-import': '导入前', 'pre-restore': '恢复前', manual: '手动' };
+
+  function fatalErrorCode(e) {
+    if (e && e.code) return String(e.code);
+    var m = /^([A-Z][A-Z0-9_]*):/.exec(errorText(e));
+    return m ? m[1] : 'E_UNKNOWN';
+  }
+
+  function snapshotLabel(item) {
+    var d = new Date(item.createdAt);
+    var pad = function (n) {
+      return (n < 10 ? '0' : '') + n;
+    };
+    var when = isNaN(d.getTime())
+      ? String(item.createdAt || '')
+      : d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var size = typeof item.bytes === 'number' ? ' · ' + (item.bytes / 1024 / 1024).toFixed(1) + ' MB' : '';
+    return (SNAPSHOT_KIND_LABEL[item.kind] || item.kind || '快照') + ' · ' + when + size;
+  }
+
   function showFatal(win, app) {
     whenBody(win, function (doc) {
       if (doc.getElementById(FATAL_ID)) return;
@@ -292,7 +318,7 @@
       box.setAttribute('role', 'alertdialog');
       box.style.cssText =
         'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;justify-content:center;gap:12px;' +
-        'padding:24px;background:#fff;color:#1f2937;font:15px/1.6 -apple-system,sans-serif';
+        'padding:24px;background:#fff;color:#1f2937;font:15px/1.6 -apple-system,sans-serif;overflow:auto';
       function line(text, css) {
         var p = doc.createElement('div');
         p.textContent = text;
@@ -300,18 +326,121 @@
         box.appendChild(p);
         return p;
       }
+      function button(text, role, onClick) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.textContent = text;
+        b.setAttribute('data-role', role);
+        b.style.cssText = 'padding:8px 20px;font-size:16px';
+        b.addEventListener('click', onClick);
+        return b;
+      }
+      function say(text, isError) {
+        message.textContent = text;
+        message.style.color = isError ? '#b91c1c' : '#374151';
+      }
+      function callNative(op, args, timeoutMs) {
+        return app.bridge.call(op, args, { timeoutMs: timeoutMs });
+      }
       line('App 启动失败', 'font-size:20px;font-weight:600');
       line((app.error && app.error.message) || '未知错误', 'white-space:pre-wrap;word-break:break-all;color:#b91c1c');
       line('内容包版本：' + (app.version.pack || '未知'), 'color:#6b7280;font-size:13px');
-      line('学习数据仍在手机里，没有被改动。可以先重试；仍然失败时去 App 信息页导出日志。');
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.textContent = '重试';
-      btn.style.cssText = 'align-self:flex-start;padding:8px 20px;font-size:16px';
-      btn.addEventListener('click', function () {
-        win.location.reload();
-      });
-      box.appendChild(btn);
+      line('学习数据仍在手机里，没有被改动。可以先重试；仍然失败时导出日志，或恢复到之前的快照（恢复前会自动备份当前数据）。');
+
+      var actions = doc.createElement('div');
+      actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px';
+      actions.appendChild(
+        button('重试', 'fatal-retry', function () {
+          win.location.reload();
+        })
+      );
+      actions.appendChild(button('查看快照并恢复', 'fatal-snapshots', showSnapshots));
+      actions.appendChild(button('导出日志', 'fatal-logs', exportLogs));
+      box.appendChild(actions);
+      var message = line('', 'min-height:1.6em');
+      message.setAttribute('data-role', 'fatal-msg');
+      var list = doc.createElement('div');
+      list.setAttribute('data-role', 'fatal-snapshot-list');
+      list.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+      box.appendChild(list);
+
+      function showSnapshots() {
+        say('正在读取快照…');
+        list.textContent = '';
+        return callNative('fs.snapshots.list', null, FATAL_LIST_TIMEOUT_MS).then(
+          function (result) {
+            var items = ((result && result.items) || []).slice().sort(function (a, b) {
+              return (new Date(b.createdAt).getTime() || 0) - (new Date(a.createdAt).getTime() || 0);
+            });
+            if (!items.length) {
+              say('还没有快照，可以先重试或导出日志。');
+              return;
+            }
+            say('选一份快照恢复（新的在前）：');
+            var restoreButtons = [];
+            items.forEach(function (item) {
+              var row = doc.createElement('div');
+              row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px';
+              var label = doc.createElement('span');
+              label.textContent = snapshotLabel(item);
+              row.appendChild(label);
+              var b = button('恢复到此快照', 'fatal-restore', function () {
+                restore(item, restoreButtons);
+              });
+              b.setAttribute('data-snapshot', item.id);
+              b.style.cssText = 'padding:6px 14px;font-size:14px';
+              restoreButtons.push(b);
+              row.appendChild(b);
+              list.appendChild(row);
+            });
+          },
+          function (e) {
+            say('读取快照失败（' + fatalErrorCode(e) + '）：' + errorText(e), true);
+          }
+        );
+      }
+
+      function restore(item, restoreButtons) {
+        var ok = win.confirm(
+          '确定恢复到这份快照吗？\n\n' + snapshotLabel(item) + '\n\n当前的学习数据会被替换（恢复前会自动备份一份「恢复前」快照），恢复后 App 会重新加载。'
+        );
+        if (!ok) return Promise.resolve(false);
+        restoreButtons.forEach(function (b) {
+          b.disabled = true;
+        });
+        say('正在恢复…请不要关闭 App。');
+        return callNative('fs.snapshots.restore', { id: item.id }, FATAL_RESTORE_TIMEOUT_MS).then(
+          function (result) {
+            say('已恢复' + (result && result.preRestoreId ? '，恢复前的数据已另存为快照 ' + result.preRestoreId : '') + '。App 正在重新加载…');
+            // 原生恢复后会 reload WebView；没有按时 reload 时自己刷新
+            setTimeout(function () {
+              win.location.reload();
+            }, FATAL_RELOAD_FALLBACK_MS);
+            return true;
+          },
+          function (e) {
+            restoreButtons.forEach(function (b) {
+              b.disabled = false;
+            });
+            say('恢复失败（' + fatalErrorCode(e) + '）：' + errorText(e) + '。当前数据没有改动。', true);
+            return false;
+          }
+        );
+      }
+
+      function exportLogs() {
+        say('正在准备日志…');
+        // logs.export 要等用户关掉分享面板才回复，不设超时
+        return callNative('logs.export', null, 0).then(
+          function (result) {
+            say(result && result.shared ? '日志已导出。' : '已关闭分享面板，没有导出。');
+          },
+          function (e) {
+            say('导出日志失败（' + fatalErrorCode(e) + '）：' + errorText(e), true);
+          }
+        );
+      }
+
       doc.body.appendChild(box);
     });
   }
