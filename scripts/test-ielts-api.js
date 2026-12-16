@@ -49,7 +49,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const PROFILES_DIR = path.join(ROOT, 'data', 'profiles');
-const READY_LINE = '新概念英语练习系统: http://localhost:';
+const READY_LINE = '英语学习库: http://localhost:';
 const CHOICE_AS_INDEX = false; // 与前端一致：choice 传选项原文（空串表示不认识）
 
 // ---------- 小工具 ----------

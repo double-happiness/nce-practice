@@ -215,7 +215,7 @@ app.listen(PORT, () => {
   if (snap) console.log('已创建学习数据每日快照:', path.relative(__dirname, snap));
   setInterval(snapshotDaily, 6 * 3600 * 1000).unref();
   const { errors, warnings } = validate();
-  console.log(`新概念英语练习系统: http://localhost:${PORT}`);
+  console.log(`英语学习库: http://localhost:${PORT}`);
   console.log(`题库 ${data.getQuestions().length} 题 · 课程 ${data.getLessons().length} 课`);
   if (warnings.length) console.log(`⚠️  数据警告 ${warnings.length} 条（运行 npm run validate 查看）`);
   if (errors.length) console.error(`❌ 数据错误 ${errors.length} 条（运行 npm run validate 查看）`);
