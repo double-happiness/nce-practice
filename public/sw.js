@@ -13,7 +13,7 @@
  * 新 SW activate 时会清掉旧版本的静态 / API 缓存;音频缓存单独定版本,发版不清空。
  */
 
-var SW_VERSION = 'v36';
+var SW_VERSION = 'v37';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
 // 音频缓存与 SW_VERSION 解耦:用户播过 / 离线下载的 MP3 可达几百 MB,不能每次发版都清空。
@@ -184,7 +184,7 @@ function apiNetworkFirst(request) {
     function () {
       return matchApiCache(key).then(function (cached) {
         if (cached) return cached;
-        return new Response(JSON.stringify({ error: '当前离线,且该数据尚无缓存' }), {
+        return new Response(JSON.stringify({ error: '无法连接本机服务，且该数据尚无离线缓存' }), {
           status: 503,
           headers: { 'Content-Type': 'application/json; charset=utf-8' },
         });
