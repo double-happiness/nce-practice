@@ -7,7 +7,7 @@ const profile = require('../lib/profile');
 const { readJSON, writeJSONAtomic } = require('../lib/store');
 const { collectTurnAnswers, isDialogueTurnCorrect } = require('../lib/dialogue-grade');
 const { CATEGORIES, buildGroupTree } = require('../lib/dialogue-meta');
-const { publicDialogue, publicSummary, buildMeta, isLearnerTurn } = require('../lib/dialogue-public');
+const { publicDialogue, dialogueScript, publicSummary, buildMeta, isLearnerTurn } = require('../lib/dialogue-public');
 const activity = require('../lib/activity');
 const dlgSrs = require('../lib/dialogue-srs');
 const dedupe = require('../lib/client-dedupe');
@@ -65,6 +65,14 @@ router.get('/dialogue/stats', (req, res) => {
     completed,
     completedMap: db.completed || {},
   });
+});
+
+// GET /dialogue/:id/script —— 完整台本（含学习者台词英文），只在用户点「朗读整段」时请求。
+// 只读、不记录；注册在 /dialogue/:id 之前（:id 不跨 / 匹配，本不冲突，放前面是和 stats 同样的保险）
+router.get('/dialogue/:id/script', (req, res) => {
+  const d = data.getDLGMAP().get(req.params.id);
+  if (!d) return res.status(404).json({ error: '对话不存在' });
+  res.json(dialogueScript(d));
 });
 
 // GET /dialogue/:id —— 单条对话（学习者台词隐藏英文）
