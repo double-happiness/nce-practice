@@ -1,0 +1,173 @@
+'use strict';
+// 情景对话接口回归（离线补传去重 / 记录时间 / stats 路由）：node scripts/test-dialogue-sync.js
+// 隔离：进程内挂载 routes/dialogue.js，并把 lib/profile 的 file() 指到系统临时目录，
+// 不读写 data/profiles 下任何真实学习数据；结束后删除临时目录。
+
+const assert = require('node:assert');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const express = require('express');
+const profile = require('../lib/profile');
+
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nce-dialogue-sync-'));
+profile.file = (name) => path.join(TMP, name);
+
+const router = require('../routes/dialogue');
+
+const readJ = (name, fb) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(TMP, name), 'utf8'));
+  } catch (e) {
+    return fb;
+  }
+};
+const attempts = () => readJ('dialogues.json', { attempts: [] }).attempts;
+const completed = (id) => readJ('dialogues.json', { completed: {} }).completed[id];
+const activityLog = () => readJ('activity.json', { log: [] }).log.filter((e) => e.source === 'dialogue');
+
+const DLG = 'dlg-it-01';
+const TURN = 5; // 标准答案 "Thanks. That's all from me."
+const cid = (s) => ('test' + s + 'x'.repeat(12)).slice(0, 20);
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+
+let base = '';
+async function call(method, url, body) {
+  const r = await fetch(base + url, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  return { status: r.status, body: await r.json() };
+}
+
+test('GET /dialogue/stats 不再被 /dialogue/:id 截走', async () => {
+  const r = await call('GET', '/api/dialogue/stats');
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(typeof r.body.total, 'number');
+  assert.ok(r.body.completedMap && typeof r.body.completedMap === 'object');
+  const d = await call('GET', `/api/dialogue/${DLG}`);
+  assert.strictEqual(d.status, 200);
+  const miss = await call('GET', '/api/dialogue/no-such-dialogue');
+  assert.strictEqual(miss.status, 404);
+});
+
+test('服务端按原文重判：缩写展开判对', async () => {
+  const r = await call('POST', '/api/dialogue/grade', {
+    id: DLG, turn: TURN, response: 'Thanks. That is all from me.', clientId: cid('a'),
+  });
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(r.body.correct, true);
+  assert.strictEqual(attempts().length, 1);
+  assert.strictEqual(activityLog().length, 1);
+});
+
+test('同一 clientId 重放只记一次，仍返回判分结果', async () => {
+  const r = await call('POST', '/api/dialogue/grade', {
+    id: DLG, turn: TURN, response: 'Thanks. That is all from me.', clientId: cid('a'),
+  });
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(r.body.duplicate, true);
+  assert.strictEqual(r.body.correct, true);
+  assert.strictEqual(attempts().length, 1);
+  assert.strictEqual(activityLog().length, 1);
+});
+
+test('错句返回 srsKey；离线作答按 clientTs 落账（attempts 与 activity）', async () => {
+  const ts = Date.now() - 3600 * 1000;
+  const r = await call('POST', '/api/dialogue/grade', {
+    id: DLG, turn: TURN, response: 'I have no idea', clientId: cid('b'), clientTs: ts,
+  });
+  assert.strictEqual(r.body.correct, false);
+  assert.strictEqual(r.body.srsKey, `dlg:${DLG}#${TURN}`);
+  const last = attempts().at(-1);
+  assert.strictEqual(last.ts, ts);
+  assert.strictEqual(last.correct, false);
+  assert.strictEqual(activityLog().at(-1).ts, ts);
+});
+
+test('clientTs 超前或非法时用服务器时间', async () => {
+  const before = Date.now();
+  await call('POST', '/api/dialogue/grade', {
+    id: DLG, turn: TURN, response: 'x', clientId: cid('c'), clientTs: Date.now() + 86400000,
+  });
+  await call('POST', '/api/dialogue/grade', {
+    id: DLG, turn: TURN, response: 'x', clientId: cid('d'), clientTs: 'abc',
+  });
+  const list = attempts().slice(-2);
+  for (const a of list) assert.ok(a.ts >= before && a.ts <= Date.now() + 10, `ts=${a.ts}`);
+});
+
+test('不带 clientId 的老调用方保持原行为（每次都记）', async () => {
+  const n = attempts().length;
+  await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x' });
+  await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'x' });
+  assert.strictEqual(attempts().length, n + 2);
+});
+
+test('非法 turn / 未知对话仍返回 4xx JSON', async () => {
+  const a = await call('POST', '/api/dialogue/grade', { id: DLG, turn: 99, response: 'x', clientId: cid('e') });
+  assert.strictEqual(a.status, 400);
+  assert.ok(a.body.error);
+  const b = await call('POST', '/api/dialogue/grade', { id: 'nope', turn: 1, response: 'x', clientId: cid('f') });
+  assert.strictEqual(b.status, 404);
+});
+
+test('complete：同一 clientId 重放只记一次', async () => {
+  const body = { id: DLG, correct: 2, total: 3, clientId: cid('g') };
+  const r1 = await call('POST', '/api/dialogue/complete', body);
+  const r2 = await call('POST', '/api/dialogue/complete', body);
+  assert.strictEqual(r1.body.count, 1);
+  assert.strictEqual(r2.body.duplicate, true);
+  assert.strictEqual(completed(DLG).count, 1);
+  assert.strictEqual(completed(DLG).last, 67);
+});
+
+test('complete：补传的旧记录只加次数和最佳，不覆盖最近一次', async () => {
+  const prev = completed(DLG);
+  const r = await call('POST', '/api/dialogue/complete', {
+    id: DLG, correct: 3, total: 3, clientId: cid('h'), clientTs: prev.ts - 60000,
+  });
+  assert.strictEqual(r.status, 200);
+  const cur = completed(DLG);
+  assert.strictEqual(cur.count, 2);
+  assert.strictEqual(cur.best, 100);
+  assert.strictEqual(cur.last, prev.last);
+  assert.strictEqual(cur.ts, prev.ts);
+});
+
+test('stats 汇总补传后的记录', async () => {
+  const r = await call('GET', '/api/dialogue/stats');
+  assert.strictEqual(r.body.total, attempts().length);
+  assert.strictEqual(r.body.completedMap[DLG].count, 2);
+});
+
+(async () => {
+  const app = express();
+  app.use(express.json());
+  app.use('/api', router);
+  const server = app.listen(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://127.0.0.1:${server.address().port}`;
+  let pass = 0;
+  let fail = 0;
+  try {
+    for (const t of tests) {
+      try {
+        await t.fn();
+        pass++;
+        console.log(`ok ${t.name}`);
+      } catch (e) {
+        fail++;
+        console.error(`FAIL ${t.name}\n  ${e.message}`);
+      }
+    }
+  } finally {
+    server.close();
+    fs.rmSync(TMP, { recursive: true, force: true });
+  }
+  console.log(`\n情景对话接口测试：${pass} 通过，${fail} 失败`);
+  if (fail) process.exitCode = 1;
+})();

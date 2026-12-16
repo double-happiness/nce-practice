@@ -234,6 +234,122 @@
     );
   }
 
+  // ---------- 练习记录上报（离线时经 NCE.outbox 暂存，联网后补传）----------
+  var GRADE_WAIT_MS = 3000; // 服务端迟迟不应答时，先用本地判分给反馈，请求在后台继续
+  var OUTBOX_KIND = 'dialogue'; // 作答、完成记录
+  var OUTBOX_KIND_SRS = 'dialogue-srs'; // 错句进复习（不计入页头「待同步」条数）
+
+  function pendingRecords() {
+    return NCE.outbox ? NCE.outbox.pending(OUTBOX_KIND) : 0;
+  }
+
+  // 与 lib/dialogue-srs.js 的 dialogueKey 同格式（服务端判分返回的 srsKey 也是它）
+  function dialogueSrsKey(dlgId, turnIdx) {
+    return 'dlg:' + dlgId + '#' + turnIdx;
+  }
+
+  function addToSrs(key) {
+    if (!NCE.outbox) {
+      return NCE.api('/api/srs/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: [key] }),
+      }).catch(function (e) {
+        console.warn('[dialogue] 错句加入复习失败', e);
+      });
+    }
+    // /srs/add 对已在队列里的 id 直接跳过，补传重放也不会重复添加
+    return NCE.outbox
+      .post('/api/srs/add', { ids: [key] }, { kind: OUTBOX_KIND_SRS, label: '情景对话错句进复习', silent: true })
+      .catch(function (e) {
+        console.warn('[dialogue] 错句加入复习失败', e);
+      });
+  }
+
+  // 本地判分（离线包 + answer-match.js 共用规则）；离线包里没有这条对话时返回 correct:null
+  function localGrade(dlgId, turnIdx, response) {
+    var off = offlineDlg();
+    var p = off ? off.gradeDialogue(dlgId, turnIdx, response) : Promise.reject(new Error('离线包未加载'));
+    return p.then(
+      function (r) { return Object.assign({}, r, { offline: true }); },
+      function (e) {
+        console.warn('[dialogue] 本地判分不可用', e);
+        return { offline: true, correct: null, answer: null, cn: '', srsKey: null };
+      }
+    );
+  }
+
+  // 判分：作答原文经 NCE.outbox 上报，由服务端判分并记 attempts / activity；
+  // 网络失败时 outbox 暂存，联网后补传（服务端按 clientId 去重、按原文重判），界面先给本地判分结果。
+  // 错句进 SRS：服务端判分用返回的 srsKey，暂存的作答按本地判分结果把 /srs/add 也排进补传队列。
+  function gradeTurn(dlgId, turnIdx, response) {
+    if (!NCE.outbox) {
+      // 补传底座没加载（旧缓存）：保持原来的「服务端优先、失败本地判分」
+      return dlgApi(
+        '/api/dialogue/grade',
+        function (off) { return off.gradeDialogue(dlgId, turnIdx, response); },
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: dlgId, turn: turnIdx, response: response }),
+        },
+        GRADE_TIMEOUT_MS
+      ).then(function (r) {
+        if (r && r.srsKey) addToSrs(r.srsKey);
+        return r;
+      });
+    }
+
+    var sent = NCE.outbox.post(
+      '/api/dialogue/grade',
+      { id: dlgId, turn: turnIdx, response: response },
+      { kind: OUTBOX_KIND, label: '情景对话作答', silent: true }
+    );
+    var localPromise = null;
+    function local() {
+      if (!localPromise) localPromise = localGrade(dlgId, turnIdx, response);
+      return localPromise;
+    }
+
+    // 记录落地后的后续：可达性、错句进 SRS、页头待同步条数（与界面何时显示结果无关）
+    sent.then(
+      function (res) {
+        if (!res.queued) {
+          setServerReachable(true);
+          if (res.data && res.data.srsKey) addToSrs(res.data.srsKey);
+          return;
+        }
+        // 已暂存：可能是服务不可达，也可能只是前面还有积压在排队，重新探测一次
+        probeServer();
+        if (dlgUi && dlgUi.renderHist) dlgUi.renderHist();
+        local().then(function (r) {
+          if (r.correct === false) addToSrs(dialogueSrsKey(dlgId, turnIdx));
+        });
+      },
+      function () { /* 业务错误由下面的 Promise 交给调用方提示 */ }
+    );
+
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        local().then(function (r) { settle(resolve, r); });
+      }, GRADE_WAIT_MS);
+      function settle(fn, value) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fn(value);
+      }
+      sent.then(
+        function (res) {
+          if (!res.queued) settle(resolve, res.data);
+          else local().then(function (r) { settle(resolve, r); });
+        },
+        function (err) { settle(reject, err); }
+      );
+    });
+  }
+
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var activeRec = null; // 当前识别实例；切轮 / 切页时必须 abort，避免泄漏
   var ttsWaitTimer = null; // 跟读前等 TTS 播完的轮询定时器
@@ -534,6 +650,7 @@
       expandedGroups: {},
       lastStats: undefined,
       renderHist: null,
+      refreshStats: null,
     };
     probeServer();
 
@@ -549,9 +666,14 @@
       if (dlgUi.lastStats === undefined) return; // 统计还没返回，等 loadStats 渲染
       var s = dlgUi.lastStats;
       var head = '💬 <b>情景对话</b> —— 左侧先选大类，再选具体场景，右侧挑选对话练习。';
-      var tag = isOfflineMode()
-        ? ' <span style="color:#b45309">（离线模式 · 练习记录暂不同步）</span>'
-        : '';
+      var pending = pendingRecords();
+      var tag = '';
+      if (isOfflineMode()) {
+        tag = ' <span style="color:#b45309">（离线模式 · 练习记录联网后自动同步' +
+          (pending ? ' · 待同步 ' + pending + ' 条' : '') + '）</span>';
+      } else if (pending) {
+        tag = ' <span style="color:#b45309">（' + pending + ' 条离线练习记录待同步）</span>';
+      }
       var body;
       if (s && s.total) {
         body = ' 累计 <b>' + s.total + '</b> 句 · 正确率 <b>' + s.accuracy + '%</b> · 完成 <b>' + s.completed + '</b> 篇。';
@@ -563,6 +685,21 @@
       hist.innerHTML = head + tag + body;
     }
     dlgUi.renderHist = renderHist;
+
+    // 完成对话或离线记录补传后刷新页头统计与列表 ✓（练习进行中不重绘列表）
+    function refreshStats() {
+      return serverJson('/api/dialogue/stats')
+        .then(function (s) {
+          dlgUi.lastStats = s;
+          dlgUi.completedMap = (s && s.completedMap) || {};
+          renderHist();
+          if (!dlgUi.practicing && dlgUi.category && document.body.contains(dlgUi.stage)) showList();
+        })
+        .catch(function (e) {
+          console.warn('[dialogue] 刷新练习统计失败', e);
+        });
+    }
+    dlgUi.refreshStats = refreshStats;
 
     function loadStats() {
       return dlgApi('/api/dialogue/stats', function (off) { return off.getStats(); })
@@ -941,11 +1078,7 @@
               showList();
             },
             onComplete: function () {
-              NCE.api('/api/dialogue/stats')
-                .then(function (s) {
-                  if (s && s.completedMap) dlgUi.completedMap = s.completedMap;
-                })
-                .catch(function () {});
+              refreshStats();
             },
           });
         })
@@ -1177,16 +1310,7 @@
         stopVoice(); // 提交时中止仍在进行的识别
         setBusy(true);
 
-        dlgApi(
-          '/api/dialogue/grade',
-          function (off) { return off.gradeDialogue(dlg.id, turn.index, val || ''); },
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id: dlg.id, turn: turn.index, response: val || '' }),
-          },
-          GRADE_TIMEOUT_MS
-        )
+        gradeTurn(dlg.id, turn.index, val || '')
           .then(function (r) {
             if (!r || r.error) {
               NCE.toast((r && r.error) || '判分失败', 'error');
@@ -1194,15 +1318,10 @@
               setBusy(false);
               return;
             }
-            tally.total++;
-            if (r.correct) tally.correct++;
-            else if (r.srsKey) {
-              // srsKey 只在服务端判分时返回，离线判分为 null
-              NCE.api('/api/srs/add', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ids: [r.srsKey] }),
-              }).catch(function () {});
+            // correct 为 null：作答已暂存但离线包里没有这条对话的判分键，联网后由服务端判分，本轮不计入正确率
+            if (r.correct !== null) {
+              tally.total++;
+              if (r.correct) tally.correct++;
             }
             showTurnFeedback(r, val, skipped);
           })
@@ -1216,17 +1335,26 @@
 
       function showTurnFeedback(r, val, skipped) {
         var isLast = turnIdx + 1 >= dlg.turns.length;
+        var pendingOnly = r.correct === null;
         var answerCnHtml = (r.cn || turn.cn)
           ? '<div class="dlg-cn">译：' + NCE.escapeHtml(r.cn || turn.cn) + '</div>'
           : '';
-        var answersHtml = NCE.formatAnswersWithSpeak
-          ? NCE.formatAnswersWithSpeak(r.answer, { btnClass: 'dlg-btn mini' })
-          : NCE.escapeHtml(NCE.firstAnswer ? NCE.firstAnswer(r.answer) : r.answer);
-        var primaryAnswer = NCE.firstAnswer ? NCE.firstAnswer(r.answer) : r.answer;
+        var answersHtml = '';
+        var primaryAnswer = '';
+        if (!pendingOnly) {
+          answersHtml = NCE.formatAnswersWithSpeak
+            ? NCE.formatAnswersWithSpeak(r.answer, { btnClass: 'dlg-btn mini' })
+            : NCE.escapeHtml(NCE.firstAnswer ? NCE.firstAnswer(r.answer) : r.answer);
+          primaryAnswer = NCE.firstAnswer ? NCE.firstAnswer(r.answer) : r.answer;
+        }
+        var verdictHtml = pendingOnly
+          ? '<div class="dlg-verdict">⏳ 已离线保存，联网后自动判分</div>'
+          : '<div class="dlg-verdict ' + (r.correct ? 'ok' : 'bad') + '">' +
+            (r.correct ? '✓ 正确！' : (skipped ? '参考答案：' : '✗ 不对，看看参考答案')) + '</div>' +
+            '<div class="dlg-answer">📖 ' + answersHtml + answerCnHtml + '</div>';
         feedback.innerHTML =
-          '<div class="dlg-verdict ' + (r.correct ? 'ok' : 'bad') + '">' +
-          (r.correct ? '✓ 正确！' : (skipped ? '参考答案：' : '✗ 不对，看看参考答案')) + '</div>' +
-          '<div class="dlg-answer">📖 ' + answersHtml + answerCnHtml + '</div>' +
+          verdictHtml +
+          (r.offline ? '<div class="dlg-hint">本地判分 · 本轮记录会自动同步到服务端</div>' : '') +
           '<div class="dlg-actions">' +
           '<button class="dlg-btn primary" id="dlg-next">' + (isLast ? '完成对话 →' : '下一轮 →') + '</button>' +
           '</div>';
@@ -1296,22 +1424,53 @@
       }
     }
 
+    // 完成记录：经 NCE.outbox 上报；网络失败时暂存并给中性提示，不弹红色报错、不再请求 stats
+    function submitComplete(body) {
+      if (!NCE.outbox) {
+        NCE.api('/api/dialogue/complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+          .then(function () {
+            if (hooks.onComplete) hooks.onComplete();
+          })
+          .catch(function (e) {
+            console.warn('[dialogue] 完成记录上报失败', e);
+          });
+        return;
+      }
+      NCE.outbox
+        .post('/api/dialogue/complete', body, {
+          kind: OUTBOX_KIND,
+          label: '情景对话完成记录',
+          queuedMsg: '已离线保存，联网后自动同步',
+        })
+        .then(
+          function (res) {
+            if (res.queued) {
+              probeServer();
+              var note = stage.querySelector('#dlg-sync-note');
+              if (note) note.textContent = '📥 已离线保存，联网后自动同步';
+              if (dlgUi && dlgUi.renderHist) dlgUi.renderHist();
+              return;
+            }
+            setServerReachable(true);
+            if (hooks.onComplete) hooks.onComplete();
+          },
+          function (e) {
+            console.error('[dialogue] 完成记录被服务端拒收', e);
+            NCE.toast('完成记录保存失败：' + e.message, 'bad');
+          }
+        );
+    }
+
     function finish() {
       stopVoice();
       document.onkeydown = null;
       var acc = tally.total ? Math.round((tally.correct / tally.total) * 100) : 0;
 
-      NCE.api('/api/dialogue/complete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: dlg.id, correct: tally.correct, total: tally.total }),
-      })
-        .then(function () {
-          if (hooks.onComplete) hooks.onComplete();
-        })
-        .catch(function () {
-          if (hooks.onComplete) hooks.onComplete();
-        });
+      submitComplete({ id: dlg.id, correct: tally.correct, total: tally.total });
 
       stage.innerHTML = '';
       var card = document.createElement('div');
@@ -1328,6 +1487,7 @@
           : '') +
         '<div class="big">' + acc + '%</div>' +
         '<div class="sub">本轮正确率 · 练习 ' + tally.total + ' 句 · 正确 ' + tally.correct + ' 句</div>' +
+        '<div class="sub" id="dlg-sync-note"></div>' +
         '<div class="dlg-actions" style="justify-content:center;margin-top:16px">' +
         nextBtn +
         '<button class="dlg-btn primary" id="dlg-retry">再练一遍</button>' +
@@ -1375,6 +1535,19 @@
   reachListeners.push(function () {
     if (dlgUi && dlgUi.renderHist) dlgUi.renderHist();
   });
+
+  // 离线记录补传完成：服务已可达，刷新统计（服务端已按原文重判，正确率以服务端为准）
+  if (NCE.outbox) {
+    NCE.outbox.onSynced(function (res) {
+      if (!res || !res.synced) return;
+      setServerReachable(true);
+      var mine = (res.items || []).some(function (it) {
+        return it.kind === OUTBOX_KIND || it.kind === OUTBOX_KIND_SRS;
+      });
+      if (!mine || !dlgUi) return;
+      if (dlgUi.refreshStats) dlgUi.refreshStats();
+    });
+  }
 
   NCE.registerFeature({
     id: 'dialogue',
