@@ -807,6 +807,9 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 | `speech.availability` | `{ lang }` | `{ status: 'available' 或 'unavailable', authorized, reason? }` | — | T7 |
 | `speech.start` | `{ sessionId, lang, continuous, interimResults, contextualStrings? }` | `{ started: true }` | `E_BUSY`、`E_DENIED`、`E_UNSUPPORTED` | T7 |
 | `speech.stop`、`speech.abort` | `{ sessionId }` | `{}` | — | T7 |
+| （路由层，任意 op） | — | — | `E_UNKNOWN_OP`：op 不在白名单里，消息不会交给模块处理 | T0 |
+| （路由层，任意 op） | — | — | `E_FORBIDDEN`：消息不是来自主 frame 的 `app://localhost` | T0 |
+| （接口桩的 op） | — | — | `E_TODO`：接口桩，对应任务还没实现，消息形如 `E_TODO: TODO(T6)：fs.commit 尚未实现`；只给接口桩用 | T0 |
 
 **原生调 JS（事件）**：`webView.callAsyncJavaScript("window.__NCE_APP__.bridge._emit(channel, payload)", arguments:…, in: .page)`（官方 API，iOS 14+）。参数走 arguments 传递，不拼接字符串。
 
