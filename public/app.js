@@ -2243,7 +2243,9 @@ function renderOfficialPassage(p) {
 // MP3 不带 Range 整文件取，SW 写进音频缓存后才返回。都写好后，本机服务连不上时也能打开本课、播放原声。
 const OFFLINE_DATA_CACHE = 'nce-offline-v1'; // 须与 sw.js 的 CACHE_OFFLINE 一致
 const OFFLINE_HEADER = 'X-NCE-Offline';
-// 跟着下载、但不参与「已离线」判断的个人数据（生词本星标、各课正确率）：缺了课也能打开
+// 跟着下载、但不参与「已离线」判断的个人数据（生词本星标、各课正确率）：缺了课也能打开。
+// 这两项按档案隔离且会变，不带 X-NCE-Offline 头：只进随发版清空的普通接口缓存，
+// 不写入永不清理、缓存键也不含档案 id 的 nce-offline-v1（否则多档案共用浏览器时离线会读到别人的数据）
 const LESSON_OFFLINE_EXTRA_URLS = ['/api/vocab/stars', '/api/stats/lesson'];
 
 // 判断「已离线」要核对的接口：打开一课（openLesson）要的课程数据 + 本册目录（loadLessons）
@@ -2284,7 +2286,9 @@ async function downloadLessonOffline(book, lesson) {
   }
   const resps = await Promise.all(lessonOfflineDataUrls(book, lesson).map(fetchForOffline));
   await Promise.all(LESSON_OFFLINE_EXTRA_URLS.map((u) =>
-    fetchForOffline(u).catch((e) => console.warn('[offline] 附带数据下载失败（不影响本课离线）', u, e))));
+    fetch(u)
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); })
+      .catch((e) => console.warn('[offline] 附带数据下载失败（不影响本课离线）', u, e))));
   const official = await resps[2].json();
   if (official.audio) {
     const r = await fetch(official.audio); // 不带 Range：SW 整文件取回、写入音频缓存后才返回
