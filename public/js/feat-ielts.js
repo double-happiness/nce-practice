@@ -224,8 +224,35 @@
    * name：本轮预取的名字（如 'speaking'）；getUrls()：返回 URL 数组或其 Promise（可在里面先拉列表）。
    * 返回 Promise<{ total, fetched, cached, failed, stopped } | null>，不会 reject。
    */
+  // 第一次访问时 SW 往往比页面的首批请求晚接管（实测 profile 约 850ms 返回、SW 约 920ms 才接管），
+  // 这时直接预取不会进缓存：先等一次 controllerchange（最多 CONTROLLER_WAIT_MS），接管后再预取
+  const CONTROLLER_WAIT_MS = 30000;
+  const waitingForController = {}; // name → true
+  function prefetchWhenControlled(name, getUrls) {
+    if (waitingForController[name]) return Promise.resolve(null);
+    waitingForController[name] = true;
+    return new Promise((resolve) => {
+      const sw = navigator.serviceWorker;
+      let timer = null;
+      const onChange = () => {
+        clearTimeout(timer);
+        delete waitingForController[name];
+        resolve(navigator.serviceWorker.controller ? prefetchForOffline(name, getUrls) : null);
+      };
+      timer = setTimeout(() => {
+        sw.removeEventListener('controllerchange', onChange);
+        delete waitingForController[name];
+        console.warn(`[ielts] 离线预取 ${name}：等 Service Worker 接管超时，本次跳过（下次进入子页再试）`);
+        resolve(null);
+      }, CONTROLLER_WAIT_MS);
+      sw.addEventListener('controllerchange', onChange, { once: true });
+    });
+  }
   function prefetchForOffline(name, getUrls) {
     if (prefetchRuns[name]) return prefetchRuns[name];
+    if (navigator.onLine && 'serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+      return prefetchWhenControlled(name, getUrls);
+    }
     if (!canPrefetch()) return Promise.resolve(null);
     const run = whenIdle()
       .then(() => getUrls())
