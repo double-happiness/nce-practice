@@ -1003,7 +1003,7 @@
         btn.disabled = !navigator.onLine;
         btn.title = navigator.onLine ? '' : '下载语言包需要联网';
         if (!navigator.onLine) msg = { text: '当前离线，联网后才能下载语言包', cls: 'warn' };
-        else msg = { text: '启用后，支持本机识别的练习（如雅思口语实时转写）断网时也能识别；适合短句，结果仅供参考。', cls: '' };
+        else msg = { text: '启用后，情景对话的「跟读」「开口说」和雅思口语实时转写断网时也能识别，语音不上传；适合短句，结果仅供参考。', cls: '' };
       }
     }
     msgEl.textContent = msg.text;
