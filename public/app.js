@@ -1410,21 +1410,31 @@ function loadLastLesson() {
   return NCEStore.get('nce-last-lesson') || null;
 }
 
+// 首页卡片的后台数据请求：失败时返回兜底值，不弹 toast（见 renderHome）
+function homeData(url, fallback) {
+  return quietGetJson(url).catch((e) => {
+    console.warn('[home] 数据暂不可用，使用兜底值', url, e);
+    return fallback;
+  });
+}
+
 async function renderHome() {
   const box = $('homeContent');
   const last = loadLastLesson();
   const vocabBook = last ? String(last.book) : '1';
-  // 每项独立兜底：任一接口失败只影响对应卡片的数据，不拖垮整个首页
+  // 每项独立兜底：任一接口失败只影响对应卡片的数据，不拖垮整个首页。
+  // 这些是后台加载、不是用户操作：拿不到（离线、本机服务连不上、首次访问时请求早于 SW 接管而没缓存）
+  // 只在控制台留痕，不弹全局提示，首页照常显示兜底数据
   const [prog, plan, srs, gram, wordsStats, vocabOv, vocabStars, training, recommend] = await Promise.all([
-    api('/api/progress').catch(() => ({ totalAttempts: 0, accuracy: 0, wrongCount: 0 })),
-    api('/api/plan/overview').catch(() => ({ goal: 10, todayCount: 0, streak: 0, totalDays: 0 })),
-    api('/api/srs/stats').catch(() => ({ due: 0, upcoming: 0, total: 0 })),
-    api('/api/stats/grammar').catch(() => ({ grammar: [] })),
-    api(`/api/words/stats?book=${encodeURIComponent(vocabBook)}`).catch(() => null),
-    api(`/api/vocab-test/overview?book=${encodeURIComponent(vocabBook)}`).catch(() => null),
-    api('/api/vocab/stars').catch(() => ({ words: [] })),
-    api('/api/stats/training').catch(() => null),
-    api(`/api/stats/recommend?book=${encodeURIComponent(vocabBook)}&limit=3`).catch(() => ({ recommendations: [] })),
+    homeData('/api/progress', { totalAttempts: 0, accuracy: 0, wrongCount: 0 }),
+    homeData('/api/plan/overview', { goal: 10, todayCount: 0, streak: 0, totalDays: 0 }),
+    homeData('/api/srs/stats', { due: 0, upcoming: 0, total: 0 }),
+    homeData('/api/stats/grammar', { grammar: [] }),
+    homeData(`/api/words/stats?book=${encodeURIComponent(vocabBook)}`, null),
+    homeData(`/api/vocab-test/overview?book=${encodeURIComponent(vocabBook)}`, null),
+    homeData('/api/vocab/stars', { words: [] }),
+    homeData('/api/stats/training', null),
+    homeData(`/api/stats/recommend?book=${encodeURIComponent(vocabBook)}&limit=3`, { recommendations: [] }),
   ]);
 
   // 薄弱语法点：练够 4 次且正确率 < 85% 才算（接口已按正确率升序，最弱在前）
@@ -1927,7 +1937,11 @@ async function loadLessons(book) {
   const seqAtLoad = openLessonSeq;
   const [data, statsRes] = await Promise.all([
     // 请求失败（离线且目录没缓存 / 服务连不上）要和「真没有课」区分开，别显示成「暂未收录」
-    api('/api/lessons?book=' + book).catch(() => ({ lessons: [], failed: true })),
+    // 失败时目录区有行内说明（见下方 data.failed），不再另弹全局提示
+    quietGetJson('/api/lessons?book=' + book).catch((e) => {
+      console.warn('[learn] 本册目录加载失败', e);
+      return { lessons: [], failed: true };
+    }),
     // 各课正确率是可选的个人数据（不进永久离线缓存）：拿不到时不弹提示，只是不显示角标
     quietGetJson('/api/stats/lesson').catch((e) => {
       console.warn('[learn] 各课正确率暂不可用（离线或服务未运行）', e);
@@ -3033,7 +3047,11 @@ async function updatePoolHint() {
   const type = $('typeSelect').value;
   if (type) p.set('type', type);
   p.set('countOnly', '1'); // 只要题数，不拉整份题目
-  const data = await api('/api/questions?' + p.toString()).catch(() => null);
+  // 题量提示是后台刷新：拿不到时不弹提示，只是不显示题量
+  const data = await quietGetJson('/api/questions?' + p.toString()).catch((e) => {
+    console.warn('[practice] 题量统计暂不可用', e);
+    return null;
+  });
   if (data) $('poolHint').textContent = `当前条件下题库共有 ${data.count} 道题可供练习。`;
 }
 
