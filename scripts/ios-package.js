@@ -17,6 +17,7 @@
  *   --method <development|ad-hoc|app-store-connect>
  *                         导出方式，默认 development；ad-hoc、app-store-connect 需要付费账号
  *   --team <Team ID>      签名团队，也可以用环境变量 NCE_TEAM_ID；不指定时从钥匙串里 Apple Development 证书的 OU 读出
+ *                         （只认 Apple WWDR 签发的证书，自签名证书跳过）；有多个团队时必须指定
  *   --bundle-id <id>      覆盖 Bundle ID（默认取 ios/project.yml 的 NCE_BUNDLE_ID）；免费账号报 ID 冲突时加后缀重试
  *   --unsigned            CODE_SIGNING_ALLOWED=NO 归档，打成未签名 IPA，只用来校验结构
  *   --install             构建后用 devicectl 装到 iPhone 并启动（只支持 development、ad-hoc；ad-hoc 必须先归档导出，再装导出的包）
@@ -81,6 +82,8 @@ const METHODS = {
   'app-store-connect': { exportMethod: 'app-store-connect', label: 'App Store Connect / TestFlight（需付费账号）', installable: false },
 };
 const DEV_IDENTITY_PREFIXES = ['Apple Development', 'iPhone Developer'];
+// 给开发者签发证书的 Apple 中间 CA；G3、G6 等各代的 CN 相同，用 OU 区分
+const WWDR_NAME = 'Apple Worldwide Developer Relations Certification Authority';
 const LFS_POINTER_PREFIX = 'version https://git-lfs';
 // 免费账号的描述文件有效期是 7 天；付费账号约 1 年。按「有效期不超过 8 天」判定为免费账号，留 1 天余量
 const FREE_PROFILE_MAX_DAYS = 8;
@@ -354,7 +357,28 @@ function subjectField(subject, key) {
   return '';
 }
 
-/** 钥匙串里有效的开发签名身份；Team ID 取证书 subject 的 OU（证书名括号里的是个人 ID，不是 Team ID） */
+/** 钥匙串里名称包含 commonName 的证书（只读公开部分） */
+function readKeychainCerts(commonName) {
+  const pem = run('security', ['find-certificate', '-a', '-c', commonName, '-p'], { allowFail: true }).stdout;
+  const certs = [];
+  for (const block of pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g) || []) {
+    try {
+      certs.push(new crypto.X509Certificate(block));
+    } catch (error) {
+      warn(`有一张证书解析失败，已跳过：${error.message}`);
+    }
+  }
+  return certs;
+}
+
+function isIssuedByWwdr(cert) {
+  return subjectField(cert.issuer, 'CN') === WWDR_NAME && subjectField(cert.issuer, 'O') === 'Apple Inc.';
+}
+
+/**
+ * 钥匙串里有效的开发签名身份；Team ID 取证书 subject 的 OU（证书名括号里的是个人 ID，不是 Team ID）。
+ * 证书名和 OU 谁都能写，自签名的测试证书也可能叫「Apple Development: …」，所以只认 Apple WWDR 签发的。
+ */
 function listDevelopmentIdentities() {
   const output = run('security', ['find-identity', '-v', '-p', 'codesigning']).stdout;
   const identities = [];
@@ -366,24 +390,17 @@ function listDevelopmentIdentities() {
   if (!identities.length) return identities;
 
   const certsBySha1 = new Map();
-  for (const prefix of DEV_IDENTITY_PREFIXES) {
-    const pem = run('security', ['find-certificate', '-a', '-c', prefix, '-p'], { allowFail: true }).stdout;
-    for (const block of pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g) || []) {
-      try {
-        const cert = new crypto.X509Certificate(block);
-        certsBySha1.set(cert.fingerprint.replace(/:/g, '').toUpperCase(), cert);
-      } catch (error) {
-        warn(`有一张证书解析失败，已跳过：${error.message}`);
-      }
-    }
-  }
-  for (const identity of identities) {
+  for (const cert of DEV_IDENTITY_PREFIXES.flatMap(readKeychainCerts)) certsBySha1.set(cert.fingerprint.replace(/:/g, ''), cert);
+  return identities.filter((identity) => {
     const cert = certsBySha1.get(identity.sha1);
-    if (!cert) continue;
+    if (!cert) return true; // 读不到证书内容时保留，由 resolveTeam 报「读不出 Team ID」
     identity.team = subjectField(cert.subject, 'OU');
     identity.teamName = subjectField(cert.subject, 'O');
-  }
-  return identities;
+    if (isIssuedByWwdr(cert)) return true;
+    const issuer = cert.issuer === cert.subject ? '自签名' : `签发者是「${subjectField(cert.issuer, 'CN') || '未知'}」`;
+    warn(`跳过证书「${identity.name}」（OU=${identity.team || '空'}）：${issuer}，不是 Apple 签发的开发证书`);
+    return false;
+  });
 }
 
 function resolveTeam(requestedTeam) {
