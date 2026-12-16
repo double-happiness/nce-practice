@@ -27,6 +27,31 @@
     });
   }
 
+  // ---------- 首次访问的启动接口补缓存 ----------
+  // 第一次打开页面时，启动阶段的接口请求(全站 meta、句型转换 meta、学习状态)早于 Service Worker 接管，
+  // 没进缓存;之后服务连不上时一启动就弹「无法连接本机服务」。SW 第一次接管页面后把它们补取一次,
+  // 由 sw.js 的 network-first 写进接口缓存。已被接管的老页面不会触发(没有这次 controllerchange)。
+  var STARTUP_API_URLS = ['/api/meta', '/api/transform/meta', '/api/ui-state'];
+  if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener(
+      'controllerchange',
+      function () {
+        if (!navigator.onLine) return;
+        STARTUP_API_URLS.forEach(function (url) {
+          fetch(url, { credentials: 'same-origin' })
+            .then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.arrayBuffer(); // 读完响应体,SW 才会写完缓存
+            })
+            .catch(function (e) {
+              console.warn('[pwa] 启动接口补缓存失败(不影响在线使用)', url, e);
+            });
+        });
+      },
+      { once: true }
+    );
+  }
+
   // ---------- 安装提示(A2HS) ----------
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
