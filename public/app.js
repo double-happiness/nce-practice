@@ -2013,7 +2013,9 @@ async function autoOpenLastLesson(book, lesson, seqAtLoad) {
     if (!hit) return;
   }
   if (openLessonSeq !== seqAtStart) return;
-  openLesson(book, lesson);
+  // 本机服务连不上但浏览器仍报告在线（navigator.onLine=true）时上面的缓存检查不生效，
+  // 交给 openLesson 的安静模式：拿不到就静默跳过，不弹提示
+  openLesson(book, lesson, { auto: true });
 }
 
 // 「已掌握」按钮的文案/样式跟随当前课的打标状态
@@ -2610,20 +2612,25 @@ function bindArticle(l) {
 
 async function openLesson(book, lesson, opts) {
   const seq = ++openLessonSeq;
+  // opts.auto：后台自动翻到上次的课（不是用户操作）。课程数据拿不到时（本机服务连不上且没缓存）
+  // 不弹提示、静默放弃；用户主动打开时仍用 api()，失败照常提示
+  const auto = !!(opts && opts.auto);
+  const get = auto ? quietGetJson : api;
   let l, starsRes, textRes, officialRes;
   try {
     [l, starsRes, textRes, officialRes] = await Promise.all([
-      api(`/api/lesson/${book}/${lesson}`),
+      get(`/api/lesson/${book}/${lesson}`),
       // 生词本星标是可选的个人数据（不进永久离线缓存）：拿不到时不弹提示，只是不显示星标
       quietGetJson('/api/vocab/stars').catch((e) => {
         console.warn('[learn] 生词本星标暂不可用（离线或服务未运行）', e);
         return { words: [] };
       }),
-      api(`/api/lesson-text/${book}/${lesson}`).catch(() => ({ text: null })),
-      api(`/api/official/${book}/${lesson}`).catch(() => null),
+      get(`/api/lesson-text/${book}/${lesson}`).catch(() => ({ text: null })),
+      get(`/api/official/${book}/${lesson}`).catch(() => null),
     ]);
   } catch (e) {
-    return; // api() 已 toast 具体错误（如「该课程尚未收录」）
+    if (auto) console.warn('[learn] 自动打开上次的课失败（离线或本机服务未运行），已跳过', book, lesson, e);
+    return; // 用户主动打开时 api() 已 toast 具体错误（如「该课程尚未收录」）
   }
   if (seq !== openLessonSeq) return; // 等数据期间又打开了别的课：以后发起的为准
   state.currentLesson = l;
