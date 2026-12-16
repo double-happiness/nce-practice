@@ -442,6 +442,18 @@
     const pr = Number(r && r.passRatio);
     st.passRatio = pr > 0 && pr <= 1 ? pr : DEFAULT_PASS_RATIO;
     paintList();
+    prefetchForOffline();
+  }
+
+  function articleUrl(id) {
+    return '/api/ielts/knowledge/' + encodeURIComponent(id);
+  }
+  // 在线时空闲预取全部文章正文（由 SW 缓存），服务连不上时也能打开没看过的文章。
+  // 缓存里已有的不再重复拉，所以离线打开的文章里，阅读 / 小测进度是缓存那一刻的
+  function prefetchForOffline() {
+    if (typeof IE.prefetchForOffline !== 'function') return;
+    const ids = (st.list || []).map((it) => it && it.id).filter(Boolean);
+    IE.prefetchForOffline('knowledge', () => ['/api/ielts/knowledge'].concat(ids.map(articleUrl)));
   }
 
   // ---------- 文章页 ----------
@@ -454,7 +466,7 @@
     scrollToTop();
     let a;
     try {
-      a = await IE.get('/api/ielts/knowledge/' + encodeURIComponent(id));
+      a = await IE.get(articleUrl(id));
     } catch (e) {
       if (!alive() || st.stage !== 'article' || seq !== st.seq) return;
       root.innerHTML = '<div class="ie-row" style="margin-bottom:10px"><button type="button" class="btn small ghost iek-back">← 基础目录</button></div>' + IE.errorHtml('文章加载失败', e);

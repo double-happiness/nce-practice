@@ -823,8 +823,7 @@
     const box = root.querySelector('.ies-list');
     if (!st.lists[part]) {
       try {
-        const r = await IE.get('/api/ielts/speaking?part=' + encodeURIComponent(part));
-        st.lists[part] = Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
+        st.lists[part] = listItems(await IE.get(listUrl(part)));
       } catch (e) {
         if (!alive() || st.stage !== 'list' || st.listPart !== part) return;
         box.innerHTML = IE.errorHtml('口语题目加载失败', e);
@@ -852,6 +851,31 @@
       : '<div class="ie-empty">暂时没有题目。</div>';
     box.querySelectorAll('.ies-item').forEach((el) => {
       el.onclick = () => openItem(el.dataset.id);
+    });
+    prefetchForOffline();
+  }
+
+  function listUrl(part) {
+    return '/api/ielts/speaking?part=' + encodeURIComponent(part);
+  }
+  function listItems(r) {
+    return Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
+  }
+  function itemUrl(id) {
+    return '/api/ielts/speaking/' + encodeURIComponent(id);
+  }
+  // 在线时空闲预取两个 Part 的列表、全部题目详情和评分说明（由 SW 缓存），服务连不上时也能打开没点开过的题
+  function prefetchForOffline() {
+    if (typeof IE.prefetchForOffline !== 'function') return;
+    IE.prefetchForOffline('speaking', async () => {
+      const urls = ['/api/ielts/rubrics'];
+      for (const p of ['1', '2']) {
+        urls.push(listUrl(p));
+        // 另一个 Part 的列表还没拉过：先拉一次（这次请求本身也会被 SW 缓存），拿到题目 id
+        if (!st.lists[p]) st.lists[p] = listItems(await IE.get(listUrl(p)));
+        st.lists[p].forEach((it) => { if (it && it.id) urls.push(itemUrl(it.id)); });
+      }
+      return urls;
     });
   }
 
@@ -881,7 +905,7 @@
     root.innerHTML = '<div class="ie-loading">正在加载题目…</div>';
     let item;
     try {
-      item = await IE.get('/api/ielts/speaking/' + encodeURIComponent(id));
+      item = await IE.get(itemUrl(id));
     } catch (e) {
       if (!alive() || st.stage !== 'run') return;
       root.innerHTML = '<div class="ies-top"><button type="button" class="btn small ghost ies-back">← 题目列表</button></div>' + IE.errorHtml('题目加载失败', e);

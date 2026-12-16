@@ -184,6 +184,85 @@
     return request(url, { method: 'DELETE' }, false);
   }
 
+  // ---------- 离线预取 ----------
+  // 在线时空闲期把子页内容（题目、文章）逐个 GET 一遍：sw.js 对 /api/ 是 network-first，成功的响应会写进缓存，
+  // 这样服务连不上、只靠 PWA 缓存时（离线场景 B）也能打开没点开过的内容。
+  // 只预取缓存里还没有的 URL；并发 2、每批最多 PREFETCH_MAX 个；单个失败静默跳过（console.warn），中途断网就停。
+  // 同一 name 每次页面加载只跑一轮；中途失败（拿不到 URL 列表、断网）下次进入子页再试。
+  const PREFETCH_CONCURRENCY = 2;
+  const PREFETCH_MAX = 200;
+  const prefetchRuns = {}; // name → Promise
+  function canPrefetch() {
+    if (!navigator.onLine) return false;
+    // 没有 SW 接管时预取的响应不会进缓存，白白多发请求
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return false;
+    if (!window.caches || typeof window.caches.match !== 'function') return false;
+    const conn = navigator.connection;
+    if (conn && conn.saveData) return false; // 用户开了省流量
+    return true;
+  }
+  function whenIdle() {
+    return new Promise((resolve) => {
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => resolve(), { timeout: 5000 });
+      else setTimeout(resolve, 1500);
+    });
+  }
+  async function prefetchOne(url) {
+    let cached = null;
+    try {
+      cached = await window.caches.match(url);
+    } catch (e) {
+      cached = null; // 查不了缓存就当没缓存，照常请求
+    }
+    if (cached) return 'cached';
+    const r = await fetch(url, { credentials: 'same-origin' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    await r.arrayBuffer(); // 读完响应体再算这一个完成，避免并发时堆着没读完的响应
+    return 'fetched';
+  }
+  /**
+   * name：本轮预取的名字（如 'speaking'）；getUrls()：返回 URL 数组或其 Promise（可在里面先拉列表）。
+   * 返回 Promise<{ total, fetched, cached, failed, stopped } | null>，不会 reject。
+   */
+  function prefetchForOffline(name, getUrls) {
+    if (prefetchRuns[name]) return prefetchRuns[name];
+    if (!canPrefetch()) return Promise.resolve(null);
+    const run = whenIdle()
+      .then(() => getUrls())
+      .then(async (list) => {
+        const urls = [...new Set((Array.isArray(list) ? list : []).filter((u) => typeof u === 'string' && u.startsWith('/api/')))];
+        if (urls.length > PREFETCH_MAX) console.warn(`[ielts] 离线预取 ${name}：共 ${urls.length} 个，本轮只取前 ${PREFETCH_MAX} 个`);
+        const todo = urls.slice(0, PREFETCH_MAX);
+        const stat = { total: todo.length, fetched: 0, cached: 0, failed: 0, stopped: false };
+        let next = 0;
+        const worker = async () => {
+          while (next < todo.length) {
+            if (!navigator.onLine) {
+              stat.stopped = true;
+              return;
+            }
+            const url = todo[next++];
+            try {
+              stat[await prefetchOne(url)]++;
+            } catch (e) {
+              stat.failed++;
+              console.warn(`[ielts] 离线预取失败，跳过 ${url}：${e && e.message}`);
+            }
+          }
+        };
+        await Promise.all(Array.from({ length: PREFETCH_CONCURRENCY }, worker));
+        if (stat.stopped || stat.failed) delete prefetchRuns[name]; // 没取全：下次进入子页再补
+        return stat;
+      })
+      .catch((e) => {
+        console.warn(`[ielts] 离线预取 ${name} 中止：${e && e.message}`);
+        delete prefetchRuns[name];
+        return null;
+      });
+    prefetchRuns[name] = run;
+    return run;
+  }
+
   // ---------- 小工具 ----------
   function pad2(n) { return String(n).padStart(2, '0'); }
   function todayStr() {
@@ -847,6 +926,7 @@
     get,
     post,
     del,
+    prefetchForOffline,
     go,
     reload,
     currentPage: () => st.page,
