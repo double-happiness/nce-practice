@@ -203,6 +203,45 @@ test('grade：作答超过 1000 字符或不是字符串返回 400 JSON，且不
   assert.strictEqual(attempts().length, n + 2);
 });
 
+test('complete：对话不存在返回 404，correct / total 非法返回 400，均不记录', async () => {
+  const before = readJ('dialogues.json', { completed: {} }).completed;
+  const miss = await call('POST', '/api/dialogue/complete', { id: 'no-such-dialogue', correct: 1, total: 1 });
+  assert.strictEqual(miss.status, 404);
+  assert.ok(miss.body.error);
+  const proto = await call('POST', '/api/dialogue/complete', { id: '__proto__', correct: 1, total: 1 });
+  assert.strictEqual(proto.status, 404);
+  const objId = await call('POST', '/api/dialogue/complete', { id: { x: 1 }, correct: 1, total: 1 });
+  assert.strictEqual(objId.status, 404);
+  const noId = await call('POST', '/api/dialogue/complete', { correct: 1, total: 1 });
+  assert.strictEqual(noId.status, 400);
+  const bad = [
+    {}, // 缺 correct / total
+    { correct: 1 },
+    { correct: -1, total: 2 },
+    { correct: 1.5, total: 2 },
+    { correct: '1', total: 2 },
+    { correct: 1, total: '2' },
+    { correct: 1, total: null },
+    { correct: 1, total: -1 },
+    { correct: 3, total: 2 }, // correct > total
+    { correct: 0, total: 4 }, // dlg-it-01 只有 3 句练习
+    { correct: 1e9, total: 1e9 },
+  ];
+  for (const b of bad) {
+    const r = await call('POST', '/api/dialogue/complete', { id: DLG, ...b, clientId: cid('cbad') });
+    assert.strictEqual(r.status, 400, `body=${JSON.stringify(b)} 实际 ${r.status}`);
+    assert.ok(r.body.error);
+  }
+  assert.deepStrictEqual(readJ('dialogues.json', { completed: {} }).completed, before, '非法请求不改动完成记录');
+  // 400 的那次不占用 clientId；边界值正常入账：total=0（整轮没判出分）、total=练习轮数
+  const zero = await call('POST', '/api/dialogue/complete', { id: DLG, correct: 0, total: 0, clientId: cid('cbad') });
+  assert.strictEqual(zero.status, 200);
+  assert.ok(!zero.body.duplicate);
+  const full = await call('POST', '/api/dialogue/complete', { id: DLG, correct: 3, total: 3 });
+  assert.strictEqual(full.status, 200);
+  assert.strictEqual(completed(DLG).count, before[DLG].count + 2);
+});
+
 // 让某个档案文件写不进去：在它的位置建同名目录（rename 覆盖目录会抛 EISDIR），fn 结束后恢复
 async function withUnwritable(name, fn) {
   const target = path.join(TMP, name);

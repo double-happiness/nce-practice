@@ -121,11 +121,27 @@ router.post('/dialogue/grade', (req, res) => {
   res.json(result);
 });
 
+// 完成记录的计分校验。前端每轮只给判过分的学习者台词计数（离线包缺判分键、correct 为 null 的不计），
+// 所以正常数据一定满足 0 ≤ correct ≤ total ≤ 练习轮数；total 为 0（整轮都没判出分）也是合法的完成记录。
+// 离线补传的旧记录同样走这里：400 会让 outbox 丢弃该条，所以只拦明显不可能的数据。
+function completeTallyError(d, correct, total) {
+  if (!Number.isInteger(correct) || correct < 0) return 'correct 必须是非负整数';
+  if (!Number.isInteger(total) || total < 0) return 'total 必须是非负整数';
+  if (correct > total) return 'correct 不能大于 total';
+  const practiceCount = d.turns.filter(isLearnerTurn).length;
+  if (total > practiceCount) return `total 不能超过该对话的练习轮数（${practiceCount}）`;
+  return null;
+}
+
 // POST /dialogue/complete  body { id, correct, total, clientId?, clientTs? }
 // 带 clientId 的离线补传只记一次；补传的完成时间早于已有记录时只累加次数、更新最佳，不覆盖「最近一次」
 router.post('/dialogue/complete', (req, res) => {
   const { id, correct, total, clientId, clientTs } = req.body || {};
   if (!id) return res.status(400).json({ error: '缺少 id' });
+  const d = typeof id === 'string' ? data.getDLGMAP().get(id) : null;
+  if (!d) return res.status(404).json({ error: '对话不存在' });
+  const tallyError = completeTallyError(d, correct, total);
+  if (tallyError) return res.status(400).json({ error: tallyError });
   const db = load();
   if (dedupe.seen(clientId)) return res.json({ ...(db.completed[id] || {}), duplicate: true });
   const prev = db.completed[id] || { count: 0, best: 0 };
