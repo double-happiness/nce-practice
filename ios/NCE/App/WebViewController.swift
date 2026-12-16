@@ -48,8 +48,9 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     let contentController = config.userContentController
     contentController.addScriptMessageHandler(
       router, contentWorld: .page, name: BridgeRouter.handlerName)
-    UserScriptLoader.install(
+    let scripts = UserScriptLoader.install(
       into: contentController, appRoot: AppPaths.bundleApp, includeSelftest: AppConfig.isSelftest)
+    if let reason = scripts.fatalReason, !continueWithoutRuntime(reason) { return }
     if AppConfig.isSmokeProbe { installSmokeProbe(into: contentController) }
 
     webView = WKWebView(frame: view.bounds, configuration: config)
@@ -164,6 +165,20 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
         }
       }
     }
+  }
+
+  /// 运行时脚本不可用（userscripts.json 缺失或损坏、一个脚本都没注入）时是否继续加载：
+  /// Release 停在错误提示（没有运行时 App 用不了，还会让页面去请求不存在的 /api）；
+  /// Debug 记错误后继续，方便只调试原生壳
+  private func continueWithoutRuntime(_ reason: String) -> Bool {
+    #if DEBUG
+      AppLog.shared.error(Self.logCategory, "运行时脚本不可用：\(reason)；Debug 构建继续加载")
+      return true
+    #else
+      AppLog.shared.error(Self.logCategory, "运行时脚本不可用：\(reason)；停止加载")
+      showFatal("App 运行时文件缺失或损坏（\(reason)），请重新安装。")
+      return false
+    #endif
   }
 
   /// `-smokeProbe` 启动时注入 T0 冒烟探针（在运行时脚本之后，见 ios/README.md）

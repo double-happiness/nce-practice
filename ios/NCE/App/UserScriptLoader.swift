@@ -7,19 +7,33 @@ struct UserScriptManifest: Decodable {
   let selftest: [String]?
 }
 
+/// 一次注入的结果
+struct UserScriptInstallReport {
+  /// 实际注入的路径，按注入顺序
+  var installed: [String] = []
+  /// userscripts.json 里本次应注入的数量
+  var expected = 0
+  /// 致命问题：没有 app/、userscripts.json 缺失或损坏、一个脚本都没注入。
+  /// nil 表示可以继续（只缺部分脚本时逐个记 error，让问题在页面里暴露出来）
+  var fatalReason: String?
+}
+
 /// 按 userscripts.json 的顺序把 App 运行时（ios/runtime/*.js）注入页面：
 /// document start、只在主 frame、page world，早于 public/ 里的所有页面脚本。
 enum UserScriptLoader {
   private static let logCategory = "userscript"
 
-  /// 注入 always 组；`includeSelftest` 为 true（`-selftest` 启动）时再注入 selftest 组。返回实际注入的路径。
+  /// 注入 always 组；`includeSelftest` 为 true（`-selftest` 启动）时再注入 selftest 组。
+  /// 怎么处理 fatalReason 由调用方决定（WebViewController：Release 停在错误提示，Debug 继续）。
   @discardableResult
   static func install(
     into controller: WKUserContentController, appRoot: URL?, includeSelftest: Bool
-  ) -> [String] {
+  ) -> UserScriptInstallReport {
+    var report = UserScriptInstallReport()
     guard let appRoot else {
-      AppLog.shared.warn(logCategory, "Bundle 里没有 app/，不注入运行时（先运行 npm run ios:stage）")
-      return []
+      report.fatalReason = "Bundle 里没有 app/（先运行 npm run ios:stage）"
+      AppLog.shared.error(logCategory, report.fatalReason!)
+      return report
     }
     let manifestURL = appRoot.appendingPathComponent("userscripts.json")
     let manifest: UserScriptManifest
@@ -27,12 +41,15 @@ enum UserScriptLoader {
       manifest = try JSONDecoder().decode(
         UserScriptManifest.self, from: Data(contentsOf: manifestURL))
     } catch {
-      AppLog.shared.error(logCategory, "读取 app/userscripts.json 失败：\(String(describing: error))")
-      return []
+      let missing = !FileManager.default.fileExists(atPath: manifestURL.path)
+      report.fatalReason = missing ? "app/userscripts.json 不存在" : "app/userscripts.json 无法解析"
+      AppLog.shared.error(logCategory, "\(report.fatalReason!)：\(String(describing: error))")
+      return report
     }
 
     var paths = manifest.always
     if includeSelftest { paths += manifest.selftest ?? [] }
+    report.expected = paths.count
 
     var installed: [String] = []
     for path in paths {
@@ -55,10 +72,16 @@ enum UserScriptLoader {
         AppLog.shared.error(logCategory, "读取脚本失败，已跳过：\(path)：\(String(describing: error))")
       }
     }
-    AppLog.shared.info(
-      logCategory, "已注入 \(installed.count)/\(paths.count) 个运行时脚本",
-      ctx: ["selftest": includeSelftest])
-    return installed
+    report.installed = installed
+    if installed.isEmpty {
+      report.fatalReason = "运行时脚本一个都没注入（0/\(paths.count)）"
+      AppLog.shared.error(logCategory, report.fatalReason!, ctx: ["selftest": includeSelftest])
+    } else {
+      AppLog.shared.log(
+        installed.count == paths.count ? .info : .error, logCategory,
+        "已注入 \(installed.count)/\(paths.count) 个运行时脚本", ctx: ["selftest": includeSelftest])
+    }
+    return report
   }
 
   /// document start、主 frame、page world；附加 sourceURL，Web Inspector 里显示原文件名
