@@ -351,8 +351,11 @@
   }
 
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var ASR_LANG = 'en-US'; // en-GB 识别支持差，统一 en-US
   var activeRec = null; // 当前识别实例；切轮 / 切页时必须 abort，避免泄漏
   var ttsWaitTimer = null; // 跟读前等 TTS 播完的轮询定时器
+  var activeRecording = null; // 离线跟读录音 { recorder, stream, timer, discard }
+  var recordingUrl = null; // 上一段跟读录音的 object URL，换轮时释放
 
   function stopVoice() {
     if (ttsWaitTimer) {
@@ -368,6 +371,11 @@
         /* 已停止的实例 abort 会抛，忽略 */
       }
     }
+    stopRecording(true);
+    if (recordingUrl) {
+      URL.revokeObjectURL(recordingUrl);
+      recordingUrl = null;
+    }
   }
 
   function recErrorMsg(code) {
@@ -380,33 +388,84 @@
     return '语音识别出错（' + code + '），请重试';
   }
 
+  // ---------- 本机离线识别（NCE.localAsr，见 js/local-asr.js）----------
+  function localAsrReady() {
+    return !!(NCE.localAsr && NCE.localAsr.isReady(ASR_LANG));
+  }
+
+  // 现在能不能识别：本机识别包可用 → 离线也能；否则要联网走 Chrome 云端识别
   function speechRecUsable() {
-    return SpeechRec && navigator.onLine;
+    return !!SpeechRec && (localAsrReady() || navigator.onLine);
+  }
+
+  function hasRecorder() {
+    return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   }
 
   function warnOfflineRec() {
-    NCE.toast(recErrorMsg('network'), 'warn');
+    var tip = NCE.localAsr && NCE.localAsr.status(ASR_LANG) === 'downloadable'
+      ? '；联网时可点「⬇ 启用离线识别」下载本机识别包'
+      : '';
+    NCE.toast('离线无法识别语音，请改用键盘输入' + tip, 'warn');
   }
 
-  function markRecOffline(btn, offline) {
-    if (!btn) return;
-    btn.title = offline ? '语音识别需联网，离线请用键盘输入' : '';
-    btn.classList.toggle('offline', offline);
+  // 识别偏置：把目标句放进 rec.phrases（跟读用）。只在本机识别时设置，浏览器不支持就跳过
+  function applyPhrases(rec, texts) {
+    if (!texts || !texts.length) return false;
+    if (!('phrases' in rec) || typeof window.SpeechRecognitionPhrase !== 'function') return false;
+    try {
+      rec.phrases = texts.map(function (t) {
+        return new window.SpeechRecognitionPhrase(String(t), 5.0);
+      });
+      return true;
+    } catch (e) {
+      console.warn('[dialogue] 设置识别偏置 phrases 失败，忽略', e);
+      return false;
+    }
   }
 
-  // 开始一次识别。opts: { onStart(), onResult(text), onEnd() }
+  // 开始一次识别。opts: { onStart(), onResult(text), onEnd(), phrases: [目标句] }
+  // 本机识别包可用时优先本机识别（语音不出本机，断网也能用），本机失败且在线时退回云端；
   // 已在识别中会先 abort 旧的再开新的，保证重复点击可停可重开
   function startVoice(opts) {
-    if (!navigator.onLine) {
+    opts = opts || {};
+    stopVoice();
+    var useLocal = localAsrReady();
+    if (!useLocal && !navigator.onLine) {
       warnOfflineRec();
-      if (opts && opts.onEnd) opts.onEnd();
+      if (opts.onEnd) opts.onEnd();
       return;
     }
-    stopVoice();
+    runRecognition(opts, useLocal, true);
+  }
+
+  function runRecognition(opts, wantLocal, withPhrases) {
     var rec = new SpeechRec();
-    rec.lang = 'en-US'; // en-GB 识别支持差，统一 en-US
+    rec.lang = ASR_LANG;
     rec.interimResults = false;
     rec.maxAlternatives = 1;
+    var local = wantLocal && NCE.localAsr.applyTo(rec, ASR_LANG);
+    var phrased = local && withPhrases && applyPhrases(rec, opts.phrases);
+    var finished = false;
+
+    // 本机识别报「包不可用」类错误后不会再触发 end，所以 error 和 end 都走这里收尾，只执行一次
+    function finish() {
+      if (finished) return;
+      finished = true;
+      if (activeRec === rec) activeRec = null;
+      if (opts.onEnd) opts.onEnd();
+    }
+    // 放弃这一次、换一种方式重来（不触发 onEnd，按钮状态由新的一次接管）
+    function retry(nextLocal, nextPhrases) {
+      finished = true;
+      if (activeRec !== rec) {
+        if (opts.onEnd) opts.onEnd(); // 期间已被主动停止
+        return;
+      }
+      activeRec = null;
+      runRecognition(opts, nextLocal, nextPhrases);
+    }
+
     rec.onresult = function (ev) {
       var text = '';
       try {
@@ -416,21 +475,149 @@
       if (text && opts.onResult) opts.onResult(text);
     };
     rec.onerror = function (ev) {
-      if (ev.error === 'aborted') return; // 主动停止，不打扰
-      NCE.toast(recErrorMsg(ev.error), 'warn');
+      if (finished) return;
+      var code = ev.error;
+      if (code === 'aborted') return finish(); // 主动停止，不打扰
+      if (phrased && code === 'phrases-not-supported') return retry(true, false);
+      if (local && NCE.localAsr.isLocalUnavailableError(code)) {
+        NCE.localAsr.refresh(ASR_LANG); // 本机包实际不可用（未装好 / 被浏览器收回），刷新状态
+        if (navigator.onLine) return retry(false, false);
+        NCE.toast('本机离线识别暂不可用，请改用键盘输入；联网后可重新点「⬇ 启用离线识别」', 'warn');
+        return finish();
+      }
+      NCE.toast(recErrorMsg(code), 'warn');
+      finish();
     };
-    rec.onend = function () {
-      if (activeRec === rec) activeRec = null;
-      if (opts.onEnd) opts.onEnd();
-    };
+    rec.onend = finish;
     activeRec = rec;
     try {
       rec.start();
-      if (opts.onStart) opts.onStart();
+      if (opts.onStart) opts.onStart({ local: local });
     } catch (e) {
       activeRec = null;
+      finished = true;
+      if (local && navigator.onLine) {
+        runRecognition(opts, false, false);
+        return;
+      }
       NCE.toast('语音识别启动失败，请重试', 'error');
       if (opts.onEnd) opts.onEnd();
+    }
+  }
+
+  // ---------- 离线跟读降级：录下用户跟读，回放对比（不识别、不计分、不上报）----------
+  function stopRecording(discard) {
+    var r = activeRecording;
+    if (!r) return;
+    activeRecording = null;
+    r.discard = !!discard;
+    if (r.timer) clearTimeout(r.timer);
+    try {
+      if (r.recorder.state !== 'inactive') r.recorder.stop();
+    } catch (e) {
+      console.warn('[dialogue] 停止录音失败', e);
+    }
+    r.stream.getTracks().forEach(function (t) { t.stop(); });
+  }
+
+  // opts: { maxMs, onStart(), onDone(url), onFail(err) }；onDone 拿到可回放的 object URL
+  function startRecording(opts) {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(
+      function (stream) {
+        var recorder;
+        try {
+          recorder = new MediaRecorder(stream);
+        } catch (e) {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          opts.onFail(e);
+          return;
+        }
+        var chunks = [];
+        var state = { recorder: recorder, stream: stream, timer: null, discard: false };
+        recorder.ondataavailable = function (ev) {
+          if (ev.data && ev.data.size) chunks.push(ev.data);
+        };
+        recorder.onstop = function () {
+          if (state.discard || !chunks.length) {
+            if (!state.discard) opts.onFail(new Error('没有录到声音'));
+            return;
+          }
+          if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+          recordingUrl = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
+          opts.onDone(recordingUrl);
+        };
+        activeRecording = state;
+        recorder.start();
+        state.timer = setTimeout(function () {
+          if (activeRecording === state) stopRecording(false);
+        }, opts.maxMs);
+        opts.onStart();
+      },
+      function (err) {
+        opts.onFail(err);
+      }
+    );
+  }
+
+  // 按句长估一个录音上限：每词约 0.6 秒再留 2.5 秒余量，4～15 秒
+  function recordLimitMs(text) {
+    var words = String(text || '').split(/\s+/).filter(Boolean).length;
+    return Math.max(4000, Math.min(15000, words * 600 + 2500));
+  }
+
+  // ---------- 按钮状态 ----------
+  function asrInstallBtnHtml() {
+    if (!SpeechRec || !NCE.localAsr || !NCE.localAsr.supported) return '';
+    return '<button class="dlg-btn mini" id="dlg-asr-install" type="button" hidden>⬇ 启用离线识别（约 60MB）</button>';
+  }
+
+  // 下载按钮：install() 需要用户手势，必须在 click 回调里同步调用 handleInstallClick
+  function bindAsrInstall(root) {
+    var btn = root.querySelector('#dlg-asr-install');
+    if (!btn) return;
+    btn.onclick = function () {
+      if (!navigator.onLine) {
+        NCE.toast('下载离线识别包需要联网，请联网后再点', 'warn');
+        return;
+      }
+      NCE.localAsr.handleInstallClick(btn, {
+        lang: ASR_LANG,
+        onDone: updateVoiceButtons,
+        onError: updateVoiceButtons,
+      });
+    };
+  }
+
+  function updateVoiceButtons() {
+    var canRec = speechRecUsable();
+    var mic = document.getElementById('dlg-mic');
+    if (mic) {
+      mic.classList.toggle('offline', !canRec);
+      mic.title = canRec
+        ? (localAsrReady() ? '本机离线识别（语音不出本机）' : '')
+        : '离线识别不可用，请用键盘输入';
+    }
+    var shadow = document.getElementById('dlg-shadow');
+    if (shadow) {
+      shadow.classList.remove('offline'); // 离线也能用：至少播标准音
+      if (canRec) shadow.title = localAsrReady() ? '本机离线识别（语音不出本机）' : '';
+      else shadow.title = hasRecorder() ? '离线：先听标准音，再录下你的跟读回放对比' : '离线：播放标准音，跟着读';
+    }
+    var inst = document.getElementById('dlg-asr-install');
+    if (inst && NCE.localAsr) {
+      var st = NCE.localAsr.status(ASR_LANG);
+      inst.hidden = !(st === 'downloadable' || st === 'downloading');
+      if (st === 'downloading') {
+        inst.disabled = true;
+        inst.textContent = '⏳ 正在下载离线识别包（约 60MB）…';
+      } else if (st === 'downloadable') {
+        inst.disabled = false;
+        inst.textContent = '⬇ 启用离线识别（约 60MB）';
+      }
+      inst.classList.toggle('offline', !navigator.onLine);
+      inst.title = navigator.onLine
+        ? '下载本机识别包后，断网也能跟读、开口说，语音不出本机'
+        : '下载离线识别包需要联网';
     }
   }
 
@@ -1212,6 +1399,7 @@
         '<div class="dlg-actions">' +
         '<button class="dlg-btn mini" id="dlg-speak">🔊 朗读</button>' +
         (SpeechRec ? '<button class="dlg-btn mini" id="dlg-shadow">🎤 跟读</button>' : '') +
+        asrInstallBtnHtml() +
         '<button class="dlg-btn primary" id="dlg-continue">继续 →</button>' +
         '</div>' +
         '<div class="dlg-shadow-fb" id="dlg-shadow-fb"></div>';
@@ -1220,14 +1408,93 @@
         NCE.speak(turn.en);
       };
 
-      // 跟读：先播标准音，再识别用户跟读，宽松比对给即时反馈；不计分不上报
+      // 跟读：先播标准音，再识别用户跟读，宽松比对给即时反馈；不计分不上报。
+      // 识别不可用（离线且没有本机识别包）时降级：播标准音后录下用户跟读，回放对比、自评
       var shadowBtn = active.querySelector('#dlg-shadow');
       if (shadowBtn) {
         var shadowFb = active.querySelector('#dlg-shadow-fb');
-        markRecOffline(shadowBtn, !speechRecUsable());
+        var resetShadowBtn = function () {
+          shadowBtn.textContent = '🎤 跟读';
+          shadowBtn.classList.remove('rec');
+        };
+        var shadowWithRecognition = function () {
+          startVoice({
+            phrases: [turn.en],
+            onStart: function (info) {
+              shadowBtn.textContent = '🛑 跟读中…点击停止' + (info && info.local ? '（本机识别）' : '');
+            },
+            onResult: function (text) {
+              var sim = speechSimilarity(text, turn.en);
+              if (sim >= 0.65) {
+                shadowFb.innerHTML = '<span class="ok">跟读得不错 ✓</span>';
+              } else {
+                shadowFb.innerHTML =
+                  '<span class="bad">再试一次（你说的是: ' + NCE.escapeHtml(text) + '）</span>';
+              }
+            },
+            onEnd: resetShadowBtn,
+          });
+        };
+        var renderShadowReview = function (url) {
+          shadowFb.innerHTML =
+            '<div>📼 离线跟读回放（不识别、不计分、不上报），和标准音对比一下：</div>' +
+            '<div class="dlg-actions" style="margin-top:6px">' +
+            '<button class="dlg-btn mini" type="button" id="dlg-play-mine">▶ 我的跟读</button>' +
+            '<button class="dlg-btn mini" type="button" id="dlg-play-std">🔊 标准音</button>' +
+            '<button class="dlg-btn mini" type="button" id="dlg-self-ok">👍 读得不错</button>' +
+            '<button class="dlg-btn mini" type="button" id="dlg-self-again">🔁 再练一次</button>' +
+            '</div><div id="dlg-self-note"></div>';
+          var player = new Audio(url);
+          shadowFb.querySelector('#dlg-play-mine').onclick = function () {
+            if (window.speechSynthesis) {
+              try { speechSynthesis.cancel(); } catch (e) {}
+            }
+            player.currentTime = 0;
+            player.play().catch(function (e) {
+              console.warn('[dialogue] 回放跟读录音失败', e);
+              NCE.toast('回放失败，请再录一次', 'warn');
+            });
+          };
+          shadowFb.querySelector('#dlg-play-std').onclick = function () {
+            player.pause();
+            NCE.speak(turn.en);
+          };
+          shadowFb.querySelector('#dlg-self-ok').onclick = function () {
+            shadowFb.querySelector('#dlg-self-note').innerHTML = '<span class="ok">已自评：读得不错 ✓</span>';
+          };
+          shadowFb.querySelector('#dlg-self-again').onclick = function () {
+            player.pause();
+            shadowBtn.click();
+          };
+        };
+        var shadowOffline = function () {
+          if (!hasRecorder()) {
+            resetShadowBtn();
+            shadowFb.innerHTML = '<span>离线无法识别：跟着标准音读一遍，自己对照（可点 🔊 朗读 再听）</span>';
+            return;
+          }
+          startRecording({
+            maxMs: recordLimitMs(turn.en),
+            onStart: function () {
+              shadowBtn.textContent = '⏺ 录音中…点击结束';
+              shadowFb.innerHTML = '<span>离线无法识别：正在录下你的跟读，结束后可回放对比</span>';
+            },
+            onDone: function (url) {
+              resetShadowBtn();
+              renderShadowReview(url);
+            },
+            onFail: function (err) {
+              resetShadowBtn();
+              console.warn('[dialogue] 离线跟读录音失败', err);
+              shadowFb.innerHTML =
+                '<span class="bad">无法录音（' + NCE.escapeHtml((err && (err.name || err.message)) || '未知原因') +
+                '），请跟着标准音读一遍自己对照</span>';
+            },
+          });
+        };
         shadowBtn.onclick = function () {
-          if (!speechRecUsable()) {
-            warnOfflineRec();
+          if (activeRecording) {
+            stopRecording(false); // 录音中再点 = 结束录音，进入回放
             return;
           }
           if (activeRec || ttsWaitTimer) {
@@ -1238,8 +1505,7 @@
                 speechSynthesis.cancel();
               } catch (e) {}
             }
-            shadowBtn.textContent = '🎤 跟读';
-            shadowBtn.classList.remove('rec');
+            resetShadowBtn();
             return;
           }
           shadowFb.innerHTML = '';
@@ -1247,27 +1513,13 @@
           shadowBtn.classList.add('rec');
           NCE.speak(turn.en);
           afterTTS(function () {
-            startVoice({
-              onStart: function () {
-                shadowBtn.textContent = '🛑 跟读中…点击停止';
-              },
-              onResult: function (text) {
-                var sim = speechSimilarity(text, turn.en);
-                if (sim >= 0.65) {
-                  shadowFb.innerHTML = '<span class="ok">跟读得不错 ✓</span>';
-                } else {
-                  shadowFb.innerHTML =
-                    '<span class="bad">再试一次（你说的是: ' + NCE.escapeHtml(text) + '）</span>';
-                }
-              },
-              onEnd: function () {
-                shadowBtn.textContent = '🎤 跟读';
-                shadowBtn.classList.remove('rec');
-              },
-            });
+            if (speechRecUsable()) shadowWithRecognition();
+            else shadowOffline();
           });
         };
       }
+      bindAsrInstall(active);
+      updateVoiceButtons();
 
       var btn = active.querySelector('#dlg-continue');
       btn.onclick = onNext;
@@ -1284,6 +1536,7 @@
         '<button class="dlg-btn primary" id="dlg-submit">提交</button>' +
         (SpeechRec ? '<button class="dlg-btn" id="dlg-mic">🎤 开口说</button>' : '') +
         '<button class="dlg-btn" id="dlg-skip">显示答案</button>' +
+        asrInstallBtnHtml() +
         '</div>' +
         '<div id="dlg-feedback"></div>';
 
@@ -1292,7 +1545,8 @@
       var skipBtn = active.querySelector('#dlg-skip');
       var micBtn = active.querySelector('#dlg-mic');
       var feedback = active.querySelector('#dlg-feedback');
-      markRecOffline(micBtn, !speechRecUsable());
+      bindAsrInstall(active);
+      updateVoiceButtons();
       input.focus();
 
       var graded = false;
@@ -1398,7 +1652,8 @@
       if (micBtn) {
         micBtn.onclick = function () {
           if (!speechRecUsable()) {
-            warnOfflineRec();
+            warnOfflineRec(); // 离线且没有本机识别包：提示改用键盘
+            input.focus();
             return;
           }
           if (graded) return;
@@ -1407,8 +1662,8 @@
             return;
           }
           startVoice({
-            onStart: function () {
-              micBtn.textContent = '🛑 识别中…点击停止';
+            onStart: function (info) {
+              micBtn.textContent = '🛑 识别中…点击停止' + (info && info.local ? '（本机识别）' : '');
               micBtn.classList.add('rec');
             },
             onResult: function (text) {
@@ -1518,18 +1773,16 @@
   }
 
   window.addEventListener('online', function () {
-    document.querySelectorAll('#dlg-mic, #dlg-shadow').forEach(function (btn) {
-      markRecOffline(btn, false);
-    });
+    updateVoiceButtons();
     probeServer();
   });
   window.addEventListener('offline', function () {
-    document.querySelectorAll('#dlg-mic, #dlg-shadow').forEach(function (btn) {
-      markRecOffline(btn, true);
-    });
+    updateVoiceButtons();
     // 断外网不等于本机服务不可达（场景 A），重新探测一次再决定页头标签
     probeServer();
   });
+  // 本机识别包状态变化（查询返回、下载中、下载完成）时刷新跟读 / 开口说 / 下载按钮
+  if (NCE.localAsr) NCE.localAsr.onChange(updateVoiceButtons);
 
   // 可达性变化时刷新页头的离线标签
   reachListeners.push(function () {
