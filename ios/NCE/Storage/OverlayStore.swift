@@ -48,6 +48,9 @@ final class OverlayStore {
   static let trashName = ".trash"
   /// 原生原子写的临时文件标记；含 `.tmp.`，和 store.js 的临时文件一样不会被装载
   static let nativeTempMarker = ".tmp.native-"
+  /// 恢复快照时，被换下来的旧 data 目录放在 overlay 根下的这个前缀里（SnapshotManager 第 3 步）。
+  /// 里面可能是唯一一份真实数据：只有核对过内容都在快照里才能删，见 SnapshotManager.settleLeftoversOnQueue
+  static let restoreOldPrefix = ".restore-old-"
 
   let rootURL: URL
   var dataURL: URL { rootURL.appendingPathComponent("data", isDirectory: true) }
@@ -59,6 +62,8 @@ final class OverlayStore {
   /// 只在 queue 上读写。恢复快照之后到页面重新装载 overlay 之前为 true：
   /// 这期间旧页面发来的 commit 带的是恢复前的内容，一律拒绝，避免覆盖刚恢复的数据
   private var awaitingReload = false
+  /// 只给测试用：恢复和找回流程每完成一个磁盘步骤就回调一次，测试在这里给磁盘拍照，模拟「恰好此刻被杀」
+  var onStep: ((String) -> Void)?
 
   /// - Parameters:
   ///   - callbackQueue: completion 回调所在的队列，默认主队列
@@ -181,6 +186,9 @@ final class OverlayStore {
       }
     }
 
+    // 恢复失败且回滚也失败时 data 不在原位：先挪回来再写，否则新建的 data 里只有这一批的几个文件
+    try recoverInterruptedRestoreOnQueue()
+
     var bytes = 0
     var skippedRenames = 0
     for (index, operation) in operations.enumerated() {
@@ -231,6 +239,8 @@ final class OverlayStore {
 
   func buildOverlayPackOnQueue() throws -> OverlayPack {
     dispatchPrecondition(condition: .onQueue(queue))
+    // 必须在判断 fresh 之前：data 可能被上次没做完的恢复挪开了，找不回来就让装载失败（页面进入 fatal）
+    try recoverInterruptedRestoreOnQueue()
     var entries: [PackWriter.Entry] = []
     var skipped: [String] = []
     var bytes = 0
@@ -295,6 +305,64 @@ final class OverlayStore {
   func blockCommitsUntilReloadOnQueue() {
     dispatchPrecondition(condition: .onQueue(queue))
     awaitingReload = true
+  }
+
+  // MARK: - 找回没做完的恢复
+
+  /// 恢复快照中途被杀（旧版 App 分两次改名）或回滚失败，会留下「没有 data，真实数据在 .restore-old-* 里」。
+  /// 这里把它挪回 data；data 里已经有文件时什么都不动。挪不回来就抛错：调用方绝不能当成首次启动继续。
+  ///
+  /// data 只剩空目录和临时文件时同样算「没有」（首启写入建了目录、还没写文件就被杀）。代价：恢复到一份空快照、
+  /// 又恰好在清理旧目录之前被杀时，重启后看到的是恢复前的数据，需要再恢复一次——宁可多留，不可丢。
+  func recoverInterruptedRestoreOnQueue() throws {
+    dispatchPrecondition(condition: .onQueue(queue))
+    let names = try StorageFiles.childNames(rootURL).filter { $0.hasPrefix(Self.restoreOldPrefix) }
+    if names.isEmpty { return }
+    if try hasUserFilesInData() { return }
+
+    // 有多份时取最后被挪走的那份（它就是最后在用的 data）；其余的由 SnapshotManager 另存成快照
+    let candidates = try names.map { rootURL.appendingPathComponent($0, isDirectory: true) }
+      .filter { try hasLoadableFiles($0) }
+      .map { url in
+        (
+          url: url,
+          hasProfiles: try StorageFiles.exists(url.appendingPathComponent("profiles/profiles.json")),
+          movedAt: try StorageFiles.changeTime(url)
+        )
+      }
+    guard
+      let latest = candidates.max(by: {
+        $0.hasProfiles != $1.hasProfiles ? $1.hasProfiles : $0.movedAt < $1.movedAt
+      })
+    else { return }
+    if try StorageFiles.exists(dataURL) {
+      try StorageFiles.remove(dataURL)
+      onStep?("recover.emptyDataRemoved")
+    }
+    try StorageFiles.rename(latest.url, to: dataURL)
+    onStep?("recover.dataMovedBack")
+    log(.warn, "上次恢复快照没有做完，已把原来的数据从 \(latest.url.lastPathComponent) 找回")
+  }
+
+  /// data 里有没有临时文件以外的任何文件（含回收站、.corrupt 备份、不装载的文件）
+  private func hasUserFilesInData() throws -> Bool {
+    var found = false
+    try walkData(includeTrash: true) { item in
+      switch item.category {
+      case .nativeTemp, .temp: break
+      case .loadable, .trash, .corrupt, .skipped: found = true
+      }
+    }
+    return found
+  }
+
+  private func hasLoadableFiles(_ directory: URL) throws -> Bool {
+    guard try StorageFiles.itemType(directory) == .directory else { return false }
+    var found = false
+    try walkDirectory(directory, path: "data", inTrash: false, includeTrash: false) { item in
+      if case .loadable = item.category { found = true }
+    }
+    return found
   }
 
   // MARK: - 遍历

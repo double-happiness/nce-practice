@@ -460,6 +460,10 @@ sequenceDiagram
 - **每日快照**：原生每次启动、加载 WebView 之前，检查 `Documents/Snapshots/daily/YYYY-MM-DD/`。没有就复制一份 `overlay/data`（排除 `.trash` 和临时文件），保留 7 份。这对应 `lib/snapshot.js` 的语义 [盘点 §1.4]。
 - **导入前快照**：local-api 在分发 `POST /api/backup/import` 之前调用 `fs.snapshot {reason:'pre-import'}`，保留最近 5 份。
 - **恢复**：App 信息页列出所有快照。点「恢复到此快照」后，原生先做一份 pre-restore 快照，再用选中的快照替换 `overlay/data`，最后 reload WebView。
+  - **替换是一步完成的**：快照副本先改名成 `overlay/.restore-old-<uuid>`，再用 `renamex_np(RENAME_SWAP)` 和 `data` 交换，没有「`data` 不存在」的瞬间。卷不支持交换时退回分两次改名，失败就回滚。
+  - **找回**：装载 overlay、提交、做快照、恢复之前都先检查。`data` 不存在（或只剩空目录和临时文件），而 `.restore-old-*` 里有用户文件，就把最后挪走的那份改名回 `data`；挪不回来就报错（页面进入 fatal），不返回 `fresh: true`。处理的是旧版 App 分两次改名时被杀、以及回滚失败的残留。
+  - **收尾**：恢复成功后和每次启动时处理 `.restore-old-*`。先把回收站搬回 `data`（合并，同名的换名字，不覆盖），再逐字节核对其余文件是否都在某一份快照里；都在才删，不在就先另存成一份 `pre-restore` 快照再删。任何一步失败都保留原目录，下次启动再试。
+  - **代价**：恢复到一份空快照，又恰好在收尾之前被杀，重启后看到的是恢复前的数据，需要再恢复一次。
 - `Documents` 开启 `UIFileSharingEnabled` 和 `LSSupportsOpeningDocumentsInPlace`（官方 Info.plist 键），快照和导出的备份在「文件」App 里可以看到，也能 AirDrop 到 Mac。
 
 ### 5.6 容量与性能
@@ -667,6 +671,8 @@ Application Support/NCE/
                         listen-vocab,read-vocab,global-vocab,dialogues,client-ids}.json
     data/profiles/.trash/<id>-<ts>/
     data/lesson-texts.json       只有用户在 App 里编辑过才会有
+    .restore-old-<uuid>/         恢复快照换下来的旧 data，平时没有；可能是唯一一份真实数据，核对后才删（§5.5）
+    .restore-staging-<uuid>/     恢复用的快照副本、核对过可删的旧目录，平时没有；随时可以清理
 Documents/                       「文件」App 可见
   Snapshots/daily/YYYY-MM-DD/data/…          保留 7 份
   Snapshots/pre-import-YYYYMMDD-HHMMSS/…     保留 5 份

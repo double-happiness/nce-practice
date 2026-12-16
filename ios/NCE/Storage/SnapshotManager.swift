@@ -6,8 +6,10 @@ import Foundation
 /// - 快照复制 overlay/data，排除 .trash 目录和 *.tmp.* 临时文件；先复制到 Snapshots/.staging-*，完成后再改名，
 ///   中途崩溃不会留下半份快照（残留的 staging 目录下次做快照时清理）。
 /// - 所有操作都排在 OverlayStore 的串行队列上，和 commit、装载 overlay 严格按到达顺序执行。
-/// - 恢复：先把目标快照复制到 overlay 内的临时目录 → 做一份 pre-restore 快照 → 整体替换 overlay/data
-///   （失败回滚）→ 把当前回收站搬进新目录（回收站不进快照，恢复时保留）→ 页面重新装载前拒绝 commit。
+/// - 恢复：先把目标快照复制到 overlay 内的临时目录 → 做一份 pre-restore 快照 → 和 overlay/data 一步交换
+///   → 把当前回收站搬进新目录（回收站不进快照，恢复时保留）→ 旧目录核对过再删 → 页面重新装载前拒绝 commit。
+/// - 中途被杀：data 始终是完整的旧数据或完整的快照内容；剩下的步骤由下次启动时的 settleLeftoversOnQueue 做完。
+///   旧版 App 或回滚失败留下的「没有 data」由 OverlayStore.recoverInterruptedRestoreOnQueue 找回。
 final class SnapshotManager {
   enum Kind: String, CaseIterable {
     case daily
@@ -43,6 +45,7 @@ final class SnapshotManager {
   var overlayRoot: URL { store.rootURL }
   let snapshotsRoot: URL
   private let clock: () -> Date
+  private let supportsSwap: (URL) -> Bool
   private let dayFormatter: DateFormatter
   private let stampFormatter: DateFormatter
 
@@ -54,13 +57,16 @@ final class SnapshotManager {
   /// - Parameters:
   ///   - clock: 当前时间（测试里注入）
   ///   - timeZone: 快照名里的日期、时间按这个时区（默认设备时区）
+  ///   - supportsSwap: 所在的卷能不能一步交换两个目录；不能时恢复退回分两次改名（测试里注入）
   init(
     store: OverlayStore, snapshotsRoot: URL, clock: @escaping () -> Date = Date.init,
-    timeZone: TimeZone = .current
+    timeZone: TimeZone = .current,
+    supportsSwap: @escaping (URL) -> Bool = StorageFiles.supportsSwap
   ) {
     self.store = store
     self.snapshotsRoot = snapshotsRoot.standardizedFileURL
     self.clock = clock
+    self.supportsSwap = supportsSwap
     dayFormatter = Self.formatter("yyyy-MM-dd", timeZone: timeZone)
     stampFormatter = Self.formatter("yyyyMMdd-HHmmss", timeZone: timeZone)
   }
@@ -120,6 +126,9 @@ final class SnapshotManager {
 
   func ensureDailyOnQueue() throws -> String? {
     dispatchPrecondition(condition: .onQueue(store.queue))
+    // 每次启动最先执行的存储操作：先把上次没做完的恢复收尾，再做快照、装载
+    try store.recoverInterruptedRestoreOnQueue()
+    settleLeftoversOnQueue()
     guard try StorageFiles.itemType(store.dataURL) == .directory else {
       log(.info, "overlay 还没有数据，跳过每日快照")
       return nil
@@ -131,15 +140,19 @@ final class SnapshotManager {
 
   /// 复制当前 overlay/data 做一份快照，返回 id。overlay 还没有数据时做一份空快照
   /// （导入前快照在全新安装时也要成功，否则会挡住第一次导入）。
-  func createOnQueue(kind: Kind, prune: Bool, protecting: String? = nil) throws -> String {
+  /// source：默认是当前的 overlay/data；收尾时用来把没人管的旧目录另存成快照。
+  func createOnQueue(
+    kind: Kind, prune: Bool, protecting: String? = nil, source: URL? = nil
+  ) throws -> String {
     dispatchPrecondition(condition: .onQueue(store.queue))
+    if source == nil { try store.recoverInterruptedRestoreOnQueue() }
     try StorageFiles.createDirectory(snapshotsRoot)
     removeLeftovers(in: snapshotsRoot, prefix: ".staging-")
     let id = try newId(kind: kind)
     let finalURL = directory(for: id)
     let staging = snapshotsRoot.appendingPathComponent(".staging-\(UUID().uuidString)")
     do {
-      try copyData(from: store.dataURL, to: staging.appendingPathComponent("data"))
+      try copyData(from: source ?? store.dataURL, to: staging.appendingPathComponent("data"))
       try StorageFiles.createDirectory(finalURL.deletingLastPathComponent())
       try StorageFiles.rename(staging, to: finalURL)
     } catch {
@@ -175,12 +188,13 @@ final class SnapshotManager {
     }
 
     let root = store.rootURL
-    let dataURL = store.dataURL
     try StorageFiles.createDirectory(root)
-    // 只清理残留的 staging；.restore-old-* 里可能是真实数据（见第 4 步），不自动删
-    removeLeftovers(in: root, prefix: ".restore-staging-")
-    // 1. 先把目标快照复制到 overlay 同一个卷上（之后的替换只是两次 rename）
-    let staging = root.appendingPathComponent(".restore-staging-\(UUID().uuidString)")
+    // 上次的恢复没做完时先找回数据，否则下面的恢复前快照会是空的
+    try store.recoverInterruptedRestoreOnQueue()
+    // 只清理残留的 staging；.restore-old-* 里可能是真实数据，由 settleLeftoversOnQueue 核对后处理
+    removeLeftovers(in: root, prefix: Self.restoreStagingPrefix)
+    // 1. 先把目标快照复制到 overlay 同一个卷上（之后的替换只是改名）
+    let staging = root.appendingPathComponent(Self.restoreStagingPrefix + UUID().uuidString)
     let stagedData = staging.appendingPathComponent("data")
     do {
       try copyData(from: source, to: stagedData)
@@ -198,49 +212,140 @@ final class SnapshotManager {
       throw StorageError.wrap(error, "恢复前快照")
     }
 
-    // 3. 整体替换 overlay/data：旧目录先挪开，新目录挪进来；第二步失败就挪回去
-    let old = root.appendingPathComponent(".restore-old-\(UUID().uuidString)")
-    let hadData = try StorageFiles.exists(dataURL)
+    // 3. 整体替换 overlay/data，旧目录换到 .restore-old-* 下
+    store.onStep?("restore.beforeReplace")
     do {
-      if hadData { try StorageFiles.rename(dataURL, to: old) }
+      try replaceData(with: stagedData)
     } catch {
-      removeQuietly(staging, what: "恢复临时目录")
-      throw StorageError.wrap(error, "挪开当前数据")
-    }
-    do {
-      try StorageFiles.rename(stagedData, to: dataURL)
-    } catch {
-      if hadData {
-        do {
-          try StorageFiles.rename(old, to: dataURL)
-        } catch let rollbackError {
-          log(.error, "恢复失败且回滚失败，原数据在 \(old.path)：\(rollbackError)")
-        }
-      }
       removeQuietly(staging, what: "恢复临时目录")
       throw StorageError.wrap(error, "替换为快照 \(id)")
     }
-
-    // 4. 回收站不进快照，从旧目录搬到新目录；搬不动就保留旧目录，不丢数据
-    var keepOld = false
-    let oldTrash = old.appendingPathComponent("profiles/\(OverlayStore.trashName)")
-    if hadData, try StorageFiles.itemType(oldTrash) == .directory {
-      let newTrash = dataURL.appendingPathComponent("profiles/\(OverlayStore.trashName)")
-      do {
-        try StorageFiles.createDirectory(newTrash.deletingLastPathComponent())
-        try StorageFiles.rename(oldTrash, to: newTrash)
-      } catch {
-        keepOld = true
-        log(.error, "恢复后搬回回收站失败，旧数据保留在 \(old.path)：\(error)")
-      }
-    }
-    if hadData && !keepOld { removeQuietly(old, what: "恢复前的旧数据目录") }
+    // 从这里起 data 已经是快照内容：旧页面内存里的旧数据不能再写进来，后面的步骤失败也不再抛错
+    store.blockCommitsUntilReloadOnQueue()
     removeQuietly(staging, what: "恢复临时目录")
 
-    store.blockCommitsUntilReloadOnQueue()
+    // 4. 搬回回收站、核对后删掉旧目录；做不完就保留旧目录，下次启动时接着做
+    settleLeftoversOnQueue()
     prune(kind: .preRestore, protecting: id)
     log(.info, "已恢复快照 \(id)，恢复前的数据在 \(preRestoreId)")
     return RestoreOutcome(restoredId: id, preRestoreId: preRestoreId)
+  }
+
+  // MARK: - 恢复：替换与收尾
+
+  /// 快照副本、核对过可以删的旧目录都放在这个前缀下：里面从来不是唯一一份数据，见到就能清理
+  private static let restoreStagingPrefix = ".restore-staging-"
+
+  /// 用 staged 替换 overlay/data；返回后旧目录在 .restore-old-* 里。失败时 data 保持原样
+  /// （分两次改名又回滚失败的情况除外，那时由 recoverInterruptedRestoreOnQueue 在下一次读写前挪回）。
+  private func replaceData(with staged: URL) throws {
+    let dataURL = store.dataURL
+    guard try StorageFiles.exists(dataURL) else {
+      try StorageFiles.rename(staged, to: dataURL)
+      store.onStep?("restore.replaced")
+      return
+    }
+    let old = store.rootURL.appendingPathComponent(
+      OverlayStore.restoreOldPrefix + UUID().uuidString)
+    if supportsSwap(store.rootURL) {
+      // 一步交换，没有「data 不存在」的瞬间。交换后旧数据落在 staged 这边的名字下，
+      // 所以先改成 .restore-old-*：留在 staging 名下会被当成临时目录清掉。
+      // 交换前被杀时 .restore-old-* 里只是快照的副本，收尾时核对后删除，结果一样正确
+      try StorageFiles.rename(staged, to: old)
+      store.onStep?("restore.stagedRenamed")
+      try StorageFiles.swap(old, dataURL)
+      store.onStep?("restore.replaced")
+      return
+    }
+
+    // 不支持交换的卷：分两次改名，第二次失败就挪回去
+    try StorageFiles.rename(dataURL, to: old)
+    store.onStep?("restore.dataMovedAway")
+    do {
+      try StorageFiles.rename(staged, to: dataURL)
+    } catch {
+      do {
+        try StorageFiles.rename(old, to: dataURL)
+      } catch let rollbackError {
+        log(.error, "恢复失败且回滚失败，原数据在 \(old.path)，下次读写前会再尝试挪回：\(rollbackError)")
+      }
+      throw error
+    }
+    store.onStep?("restore.replaced")
+  }
+
+  /// 处理恢复留下的 .restore-old-*：搬回回收站 → 核对其余内容都在某份快照里 → 删除。
+  /// 没有快照覆盖时先另存成一份恢复前快照（App 信息页里能恢复）。任何一步失败都保留原目录、只记日志，下次启动再试。
+  func settleLeftoversOnQueue() {
+    dispatchPrecondition(condition: .onQueue(store.queue))
+    let root = store.rootURL
+    removeLeftovers(in: root, prefix: Self.restoreStagingPrefix)
+    do {
+      for name in try StorageFiles.childNames(root)
+      where name.hasPrefix(OverlayStore.restoreOldPrefix) {
+        do {
+          try settle(root.appendingPathComponent(name, isDirectory: true))
+        } catch {
+          log(.error, "恢复留下的旧数据目录 \(name) 没处理完，已保留：\(error)")
+        }
+      }
+    } catch {
+      log(.error, "检查恢复留下的旧数据目录失败：\(error)")
+    }
+  }
+
+  private func settle(_ old: URL) throws {
+    guard try StorageFiles.itemType(old) == .directory,
+      try StorageFiles.itemType(store.dataURL) == .directory
+    else { throw StorageError.io("旧数据目录或 data 不是普通目录") }
+    try moveTrash(from: old)
+    store.onStep?("settle.trashMoved")
+
+    if try !existingIds().contains(where: { try isCovered(old, by: $0) }) {
+      let id = try createOnQueue(kind: .preRestore, prune: false, source: old)
+      guard try isCovered(old, by: id) else {
+        removeQuietly(directory(for: id), what: "核对不上的快照")
+        throw StorageError.io("另存成快照后核对不一致")
+      }
+      store.onStep?("settle.savedAsSnapshot")
+      log(.warn, "恢复留下的旧数据不在任何快照里，已另存为快照 \(id)")
+    }
+    // 先一步改成可以随时清理的名字再删：删到一半被杀时，剩下的半份不会被当成真实数据找回
+    let disposable = store.rootURL.appendingPathComponent(
+      Self.restoreStagingPrefix + UUID().uuidString)
+    try StorageFiles.rename(old, to: disposable)
+    store.onStep?("settle.markedDisposable")
+    removeQuietly(disposable, what: "恢复前的旧数据目录")
+  }
+
+  /// old 里除临时文件以外的每个文件，快照 id 里都有一份相同的。
+  /// 回收站不跳过：已经搬空才算数，搬剩下的文件不在快照里，会得到 false
+  private func isCovered(_ old: URL, by id: String) throws -> Bool {
+    try StorageFiles.everyFile(
+      of: old, existsIn: directory(for: id).appendingPathComponent("data")
+    ) { name, _ in name.contains(".tmp.") }
+  }
+
+  /// 回收站不进快照，从旧目录搬到当前 data。当前 data 已有回收站时（中断后又删过档案）逐个搬，同名的换个名字，不覆盖
+  private func moveTrash(from old: URL) throws {
+    let relative = "profiles/\(OverlayStore.trashName)"
+    let source = old.appendingPathComponent(relative)
+    guard try StorageFiles.itemType(source) == .directory else { return }
+    let target = store.dataURL.appendingPathComponent(relative)
+    guard try StorageFiles.exists(target) else {
+      try StorageFiles.createDirectory(target.deletingLastPathComponent())
+      try StorageFiles.rename(source, to: target)
+      return
+    }
+    for name in try StorageFiles.childNames(source) {
+      var destination = target.appendingPathComponent(name)
+      var suffix = 2
+      while try StorageFiles.exists(destination) {
+        destination = target.appendingPathComponent("\(name)-\(suffix)")
+        suffix += 1
+      }
+      try StorageFiles.rename(source.appendingPathComponent(name), to: destination)
+    }
   }
 
   /// 所有快照占用的字节数（fs.stats）

@@ -130,6 +130,54 @@ enum StorageFiles {
     }
   }
 
+  /// 一步交换两个路径（renamex_np RENAME_SWAP）：任何时刻被杀，两个名字下都各有一份完整的内容。
+  /// 失败时两边都不变；文件系统不支持时先用 `supportsSwap` 判断
+  static func swap(_ first: URL, _ second: URL) throws {
+    if renamex_np(first.path, second.path, UInt32(RENAME_SWAP)) != 0 {
+      throw StorageError.posix(
+        errno, "交换 \(first.lastPathComponent) 和 \(second.lastPathComponent)")
+    }
+  }
+
+  /// 所在的卷是否支持交换改名（APFS 支持）；查不到时按不支持处理
+  static func supportsSwap(_ url: URL) -> Bool {
+    let values = try? url.resourceValues(forKeys: [.volumeSupportsSwapRenamingKey])
+    return values?.volumeSupportsSwapRenaming ?? false
+  }
+
+  /// 目录项最近一次被改名、改属性的时间（st_ctime）。内容的修改时间在复制快照时会原样保留，不能用来判断先后
+  static func changeTime(_ url: URL) throws -> TimeInterval {
+    var info = stat()
+    if lstat(url.path, &info) != 0 {
+      throw StorageError.posix(errno, "读取文件信息 \(url.lastPathComponent)")
+    }
+    return TimeInterval(info.st_ctimespec.tv_sec) + TimeInterval(info.st_ctimespec.tv_nsec) / 1e9
+  }
+
+  /// `tree` 里的每个普通文件在 `other` 的同一相对路径下都有一份逐字节相同的；`skip` 同 copyTree。
+  /// 读不出来按「不相同」处理
+  static func everyFile(of tree: URL, existsIn other: URL, skip: (String, Bool) -> Bool) throws
+    -> Bool
+  {
+    for name in try childNames(tree) {
+      let child = tree.appendingPathComponent(name)
+      let counterpart = other.appendingPathComponent(name)
+      switch try itemType(child) {
+      case .directory:
+        if skip(name, true) { continue }
+        if try !everyFile(of: child, existsIn: counterpart, skip: skip) { return false }
+      case .file:
+        if skip(name, false) { continue }
+        guard try itemType(counterpart) == .file,
+          FileManager.default.contentsEqual(atPath: child.path, andPath: counterpart.path)
+        else { return false }
+      case .symlink, .other, .missing:
+        continue
+      }
+    }
+    return true
+  }
+
   /// 目录下的子项名（含隐藏文件），按名字排序；目录不存在时返回空数组
   static func childNames(_ directory: URL) throws -> [String] {
     guard try itemType(directory) == .directory else { return [] }
