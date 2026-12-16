@@ -52,14 +52,22 @@ let TTS_CLOUD_ONLY = false; // 当前选中的是否为需联网的云端语音
 let ttsWarnedOffline = false; // 本次断网是否已主动提示过「没有本地英文语音」（恢复联网时复位）
 let ttsFailToastUntil = 0; // 朗读失败提示的去重窗口：提示还在屏幕上时不再叠加新的
 const TTS_OFFLINE_WARNED_KEY = 'nce-tts-offline-warned'; // sessionStorage：断网期间刷新页面不重复主动提示
-// iPhone 独立 App（运行时注入 window.__NCE_APP__）里在最前面加一行 iOS 的路径（菜单名待真机核对）；网页版文案不变
+// iPhone 独立 App（运行时注入 window.__NCE_APP__）里在最前面加一行 iOS 的路径（菜单名待真机核对）；网页版文案不变。
+// App 里的声音都是本机的、也没有「联网后自动恢复」：App 模式下第一句改为直接说明没有英文语音
+const TTS_IN_APP = !!window.__NCE_APP__;
 const TTS_OFFLINE_GUIDE =
-  '离线时没有可用的本地英文语音，暂时无法朗读（联网后自动恢复）。\n' +
+  (TTS_IN_APP
+    ? '没有找到可用的英文语音，暂时无法朗读。\n'
+    : '离线时没有可用的本地英文语音，暂时无法朗读（联网后自动恢复）。\n') +
   '安装本地英文语音后即可离线朗读（以系统实际菜单为准）：\n' +
   (window.__NCE_APP__ ? '· iPhone：设置 → 辅助功能 → 朗读内容 → 声音\n' : '') +
   '· macOS：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音\n' +
   '· Windows：设置 → 时间和语言 → 语音 → 添加语音\n' +
   '· Android：设置 → 文字转语音输出 → 安装语音数据';
+// 是否只能用本机声音：网页版离线时如此；App 把 navigator.onLine 固定为 true，但 App 里同样只能用本机声音
+function ttsLocalVoiceOnly() {
+  return !navigator.onLine || TTS_IN_APP;
+}
 const TTS_GUIDE_TOAST_MS = 10000;
 const TTS_FAIL_TOAST_MS = 3000;
 // macOS/部分系统的“趣味语音”会发出音乐/机器噪音而非清晰人声，且常被标成 en_US 排在前面，
@@ -97,7 +105,7 @@ function pickVoice() {
   VOICE = pickEnglishVoice(normal) || pickEnglishVoice(pool);
   TTS_CLOUD_ONLY = !!(VOICE && VOICE.localService === false);
   // 声音列表已加载、离线且挑不到可离线用的英文声音（比如系统只有 Google 云端声音）：主动说明一次
-  if (!navigator.onLine && !VOICE) noticeOfflineNoVoice();
+  if (ttsLocalVoiceOnly() && !VOICE) noticeOfflineNoVoice();
 }
 
 // 按 en-GB → en-US → 其他英文的顺序，每档优先挑公认高质量的声音；没有英文声音返回 null
@@ -137,7 +145,7 @@ function makeUtterance(text, rateMul) {
 
 // 离线且选不到本地英文声音（声音列表里没有可离线用的英文声音，或到用户点朗读时列表仍为空）
 function ttsOfflineNoLocalVoice() {
-  if (navigator.onLine || !window.speechSynthesis) return false;
+  if (!ttsLocalVoiceOnly() || !window.speechSynthesis) return false;
   return !ensureVoice();
 }
 
@@ -499,7 +507,7 @@ function shouldUseOfficialAudio(text) {
 function toastSpeakFail() {
   const now = Date.now();
   if (now < ttsFailToastUntil) return;
-  if (!navigator.onLine && !VOICE) {
+  if (ttsLocalVoiceOnly() && !VOICE) {
     showOfflineVoiceGuide();
     return;
   }
