@@ -1,0 +1,186 @@
+{
+  "format": "nce-pack-vectors/1",
+  "about": "由 node scripts/test-ios-pack.js --update-vectors 生成，供原生 PackWriter / 解码测试对照（设计 §8.2、T6）。ok：解码后的 manifest 与 files 应与这里一致（manifest 的键顺序、空白和 \\/ 转义不重要，只比较语义）；同样的条目按同样的顺序编码时，payload（从 payloadOffset 到文件末尾）必须逐字节一致，可用 payloadSha1 核对；bad：解码必须失败，expectCode 是 JS 端的错误码。",
+  "ok": [
+    {
+      "file": "app-basic.pack",
+      "bytes": 649,
+      "sha1": "920a8f0d9188ea18f07131393f605cf1d6e29826",
+      "payloadOffset": 550,
+      "payloadSha1": "9bfc28076644259512c05c17349043dc6d722ad6",
+      "manifest": {
+        "format": "nce-pack/1",
+        "kind": "app",
+        "buildId": "vector.000000000000",
+        "fresh": null,
+        "root": "/nce",
+        "entries": [
+          {
+            "path": "data/empty.json",
+            "kind": "content",
+            "offset": 0,
+            "length": 0,
+            "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+          },
+          {
+            "path": "data/questions/q.json",
+            "kind": "content",
+            "offset": 0,
+            "length": 54,
+            "sha1": "04136e2dea087311c3f7670211629d78bc1963ff"
+          },
+          {
+            "path": "lib/x.js",
+            "kind": "module",
+            "offset": 54,
+            "length": 45,
+            "sha1": "8a50924bee3a1c5b70984f1c52b4a514077358f5"
+          }
+        ],
+        "excluded": [
+          "lib/word-pick.js"
+        ],
+        "stats": {
+          "modules": 1,
+          "contentFiles": 2,
+          "bytes": 99
+        }
+      },
+      "files": {
+        "data/empty.json": "",
+        "data/questions/q.json": "[{\"id\":\"q1\",\"stem\":\"中文题干 😀\",\"answer\":\"A\"}]\n",
+        "lib/x.js": "'use strict';\nmodule.exports = { ok: true };\n"
+      }
+    },
+    {
+      "file": "overlay-fresh-empty.pack",
+      "bytes": 122,
+      "sha1": "6c67334d65d43ca8a4e37db33d0bd36310619e59",
+      "payloadOffset": 122,
+      "payloadSha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "manifest": {
+        "format": "nce-pack/1",
+        "kind": "overlay",
+        "fresh": true,
+        "root": "/nce",
+        "entries": [],
+        "stats": {
+          "files": 0,
+          "bytes": 0
+        }
+      },
+      "files": {}
+    },
+    {
+      "file": "overlay-existing.pack",
+      "bytes": 670,
+      "sha1": "b3d466c33ae89d55b826a0d1b0b97c3fe110b9c8",
+      "payloadOffset": 534,
+      "payloadSha1": "2e0261a28456445332f68883b23f6f213b249726",
+      "manifest": {
+        "format": "nce-pack/1",
+        "kind": "overlay",
+        "fresh": false,
+        "root": "/nce",
+        "entries": [
+          {
+            "path": "data/lesson-texts.json",
+            "kind": "data",
+            "offset": 0,
+            "length": 12
+          },
+          {
+            "path": "data/profiles/.trash/p1-1765000000000/srs.json",
+            "kind": "data",
+            "offset": 12,
+            "length": 2
+          },
+          {
+            "path": "data/profiles/default/empty.json",
+            "kind": "data",
+            "offset": 14,
+            "length": 0
+          },
+          {
+            "path": "data/profiles/default/progress.json",
+            "kind": "data",
+            "offset": 14,
+            "length": 20
+          },
+          {
+            "path": "data/profiles/profiles.json",
+            "kind": "data",
+            "offset": 34,
+            "length": 102
+          }
+        ],
+        "stats": {
+          "files": 5,
+          "bytes": 136
+        }
+      },
+      "files": {
+        "data/lesson-texts.json": "{\"texts\":{}}",
+        "data/profiles/.trash/p1-1765000000000/srs.json": "[]",
+        "data/profiles/default/empty.json": "",
+        "data/profiles/default/progress.json": "{\n  \"attempts\": []\n}",
+        "data/profiles/profiles.json": "{\"current\":\"default\",\"profiles\":[{\"id\":\"default\",\"name\":\"默认档案\",\"emoji\":\"👤\",\"createdAt\":0}]}"
+      }
+    },
+    {
+      "file": "overlay-native-style.pack",
+      "bytes": 240,
+      "sha1": "3c49ce0efc273f42436c97facb9b187849e5cc98",
+      "payloadOffset": 219,
+      "payloadSha1": "b876beaa6851c06023f95a593ae07b6b009f4ed7",
+      "manifest": {
+        "entries": [
+          {
+            "kind": "data",
+            "length": 21,
+            "offset": 0,
+            "path": "data/profiles/profiles.json"
+          }
+        ],
+        "format": "nce-pack/1",
+        "fresh": false,
+        "kind": "overlay"
+      },
+      "files": {
+        "data/profiles/profiles.json": "{\"current\":\"default\"}"
+      }
+    }
+  ],
+  "bad": [
+    {
+      "file": "bad-magic.pack",
+      "bytes": 670,
+      "sha1": "167c0a7721fd1aa6801763406a90499704731ac4",
+      "expectCode": "E_PACK_MAGIC"
+    },
+    {
+      "file": "bad-truncated.pack",
+      "bytes": 669,
+      "sha1": "61d1a9808bd3e9467e2ef26375a9d9d797355045",
+      "expectCode": "E_PACK_TRUNCATED"
+    },
+    {
+      "file": "bad-trailing.pack",
+      "bytes": 671,
+      "sha1": "5cb8c7243cdef47e7b510685fb419daf3e56bbe5",
+      "expectCode": "E_PACK_ENTRY"
+    },
+    {
+      "file": "bad-overlay-no-fresh.pack",
+      "bytes": 79,
+      "sha1": "c8047b9a85f06d10747aaa9069a28eb454b90f75",
+      "expectCode": "E_PACK_MANIFEST"
+    },
+    {
+      "file": "bad-utf8.pack",
+      "bytes": 153,
+      "sha1": "4d88165b9a93ab227c4a6e9eb34667a54869f664",
+      "expectCode": "E_PACK_UTF8"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "format": "t6-cross-vectors/1",
+  "about": "由 node scripts/gen-ios-storage-fixtures.js 用 ios/runtime/pack-format.js 生成。PackWriter.swift 对同样的 entries/meta 编码必须与 file 逐字节相同（条目原文以 base64 为准）；t6-overlay-store.pack 是 OverlayStore 对 tree 这棵目录树应当产出的 overlay 包。",
+  "vectors": [
+    {
+      "file": "t6-cross-overlay.pack",
+      "meta": {
+        "kind": "overlay",
+        "fresh": false
+      },
+      "entries": [
+        {
+          "path": "data/profiles/p\"q/progress.json",
+          "kind": "data",
+          "text": "{\"a\":\"\\\"引号\\\"\"}",
+          "base64": "eyJhIjoiXCLlvJXlj7dcIiJ9"
+        },
+        {
+          "path": "data/中文 目录/档案.json",
+          "kind": "data",
+          "text": "﻿{\"bom\":true}\r\n",
+          "base64": "77u/eyJib20iOnRydWV9DQo="
+        },
+        {
+          "path": "data/emoji/😀👤.json",
+          "kind": "data",
+          "text": "😀\u0000\t\u001f end",
+          "base64": "8J+YgAAJHyBlbmQ="
+        },
+        {
+          "path": "data/sep/  .json",
+          "kind": "data",
+          "text": " ",
+          "base64": "4oCo"
+        },
+        {
+          "path": "data/nfd/é.json",
+          "kind": "data",
+          "text": "nfd",
+          "base64": "bmZk"
+        },
+        {
+          "path": "data/nfc/é.json",
+          "kind": "data",
+          "text": "nfc",
+          "base64": "bmZj"
+        },
+        {
+          "path": "data/empty/a.json",
+          "kind": "data",
+          "text": "",
+          "base64": ""
+        },
+        {
+          "path": "data/profiles/.trash/p1-1/x.json",
+          "kind": "data",
+          "text": "[]",
+          "base64": "W10="
+        }
+      ]
+    },
+    {
+      "file": "t6-cross-app.pack",
+      "meta": {
+        "kind": "app",
+        "buildId": "build \"q\" \\ ✓\u0001",
+        "fresh": null,
+        "root": "/nce",
+        "excluded": [
+          "lib/a\"b.js",
+          "x\ty\u0001\u001f\b\f\r\n\\/"
+        ]
+      },
+      "entries": [
+        {
+          "path": "lib/m.js",
+          "kind": "module",
+          "text": "module.exports = 1;\n",
+          "base64": "bW9kdWxlLmV4cG9ydHMgPSAxOwo="
+        },
+        {
+          "path": "data/c.json",
+          "kind": "content",
+          "text": "",
+          "base64": ""
+        },
+        {
+          "path": "data/题.json",
+          "kind": "content",
+          "text": "中文",
+          "base64": "5Lit5paH"
+        }
+      ]
+    },
+    {
+      "file": "t6-overlay-store.pack",
+      "meta": {
+        "kind": "overlay",
+        "fresh": false
+      },
+      "entries": [
+        {
+          "path": "data/lesson-texts.json",
+          "kind": "data",
+          "text": "{\"texts\":{\"1-1\":\"Excuse me!\"}}",
+          "base64": "eyJ0ZXh0cyI6eyIxLTEiOiJFeGN1c2UgbWUhIn19"
+        },
+        {
+          "path": "data/profiles/Zeta/ielts.json",
+          "kind": "data",
+          "text": "{\"note\":\"大写目录排在小写前面 😀\"}",
+          "base64": "eyJub3RlIjoi5aSn5YaZ55uu5b2V5o6S5Zyo5bCP5YaZ5YmN6Z2iIPCfmIAifQ=="
+        },
+        {
+          "path": "data/profiles/default/empty.json",
+          "kind": "data",
+          "text": "",
+          "base64": ""
+        },
+        {
+          "path": "data/profiles/default/progress.json",
+          "kind": "data",
+          "text": "{\n  \"attempts\": []\n}",
+          "base64": "ewogICJhdHRlbXB0cyI6IFtdCn0="
+        },
+        {
+          "path": "data/profiles/profiles.json",
+          "kind": "data",
+          "text": "{\n  \"current\": \"default\",\n  \"profiles\": [\n    {\n      \"id\": \"default\",\n      \"name\": \"默认档案\",\n      \"emoji\": \"👤\",\n      \"createdAt\": 0\n    }\n  ]\n}",
+          "base64": "ewogICJjdXJyZW50IjogImRlZmF1bHQiLAogICJwcm9maWxlcyI6IFsKICAgIHsKICAgICAgImlkIjogImRlZmF1bHQiLAogICAgICAibmFtZSI6ICLpu5jorqTmoaPmoYgiLAogICAgICAiZW1vamkiOiAi8J+RpCIsCiAgICAgICJjcmVhdGVkQXQiOiAwCiAgICB9CiAgXQp9"
+        },
+        {
+          "path": "data/中文.json",
+          "kind": "data",
+          "text": "\"﻿带 BOM 的内容\"",
+          "base64": "Iu+7v+W4piBCT00g55qE5YaF5a65Ig=="
+        }
+      ]
+    }
+  ],
+  "tree": {
+    "data/lesson-texts.json": "{\"texts\":{\"1-1\":\"Excuse me!\"}}",
+    "data/profiles/profiles.json": "{\n  \"current\": \"default\",\n  \"profiles\": [\n    {\n      \"id\": \"default\",\n      \"name\": \"默认档案\",\n      \"emoji\": \"👤\",\n      \"createdAt\": 0\n    }\n  ]\n}",
+    "data/profiles/default/progress.json": "{\n  \"attempts\": []\n}",
+    "data/profiles/default/empty.json": "",
+    "data/profiles/Zeta/ielts.json": "{\"note\":\"大写目录排在小写前面 😀\"}",
+    "data/中文.json": "\"﻿带 BOM 的内容\""
+  }
+}
