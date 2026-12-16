@@ -20,7 +20,8 @@
 //   非连续模式：收到一个最终结果就派发 end。连续模式：一段话一条结果（先中间、后最终），列表累积；
 //         只有 stop / abort / 出错 / 原生结束时才 end。interimResults=false 时只派发最终结果
 //   同一页面同时只有一个实例在识别：新实例 start() 会先 abort 旧实例（Chrome 的做法）
-//   错误码：not-allowed、no-speech、audio-capture、aborted、language-not-supported（原生 E_* 的对照见 BRIDGE_ERROR_MAP）
+//   错误码：not-allowed、no-speech、audio-capture、aborted、language-not-supported（原生 E_* 的对照见 BRIDGE_ERROR_MAP）；
+//         error 事件的 message 是可以直接给用户看的中文说明（例如去哪里开权限），没有合适的说明时为空串
 //   静态：SpeechRecognition.available({ langs }) → 'available' | 'unavailable'
 //         SpeechRecognition.install({ langs }) → true（必要时先请求语音识别和麦克风权限）；不可用 / 被拒时 reject 带设置指引
 //
@@ -89,6 +90,9 @@
     E_IO: 'audio-capture',
   };
   const FALLBACK_ERROR = 'audio-capture';
+  // 这些错误的说明是原生写给用户看的（怎么开权限、为什么暂时不能用），放进 error 事件的 message，页面会直接显示；
+  // 其余（E_TIMEOUT、E_BAD_ARGS、E_NO_BRIDGE…）是排查用的，只记日志，message 留空，页面用自己的文案
+  const USER_FACING_CODES = ['E_DENIED', 'E_UNSUPPORTED', 'E_BUSY', 'E_IO'];
   // 与原生 SpeechBridge 的校验上限一致
   const MAX_CONTEXTUAL_STRINGS = 100;
   const MAX_CONTEXTUAL_LENGTH = 200;
@@ -115,6 +119,14 @@
     if (err && typeof err.code === 'string' && err.code) return err.code;
     const match = /^([A-Z][A-Z0-9_]*):/.exec(errorText(err));
     return match ? match[1] : '';
+  }
+
+  // 给用户看的说明（去掉 "<CODE>: " 前缀）；不适合直接显示的返回空串
+  function userMessageOf(err) {
+    const code = bridgeErrorCode(err);
+    if (USER_FACING_CODES.indexOf(code) === -1) return '';
+    const text = errorText(err);
+    return (text.indexOf(code + ':') === 0 ? text.slice(code.length + 1) : text).trim();
   }
 
   function webSpeechErrorOf(bridgeCode) {
@@ -434,7 +446,7 @@
           // 只有超时时原生可能还在启动，其余失败原生都没有这个会话
           if (code !== 'E_TIMEOUT') session.nativeEnded = true;
           warn('speech.start 失败', err);
-          finish(session, { error: webSpeechErrorOf(code), message: errorText(err) });
+          finish(session, { error: webSpeechErrorOf(code), message: userMessageOf(err) });
         }
       );
       return session;

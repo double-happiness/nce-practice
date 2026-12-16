@@ -6,7 +6,7 @@
  *
  * 在 vm 里加载真实的页面脚本，用下面的最小 DOM 驱动到「正在识别」，再让识别出错，检查提示文案和后续行为：
  *   - App（window.__NCE_APP__）：真实的 bridge-client + speech-polyfill + local-asr，原生用假桥。识别始终在本机，
- *     任何文案都不能提云端、Google、Chrome、地址栏、下载，出错后不退云端、下次还能重试；
+ *     任何文案都不能提云端、Google、Chrome、地址栏、下载识别包，出错后不退云端、下次还能重试；
  *   - 网页版：假的 Chrome SpeechRecognition，文案和退回云端的行为保持原样。
  */
 
@@ -19,8 +19,8 @@ const ROOT = path.join(__dirname, '..');
 const bridgeClient = require(path.join(ROOT, 'ios/runtime/bridge-client.js'));
 const polyfill = require(path.join(ROOT, 'ios/runtime/speech-polyfill.js'));
 
-// App 里不该出现的词：识别始终在本机，也没有浏览器界面
-const WEB_ONLY = /云端|Google|Chrome|地址栏|下载|浏览器|联网/;
+// App 里不该出现的说法：识别始终在本机，没有语言包要下载，也没有浏览器界面
+const WEB_ONLY = /云端|Google|Chrome|地址栏|浏览器|语言包|识别包|需要?联网/;
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
@@ -457,7 +457,60 @@ test('口语页（App）：查到本机不可用时说明原因并重新查询�
   page.leave();
 });
 
+const DENIED = { code: 'E_DENIED', message: '没有麦克风权限：请到「设置 → 隐私与安全性 → 麦克风」里允许本 App' };
+
+test('口语页（App）：没有权限时显示原生给的指引；原生没给时指向「设置 → 英语学习库」', async () => {
+  const page = await openSpeaking({ app: { startError: DENIED } });
+  await page.open();
+  await page.talk();
+  await waitFor(() => page.live().includes(DENIED.message), '应显示原生的指引');
+  assert.strictEqual(page.toasts[0].msg, DENIED.message + '；本题只录音、不转写。');
+  assertNoWebWords(page, '原生给了指引');
+  page.leave();
+
+  const bare = await openSpeaking({ app: {} });
+  await bare.open();
+  await bare.talk();
+  await waitFor(() => bare.native.starts.length === 1, '启动识别');
+  await tick(5);
+  bare.nativeError('not-allowed', '');
+  await waitFor(() => bare.live().includes('请到「设置 → 英语学习库」里打开麦克风和语音识别'), '应指向设置');
+  assertNoWebWords(bare, '原生没给指引');
+  bare.leave();
+});
+
+test('口语页（App）：录音权限被拒时也指向「设置 → 英语学习库」', async () => {
+  const page = await openSpeaking({ app: {}, micDenied: true });
+  await page.open();
+  await page.talk();
+  assert.ok(page.root.querySelector('.ies-rec-note').textContent.includes('请到「设置 → 英语学习库」里打开麦克风'));
+  assertNoWebWords(page, '录音权限被拒');
+  page.leave();
+});
+
 // ---------- 情景对话 · App ----------
+test('情景对话（App）：没有权限时显示原生给的指引；原生没给时指向「设置 → 英语学习库」', async () => {
+  const page = await openDialogue({ app: { startError: DENIED } });
+  page.mic().click();
+  await waitFor(() => page.toasts.length > 0, '权限提示');
+  assert.strictEqual(page.toasts[0].msg, DENIED.message, '不带 E_DENIED 前缀');
+  page.native.config.startError = null;
+  page.mic().click();
+  await waitFor(() => page.native.starts.length === 2, '再次启动');
+  await tick(5);
+  page.nativeError('not-allowed', '');
+  await waitFor(() => page.toasts.length === 2, '第二次提示');
+  assert.ok(page.toasts[1].msg.includes('请到「设置 → 英语学习库」里打开麦克风和语音识别'), page.toasts[1].msg);
+  assertNoWebWords(page, '权限提示');
+});
+
+test('情景对话（App）：排查用的错误说明不直接显示给用户', async () => {
+  const page = await openDialogue({ app: { startError: { code: 'E_TIMEOUT', message: '原生没有在 120000 ms 内回复 speech.start' } } });
+  page.mic().click();
+  await waitFor(() => page.toasts.length > 0, '出错提示');
+  assert.strictEqual(page.toasts[0].msg, '暂时用不了麦克风（可能被占用），请稍后再试');
+});
+
 test('情景对话（App）：本机识别出错不退云端重试，提示里不提云端，再点可以重来', async () => {
   for (const online of [true, false]) {
     const page = await openDialogue({ app: { startError: UNSUPPORTED }, online });

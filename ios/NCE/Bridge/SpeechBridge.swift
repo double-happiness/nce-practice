@@ -153,9 +153,8 @@ final class SpeechBridge: BridgeModule {
 
   private func start(_ args: [String: Any], reply: @escaping (BridgeResult) -> Void) throws {
     let options = try Self.parseStartOptions(args)
-    if let pending = pendingStart {
-      throw BridgeError(
-        code: BridgeErrorCode.busy, message: "上一次识别（\(pending.sessionId)）还在等待权限确认")
+    guard pendingStart == nil else {
+      throw BridgeError(code: BridgeErrorCode.busy, message: "上一次识别还在等待权限确认")
     }
     guard UIApplication.shared.applicationState != .background else {
       throw BridgeError(code: BridgeErrorCode.busy, message: "App 在后台，不能开始识别")
@@ -447,6 +446,16 @@ enum SpeechErrorCode {
       return languageNotSupported
     default:
       return audioCapture
+    }
+  }
+
+  /// 识别任务出错时给用户看的说明（页面会直接显示）；错误域、错误码只进日志
+  static func userMessage(for code: String) -> String {
+    switch code {
+    case noSpeech: return "没有听到说话"
+    case aborted: return "识别已取消"
+    case languageNotSupported: return "本机语音识别暂时不可用，请稍后再试"
+    default: return "识别中断了，请再试一次"
     }
   }
 }
@@ -982,10 +991,9 @@ final class SpeechRecognitionSession {
       "speech", "识别出错",
       ctx: [
         "sessionId": options.sessionId, "domain": error.domain, "code": error.code, "mapped": code,
+        "description": error.localizedDescription,
       ])
-    finish(
-      error: code, message: "\(error.domain) \(error.code)：\(error.localizedDescription)",
-      deliverPending: false)
+    finish(error: code, message: SpeechErrorCode.userMessage(for: code), deliverPending: false)
   }
 
   private func noteSpeech(in index: Int) {

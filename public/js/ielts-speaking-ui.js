@@ -185,6 +185,7 @@
   }
   function recLineHtml() {
     if (!CAN_RECORD) return '<div class="ies-rec-note off">⚠️ 当前浏览器或访问方式不支持录音（需要 HTTPS 或 localhost），本次只计时。</div>';
+    if (rec.denied && IN_APP) return '<div class="ies-rec-note off">⚠️ 麦克风不可用，本次只计时；请到「设置 → 英语学习库」里打开麦克风，再重新打开 App 即可录音。</div>';
     if (rec.denied) return '<div class="ies-rec-note off">⚠️ 麦克风不可用（权限被拒绝或没有设备），本次只计时；在地址栏重新允许麦克风后刷新即可录音。</div>';
     return '<div class="ies-rec-note">🎙 作答时自动录音，录音只保存在本页内存里用于回听，不上传、不落盘，离开口语页就释放。</div>';
   }
@@ -402,7 +403,7 @@
     if (!recCtor() || !L) return no('unsupported', '本机语音识别没有启动，作答只录音、不转写；重新打开 App 后再试。');
     if (!asrEnabled()) return no('off', '实时转写默认关闭，作答只录音。勾选「实时转写」可开启：识别在本机完成，语音不上传。录音文件本身仍只留在本页内存。');
     if (L.status(ASR_LANG) === 'unavailable') {
-      return no('unavailable', '这台 iPhone 现在不能离线识别英语，作答只录音、不转写。可以到「设置 → 通用 → 键盘」打开「启用听写」，等系统准备好英语识别后再试。');
+      return no('unavailable', '这台 iPhone 现在不能离线识别英语，作答只录音、不转写。可以到「设置 → 通用 → 键盘」打开「启用听写」，联网等系统准备好英语识别后再试。');
     }
     return { ok: true, code: 'ok', local: true, msg: '' };
   }
@@ -422,15 +423,20 @@
     if (!local && !isOnline()) return { ok: false, code: 'offline', local, msg: offlineMsg() };
     return { ok: true, code: 'ok', local, msg: '' };
   }
-  function appAsrErrorMsg(code) {
-    if (code === 'not-allowed' || code === 'service-not-allowed') return '没有麦克风或语音识别权限，本题只录音、不转写。';
-    if (code === 'audio-capture') return '语音识别暂时用不了麦克风（可能被占用），本题只录音、不转写。';
+  // App 的出错说明。detail 是原生给的具体原因或指引（去哪里开权限、音频被谁占用），有就用它
+  function appAsrErrorMsg(code, detail) {
     if (code === 'restart-loop') return '语音识别反复中断，本题后面只录音、不转写。';
-    if (code === 'init-failed' || code === 'start-failed') return '语音识别启动失败，本题只录音、不转写。';
-    return '本机语音识别暂时不可用，本题只录音、不转写。';
+    let why = String(detail || '').trim().replace(/[。；，]+$/, '');
+    if (!why) {
+      if (code === 'not-allowed' || code === 'service-not-allowed') why = '没有麦克风或语音识别权限，请到「设置 → 英语学习库」里打开麦克风和语音识别';
+      else if (code === 'audio-capture') why = '语音识别暂时用不了麦克风（可能被占用）';
+      else if (code === 'init-failed' || code === 'start-failed') why = '语音识别启动失败';
+      else why = '本机语音识别暂时不可用';
+    }
+    return `${why}；本题只录音、不转写。`;
   }
-  function asrErrorMsg(code) {
-    if (IN_APP) return appAsrErrorMsg(code);
+  function asrErrorMsg(code, detail) {
+    if (IN_APP) return appAsrErrorMsg(code, detail);
     if (code === 'not-allowed' || code === 'service-not-allowed') {
       return '语音识别被拒绝（麦克风权限或浏览器的识别服务不可用），只录音不转写；在地址栏允许麦克风后刷新可重试。';
     }
@@ -489,8 +495,8 @@
   }
   // 记下降级原因；sticky（权限 / 服务被拒）本页不再尝试，其余只到本轮结束。
   // App 里没有云端可退，出错多半是暂时的（识别器忙、麦克风被占用）：只停本题，下一题重新尝试
-  function asrBlock(step, code, sticky) {
-    const msg = asrErrorMsg(code);
+  function asrBlock(step, code, sticky, detail) {
+    const msg = asrErrorMsg(code, detail);
     if (!IN_APP) asr.blocked = { code, msg, sticky: !!sticky };
     if (step && step.asr) {
       step.asr.fatal = code;
@@ -615,7 +621,7 @@
     const L = localAsr();
     if (IN_APP) {
       if (L && L.isLocalUnavailableError(code)) L.refresh(ASR_LANG);
-      asrBlock(step, code, false);
+      asrBlock(step, code, false, ev && ev.message);
       asrStop();
       paintTranscript(step);
       return;

@@ -390,15 +390,19 @@
     if (cancel) cancel();
   }
 
-  function appRecErrorMsg(code) {
-    if (code === 'not-allowed' || code === 'service-not-allowed') return '没有麦克风或语音识别权限，请允许后重试';
+  // App 的出错说明。detail 是原生给的具体原因或指引（去哪里开权限、音频被谁占用），有就用它
+  function appRecErrorMsg(code, detail) {
     if (code === 'no-speech') return '没听到声音，请靠近麦克风大声说一次';
+    if (detail) return detail;
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      return '没有麦克风或语音识别权限，请到「设置 → 英语学习库」里打开麦克风和语音识别后重试';
+    }
     if (code === 'audio-capture') return '暂时用不了麦克风（可能被占用），请稍后再试';
     return '本机语音识别暂时不可用，请稍后再试或改用键盘输入';
   }
 
-  function recErrorMsg(code) {
-    if (IN_APP) return appRecErrorMsg(code);
+  function recErrorMsg(code, detail) {
+    if (IN_APP) return appRecErrorMsg(code, detail);
     if (code === 'not-allowed' || code === 'service-not-allowed') {
       return '麦克风权限被拒绝，请在浏览器地址栏允许使用麦克风后重试';
     }
@@ -521,7 +525,7 @@
       if (phrased && code === 'phrases-not-supported') return retry(true, false);
       if (IN_APP) {
         if (NCE.localAsr.isLocalUnavailableError(code)) NCE.localAsr.refresh(ASR_LANG);
-        NCE.toast(recErrorMsg(code), 'warn');
+        NCE.toast(recErrorMsg(code, ev.message), 'warn');
         return finish();
       }
       if (local && NCE.localAsr.isLocalUnavailableError(code)) {

@@ -44,6 +44,15 @@ final class SpeechBridgeTests: XCTestCase {
       SpeechBridge.availabilityReport(lang: "xx-XX")["reason"] as? String, "locale-unsupported")
   }
 
+  /// 识别任务的错误说明会直接显示给用户：要有内容，不能带错误域和错误码
+  func testTaskErrorMessageIsUserFacing() {
+    let error = NSError(domain: "kAFAssistantErrorDomain", code: 1101)
+    let message = SpeechErrorCode.userMessage(for: SpeechErrorCode.from(error))
+    XCTAssertFalse(message.isEmpty)
+    XCTAssertFalse(message.contains("kAFAssistantErrorDomain"))
+    XCTAssertFalse(message.contains("1101"))
+  }
+
   // MARK: - 网页内容进程终止
 
   /// 还没开始采集的会话（不碰麦克风），接到 bridge 的回调上

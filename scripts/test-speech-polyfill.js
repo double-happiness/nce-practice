@@ -541,22 +541,24 @@ test('interimResults=false：非连续只派发最终结果；连续模式只派
 
 // ---------- 错误码 ----------
 test('错误码对照：start 失败先 error 再 end，没有 start 事件；原生 error 事件透传标准码', async () => {
+  // 最后一列：error 事件的 message。页面会直接显示它，所以去掉错误码前缀；排查用的说明不给页面
   const cases = [
-    ['E_DENIED: 没有麦克风权限', 'not-allowed', false],
-    ['E_UNSUPPORTED: 这台设备还没有 en-US 的离线识别模型', 'language-not-supported', true],
-    ['E_BUSY: 音频会话被占用', 'audio-capture', false],
-    ['E_IO: 麦克风启动失败', 'audio-capture', true],
-    ['E_BAD_ARGS: 参数不对', 'audio-capture', false],
-    ['E_TODO: TODO(T7)：speech.start 尚未实现', 'audio-capture', true],
+    ['E_DENIED: 没有麦克风权限', 'not-allowed', false, '没有麦克风权限'],
+    ['E_UNSUPPORTED: 这台设备还没有 en-US 的离线识别模型', 'language-not-supported', true, '这台设备还没有 en-US 的离线识别模型'],
+    ['E_BUSY: 音频会话被占用', 'audio-capture', false, '音频会话被占用'],
+    ['E_IO: 麦克风启动失败', 'audio-capture', true, '麦克风启动失败'],
+    ['E_BAD_ARGS: 参数不对', 'audio-capture', false, ''],
+    ['E_TODO: TODO(T7)：speech.start 尚未实现', 'audio-capture', true, ''],
   ];
-  for (const [startError, expected, messageOnly] of cases) {
-    const { native, SR } = setup({ startError, messageOnly });
+  for (const [startError, expected, messageOnly, message] of cases) {
+    const { native, win, SR } = setup({ startError, messageOnly });
     const rec = new SR();
     const { log, events } = record(rec);
     rec.start();
     await waitFor(() => log.includes('end'), 'end：' + startError);
     assert.deepStrictEqual(log, ['error:' + expected, 'end'], startError);
-    assert.ok(events[0].message.includes(startError.split(': ')[1]), '错误事件带原生说明');
+    assert.strictEqual(events[0].message, message, startError);
+    assert.ok(win.console.lines.some(([, text]) => text.includes(startError.split(': ')[1])), '完整说明记在日志里');
     assert.strictEqual(native.callsOf('speech.abort').length, 0, '原生没有开始时不必 abort：' + startError);
   }
   const native = createFakeNative();
