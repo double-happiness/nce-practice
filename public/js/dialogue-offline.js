@@ -82,6 +82,43 @@
     });
   }
 
+  function firstText(v) {
+    var list = Array.isArray(v) ? v : [v];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] != null && String(list[i]).trim()) return String(list[i]);
+    }
+    return '';
+  }
+
+  // 完整台本（「朗读整段」用），格式同 GET /api/dialogue/:id/script。
+  // 离线包的 details 隐藏了学习者台词英文，从判分键补上：判分键 = collectTurnAnswers，首项就是题库 en 原文。
+  // 判分键缺这一句（旧离线包）时 en 留空，由调用方跳过朗读
+  function getScript(id) {
+    return loadBundle().then(function (b) {
+      var d = b.details && b.details[id];
+      if (!d) throw new Error('对话不存在');
+      var keys = (b.gradeKeys && b.gradeKeys[id]) || {};
+      return {
+        id: d.id,
+        title: d.title,
+        titleCn: d.titleCn,
+        roles: d.roles,
+        turns: (d.turns || []).map(function (t, i) {
+          var idx = typeof t.index === 'number' ? t.index : i;
+          var practice = !!t.practice;
+          return {
+            index: idx,
+            role: t.role,
+            en: practice ? firstText(keys[String(idx)]) : firstText(t.en),
+            cn: t.cn || '',
+            practice: practice,
+          };
+        }),
+        offline: true,
+      };
+    });
+  }
+
   function gradeDialogue(id, turn, response) {
     return loadBundle().then(function (b) {
       var keys = (b.gradeKeys && b.gradeKeys[id]) || {};
@@ -122,6 +159,7 @@
     getMeta: getMeta,
     listDialogues: listDialogues,
     getDialogue: getDialogue,
+    getScript: getScript,
     gradeDialogue: gradeDialogue,
     getStats: getStats,
   };

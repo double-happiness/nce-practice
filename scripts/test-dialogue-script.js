@@ -2,6 +2,7 @@
 // 情景对话「朗读整段」完整台本回归：node scripts/test-dialogue-script.js（有失败时退出码 1）
 // 1. GET /api/dialogue/:id/script 返回全部轮次 role / en / cn（含学习者英文），不存在 404，
 //    与 /dialogue/stats、/dialogue/:id 互不截走；/dialogue/:id 仍隐藏学习者英文
+// 2. 离线包取台本（dialogue-offline.js getScript）与服务端 dialogueScript 对全部对话逐条一致
 // 隔离：进程内只挂载 routes/dialogue.js，并把 lib/profile 的 file() 指到系统临时目录，
 // 不读写 data/profiles 下任何真实学习数据；结束后删除临时目录。
 
@@ -16,8 +17,12 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nce-dialogue-script-'));
 profile.file = (name) => path.join(TMP, name);
 
 const data = require('../lib/data');
-const { LEARNER_ROLE } = require('../lib/dialogue-public');
+const { LEARNER_ROLE, dialogueScript, publicDialogue } = require('../lib/dialogue-public');
+const { collectTurnAnswers } = require('../lib/dialogue-grade');
 const router = require('../routes/dialogue');
+const offline = require('../public/js/dialogue-offline.js');
+
+const BUNDLE_FILE = path.join(__dirname, '..', 'public', 'data', 'dialogue-bundle.json');
 
 const DLG = 'dlg-it-01';
 
@@ -78,7 +83,58 @@ test('script：全部对话都能取到，每句学习者台词都有英文', as
   assert.strictEqual(missing, 0, `${missing} 句台词缺英文`);
 });
 
+// dialogue-offline.js 在浏览器里 fetch('/data/dialogue-bundle.json')；Node 里把这个相对地址指到本地文件
+function stubBundleFetch() {
+  const realFetch = global.fetch;
+  global.fetch = (url, init) => {
+    if (url === '/data/dialogue-bundle.json') {
+      const text = fs.readFileSync(BUNDLE_FILE, 'utf8');
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(text)) });
+    }
+    return realFetch(url, init);
+  };
+}
+
+// 离线包比题库旧（另行导入了新场景、改过台词）时不比较，只提示重建离线包
+function bundleIsStale(bundle, d) {
+  const all = data.getDialogues();
+  if (JSON.stringify(bundle.details[d.id]) !== JSON.stringify(publicDialogue(d, all))) return true;
+  const keys = (bundle.gradeKeys && bundle.gradeKeys[d.id]) || {};
+  return d.turns.some((t, i) => t.role === LEARNER_ROLE && JSON.stringify(keys[String(i)]) !== JSON.stringify(collectTurnAnswers(t)));
+}
+
+test('离线取台本：与服务端完整台本逐条一致（学习者英文从判分键补齐）', async () => {
+  const bundle = JSON.parse(fs.readFileSync(BUNDLE_FILE, 'utf8'));
+  let compared = 0;
+  let stale = 0;
+  let learnerTurns = 0;
+  for (const d of data.getDialogues()) {
+    if (!bundle.details[d.id]) {
+      stale++;
+      continue;
+    }
+    const off = await offline.getScript(d.id);
+    assert.strictEqual(off.offline, true);
+    const { offline: _flag, ...offScript } = off;
+    const server = dialogueScript(d);
+    if (JSON.stringify(offScript) !== JSON.stringify(server)) {
+      if (bundleIsStale(bundle, d)) {
+        stale++;
+        continue;
+      }
+      assert.deepStrictEqual(offScript, server, `${d.id} 离线台本与服务端不一致`);
+    }
+    compared++;
+    learnerTurns += offScript.turns.filter((t) => t.practice && t.en).length;
+  }
+  assert.ok(compared > 1000, `只比较了 ${compared} 篇`);
+  assert.ok(learnerTurns > 3000, `离线台本里带英文的学习者台词只有 ${learnerTurns} 句`);
+  if (stale) console.warn(`提示：离线包有 ${stale} 篇对话与题库不同，未比较，请运行 npm run build:offline-dialogues`);
+  await assert.rejects(offline.getScript('no-such-dialogue'), /对话不存在/);
+});
+
 (async () => {
+  stubBundleFetch();
   const app = express();
   app.use(express.json());
   app.use('/api', router);
