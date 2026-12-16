@@ -197,6 +197,7 @@
     persistRequested: false, // 本次打开页面后是否已申请过
     storage: { usage: null, quota: null, error: '' },
     clearing: false,
+    asrSubscribed: false,
   };
 
   var OFF_STYLE =
@@ -232,6 +233,11 @@
     '内容只存在当前浏览器里：换浏览器、清除站点数据后需要重新下载。</div>' +
     '<div class="pwa-off-net" id="pwa-off-net"></div>' +
     '<div class="pwa-off-rows" id="pwa-off-rows"></div>' +
+    '<div class="pwa-off-sec"><h4>🎙️ 离线语音识别</h4>' +
+    '<div class="pwa-off-row" id="pwa-off-asr"><div class="pwa-off-main">' +
+    '<div class="pwa-off-title">离线语音识别（约 60MB，Chrome 桌面版）</div>' +
+    '<div class="pwa-off-meta"></div><div class="pwa-off-msg"></div></div>' +
+    '<div class="pwa-off-acts"><button type="button" class="pln-btn small" data-act="asr" hidden>启用</button></div></div></div>' +
     '<div class="pwa-off-sec" id="pwa-off-storage"><h4>💾 存储空间</h4>' +
     '<div class="pwa-off-line" id="pwa-off-usage">正在查询存储用量…</div>' +
     '<div class="pwa-off-line" id="pwa-off-persist"></div>' +
@@ -888,6 +894,82 @@
     clearBtn.title = off.activeJob ? '请先取消或等当前下载完成' : '';
   }
 
+  // ---- 离线语音识别入口（NCE.localAsr，见 js/local-asr.js）----
+  // local-asr.js 在本文件之后加载，NCE.localAsr 只能在用到时再取，不能在模块初始化时缓存。
+  var ASR_STATUS_TEXT = {
+    available: '已启用：断网时也能识别英语短句',
+    downloadable: '未启用：需要下载英语语言包（各网站共用一份）',
+    downloading: '语言包下载中…',
+    unavailable: '不可用：当前浏览器没有英语离线识别包',
+    unknown: '正在查询…',
+  };
+
+  function asrUnsupportedReason() {
+    if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+      return '当前浏览器没有语音识别功能（Safari、Firefox 和多数手机浏览器都没有），用不了离线识别。';
+    }
+    return '当前浏览器版本不支持本机离线识别（需要较新的 Chrome 桌面版）；联网时的在线识别不受影响。';
+  }
+
+  function subscribeAsr() {
+    var asr = NCE.localAsr;
+    if (!asr || !asr.supported) return;
+    if (!off.asrSubscribed) {
+      off.asrSubscribed = true;
+      asr.onChange(function () { renderAsr(); });
+    }
+    asr.refresh();
+  }
+
+  // 必须在 click 回调里同步调用：SpeechRecognition.install() 需要用户手势
+  function onAsrClick(btn) {
+    var asr = NCE.localAsr;
+    if (!asr || !asr.supported) return;
+    asr.handleInstallClick(btn, { onDone: renderAsr, onError: renderAsr });
+  }
+
+  function renderAsr() {
+    var box = off.card && off.card.querySelector('#pwa-off-asr');
+    if (!box) return;
+    var metaEl = box.querySelector('.pwa-off-meta');
+    var msgEl = box.querySelector('.pwa-off-msg');
+    var btn = box.querySelector('[data-act="asr"]');
+    var asr = NCE.localAsr;
+    var msg = { text: '', cls: '' };
+    box.classList.remove('complete');
+    if (!asr) {
+      metaEl.textContent = '离线识别模块未加载（需要引入 js/local-asr.js）';
+      btn.hidden = true;
+    } else if (!asr.supported) {
+      metaEl.textContent = asrUnsupportedReason();
+      btn.hidden = true;
+    } else {
+      var status = asr.status();
+      metaEl.textContent = '状态：' + (ASR_STATUS_TEXT[status] || status);
+      btn.hidden = status === 'unavailable';
+      if (status === 'available') {
+        box.classList.add('complete');
+        btn.textContent = '✓ 已启用';
+        btn.disabled = true;
+        btn.title = '';
+      } else if (status === 'downloading') {
+        btn.textContent = '⏳ 下载中…';
+        btn.disabled = true;
+        btn.title = '';
+      } else if (status === 'unavailable') {
+        msg = { text: '浏览器表示本机无法安装英语离线识别包；联网时的在线识别不受影响。', cls: '' };
+      } else {
+        btn.textContent = '启用';
+        btn.disabled = !navigator.onLine;
+        btn.title = navigator.onLine ? '' : '下载语言包需要联网';
+        if (!navigator.onLine) msg = { text: '当前离线，联网后才能下载语言包', cls: 'warn' };
+        else msg = { text: '启用后，支持本机识别的练习（如雅思口语实时转写）断网时也能识别；适合短句，结果仅供参考。', cls: '' };
+      }
+    }
+    msgEl.textContent = msg.text;
+    msgEl.className = 'pwa-off-msg' + (msg.cls ? ' ' + msg.cls : '');
+  }
+
   // ---- 渲染（只改文字和属性，不重建按钮，避免下载进度刷新时点不中「取消」）----
   function findRowEl(row) {
     return off.card ? off.card.querySelector('.pwa-off-row[data-key="' + row.key + '"]') : null;
@@ -1001,6 +1083,7 @@
       renderRow(row);
     });
     renderStorage();
+    renderAsr();
   }
 
   function onOfflineCardClick(e) {
@@ -1012,6 +1095,7 @@
     if (act === 'start') startJob(row);
     else if (act === 'cancel') cancelJob(row);
     else if (act === 'clear') onClearClick();
+    else if (act === 'asr') onAsrClick(btn);
   }
 
   // 在 afterEl 后面插入离线下载卡；也可供其他页面显式调用
@@ -1025,6 +1109,7 @@
     card.addEventListener('click', onOfflineCardClick);
     afterEl.parentNode.insertBefore(card, afterEl.nextSibling);
     off.card = card;
+    subscribeAsr();
     renderAll();
     refreshOfflineStatus();
     return card;
