@@ -4,6 +4,7 @@
  * 策略:
  * - /api/ 的 GET 请求:network-first,成功后写入缓存,离线时回退缓存;
  *   非 GET(如判分 POST /api/grade)一律不拦截、不缓存。
+ *   带请求头 X-NCE-Offline: 1 的(页面「离线下载」发出)另存到不随发版清空的 CACHE_OFFLINE。
  * - 静态资源(html/js/css/svg 等同源 GET):stale-while-revalidate。
  * - 页面导航请求离线时回退到预缓存的 /index.html(App Shell)。
  * - /audio/nce/、/audio/pronunc/ 的 MP3:整文件缓存,按 Range 切片返回(见 handleAudio)。
@@ -12,7 +13,7 @@
  * 新 SW activate 时会清掉旧版本的静态 / API 缓存;音频缓存单独定版本,发版不清空。
  */
 
-var SW_VERSION = 'v32';
+var SW_VERSION = 'v33';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
 // 音频缓存与 SW_VERSION 解耦:用户播过 / 离线下载的 MP3 可达几百 MB,不能每次发版都清空。
@@ -21,6 +22,11 @@ var CACHE_API = 'nce-api-' + SW_VERSION;
 // (v27 及以前的音频缓存名是 'nce-audio-' + SW_VERSION,升级时按旧版本清理掉。)
 var AUDIO_CACHE_VERSION = 'v1';
 var CACHE_AUDIO = 'nce-audio-' + AUDIO_CACHE_VERSION;
+// 用户主动「离线下载」的课程数据(/api/lesson 等):同样与 SW_VERSION 解耦,否则发一次版
+// 下载过的课就打不开了(MP3 还在,课程页却进不去)。页面用 caches.match(url, { cacheName })
+// 判断是否已离线,改名时同步改 public/app.js 的 OFFLINE_DATA_CACHE。
+var CACHE_OFFLINE = 'nce-offline-v1';
+var OFFLINE_HEADER = 'X-NCE-Offline';
 
 // 核心壳:index.html 实际引用的全部脚本与样式
 var PRECACHE_URLS = [
@@ -98,7 +104,8 @@ self.addEventListener('activate', function (event) {
           keys.map(function (key) {
             // 清理旧版本缓存(nce- 前缀但不是当前在用的):静态 / API 随 SW_VERSION 换代,
             // 音频只在 AUDIO_CACHE_VERSION 变化时换代,当前音频缓存保留
-            if (key !== CACHE_STATIC && key !== CACHE_API && key !== CACHE_AUDIO && key.indexOf('nce-') === 0) {
+            var keep = [CACHE_STATIC, CACHE_API, CACHE_AUDIO, CACHE_OFFLINE];
+            if (keep.indexOf(key) < 0 && key.indexOf('nce-') === 0) {
               return caches.delete(key);
             }
             return Promise.resolve(false);
@@ -112,26 +119,77 @@ self.addEventListener('activate', function (event) {
 });
 
 // /api/:network-first,离线回退缓存;无缓存时返回 503 JSON
-function apiNetworkFirst(request) {
-  return fetch(request)
-    .then(function (resp) {
-      if (resp && resp.ok) {
-        var copy = resp.clone();
-        caches.open(CACHE_API).then(function (cache) {
-          cache.put(request, copy);
+function apiCacheKey(request) {
+  var u = new URL(request.url);
+  return u.pathname + u.search;
+}
+
+// 写入本版本 API 缓存;离线下载的请求再另存一份到 CACHE_OFFLINE。
+// 已离线下载过的 URL 在联网请求时顺手刷新,免得离线时读到旧数据。
+function saveApiResponse(key, copy, offlineDownload) {
+  return caches
+    .open(CACHE_API)
+    .then(function (apiCache) {
+      return apiCache.put(key, copy).then(function () {
+        return caches.open(CACHE_OFFLINE).then(function (offlineCache) {
+          var wanted = offlineDownload
+            ? Promise.resolve(true)
+            : offlineCache.match(key).then(function (hit) {
+                return !!hit;
+              });
+          return wanted.then(function (yes) {
+            if (!yes) return null;
+            return apiCache.match(key).then(function (fresh) {
+              return fresh ? offlineCache.put(key, fresh) : null;
+            });
+          });
         });
-      }
-      return resp;
+      });
     })
-    .catch(function () {
-      return caches.match(request).then(function (cached) {
-        if (cached) return cached;
-        return new Response(
-          JSON.stringify({ error: '当前离线,且该数据尚无缓存' }),
-          { status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' } }
-        );
+    .catch(function (err) {
+      console.warn('[sw] API 响应写入缓存失败:', key, err);
+    });
+}
+
+// 先查本版本 API 缓存(较新),再查离线下载缓存
+function matchApiCache(key) {
+  return caches
+    .open(CACHE_API)
+    .then(function (c) {
+      return c.match(key);
+    })
+    .then(function (hit) {
+      if (hit) return hit;
+      return caches.open(CACHE_OFFLINE).then(function (c) {
+        return c.match(key);
       });
     });
+}
+
+function apiNetworkFirst(request) {
+  var key = apiCacheKey(request);
+  var offlineDownload = request.headers.get(OFFLINE_HEADER) === '1';
+  return fetch(request).then(
+    function (resp) {
+      if (!resp || !resp.ok) return resp;
+      var saved = saveApiResponse(key, resp.clone(), offlineDownload);
+      // 离线下载要等缓存写完再返回:页面随后用 caches.match 核对是否已离线可用
+      return offlineDownload
+        ? saved.then(function () {
+            return resp;
+          })
+        : resp;
+    },
+    function () {
+      return matchApiCache(key).then(function (cached) {
+        if (cached) return cached;
+        return new Response(JSON.stringify({ error: '当前离线,且该数据尚无缓存' }), {
+          status: 503,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        });
+      });
+    }
+  );
 }
 
 // 音频:整文件缓存 + 按 Range 切片(离线优先读已缓存的 mp3)
