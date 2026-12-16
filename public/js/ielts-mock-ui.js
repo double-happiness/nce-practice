@@ -756,7 +756,13 @@
         const r = await t.detect();
         ok = !!(r && r.ok);
         if (ok) reason = `已检测到 ${r.voices.length} 个英文声音（英音 ${r.gb} 个），朗读用浏览器语音合成。`;
-        else reason = r && r.reason === 'unsupported' ? '当前浏览器不支持语音合成（speechSynthesis）。' : '没有检测到可用的英文声音（系统没装英文语音包，或语音列表还没加载出来）。';
+        else if (r && r.reason === 'unsupported') reason = '当前浏览器不支持语音合成（speechSynthesis）。';
+        else if (r && r.reason === 'novoice-offline') {
+          // 听力模块离线时排除了需要联网的云端声音：原因是「离线」，不是「没装语音包」
+          reason = '当前离线，系统里的英文声音都是需要联网的在线声音，离线时无法朗读听力。联网后再开始模考，' +
+            '或安装本地英文语音（以系统实际菜单为准：macOS 系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音；' +
+            'Windows 设置 → 时间和语言 → 语音 → 添加语音）。';
+        } else reason = '没有检测到可用的英文声音（系统没装英文语音包，或语音列表还没加载出来）。';
       } catch (e) {
         console.warn('[ielts-mock] 语音检测失败', e);
         reason = `语音检测失败：${e.message || e}`;
