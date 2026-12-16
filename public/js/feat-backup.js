@@ -28,7 +28,11 @@
     .bk-hint { font-size: 12px; color: #94a3b8; margin-top: 10px; line-height: 1.6; }
     .bk-msg { font-size: 14px; margin-top: 12px; min-height: 20px; }
     .bk-msg.ok { color: #16a34a; }
+    .bk-msg.warn { color: #b45309; }
     .bk-msg.bad { color: #dc2626; }
+    .bk-msg ul { margin: 6px 0 0; padding-left: 20px; color: #475569; font-size: 13px; line-height: 1.7; }
+    .bk-msg .bk-note { margin-top: 6px; color: #475569; font-size: 13px; line-height: 1.7; }
+    .bk-msg .bk-btn { margin-top: 10px; }
     .bk-loading { color: #94a3b8; padding: 12px 0; }
   `;
   document.head.appendChild(style);
@@ -101,6 +105,132 @@
   }
 
   // ---------- 导入 ----------
+  // 备份里的键 → 界面名称（键见 routes/backup.js 的 KEYS）；没列到的键原样显示
+  const KEY_LABELS = {
+    progress: '练习记录',
+    srs: '错题复习',
+    vocab: '收藏词',
+    plan: '学习计划',
+    words: '单词掌握',
+    transforms: '句型转换',
+    ui: '界面状态',
+    activity: '学习打卡',
+    'listen-vocab': '听力词汇量',
+    'read-vocab': '阅读词汇量',
+    'global-vocab': '总词汇量',
+    dialogues: '情景对话',
+    ielts: '雅思备考',
+    exams: '测验成绩',
+  };
+  const keyLabel = (k) => (KEY_LABELS[k] ? `${KEY_LABELS[k]}（${k}）` : String(k));
+  const keyList = (keys) => (keys && keys.length ? keys.map(keyLabel).join('、') : '无');
+
+  // 结构校验没通过、被整键跳过的部分：「收藏词（vocab）：vocab.stars[2] 应为对象」
+  function skippedItems(r) {
+    const reasons = r.skippedReasons || {};
+    return (r.skipped || []).map((k) => `${keyLabel(k)}：${reasons[k] || '未通过结构校验'}`);
+  }
+
+  // 导入写坏了怎么回到导入前：App 里导入前会自动做 pre-import 快照；网页版只有每日快照（lib/snapshot.js）
+  function rollbackHint() {
+    return window.__NCE_APP__
+      ? '想回到导入前的状态：在 App 信息页恢复导入前自动做的快照（pre-import）。'
+      : '想回到导入前的状态：用 data/backups/ 下的每日快照，把对应日期目录里当前档案的文件拷回 data/profiles/<档案 id>/' +
+        '（每日快照每天只做一次，之后的记录不在里面）。';
+  }
+
+  // 在 msg 里显示一行结论，可选：明细列表、补充说明、刷新按钮。
+  // 一律用 textContent：跳过原因里带有备份文件里的键名，不能当 HTML 插入
+  function showResult(msg, cls, title, opts) {
+    const o = opts || {};
+    msg.className = 'bk-msg' + (cls ? ' ' + cls : '');
+    msg.textContent = title;
+    if (o.items && o.items.length) {
+      const ul = document.createElement('ul');
+      for (const text of o.items) {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+      }
+      msg.appendChild(ul);
+    }
+    for (const note of o.notes || []) {
+      const div = document.createElement('div');
+      div.className = 'bk-note';
+      div.textContent = note;
+      msg.appendChild(div);
+    }
+    if (o.reloadButton) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bk-btn ghost';
+      btn.textContent = '刷新页面';
+      btn.onclick = () => location.reload();
+      msg.appendChild(btn);
+    }
+  }
+
+  // 发导入请求。不走 NCE.api：它在非 2xx 时只留下 error 文案，而写入中途失败的 500 响应里
+  // restored / failed / notWritten / skipped 都要拿来提示用户
+  async function postImport(obj) {
+    let res;
+    try {
+      res = await fetch('/api/backup/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(obj),
+      });
+    } catch (e) {
+      throw new Error('网络请求失败，请确认服务是否在运行（' + (e.message || e) + '）');
+    }
+    let body = null;
+    try {
+      body = await res.json();
+    } catch (e) {
+      console.warn('[backup] 导入响应不是 JSON，按状态码报错', e);
+    }
+    return { status: res.status, ok: res.ok, body: body || {} };
+  }
+
+  // 200：可能有部分键因结构不对被跳过（routes/backup.js 文件头的导入语义）
+  function showImportDone(msg, r) {
+    const restored = r.restored || [];
+    const skipped = skippedItems(r);
+    if (!skipped.length) {
+      showResult(msg, 'ok', `✓ 已恢复：${keyList(restored)}。页面即将自动刷新以加载最新数据…`);
+      // 页面内存中的学习状态（NCEStore 缓存等）已是旧值，刷新一次全部对齐
+      setTimeout(() => location.reload(), 1500);
+      return;
+    }
+    // 有跳过的部分时不自动刷新，免得用户还没看完原因页面就刷掉了
+    const title = restored.length
+      ? `⚠ 部分导入：已恢复 ${keyList(restored)}；以下 ${skipped.length} 项未通过结构校验、没有导入，这几项的现有数据保持不变：`
+      : `⚠ 没有导入任何数据：以下 ${skipped.length} 项未通过结构校验，现有数据保持不变：`;
+    showResult(msg, 'warn', title, {
+      items: skipped,
+      notes: restored.length ? ['已恢复的部分刷新页面后才会显示。'] : [],
+      reloadButton: restored.length > 0,
+    });
+  }
+
+  // 500：写到一半失败。单个文件是原子写的，失败的键和之后的键都还是导入前的数据
+  function showImportBroken(msg, r) {
+    const restored = r.restored || [];
+    const items = [
+      `已覆盖为备份里的数据：${keyList(restored)}`,
+      `没有写入、仍是导入前的数据：${keyList([r.failed].concat(r.notWritten || []))}`,
+    ];
+    for (const s of skippedItems(r)) items.push(`未通过结构校验、已跳过：${s}`);
+    const notes = [];
+    if (r.error) notes.push('出错信息：' + r.error);
+    notes.push(rollbackHint());
+    showResult(msg, 'bad', `✗ 导入写到一半失败：写入「${keyLabel(r.failed)}」时出错，当前档案只恢复了一部分。`, {
+      items,
+      notes,
+      reloadButton: restored.length > 0,
+    });
+  }
+
   function doImport(input, msg, infoBox) {
     const file = input.files && input.files[0];
     input.value = ''; // 允许重复选同一文件
@@ -123,22 +253,23 @@
       if (!window.confirm('导入会覆盖当前对应数据，确定继续？')) return;
       msg.className = 'bk-msg';
       msg.textContent = '正在导入…';
+      let result;
       try {
-        const r = await NCE.api('/api/backup/import', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(obj),
-        });
-        if (!r || !r.ok) throw new Error((r && r.error) || '导入失败');
-        const list = (r.restored || []).join('、') || '（无）';
-        msg.className = 'bk-msg ok';
-        msg.textContent = `✓ 已恢复：${list}。页面即将自动刷新以加载最新数据…`;
-        renderInfo(infoBox);
-        // 页面内存中的学习状态（NCEStore 缓存等）已是旧值，刷新一次全部对齐
-        setTimeout(() => location.reload(), 1500);
+        result = await postImport(obj);
       } catch (e) {
-        msg.className = 'bk-msg bad';
-        msg.textContent = '✗ 导入失败：' + (e.message || e);
+        showResult(msg, 'bad', '✗ 导入失败：' + (e.message || e));
+        return;
+      }
+      const r = result.body;
+      if (result.ok && r.ok) {
+        showImportDone(msg, r);
+        renderInfo(infoBox);
+      } else if (r.failed) {
+        showImportBroken(msg, r);
+        renderInfo(infoBox); // 已覆盖的部分概览会变
+      } else {
+        // 400（格式不对）、App 里导入前快照没做成的 503 等：现有数据没动
+        showResult(msg, 'bad', '✗ 导入失败：' + (r.error || `请求失败（${result.status}）`));
       }
     };
     reader.onerror = () => {
