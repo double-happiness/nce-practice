@@ -356,8 +356,17 @@
   var ttsWaitTimer = null; // 跟读前等 TTS 播完的轮询定时器
   var activeRecording = null; // 离线跟读录音 { recorder, stream, timer, discard }
   var recordingUrl = null; // 上一段跟读录音的 object URL，换轮时释放
+  // 跟读在「听标准音」和离线录音阶段被 stopVoice 打断（打开朗读整段、切轮、切页）时的收尾回调：
+  // 这两个阶段被叫停后不会再有任何回调（afterTTS 的定时器被清掉、丢弃的录音 onstop 直接返回），
+  // 不靠它复位，按钮会停在「听标准音…」「录音中…」。识别阶段被 abort 会走 onEnd，不用它
+  var voiceCancel = null;
+  // stopVoice 每调用一次加 1：等麦克风授权（getUserMedia）期间被叫停的录音，授权回来后据此放弃
+  var voiceEpoch = 0;
 
   function stopVoice() {
+    voiceEpoch++;
+    var cancel = voiceCancel;
+    voiceCancel = null;
     if (ttsWaitTimer) {
       clearInterval(ttsWaitTimer);
       ttsWaitTimer = null;
@@ -376,6 +385,7 @@
       URL.revokeObjectURL(recordingUrl);
       recordingUrl = null;
     }
+    if (cancel) cancel();
   }
 
   function recErrorMsg(code) {
@@ -522,8 +532,14 @@
 
   // opts: { maxMs, onStart(), onDone(url), onFail(err) }；onDone 拿到可回放的 object URL
   function startRecording(opts) {
+    var epoch = voiceEpoch;
     navigator.mediaDevices.getUserMedia({ audio: true }).then(
       function (stream) {
+        if (epoch !== voiceEpoch) {
+          // 等授权期间已被 stopVoice 叫停（按钮已由 voiceCancel 复位）：不再开录，释放麦克风
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          return;
+        }
         var recorder;
         try {
           recorder = new MediaRecorder(stream);
@@ -554,6 +570,10 @@
         opts.onStart();
       },
       function (err) {
+        if (epoch !== voiceEpoch) {
+          console.info('[dialogue] 跟读录音已取消，忽略麦克风授权结果', err);
+          return;
+        }
         opts.onFail(err);
       }
     );
@@ -2050,6 +2070,14 @@
           shadowBtn.textContent = '🎤 跟读';
           shadowBtn.classList.remove('rec');
         };
+        // 听标准音 / 录音阶段被 stopVoice 打断：按钮复位，清掉「正在录下你的跟读」这类已过时的提示
+        var cancelShadow = function () {
+          resetShadowBtn();
+          shadowFb.innerHTML = '';
+        };
+        var clearShadowCancel = function () {
+          if (voiceCancel === cancelShadow) voiceCancel = null;
+        };
         var shadowWithRecognition = function () {
           startVoice({
             phrases: [turn.en],
@@ -2106,6 +2134,7 @@
             shadowFb.innerHTML = '<span>离线无法识别：跟着标准音读一遍，自己对照（可点 🔊 朗读 再听）</span>';
             return;
           }
+          voiceCancel = cancelShadow; // 覆盖等麦克风授权和录音中两段
           startRecording({
             maxMs: recordLimitMs(turn.en),
             onStart: function () {
@@ -2113,10 +2142,12 @@
               shadowFb.innerHTML = '<span>离线无法识别：正在录下你的跟读，结束后可回放对比</span>';
             },
             onDone: function (url) {
+              clearShadowCancel();
               resetShadowBtn();
               renderShadowReview(url);
             },
             onFail: function (err) {
+              clearShadowCancel();
               resetShadowBtn();
               console.warn('[dialogue] 离线跟读录音失败', err);
               shadowFb.innerHTML =
@@ -2145,7 +2176,10 @@
           shadowBtn.textContent = '🔊 听标准音…';
           shadowBtn.classList.add('rec');
           NCE.speak(turn.en);
+          voiceCancel = cancelShadow; // 听标准音期间被打断（如打开朗读整段）时复位
           afterTTS(function () {
+            // 先清掉：识别阶段由 startVoice 的 onEnd 复位（startVoice 开头会调 stopVoice，不能让它误复位）
+            clearShadowCancel();
             if (speechRecUsable()) shadowWithRecognition();
             else shadowOffline();
           });
