@@ -597,6 +597,31 @@ function readDevices() {
   }
 }
 
+/**
+ * 正在接管流量的 VPN：IPv4 默认路由（含拆成 0/1 + 128.0/1 的写法）落在 utun 上，或系统 VPN 服务显示已连接。
+ * 只看 IPv4：macOS 自己的 utun 平时也带 IPv6 默认路由，不能算 VPN。
+ */
+function detectVpn() {
+  const found = [];
+  try {
+    const routes = run('netstat', ['-rn', '-f', 'inet'], { allowFail: true }).stdout;
+    const tunnels = new Set([...routes.matchAll(/^(?:default|0\/1|128\.0\/1)\s+\S+\s+\S+\s+(utun\d+)\b/gm)].map((m) => m[1]));
+    for (const name of tunnels) {
+      const address = (os.networkInterfaces()[name] || []).find((a) => a.family === 'IPv4');
+      found.push(`${name}${address ? `（${address.address}）` : ''} 上有 IPv4 默认路由`);
+    }
+    const services = run('scutil', ['--nc', 'list'], { allowFail: true }).stdout;
+    for (const match of services.matchAll(/^\*?\s*\(Connected\).*?"([^"]+)"/gm)) found.push(`VPN 服务「${match[1]}」已连接`);
+  } catch (error) {
+    // VPN 只是辅助判断，查不了不能盖住设备本身的问题
+    if (!(error instanceof PackageError)) throw error;
+    warn(`没法检查 VPN：${error.message}`);
+  }
+  return found;
+}
+
+const VPN_HINT = '请先临时断开 VPN（例如 Cisco AnyConnect 点 Disconnect），等几秒让 iPhone 重新连上，再重新运行 npm run ios:device；装完再连回 VPN';
+
 function describeDevice(device) {
   return `${device.name}（${device.model}，iOS ${device.osVersion}，identifier ${device.identifier}）`;
 }
@@ -604,7 +629,13 @@ function describeDevice(device) {
 /** 选出要安装的 iPhone 并检查能不能装；不能装时把所有问题和对应做法一次列出来 */
 function checkDevice(wanted) {
   const devices = readDevices();
-  if (!devices.length) throw new PackageError('没有检测到 iPhone（xcrun devicectl list devices 里没有实体 iOS 设备）', DEVICE_SETUP_HINTS);
+  if (!devices.length) {
+    const vpn = detectVpn();
+    throw new PackageError(
+      `没有检测到 iPhone（xcrun devicectl list devices 里没有实体 iOS 设备）${vpn.length ? `；同时检测到 VPN：${vpn.join('，')}` : ''}`,
+      [...(vpn.length ? [VPN_HINT] : []), ...DEVICE_SETUP_HINTS],
+    );
+  }
   let device;
   if (wanted) {
     device = devices.find((d) => [d.name, d.identifier, d.udid, d.serial].includes(wanted));
@@ -617,7 +648,10 @@ function checkDevice(wanted) {
 
   const problems = [];
   if (device.pairingState && device.pairingState !== 'paired') problems.push(`还没有信任这台电脑（pairingState=${device.pairingState}）`);
-  if (['unavailable', 'invalid'].includes(device.tunnelState)) {
+  const vpn = ['unavailable', 'invalid'].includes(device.tunnelState) ? detectVpn() : [];
+  if (vpn.length) {
+    problems.push(`现在连不上（tunnelState=${device.tunnelState}），同时检测到 VPN：${vpn.join('，')}。全流量 VPN 会挡住 Mac 到 iPhone 的 USB 网络通道`);
+  } else if (['unavailable', 'invalid'].includes(device.tunnelState)) {
     problems.push(`现在连不上（tunnelState=${device.tunnelState}）：数据线没插好、iPhone 锁着，或者还没点「信任此电脑」`);
   }
   // 构建目标和设备注册都要用 UDID
@@ -626,12 +660,19 @@ function checkDevice(wanted) {
   if (device.developerModeStatus && device.developerModeStatus !== 'enabled') {
     problems.push(`开发者模式没打开（developerModeStatus=${device.developerModeStatus}）`);
   }
+  if (vpn.length && problems.length === 1) {
+    // 信任、开发者模式都没问题，只是被 VPN 挡住：不再列三步准备工作，免得找错方向
+    throw new PackageError(`iPhone「${device.name}」（${device.model}）现在不能安装 App：\n   · ${problems[0]}`, [
+      VPN_HINT,
+      '断开后还是连不上，再检查数据线、解锁 iPhone，拔插一次',
+    ]);
+  }
   if (problems.length) {
     if (!device.developerModeStatus) problems.push('开发者模式状态读不到（信任电脑之后才读得到）');
     if (!device.ddiServicesAvailable) problems.push('Xcode 还没准备好这台设备（ddiServicesAvailable=false）');
     throw new PackageError(
       `iPhone「${device.name}」（${device.model}）现在不能安装 App：\n   · ${problems.join('\n   · ')}`,
-      [...DEVICE_SETUP_HINTS, '三步都做完后重新运行：npm run ios:device'],
+      [...(vpn.length ? [VPN_HINT] : []), ...DEVICE_SETUP_HINTS, '三步都做完后重新运行：npm run ios:device'],
     );
   }
   if (!device.ddiServicesAvailable) {
@@ -1134,6 +1175,9 @@ function installHints(output) {
   ];
   const hints = rules.filter(([re]) => re.test(output)).map(([, hint]) => hint);
   if (!hints.length) hints.push(...DEVICE_SETUP_HINTS);
+  // 预检之后才连上的 VPN 也会让安装中断
+  const vpn = detectVpn();
+  if (vpn.length) hints.unshift(`检测到 VPN：${vpn.join('，')}。${VPN_HINT}`);
   return hints;
 }
 
