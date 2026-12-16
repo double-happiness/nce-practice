@@ -4,9 +4,13 @@ import WebKit
 /// 单个全屏 WKWebView，加载 app://localhost/index.html（§3.1、§3.5）
 final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDelegate {
   private static let logCategory = "web"
-  /// 拦截网页层发起的所有 http(s) 请求（§12.1）；只影响 WebContent，不影响系统语音等原生服务
-  private static let blockNetworkRules =
-    #"[{"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}}]"#
+  /// 拦截网页层发起的所有 http(s)、ws(s) 请求（§12.1）；只影响 WebContent，不影响系统语音等原生服务。
+  /// WebKit 的 url-filter 不支持 `|`，所以拆成两条规则
+  static let blockNetworkRules =
+    #"[{"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}},"#
+    + #"{"trigger":{"url-filter":"^wss?://"},"action":{"type":"block"}}]"#
+  /// 沿用 T0 的标识符：重新编译时覆盖规则库里的旧版本
+  private static let blockNetworkRuleListID = "nce-block-http"
 
   private var webView: WKWebView!
   private var schemeHandler: AppSchemeHandler?
@@ -86,22 +90,78 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
 
   // MARK: - 配置
 
+  /// 编译并启用网络拦截规则，成功后才加载页面；失败重试一次，仍失败就停在错误提示，
+  /// 不放行加载（拦截失效时页面可以连外网，不能照常运行）
   private func installNetworkBlocker(
     into contentController: WKUserContentController, then load: @escaping () -> Void
   ) {
-    WKContentRuleListStore.default().compileContentRuleList(
-      forIdentifier: "nce-block-http", encodedContentRuleList: Self.blockNetworkRules
-    ) { list, error in
-      DispatchQueue.main.async {
-        if let list {
-          contentController.add(list)
-          AppLog.shared.info(Self.logCategory, "已启用拦截规则：网页层禁止 http(s) 请求")
-        } else {
-          // 编译失败时仍然加载页面（App 不需要外网），但要留下记录
-          AppLog.shared.error(
-            Self.logCategory, "拦截规则编译失败：\(String(describing: error))")
-        }
+    Self.compileNetworkBlocker(store: .default()) { [weak self] result in
+      switch result {
+      case .success(let list):
+        contentController.add(list)
+        AppLog.shared.info(Self.logCategory, "已启用拦截规则：网页层禁止 http(s)、ws(s) 请求")
         load()
+      case .failure(let error):
+        AppLog.shared.error(
+          Self.logCategory, "拦截规则重试后仍编译失败，停止加载页面：\(String(describing: error))")
+        self?.showFatal("App 无法启用网络拦截规则，为安全起见已停止加载。请从后台退出 App 后重新打开，仍不行请重新安装。")
+      }
+    }
+  }
+
+  /// 编译网络拦截规则，失败时重试，共 attempts 次；结果在主线程回调
+  static func compileNetworkBlocker(
+    store: WKContentRuleListStore, rules: String = blockNetworkRules, attempts: Int = 2,
+    completion: @escaping (Result<WKContentRuleList, Error>) -> Void
+  ) {
+    retrying(
+      attempts: attempts,
+      operation: { done in
+        store.compileContentRuleList(
+          forIdentifier: blockNetworkRuleListID, encodedContentRuleList: rules
+        ) { list, error in
+          if let list {
+            done(.success(list))
+          } else {
+            done(
+              .failure(
+                error
+                  ?? NSError(
+                    domain: "NCE", code: -1,
+                    userInfo: [NSLocalizedDescriptionKey: "规则编译没有返回结果"])))
+          }
+        }
+      },
+      onFailure: { attempt, error in
+        AppLog.shared.error(
+          logCategory, "拦截规则编译失败（第 \(attempt)/\(attempts) 次）：\(String(describing: error))")
+      },
+      completion: completion)
+  }
+
+  /// 异步操作失败时重试，最多执行 attempts 次；每次失败调用 onFailure(第几次, 错误)；结果在主线程回调
+  static func retrying<T>(
+    attempts: Int,
+    operation: @escaping (@escaping (Result<T, Error>) -> Void) -> Void,
+    onFailure: @escaping (Int, Error) -> Void = { _, _ in },
+    completion: @escaping (Result<T, Error>) -> Void,
+    attempt: Int = 1
+  ) {
+    operation { result in
+      DispatchQueue.main.async {
+        switch result {
+        case .success:
+          completion(result)
+        case .failure(let error):
+          onFailure(attempt, error)
+          if attempt < attempts {
+            retrying(
+              attempts: attempts, operation: operation, onFailure: onFailure,
+              completion: completion, attempt: attempt + 1)
+          } else {
+            completion(result)
+          }
+        }
       }
     }
   }
