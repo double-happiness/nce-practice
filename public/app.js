@@ -49,7 +49,17 @@ function apiErrorToast(msg) {
 // ---------- 语音朗读（浏览器内置 TTS，优先英音 + 本地语音，离线可用）----------
 let VOICE = null;
 let TTS_CLOUD_ONLY = false; // 当前选中的是否为需联网的云端语音
-let ttsWarnedOffline = false;
+let ttsWarnedOffline = false; // 本次断网是否已主动提示过「没有本地英文语音」（恢复联网时复位）
+let ttsFailToastUntil = 0; // 朗读失败提示的去重窗口：提示还在屏幕上时不再叠加新的
+const TTS_OFFLINE_WARNED_KEY = 'nce-tts-offline-warned'; // sessionStorage：断网期间刷新页面不重复主动提示
+const TTS_OFFLINE_GUIDE =
+  '离线时没有可用的本地英文语音，暂时无法朗读（联网后自动恢复）。\n' +
+  '安装本地英文语音后即可离线朗读（以系统实际菜单为准）：\n' +
+  '· macOS：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音\n' +
+  '· Windows：设置 → 时间和语言 → 语音 → 添加语音\n' +
+  '· Android：设置 → 文字转语音输出 → 安装语音数据';
+const TTS_GUIDE_TOAST_MS = 10000;
+const TTS_FAIL_TOAST_MS = 3000;
 // macOS/部分系统的“趣味语音”会发出音乐/机器噪音而非清晰人声，且常被标成 en_US 排在前面，
 // 若无 en-GB 就绪时退回 /^en/ 很容易误选它们（用户听到“声音不对、有噪音”）。这里显式排除。
 const NOVELTY_VOICE = /Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Jester|Organ|Superstar|Trinoids|Wobble|Zarvox|Hysterical|Whisper|Pipe Organ|Albert|Fred/i;
@@ -84,6 +94,8 @@ function pickVoice() {
   const normal = pool.filter((v) => !LEGACY_VOICE.test(v.name));
   VOICE = pickEnglishVoice(normal) || pickEnglishVoice(pool);
   TTS_CLOUD_ONLY = !!(VOICE && VOICE.localService === false);
+  // 声音列表已加载、离线且挑不到可离线用的英文声音（比如系统只有 Google 云端声音）：主动说明一次
+  if (!navigator.onLine && !VOICE) noticeOfflineNoVoice();
 }
 
 // 按 en-GB → en-US → 其他英文的顺序，每档优先挑公认高质量的声音；没有英文声音返回 null
@@ -113,16 +125,61 @@ function makeUtterance(text, rateMul) {
     u.lang = 'en-GB';
   }
   u.rate = TTS_RATE * (rateMul != null ? rateMul : 1);
+  // 失败提示统一由 toastSpeakFail 出（带去重），调用方不要再另弹一条
   u.onerror = function (ev) {
     if (!ev || ev.error === 'interrupted' || ev.error === 'canceled') return;
-    if (!navigator.onLine || TTS_CLOUD_ONLY) {
-      if (!ttsWarnedOffline) {
-        ttsWarnedOffline = true;
-        toast('朗读失败：当前无可用本地语音。请联网后重试，或在系统设置中安装英文语音包。', 'warn');
-      }
-    }
+    toastSpeakFail();
   };
   return u;
+}
+
+// 离线且选不到本地英文声音（声音列表里没有可离线用的英文声音，或到用户点朗读时列表仍为空）
+function ttsOfflineNoLocalVoice() {
+  if (navigator.onLine || !window.speechSynthesis) return false;
+  return !ensureVoice();
+}
+
+// 带操作路径的说明较长：沿用 toast 的容器和样式，停留更久、按行显示
+function toastTtsGuide(msg) {
+  let box = $('toastBox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'toastBox';
+    document.body.appendChild(box);
+  }
+  const el = document.createElement('div');
+  el.className = 'toast warn';
+  el.style.whiteSpace = 'pre-line';
+  el.style.textAlign = 'left';
+  el.style.lineHeight = '1.6';
+  el.style.borderRadius = '14px';
+  // 显式宽度：#toastBox 按内容收缩、只占屏幕右半边可用宽度，窄屏上长文会被挤成很窄的一条
+  el.style.width = 'min(80vw, 560px)';
+  el.style.boxSizing = 'border-box';
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 350);
+  }, TTS_GUIDE_TOAST_MS);
+}
+
+function showOfflineVoiceGuide() {
+  ttsFailToastUntil = Date.now() + TTS_GUIDE_TOAST_MS;
+  toastTtsGuide(TTS_OFFLINE_GUIDE);
+}
+
+// 每次断网最多主动提示一次；断网期间刷新页面也不重复（sessionStorage 记一笔，恢复联网时清掉）
+function noticeOfflineNoVoice() {
+  if (ttsWarnedOffline) return;
+  ttsWarnedOffline = true;
+  try {
+    if (sessionStorage.getItem(TTS_OFFLINE_WARNED_KEY)) return;
+    sessionStorage.setItem(TTS_OFFLINE_WARNED_KEY, '1');
+  } catch (e) {
+    console.warn('[tts] sessionStorage 不可用，断网提示可能在刷新后重复', e);
+  }
+  showOfflineVoiceGuide();
 }
 
 if (window.speechSynthesis) {
@@ -130,6 +187,11 @@ if (window.speechSynthesis) {
   speechSynthesis.onvoiceschanged = pickVoice;
   window.addEventListener('online', function () {
     ttsWarnedOffline = false;
+    try {
+      sessionStorage.removeItem(TTS_OFFLINE_WARNED_KEY);
+    } catch (e) {
+      console.warn('[tts] 清除断网提示标记失败', e);
+    }
     pickVoice();
   });
   window.addEventListener('offline', pickVoice);
@@ -344,13 +406,17 @@ function shouldUseOfficialAudio(text) {
   return true;
 }
 
-let speakFailWarned = false;
+// 朗读失败的唯一提示出口：上一条提示还在屏幕上时不叠加（逐句连读时每句都报错也只弹一条）
 function toastSpeakFail() {
-  if (speakFailWarned) return;
-  speakFailWarned = true;
-  setTimeout(function () { speakFailWarned = false; }, 8000);
-  const msg = !navigator.onLine || TTS_CLOUD_ONLY
-    ? '朗读失败：请联网，或在系统设置中安装英文语音包后重试'
+  const now = Date.now();
+  if (now < ttsFailToastUntil) return;
+  if (!navigator.onLine && !VOICE) {
+    showOfflineVoiceGuide();
+    return;
+  }
+  ttsFailToastUntil = now + TTS_FAIL_TOAST_MS;
+  const msg = TTS_CLOUD_ONLY
+    ? '朗读失败：当前只有需要联网的在线语音，请检查网络，或在系统设置中安装本地英文语音'
     : '朗读失败：请检查系统英文语音，或确认浏览器未静音';
   toast(msg, 'warn');
 }
@@ -362,15 +428,12 @@ function speakWithTts(t) {
   }
   stopAllSpeakAudio();
   try { speechSynthesis.resume(); } catch (e) {}
-  if (!ensureVoice()) pickVoice();
-  const u = makeUtterance(t);
-  const baseErr = u.onerror;
-  u.onerror = function (ev) {
-    if (baseErr) baseErr(ev);
-    if (!ev || ev.error === 'interrupted' || ev.error === 'canceled') return;
+  // 离线又没有本地英文声音时不交给浏览器：它会按 lang 自己挑云端默认声音，结果必然失败（或用非英文声音乱读）
+  if (ttsOfflineNoLocalVoice()) {
     toastSpeakFail();
-  };
-  speechSynthesis.speak(u);
+    return;
+  }
+  speechSynthesis.speak(makeUtterance(t));
 }
 
 function stopHumanAudio() {
