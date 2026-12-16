@@ -102,6 +102,7 @@ router.post('/grade', (req, res) => {
   let correctCount = 0;
 
   for (const item of answers) {
+    if (!item || typeof item !== 'object') continue; // null、数字等非对象项直接跳过，否则 item.id 抛 TypeError → 500
     const q = QMAP.get(item.id);
     if (!q) continue;
     const correct = isCorrect(q, item.response);
