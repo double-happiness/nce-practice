@@ -445,6 +445,10 @@ sequenceDiagram
 6. **整页刷新的顺序保证**：切换档案（`public/profile.js:42-45`）和导入备份（`feat-backup.js:137`）之后会整页刷新。新页面读 overlay 也走同一个串行队列，排在之前所有写之后；再加上「先落盘再响应」，刷新前的写一定已经落盘。
 7. **启动安全阀**：overlay 装载失败（读错误、pack 损坏）时，runtime 进入 fatal 状态，**不执行 `ensureInit`，也不接受任何 `/api` 请求**。否则 `profile.js:32-42` 会把「读不到」当成首次启动，写出默认的 `profiles.json`，之后的保存会覆盖真实数据。只有原生在 pack 头里明确标记 `fresh: true`（overlay 目录不存在，即首次启动），才允许首启初始化。
 8. **损坏文件**：`store.js:17-24` 的处理在 App 里同样生效：先另存一份 `.corrupt`，再返回默认值。
+9. **前后台切换**：进后台后系统随时可能挂起或回收 App，iOS 不保证触发 `pagehide`，退避定时器也会停。所以：
+   - 页面收到原生的 `background` 事件，或 `visibilitychange` 变为 hidden 时，取消退避等待、立即提交；收到 `foreground` 时如果还有没落盘的，再立即试一次。走正常的提交流程、等原生的结果，失败照常放回重试（不用 `flushOnUnload`，它不等结果）。
+   - 两个信号会先后到，同一批只提交一次：同方向的还在提交就共用那一次；刚失败过、之后没有新的提交，就交给退避定时器。
+   - 原生在 `sceneDidEnterBackground` 时先用 `beginBackgroundTask` 占住时间再通知页面：留 3 s 等页面把改动交过来，再等存储队列里已有的操作全部做完，然后结束（`StorageBackgroundTask`）。每个 `fs.commit` 自己的后台任务仍然保留。
 
 ### 5.4 多档案、回收站与 lesson-texts
 

@@ -24,6 +24,7 @@
 //   只读请求（GET/HEAD）不排在别人的落盘后面：只有这次请求自己产生了写入才等待。
 // 页面卸载（切档案、导入备份后整页刷新）时还有没落盘的批次：flushOnUnload() 把它直接交给原生、不等回复，
 //   原生串行队列保证下一次启动读 overlay 排在这次写之后（§5.3-6）。
+// 进后台、回前台：flushNow(reason) 取消退避等待、立即提交，走正常流程等结果，失败照样放回重试（§5.3-9）。
 // 恢复快照（T6）：原生恢复后会 reload 页面，reload 之前拒绝这个旧页面的 commit（E_RESTORED；旧版原生是 E_IO + 消息前缀「快照刚恢复」），
 //   防止旧数据覆盖刚恢复的内容。这是预期情况：收到这种拒绝、或页面自己发起的 fs.snapshots.restore 成功后
 //   （boot 调 suspendCommits），之后的改动只留在内存、不再提交，不进重试队列，也不进入 degraded。
@@ -155,6 +156,9 @@
     var lastError = null;
     var committed = 0;
     var suspended = null; // 非 null 时不再提交（值是原因，如 'snapshot-restored'），等页面重新加载
+    var attempts = 0; // 真正发出过的提交次数
+    var urgent = null; // 进行中的立即提交 { reason, promise }
+    var lastUrgent = null; // 上一次立即提交 { reason, attempts：结束时的提交次数 }
 
     function enqueue(fn) {
       var p = chain.then(fn);
@@ -262,6 +266,7 @@
       if (!batch || !batch.ops || !batch.ops.length) return { ok: true, empty: true };
       if (suspended) return { ok: false, suspended: true }; // 改动只留在内存（批次已取出丢弃）
       inFlight++;
+      attempts++;
       changed();
       return Promise.resolve()
         .then(function () {
@@ -313,6 +318,37 @@
       });
     }
 
+    // 取消退避等待，立即提交待落盘的改动（reason：'background' 或 'foreground'）。和 flushOnUnload 不同：排进串行链、
+    // 等原生的结果，失败照常放回重试，不会丢。
+    // 同一次切换会先后来两个信号（原生 app 事件、visibilitychange），同一批只提交一次：
+    //   - 同方向的还在提交：共用那一次；方向相反（进后台还没提交完就回来了）：等它结束再补一次。
+    //   - 同方向的刚失败过、之后没有别的提交：待落盘的还是同一批，交给退避定时器，不马上重发。
+    function flushNow(reason) {
+      if (urgent) {
+        if (urgent.reason === reason) return urgent.promise;
+        return urgent.promise.then(function () {
+          return flushNow(reason);
+        });
+      }
+      if (lastUrgent && lastUrgent.reason === reason && lastUrgent.attempts === attempts) {
+        return Promise.resolve({ ok: false, duplicate: true });
+      }
+      if (retryTimer) clearTimeout(retryTimer); // 只取消这次等待；retryDelay 保留，再失败时继续加倍
+      retryTimer = null;
+      function done(r) {
+        urgent = null;
+        lastUrgent = { reason: reason, attempts: attempts };
+        if (r.ok && !r.empty) cfg.log('info', (reason === 'background' ? '进后台' : '回前台') + '时补交的改动已落盘');
+        return r;
+      }
+      var promise = enqueue(commitOnce).then(done, function (e) {
+        cfg.log('error', '立即提交出错：' + errorText(e)); // commitOnce 自己处理失败，正常走不到这里
+        return done({ ok: false, error: e });
+      });
+      urgent = { reason: reason, promise: promise };
+      return promise;
+    }
+
     function status() {
       return {
         degraded: !suspended && (failing || slowWaits > 0),
@@ -348,7 +384,7 @@
       return batch;
     }
 
-    return { flush: flush, status: status, flushOnUnload: flushOnUnload, suspend: suspend };
+    return { flush: flush, flushNow: flushNow, status: status, flushOnUnload: flushOnUnload, suspend: suspend };
   }
 
   // ---------------------------------------------------------------------------
@@ -574,6 +610,7 @@
       flush: function (waitMs) {
         return committer.flush(waitMs);
       },
+      flushNow: committer.flushNow,
       flushOnUnload: committer.flushOnUnload,
       suspendCommits: committer.suspend,
     };

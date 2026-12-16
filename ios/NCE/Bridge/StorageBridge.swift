@@ -99,7 +99,8 @@ final class StorageBridge: BridgeModule {
         if let first = outcome.failures.first {
           AppLog.shared.warn(
             Self.logCategory,
-            "fs.commit \(batchId) 有 \(outcome.failures.count)/\(operations.count) 条没写成：\(first.error)")
+            "fs.commit \(batchId) 有 \(outcome.failures.count)/\(operations.count) 条没写成：\(first.error)"
+          )
           value["failed"] = outcome.failures.map {
             ["index": $0.index, "code": $0.error.code, "message": $0.error.message] as [String: Any]
           }

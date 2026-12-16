@@ -13,7 +13,7 @@
 //   排队的请求按顺序分发。任何一步失败：state=fatal、ready reject、排队和之后的 /api 请求以 TypeError 结束、显示错误遮罩。
 // 就绪信号：window.__NCE_APP__.ready（页面脚本不被阻塞，它们的 /api 请求在 ready 前排队）。
 // 运行中：落盘失败或超时 → state=degraded + 页面顶部横幅，重试成功后回到 ready；pagehide / beforeunload 时
-//   把还没落盘的改动直接交给原生（local-api.flushOnUnload）。
+//   把还没落盘的改动直接交给原生（local-api.flushOnUnload）；进后台、回前台时立即重试还没落盘的改动（local-api.flushNow）。
 // 启动方式：原生只按 userscripts.json 注入脚本、不另外调用，所以本文件在 App 页面里自动执行 start(window)。
 //
 // 依赖（userscripts.json 里排在本文件之前注入，挂在 window.__NCE_APP_LIB__ 上）：
@@ -679,6 +679,20 @@
     if (typeof win.addEventListener === 'function') {
       win.addEventListener('pagehide', onUnload);
       win.addEventListener('beforeunload', onUnload);
+    }
+
+    // 进后台后系统随时可能挂起、回收 App，而 iOS 切后台不保证触发 pagehide，退避定时器也不再走：立即补交，不等退避。
+    // 原生的 background 事件（SceneDelegate）和 visibilitychange 谁先到不一定，重复的由 flushNow 合并；回前台时再试一次
+    function flushPending(reason) {
+      if (localApi && app.state !== 'fatal') localApi.flushNow(reason);
+    }
+    app.bridge.on('app', function (e) {
+      if (e && (e.type === 'background' || e.type === 'foreground')) flushPending(e.type);
+    });
+    if (win.document && typeof win.document.addEventListener === 'function') {
+      win.document.addEventListener('visibilitychange', function () {
+        if (win.document.visibilityState === 'hidden') flushPending('background');
+      });
     }
 
     function onRequest(entry) {

@@ -377,7 +377,8 @@ final class OverlayStore {
       .map { url in
         (
           url: url,
-          hasProfiles: try StorageFiles.exists(url.appendingPathComponent("profiles/profiles.json")),
+          hasProfiles: try StorageFiles.exists(
+            url.appendingPathComponent("profiles/profiles.json")),
           movedAt: try StorageFiles.changeTime(url)
         )
       }

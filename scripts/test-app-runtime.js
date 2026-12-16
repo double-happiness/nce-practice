@@ -328,9 +328,10 @@ function createFakeDocument() {
     };
   }
   const body = element('body');
-  const doc = {
+  const doc = createEventTarget({
     body,
     cookie: '',
+    visibilityState: 'visible',
     createElement: element,
     getElementById(id) {
       const walk = (n) => {
@@ -343,8 +344,7 @@ function createFakeDocument() {
       };
       return walk(body);
     },
-    addEventListener() {},
-  };
+  });
   doc.textOf = (id) => {
     const node = doc.getElementById(id);
     if (!node) return null;
@@ -1601,6 +1601,145 @@ test('boot：页面卸载（pagehide）时把没落盘的改动直接交给原�
   assert.ok(logs.some((l) => l.startsWith('error:未捕获的异常：x is not defined')));
   assert.ok(logs.some((l) => l.startsWith('error:未处理的 Promise 拒绝：promise 坏了')));
   assert.ok(rt.win.consoleLines.some(([level, text]) => level === 'error' && text.startsWith('页面里的错误')), '原来的 console.error 照常输出');
+});
+
+// ---- 前后台切换（§5.3-9）----
+const toBackground = (rt) => rt.app.bridge._emit('app', { type: 'background' });
+const toForeground = (rt) => rt.app.bridge._emit('app', { type: 'foreground' });
+const hidePage = (rt) => {
+  rt.win.document.visibilityState = 'hidden';
+  rt.win.document.dispatchEvent({ type: 'visibilitychange' });
+};
+// 落盘失败过一次、正在等 60 s 退避的 App
+async function degradedApp() {
+  const rt = await startApp({ localApiOptions: { retryBaseMs: 60000 } });
+  rt.native.commitHook = () => {
+    throw coded('E_IO', '暂时写不进');
+  };
+  await rt.post('/api/ui-state', { 'dct-best': 44 });
+  assert.strictEqual(rt.app.state, 'degraded');
+  rt.sentBefore = rt.commitCalls().length;
+  rt.sent = () => rt.commitCalls().length - rt.sentBefore;
+  rt.saved = () => JSON.parse(rt.native.files.get('data/profiles/default/ui.json') || '{}')['dct-best'];
+  return rt;
+}
+
+test('boot：degraded 时进后台——原生 background 事件或 visibilitychange 任一到达都立即补交，不等退避', async () => {
+  for (const signal of [toBackground, hidePage]) {
+    const rt = await degradedApp();
+    rt.native.commitHook = null;
+    signal(rt);
+    await waitFor(() => rt.saved() === 44, 1000, '进后台时落盘');
+    await waitFor(() => rt.app.state === 'ready', 1000, '恢复 ready');
+    assert.strictEqual(rt.sent(), 1);
+    assert.strictEqual(rt.localApi().status().retryScheduled, false, '原来的退避定时器已取消');
+    assert.strictEqual(rt.win.document.getElementById('nce-app-commit-banner'), null);
+  }
+  // 页面变为可见、内存警告不触发
+  const idle = await degradedApp();
+  idle.win.document.dispatchEvent({ type: 'visibilitychange' });
+  idle.app.bridge._emit('app', { type: 'memoryWarning' });
+  idle.app.bridge._emit('app', null);
+  await delay(20);
+  assert.strictEqual(idle.sent(), 0);
+});
+
+test('boot：进后台的两个信号先后到，同一批只提交一次（提交很慢、提交失败、间隔一段时间都一样）', async () => {
+  for (const order of [[toBackground, hidePage], [hidePage, toBackground]]) {
+    for (const gap of [0, 30]) {
+      // 提交成功但很慢：第二个信号到时第一次还在途中
+      const slow = await degradedApp();
+      slow.native.commitHook = () => delay(80);
+      order[0](slow);
+      if (gap) await delay(gap);
+      order[1](slow);
+      await waitFor(() => slow.app.state === 'ready', 2000, '慢提交完成');
+      await delay(20);
+      assert.strictEqual(slow.sent(), 1, '慢提交');
+      assert.strictEqual(slow.native.logs.filter((l) => /进后台时补交/.test(l.msg)).length, 1, '日志也只记一条');
+      // 提交又失败：第二个信号不再重发同一批；改动还在、退避重新排上，没有丢
+      const failing = await degradedApp();
+      order[0](failing);
+      if (gap) await delay(gap);
+      order[1](failing);
+      await delay(40);
+      assert.strictEqual(failing.sent(), 1, '失败的提交');
+      const st = failing.localApi().status();
+      assert.deepStrictEqual([failing.app.state, st.pendingWrites, st.retryScheduled], ['degraded', true, true]);
+    }
+  }
+});
+
+test('boot：回前台时还有没落盘的改动，立即重试；没有改动时什么都不发', async () => {
+  const rt = await degradedApp();
+  toBackground(rt);
+  hidePage(rt);
+  await delay(20);
+  assert.strictEqual(rt.sent(), 1);
+  rt.native.commitHook = null;
+  toForeground(rt);
+  await waitFor(() => rt.saved() === 44, 1000, '回前台时落盘');
+  assert.strictEqual(rt.sent(), 2);
+  await waitFor(() => rt.app.state === 'ready', 1000, '恢复 ready');
+  toForeground(rt);
+  toBackground(rt);
+  hidePage(rt);
+  await delay(20);
+  assert.strictEqual(rt.sent(), 2, '没有改动时不发');
+  // 进后台的那次还没结束就回到前台：等它结束，失败了再立即补一次
+  const quick = await degradedApp();
+  let failures = 1;
+  quick.native.commitHook = async () => {
+    await delay(50);
+    if (failures-- > 0) throw coded('E_IO', '还是写不进');
+  };
+  toBackground(quick);
+  toForeground(quick);
+  toForeground(quick);
+  await waitFor(() => quick.saved() === 44, 1000, '回前台补交');
+  assert.strictEqual(quick.sent(), 2);
+});
+
+test('boot：进后台时正有请求在落盘，等它的结果，不重复提交；又一次进后台仍会补交', async () => {
+  const rt = await startApp({ localApiOptions: { retryBaseMs: 60000 } });
+  rt.native.commitHook = () => delay(60);
+  const before = rt.commitCalls().length;
+  const pending = rt.post('/api/ui-state', { 'dct-best': 9 });
+  await waitFor(() => rt.commitCalls().length === before + 1, 1000, '开始落盘');
+  toBackground(rt);
+  hidePage(rt);
+  await pending;
+  await delay(20);
+  assert.strictEqual(rt.commitCalls().length, before + 1);
+  toForeground(rt);
+  // 第二次进后台之前又有一批失败的
+  rt.native.commitHook = () => {
+    throw coded('E_IO', '写不进');
+  };
+  await rt.post('/api/ui-state', { 'dct-best': 10 });
+  rt.native.commitHook = null;
+  toBackground(rt);
+  await waitFor(() => rt.app.state === 'ready', 1000, '第二次进后台补交');
+  assert.strictEqual(JSON.parse(rt.native.files.get('data/profiles/default/ui.json'))['dct-best'], 10);
+});
+
+test('boot：快照恢复后、启动失败后，前后台切换都不再提交', async () => {
+  const rt = await startApp();
+  rt.native.awaitingReload = true;
+  await rt.post('/api/ui-state', { 'dct-best': 1 });
+  assert.strictEqual(rt.localApi().status().commitsSuspended, 'snapshot-restored');
+  const calls = rt.commitCalls().length;
+  toBackground(rt);
+  hidePage(rt);
+  toForeground(rt);
+  await delay(20);
+  assert.strictEqual(rt.commitCalls().length, calls);
+  const fatal = await startApp({ overlayResponse: () => new Response('x', { status: 500 }) });
+  assert.strictEqual(fatal.app.state, 'fatal');
+  toBackground(fatal);
+  hidePage(fatal);
+  await delay(20);
+  assert.strictEqual(fatal.commitCalls().length, 0);
 });
 
 test('boot：页面发起恢复快照后停止提交（原生在 reload 前会拒绝旧页面的 commit），不进 degraded；重新加载后读到恢复的数据', async () => {

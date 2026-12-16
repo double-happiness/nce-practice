@@ -101,7 +101,8 @@ final class StorageReliabilityTests: XCTestCase {
     let fixture = try makeRestoreFixture()
     try moveDataAway(fixture)
     try FileManager.default.createDirectory(
-      at: sandbox.overlay.appendingPathComponent("data/profiles"), withIntermediateDirectories: true)
+      at: sandbox.overlay.appendingPathComponent("data/profiles"), withIntermediateDirectories: true
+    )
     let restarted = try restart()
     XCTAssertFalse(restarted.pack.fresh)
     XCTAssertEqual(try dataTree(sandbox.overlay), fixture.current)
