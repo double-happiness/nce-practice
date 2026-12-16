@@ -5,6 +5,17 @@
   var bundle = null;
   var loadPromise = null;
 
+  // 判分规则与服务端共用 answer-match.js（浏览器里是 window.NCEAnswerMatch，Node 里直接 require），
+  // 离线判分与在线结果一致：缩写展开、Can/Could、I'd like/I want 等口语等价写法都认
+  function answerMatcher() {
+    if (global.NCEAnswerMatch) return global.NCEAnswerMatch;
+    if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
+      return require('./answer-match.js');
+    }
+    return null;
+  }
+
+  // answer-match.js 没加载到时（例如旧版 SW 缓存里还没有这个文件）的兜底：归一化后全等比较
   function norm(s) {
     return String(s || '')
       .toLowerCase()
@@ -14,13 +25,20 @@
       .trim();
   }
 
-  function matchAnswer(response, answers) {
+  function matchAnswerStrict(response, answers) {
     var r = norm(response);
     if (!r) return false;
     for (var i = 0; i < answers.length; i++) {
       if (r === norm(answers[i])) return true;
     }
     return false;
+  }
+
+  function matchAnswer(response, answers) {
+    var m = answerMatcher();
+    if (m) return m.matchAnswers(response, answers, { equiv: true });
+    console.warn('[dialogue-offline] answer-match.js 未加载，离线判分退回严格比对');
+    return matchAnswerStrict(response, answers);
   }
 
   function loadBundle() {
@@ -99,6 +117,7 @@
   }
 
   var api = {
+    matchAnswer: matchAnswer,
     loadBundle: loadBundle,
     getMeta: getMeta,
     listDialogues: listDialogues,
@@ -112,4 +131,4 @@
   } else {
     global.NCEDialogueOffline = api;
   }
-})(typeof window !== 'undefined' ? window : self);
+})(typeof window !== 'undefined' ? window : typeof self !== 'undefined' ? self : globalThis);
