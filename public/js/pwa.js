@@ -1173,6 +1173,9 @@
   }
 
   function watchForSettingsCard() {
+    // iPhone 独立 App（运行时注入 window.__NCE_APP__）里资源已全部打包、也没有 Service Worker，
+    // 不需要离线下载卡；网页版没有这个变量，行为不变
+    if (window.__NCE_APP__) return;
     var root = document.getElementById('feat-plan') || document.body;
     if (!root || typeof MutationObserver !== 'function') return;
     new MutationObserver(autoMountOfflineCard).observe(root, { childList: true, subtree: true });

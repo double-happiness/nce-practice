@@ -52,9 +52,11 @@ let TTS_CLOUD_ONLY = false; // 当前选中的是否为需联网的云端语音
 let ttsWarnedOffline = false; // 本次断网是否已主动提示过「没有本地英文语音」（恢复联网时复位）
 let ttsFailToastUntil = 0; // 朗读失败提示的去重窗口：提示还在屏幕上时不再叠加新的
 const TTS_OFFLINE_WARNED_KEY = 'nce-tts-offline-warned'; // sessionStorage：断网期间刷新页面不重复主动提示
+// iPhone 独立 App（运行时注入 window.__NCE_APP__）里在最前面加一行 iOS 的路径（菜单名待真机核对）；网页版文案不变
 const TTS_OFFLINE_GUIDE =
   '离线时没有可用的本地英文语音，暂时无法朗读（联网后自动恢复）。\n' +
   '安装本地英文语音后即可离线朗读（以系统实际菜单为准）：\n' +
+  (window.__NCE_APP__ ? '· iPhone：设置 → 辅助功能 → 朗读内容 → 声音\n' : '') +
   '· macOS：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音\n' +
   '· Windows：设置 → 时间和语言 → 语音 → 添加语音\n' +
   '· Android：设置 → 文字转语音输出 → 安装语音数据';

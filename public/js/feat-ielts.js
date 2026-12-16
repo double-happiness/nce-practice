@@ -830,6 +830,11 @@
     return aiStatusPromise;
   }
 
+  // 未开启 AI 批改时的说明：iPhone 独立 App（运行时注入 window.__NCE_APP__）里 MVP 不提供 AI 批改，只看从网页版导入的结果
+  function aiOffNote() {
+    return window.__NCE_APP__ ? 'App 内未开启 AI 批改，只能查看以前的结果。' : '服务端当前未开启 AI 批改，只能查看以前的结果。';
+  }
+
   function aiReviewHtml(v) {
     const crit = v && v.criteria && typeof v.criteria === 'object' ? v.criteria : {};
     const keys = Object.keys(crit);
@@ -897,7 +902,7 @@
             `<span class="ie-msg ie-ai-msg${error ? ' bad' : ''}">${esc(error || (busy ? '约 30–90 秒，可以先看别的，结果会保存在这篇的记录里' : ''))}</span>` +
             (limit ? `<span class="ie-muted" style="margin-left:auto">今日 ${used} / ${limit} 次</span>` : '') +
             '</div>'
-          : '<div class="ie-ai-foot">服务端当前未开启 AI 批改，只能查看以前的结果。</div>') +
+          : `<div class="ie-ai-foot">${aiOffNote()}</div>`) +
         '</div>';
       const btn = el.querySelector('.ie-ai-go');
       if (btn && !busy) btn.onclick = () => run(!!review);

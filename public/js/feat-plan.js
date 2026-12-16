@@ -223,9 +223,14 @@
       '<div class="pln-card"><h3>📈 正确率趋势</h3>' + renderTrend(d.calendar) + '</div>';
 
     // ⏰ 学习提醒(依赖 js/pwa.js 提供的 NCE.pwa)
+    // iPhone 独立 App（运行时注入 window.__NCE_APP__）里没有浏览器通知、也无需「安装到桌面」，整张卡不渲染；
+    // 网页版没有这个变量，行为不变
     const pwa = NCE.pwa;
-    let reminderCard;
-    if (!pwa) {
+    const inApp = !!window.__NCE_APP__;
+    let reminderCard = '';
+    if (inApp) {
+      // 不渲染：离线下载卡（pwa.js）原本挂在这张卡后面，App 里也不挂
+    } else if (!pwa) {
       reminderCard =
         '<div class="pln-card"><h3>⏰ 学习提醒</h3>' +
         '<div class="pln-note">提醒功能未加载(需要引入 js/pwa.js)。</div></div>';
@@ -319,7 +324,7 @@
     });
 
     // ⏰ 学习提醒:开关 / 时间 / 安装入口
-    if (pwa) bindReminderCard(wrap, pwa);
+    if (pwa && !inApp) bindReminderCard(wrap, pwa);
   }
 
   // 🏅 成就徽章卡：已获得=彩色，未获得=灰色+进度条；hover（title）显示达成条件
