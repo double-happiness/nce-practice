@@ -128,7 +128,9 @@ function enOnly(s) {
   return String(s || '')
     .replace(/[一-鿿]/g, ' ') // CJK 汉字
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}]/gu, ' ') // emoji/箭头/杂项符号
-    .replace(/[，。！？；：、""''（）【】《》]/g, ' ') // 全角标点
+    // 弯撇号统一成直撇号；ASCII 撇号必须保留，否则 isn't / I'm 会变成 isn t / I m 被逐字母读出
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/[，。！？；：、“”"（）【】《》]/g, ' ') // 全角标点 + 双引号（双引号不朗读，去掉无副作用）
     .replace(/[°§¶†‡•™©®*_#|~^`\\]/g, ' ') // 度数号等非朗读符号
     .replace(/\s+/g, ' ')
     .trim();
