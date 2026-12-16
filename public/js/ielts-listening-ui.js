@@ -49,9 +49,13 @@
   // 与 app.js 一致：排除 macOS「趣味声音」，它们会发出音乐 / 机器噪音
   const NOVELTY_VOICE = /Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Jester|Organ|Superstar|Trinoids|Wobble|Zarvox|Hysterical|Whisper|Pipe Organ|Albert|Fred/i;
   // 声音 API 不提供性别，只能按常见声音名粗略判断；判断不出时按「未知」处理
-  const FEMALE_RE = /\b(female|woman|serena|kate|stephanie|martha|fiona|moira|karen|samantha|tessa|victoria|allison|ava|susan|zira|hazel|libby|sonia|mia|emily|amy|joanna|salli|kimberly|ivy|kendra|catherine|veena|tina|nicky|zoe|jenny|aria|natasha|clara|emma|olivia|isla|maisie|abbi|bella|hollie|alice|ellie|lily|sarah|linda|heather|nora)\b/i;
-  const MALE_RE = /\b(male|man|daniel|arthur|oliver|george|ryan|thomas|alex|tom|aaron|david|mark|james|rishi|gordon|lee|guy|brian|russell|matthew|joey|justin|eric|evan|nathan|reed|ralph|alfie|elliot|ethan|noah|william|harry|liam|connor|andrew|christopher|roger)\b/i;
-  const QUALITY_VOICE = /daniel|serena|kate|arthur|stephanie|martha|oliver|google uk|enhanced|premium|natural|neural/i;
+  const FEMALE_RE = /\b(female|woman|serena|kate|stephanie|martha|fiona|moira|karen|samantha|tessa|victoria|allison|ava|susan|zira|hazel|libby|sonia|mia|emily|amy|joanna|salli|kimberly|ivy|kendra|catherine|veena|tina|nicky|zoe|jenny|aria|natasha|clara|emma|olivia|isla|maisie|abbi|bella|hollie|alice|ellie|lily|sarah|linda|heather|nora|kathy)\b/i;
+  const MALE_RE = /\b(male|man|daniel|arthur|oliver|george|ryan|thomas|alex|tom|aaron|david|mark|james|rishi|gordon|lee|guy|brian|russell|matthew|joey|justin|eric|evan|nathan|reed|ralph|alfie|elliot|ethan|noah|william|harry|liam|connor|andrew|christopher|roger|junior)\b/i;
+  // 包含 app.js 的 QUALITY_VOICE_NAME 全部名字，另加 Martha/Oliver、云端 Google UK 与 natural/neural 增强版
+  const QUALITY_VOICE = /daniel|serena|kate|arthur|stephanie|samantha|moira|karen|tessa|martha|oliver|google uk|enhanced|premium|natural|neural/i;
+  // 与 app.js 一致：macOS 旧版 MacinTalk 声音机器感重，不排除但大幅降分，没有别的声音时仍可兜底
+  const LEGACY_VOICE = /\b(Junior|Kathy|Ralph)\b/i;
+  const LEGACY_PENALTY = 30;
 
   const style = document.createElement('style');
   style.textContent = `
@@ -320,11 +324,13 @@
     if (MALE_RE.test(n)) return 'male';
     return null;
   }
-  // 排序：en-GB 优先，其次高质量声音名；离线时本地声音优先、云端声音垫底
+  const isLegacy = (v) => LEGACY_VOICE.test((v && v.name) || '');
+  // 排序：en-GB 优先，其次高质量声音名；旧版声音降分；离线时本地声音优先、云端声音垫底
   function voiceScore(v) {
     let s = 0;
     if (isGb(v)) s += 100;
     if (QUALITY_VOICE.test(v.name || '')) s += 10;
+    if (isLegacy(v)) s -= LEGACY_PENALTY;
     if (navigator.onLine === false) {
       if (v.localService === true) s += 50;
       else if (v.localService === false) s -= 200;
@@ -356,8 +362,22 @@
       const pitch = Math.min(2, Math.max(0.5, base * PITCH_LADDER[k % PITCH_LADDER.length]));
       out.speakers[spk.id] = { voice: v, pitch: Math.round(pitch * 100) / 100 };
     }
-    out.narrator = { voice: ordered.find((x) => !used.has(x)) || ordered[0] || null, pitch: 1 };
+    out.narrator = { voice: pickNarrator(ordered, used), pitch: 1 };
     return out;
+  }
+
+  // 旁白只在题组之间说话，音质优先：未被占用的英音 / 高质量声音 → 已被说话人占用的同类声音（共用也可以）
+  // → 其他未占用的非旧版声音 → 其他未占用的声音 → 得分最高的声音
+  function pickNarrator(ordered, used) {
+    const fine = (x) => !isLegacy(x) && (isGb(x) || QUALITY_VOICE.test(x.name || ''));
+    return (
+      ordered.find((x) => !used.has(x) && fine(x)) ||
+      ordered.find(fine) ||
+      ordered.find((x) => !used.has(x) && !isLegacy(x)) ||
+      ordered.find((x) => !used.has(x)) ||
+      ordered[0] ||
+      null
+    );
   }
 
   function voiceLabel(v) {

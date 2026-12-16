@@ -53,6 +53,11 @@ let ttsWarnedOffline = false;
 // macOS/部分系统的“趣味语音”会发出音乐/机器噪音而非清晰人声，且常被标成 en_US 排在前面，
 // 若无 en-GB 就绪时退回 /^en/ 很容易误选它们（用户听到“声音不对、有噪音”）。这里显式排除。
 const NOVELTY_VOICE = /Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Jester|Organ|Superstar|Trinoids|Wobble|Zarvox|Hysterical|Whisper|Pipe Organ|Albert|Fred/i;
+// macOS 旧版 MacinTalk 声音（与 Albert/Fred 同代）：能读清楚但机器感重。不排除，只排到所有正常声音之后，
+// 系统里没有别的英文声音时仍可兜底。听力页 ielts-listening-ui.js 的 LEGACY_VOICE 与此保持一致。
+const LEGACY_VOICE = /\b(Junior|Kathy|Ralph)\b/i;
+// 公认音质较好的声音名（含 enhanced/premium 增强版标记）；听力页 QUALITY_VOICE 在此基础上另加云端 / 神经网络声音名
+const QUALITY_VOICE_NAME = /daniel|serena|kate|arthur|stephanie|samantha|moira|karen|tessa|enhanced|premium/i;
 
 function voicePool(all) {
   const usable = all.filter((v) => !NOVELTY_VOICE.test(v.name));
@@ -74,15 +79,21 @@ function pickVoice() {
   const all = speechSynthesis.getVoices();
   if (!all.length) return; // 语音尚未加载，onvoiceschanged 会再次触发
   const pool = preferOfflineCapable(voicePool(all));
+  // 先在正常声音里按 en-GB → en-US → 其他英文挑；全是旧版声音时才用旧版声音兜底
+  // （所以没有 Daniel/Samantha 时会选 Karen/Moira 等其他口音，而不是落到 Junior）
+  const normal = pool.filter((v) => !LEGACY_VOICE.test(v.name));
+  VOICE = pickEnglishVoice(normal) || pickEnglishVoice(pool);
+  TTS_CLOUD_ONLY = !!(VOICE && VOICE.localService === false);
+}
+
+// 按 en-GB → en-US → 其他英文的顺序，每档优先挑公认高质量的声音；没有英文声音返回 null
+function pickEnglishVoice(pool) {
   const byLang = (re) => pool.filter((v) => re.test(v.lang));
-  // 每个语言档里优先挑公认高质量的英音/美音（Daniel/Serena/Kate/Samantha…）或标注 enhanced/premium 的
-  const best = (list) =>
-    list.find((v) => /daniel|serena|kate|arthur|stephanie|samantha|enhanced|premium/i.test(v.name)) || list[0];
+  const best = (list) => list.find((v) => QUALITY_VOICE_NAME.test(v.name)) || list[0];
   const gb = byLang(/en[-_]GB/i);
   const us = byLang(/en[-_]US/i);
   const en = byLang(/^en/i);
-  VOICE = (gb.length && best(gb)) || (us.length && best(us)) || (en.length && best(en)) || null;
-  TTS_CLOUD_ONLY = !!(VOICE && VOICE.localService === false);
+  return (gb.length && best(gb)) || (us.length && best(us)) || (en.length && best(en)) || null;
 }
 
 function ensureVoice() {
