@@ -167,7 +167,9 @@ function createNative(initial) {
     commits: [], // { batchId, ops, startAt, doneAt, ok, error }
     snapshots: [],
     logs: [],
-    commitHook: null, // async (args, record) → 抛带 code 的错误表示失败
+    commitHook: null, // async (args, record) → 抛带 code 的错误表示整批失败
+    opHook: null, // (op) → 抛带 code 的错误表示这一条写不成
+    legacy: false, // true：旧版原生，不认识 partial，遇错即停、整批报错
     snapshotHook: null,
     awaitingReload: false, // 同 OverlayStore.swift：恢复快照后、页面重新装载 overlay 之前拒绝 commit
   };
@@ -194,6 +196,28 @@ function createNative(initial) {
     }
     native.exists = true;
   };
+  // 一条失败时的处理，同 OverlayStore.swift commitOnQueue：partial 时跳过它和依赖它的后续操作、其余照常执行，
+  // 返回没执行的下标；没有 partial（或旧版原生）时遇错即停；一条都没执行成也按整批失败报错
+  native.commitOps = (args) => {
+    const partial = args.partial === true && !native.legacy;
+    const related = (a, b) => a === b || a.startsWith(b + '/') || b.startsWith(a + '/');
+    const blocked = [];
+    const failed = [];
+    args.ops.forEach((op, index) => {
+      const paths = op.op === 'write' ? [op.path] : [op.from, op.to];
+      try {
+        if (paths.some((p) => blocked.some((b) => related(p, b)))) throw coded('E_IO', '依赖前面没写成的操作');
+        if (native.opHook) native.opHook(op);
+        native.applyOps([op]);
+      } catch (e) {
+        if (!partial) throw e;
+        failed.push({ index, code: e.code || 'E_IO', message: e.message });
+        blocked.push(...paths);
+      }
+    });
+    if (failed.length && failed.length === args.ops.length) throw coded(failed[0].code, failed[0].message);
+    return failed;
+  };
   // GET /__native/fs/pack：排除 .trash/、*.tmp.*、*.corrupt.*（§5.2）
   native.overlayPack = () => {
     const entries = Array.from(native.files.keys())
@@ -210,19 +234,20 @@ function createNative(initial) {
     },
     'fs.commit': async (args) => {
       const record = { batchId: args.batchId, ops: args.ops, startAt: now(), doneAt: null, ok: false, error: null };
+      let failed = [];
       native.commits.push(record);
       try {
         if (native.awaitingReload) throw coded('E_RESTORED', `快照刚恢复，页面重新加载之前不接受写入（批次 ${args.batchId} 已拒绝）`);
         if (native.commitHook) await native.commitHook(args, record);
-        native.applyOps(args.ops);
+        failed = native.commitOps(args);
       } catch (e) {
         record.error = e.code || 'E_NATIVE';
         record.doneAt = now();
         throw e;
       }
       record.doneAt = now();
-      record.ok = true;
-      return { batchId: args.batchId, bytes: 0 };
+      record.ok = failed.length === 0;
+      return Object.assign({ batchId: args.batchId, bytes: 0 }, failed.length ? { failed } : null);
     },
     'fs.snapshots.restore': async (args) => {
       const snap = native.snapshots[Number(String(args.id).replace('snap-', '')) - 1];
@@ -1019,6 +1044,169 @@ test('local-api：落盘超过 commitWaitMs 先响应（degraded），提交完�
   assert.strictEqual(m.api.flushOnUnload(), null, '没有改动时不发');
 });
 
+// 用真实 VFS 的最小运行时：m.save(fn) 在一次「请求」里改文件，随后按 local-api 的流程落盘
+async function vfsRuntime(options) {
+  const vfs = vfsLib.createVfs();
+  vfs.mountBase(new Map([['data/meta.json', '{}']]));
+  vfs.mountOverlay(new Map(), { fresh: true });
+  vfs.mkdir('/nce/data/profiles/.trash', { recursive: true });
+  vfs.mkdir('/nce/data/profiles/p2', { recursive: true });
+  const m = miniRuntime(Object.assign({ vfs, retryBaseMs: 60000 }, options));
+  await m.api.init();
+  const write = (rel, text) => vfs.writeFile('/nce/' + rel, text);
+  return Object.assign(m, { vfs, write, save: (fn) => (fn(), m.api.flush(2000)) });
+}
+const cannotWrite = (path) => (op) => {
+  if (op.path === path) throw coded('E_IO', '写不成：' + path);
+};
+
+test('local-api：批次里有一条一直写不成，不影响其他文件落盘；失败的那条留着重试，degraded 保持，写成后恢复', async () => {
+  const m = await vfsRuntime({ retryBaseMs: 20, retryMaxMs: 40 });
+  m.native.opHook = cannotWrite('data/bad.json');
+  const r = await m.save(() => {
+    m.write('data/a.json', 'a1');
+    m.write('data/bad.json', 'bad1');
+    m.write('data/b.json', 'b1');
+  });
+  assert.strictEqual(r.ok, false);
+  assert.deepStrictEqual(Array.from(m.native.files), [['data/a.json', 'a1'], ['data/b.json', 'b1']], '坏操作前后的文件都落盘');
+  let st = m.api.status();
+  assert.strictEqual(st.state, 'degraded');
+  assert.strictEqual(st.pendingWrites, true);
+  assert.strictEqual(st.retryScheduled, true);
+  assert.strictEqual(st.lastCommitError.code, 'E_IO');
+  assert.match(st.lastCommitError.message, /bad\.json/);
+  assert.strictEqual(st.lastCommitError.ops, 1, '只剩写不成的那一条');
+  // 之后的学习记录：坏操作排在最前面也不挡路
+  await m.save(() => m.write('data/c.json', 'c1'));
+  await m.save(() => m.write('data/a.json', 'a2'));
+  assert.strictEqual(m.native.files.get('data/c.json'), 'c1');
+  assert.strictEqual(m.native.files.get('data/a.json'), 'a2');
+  assert.strictEqual(m.api.status().state, 'degraded', '坏操作没写成之前横幅保持');
+  // 已经写成的不重发
+  await waitFor(() => m.native.commits.length >= 5, 2000, '定时重试');
+  assert.deepStrictEqual(m.native.commits[4].ops.map((op) => op.path), ['data/bad.json']);
+  // 同一文件以更新的内容为准
+  m.write('data/bad.json', 'bad2');
+  m.native.opHook = null;
+  await waitFor(() => m.api.status().state === 'ready', 2000, '重试成功');
+  assert.strictEqual(m.native.files.get('data/bad.json'), 'bad2');
+  st = m.api.status();
+  assert.strictEqual(st.pendingWrites, false);
+  assert.strictEqual(st.retryScheduled, false);
+});
+
+test('local-api：依赖失败操作的改名和后续写入一起留下、不乱序；重试后结果和内存一致', async () => {
+  const m = await vfsRuntime();
+  await m.save(() => m.write('data/profiles/p2/old.json', 'old'));
+  m.native.opHook = cannotWrite('data/profiles/p2/srs.json');
+  await m.save(() => {
+    m.write('data/profiles/p2/srs.json', 'srs');
+    m.vfs.rename('/nce/data/profiles/p2', '/nce/data/profiles/.trash/p2-1'); // 要等 srs.json 写进去才能搬
+    m.write('data/x.json', 'x');
+  });
+  assert.deepStrictEqual(Array.from(m.native.files), [['data/profiles/p2/old.json', 'old'], ['data/x.json', 'x']]);
+  // 改名还没执行时，同名目录又有新写入：不能先落盘，否则会被后来的改名一起搬走
+  await m.save(() => {
+    m.vfs.mkdir('/nce/data/profiles/p2', { recursive: true });
+    m.write('data/profiles/p2/new.json', 'new');
+    m.write('data/y.json', 'y');
+  });
+  assert.strictEqual(m.native.files.has('data/profiles/p2/new.json'), false);
+  assert.strictEqual(m.native.files.get('data/y.json'), 'y');
+  m.native.opHook = null;
+  await m.save(() => {});
+  assertNativeMatchesVfs({ vfs: () => m.vfs, native: m.native });
+  assert.strictEqual(m.native.files.get('data/profiles/.trash/p2-1/srs.json'), 'srs');
+  assert.strictEqual(m.api.status().state, 'ready');
+});
+
+test('local-api：改名一直不成时，涉及它两端的写入都等着，无关的照常落盘', async () => {
+  const m = await vfsRuntime();
+  await m.save(() => m.write('data/profiles/p2/srs.json', 'v1'));
+  m.native.opHook = (op) => {
+    if (op.op === 'rename') throw coded('E_IO', '改名不成');
+  };
+  await m.save(() => {
+    m.vfs.rename('/nce/data/profiles/p2', '/nce/data/profiles/.trash/p2-1');
+    m.vfs.mkdir('/nce/data/profiles/p2', { recursive: true });
+    m.write('data/profiles/p2/srs.json', 'v2');
+    m.write('data/profiles/.trash/p2-1/note.json', 'n');
+    m.write('data/z.json', 'z');
+  });
+  assert.deepStrictEqual(Array.from(m.native.files), [['data/profiles/p2/srs.json', 'v1'], ['data/z.json', 'z']]);
+  m.native.opHook = null;
+  await m.save(() => {});
+  assert.deepStrictEqual(
+    Object.fromEntries(m.native.files),
+    { 'data/z.json': 'z', 'data/profiles/.trash/p2-1/srs.json': 'v1', 'data/profiles/.trash/p2-1/note.json': 'n', 'data/profiles/p2/srs.json': 'v2' },
+  );
+});
+
+test('local-api：整批失败的错误码语义不变——E_NO_SPACE、E_PATH 整批留着重试；旧版原生不认识 partial 时也不丢', async () => {
+  for (const [code, retryable] of [['E_NO_SPACE', true], ['E_PATH', false]]) {
+    const m = await vfsRuntime();
+    m.native.commitHook = () => {
+      throw coded(code, '整批未执行');
+    };
+    await m.save(() => {
+      m.write('data/a.json', 'a');
+      m.write('data/b.json', 'b');
+    });
+    const st = m.api.status();
+    assert.deepStrictEqual([st.lastCommitError.code, st.lastCommitError.retryable, st.lastCommitError.ops], [code, retryable, 2]);
+    assert.strictEqual(st.state, 'degraded');
+    assert.strictEqual(m.native.files.size, 0);
+    m.native.commitHook = null;
+    await m.save(() => {});
+    assert.deepStrictEqual(Array.from(m.native.files.keys()), ['data/a.json', 'data/b.json']);
+    assert.strictEqual(m.api.status().state, 'ready');
+  }
+  const old = await vfsRuntime();
+  old.native.legacy = true;
+  old.native.opHook = cannotWrite('data/bad.json');
+  await old.save(() => {
+    old.write('data/bad.json', 'bad');
+    old.write('data/c.json', 'c');
+  });
+  assert.strictEqual(old.api.status().lastCommitError.ops, 2, '旧版原生报整批失败：整批留着');
+  old.native.opHook = null;
+  await old.save(() => {});
+  assertNativeMatchesVfs({ vfs: () => old.vfs, native: old.native });
+});
+
+test('local-api：原生回复的 failed 看不懂时按整批失败处理，不能当成已落盘', async () => {
+  for (const failed of ['x', [{ index: 5, code: 'E_IO', message: '' }], [{ code: 'E_IO' }], [null], { 0: {} }]) {
+    const m = await vfsRuntime();
+    const commit = m.native.handlers['fs.commit'];
+    m.native.handlers['fs.commit'] = async (args) => ({ batchId: args.batchId, bytes: 0, failed });
+    await m.save(() => {
+      m.write('data/a.json', 'a');
+      m.write('data/b.json', 'b');
+    });
+    assert.strictEqual(m.api.status().state, 'degraded', JSON.stringify(failed));
+    assert.strictEqual(m.api.status().lastCommitError.ops, 2);
+    m.native.handlers['fs.commit'] = commit;
+    await m.save(() => {});
+    assertNativeMatchesVfs({ vfs: () => m.vfs, native: m.native });
+  }
+});
+
+test('local-api：页面卸载前的落盘也不被坏操作挡住', async () => {
+  const m = await vfsRuntime();
+  m.native.commitHook = () => {
+    throw coded('E_IO', '暂时写不进');
+  };
+  await m.save(() => {
+    m.write('data/bad.json', 'bad');
+    m.write('data/a.json', 'a');
+  });
+  m.native.commitHook = null;
+  m.native.opHook = cannotWrite('data/bad.json');
+  assert.strictEqual(m.api.flushOnUnload().ops.length, 2);
+  await waitFor(() => m.native.files.get('data/a.json') === 'a', 1000, '无关文件落盘');
+});
+
 test('local-api：快照恢复后原生拒绝旧页面的 commit——预期情况：响应照常、不重试、不 degraded、之后不再提交', async () => {
   const m = miniRuntime({ retryBaseMs: 10 });
   await m.api.init();
@@ -1194,6 +1382,24 @@ test('boot：commit 失败时响应仍然成功、重试队列非空、state ===
   assert.strictEqual(JSON.parse(rt.native.files.get('data/profiles/default/ui.json'))['dct-best'], 88);
   assertNativeMatchesVfs(rt);
   assert.ok(rt.native.logs.some((l) => l.level === 'warn' && /落盘失败/.test(l.msg)), '失败写进原生日志');
+});
+
+test('boot：一个文件一直写不成时，其他学习数据照常落盘，横幅保持；写成后横幅消失', async () => {
+  const rt = await startApp({ localApiOptions: { retryBaseMs: 60000 } });
+  rt.native.opHook = cannotWrite('data/profiles/default/ui.json');
+  assert.strictEqual((await rt.post('/api/ui-state', { 'dct-best': 5 })).status, 200);
+  assert.strictEqual(rt.app.state, 'degraded');
+  const created = await rt.post('/api/profile/create', { name: '小明', emoji: '🙂' });
+  assert.strictEqual(created.status, 200);
+  const meta = JSON.parse(rt.native.files.get('data/profiles/profiles.json'));
+  assert.ok(meta.profiles.some((p) => p.name === '小明'), '坏操作排在前面，新档案仍然落盘');
+  assert.strictEqual(rt.app.state, 'degraded');
+  assert.ok(rt.win.document.getElementById('nce-app-commit-banner'), '横幅保持');
+  rt.native.opHook = null;
+  await rt.post('/api/ui-state', { 'dct-best': 6 });
+  assert.strictEqual(rt.app.state, 'ready');
+  assert.strictEqual(rt.win.document.getElementById('nce-app-commit-banner'), null);
+  assertNativeMatchesVfs(rt);
 });
 
 test('boot：commit 超过等待上限时先响应（degraded），提交完成后回到 ready', async () => {

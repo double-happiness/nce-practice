@@ -439,6 +439,7 @@ sequenceDiagram
    - 批次进入重试队列，按 1、2、4…最多 30 s 退避重试。
    - 页面顶部提示「学习记录暂时没存到手机存储，正在重试，请先别强制退出 App」。
    - App 信息页显示错误原因。
+   - **一条写不成不影响其他文件**：原生跳过失败的操作和依赖它的后续操作，其余照常落盘，再把没执行的几条回报给 JS（§8.4「部分提交」）。JS 只把这几条放回队列重试，提示保持到它们写成为止。
 4. **原子性**：单个文件是原子的，和 `store.js:27-33` 一致。一次请求写多个文件时（例如对话判分要写 dialogues、activity、client-ids），在同一批次里依次替换；如果恰好在批次中间崩溃，可能只落了一部分。这和 Node 服务现状一样（也是逐个文件写），不做多文件事务。
 5. **强杀窗口**：响应返回前数据已经落盘，所以用户「已经看到结果」的操作不会丢。只有在原生正在写入时被杀，才可能丢最后一批，窗口是毫秒级。
 6. **整页刷新的顺序保证**：切换档案（`public/profile.js:42-45`）和导入备份（`feat-backup.js:137`）之后会整页刷新。新页面读 overlay 也走同一个串行队列，排在之前所有写之后；再加上「先落盘再响应」，刷新前的写一定已经落盘。
@@ -805,7 +806,7 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 | `log` | `{ level, msg, ctx? }` | 不等回复 | — | T0 |
 | `logs.export` | — | `{ shared }`（弹分享面板） | `E_IO` | T0 |
 | `selftest.report` | `{ phase, result }` | `{ path }` | `E_IO` | T0 |
-| `fs.commit` | `{ batchId, ops }` | `{ batchId, bytes }` | `E_BAD_ARGS`、`E_PATH`、`E_IO`、`E_NO_SPACE` | T6 |
+| `fs.commit` | `{ batchId, ops, partial? }` | `{ batchId, bytes, failed?: [{ index, code, message }] }`（`failed` 只在 `partial: true` 且有操作没执行时出现，见下面「部分提交」） | `E_BAD_ARGS`、`E_PATH`、`E_IO`、`E_NO_SPACE` | T6 |
 | `fs.snapshot` | `{ reason: 'pre-import' 或 'manual' }` | `{ id, path }` | `E_IO` | T6 |
 | `fs.snapshots.list` | — | `{ items: [{ id, kind, createdAt, bytes }] }` | — | T6 |
 | `fs.snapshots.restore` | `{ id }` | `{ restored: true }`，随后原生 reload WebView | `E_NOT_FOUND`、`E_IO` | T6 |
@@ -818,6 +819,13 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 | （接口桩的 op） | — | — | `E_TODO`：接口桩，对应任务还没实现，消息形如 `E_TODO: TODO(T6)：fs.commit 尚未实现`；只给接口桩用 | T0 |
 | （路由层，任意 op） | — | — | `E_TIMEOUT`：op 超过看门狗时长还没回复，路由代为回复，之后迟到的回复被忽略。默认 30 s；模块用 `replyTimeout(for:)` 按 op 覆盖：`fs.*` 120 s、`fs.snapshots.restore` 300 s，`log`、`logs.export`、`speech.start`、`speech.availability` 不设超时。另外，模块没调 `reply` 就被释放时，路由回 `E_IO: 内部错误，操作未返回` | T0 |
 | `fs.commit` | — | — | `E_RESTORED`：快照刚恢复、页面重新加载之前，原生拒绝旧页面的写入；local-api 收到后停止提交，不重试、不进 degraded（旧版原生回 `E_IO` + 消息前缀「快照刚恢复」，local-api 仍兼容） | T6 |
+
+**部分提交（`fs.commit` 的 `partial: true`）**：
+- 某条操作执行失败时，原生跳过它，继续执行其余操作。涉及路径和没执行的操作相同、或互为上下级目录的后续操作也不执行，保证同一路径的写入和改名不乱序。
+- 没执行的操作按批次里的下标列在 `failed` 里，`code` 是失败原因（依赖项取它所依赖那条的 `code`）。local-api 把它们按原顺序放回队列，和新改动合并后重试。
+- 仍然整批报错的情况：有路径不合法（`E_PATH`，整批未执行）、快照刚恢复（`E_RESTORED`）、一条都没执行成（`code` 取第一条的，单条批次遇到 `E_NO_SPACE` 就是这种）。
+- 新旧混用：请求不带 `partial`（旧页面）时，原生停在失败的那条、整批报错，和原来一样；旧版原生忽略 `partial`，遇错同样整批报错，local-api 整批放回。`failed` 格式看不懂时，local-api 按整批没落盘处理。
+- 为什么不由 JS 拆开逐条重发：整批报错时 JS 不知道哪些已经执行，只能从头重放。已执行的目录改名如果源目录后来又有了新写入，重放会用新目录替换掉已搬走的旧目录。
 
 **原生调 JS（事件）**：`webView.callAsyncJavaScript("window.__NCE_APP__.bridge._emit(channel, payload)", arguments:…, in: .page)`（官方 API，iOS 14+）。参数走 arguments 传递，不拼接字符串。
 

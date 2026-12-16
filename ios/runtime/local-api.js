@@ -19,6 +19,8 @@
 //   失败或超时：响应照常返回（内存里已经是新值），批次退回 VFS 的待落盘队列，按 1、2、4…最多 30 s 退避重试，
 //   状态变为 degraded；重试成功（或超时的那次提交最终成功）后回到 ready。所有错误码一视同仁地重试，
 //   原生明确拒收的错误码（E_BAD_ARGS、E_PATH 等，正常情况下 VFS 已先拦下）记 error 级日志，方便排查。
+//   批次里只有几条写不成时（fs.commit 带 partial: true，§8.4）：原生跳过它们和依赖它们的后续操作，其余照常落盘，
+//   用 failed 回报没执行的下标；这里只把这几条退回队列重试，一条写不成的操作不会挡住后面的学习记录。
 //   只读请求（GET/HEAD）不排在别人的落盘后面：只有这次请求自己产生了写入才等待。
 // 页面卸载（切档案、导入备份后整页刷新）时还有没落盘的批次：flushOnUnload() 把它直接交给原生、不等回复，
 //   原生串行队列保证下一次启动读 overlay 排在这次写之后（§5.3-6）。
@@ -190,7 +192,36 @@
       changed();
     }
 
-    // 失败的批次放回 VFS 的待落盘队列（内存保留新值），之后的提交或定时重试会把它和新改动合并后一起提交
+    // fs.commit 的参数。partial：有的操作写不成时跳过它、其余照常落盘；旧版原生不认识这个参数，遇错即停、整批报错
+    function commitArgs(batch) {
+      return { batchId: batch.batchId, ops: batch.ops, partial: true };
+    }
+
+    // 原生回复成功时，从 failed 里取出没执行的操作：全部落盘返回 null，否则返回 { batch（只含没执行的，顺序不变）, error }。
+    // failed 看不懂时当作整批都没落盘：重复写一遍没有害处，漏掉会丢数据
+    function undoneOps(batch, reply) {
+      var failed = reply && reply.failed;
+      if (failed == null) return null;
+      if (Array.isArray(failed) && !failed.length) return null;
+      var byIndex = {};
+      var valid =
+        Array.isArray(failed) &&
+        failed.every(function (f) {
+          if (!f || typeof f.index !== 'number' || !batch.ops[f.index]) return false;
+          byIndex[f.index] = true;
+          return true;
+        });
+      var error = new Error(valid ? String(failed[0].message || '原生没有说明原因') : '原生回复的 failed 格式不对：' + JSON.stringify(failed));
+      error.code = (valid && failed[0].code) || 'E_NATIVE';
+      var ops = valid
+        ? batch.ops.filter(function (op, index) {
+            return byIndex[index];
+          })
+        : batch.ops;
+      return { batch: { batchId: batch.batchId, ops: ops }, error: error };
+    }
+
+    // 没落盘的操作（整批，或 partial 时的几条）放回 VFS 的待落盘队列（内存保留新值），之后的提交或定时重试会把它和新改动合并后一起提交
     function onFailure(batch, err) {
       if (isRestoreRejection(err)) {
         // 快照刚恢复、页面即将重新加载：预期内的拒绝，不重试、不 degraded
@@ -234,11 +265,13 @@
       changed();
       return Promise.resolve()
         .then(function () {
-          return cfg.bridge.call('fs.commit', batch, { timeoutMs: cfg.commitTimeoutMs });
+          return cfg.bridge.call('fs.commit', commitArgs(batch), { timeoutMs: cfg.commitTimeoutMs });
         })
         .then(
           function (reply) {
             inFlight--;
+            var undone = undoneOps(batch, reply);
+            if (undone) return onFailure(undone.batch, undone.error); // 保持 failing 和退避，直到它们也写成
             committed++;
             failing = false;
             clearRetry(); // 退回的批次已并进这次提交
@@ -302,9 +335,13 @@
       if (suspended) return null; // 快照恢复后的旧页面：原生会拒绝，也不该覆盖恢复的数据
       clearRetry();
       try {
-        Promise.resolve(cfg.bridge.call('fs.commit', batch, { timeoutMs: 0 })).then(noop, function (e) {
+        var failed = function (e) {
           cfg.log('error', '页面卸载前的落盘失败（' + ((e && e.code) || 'E_NATIVE') + '：' + errorText(e) + '）');
-        });
+        };
+        Promise.resolve(cfg.bridge.call('fs.commit', commitArgs(batch), { timeoutMs: 0 })).then(function (reply) {
+          var undone = undoneOps(batch, reply);
+          if (undone) failed(undone.error);
+        }, failed);
       } catch (e) {
         cfg.log('error', '页面卸载前的落盘没能发出：' + errorText(e));
       }

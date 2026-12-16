@@ -230,6 +230,28 @@ final class StorageTests: XCTestCase {
         ],
       ])
 
+    // partial：写不成的那条用 failed 回报，其余照常落盘；没声明 partial 时整批报错（旧页面看不懂 failed）
+    let blocked = sandbox.overlay.appendingPathComponent("data/blocked.json", isDirectory: true)
+    try FileManager.default.createDirectory(at: blocked, withIntermediateDirectories: true)
+    let blocker = blocked.appendingPathComponent(".tmp.keep")
+    try Data().write(to: blocker)
+    let mixed: [[String: String]] = [
+      ["op": "write", "path": "data/blocked.json", "text": "x"],
+      ["op": "write", "path": "data/profiles/.trash/d-1/b.json", "text": ""],
+    ]
+    guard
+      case .success(let partialValue) = call(
+        "fs.commit", ["batchId": "b3", "ops": mixed, "partial": true]),
+      let partialReply = partialValue as? [String: Any],
+      let failed = partialReply["failed"] as? [[String: Any]]
+    else { return XCTFail("partial 的 fs.commit 应成功并带 failed") }
+    XCTAssertEqual(failed.map { $0["index"] as? Int }, [0])
+    XCTAssertEqual(failed.first?["code"] as? String, BridgeErrorCode.io)
+    XCTAssertNotNil(failed.first?["message"] as? String)
+    XCTAssertEqual(code(call("fs.commit", ["batchId": "b4", "ops": mixed])), BridgeErrorCode.io)
+    XCTAssertNil(reply["failed"], "全部落盘时没有 failed")
+    try FileManager.default.removeItem(at: blocked)
+
     guard case .success(let statsValue) = call("fs.stats", [:]),
       let stats = statsValue as? [String: Any]
     else { return XCTFail("fs.stats 应成功") }

@@ -5,7 +5,8 @@ import UIKit
 final class StorageBridge: BridgeModule {
   let namespaces = ["fs"]
   let ops: Set<String> = [
-    "fs.commit",  // { batchId, ops } → { batchId, bytes }；E_BAD_ARGS / E_PATH / E_IO / E_NO_SPACE / E_RESTORED
+    // { batchId, ops, partial? } → { batchId, bytes, failed? }；E_BAD_ARGS / E_PATH / E_IO / E_NO_SPACE / E_RESTORED
+    "fs.commit",
     "fs.snapshot",  // { reason: 'pre-import' | 'manual' } → { id, path }；E_IO
     "fs.snapshots.list",  // → { items: [{ id, kind, createdAt, bytes }] }
     "fs.snapshots.restore",  // { id } → { restored: true }，随后 host.reloadWebView()；E_NOT_FOUND / E_IO
@@ -58,6 +59,8 @@ final class StorageBridge: BridgeModule {
   private func commit(_ args: [String: Any], reply: @escaping (BridgeResult) -> Void) {
     let batchId: String
     let operations: [OverlayStore.Operation]
+    // 只有页面声明能处理 failed 时才部分提交：旧页面会把带 failed 的成功回复当成全部落盘，丢掉没写成的
+    let partial = args["partial"] as? Bool ?? false
     do {
       (batchId, operations) = try Self.parseCommit(args)
     } catch let error as BridgeError {
@@ -77,7 +80,7 @@ final class StorageBridge: BridgeModule {
       backgroundTask = .invalid
     }
     let started = Date()
-    store.commit(batchId: batchId, operations: operations) { result in
+    store.commit(batchId: batchId, operations: operations, partial: partial) { result in
       // OverlayStore.shared 在主队列回调，和过期回调同线程
       if backgroundTask != .invalid {
         application.endBackgroundTask(backgroundTask)
@@ -92,7 +95,16 @@ final class StorageBridge: BridgeModule {
             "skippedRenames": outcome.skippedRenames,
             "ms": Int(Date().timeIntervalSince(started) * 1000),
           ])
-        reply(.success(["batchId": batchId, "bytes": outcome.bytes]))
+        var value: [String: Any] = ["batchId": batchId, "bytes": outcome.bytes]
+        if let first = outcome.failures.first {
+          AppLog.shared.warn(
+            Self.logCategory,
+            "fs.commit \(batchId) 有 \(outcome.failures.count)/\(operations.count) 条没写成：\(first.error)")
+          value["failed"] = outcome.failures.map {
+            ["index": $0.index, "code": $0.error.code, "message": $0.error.message] as [String: Any]
+          }
+        }
+        reply(.success(value))
       case .failure(let error):
         reply(.failure(Self.bridgeError(error)))
       }

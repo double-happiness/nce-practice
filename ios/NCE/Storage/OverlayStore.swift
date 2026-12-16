@@ -13,6 +13,14 @@ final class OverlayStore {
   enum Operation: Equatable {
     case write(path: String, text: String)
     case rename(from: String, to: String)
+
+    /// 涉及的全部路径
+    var paths: [String] {
+      switch self {
+      case .write(let path, _): return [path]
+      case .rename(let from, let to): return [from, to]
+      }
+    }
   }
 
   struct CommitResult {
@@ -21,6 +29,15 @@ final class OverlayStore {
     let bytes: Int
     /// 源已不存在、按「已执行」跳过的 rename 数（批次重放时出现）
     let skippedRenames: Int
+    /// 没有执行的操作（只在 partial 时可能非空），按批次里的顺序
+    let failures: [OperationFailure]
+  }
+
+  /// partial 批次里没有执行的一条：自己失败，或依赖前面没执行的操作
+  struct OperationFailure {
+    /// 在批次里的下标
+    let index: Int
+    let error: StorageError
   }
 
   /// GET /__native/fs/pack 的内容
@@ -100,13 +117,17 @@ final class OverlayStore {
   // MARK: - 对外接口（到达即入队）
 
   /// 按顺序执行一个批次。先校验全部路径，有一条非法就整批拒绝（E_PATH），不落任何一条；
-  /// 执行中途失败时，前面已执行的操作保留（单文件原子，不做多文件事务，§5.3-4）。
+  /// 执行中途失败时，前面已执行的操作保留（单文件原子，不做多文件事务，§5.3-4）：
+  /// - partial 为 false：停在失败的那条，整批报错。
+  /// - partial 为 true：跳过失败的那条和依赖它的后续操作，其余照常执行，没执行的列在 failures 里；
+  ///   一条都没执行成时仍按整批失败报错（错误码取第一条的）。
   func commit(
-    batchId: String, operations: [Operation],
+    batchId: String, operations: [Operation], partial: Bool = false,
     completion: @escaping (Result<CommitResult, StorageError>) -> Void
   ) {
     perform(
-      "提交批次 \(batchId)", { try self.commitOnQueue(batchId: batchId, operations: operations) },
+      "提交批次 \(batchId)",
+      { try self.commitOnQueue(batchId: batchId, operations: operations, partial: partial) },
       completion: completion)
   }
 
@@ -162,7 +183,9 @@ final class OverlayStore {
 
   // MARK: - 队列内实现（只能在 queue 上调用）
 
-  func commitOnQueue(batchId: String, operations: [Operation]) throws -> CommitResult {
+  func commitOnQueue(batchId: String, operations: [Operation], partial: Bool = false) throws
+    -> CommitResult
+  {
     dispatchPrecondition(condition: .onQueue(queue))
     if awaitingReload {
       // 专用错误码：local-api 按码识别，不再依赖消息前缀
@@ -191,7 +214,22 @@ final class OverlayStore {
 
     var bytes = 0
     var skippedRenames = 0
+    var failures: [OperationFailure] = []
     for (index, operation) in operations.enumerated() {
+      // 依赖前面没执行的操作：现在执行会乱序（例如先搬走目录，没写成的文件就进不去了），留到它写成之后
+      if let blocker = failures.first(where: {
+        Self.isDependent(operation, on: operations[$0.index])
+      }) {
+        failures.append(
+          OperationFailure(
+            index: index,
+            error: StorageError(
+              code: blocker.error.code,
+              message:
+                "批次 \(batchId) 第 \(index + 1)/\(operations.count) 条（\(Self.describe(operation))）依赖第 \(blocker.index + 1) 条，未执行"
+            )))
+        continue
+      }
       do {
         switch operation {
         case .write(let path, let text):
@@ -203,15 +241,28 @@ final class OverlayStore {
           if try !applyRename(from: from, to: to) { skippedRenames += 1 }
         }
       } catch {
-        let storageError = StorageError.wrap(error, "执行失败")
-        throw StorageError(
-          code: storageError.code,
+        let cause = StorageError.wrap(error, "执行失败")
+        let failure = StorageError(
+          code: cause.code,
           message:
-            "批次 \(batchId) 第 \(index + 1)/\(operations.count) 条（\(Self.describe(operation))）失败：\(storageError.message)"
+            "批次 \(batchId) 第 \(index + 1)/\(operations.count) 条（\(Self.describe(operation))）失败：\(cause.message)"
         )
+        guard partial else { throw failure }
+        failures.append(OperationFailure(index: index, error: failure))
       }
     }
-    return CommitResult(batchId: batchId, bytes: bytes, skippedRenames: skippedRenames)
+    if let first = failures.first, failures.count == operations.count { throw first.error }
+    return CommitResult(
+      batchId: batchId, bytes: bytes, skippedRenames: skippedRenames, failures: failures)
+  }
+
+  /// 两个操作涉及的路径有相同的、或一个在另一个的目录里，就不能调换先后
+  static func isDependent(_ operation: Operation, on earlier: Operation) -> Bool {
+    operation.paths.contains { path in
+      earlier.paths.contains { other in
+        path == other || path.hasPrefix(other + "/") || other.hasPrefix(path + "/")
+      }
+    }
   }
 
   /// 返回 false 表示源已不存在、按「已执行」跳过

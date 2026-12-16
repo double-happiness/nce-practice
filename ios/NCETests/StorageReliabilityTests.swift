@@ -303,7 +303,113 @@ final class StorageReliabilityTests: XCTestCase {
     XCTAssertEqual(try leftovers(overlay), [])
   }
 
+  // MARK: - 批次里有一条写不成
+
+  /// 写入目标是个非空目录：rename 替换不了，这一条永远写不成
+  private func makeUnwritable(_ path: String) throws {
+    let url = sandbox.overlay.appendingPathComponent(path, isDirectory: true)
+    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    try Data("k".utf8).write(to: url.appendingPathComponent("keep"))
+  }
+
+  private func partialCommit(_ store: OverlayStore, _ operations: [OverlayStore.Operation])
+    -> Result<OverlayStore.CommitResult, StorageError>
+  {
+    waitFor("commit partial") {
+      store.commit(batchId: "p", operations: operations, partial: true, completion: $0)
+    }
+  }
+
+  func testPartialCommitSkipsTheFailingOperationAndWritesTheRest() throws {
+    let store = sandbox.makeStore()
+    try makeUnwritable("data/bad.json")
+    let operations: [OverlayStore.Operation] = [
+      .write(path: "data/a.json", text: "a"), .write(path: "data/bad.json", text: "bad"),
+      .write(path: "data/b.json", text: "bb"), .write(path: "data/bad.json2", text: "前缀相同但无关"),
+    ]
+    let result = try partialCommit(store, operations).get()
+    XCTAssertEqual(result.failures.map(\.index), [1])
+    XCTAssertEqual(result.failures.first?.error.code, StorageErrorCode.io)
+    XCTAssertTrue(result.failures.first?.error.message.contains("data/bad.json") ?? false)
+    XCTAssertEqual(result.bytes, 3 + "前缀相同但无关".utf8.count)
+    let tree = try dataTree(sandbox.overlay)
+    XCTAssertEqual(tree["data/b.json"], Data("bb".utf8))
+    XCTAssertEqual(tree["data/bad.json/keep"], Data("k".utf8), "失败的那条不留临时文件、不动原有内容")
+    XCTAssertEqual(tree.count, 4)
+
+    // 没有声明 partial（旧页面）：行为不变，停在失败的那条，整批报错
+    assertFailure(
+      commit(
+        store,
+        [.write(path: "data/bad.json", text: "bad"), .write(path: "data/b.json", text: "新")]),
+      code: StorageErrorCode.io)
+    XCTAssertEqual(try dataTree(sandbox.overlay)["data/b.json"], Data("bb".utf8))
+  }
+
+  func testPartialCommitDefersOperationsThatDependOnTheFailedOne() throws {
+    let store = sandbox.makeStore()
+    _ = try commit(store, [.write(path: "data/profiles/p2/old.json", text: "old")]).get()
+    try makeUnwritable("data/profiles/p2/srs.json")
+    let batch: [OverlayStore.Operation] = [
+      .write(path: "data/profiles/p2/srs.json", text: "srs"),  // 0 失败
+      .rename(from: "data/profiles/p2", to: "data/profiles/.trash/p2-1"),  // 1 要等 0
+      .write(path: "data/profiles/p2/new.json", text: "new"),  // 2 要等 1，否则会被一起搬走
+      .write(path: "data/profiles/.trash/p2-1/note.json", text: "n"),  // 3 要等 1
+      .write(path: "data/profiles/p3/srs.json", text: "p3"),  // 4 无关
+      .rename(from: "data/profiles/p3", to: "data/profiles/p4"),  // 5 只依赖 4
+    ]
+    let result = try partialCommit(store, batch).get()
+    XCTAssertEqual(result.failures.map(\.index), [0, 1, 2, 3])
+    XCTAssertEqual(Set(result.failures.map(\.error.code)), [StorageErrorCode.io])
+    XCTAssertEqual(
+      Set(try dataTree(sandbox.overlay).keys),
+      [
+        "data/profiles/p2/old.json", "data/profiles/p2/srs.json/keep", "data/profiles/p4/srs.json",
+      ])
+
+    // 障碍消除后按原来的顺序重发没执行的几条，结果和一次成功的一样
+    try FileManager.default.removeItem(
+      at: sandbox.overlay.appendingPathComponent("data/profiles/p2/srs.json"))
+    XCTAssertEqual(
+      try partialCommit(store, result.failures.map { batch[$0.index] }).get().failures.count, 0)
+    XCTAssertEqual(
+      try dataTree(sandbox.overlay),
+      [
+        "data/profiles/.trash/p2-1/old.json": Data("old".utf8),
+        "data/profiles/.trash/p2-1/srs.json": Data("srs".utf8),
+        "data/profiles/.trash/p2-1/note.json": Data("n".utf8),
+        "data/profiles/p2/new.json": Data("new".utf8),
+        "data/profiles/p4/srs.json": Data("p3".utf8),
+      ])
+  }
+
+  /// 整批失败的几种情况，partial 时语义也不变
+  func testPartialCommitKeepsWholeBatchErrors() throws {
+    let store = sandbox.makeStore()
+    try makeUnwritable("data/bad.json")
+    // 一条都没写成：整批报错，错误码取第一条的
+    assertFailure(
+      partialCommit(store, [.write(path: "data/bad.json", text: "x")]), code: StorageErrorCode.io)
+    // 路径不合法：整批未执行
+    assertFailure(
+      partialCommit(
+        store, [.write(path: "data/ok.json", text: "1"), .write(path: "../evil.json", text: "x")]),
+      code: StorageErrorCode.path)
+    XCTAssertNil(try dataTree(sandbox.overlay)["data/ok.json"])
+    // 空批次不算失败
+    XCTAssertEqual(try partialCommit(store, []).get().failures.count, 0)
+    // 快照刚恢复：整批拒绝
+    waitForQueue(store) { store.blockCommitsUntilReloadOnQueue() }
+    assertFailure(
+      partialCommit(store, [.write(path: "data/ok.json", text: "1")]),
+      code: StorageErrorCode.restored)
+  }
+
   // MARK: - 工具
+
+  private func waitForQueue(_ store: OverlayStore, _ work: @escaping () -> Void) {
+    XCTAssertNoThrow(try waitFor("queue") { store.perform("queue", work, completion: $0) }.get())
+  }
 
   private struct RestoreFixture {
     let store: OverlayStore
