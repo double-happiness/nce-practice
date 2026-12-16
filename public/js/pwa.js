@@ -193,6 +193,10 @@
     activeJob: null, // 同一时间只跑一个下载任务，避免超过并发上限
     card: null, // 当前挂载的卡片元素
     checking: null, // 正在进行的「已下载」统计（Promise），避免重复统计
+    persist: null, // 持久化存储：null 未申请 | 'granted' | 'denied' | 'unsupported'
+    persistRequested: false, // 本次打开页面后是否已申请过
+    storage: { usage: null, quota: null, error: '' },
+    clearing: false,
   };
 
   var OFF_STYLE =
@@ -213,6 +217,12 @@
     '.pwa-off-acts{display:flex;gap:6px;flex:none}' +
     '.pwa-off-acts .pln-btn{white-space:nowrap}' +
     '.pwa-off-cancel{background:#6b7280}.pwa-off-cancel:hover{background:#4b5563}' +
+    '.pwa-off-sec{margin-top:16px;padding-top:12px;border-top:1px dashed #e5e7eb}' +
+    '.pwa-off-sec h4{margin:0 0 8px;font-size:14px;color:#374151}' +
+    '.pwa-off-line{font-size:13px;color:#4b5563;margin-top:6px;line-height:1.6}' +
+    '.pwa-off-line.ok{color:#059669}.pwa-off-line.warn{color:#d97706}.pwa-off-line.err{color:#dc2626}' +
+    '.pwa-off-line:empty{display:none}' +
+    '.pwa-off-danger{background:#dc2626;margin-top:10px}.pwa-off-danger:hover{background:#b91c1c}' +
     '@media (max-width:520px){.pwa-off-row{flex-wrap:wrap}.pwa-off-acts{width:100%;justify-content:flex-end}}';
 
   var OFF_CARD_HTML =
@@ -221,7 +231,11 @@
     '之后断网，甚至本机服务没开（只要浏览器还能打开本站的离线页面），也能打开已下载的课、播放原声。' +
     '内容只存在当前浏览器里：换浏览器、清除站点数据后需要重新下载。</div>' +
     '<div class="pwa-off-net" id="pwa-off-net"></div>' +
-    '<div class="pwa-off-rows" id="pwa-off-rows"></div>';
+    '<div class="pwa-off-rows" id="pwa-off-rows"></div>' +
+    '<div class="pwa-off-sec" id="pwa-off-storage"><h4>💾 存储空间</h4>' +
+    '<div class="pwa-off-line" id="pwa-off-usage">正在查询存储用量…</div>' +
+    '<div class="pwa-off-line" id="pwa-off-persist"></div>' +
+    '<button type="button" class="pln-btn small pwa-off-danger" data-act="clear">🗑 清除已下载音频</button></div>';
 
   function injectOfflineStyle() {
     if (document.getElementById('pwa-off-style')) return;
@@ -601,6 +615,7 @@
       .then(function () {
         off.checking = null;
         renderAll();
+        return refreshStorage();
       });
     return off.checking;
   }
@@ -619,6 +634,7 @@
       renderAll();
       return;
     }
+    requestPersistOnce(); // 在点击回调里同步发起（Firefox 会弹询问框，需要用户手势）
     var job = {
       row: row,
       controller: newController(),
@@ -715,7 +731,161 @@
       offToast(row.title + ' 已全部下载，断网也能用', 'ok');
     }
     renderAll();
-    checkRow(row);
+    checkRow(row).then(refreshStorage);
+  }
+
+  // ---- 存储用量、持久化、清除已下载音频 ----
+  function formatBytes(bytes) {
+    if (typeof bytes !== 'number' || !(bytes >= 0)) return '未知';
+    var mb = bytes / 1048576;
+    if (mb >= 1024) return (mb / 1024).toFixed(1) + 'GB';
+    return (mb >= 100 ? Math.round(mb) : mb.toFixed(1)) + 'MB';
+  }
+
+  function refreshStorage() {
+    var st = navigator.storage;
+    var tasks = [];
+    if (st && typeof st.estimate === 'function') {
+      tasks.push(
+        st.estimate().then(
+          function (est) {
+            off.storage = { usage: est.usage, quota: est.quota, error: '' };
+          },
+          function (err) {
+            off.storage = { usage: null, quota: null, error: '查询存储用量失败：' + err.message };
+          }
+        )
+      );
+    } else {
+      off.storage = { usage: null, quota: null, error: '当前浏览器不支持查询存储用量' };
+    }
+    if (st && typeof st.persisted === 'function' && off.persist !== 'granted') {
+      tasks.push(
+        st.persisted().then(
+          function (persisted) { if (persisted) off.persist = 'granted'; },
+          function (err) { console.warn('[pwa] 查询持久化状态失败', err); }
+        )
+      );
+    }
+    return Promise.all(tasks).then(renderStorage);
+  }
+
+  // 第一次下载前申请持久化存储，避免磁盘紧张时被浏览器回收；每次打开页面最多申请一次
+  function requestPersistOnce() {
+    if (off.persistRequested || off.persist === 'granted') return;
+    off.persistRequested = true;
+    var st = navigator.storage;
+    if (!st || typeof st.persist !== 'function') {
+      off.persist = 'unsupported';
+      renderStorage();
+      return;
+    }
+    st.persist().then(
+      function (granted) {
+        off.persist = granted ? 'granted' : 'denied';
+        renderStorage();
+      },
+      function (err) {
+        console.warn('[pwa] 申请持久化存储失败', err);
+        off.persist = 'denied';
+        renderStorage();
+      }
+    );
+  }
+
+  function isDownloadedAudioUrl(url) {
+    try {
+      var u = new URL(url, location.href);
+      return u.origin === location.origin && (u.pathname.indexOf('/audio/nce/') === 0 || u.pathname.indexOf('/audio/pronunc/') === 0);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // 逐个缓存删除原声 / 真人发音条目（不按缓存名整删，以免误删页面壳和课程数据）
+  function clearDownloadedAudio() {
+    return caches.keys().then(function (names) {
+      var removed = 0;
+      return Promise.all(
+        names.map(function (name) {
+          return caches.open(name).then(function (cache) {
+            return cache.keys().then(function (requests) {
+              return Promise.all(
+                requests
+                  .filter(function (req) { return isDownloadedAudioUrl(req.url); })
+                  .map(function (req) {
+                    return cache.delete(req).then(function (ok) { if (ok) removed++; });
+                  })
+              );
+            });
+          });
+        })
+      ).then(function () { return removed; });
+    });
+  }
+
+  function onClearClick() {
+    if (off.activeJob) {
+      offToast('请先取消或等当前下载完成', 'warn');
+      return;
+    }
+    if (!('caches' in window)) {
+      offToast('当前浏览器不支持离线缓存', 'warn');
+      return;
+    }
+    var ok = window.confirm(
+      '确定清除已下载的音频吗？\n\n' +
+        '会从本浏览器删除已缓存的原声 MP3 和真人单词发音，之后断网时无法播放，需要联网重新下载。\n' +
+        '课程文字数据和学习记录不受影响。'
+    );
+    if (!ok) return;
+    off.clearing = true;
+    renderStorage();
+    clearDownloadedAudio()
+      .then(
+        function (removed) {
+          offToast('已清除 ' + removed + ' 个已下载的音频文件', 'ok');
+        },
+        function (err) {
+          console.error('[pwa] 清除已下载音频失败', err);
+          offToast('清除失败：' + err.message, 'bad');
+        }
+      )
+      .then(function () {
+        off.clearing = false;
+        Object.keys(off.rows).forEach(function (k) { off.rows[k].result = null; });
+        return refreshOfflineStatus();
+      });
+  }
+
+  function renderStorage() {
+    var box = off.card && off.card.querySelector('#pwa-off-storage');
+    if (!box) return;
+    var usageEl = box.querySelector('#pwa-off-usage');
+    var persistEl = box.querySelector('#pwa-off-persist');
+    var clearBtn = box.querySelector('[data-act="clear"]');
+    var s = off.storage;
+    if (s.error) {
+      usageEl.textContent = s.error;
+    } else if (s.usage != null) {
+      usageEl.textContent = '本站已用 ' + formatBytes(s.usage) + ' / 浏览器给本站的配额 ' + formatBytes(s.quota) + '（含页面、课程数据和已下载音频）';
+    }
+    var p = { text: '首次下载时会向浏览器申请「持久保存」，避免磁盘空间紧张时被自动清除。', cls: '' };
+    if (off.persist === 'granted') {
+      p = { text: '✓ 已获准持久保存：浏览器不会因空间紧张自动清除已下载的内容。', cls: 'ok' };
+    } else if (off.persist === 'denied') {
+      p = {
+        text: '⚠ 浏览器没有批准持久保存：磁盘空间紧张时可能回收已下载的内容，届时需要联网重新下载。把本站安装为应用（PWA）后再下载，通常更容易获准。',
+        cls: 'warn',
+      };
+    } else if (off.persist === 'unsupported') {
+      p = { text: '⚠ 当前浏览器不支持申请持久保存，空间紧张时已下载的内容可能被回收。', cls: 'warn' };
+    }
+    persistEl.textContent = p.text;
+    persistEl.className = 'pwa-off-line' + (p.cls ? ' ' + p.cls : '');
+    clearBtn.disabled = off.clearing || !!off.activeJob || !('caches' in window);
+    clearBtn.textContent = off.clearing ? '正在清除…' : '🗑 清除已下载音频';
+    clearBtn.title = off.activeJob ? '请先取消或等当前下载完成' : '';
   }
 
   // ---- 渲染（只改文字和属性，不重建按钮，避免下载进度刷新时点不中「取消」）----
@@ -830,6 +1000,7 @@
       if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
       renderRow(row);
     });
+    renderStorage();
   }
 
   function onOfflineCardClick(e) {
@@ -840,6 +1011,7 @@
     var row = rowEl && off.rows[rowEl.dataset.key];
     if (act === 'start') startJob(row);
     else if (act === 'cancel') cancelJob(row);
+    else if (act === 'clear') onClearClick();
   }
 
   // 在 afterEl 后面插入离线下载卡；也可供其他页面显式调用
