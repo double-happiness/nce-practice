@@ -12,7 +12,7 @@
  * 新 SW activate 时会清掉旧版本的静态 / API 缓存;音频缓存单独定版本,发版不清空。
  */
 
-var SW_VERSION = 'v28';
+var SW_VERSION = 'v29';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
 // 音频缓存与 SW_VERSION 解耦:用户播过 / 离线下载的 MP3 可达几百 MB,不能每次发版都清空。
@@ -147,16 +147,31 @@ function apiNetworkFirst(request) {
 // 权衡:第一次播放要等整文件下载完才开始(本机 1–2MB 可忽略,远程部署多等几百毫秒);
 // Blob 在 Chrome 里由磁盘支撑,slice 不会把几 MB 的文件整个复制到内存。
 //
-// Git LFS 未拉取时 MP3 仅为 ~130B 指针文件；勿缓存此类响应，否则 play() 永远失败。
-var MIN_AUDIO_BYTES = 8192;
+// Git LFS 未拉取时 MP3 只是 ~130B 的文本指针(以 "version https://git-lfs" 开头),
+// 而 express.static 仍按扩展名回 Content-Type: audio/mpeg。所以按内容识别:
+// 类型不是音频,或文件头是 LFS 指针,都不缓存(否则 play() 永远失败)。
+// 不按大小判断:最小的真人发音文件只有 8,334B,任何字节阈值都容易误伤。
+var LFS_POINTER_PREFIX = 'version https://git-lfs';
 var audioInflight = {}; // 路径 → 进行中的整文件下载 Promise
 
 function isAudioPath(pathname) {
   return pathname.indexOf('/audio/pronunc/') === 0 || pathname.indexOf('/audio/nce/') === 0;
 }
 
-function audioBlobUsable(blob) {
-  return !!blob && blob.size >= MIN_AUDIO_BYTES;
+// 类型要求 audio/*;application/octet-stream 也放行(部分静态托管对 mp3 不给具体类型),
+// 由文件头检查兜底。没有类型头时只看文件头。
+function isAudioContentType(type) {
+  if (!type) return true;
+  var t = type.toLowerCase();
+  return t.indexOf('audio/') === 0 || t.indexOf('application/octet-stream') === 0;
+}
+
+// resolve 为 true 表示是可播放的音频内容(不是 LFS 指针、不是 HTML / JSON 错误页)
+function audioBlobUsable(blob, type) {
+  if (!blob || !blob.size || !isAudioContentType(type)) return Promise.resolve(false);
+  return new Response(blob.slice(0, LFS_POINTER_PREFIX.length)).text().then(function (head) {
+    return head !== LFS_POINTER_PREFIX;
+  });
 }
 
 // 解析单段 Range。返回 { start, end };语法不支持(多段等)返回 null(按规范可忽略 Range 回 200);
@@ -203,11 +218,13 @@ function respondFromBlob(blob, contentType, rangeHeader) {
 
 // 不能缓存的响应(404、LFS 指针等)原样转给页面,让媒体元素报错、页面据此提示。
 // 并发等待者各自需要一个新的 Response,所以存成工厂函数。
+// 200 但内容不是音频时加 X-NCE-Audio-Error: not-audio,页面诊断时据此提示执行 git lfs pull。
 function passthroughFactory(resp, blob) {
   var headers = {};
   resp.headers.forEach(function (v, k) {
     headers[k] = v;
   });
+  if (resp.status === 200) headers['X-NCE-Audio-Error'] = 'not-audio';
   var nullBody = [204, 205, 304].indexOf(resp.status) >= 0;
   return function () {
     return new Response(nullBody ? null : blob, { status: resp.status, statusText: resp.statusText, headers: headers });
@@ -221,22 +238,13 @@ function loadFullAudio(cache, key) {
   var p = fetch(key, { credentials: 'same-origin' })
     .then(function (resp) {
       return resp.blob().then(function (blob) {
-        var type = resp.headers.get('content-type') || 'audio/mpeg';
-        if (resp.status !== 200 || !audioBlobUsable(blob)) {
-          return { passthrough: passthroughFactory(resp, blob) };
-        }
-        var headers = { 'Content-Type': type, 'Content-Length': String(blob.size), 'Accept-Ranges': 'bytes' };
-        var lastModified = resp.headers.get('last-modified');
-        if (lastModified) headers['Last-Modified'] = lastModified;
-        return cache
-          .put(key, new Response(blob, { status: 200, headers: headers }))
-          .catch(function (err) {
-            // 写缓存失败(多为存储空间不足)不影响本次播放,但要留痕,否则离线时才发现没存上
-            console.warn('[sw] 音频写入缓存失败,本次照常播放但不会离线可用:', key, err);
-          })
-          .then(function () {
-            return { blob: blob, type: type };
-          });
+        var rawType = resp.headers.get('content-type');
+        var type = rawType || 'audio/mpeg';
+        var usable = resp.status === 200 ? audioBlobUsable(blob, rawType) : Promise.resolve(false);
+        return usable.then(function (ok) {
+          if (!ok) return { passthrough: passthroughFactory(resp, blob) };
+          return cacheFullAudio(cache, key, resp, blob, type);
+        });
       });
     })
     .then(
@@ -253,6 +261,22 @@ function loadFullAudio(cache, key) {
   return p;
 }
 
+// 以 200 全量写入音频缓存;写失败只告警,本次仍用内存里的 Blob 回复
+function cacheFullAudio(cache, key, resp, blob, type) {
+  var headers = { 'Content-Type': type, 'Content-Length': String(blob.size), 'Accept-Ranges': 'bytes' };
+  var lastModified = resp.headers.get('last-modified');
+  if (lastModified) headers['Last-Modified'] = lastModified;
+  return cache
+    .put(key, new Response(blob, { status: 200, headers: headers }))
+    .catch(function (err) {
+      // 写缓存失败(多为存储空间不足)不影响本次播放,但要留痕,否则离线时才发现没存上
+      console.warn('[sw] 音频写入缓存失败,本次照常播放但不会离线可用:', key, err);
+    })
+    .then(function () {
+      return { blob: blob, type: type };
+    });
+}
+
 function handleAudio(request, url) {
   var key = url.pathname; // 以路径为 key,忽略 Range 等请求头与查询串
   var rangeHeader = request.headers.get('range');
@@ -261,11 +285,14 @@ function handleAudio(request, url) {
     .then(function (cache) {
       return cache.match(key).then(function (cached) {
         if (!cached) return loadFullAudio(cache, key);
-        var type = cached.headers.get('content-type') || 'audio/mpeg';
+        var rawType = cached.headers.get('content-type');
         return cached.blob().then(function (blob) {
-          if (audioBlobUsable(blob)) return { blob: blob, type: type };
-          return cache.delete(key).then(function () {
-            return loadFullAudio(cache, key);
+          return audioBlobUsable(blob, rawType).then(function (ok) {
+            if (ok) return { blob: blob, type: rawType || 'audio/mpeg' };
+            // 旧版本可能缓存过指针文件:删掉重取
+            return cache.delete(key).then(function () {
+              return loadFullAudio(cache, key);
+            });
           });
         });
       });
