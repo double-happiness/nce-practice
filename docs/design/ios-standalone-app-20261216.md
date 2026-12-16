@@ -805,7 +805,7 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 | `fs.snapshots.restore` | `{ id }` | `{ restored: true }`，随后原生 reload WebView | `E_NOT_FOUND`、`E_IO` | T6 |
 | `fs.stats` | — | `{ overlayBytes, files, trashBytes, snapshotBytes }` | — | T6 |
 | `speech.availability` | `{ lang }` | `{ status: 'available' 或 'unavailable', authorized, reason? }` | — | T7 |
-| `speech.start` | `{ sessionId, lang, continuous, interimResults, contextualStrings? }` | `{ started: true }` | `E_BUSY`、`E_DENIED`、`E_UNSUPPORTED` | T7 |
+| `speech.start` | `{ sessionId, lang, continuous, interimResults, contextualStrings? }` | `{ started: true }`；等权限期间被取消时 `{ started: false }` | `E_BUSY`：暂时不能开始，可重试（上一个 start 还在等权限、App 在后台、音频会话被占用、识别器暂时不可用）；`E_DENIED`：没有权限；`E_UNSUPPORTED`：这台设备不能离线识别这种语言；`E_IO`：麦克风启动失败 | T7 |
 | `speech.stop`、`speech.abort` | `{ sessionId }` | `{}` | — | T7 |
 | （路由层，任意 op） | — | — | `E_UNKNOWN_OP`：op 不在白名单里，消息不会交给模块处理 | T0 |
 | （路由层，任意 op） | — | — | `E_FORBIDDEN`：消息不是来自主 frame 的 `app://localhost` | T0 |

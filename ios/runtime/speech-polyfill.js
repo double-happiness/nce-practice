@@ -80,7 +80,8 @@
     'bad-grammar',
     'phrases-not-supported',
   ];
-  // 桥错误码（speech.start 失败）→ Web Speech 错误码；表里没有的（E_TIMEOUT、E_BAD_ARGS、E_NO_BRIDGE…）按 audio-capture
+  // 桥错误码（speech.start 失败）→ Web Speech 错误码；表里没有的（E_TIMEOUT、E_BAD_ARGS、E_NO_BRIDGE…）按 audio-capture。
+  // E_UNSUPPORTED 只在这台设备不能离线识别该语言时出现；识别器暂时不可用、音频被占用、App 在后台都是可重试的 E_BUSY
   const BRIDGE_ERROR_MAP = {
     E_DENIED: 'not-allowed',
     E_UNSUPPORTED: 'language-not-supported',

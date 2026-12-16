@@ -585,6 +585,21 @@ test('错误码对照：start 失败先 error 再 end，没有 start 事件；�
 });
 
 // ---------- 并发、超时与顺序 ----------
+// 原生的 E_BUSY（识别器暂时不可用、App 在后台、音频被占用）可重试，不能让页面以为「这台设备不支持」
+test('识别器暂时不可用（E_BUSY）：报 audio-capture 并带上原生说明，同一实例随后可以再开始', async () => {
+  const { native, SR } = setup({ startError: 'E_BUSY: 本机语音识别暂时不可用，请稍后再试' });
+  const rec = new SR();
+  const { log, events } = record(rec);
+  rec.start();
+  await waitFor(() => log.includes('end'), '暂时不可用时应结束');
+  assert.deepStrictEqual(log, ['error:audio-capture', 'end']);
+  assert.ok(events[0].message.includes('暂时不可用'));
+  native.config.startError = null;
+  rec.start();
+  await waitFor(() => log.includes('audiostart'), '再次 start 应能开始');
+  rec.abort();
+});
+
 test('抢占：另一个实例 start 时先中止前一个（error:aborted → end），原生先收到 abort 再收到新的 start', async () => {
   const { native, SR } = setup();
   const first = new SR();

@@ -200,14 +200,12 @@ final class SpeechBridge: BridgeModule {
     options: SpeechRecognitionSession.Options, recognizer: SFSpeechRecognizer,
     permission: SpeechPermissions.Outcome
   ) -> Result<SpeechRecognitionSession, BridgeError> {
-    if case .denied(let message) = permission {
-      return .failure(BridgeError(code: BridgeErrorCode.denied, message: message))
-    }
-    guard UIApplication.shared.applicationState != .background else {
-      return .failure(BridgeError(code: BridgeErrorCode.busy, message: "App 在后台，不能开始识别"))
-    }
-    guard recognizer.isAvailable else {
-      return .failure(BridgeError(code: BridgeErrorCode.unsupported, message: "本机语音识别暂时不可用"))
+    if let blocker = Self.startBlocker(
+      permission: permission,
+      inBackground: UIApplication.shared.applicationState == .background,
+      recognizerAvailable: recognizer.isAvailable)
+    {
+      return .failure(blocker)
     }
     do {
       try audioSession.enterRecording()
@@ -242,6 +240,24 @@ final class SpeechBridge: BridgeModule {
         "interimResults": options.interimResults, "phrases": options.contextualStrings.count,
       ])
     return .success(session)
+  }
+
+  /// 权限问完之后、开麦克风之前的检查：返回不能开始的原因，nil 表示可以开始。
+  /// `isAvailable == false` 只表示识别器眼下不能用（系统正忙、模型正在加载等），过一会儿可能就好，所以回可重试的 E_BUSY；
+  /// E_UNSUPPORTED 只留给「这台设备不能离线识别这种语言」（lookupRecognizer），页面会据此认为本机识别用不了。
+  static func startBlocker(
+    permission: SpeechPermissions.Outcome, inBackground: Bool, recognizerAvailable: Bool
+  ) -> BridgeError? {
+    if case .denied(let message) = permission {
+      return BridgeError(code: BridgeErrorCode.denied, message: message)
+    }
+    if inBackground {
+      return BridgeError(code: BridgeErrorCode.busy, message: "App 在后台，不能开始识别")
+    }
+    if !recognizerAvailable {
+      return BridgeError(code: BridgeErrorCode.busy, message: "本机语音识别暂时不可用，请稍后再试")
+    }
+    return nil
   }
 
   private func sessionDidFinish(_ session: SpeechRecognitionSession) {
