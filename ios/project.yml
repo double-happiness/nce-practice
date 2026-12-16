@@ -1,0 +1,116 @@
+# xcodegen 工程描述：生成 ios/NCE.xcodeproj（不入库，按需生成）
+# 生成：npm run ios:gen（等价于 xcodegen generate --spec ios/project.yml）
+# 纯 Swift、零第三方依赖；设计见 docs/design/ios-standalone-app-20261216.md §11.2
+name: NCE
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+
+settings:
+  base:
+    # ===== 集中配置（D11）：改 Bundle ID / 显示名只改这两行，然后重新 npm run ios:gen =====
+    # 免费 Apple ID 要求 Bundle ID 全局唯一，装真机前把占位值换成自己的反向域名
+    NCE_BUNDLE_ID: io.github.double-happiness.nce
+    NCE_DISPLAY_NAME: 英语学习库
+    # ===== 版本号 =====
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # ===== 编译与签名 =====
+    SWIFT_VERSION: "5.0"
+    # 真机签名：在 Xcode 的 Signing & Capabilities 里选 Team；想固定下来可以在这里填 Team ID
+    # 模拟器构建由脚本传 CODE_SIGNING_ALLOWED=NO，不签名
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  NCE:
+    type: application
+    platform: iOS
+    sources:
+      - path: NCE
+      # 网页前端原样打进 Bundle 的 public/（含 audio/nce 原声 MP3，约 573 MB），URL 路径与 Bundle 路径一一对应
+      - path: ../public
+        type: folder
+        buildPhase: resources
+      # stage 输出（content.pack、runtime/*.js、userscripts.json），进 Bundle 的 app/
+      - path: build/app
+        type: folder
+        buildPhase: resources
+        optional: true
+    preBuildScripts:
+      - name: Stage app resources (ios-stage.js)
+        shell: /bin/bash
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          # Xcode 的 Run Script 环境里 PATH 很短：补上 Homebrew 与 nvm 安装的 node
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          if [ -n "${NCE_NODE:-}" ]; then
+            NODE_BIN="$NCE_NODE"
+          elif command -v node >/dev/null 2>&1; then
+            NODE_BIN="$(command -v node)"
+          else
+            NVM_LATEST="$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -n 1 || true)"
+            NODE_BIN="${NVM_LATEST:+$NVM_LATEST/node}"
+          fi
+          if [ -z "${NODE_BIN:-}" ] || [ ! -x "$NODE_BIN" ]; then
+            echo "error: 找不到 node。请安装 Node.js 20，或用环境变量 NCE_NODE 指定 node 的绝对路径" >&2
+            exit 1
+          fi
+          cd "$PROJECT_DIR"
+          "$NODE_BIN" ../scripts/ios-stage.js --out build/app
+    settings:
+      base:
+        PRODUCT_NAME: NCE
+        PRODUCT_BUNDLE_IDENTIFIER: $(NCE_BUNDLE_ID)
+        INFOPLIST_FILE: NCE/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # 允许 stage 脚本读仓库里的 scripts/、ios/runtime/（§11.2，R20）
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    # Info.plist 由 xcodegen 按下面的键生成（文件不入库，不要手改）
+    info:
+      path: NCE/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: $(NCE_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        # 缺这两项时，页面一用麦克风或语音识别 App 就会崩溃 [spike §6-11]
+        NSMicrophoneUsageDescription: 跟读、情景对话和雅思口语练习需要使用麦克风录音
+        NSSpeechRecognitionUsageDescription: 情景对话「开口说」和雅思口语实时转写需要把你的发音转成文字，识别只在本机进行
+        UIBackgroundModes: [audio]
+        # Documents（快照、导出的备份、日志）在「文件」App 里可见
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    scheme:
+      testTargets:
+        - NCETests
+
+  # 单元测试（在模拟器上跑）；T6 往里加 StorageTests.swift
+  NCETests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: NCETests
+    dependencies:
+      - target: NCE
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(NCE_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
