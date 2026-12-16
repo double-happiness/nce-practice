@@ -6,12 +6,13 @@
  *   非 GET(如判分 POST /api/grade)一律不拦截、不缓存。
  * - 静态资源(html/js/css/svg 等同源 GET):stale-while-revalidate。
  * - 页面导航请求离线时回退到预缓存的 /index.html(App Shell)。
+ * - /audio/nce/、/audio/pronunc/ 的 MP3:整文件缓存,按 Range 切片返回(见 handleAudio)。
  *
  * 升级方式:改动任何静态资源后把 SW_VERSION +1,
  * 新 SW activate 时会清掉旧版本缓存。
  */
 
-var SW_VERSION = 'v26';
+var SW_VERSION = 'v27';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
 var CACHE_AUDIO = 'nce-audio-' + SW_VERSION;
@@ -127,40 +128,155 @@ function apiNetworkFirst(request) {
     });
 }
 
-// 音频:cache-first(离线优先读已缓存的 mp3)
-// Git LFS 未拉取时 MP3 仅为 ~130B 指针文件；勿缓存/勿回退此类响应，否则 play() 永远失败。
+// 音频:整文件缓存 + 按 Range 切片(离线优先读已缓存的 mp3)
+//
+// 浏览器播放 <audio> / new Audio() 时每个请求都带 Range(如 bytes=0-),服务器回 206,
+// 而 Cache API 不接受 206(cache.put 直接抛 TypeError),所以「边播边缓存」永远存不进去。
+// 做法:
+// 1. 缓存未命中时,不带 Range 把整个文件取回(200 全量),以 URL 路径为 key 写入 CACHE_AUDIO;
+// 2. 回复媒体元素时,原请求带 Range 就从缓存的 Blob 里切出对应字节,构造 206
+//    (Content-Range / Accept-Ranges / Content-Length / Content-Type)。Chrome 接受 200,
+//    但 Safari / iOS 播媒体必须拿到 206,所以统一切片;
+// 3. 同一文件的并发请求(媒体元素会连发 bytes=0- 和 bytes=N-)共用一次整文件下载。
+// 权衡:第一次播放要等整文件下载完才开始(本机 1–2MB 可忽略,远程部署多等几百毫秒);
+// Blob 在 Chrome 里由磁盘支撑,slice 不会把几 MB 的文件整个复制到内存。
+//
+// Git LFS 未拉取时 MP3 仅为 ~130B 指针文件；勿缓存此类响应，否则 play() 永远失败。
 var MIN_AUDIO_BYTES = 8192;
+var audioInflight = {}; // 路径 → 进行中的整文件下载 Promise
 
-function audioBodyLargeEnough(resp) {
-  if (!resp || !resp.ok) return Promise.resolve(false);
-  var len = resp.headers.get('content-length');
-  if (len != null) return Promise.resolve(Number(len) >= MIN_AUDIO_BYTES);
-  return resp.clone().arrayBuffer().then(function (buf) {
-    return buf.byteLength >= MIN_AUDIO_BYTES;
+function isAudioPath(pathname) {
+  return pathname.indexOf('/audio/pronunc/') === 0 || pathname.indexOf('/audio/nce/') === 0;
+}
+
+function audioBlobUsable(blob) {
+  return !!blob && blob.size >= MIN_AUDIO_BYTES;
+}
+
+// 解析单段 Range。返回 { start, end };语法不支持(多段等)返回 null(按规范可忽略 Range 回 200);
+// 范围越界返回 false(回 416)
+function parseRange(header, size) {
+  var m = /^bytes=(\d*)-(\d*)$/.exec(String(header).trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null;
+  var start;
+  var end;
+  if (m[1] === '') {
+    // 后缀形式 bytes=-N:最后 N 个字节
+    var n = Number(m[2]);
+    if (n === 0) return false;
+    start = Math.max(0, size - n);
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) return false;
+  return { start: start, end: end };
+}
+
+function respondFromBlob(blob, contentType, rangeHeader) {
+  var size = blob.size;
+  var headers = { 'Content-Type': contentType || 'audio/mpeg', 'Accept-Ranges': 'bytes' };
+  var range = rangeHeader ? parseRange(rangeHeader, size) : null;
+  if (range === false) {
+    headers['Content-Range'] = 'bytes */' + size;
+    return new Response(null, { status: 416, statusText: 'Range Not Satisfiable', headers: headers });
+  }
+  if (!range) {
+    headers['Content-Length'] = String(size);
+    return new Response(blob, { status: 200, headers: headers });
+  }
+  headers['Content-Range'] = 'bytes ' + range.start + '-' + range.end + '/' + size;
+  headers['Content-Length'] = String(range.end - range.start + 1);
+  return new Response(blob.slice(range.start, range.end + 1), {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: headers,
   });
 }
 
-function fetchAudioMaybeCache(cache, request) {
-  return fetch(request).then(function (resp) {
-    return audioBodyLargeEnough(resp).then(function (ok) {
-      if (ok) cache.put(request, resp.clone());
-      return resp;
-    });
+// 不能缓存的响应(404、LFS 指针等)原样转给页面,让媒体元素报错、页面据此提示。
+// 并发等待者各自需要一个新的 Response,所以存成工厂函数。
+function passthroughFactory(resp, blob) {
+  var headers = {};
+  resp.headers.forEach(function (v, k) {
+    headers[k] = v;
   });
+  var nullBody = [204, 205, 304].indexOf(resp.status) >= 0;
+  return function () {
+    return new Response(nullBody ? null : blob, { status: resp.status, statusText: resp.statusText, headers: headers });
+  };
 }
 
-function cacheFirst(request) {
-  return caches.open(CACHE_AUDIO).then(function (cache) {
-    return cache.match(request).then(function (cached) {
-      if (!cached) return fetchAudioMaybeCache(cache, request);
-      return audioBodyLargeEnough(cached).then(function (ok) {
-        if (ok) return cached;
-        return cache.delete(request).then(function () {
-          return fetchAudioMaybeCache(cache, request);
+// 不带 Range 取整个文件并写入缓存。resolve 为 { blob, type }(可用音频)或 { passthrough }(不可缓存)。
+// 等 cache.put 完成后才 resolve:页面「离线下载」拿到响应时缓存已写好,可立即用 caches.match 核对。
+function loadFullAudio(cache, key) {
+  if (audioInflight[key]) return audioInflight[key];
+  var p = fetch(key, { credentials: 'same-origin' })
+    .then(function (resp) {
+      return resp.blob().then(function (blob) {
+        var type = resp.headers.get('content-type') || 'audio/mpeg';
+        if (resp.status !== 200 || !audioBlobUsable(blob)) {
+          return { passthrough: passthroughFactory(resp, blob) };
+        }
+        var headers = { 'Content-Type': type, 'Content-Length': String(blob.size), 'Accept-Ranges': 'bytes' };
+        var lastModified = resp.headers.get('last-modified');
+        if (lastModified) headers['Last-Modified'] = lastModified;
+        return cache
+          .put(key, new Response(blob, { status: 200, headers: headers }))
+          .catch(function (err) {
+            // 写缓存失败(多为存储空间不足)不影响本次播放,但要留痕,否则离线时才发现没存上
+            console.warn('[sw] 音频写入缓存失败,本次照常播放但不会离线可用:', key, err);
+          })
+          .then(function () {
+            return { blob: blob, type: type };
+          });
+      });
+    })
+    .then(
+      function (v) {
+        delete audioInflight[key];
+        return v;
+      },
+      function (err) {
+        delete audioInflight[key];
+        throw err;
+      }
+    );
+  audioInflight[key] = p;
+  return p;
+}
+
+function handleAudio(request, url) {
+  var key = url.pathname; // 以路径为 key,忽略 Range 等请求头与查询串
+  var rangeHeader = request.headers.get('range');
+  return caches
+    .open(CACHE_AUDIO)
+    .then(function (cache) {
+      return cache.match(key).then(function (cached) {
+        if (!cached) return loadFullAudio(cache, key);
+        var type = cached.headers.get('content-type') || 'audio/mpeg';
+        return cached.blob().then(function (blob) {
+          if (audioBlobUsable(blob)) return { blob: blob, type: type };
+          return cache.delete(key).then(function () {
+            return loadFullAudio(cache, key);
+          });
         });
       });
+    })
+    .then(function (full) {
+      if (full.passthrough) return full.passthrough();
+      return respondFromBlob(full.blob, full.type, rangeHeader);
+    })
+    .catch(function (err) {
+      // 网络不通(离线 / 本机服务停了)且无缓存。带上原因头,页面诊断时可据此区分
+      console.warn('[sw] 音频不可用(未缓存且网络失败):', key, err && err.message);
+      return new Response('', {
+        status: 503,
+        statusText: 'Audio Unavailable',
+        headers: { 'X-NCE-Audio-Error': 'network' },
+      });
     });
-  });
 }
 
 // 静态资源:stale-while-revalidate(先回缓存,后台更新)
@@ -191,13 +307,9 @@ self.addEventListener('fetch', function (event) {
   // 跨域请求不处理
   if (url.origin !== self.location.origin) return;
 
-  // 真人发音 / 原声课文音频:cache-first
-  if (url.pathname.indexOf('/audio/pronunc/') === 0 || url.pathname.indexOf('/audio/nce/') === 0) {
-    event.respondWith(
-      cacheFirst(request).catch(function () {
-        return new Response('', { status: 404, statusText: 'Not Found' });
-      })
-    );
+  // 真人发音 / 原声课文音频:整文件缓存,按 Range 切片
+  if (isAudioPath(url.pathname)) {
+    event.respondWith(handleAudio(request, url));
     return;
   }
 
