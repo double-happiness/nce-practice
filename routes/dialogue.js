@@ -33,6 +33,10 @@ function allDialogues() {
   return data.getDialogues();
 }
 
+// 作答文本上限：现有学习者台词（含 aliases）最长 129 字符，语音识别多带几句也远到不了 1000。
+// 判分要对作答做多轮正则归一化，不限长时一个几 MB 的请求就能长时间占住事件循环。
+const MAX_RESPONSE_LEN = 1000;
+
 // GET /dialogue/meta —— 场景分类与对话数量
 router.get('/dialogue/meta', (req, res) => {
   res.json(buildMeta(allDialogues(), CATEGORIES, buildGroupTree));
@@ -84,6 +88,13 @@ router.post('/dialogue/grade', (req, res) => {
   const t = d.turns[idx];
   if (!isLearnerTurn(t)) {
     return res.status(400).json({ error: '该轮次不需要练习' });
+  }
+  // 缺省 / null 按空作答判错（「跳过」）；其他非字符串一律拒收，否则 String() 后可绕过长度限制
+  if (response != null && typeof response !== 'string') {
+    return res.status(400).json({ error: 'response 必须是字符串' });
+  }
+  if (response && response.length > MAX_RESPONSE_LEN) {
+    return res.status(400).json({ error: `作答过长（最多 ${MAX_RESPONSE_LEN} 字符）` });
   }
   const correct = isDialogueTurnCorrect(t, response);
   const answers = collectTurnAnswers(t);

@@ -180,6 +180,29 @@ test('stats 汇总补传后的记录', async () => {
   assert.strictEqual(r.body.completedMap[DLG].count, 2);
 });
 
+test('grade：作答超过 1000 字符或不是字符串返回 400 JSON，且不记录', async () => {
+  const n = attempts().length;
+  const long = await call('POST', '/api/dialogue/grade', {
+    id: DLG, turn: TURN, response: '!'.repeat(80000) + 'x', clientId: cid('long1'),
+  });
+  assert.strictEqual(long.status, 400);
+  assert.ok(/过长/.test(long.body.error), long.body.error);
+  const over = await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'a'.repeat(1001) });
+  assert.strictEqual(over.status, 400);
+  for (const bad of [123, ['Thanks.'], { t: 1 }, true]) {
+    const r = await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: bad });
+    assert.strictEqual(r.status, 400, `response=${JSON.stringify(bad)}`);
+    assert.ok(r.body.error);
+  }
+  assert.strictEqual(attempts().length, n, '被拒的作答不记 attempts');
+  const edge = await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN, response: 'a'.repeat(1000) });
+  assert.strictEqual(edge.status, 200, '恰好 1000 字符可以提交');
+  const skip = await call('POST', '/api/dialogue/grade', { id: DLG, turn: TURN });
+  assert.strictEqual(skip.status, 200, '缺省 response 按空作答判错');
+  assert.strictEqual(skip.body.correct, false);
+  assert.strictEqual(attempts().length, n + 2);
+});
+
 // 让某个档案文件写不进去：在它的位置建同名目录（rename 覆盖目录会抛 EISDIR），fn 结束后恢复
 async function withUnwritable(name, fn) {
   const target = path.join(TMP, name);
