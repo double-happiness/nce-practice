@@ -1,4 +1,4 @@
-# nce-practice · 新概念英语练习题库系统
+# nce-practice · 英语学习库
 
 ## 技术栈
 - Node.js 20（CommonJS，`'use strict'`）+ Express 4，包管理器 npm；另有 `@anthropic-ai/sdk`（纯 JS，只给写作 AI 批改用，未配 `ANTHROPIC_API_KEY` 时不调用）
