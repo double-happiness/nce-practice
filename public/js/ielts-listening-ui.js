@@ -165,7 +165,7 @@
     stage: 'list', // list | intro | run | review
     visible: false, // 本子页当前是否显示（页面隐藏时只处理自己的朗读）
     section: null, // 当前题目（服务端 publicSection，无答案）
-    tts: null, // { ok, reason: '' | 'unsupported' | 'novoice', voices, gb }
+    tts: null, // { ok, reason: '' | 'unsupported' | 'novoice' | 'novoice-offline', voices, gb }
     cast: null, // { speakers: { id: { voice, pitch } }, narrator }
     rate: RATE_DEFAULT,
     mode: null, // exam | practice
@@ -260,7 +260,8 @@
   // ---------- TTS：声音检测与分配 ----------
   const TTS_OK = !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
 
-  function englishVoices() {
+  // 系统里全部英文声音（已排除趣味声音），含离线不可用的云端声音
+  function allEnglishVoices() {
     if (!TTS_OK) return [];
     let all = [];
     try {
@@ -272,13 +273,19 @@
     const usable = all.filter((v) => !NOVELTY_VOICE.test(v.name || ''));
     return (usable.length ? usable : all).filter((v) => /^en(?:[-_]|$)/i.test(v.lang || ''));
   }
+  // 离线时去掉明确需要联网的云端声音（localService === false，如 Google 声音）：分给说话人必然 synthesis-failed。
+  // localService 未知的保留（部分浏览器不报这个字段）
+  function offlineUsable(list) {
+    return navigator.onLine === false ? list.filter((v) => v.localService !== false) : list;
+  }
   const isGb = (v) => /^en[-_]gb/i.test(v.lang || '');
 
   // getVoices() 首次常为空：监听 voiceschanged（addEventListener，不覆盖 app.js 的 onvoiceschanged）+ 轮询，最多等 2.5 秒
   let voiceWait = null;
+  // 返回全部英文声音（含离线不可用的云端声音），由 detectTts 再按网络状态筛选
   function waitVoices() {
     if (!TTS_OK) return Promise.resolve([]);
-    const now = englishVoices();
+    const now = allEnglishVoices();
     if (now.length) return Promise.resolve(now);
     if (voiceWait) return voiceWait;
     voiceWait = new Promise((resolve) => {
@@ -288,7 +295,7 @@
       let poll = null;
       let cap = null;
       const check = () => {
-        if (englishVoices().length) finish();
+        if (allEnglishVoices().length) finish();
       };
       function finish() {
         if (done) return;
@@ -297,7 +304,7 @@
         clearTimeout(cap);
         if (canListen) synth.removeEventListener('voiceschanged', check);
         voiceWait = null;
-        resolve(englishVoices());
+        resolve(allEnglishVoices());
       }
       if (canListen) synth.addEventListener('voiceschanged', check);
       poll = setInterval(check, 250);
@@ -311,10 +318,12 @@
       st.tts = { ok: false, reason: 'unsupported', voices: [], gb: 0 };
       return st.tts;
     }
-    const voices = await waitVoices();
-    st.tts = voices.length
-      ? { ok: true, reason: '', voices, gb: voices.filter(isGb).length }
-      : { ok: false, reason: 'novoice', voices: [], gb: 0 };
+    const all = await waitVoices();
+    const voices = offlineUsable(all);
+    if (voices.length) st.tts = { ok: true, reason: '', voices, gb: voices.filter(isGb).length };
+    // 有英文声音但全是云端声音、当前又离线：单独给原因，提示装本地语音或联网
+    else if (all.length) st.tts = { ok: false, reason: 'novoice-offline', voices: [], gb: 0 };
+    else st.tts = { ok: false, reason: 'novoice', voices: [], gb: 0 };
     return st.tts;
   }
 
@@ -599,6 +608,15 @@
     );
   }
 
+  const TTS_REASON_TEXT = {
+    unsupported: '当前浏览器不支持语音合成（speechSynthesis），听力无法发声。建议用 Chrome / Edge / Safari。',
+    novoice: '没有检测到可用的英文声音（系统没装英文语音包，或语音列表还没加载出来）。可以在系统设置里安装英文（英国）语音后点「重新检测」。',
+    'novoice-offline': '当前离线，系统里的英文声音都是需要联网的在线声音（如 Google 声音），离线时无法朗读。联网或安装本地英文语音后点「重新检测」。',
+  };
+  const INSTALL_VOICE_HINT =
+    '安装本地英文语音（以系统实际菜单为准）：macOS 系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音；' +
+    'Windows 设置 → 时间和语言 → 语音 → 添加语音；Android 设置 → 文字转语音输出 → 安装语音数据。';
+
   function ttsNoteHtml() {
     const t = st.tts;
     if (!t) return '';
@@ -610,13 +628,13 @@
         '</div>'
       );
     }
-    const why = t.reason === 'unsupported'
-      ? '当前浏览器不支持语音合成（speechSynthesis），听力无法发声。建议用 Chrome / Edge / Safari。'
-      : '没有检测到可用的英文声音（系统没装英文语音包，或语音列表还没加载出来）。可以在系统设置里安装英文（英国）语音后点「重新检测」。';
+    const why = TTS_REASON_TEXT[t.reason] || TTS_REASON_TEXT.novoice;
     return (
       '<div class="ie-warn">' +
-      `⚠️ ${esc(why)}<br>考试模式暂不可用；<b>练习模式可以直接看脚本做题</b>，交卷和复盘不受影响。` +
-      (t.reason === 'novoice' ? '<div style="margin-top:8px"><button type="button" class="btn small iel-redetect">重新检测</button></div>' : '') +
+      `⚠️ ${esc(why)}` +
+      (t.reason === 'novoice-offline' ? `<br>${esc(INSTALL_VOICE_HINT)}` : '') +
+      '<br>考试模式暂不可用；<b>练习模式可以直接看脚本做题</b>，交卷和复盘不受影响。' +
+      (t.reason !== 'unsupported' ? '<div style="margin-top:8px"><button type="button" class="btn small iel-redetect">重新检测</button></div>' : '') +
       '</div>'
     );
   }
@@ -1198,13 +1216,18 @@
     }
   }
 
+  const NO_TTS_SHORT = {
+    unsupported: '浏览器不支持语音合成',
+    novoice: '没有可用的英文声音',
+    'novoice-offline': '离线时没有可用的本地英文声音',
+  };
   function practiceView() {
     const N = st.section.segments.length;
     const c = st.cursor;
     if (st.phase === 'submitting') return { phase: '⏳ 正在交卷…', now: '', progress: 1 };
     if (st.phase === 'submit-failed') return { phase: '⚠️ 交卷失败', now: st.submitError, progress: 1 };
     if (!st.tts.ok) {
-      return { phase: '📜 看脚本做题', now: st.tts.reason === 'unsupported' ? '浏览器不支持语音合成' : '没有可用的英文声音', progress: 0 };
+      return { phase: '📜 看脚本做题', now: NO_TTS_SHORT[st.tts.reason] || NO_TTS_SHORT.novoice, progress: 0 };
     }
     switch (st.phase) {
       case 'playing':
