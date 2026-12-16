@@ -169,6 +169,7 @@ function createNative(initial) {
     logs: [],
     commitHook: null, // async (args, record) → 抛带 code 的错误表示失败
     snapshotHook: null,
+    awaitingReload: false, // 同 OverlayStore.swift：恢复快照后、页面重新装载 overlay 之前拒绝 commit
   };
   native.applyOps = (ops) => {
     for (const op of ops) {
@@ -211,6 +212,7 @@ function createNative(initial) {
       const record = { batchId: args.batchId, ops: args.ops, startAt: now(), doneAt: null, ok: false, error: null };
       native.commits.push(record);
       try {
+        if (native.awaitingReload) throw coded('E_IO', `快照刚恢复，页面重新加载之前不接受写入（批次 ${args.batchId} 已拒绝）`);
         if (native.commitHook) await native.commitHook(args, record);
         native.applyOps(args.ops);
       } catch (e) {
@@ -221,6 +223,13 @@ function createNative(initial) {
       record.doneAt = now();
       record.ok = true;
       return { batchId: args.batchId, bytes: 0 };
+    },
+    'fs.snapshots.restore': async (args) => {
+      const snap = native.snapshots[Number(String(args.id).replace('snap-', '')) - 1];
+      if (!snap) throw coded('E_NOT_FOUND', `快照不存在：${args.id}`);
+      native.files = new Map(snap.files);
+      native.awaitingReload = true; // 真实原生随后 reloadWebView()；新页面读 overlay 时解除
+      return { restored: true, preRestoreId: 'pre-restore-test' };
     },
     'fs.snapshot': async (args) => {
       if (native.snapshotHook) await native.snapshotHook(args);
@@ -383,6 +392,7 @@ function createFakeWindow(options) {
     if (url === '/__app/content.pack') return new Response(o.appPackBytes || appPack().buffer, { status: 200 });
     if (url === '/__native/fs/pack') {
       if (o.overlayResponse) return o.overlayResponse(o.native, url);
+      o.native.awaitingReload = false;
       return new Response(o.native.overlayPack(), {
         status: 200,
         headers: { 'X-NCE-Overlay': o.native.exists ? 'existing' : 'fresh' },
@@ -1009,6 +1019,28 @@ test('local-api：落盘超过 commitWaitMs 先响应（degraded），提交完�
   assert.strictEqual(m.api.flushOnUnload(), null, '没有改动时不发');
 });
 
+test('local-api：快照恢复后原生拒绝旧页面的 commit——预期情况：响应照常、不重试、不 degraded、之后不再提交', async () => {
+  const m = miniRuntime({ retryBaseMs: 10 });
+  await m.api.init();
+  assert.ok(localApiLib.isRestoreRejection(coded('E_IO', '快照刚恢复，页面重新加载之前不接受写入（批次 b1 已拒绝）')));
+  assert.ok(!localApiLib.isRestoreRejection(coded('E_IO', '磁盘写入失败')));
+  m.native.awaitingReload = true;
+  const res = await m.api.dispatch(writeReq(1));
+  assert.strictEqual(res.status, 200);
+  const st = m.api.status();
+  assert.strictEqual(st.state, 'ready', '不进入 degraded');
+  assert.strictEqual(st.commitsSuspended, 'snapshot-restored');
+  assert.strictEqual(st.retryScheduled, false, '不进重试队列');
+  assert.strictEqual(st.pendingWrites, false);
+  assert.ok(!m.states.some((x) => x.state === 'degraded'));
+  const sent = m.native.commits.length;
+  await m.api.dispatch(writeReq(2));
+  assert.strictEqual(m.api.flushOnUnload(), null);
+  await delay(30);
+  assert.strictEqual(m.native.commits.length, sent, '之后的改动不再提交（页面即将重新加载）');
+  assert.ok(!m.native.files.has('data/x.json'));
+});
+
 test('local-api：core.js 加载失败时 init 失败；其他路由失败只记下来', async () => {
   const router = miniExpress.Router();
   const make = (files, map) =>
@@ -1343,6 +1375,60 @@ test('boot：页面卸载（pagehide）时把没落盘的改动直接交给原�
   assert.ok(rt.win.consoleLines.some(([level, text]) => level === 'error' && text.startsWith('页面里的错误')), '原来的 console.error 照常输出');
 });
 
+test('boot：页面发起恢复快照后停止提交（原生在 reload 前会拒绝旧页面的 commit），不进 degraded；重新加载后读到恢复的数据', async () => {
+  const rt = await startApp();
+  await rt.post('/api/ui-state', { 'dct-best': 1 });
+  const snap = await rt.app.bridge.call('fs.snapshot', { reason: 'manual' });
+  await rt.post('/api/ui-state', { 'dct-best': 2 });
+  const reply = await rt.app.bridge.call('fs.snapshots.restore', { id: snap.id });
+  assert.deepStrictEqual(reply, { restored: true, preRestoreId: 'pre-restore-test' });
+  await delay(0);
+  assert.strictEqual(rt.localApi().status().commitsSuspended, 'snapshot-restored');
+  const calls = rt.commitCalls().length;
+  const res = await rt.post('/api/ui-state', { 'dct-best': 3 });
+  assert.strictEqual(res.status, 200);
+  rt.win.dispatchEvent({ type: 'pagehide' });
+  assert.strictEqual(rt.commitCalls().length, calls, '恢复后旧页面不再发 commit');
+  assert.strictEqual(rt.app.state, 'ready');
+  assert.strictEqual(rt.win.document.getElementById('nce-app-commit-banner'), null);
+  const reloaded = await startApp({ native: rt.native });
+  assert.deepStrictEqual((await reloaded.get('/api/ui-state')).body, { 'dct-best': 1 }, '新页面读到恢复的数据');
+  // 恢复不是这个页面发起的（例如另一个页面实例）：靠拒绝的错误识别，同样不进 degraded
+  const other = await startApp();
+  other.native.awaitingReload = true;
+  assert.strictEqual((await other.post('/api/ui-state', { 'dct-best': 4 })).status, 200);
+  assert.strictEqual(other.app.state, 'ready');
+  assert.strictEqual(other.localApi().status().commitsSuspended, 'snapshot-restored');
+});
+
+test('boot：__NCE_APP__.bridge 满足 speech-polyfill（T7）的约定：call 失败带 code、超时 E_TIMEOUT，on 返回取消订阅', async () => {
+  const native = createNative();
+  native.handlers['speech.start'] = () => delay(100).then(() => ({ started: true }));
+  native.handlers['speech.stop'] = () => {
+    throw coded('E_BUSY', '识别器忙');
+  };
+  const rt = await startApp({ native });
+  const { bridge } = rt.app;
+  await expectReject(bridge.call('speech.start', { sessionId: 's1' }, { timeoutMs: 20 }), (e) => assert.strictEqual(e.code, 'E_TIMEOUT'), '超时');
+  await expectReject(bridge.call('speech.stop', { sessionId: 's1' }), (e) => {
+    assert.strictEqual(e.code, 'E_BUSY');
+    assert.strictEqual(e.message, '识别器忙');
+  }, '原生错误');
+  const got = [];
+  const off = bridge.on('speech', (p) => got.push(p.type));
+  assert.strictEqual(typeof off, 'function');
+  bridge._emit('speech', { sessionId: 's1', type: 'start' });
+  off();
+  bridge._emit('speech', { sessionId: 's1', type: 'end' });
+  assert.deepStrictEqual(got, ['start']);
+  // 没有桥的退化实现也遵守约定
+  const win = createFakeWindow({ native: createNative() });
+  const bare = bootLib.boot(win, { lib: Object.assign({}, LIB, { bridgeClient: null }) });
+  await expectReject(bare.bridge.call('speech.start'), (e) => assert.strictEqual(e.code, 'E_NO_BRIDGE'), '无桥');
+  assert.strictEqual(typeof bare.bridge.on('speech', () => {}), 'function');
+  assert.strictEqual(bare.state, 'fatal');
+});
+
 test('boot：按 userscripts.json 的顺序以浏览器方式加载 ios/runtime/*.js（UMD 浏览器分支），有原生桥时自动启动', async () => {
   const { USERSCRIPTS } = require('./ios-stage.js');
   const native = createNative();
@@ -1573,7 +1659,7 @@ function buildCorpus() {
   get('questions 重复 query 参数', '/api/questions?book=1&book=2&countOnly=1');
   post('grade', '/api/grade', (c) => ({ answers: c.qids.map((id, i) => ({ id, response: i % 2 ? 'zzz' : 'a' })) }));
   post('grade answers 非数组 400', '/api/grade', { answers: 'x' });
-  post('grade answers 含 null → 500', '/api/grade', { answers: [null] });
+  post('grade answers 含 null（非对象项跳过）', '/api/grade', { answers: [null, 'x'] });
   get('progress', '/api/progress');
   get('wrong', '/api/wrong');
 
