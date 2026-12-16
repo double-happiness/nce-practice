@@ -1922,7 +1922,11 @@ async function loadLessons(book) {
   const [data, statsRes] = await Promise.all([
     // 请求失败（离线且目录没缓存 / 服务连不上）要和「真没有课」区分开，别显示成「暂未收录」
     api('/api/lessons?book=' + book).catch(() => ({ lessons: [], failed: true })),
-    api('/api/stats/lesson').catch(() => ({ lessons: [] })),
+    // 各课正确率是可选的个人数据（不进永久离线缓存）：拿不到时不弹提示，只是不显示角标
+    quietGetJson('/api/stats/lesson').catch((e) => {
+      console.warn('[learn] 各课正确率暂不可用（离线或服务未运行）', e);
+      return { lessons: [] };
+    }),
   ]);
   state.lessonStats = {};
   (statsRes.lessons || []).forEach((s) => { state.lessonStats[`${s.book}-${s.lesson}`] = s; });
@@ -2591,7 +2595,11 @@ async function openLesson(book, lesson, opts) {
   try {
     [l, starsRes, textRes, officialRes] = await Promise.all([
       api(`/api/lesson/${book}/${lesson}`),
-      api('/api/vocab/stars').catch(() => ({ words: [] })),
+      // 生词本星标是可选的个人数据（不进永久离线缓存）：拿不到时不弹提示，只是不显示星标
+      quietGetJson('/api/vocab/stars').catch((e) => {
+        console.warn('[learn] 生词本星标暂不可用（离线或服务未运行）', e);
+        return { words: [] };
+      }),
       api(`/api/lesson-text/${book}/${lesson}`).catch(() => ({ text: null })),
       api(`/api/official/${book}/${lesson}`).catch(() => null),
     ]);
