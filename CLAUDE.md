@@ -27,6 +27,8 @@ npm run start:env           # 读取 .env（ANTHROPIC_API_KEY 等，模板见 .e
 npm run validate            # 数据校验（启动时也会自动跑）
 npm run test:equiv          # 判分等价引擎测试
 npm run test:wordlookup     # 查词检索测试
+npm run test:dialogue-script   # 情景对话「朗读整段」完整台本接口与离线取台本测试
+npm run test:grade-answers  # POST /api/grade 答案项容错接口测试
 npm run build:offline       # 重建离线词库/对话包并审计
 npm run test:backup         # 备份导出导入集成测试（含 exams）
 npm run test:ios-pack       # iOS：pack 编解码与 stage 各项检查
