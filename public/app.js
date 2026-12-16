@@ -2783,7 +2783,12 @@ async function openLesson(book, lesson, opts) {
   if (opts && opts.highlightWord) {
     setTimeout(() => highlightWordInLesson(opts.highlightWord), 150);
   }
-  history.replaceState(null, '', `#learn?book=${l.book}&lesson=${l.lesson}`);
+  // 只在教材页正在显示时同步地址栏：后台自动翻到上次的课（用户停在首页 / 雅思等别的页）时改了 hash，
+  // 用户一刷新就会被带到教材页，离线时还会因为打开没缓存的课多弹一条提示
+  const lessonsPanel = $('lessonsPanel');
+  if (lessonsPanel && !lessonsPanel.classList.contains('hidden')) {
+    history.replaceState(null, '', `#learn?book=${l.book}&lesson=${l.lesson}`);
+  }
 }
 
 // 词典等入口深链到指定课，并可选高亮单词行
