@@ -32,15 +32,30 @@ struct NativeRouteResponse {
   }
 }
 
-/// 路由处理函数：在主线程被调用；`respond` 可以在任意线程调用，且只调用一次
+/// 路由处理函数：在主线程被调用；`respond` 可以在任意线程调用，且只调用一次。
+/// 超过路由的 timeout 还没 respond 时 scheme handler 回 504，之后的 respond 被忽略
 typealias NativeRouteHandler = (
   _ request: NativeRouteRequest, _ respond: @escaping (NativeRouteResponse) -> Void
 ) -> Void
 
 struct NativeRoute {
+  /// handler 默认的回复时限（秒）
+  static let defaultTimeout: TimeInterval = 30
+
   /// 完整路径，必须以 /__native/ 开头，精确匹配
   let path: String
+  /// handler 到点还没 respond 时回 504 JSON `{ error }`
+  let timeout: TimeInterval
   let handler: NativeRouteHandler
+
+  init(
+    path: String, timeout: TimeInterval = NativeRoute.defaultTimeout,
+    handler: @escaping NativeRouteHandler
+  ) {
+    self.path = path
+    self.timeout = timeout
+    self.handler = handler
+  }
 }
 
 // MARK: - scheme handler
@@ -65,7 +80,7 @@ final class AppSchemeHandler: NSObject, WKURLSchemeHandler {
   /// 仅在主线程读写
   private var activeTasks = Set<ObjectIdentifier>()
   /// 仅在主线程读写
-  private var nativeRoutes: [String: NativeRouteHandler] = [:]
+  private var nativeRoutes: [String: NativeRoute] = [:]
 
   init(publicRoot: URL, appRoot: URL?) {
     self.publicRoot = publicRoot.standardizedFileURL
@@ -78,7 +93,7 @@ final class AppSchemeHandler: NSObject, WKURLSchemeHandler {
     if nativeRoutes[route.path] != nil {
       AppLog.shared.warn(Self.logCategory, "原生路由重复注册，后者覆盖：\(route.path)")
     }
-    nativeRoutes[route.path] = route.handler
+    nativeRoutes[route.path] = route
   }
 
   // MARK: - WKURLSchemeHandler
@@ -302,8 +317,10 @@ final class AppSchemeHandler: NSObject, WKURLSchemeHandler {
 
   // MARK: - /__native/*
 
+  /// 交给注册的路由处理，并挂超时：到点还没 respond 回 504。
+  /// 每个 task 恰好 finish 一次：responded 标记挡住超时后 / 重复的 respond，send 里的 activeTasks 检查挡住已 stop 的任务
   private func handleNative(_ task: TaskRef, request: URLRequest, url: URL) {
-    guard let handler = nativeRoutes[task.path] else {
+    guard let route = nativeRoutes[task.path] else {
       respondJSON(task, status: 404, object: ["error": "原生路由不存在：\(task.path)"], level: .warn)
       return
     }
@@ -314,15 +331,34 @@ final class AppSchemeHandler: NSObject, WKURLSchemeHandler {
     let routeRequest = NativeRouteRequest(
       method: task.method, path: task.path, query: query,
       headers: request.allHTTPHeaderFields ?? [:])
+    // 以下两个标记只在主线程读写
     var responded = false
-    handler(routeRequest) { [weak self] response in
+    var timedOut = false
+    let limit = String(format: "%g", route.timeout)
+    let timeoutWork = DispatchWorkItem { [weak self] in
+      guard let self, !responded else { return }
+      responded = true
+      timedOut = true
+      guard self.activeTasks.contains(task.id) else { return }  // 页面已取消请求
+      AppLog.shared.error(Self.logCategory, "原生路由 \(limit) 秒没有回复，已回 504：\(task.path)")
+      self.respondJSON(
+        task, status: 504,
+        object: ["error": "原生路由超时：\(task.method) \(task.path) \(limit) 秒内没有返回"], level: .error)
+    }
+    DispatchQueue.main.asyncAfter(deadline: .now() + route.timeout, execute: timeoutWork)
+    route.handler(routeRequest) { [weak self] response in
       DispatchQueue.main.async {
         guard let self else { return }
         if responded {
-          AppLog.shared.error(Self.logCategory, "原生路由重复回复，已忽略：\(task.path)")
+          if timedOut {
+            AppLog.shared.warn(Self.logCategory, "原生路由超时后才回复，已忽略：\(task.path)")
+          } else {
+            AppLog.shared.error(Self.logCategory, "原生路由重复回复，已忽略：\(task.path)")
+          }
           return
         }
         responded = true
+        timeoutWork.cancel()
         var headers = response.headers
         headers["Content-Length"] = String(response.body.count)
         let level: LogLevel =
