@@ -13,7 +13,9 @@
  *   - 导出 → 导入往返后 exams 不变；
  *   - 导入前逐键校验结构：exams 项为 null / 没有数值 ts、progress.attempts 不是数组等坏结构整键跳过，
  *     响应带 skippedReasons；现有数据不变，读接口与判分都不 500；合格的键照常导入（部分导入）；
- *   - 来自空档案的备份（各键都是 {}）补默认值后导入，读接口不 500。
+ *   - 来自空档案的备份（各键都是 {}）补默认值后导入，读接口不 500；
+ *   - 先校验后写：把临时档案的 words.json 换成目录让写入中途失败，响应为 500 JSON，
+ *     列出已覆盖 / 失败 / 未写的键，排在失败键之后的坏键也出现在 skippedReasons 里。
  *
  * 【隔离方案】与 scripts/test-ielts-api.js 相同：lib/profile.js 的数据目录写死为 <repo>/data/profiles，
  *   所以启动服务（随机空闲端口）后先记下原档案 id，再 POST /api/profile/create 新建临时档案（会自动切过去），
@@ -354,6 +356,56 @@ test('来自空档案的备份（每个键都是 {}）：全部导入，缺的�
   await assertReadsOk('导入空档案备份后');
   await gradeOnce();
   assert.strictEqual(isOk(await get('/api/progress')).totalAttempts, 1);
+});
+
+test('先校验后写：写到一半失败时返回 500 JSON，列出已覆盖 / 失败 / 未写的键；排在失败键之后的坏键也已校验', async () => {
+  // 让 words.json 变成一个目录：writeJSONAtomic 的 rename 会失败（EISDIR），模拟写入中途出错
+  const profileDir = path.join(PROFILES_DIR, ctx.tempId);
+  const blocker = path.join(profileDir, 'words.json');
+  await importBackup({ app: 'nce', version: 1, data: { exams: { exams: [fakeExam(6)] }, transforms: { attempts: [], perStep: {} } } });
+  const examsBefore = await examHistory();
+  const transformsBefore = (await exportBackup()).data.transforms;
+  fs.rmSync(blocker, { recursive: true, force: true });
+  fs.mkdirSync(blocker);
+  fs.writeFileSync(path.join(blocker, 'keep'), 'x');
+  try {
+    const r = await post('/api/backup/import', {
+      app: 'nce',
+      version: 1,
+      data: {
+        // KEYS 顺序：progress, srs, vocab, plan, words, transforms, ..., dialogues, ielts, exams
+        progress: { attempts: [], wrong: {}, perQuestion: {} },
+        srs: { items: null }, // 坏：排在失败键之前
+        vocab: { stars: [{ word: 'banana' }] },
+        words: { states: {} }, // 写入会失败
+        transforms: { attempts: [{ id: 't1', kind: 'x', correct: true, ts: 1 }], perStep: {} },
+        dialogues: { attempts: 'x', completed: {} }, // 坏：排在失败键之后，先校验后写时同样会被列出
+        exams: { exams: [fakeExam(7)] },
+      },
+    });
+    assert.strictEqual(r.status, 500, `应返回 500：${r.raw.slice(0, 300)}`);
+    assert.ok(r.body, `500 也应是 JSON：${r.raw.slice(0, 300)}`);
+    assert.strictEqual(r.body.ok, false);
+    assert.deepStrictEqual(r.body.restored, ['progress', 'vocab']);
+    assert.strictEqual(r.body.failed, 'words');
+    assert.deepStrictEqual(r.body.notWritten, ['transforms', 'exams']);
+    assert.deepStrictEqual(r.body.skipped, ['srs', 'dialogues']);
+    assert.deepStrictEqual(Object.keys(r.body.skippedReasons).sort(), ['dialogues', 'srs']);
+    assert.ok(r.body.error.includes('words') && r.body.error.includes('快照'), r.body.error);
+    // 失败键之后的键没有被写
+    assert.deepStrictEqual(await examHistory(), examsBefore);
+    assert.deepStrictEqual((await exportBackup()).data.transforms, transformsBefore);
+    // 失败之前的键已经覆盖
+    assert.deepStrictEqual(isOk(await get('/api/vocab/stars')).words.map((s) => s.word), ['banana']);
+  } finally {
+    fs.rmSync(blocker, { recursive: true, force: true });
+    for (const name of fs.readdirSync(profileDir)) {
+      if (name.startsWith('words.json.tmp.')) fs.rmSync(path.join(profileDir, name), { force: true });
+    }
+  }
+  // 障碍移除后同一份合格数据可以正常导入
+  const ok = await importBackup({ app: 'nce', version: 1, data: { words: { states: {} } } });
+  assert.deepStrictEqual(ok.restored, ['words']);
 });
 
 // =====================================================================

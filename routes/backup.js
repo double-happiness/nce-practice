@@ -8,6 +8,9 @@
 //   响应仍是 200：{ ok: true, restored: [已导入的键], skipped: [跳过的键], skippedReasons: { 键: 原因 } }。
 //   与「data 是数组 / 没有可识别的键时 restored 为空、照样 200」一致：部分导入，跳过的键单独列出。
 // - 合格但缺了必需字段的键（如来自还没刷过题的档案的 progress: {}）补空默认值后写入，保持覆盖语义。
+// - 先把所有键校验完，再统一写；校验阶段不动任何文件。写入中途失败（磁盘满、权限等）就停下，返回 500：
+//   { ok: false, error, restored: [已覆盖的键], failed: 失败的键, notWritten: [之后没写的键], skipped, skippedReasons }，
+//   方便用户用快照回退（网页版 data/backups/，App 里导入前会自动做快照）。多文件之间不做事务，和其他写接口一致。
 // - 整体不是 { app: 'nce', data: 对象 } 时 400。
 const express = require('express');
 const path = require('path');
@@ -161,7 +164,8 @@ router.post('/backup/import', (req, res) => {
   if (body.app !== 'nce' || !body.data || typeof body.data !== 'object') {
     return res.status(400).json({ ok: false, error: '备份文件格式不正确（缺少 app:"nce" 或 data 对象）' });
   }
-  const restored = [];
+  // 第一步：所有键都校验完，再动任何文件
+  const toWrite = [];
   const skipped = [];
   const skippedReasons = {};
   for (const k of KEYS) {
@@ -172,8 +176,33 @@ router.post('/backup/import', (req, res) => {
       skippedReasons[k] = checked.error;
       continue;
     }
-    writeJSONAtomic(fileOf(k), checked.value);
-    restored.push(k);
+    toWrite.push({ key: k, value: checked.value });
+  }
+
+  // 第二步：统一写入。单个文件是原子的，多个文件之间不是；中途失败就停下，
+  // 告诉用户哪些键已经覆盖、哪个键失败、哪些还没写，方便用快照回退到导入前
+  const restored = [];
+  for (let i = 0; i < toWrite.length; i++) {
+    const { key, value } = toWrite[i];
+    try {
+      writeJSONAtomic(fileOf(key), value);
+    } catch (e) {
+      console.error(`[backup] 导入写入 ${key} 失败：${e.message}`);
+      const notWritten = toWrite.slice(i + 1).map((x) => x.key);
+      return res.status(500).json({
+        ok: false,
+        error:
+          `导入写入「${key}」时失败（${e.code || e.message}）。` +
+          `已覆盖：${restored.join('、') || '无'}；未写入：${[key, ...notWritten].join('、')}。` +
+          '当前档案可能只恢复了一部分，可用导入前的快照回退。',
+        restored,
+        failed: key,
+        notWritten,
+        skipped,
+        skippedReasons,
+      });
+    }
+    restored.push(key);
   }
   res.json({ ok: true, restored, skipped, skippedReasons });
 });
