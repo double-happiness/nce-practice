@@ -11,6 +11,7 @@ const reading = require('../lib/ielts-reading');
 const estimate = require('../lib/ielts-estimate');
 const activity = require('../lib/activity');
 const dedupe = require('../lib/client-dedupe');
+const { recordTime } = require('../lib/client-ts');
 const profile = require('../lib/profile');
 const { buildLookupDict } = require('../lib/wordlookup');
 const { readJSON } = require('../lib/store');
@@ -18,9 +19,10 @@ const { readJSON } = require('../lib/store');
 const router = express.Router();
 
 // 提交已落盘后再记学习活动；活动日志写失败只打日志，不把已成功的提交变成 500（否则客户端重试会产生重复记录）
-function recordActivity(correct, source) {
+// ts 可选：离线补传的记录传入作答时间（已经 lib/client-ts.js 校验），缺省为当前时间
+function recordActivity(correct, source, ts) {
   try {
-    activity.record(correct, source);
+    activity.record(correct, source, ts);
   } catch (e) {
     console.error(`[ielts] 学习活动记录失败 source=${source}: ${e.message}`);
   }
@@ -505,9 +507,19 @@ router.get('/ielts/speaking/:id', (req, res) => {
   res.json(s);
 });
 
-// POST /ielts/speaking/submit  body { itemId, part, durationSec, selfScores, notes, transcript?, metrics?, clientId? }
+// 按 ts 有序插入：离线补传的自评 ts 早于已有记录时，直接 push 会排在末尾，
+// saveUser 按数组位置裁剪（只留最后 MAX_RECORDS 条）时就会先裁掉比它新的记录。
+// 读取方（history、近 3 次均分、总分估算）都自行按 ts 排序，不依赖数组顺序；正常在线提交 ts 最新，等同 push。
+function insertByTs(list, entry) {
+  let i = list.length;
+  while (i > 0 && (list[i - 1].ts || 0) > entry.ts) i--;
+  list.splice(i, 0, entry);
+}
+
+// POST /ielts/speaking/submit  body { itemId, part, durationSec, selfScores, notes, transcript?, metrics?, clientId?, clientTs? }
 // transcript：语音识别转写（≤ 6000 字符）；metrics：流利度指标，只收白名单数值字段（规则见 lib/ielts.js）
 // clientId：前端离线补传队列（NCE.outbox）生成的幂等键；同一 clientId 重放只记一次，重复时返回 { ok, duplicate: true }
+// clientTs：作答发生时间，记录与学习活动按它落账（离线暂存的自评计入当天），规则见 lib/client-ts.js
 router.post('/ielts/speaking/submit', (req, res) => {
   const body = req.body;
   if (!isPlainObject(body)) return bad(res, '请求体必须是 JSON 对象');
@@ -549,15 +561,15 @@ router.post('/ielts/speaking/submit', (req, res) => {
     selfScores: sc.scores,
     band: planEngine.bandFromScores(sc.scores),
     notes,
-    ts: Date.now(),
+    ts: recordTime(body.clientTs),
   };
   if (transcript) entry.transcript = transcript;
   if (metrics && Object.keys(metrics).length) entry.metrics = metrics;
   const user = ielts.loadUser();
-  user.speakings.push(entry);
+  insertByTs(user.speakings, entry);
   ielts.saveUser(user);
   rememberClientId(body.clientId, 'ielts-speaking');
-  recordActivity(true, 'ielts-speaking');
+  recordActivity(true, 'ielts-speaking', entry.ts);
   res.json({ ok: true, entry, band: entry.band });
 });
 

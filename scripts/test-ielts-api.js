@@ -39,6 +39,8 @@
  *   A15 /api/backup/export 返回 { data: { ielts: {...} } }，ielts.writings 为数组。
  *   A16 speaking submit 的 part 与题目 part 不一致、未知 itemId 返回 400/404；notes 可缺省。
  *       带合法 clientId 的重复提交（离线补传重放）返回 { ok, duplicate: true }，不再记录。
+ *       clientTs（离线暂存时的作答时间）在最近 90 天内、不超前服务器 5 分钟时，记录与学习活动按它落账，
+ *       否则用服务器时间（规则见 lib/client-ts.js）；补传的旧记录在 ielts.json 里按 ts 有序插入。
  *   A17 GET /ielts/vocab 的 limit 超大时不会报错；条目带 topic/cefr/key/level 字段。
  */
 
@@ -931,6 +933,34 @@ test('speaking: clientId 格式不合法时忽略（照常记录、不去重）�
   const r = isOk(await speakSubmit({ clientId }));
   assert.ok(r.entry && !r.duplicate, '400 的那次不应占用 clientId');
   assert.strictEqual(await speakingCount(), before + 3);
+});
+
+test('speaking: 离线补传按 clientTs 落账（记录、学习活动日历、ielts.json 按 ts 有序），不可信的 clientTs 用服务器时间', async () => {
+  const DAY = 24 * 3600 * 1000;
+  const clientTs = Date.now() - 2 * DAY;
+  const dayKey = ymd(new Date(clientTs));
+  const calCount = (ov) => (ov.calendar.find((c) => c.date === dayKey) || { count: 0 }).count;
+  const ov0 = await overview();
+  const today0 = ov0.todayBySource['ielts-speaking'] || 0;
+  const r = isOk(await speakSubmit({ clientId: 'spkts' + Date.now().toString(36) + 'ab', clientTs }));
+  assert.strictEqual(r.entry.ts, clientTs, '补传记录应按作答时间落账');
+  const ov1 = await overview();
+  assert.strictEqual(calCount(ov1), calCount(ov0) + 1, '学习活动计入作答当天');
+  assert.strictEqual(ov1.todayBySource['ielts-speaking'] || 0, today0, '不计入今天');
+  const stored = JSON.parse(fs.readFileSync(tempIeltsFile(), 'utf8')).speakings;
+  const tsList = stored.map((x) => x.ts || 0);
+  assert.deepStrictEqual(tsList, tsList.slice().sort((a, b) => a - b), 'ielts.json 的 speakings 应按 ts 有序');
+  const h = isOk(await get('/api/ielts/history?type=speaking&limit=500'));
+  const items = Array.isArray(h) ? h : h.items;
+  assert.notStrictEqual(items[0].id, r.entry.id, '旧记录不应排在记录页最前');
+  assert.ok(items.some((x) => x.id === r.entry.id));
+
+  for (const bad of [Date.now() + DAY, Date.now() - 91 * DAY, String(clientTs)]) {
+    const before = Date.now();
+    const e = isOk(await speakSubmit({ clientTs: bad })).entry;
+    assert.ok(e.ts >= before && e.ts <= Date.now(), `clientTs=${bad} 应改用服务器时间，实际 ${e.ts}`);
+  }
+  assert.strictEqual((await overview()).todayBySource['ielts-speaking'] || 0, today0 + 3, '不可信 clientTs 的 3 条计入今天');
 });
 
 // =====================================================================
