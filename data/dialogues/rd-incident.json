@@ -1,0 +1,1488 @@
+[
+  {
+    "id": "dlg-rd-d09-01",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "It doesn't work.",
+    "titleCn": "这个用不了。",
+    "scene": "（研发英语 Day 09）在茶水间碰到 Priya，她早上给了你一个在本地启动环境的脚本，你试了，没用。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "Did my script help?",
+        "cn": "我给你的脚本有用吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. It doesn't work.",
+        "cn": "这个用不了。"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Oh. Let me look at it with you.",
+        "cn": "哦，我跟你一起看看。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-02",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "I got an error.",
+    "titleCn": "我遇到报错了。",
+    "scene": "（研发英语 Day 09）你第一次照着 README 在本地跑项目，mentor Arjun 在 Slack 上私信问你跑起来没有。",
+    "roles": [
+      "You",
+      "Arjun (Mentor)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Mentor)",
+        "en": "Can you run the project now?",
+        "cn": "项目现在能跑起来了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Not yet. I got an error.",
+        "cn": "我遇到报错了。"
+      },
+      {
+        "role": "Arjun (Mentor)",
+        "en": "OK. What does it say?",
+        "cn": "好，报错写的是什么？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-03",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "It was fine yesterday.",
+    "titleCn": "它昨天还好好的。",
+    "scene": "（研发英语 Day 09）午饭时，做客户端的 Ahmed 说测试环境的推送接口今天特别慢，问你是不是一直这样。",
+    "roles": [
+      "You",
+      "Ahmed (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "Is the push API always this slow?",
+        "cn": "推送接口一直都这么慢吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. It was fine yesterday.",
+        "cn": "它昨天还好好的。"
+      },
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "Hmm. So what changed today?",
+        "cn": "嗯，那今天改了什么？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-04",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "It crashed again.",
+    "titleCn": "它又崩了。",
+    "scene": "（研发英语 Day 09）你和 Omar 在他工位上结对调试在线状态服务，他去倒了杯水回来，测试环境里的服务又挂了。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "I'm back. What happened?",
+        "cn": "我回来了。怎么了？"
+      },
+      {
+        "role": "You",
+        "en": "Bad news. It crashed again.",
+        "cn": "它又崩了。"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "Again? Let's look at the logs together.",
+        "cn": "又崩了？我们一起看看日志。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-05",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "The service won't start.",
+    "titleCn": "服务启动不起来。",
+    "scene": "（研发英语 Day 09）早上刚到办公室，你想在本地启动网关服务，试了三次都起不来，旁边的 Rahul 看你一脸着急。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "You look worried. What's wrong?",
+        "cn": "你看起来很着急。怎么了？"
+      },
+      {
+        "role": "You",
+        "en": "The service won't start. I tried three times.",
+        "cn": "服务启动不起来。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Did you pull the latest code?",
+        "cn": "你拉最新代码了吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. I will try that now.",
+        "cn": "没有，我现在就试试。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-06",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "Here is the error message.",
+    "titleCn": "这是报错信息。",
+    "scene": "（研发英语 Day 09）你在 SRE 的 Slack 频道里问 K8s 上的一个部署问题，SRE 同事 Maria 让你把报错发过来。",
+    "roles": [
+      "You",
+      "Maria (SRE)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (SRE)",
+        "en": "Can you send me the full error?",
+        "cn": "能把完整的报错发我吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Here is the error message.",
+        "cn": "这是报错信息。"
+      },
+      {
+        "role": "Maria (SRE)",
+        "en": "Thanks. Give me five minutes.",
+        "cn": "谢谢，给我五分钟。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-07",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "I can't connect to Redis.",
+    "titleCn": "我连不上 Redis。",
+    "scene": "（研发英语 Day 09）站会结束后，负责搭新测试环境的 Fatima 在走廊上问大家用得怎么样，你的服务连不上测试环境里的 Redis。",
+    "roles": [
+      "You",
+      "Fatima (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Any problems with the new test environment?",
+        "cn": "新的测试环境有什么问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. I can't connect to Redis.",
+        "cn": "我连不上 Redis。"
+      },
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Sorry, the Redis host changed. I will send you the new address.",
+        "cn": "抱歉，Redis 换了主机。我把新地址发你。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-08",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "The request timed out.",
+    "titleCn": "请求超时了。",
+    "scene": "（研发英语 Day 09）你和 Sara 在会议室里联调网关的新接口，你用 curl 发了个请求，等了很久都没返回。",
+    "roles": [
+      "You",
+      "Sara (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Colleague)",
+        "en": "Did the API call work?",
+        "cn": "接口调通了吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. The request timed out.",
+        "cn": "请求超时了。"
+      },
+      {
+        "role": "Sara (Colleague)",
+        "en": "How long did it wait?",
+        "cn": "等了多久？"
+      },
+      {
+        "role": "You",
+        "en": "About thirty seconds.",
+        "cn": "大概三十秒。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-09",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "I run the command, but nothing happens.",
+    "titleCn": "我运行命令，但是没有任何反应。",
+    "scene": "（研发英语 Day 09）视频会议上，你共享屏幕给经理看一个数据迁移脚本，运行后终端什么输出都没有。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "OK, I see your screen. What's the problem?",
+        "cn": "好，我看到你的屏幕了。什么问题？"
+      },
+      {
+        "role": "You",
+        "en": "I run the command, but nothing happens.",
+        "cn": "我运行命令，但是没有任何反应。"
+      },
+      {
+        "role": "Manager",
+        "en": "No output at all?",
+        "cn": "一点输出都没有吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. Nothing at all.",
+        "cn": "没有，什么都没有。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d09-10",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day09",
+      "title": "R&D English Day 09: Describing Simple Problems",
+      "titleCn": "研发英语 Day 09：描述简单问题",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "It works locally, but not on staging.",
+    "titleCn": "在本地是好的，但在 staging 上不行。",
+    "scene": "（研发英语 Day 09）PM 在 Slack 上问能不能在 staging 上看新功能，可你的代码在本地是好的，部署到 staging 就不行。",
+    "roles": [
+      "You",
+      "PM"
+    ],
+    "turns": [
+      {
+        "role": "PM",
+        "en": "Can I see the new feature on staging?",
+        "cn": "我能在 staging 上看看新功能吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, not yet. It works locally, but not on staging.",
+        "cn": "在本地是好的，但在 staging 上不行。"
+      },
+      {
+        "role": "PM",
+        "en": "OK. Please ping me later.",
+        "cn": "好，晚点跟我说一声。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-01",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "It only happens on Android.",
+    "titleCn": "这个问题只在安卓上出现。",
+    "scene": "（研发英语 Day 31）站会刚结束，QA 同事 Maria 叫住你，问推送收不到的 bug 在 iPhone 上有没有，你昨天已经用两台手机试过了。",
+    "roles": [
+      "You",
+      "Maria (QA)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (QA)",
+        "en": "Does the push bug happen on iPhone too?",
+        "cn": "推送那个 bug 在 iPhone 上也有吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. It only happens on Android.",
+        "cn": "这个问题只在安卓上出现。"
+      },
+      {
+        "role": "Maria (QA)",
+        "en": "OK. I will add that to the ticket.",
+        "cn": "好，我把这一点加到工单里。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-02",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "I can't reproduce it locally.",
+    "titleCn": "我在本地复现不了。",
+    "scene": "（研发英语 Day 31）走廊上碰到 PM Fatima，她问你昨天她报的登录 bug 怎么样了，你在自己电脑上试了好几次都没出现。",
+    "roles": [
+      "You",
+      "Fatima (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (PM)",
+        "en": "Any news on the login bug?",
+        "cn": "登录那个 bug 有进展吗？"
+      },
+      {
+        "role": "You",
+        "en": "Not yet. I can't reproduce it locally.",
+        "cn": "我在本地复现不了。"
+      },
+      {
+        "role": "Fatima (PM)",
+        "en": "Hmm. It happens on my phone every day.",
+        "cn": "嗯……在我手机上每天都出现。"
+      },
+      {
+        "role": "You",
+        "en": "Can I borrow your phone for ten minutes?",
+        "cn": "能借你手机用十分钟吗？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-03",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Messages show up twice in the chat.",
+    "titleCn": "聊天里的消息会显示两次。",
+    "scene": "（研发英语 Day 31）午饭时，客户端组的 Arjun 问你新版聊天功能上线后有没有问题，你想起早上测试时看到的现象。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Any problems with the new chat release?",
+        "cn": "新版聊天上线后有问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, one. Messages show up twice in the chat.",
+        "cn": "聊天里的消息会显示两次。"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Really? I saw that too this morning.",
+        "cn": "真的？我今天早上也看到了。"
+      },
+      {
+        "role": "You",
+        "en": "Good. Then it's not just my phone.",
+        "cn": "那就好，说明不只是我手机的问题。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-04",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "Can you walk me through the steps?",
+    "titleCn": "你能带我一步一步过一遍操作步骤吗？",
+    "scene": "（研发英语 Day 31）视频会议上，客服组的 Sara 说有用户反馈发不了语音消息，你想先弄清楚用户是怎么操作的。",
+    "roles": [
+      "You",
+      "Sara (Support)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Support)",
+        "en": "A user can't send voice messages.",
+        "cn": "有个用户发不了语音消息。"
+      },
+      {
+        "role": "You",
+        "en": "OK. Can you walk me through the steps?",
+        "cn": "你能带我一步一步过一遍操作步骤吗？"
+      },
+      {
+        "role": "Sara (Support)",
+        "en": "Sure. First, open a group chat. Then hold the mic button.",
+        "cn": "好的。先打开一个群聊，然后按住麦克风按钮。"
+      },
+      {
+        "role": "You",
+        "en": "Got it. And what happens then?",
+        "cn": "明白。然后会怎样？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-05",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "This has happened three times since Monday.",
+    "titleCn": "从周一到现在，这个问题已经出现三次了。",
+    "scene": "（研发英语 Day 31）这周你值班结束，把 on-call 交接给 SRE 同事 Omar，他问在线状态服务最近还会不会自己重启。",
+    "roles": [
+      "You",
+      "Omar (SRE)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (SRE)",
+        "en": "Is the presence service still restarting?",
+        "cn": "在线状态服务还在重启吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. This has happened three times since Monday.",
+        "cn": "从周一到现在，这个问题已经出现三次了。"
+      },
+      {
+        "role": "Omar (SRE)",
+        "en": "That's a lot. I will watch it this week.",
+        "cn": "挺多的。这周我盯着它。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-06",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "Some users are getting 502 errors from the gateway.",
+    "titleCn": "有些用户一直收到网关返回的 502 错误。",
+    "scene": "（研发英语 Day 31）每周的 bug 评审会上，经理 Ahmed 打开一个新工单，问你这是什么问题。",
+    "roles": [
+      "You",
+      "Ahmed (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Manager)",
+        "en": "What's this ticket about?",
+        "cn": "这个工单是什么问题？"
+      },
+      {
+        "role": "You",
+        "en": "Some users are getting 502 errors from the gateway.",
+        "cn": "有些用户一直收到网关返回的 502 错误。"
+      },
+      {
+        "role": "Ahmed (Manager)",
+        "en": "All the time, or only at peak hours?",
+        "cn": "一直这样，还是只在高峰期？"
+      },
+      {
+        "role": "You",
+        "en": "Only at peak hours, around 9 p.m.",
+        "cn": "只在高峰期，晚上九点左右。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-07",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "It works fine on staging, but not in production.",
+    "titleCn": "在 staging 上没问题，但在生产环境就不行。",
+    "scene": "（研发英语 Day 31）在茶水间碰到 mentor Rahul，他问你新接口进展如何，你正被一个奇怪的问题困扰：同一份代码在两个环境表现不一样。",
+    "roles": [
+      "You",
+      "Rahul (Mentor)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Mentor)",
+        "en": "How's the new API going?",
+        "cn": "新接口进展怎么样？"
+      },
+      {
+        "role": "You",
+        "en": "Not great. It works fine on staging, but not in production.",
+        "cn": "在 staging 上没问题，但在生产环境就不行。"
+      },
+      {
+        "role": "Rahul (Mentor)",
+        "en": "Interesting. Can you show me the error?",
+        "cn": "有意思。给我看看报错？"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Let's go to my desk.",
+        "cn": "好，去我工位看吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-08",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "I expected a 200, but I got a 401 instead.",
+    "titleCn": "我预期返回 200，结果返回的是 401。",
+    "scene": "（研发英语 Day 31）你调鉴权接口时一直被拒绝，在鉴权组的 Slack 频道里发了消息，负责这个接口的 Priya 回复了你。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "Hi, I saw your message. What's the problem?",
+        "cn": "嗨，看到你的消息了。什么问题？"
+      },
+      {
+        "role": "You",
+        "en": "My token is valid. I expected a 200, but I got a 401 instead.",
+        "cn": "我预期返回 200，结果返回的是 401。"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "That's strange. Can you send me the request?",
+        "cn": "这就怪了。你能把请求发我看看吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Just a second.",
+        "cn": "好的，稍等。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-09",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "To reproduce, log in on two phones, then send a message.",
+    "titleCn": "要复现的话，先在两台手机上登录，然后发一条消息。",
+    "scene": "（研发英语 Day 31）新来的 QA 同事 Joy 在测\"消息重复\"的 bug，说怎么试都看不到，你走到她工位告诉她复现步骤。",
+    "roles": [
+      "You",
+      "Joy (QA)"
+    ],
+    "turns": [
+      {
+        "role": "Joy (QA)",
+        "en": "I tried, but I can't see the duplicate messages.",
+        "cn": "我试过了，但看不到重复的消息。"
+      },
+      {
+        "role": "You",
+        "en": "To reproduce, log in on two phones, then send a message.",
+        "cn": "要复现的话，先在两台手机上登录，然后发一条消息。"
+      },
+      {
+        "role": "Joy (QA)",
+        "en": "Oh, two phones! Got it. Let me try again.",
+        "cn": "哦，要两台手机！明白了，我再试一下。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d31-10",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day31",
+      "title": "R&D English Day 31: Bug Symptoms and Repro Steps",
+      "titleCn": "研发英语 Day 31：现象与复现",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "When I log out, I still show as online for five minutes.",
+    "titleCn": "我退出登录以后，还会显示在线五分钟。",
+    "scene": "（研发英语 Day 31）sprint 演示会上，客户端组的 Lukas 问你在线状态功能还有没有已知问题。",
+    "roles": [
+      "You",
+      "Lukas (Client Team)"
+    ],
+    "turns": [
+      {
+        "role": "Lukas (Client Team)",
+        "en": "Any known issues with presence?",
+        "cn": "在线状态还有已知问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "Just one. When I log out, I still show as online for five minutes.",
+        "cn": "我退出登录以后，还会显示在线五分钟。"
+      },
+      {
+        "role": "Lukas (Client Team)",
+        "en": "I see. Is there a ticket for it?",
+        "cn": "明白了。这个有工单吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. I will send you the link.",
+        "cn": "有，我把链接发你。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-01",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "My guess is it's a timeout issue.",
+    "titleCn": "我猜是超时的问题。",
+    "scene": "（研发英语 Day 32）你在工位上看报警，Rahul 走过来问你，为什么今天早上有些用户没收到消息。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Some users didn't get their messages this morning. Any idea why?",
+        "cn": "今天早上有些用户没收到消息。知道为什么吗？"
+      },
+      {
+        "role": "You",
+        "en": "Not sure yet. My guess is it's a timeout issue.",
+        "cn": "我猜是超时的问题。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Could be. I saw some slow requests too.",
+        "cn": "有可能。我也看到了一些慢请求。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-02",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "I'll push a fix by EOD.",
+    "titleCn": "我今天下班前把修复提交上去。",
+    "scene": "（研发英语 Day 32）午饭排队时，PM Maria 问你登录那个 bug 今天能不能修好。",
+    "roles": [
+      "You",
+      "Maria (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (PM)",
+        "en": "Can we fix the login bug today?",
+        "cn": "登录那个 bug 今天能修好吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. I'll push a fix by EOD.",
+        "cn": "我今天下班前把修复提交上去。"
+      },
+      {
+        "role": "Maria (PM)",
+        "en": "Great! Please ping me when it's done.",
+        "cn": "太好了！弄好了跟我说一声。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-03",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "It looks like a memory leak in the gateway.",
+    "titleCn": "看起来像是网关有内存泄漏。",
+    "scene": "（研发英语 Day 32）SRE Ahmed 在 Slack 告警频道里贴了一张图，网关 pod 的内存一直在涨，他 @ 你问怎么看。",
+    "roles": [
+      "You",
+      "Ahmed (SRE)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (SRE)",
+        "en": "Gateway memory keeps going up and never goes down.",
+        "cn": "网关内存一直在涨，从来不降。"
+      },
+      {
+        "role": "You",
+        "en": "It looks like a memory leak in the gateway.",
+        "cn": "看起来像是网关有内存泄漏。"
+      },
+      {
+        "role": "Ahmed (SRE)",
+        "en": "Agreed. Can you take a look?",
+        "cn": "同意。你能看一下吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure, I'm on it.",
+        "cn": "好，我马上看。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-04",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "I'm still looking into the root cause.",
+    "titleCn": "我还在查根本原因。",
+    "scene": "（研发英语 Day 32）经理 Fatima 在 Slack 上私信你，问昨天那个消息 bug 有没有进展。",
+    "roles": [
+      "You",
+      "Fatima (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Manager)",
+        "en": "Hi, any news on the message bug?",
+        "cn": "嗨，消息那个 bug 有进展吗？"
+      },
+      {
+        "role": "You",
+        "en": "Not yet. I'm still looking into the root cause.",
+        "cn": "我还在查根本原因。"
+      },
+      {
+        "role": "Fatima (Manager)",
+        "en": "OK. Let me know if you need help.",
+        "cn": "好，需要帮忙就说。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-05",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "I'm pretty sure it's the new config change.",
+    "titleCn": "我基本确定是新的配置改动导致的。",
+    "scene": "（研发英语 Day 32）你和 Arjun 在会议室里一起排查，他发现报错是昨天下午三点刚过开始的，你想起三点正好上了一个配置改动。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "The errors started yesterday, right after 3 p.m.",
+        "cn": "报错是昨天下午三点刚过开始的。"
+      },
+      {
+        "role": "You",
+        "en": "Oh. I'm pretty sure it's the new config change.",
+        "cn": "我基本确定是新的配置改动导致的。"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Right, we changed it at 3 p.m. Let's check it.",
+        "cn": "对，我们就是三点改的。看一下吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-06",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "It's probably because the connection pool is too small.",
+    "titleCn": "很可能是因为连接池太小了。",
+    "scene": "（研发英语 Day 32）mentor Omar 带你看 MySQL 的监控面板，发现高峰期很多请求都在排队等连接。",
+    "roles": [
+      "You",
+      "Omar (Mentor)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Mentor)",
+        "en": "Why are so many requests waiting?",
+        "cn": "为什么这么多请求在等？"
+      },
+      {
+        "role": "You",
+        "en": "It's probably because the connection pool is too small.",
+        "cn": "很可能是因为连接池太小了。"
+      },
+      {
+        "role": "Omar (Mentor)",
+        "en": "Good point. How big is the pool now?",
+        "cn": "有道理。现在连接池多大？"
+      },
+      {
+        "role": "You",
+        "en": "Only ten connections.",
+        "cn": "只有 10 个连接。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-07",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "For now, we can increase the timeout as a workaround.",
+    "titleCn": "我们可以先调大超时时间，作为临时方案。",
+    "scene": "（研发英语 Day 32）bug 讨论会上，经理问今晚流量高峰之前能不能先把报错止住。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "Can we stop the errors before tonight's peak?",
+        "cn": "今晚高峰前能先把报错止住吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. For now, we can increase the timeout as a workaround.",
+        "cn": "我们可以先调大超时时间，作为临时方案。"
+      },
+      {
+        "role": "Manager",
+        "en": "OK, let's do that first.",
+        "cn": "好，先这么办。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-08",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "The long-term fix will take a couple of days.",
+    "titleCn": "彻底的修复要花几天时间。",
+    "scene": "（研发英语 Day 32）在茶水间碰到 PM Sara，她说临时方案已经上线了，问你真正修好还要多久。",
+    "roles": [
+      "You",
+      "Sara (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (PM)",
+        "en": "The workaround is live. What about the real fix?",
+        "cn": "临时方案已经上线了。那真正的修复呢？"
+      },
+      {
+        "role": "You",
+        "en": "The long-term fix will take a couple of days.",
+        "cn": "彻底的修复要花几天时间。"
+      },
+      {
+        "role": "Sara (PM)",
+        "en": "That's fine. Thanks for the update.",
+        "cn": "没问题，谢谢你同步。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-09",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "I haven't confirmed it yet, but the logs point to Redis.",
+    "titleCn": "我还没确认，不过日志显示问题出在 Redis。",
+    "scene": "（研发英语 Day 32）跨团队视频会上，Redis 平台组的 Priya 问你，凭什么说是 Redis 的问题。",
+    "roles": [
+      "You",
+      "Priya (Platform Team)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Platform Team)",
+        "en": "Are you sure it's a Redis problem?",
+        "cn": "你确定是 Redis 的问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "I haven't confirmed it yet, but the logs point to Redis.",
+        "cn": "我还没确认，不过日志显示问题出在 Redis。"
+      },
+      {
+        "role": "Priya (Platform Team)",
+        "en": "OK. Can you share the logs with me?",
+        "cn": "好，能把日志发我看看吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure, I'll send them now.",
+        "cn": "好，我现在就发。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d32-10",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day32",
+      "title": "R&D English Day 32: Bug Causes and Fix Plans",
+      "titleCn": "研发英语 Day 32：原因与修复",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "I've added more logs to narrow it down if it happens again.",
+    "titleCn": "我加了更多日志，如果再出现，就能缩小范围。",
+    "scene": "（研发英语 Day 32）一个偶发 bug 今天一直没再出现，下班前今晚值班的 Luca 来你工位问，晚上又出现了怎么办。",
+    "roles": [
+      "You",
+      "Luca (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Luca (Colleague)",
+        "en": "I'm on call tonight. What if the bug comes back?",
+        "cn": "我今晚值班。要是 bug 又出现了怎么办？"
+      },
+      {
+        "role": "You",
+        "en": "Don't worry. I've added more logs to narrow it down if it happens again.",
+        "cn": "我加了更多日志，如果再出现，就能缩小范围。"
+      },
+      {
+        "role": "Luca (Colleague)",
+        "en": "Nice. Then I'll check the new logs first.",
+        "cn": "好，那我先看新加的日志。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-01",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "We're still investigating.",
+    "titleCn": "我们还在排查。",
+    "scene": "（研发英语 Day 43）晚上 9 点，客服组的 Fatima 在 Slack 上私信你，说用户投诉消息很慢，问修好了没有；你们还没找到原因。",
+    "roles": [
+      "You",
+      "Fatima (Support)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Support)",
+        "en": "Hi, users say messages are slow. Is it fixed yet?",
+        "cn": "嗨，用户说消息很慢。修好了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Not yet. We're still investigating.",
+        "cn": "我们还在排查。"
+      },
+      {
+        "role": "Fatima (Support)",
+        "en": "OK. Please let me know when it's fixed.",
+        "cn": "好的。修好了请告诉我。"
+      },
+      {
+        "role": "You",
+        "en": "Sure. I'll message you right away.",
+        "cn": "好的，我第一时间发消息给你。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-02",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "Is anyone else seeing this?",
+    "titleCn": "还有别人也遇到这个问题吗？",
+    "scene": "（研发英语 Day 43）上午 10 点，你发的测试消息一直没送达，团队 Slack 频道里 Arjun 也说自己有问题，你想确认是不是大家都这样。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Hmm, my test messages are not arriving.",
+        "cn": "嗯，我发的测试消息一直没到。"
+      },
+      {
+        "role": "You",
+        "en": "Mine too. Is anyone else seeing this?",
+        "cn": "还有别人也遇到这个问题吗？"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Yes, same here. Users are complaining too.",
+        "cn": "对，我这边也一样。用户也在投诉了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-03",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "I just got paged. The gateway is down.",
+    "titleCn": "我刚收到值班告警，网关挂了。",
+    "scene": "（研发英语 Day 43）凌晨两点你在值班，手机告警把你叫醒，你一个人搞不定，打电话给负责网关的 Omar。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "Hello? It's 2 a.m. What's going on?",
+        "cn": "喂？现在是凌晨两点，出什么事了？"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, Omar. I just got paged. The gateway is down.",
+        "cn": "我刚收到值班告警，网关挂了。"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "OK. I'm opening my laptop now.",
+        "cn": "好，我现在就打开电脑。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-04",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "Is it affecting all users or just some?",
+    "titleCn": "是影响所有用户，还是只影响一部分？",
+    "scene": "（研发英语 Day 43）下午的线上故障视频会议刚开始，Priya 说登录接口在报错，你想先搞清楚影响范围。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "The login API is returning errors.",
+        "cn": "登录接口在报错。"
+      },
+      {
+        "role": "You",
+        "en": "Is it affecting all users or just some?",
+        "cn": "是影响所有用户，还是只影响一部分？"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Just some. Only users in Saudi Arabia, I think.",
+        "cn": "只是一部分。我觉得只有沙特的用户。"
+      },
+      {
+        "role": "You",
+        "en": "OK. Let's check that region first.",
+        "cn": "好，我们先查那个区域。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-05",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "Latency has gone up a lot since 3 p.m.",
+    "titleCn": "从下午 3 点开始，延迟涨了很多。",
+    "scene": "（研发英语 Day 43）下午 4 点在茶水间碰到经理 Ahmed，他随口问网关今天怎么样，你刚看过 Grafana 面板。",
+    "roles": [
+      "You",
+      "Ahmed (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Manager)",
+        "en": "Hi, how's the gateway today? All good?",
+        "cn": "嗨，网关今天怎么样？都正常吗？"
+      },
+      {
+        "role": "You",
+        "en": "Not really. Latency has gone up a lot since 3 p.m.",
+        "cn": "从下午 3 点开始，延迟涨了很多。"
+      },
+      {
+        "role": "Ahmed (Manager)",
+        "en": "Oh no. How bad is it?",
+        "cn": "哎呀，有多严重？"
+      },
+      {
+        "role": "You",
+        "en": "About two seconds. It's usually 200 milliseconds.",
+        "cn": "大概两秒。平时是 200 毫秒。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-06",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "Impact: about 20 percent of users can't send messages.",
+    "titleCn": "影响范围：大约 20% 的用户发不了消息。",
+    "scene": "（研发英语 Day 43）故障还在处理，PM Sara 在故障频道里请你写一句话说明影响范围，她要转给业务团队。",
+    "roles": [
+      "You",
+      "Sara (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (PM)",
+        "en": "Can you write a short summary for the business team?",
+        "cn": "你能给业务团队写个简短的说明吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Impact: about 20 percent of users can't send messages.",
+        "cn": "影响范围：大约 20% 的用户发不了消息。"
+      },
+      {
+        "role": "Sara (PM)",
+        "en": "Thanks. I'll share it with them now.",
+        "cn": "谢谢，我现在就转给他们。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-07",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "I've created an incident channel. Let's move the discussion there.",
+    "titleCn": "我建了一个故障处理频道，我们到那边去讨论吧。",
+    "scene": "（研发英语 Day 43）公司的 #engineering 大群里，很多人在问网关的事，消息越刷越多，你是这次故障的负责人。",
+    "roles": [
+      "You",
+      "Maria (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Colleague)",
+        "en": "Is the gateway issue fixed? This channel is getting busy.",
+        "cn": "网关的问题修好了吗？这个频道消息越来越多了。"
+      },
+      {
+        "role": "You",
+        "en": "Not yet. I've created an incident channel. Let's move the discussion there.",
+        "cn": "我建了一个故障处理频道，我们到那边去讨论吧。"
+      },
+      {
+        "role": "Maria (Colleague)",
+        "en": "Good idea. I'll join now.",
+        "cn": "好主意，我现在就加进去。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-08",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "Quick update: we've found the cause and are working on a fix.",
+    "titleCn": "简单同步一下：我们已经找到原因，正在修复。",
+    "scene": "（研发英语 Day 43）大家在会议室集中处理故障，经理 Ahmed 开完别的会刚赶过来，问现在进展到哪了。",
+    "roles": [
+      "You",
+      "Ahmed (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Manager)",
+        "en": "Sorry, I just got here. Where are we now?",
+        "cn": "抱歉，我刚到。现在进展到哪了？"
+      },
+      {
+        "role": "You",
+        "en": "Quick update: we've found the cause and are working on a fix.",
+        "cn": "简单同步一下：我们已经找到原因，正在修复。"
+      },
+      {
+        "role": "Ahmed (Manager)",
+        "en": "Great. How long will the fix take?",
+        "cn": "好。修复要多久？"
+      },
+      {
+        "role": "You",
+        "en": "About 20 minutes, I think.",
+        "cn": "我估计大概 20 分钟。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-09",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Next update in 30 minutes, or sooner if anything changes.",
+    "titleCn": "30 分钟后再同步，有变化的话会更早更新。",
+    "scene": "（研发英语 Day 43）修复正在测试，客服组的 Noor 在 Slack huddle（语音通话）里问你什么时候有新消息，她要回复客户。",
+    "roles": [
+      "You",
+      "Noor (Support)"
+    ],
+    "turns": [
+      {
+        "role": "Noor (Support)",
+        "en": "Customers keep asking us. When will you have more news?",
+        "cn": "客户一直在问。你们什么时候能有新消息？"
+      },
+      {
+        "role": "You",
+        "en": "Next update in 30 minutes, or sooner if anything changes.",
+        "cn": "30 分钟后再同步，有变化的话会更早更新。"
+      },
+      {
+        "role": "Noor (Support)",
+        "en": "Perfect. I'll tell the customers that.",
+        "cn": "太好了，我就这么跟客户说。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d43-10",
+    "category": "rdincident",
+    "chain": {
+      "id": "rd-day43",
+      "title": "R&D English Day 43: Production Incidents",
+      "titleCn": "研发英语 Day 43：线上故障",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "Things are back to normal. I'll keep an eye on the dashboards.",
+    "titleCn": "一切都恢复正常了，我会继续盯着监控面板。",
+    "scene": "（研发英语 Day 43）晚上 7 点故障已经修好，Priya 下班路过你的工位，问现在都好了没有。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "Long day! Is everything OK now?",
+        "cn": "今天真够长的！现在都好了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. Things are back to normal. I'll keep an eye on the dashboards.",
+        "cn": "一切都恢复正常了，我会继续盯着监控面板。"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Nice work today. Don't stay too late!",
+        "cn": "今天干得漂亮。别待太晚！"
+      }
+    ]
+  }
+]

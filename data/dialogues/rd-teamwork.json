@@ -1,0 +1,1475 @@
+[
+  {
+    "id": "dlg-rd-d44-01",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "This part is a bit unclear to me.",
+    "titleCn": "这部分我有点没看明白。",
+    "scene": "（研发英语 Day 44）Teams 视频会上，Priya 共享屏幕讲完新的登录流程，问大家有没有问题，你对第三步那段没看懂。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "That's the new login flow. Any questions?",
+        "cn": "这就是新的登录流程。有问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, step three. This part is a bit unclear to me.",
+        "cn": "这部分我有点没看明白。"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "No problem. Let me explain it again.",
+        "cn": "没问题，我再讲一遍。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-02",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "What problem are we trying to solve?",
+    "titleCn": "我们要解决的是什么问题？",
+    "scene": "（研发英语 Day 44）Omar 在 Slack 上发来一句\"群聊能不能加已读回执\"，你想先弄清楚这个需求背后到底要解决什么问题。",
+    "roles": [
+      "You",
+      "Omar (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (PM)",
+        "en": "Can we add read receipts to group chats?",
+        "cn": "群聊能加已读回执吗？"
+      },
+      {
+        "role": "You",
+        "en": "Maybe. What problem are we trying to solve?",
+        "cn": "我们要解决的是什么问题？"
+      },
+      {
+        "role": "Omar (PM)",
+        "en": "Users don't know if their team saw the message.",
+        "cn": "用户不知道团队有没有看到消息。"
+      },
+      {
+        "role": "You",
+        "en": "I see. Let me think about the best way.",
+        "cn": "明白了。我想想最好的做法。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-03",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Who is the target user for this feature?",
+    "titleCn": "这个功能的目标用户是谁？",
+    "scene": "（研发英语 Day 44）在咖啡机旁碰到 Fatima，她说起下个季度要做一个新的管理后台，你先问这是给谁用的。",
+    "roles": [
+      "You",
+      "Fatima (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (PM)",
+        "en": "Next quarter, we're building a new admin dashboard.",
+        "cn": "下个季度我们要做一个新的管理后台。"
+      },
+      {
+        "role": "You",
+        "en": "Who is the target user for this feature?",
+        "cn": "这个功能的目标用户是谁？"
+      },
+      {
+        "role": "Fatima (PM)",
+        "en": "Mostly IT admins at big companies.",
+        "cn": "主要是大公司的 IT 管理员。"
+      },
+      {
+        "role": "You",
+        "en": "Got it. So permissions are really important here.",
+        "cn": "明白了。那这里权限很重要。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-04",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "Can you walk me through the user flow?",
+    "titleCn": "你能带我过一遍用户流程吗？",
+    "scene": "（研发英语 Day 44）Priya 把邀请成员的设计稿链接发给你，你走到她的工位，请她按步骤讲一遍用户怎么操作。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "Here's the design for inviting new members.",
+        "cn": "这是邀请新成员的设计稿。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks. Can you walk me through the user flow?",
+        "cn": "你能带我过一遍用户流程吗？"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "Sure. First, the admin clicks \"Invite,\" then enters an email.",
+        "cn": "好的。先是管理员点\"邀请\"，然后输入邮箱。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-05",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "Is this a must-have or a nice-to-have?",
+    "titleCn": "这个是必须要有的，还是有了更好？",
+    "scene": "（研发英语 Day 44）Backlog 梳理会上，Omar 在白板上列了一长串需求，又说这个版本还想加表情回应，你想知道它的优先级。",
+    "roles": [
+      "You",
+      "Omar (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (PM)",
+        "en": "We also want emoji reactions in this version.",
+        "cn": "这个版本我们还想加表情回应。"
+      },
+      {
+        "role": "You",
+        "en": "Is this a must-have or a nice-to-have?",
+        "cn": "这个是必须要有的，还是有了更好？"
+      },
+      {
+        "role": "Omar (PM)",
+        "en": "It's a nice-to-have. We can move it to the next version.",
+        "cn": "有了更好。可以挪到下个版本。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-06",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "Is group chat search in scope for this release?",
+    "titleCn": "群聊搜索在这次发布的范围内吗？",
+    "scene": "（研发英语 Day 44）站会结束后，Fatima 留下几个人过一遍三月版本的范围，文档里提到了搜索，但没写这次做不做。",
+    "roles": [
+      "You",
+      "Fatima (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (PM)",
+        "en": "Let's go over the scope for the March release.",
+        "cn": "我们过一下三月版本的范围。"
+      },
+      {
+        "role": "You",
+        "en": "Is group chat search in scope for this release?",
+        "cn": "群聊搜索在这次发布的范围内吗？"
+      },
+      {
+        "role": "Fatima (PM)",
+        "en": "No, it's out of scope for now.",
+        "cn": "不在，目前不在范围内。"
+      },
+      {
+        "role": "You",
+        "en": "OK. Let's track it in a separate ticket.",
+        "cn": "好，那单开一个 ticket 记下来。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-07",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "What's the expected behavior if the message fails to send?",
+    "titleCn": "如果消息发送失败，预期的表现是什么？",
+    "scene": "（研发英语 Day 44）午饭时 Priya 聊起她正在写的发文件需求，你做 IM，马上想到网络不好、发送失败时该怎么办。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "In the new version, users can send files up to 50 MB.",
+        "cn": "新版本里，用户可以发最大 50 MB 的文件。"
+      },
+      {
+        "role": "You",
+        "en": "OK. What's the expected behavior if the message fails to send?",
+        "cn": "如果消息发送失败，预期的表现是什么？"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "Good question. Show a red icon, and let users try again.",
+        "cn": "好问题。显示一个红色图标，让用户重试。"
+      },
+      {
+        "role": "You",
+        "en": "Got it. I'll add that to my notes.",
+        "cn": "明白了。我记到笔记里。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-08",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "When you say \"real-time,\" how fast does it need to be?",
+    "titleCn": "你说的\"实时\"，具体需要多快？",
+    "scene": "（研发英语 Day 44）Slack huddle（语音通话）里，Omar 说在线状态要\"实时\"更新，你要问清楚延迟要求，再决定方案。",
+    "roles": [
+      "You",
+      "Omar (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (PM)",
+        "en": "The online status should update in real time.",
+        "cn": "在线状态要实时更新。"
+      },
+      {
+        "role": "You",
+        "en": "When you say \"real-time,\" how fast does it need to be?",
+        "cn": "你说的\"实时\"，具体需要多快？"
+      },
+      {
+        "role": "Omar (PM)",
+        "en": "Within three seconds is OK for users.",
+        "cn": "三秒以内用户就能接受。"
+      },
+      {
+        "role": "You",
+        "en": "Great. Our current setup can do that.",
+        "cn": "很好。我们现在的架构做得到。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-09",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Has this requirement changed since we last talked?",
+    "titleCn": "我们上次聊过之后，这个需求有变吗？",
+    "scene": "（研发英语 Day 44）你休了两天假回来，早上在电梯里碰到 Priya，她问你今天是不是开始做消息置顶功能。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "Welcome back! Are you starting on pinned messages today?",
+        "cn": "欢迎回来！你今天开始做消息置顶吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. Has this requirement changed since we last talked?",
+        "cn": "我们上次聊过之后，这个需求有变吗？"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "A little. Users can now pin up to five messages.",
+        "cn": "改了一点。现在用户最多能置顶五条消息。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks. I'll read the latest doc first.",
+        "cn": "谢谢。我先看一下最新的文档。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d44-10",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day44",
+      "title": "R&D English Day 44: Clarifying Requirements",
+      "titleCn": "研发英语 Day 44：澄清需求",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "Could you update the ticket so everyone is on the same page?",
+    "titleCn": "你能更新一下 ticket，让大家理解一致吗？",
+    "scene": "（研发英语 Day 44）需求会快结束时，大家口头定下消息保存 90 天而不是 30 天，你请 Fatima 写进 ticket，免得 QA 和前端理解不一样。",
+    "roles": [
+      "You",
+      "Fatima (PM)",
+      "Sara (QA)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (PM)",
+        "en": "OK, so we'll keep messages for 90 days, not 30.",
+        "cn": "好，那消息保存 90 天，不是 30 天。"
+      },
+      {
+        "role": "You",
+        "en": "Could you update the ticket so everyone is on the same page?",
+        "cn": "你能更新一下 ticket，让大家理解一致吗？"
+      },
+      {
+        "role": "Fatima (PM)",
+        "en": "Sure, I'll do it right after this meeting.",
+        "cn": "没问题，会一结束我就改。"
+      },
+      {
+        "role": "Sara (QA)",
+        "en": "Thanks, that helps me with testing too.",
+        "cn": "谢谢，这对我测试也有帮助。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-01",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "Who's the point of contact on the billing team?",
+    "titleCn": "计费组那边的对接人是谁？",
+    "scene": "（研发英语 Day 47）你在工位看新任务，发现要用到计费服务的数据，mentor Priya 正好走过来问你进展。",
+    "roles": [
+      "You",
+      "Priya (Mentor)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Mentor)",
+        "en": "This task needs data from the billing service.",
+        "cn": "这个任务要用到计费服务的数据。"
+      },
+      {
+        "role": "You",
+        "en": "OK. Who's the point of contact on the billing team?",
+        "cn": "计费组那边的对接人是谁？"
+      },
+      {
+        "role": "Priya (Mentor)",
+        "en": "Ahmed. He's their tech lead.",
+        "cn": "Ahmed，他是他们组的技术负责人。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks. I'll message him today.",
+        "cn": "谢谢，我今天就给他发消息。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-02",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "Could you share a sample request and response?",
+    "titleCn": "能发一份请求和响应的示例吗？",
+    "scene": "（研发英语 Day 47）你在 Slack 上私信计费组的 Ahmed，他发来了接口文档，但文档里一个例子都没有。",
+    "roles": [
+      "You",
+      "Ahmed (Billing Team)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Billing Team)",
+        "en": "Here's the API doc. Let me know if you have questions.",
+        "cn": "这是接口文档，有问题告诉我。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks! Could you share a sample request and response?",
+        "cn": "能发一份请求和响应的示例吗？"
+      },
+      {
+        "role": "Ahmed (Billing Team)",
+        "en": "Sure. I'll paste one in this thread.",
+        "cn": "好的，我在这个 thread 里贴一份。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-03",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Is there a rate limit on this endpoint?",
+    "titleCn": "这个接口有限流吗？",
+    "scene": "（研发英语 Day 47）和推送组 Rahul 的视频会上，他说你们的服务可以开始调他们的发送接口了。",
+    "roles": [
+      "You",
+      "Rahul (Push Team)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Push Team)",
+        "en": "Your service can call our send endpoint now.",
+        "cn": "你们的服务现在可以调我们的发送接口了。"
+      },
+      {
+        "role": "You",
+        "en": "Great. Is there a rate limit on this endpoint?",
+        "cn": "这个接口有限流吗？"
+      },
+      {
+        "role": "Rahul (Push Team)",
+        "en": "Yes, 200 requests per second for each service.",
+        "cn": "有，每个服务每秒 200 个请求。"
+      },
+      {
+        "role": "You",
+        "en": "OK, that's enough for us.",
+        "cn": "好，对我们够用了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-04",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "I've set up a shared channel for both teams.",
+    "titleCn": "我给两个组建了一个共享频道。",
+    "scene": "（研发英语 Day 47）项目周会上，PM Sara 问两个组以后在哪儿沟通接口的问题。",
+    "roles": [
+      "You",
+      "Sara (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (PM)",
+        "en": "Where will the two teams discuss API questions?",
+        "cn": "两个组以后在哪儿讨论接口问题？"
+      },
+      {
+        "role": "You",
+        "en": "I've set up a shared channel for both teams.",
+        "cn": "我给两个组建了一个共享频道。"
+      },
+      {
+        "role": "Sara (PM)",
+        "en": "Perfect. Can you add me too?",
+        "cn": "太好了，能把我也拉进去吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure, I'll loop you in now.",
+        "cn": "好，我现在就拉你进来。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-05",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "What does this endpoint return when the user doesn't exist?",
+    "titleCn": "用户不存在的时候，这个接口返回什么？",
+    "scene": "（研发英语 Day 47）你和用户组的 Fatima 开视频过接口文档，她讲完了正常情况，可文档里没写出错时返回什么。",
+    "roles": [
+      "You",
+      "Fatima (User Team)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (User Team)",
+        "en": "This endpoint returns the user profile by user ID.",
+        "cn": "这个接口按用户 ID 返回用户资料。"
+      },
+      {
+        "role": "You",
+        "en": "OK. What does this endpoint return when the user doesn't exist?",
+        "cn": "用户不存在的时候，这个接口返回什么？"
+      },
+      {
+        "role": "Fatima (User Team)",
+        "en": "Good question. It returns a 404 with an error message.",
+        "cn": "好问题。它返回 404 和一条错误信息。"
+      },
+      {
+        "role": "You",
+        "en": "Got it. Could you add that to the doc?",
+        "cn": "明白了。能把这个补进文档吗？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-06",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "Let's agree on the request format before we start coding.",
+    "titleCn": "开始写代码之前，我们先把请求格式定下来吧。",
+    "scene": "（研发英语 Day 47）在会议室和计费组开对接启动会，Ahmed 觉得事情很简单，想直接开干。",
+    "roles": [
+      "You",
+      "Ahmed (Billing Team)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Billing Team)",
+        "en": "So we build the API, and you call it. Easy!",
+        "cn": "那就我们写接口，你们来调。很简单！"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Let's agree on the request format before we start coding.",
+        "cn": "开始写代码之前，我们先把请求格式定下来吧。"
+      },
+      {
+        "role": "Ahmed (Billing Team)",
+        "en": "Good point. I'll share a draft by Wednesday.",
+        "cn": "有道理。我周三前发一份草稿。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-07",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "Is this the right channel for questions about the user API?",
+    "titleCn": "用户接口的问题，在这个频道问对吗？",
+    "scene": "（研发英语 Day 47）同组的 Arjun 让你去用户组的公共频道问，你在那个频道里发了第一条消息。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)",
+      "Fatima (User Team)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Post your question in #user-platform. They reply fast.",
+        "cn": "把问题发到 #user-platform，他们回得快。"
+      },
+      {
+        "role": "You",
+        "en": "Hi all! Is this the right channel for questions about the user API?",
+        "cn": "用户接口的问题，在这个频道问对吗？"
+      },
+      {
+        "role": "Fatima (User Team)",
+        "en": "Yes, it is. What's your question?",
+        "cn": "对，就是这里。你有什么问题？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-08",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "I'm reaching out because our team needs to call your API.",
+    "titleCn": "我来找你，是因为我们组需要调用你们的接口。",
+    "scene": "（研发英语 Day 47）经理 Omar 告诉你搜索接口归 Maria 的组管，你在 Slack 上第一次给 Maria 发私信。",
+    "roles": [
+      "You",
+      "Omar (Manager)",
+      "Maria (Search Team)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "Maria's team owns the search API. Just send her a message.",
+        "cn": "搜索接口是 Maria 的组负责的，直接给她发消息吧。"
+      },
+      {
+        "role": "You",
+        "en": "Hi Maria, I'm from the IM team. I'm reaching out because our team needs to call your API.",
+        "cn": "我来找你，是因为我们组需要调用你们的接口。"
+      },
+      {
+        "role": "Maria (Search Team)",
+        "en": "Hi! Happy to help. Which endpoint do you need?",
+        "cn": "嗨！很乐意帮忙。你们要用哪个接口？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-09",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Is there a test environment we can use for the integration?",
+    "titleCn": "有没有测试环境，可以让我们做联调？",
+    "scene": "（研发英语 Day 47）在茶水间碰到推送组的 Rahul，他说新的推送接口已经写好了。",
+    "roles": [
+      "You",
+      "Rahul (Push Team)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Push Team)",
+        "en": "Our new push API is ready. You can try it now.",
+        "cn": "我们新的推送接口好了，你们现在就能试。"
+      },
+      {
+        "role": "You",
+        "en": "Great. Is there a test environment we can use for the integration?",
+        "cn": "有没有测试环境，可以让我们做联调？"
+      },
+      {
+        "role": "Rahul (Push Team)",
+        "en": "Yes, use our staging cluster. I'll send you the URL.",
+        "cn": "有，用我们的 staging 集群。我把地址发你。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d47-10",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day47",
+      "title": "R&D English Day 47: Cross-Team Collaboration",
+      "titleCn": "研发英语 Day 47：跨团队协作",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "If there's a breaking change, could you give us a heads-up?",
+    "titleCn": "如果有不兼容的改动，能提前跟我们说一声吗？",
+    "scene": "（研发英语 Day 47）午饭时和搜索组的 Maria 坐一桌，她说下个月要清理一下搜索接口。",
+    "roles": [
+      "You",
+      "Maria (Search Team)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Search Team)",
+        "en": "We're planning to clean up the search API next month.",
+        "cn": "我们打算下个月清理一下搜索接口。"
+      },
+      {
+        "role": "You",
+        "en": "Sounds good. If there's a breaking change, could you give us a heads-up?",
+        "cn": "如果有不兼容的改动，能提前跟我们说一声吗？"
+      },
+      {
+        "role": "Maria (Search Team)",
+        "en": "Of course. We'll post it in the shared channel first.",
+        "cn": "当然，我们会先发到共享频道里。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-01",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "Overall, things are going pretty well.",
+    "titleCn": "总体来说，事情进展得挺顺利的。",
+    "scene": "（研发英语 Day 48）每周 1:1 刚开始，经理问你最近怎么样，你先给一个整体判断。（会议室，每周 1:1 开场）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "Hi! So, how's everything going?",
+        "cn": "嗨！最近一切怎么样？"
+      },
+      {
+        "role": "You",
+        "en": "Overall, things are going pretty well.",
+        "cn": "总体来说，事情进展得挺顺利的。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Great. Let's go through the details.",
+        "cn": "很好，我们过一下细节。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-02",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "The big win this sprint is the gateway migration.",
+    "titleCn": "这个迭代最大的成果是网关迁移。",
+    "scene": "（研发英语 Day 48）在电梯里碰到经理，他随口问这个迭代怎么样，你用一句话说出最重要的成果。（电梯里）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "Hey! How did the sprint go?",
+        "cn": "嘿！这个迭代怎么样？"
+      },
+      {
+        "role": "You",
+        "en": "The big win this sprint is the gateway migration.",
+        "cn": "这个迭代最大的成果是网关迁移。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Nice work. Let's talk more in our one-on-one.",
+        "cn": "干得好，我们 1:1 的时候再细聊。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-03",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "I could use your advice on something.",
+    "titleCn": "有件事我想听听你的建议。",
+    "scene": "（研发英语 Day 48）你遇到一个拿不准的问题，在 Slack 上私信经理，约一个临时通话。（Slack 私信）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "You",
+        "en": "Hi Omar, are you free for a quick call?",
+        "cn": "嗨 Omar，有空简单打个电话吗？"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Sure, in ten minutes. What's up?",
+        "cn": "可以，十分钟后。什么事？"
+      },
+      {
+        "role": "You",
+        "en": "I could use your advice on something.",
+        "cn": "有件事我想听听你的建议。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "No problem. Talk soon.",
+        "cn": "没问题，一会儿聊。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-04",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "Is there anything you need from me before Friday?",
+    "titleCn": "周五之前，有什么需要我做的吗？",
+    "scene": "（研发英语 Day 48）1:1 快结束时，你主动问经理这周还需要你交付什么。（1:1 结尾）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "OK, I think we've covered everything.",
+        "cn": "好，我觉得该聊的都聊到了。"
+      },
+      {
+        "role": "You",
+        "en": "Is there anything you need from me before Friday?",
+        "cn": "周五之前，有什么需要我做的吗？"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Yes, please send me the migration notes by EOD Thursday.",
+        "cn": "有，请在周四下班前把迁移说明发给我。"
+      },
+      {
+        "role": "You",
+        "en": "Sure, I'll send them by then.",
+        "cn": "好的，我会在那之前发给你。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-05",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "I'm not sure which task should come first.",
+    "titleCn": "我不确定哪个任务应该先做。",
+    "scene": "（研发英语 Day 48）两个同事同时找你帮忙，经理路过你的工位，你请他帮你定先后。（工位旁）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "Priya and Ahmed both need you today, right?",
+        "cn": "Priya 和 Ahmed 今天都要找你，对吧？"
+      },
+      {
+        "role": "You",
+        "en": "I'm not sure which task should come first.",
+        "cn": "我不确定哪个任务应该先做。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Do Priya's API change first. Ahmed's report can wait.",
+        "cn": "先做 Priya 的接口改动，Ahmed 的报表可以等等。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-06",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "Just so you know, support tickets took most of my time.",
+    "titleCn": "跟你说一声，支持工单占了我大部分时间。",
+    "scene": "（研发英语 Day 48）经理问为什么开发进度有点慢，你说明时间都花在了线上支持工单上。（视频 1:1，经理在阿布扎比出差）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "The presence work is moving slowly. What happened?",
+        "cn": "在线状态那块进度有点慢，怎么了？"
+      },
+      {
+        "role": "You",
+        "en": "Just so you know, support tickets took most of my time.",
+        "cn": "跟你说一声，支持工单占了我大部分时间。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Ah, I didn't know that. Thanks for telling me.",
+        "cn": "啊，我之前不知道，谢谢告诉我。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-07",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "I'd like to take on more design work this quarter.",
+    "titleCn": "这个季度我想多承担一些设计工作。",
+    "scene": "（研发英语 Day 48）和经理一起吃午饭，他问你今年想学什么，你说出想多做系统设计。（午饭时）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "So, what do you want to learn this year?",
+        "cn": "那你今年想学点什么？"
+      },
+      {
+        "role": "You",
+        "en": "I'd like to take on more design work this quarter.",
+        "cn": "这个季度我想多承担一些设计工作。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Good idea. You can design the new presence API.",
+        "cn": "好主意。新的在线状态接口就由你来设计。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-08",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "One thing I'm struggling with is the new Redis setup.",
+    "titleCn": "有一件事我做得比较吃力，就是新的 Redis 配置。",
+    "scene": "（研发英语 Day 48）经理问你这周有什么困难，你坦白说出做得吃力的地方。（买咖啡路上，边走边聊的 1:1）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "Any challenges this week?",
+        "cn": "这周有什么困难吗？"
+      },
+      {
+        "role": "You",
+        "en": "One thing I'm struggling with is the new Redis setup.",
+        "cn": "有一件事我做得比较吃力，就是新的 Redis 配置。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Sara knows it well. Why don't you pair with her?",
+        "cn": "Sara 很熟这个。你要不要和她一起做？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-09",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Would you mind raising this with the infra team?",
+    "titleCn": "你介意跟基础设施团队提一下这件事吗？",
+    "scene": "（研发英语 Day 48）你的服务器申请等了好几天没人处理，在 1:1 上请经理帮忙推动。（会议室，1:1 中间）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "You",
+        "en": "My server request has been waiting for five days.",
+        "cn": "我的服务器申请已经等了五天。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "That's too long. How can I help?",
+        "cn": "太久了。我能怎么帮你？"
+      },
+      {
+        "role": "You",
+        "en": "Would you mind raising this with the infra team?",
+        "cn": "你介意跟基础设施团队提一下这件事吗？"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Not at all. I'll talk to Rahul today.",
+        "cn": "不介意，我今天就去找 Rahul。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d48-10",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day48",
+      "title": "R&D English Day 48: One-on-One with Your Manager",
+      "titleCn": "研发英语 Day 48：和经理一对一",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "If the support work keeps growing, the release date might slip.",
+    "titleCn": "如果支持工作一直增加，上线日期可能会推迟。",
+    "scene": "（研发英语 Day 48）经理问三月的发布能不能按时，你提前告诉他一个进度风险，让他有时间调整。（迭代评审会后，经理把你叫住单独聊）",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "Are we still OK for the March release?",
+        "cn": "三月的发布还来得及吗？"
+      },
+      {
+        "role": "You",
+        "en": "If the support work keeps growing, the release date might slip.",
+        "cn": "如果支持工作一直增加，上线日期可能会推迟。"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Thanks for the heads-up. I'll move some tickets to Arjun.",
+        "cn": "谢谢提前提醒。我把一部分工单转给 Arjun。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-01",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "I'm catching up on my messages first.",
+    "titleCn": "我先把没看的消息补看一下。",
+    "scene": "（研发英语 Day 55）早上九点刚到公司，在电梯口碰到 Rahul，他想马上拉你看设计文档，你得先把一晚上的消息看完。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Morning! Can we look at the design doc now?",
+        "cn": "早！现在能一起看下设计文档吗？"
+      },
+      {
+        "role": "You",
+        "en": "I'm catching up on my messages first.",
+        "cn": "我先把没看的消息补看一下。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Sure. Come find me at ten.",
+        "cn": "行，十点来找我。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-02",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "I'm taking a coffee break. Need anything?",
+    "titleCn": "我去歇会儿喝杯咖啡，要帮你带点什么吗？",
+    "scene": "（研发英语 Day 55）上午十点半，你从工位起身去茶水间，顺口问一下坐在旁边的 Priya。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "You look tired. Long morning?",
+        "cn": "你看起来有点累，上午很忙？"
+      },
+      {
+        "role": "You",
+        "en": "I'm taking a coffee break. Need anything?",
+        "cn": "我去歇会儿喝杯咖啡，要帮你带点什么吗？"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Yes, please! A latte with no sugar.",
+        "cn": "要！一杯拿铁，不加糖。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-03",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "I have back-to-back meetings until three.",
+    "titleCn": "我的会一个接一个，一直开到三点。",
+    "scene": "（研发英语 Day 55）上午十一点，Omar 在 Slack 上约你一点聊接口，可你的日历已经排满了。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "Can we discuss the presence API at one?",
+        "cn": "一点能聊聊在线状态接口吗？"
+      },
+      {
+        "role": "You",
+        "en": "I have back-to-back meetings until three.",
+        "cn": "我的会一个接一个，一直开到三点。"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "No worries. How about 3:30?",
+        "cn": "没关系，那 3:30 呢？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-04",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "What does your afternoon look like?",
+    "titleCn": "你下午的安排怎么样？",
+    "scene": "（研发英语 Day 55）午饭时，Arjun 听说你的 K8s 配置有问题，你想约他下午帮你看看，先问他下午的安排。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Priya said you need help with the K8s config.",
+        "cn": "Priya 说你 K8s 配置需要帮忙。"
+      },
+      {
+        "role": "You",
+        "en": "What does your afternoon look like?",
+        "cn": "你下午的安排怎么样？"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "I'm free after two. Come to my desk.",
+        "cn": "两点以后我有空，来我工位吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-05",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "I'm about to jump on a call. Can we talk after?",
+    "titleCn": "我马上要上一个电话会，等我开完再聊行吗？",
+    "scene": "（研发英语 Day 55）快十二点，你拿着耳机往电话间走，PM Fatima 在路上拦住你想问个问题。",
+    "roles": [
+      "You",
+      "Fatima (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (PM)",
+        "en": "Hey, got five minutes? I have a quick question.",
+        "cn": "嘿，有五分钟吗？我有个小问题。"
+      },
+      {
+        "role": "You",
+        "en": "I'm about to jump on a call. Can we talk after?",
+        "cn": "我马上要上一个电话会，等我开完再聊行吗？"
+      },
+      {
+        "role": "Fatima (PM)",
+        "en": "Sure. I'll come back at one.",
+        "cn": "行，我一点再来。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-06",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "I'll catch Maria after lunch because Berlin is three hours behind.",
+    "titleCn": "我午饭后再找 Maria，因为柏林比这边晚三个小时。",
+    "scene": "（研发英语 Day 55）中午去吃饭前，经理 Sara 路过你工位，问你和欧洲同事对接得怎么样。",
+    "roles": [
+      "You",
+      "Sara (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Manager)",
+        "en": "Have you talked to Maria about the push service?",
+        "cn": "你和 Maria 聊过推送服务的事了吗？"
+      },
+      {
+        "role": "You",
+        "en": "I'll catch Maria after lunch because Berlin is three hours behind.",
+        "cn": "我午饭后再找 Maria，因为柏林比这边晚三个小时。"
+      },
+      {
+        "role": "Sara (Manager)",
+        "en": "Right, she's not online yet. Good plan.",
+        "cn": "对，她还没上线。这样安排挺好。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-07",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "I've blocked two hours for focus time. Ping me if it's urgent.",
+    "titleCn": "我在日历上留了两小时专注时间，有急事再 ping 我。",
+    "scene": "（研发英语 Day 55）下午两点，你在 Slack 上把状态改成\"勿扰\"，Ahmed 看到后私信问你怎么了。",
+    "roles": [
+      "You",
+      "Ahmed (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "Your status says \"Do not disturb.\" Everything OK?",
+        "cn": "你状态显示\"勿扰\"，一切还好吗？"
+      },
+      {
+        "role": "You",
+        "en": "I've blocked two hours for focus time. Ping me if it's urgent.",
+        "cn": "我在日历上留了两小时专注时间，有急事再 ping 我。"
+      },
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "Got it. I won't bother you then.",
+        "cn": "明白，那我就不打扰你了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-08",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "We got a lot done today. Let's call it a day.",
+    "titleCn": "我们今天做完了不少事，今天就到这儿吧。",
+    "scene": "（研发英语 Day 55）晚上六点半，你和 Rahul 在会议室里结对干了一下午，进展不错，该收工了。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "It's six thirty. Should we keep going?",
+        "cn": "六点半了，我们还继续吗？"
+      },
+      {
+        "role": "You",
+        "en": "We got a lot done today. Let's call it a day.",
+        "cn": "我们今天做完了不少事，今天就到这儿吧。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Agreed. Good work today!",
+        "cn": "同意，今天辛苦了！"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-09",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "I'm reachable on my phone if anything urgent comes up.",
+    "titleCn": "如果有什么急事，打我手机就能找到我。",
+    "scene": "（研发英语 Day 55）下班前去经理工位打个招呼，网关今天报过两次警，经理有点不放心。",
+    "roles": [
+      "You",
+      "Sara (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Manager)",
+        "en": "Heading home? The gateway had two alerts today.",
+        "cn": "要回家了？网关今天报了两次警。"
+      },
+      {
+        "role": "You",
+        "en": "I'm reachable on my phone if anything urgent comes up.",
+        "cn": "如果有什么急事，打我手机就能找到我。"
+      },
+      {
+        "role": "Sara (Manager)",
+        "en": "Thanks. Hopefully it's a quiet night.",
+        "cn": "谢谢，希望今晚平安无事。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d55-10",
+    "category": "rdteamwork",
+    "chain": {
+      "id": "rd-day55",
+      "title": "R&D English Day 55: A Full Workday",
+      "titleCn": "研发英语 Day 55：完整工作日",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "When I get in tomorrow, I'll check the overnight alerts first thing.",
+    "titleCn": "明天我一到公司，第一件事就是看昨晚的告警。",
+    "scene": "（研发英语 Day 55）下班走到大楼门口，Omar 提醒你今晚的清理任务上次跑失败了，你告诉他明早的安排。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "The cleanup job runs tonight. It failed last time.",
+        "cn": "清理任务今晚跑，上次失败了。"
+      },
+      {
+        "role": "You",
+        "en": "When I get in tomorrow, I'll check the overnight alerts first thing.",
+        "cn": "明天我一到公司，第一件事就是看昨晚的告警。"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "Perfect, thanks. Have a good evening!",
+        "cn": "太好了，谢谢。晚上愉快！"
+      }
+    ]
+  }
+]

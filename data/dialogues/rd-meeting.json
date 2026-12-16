@@ -1,0 +1,1855 @@
+[
+  {
+    "id": "dlg-rd-d05-01",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 1,
+      "parts": 20
+    },
+    "title": "Sorry, what was that?",
+    "titleCn": "抱歉，你刚才说什么？",
+    "scene": "（研发英语 Day 05）午饭时在很吵的食堂，同事隔着桌子跟你说话，你没听清。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "Are you free on Friday night?",
+        "cn": "你周五晚上有空吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, what was that?",
+        "cn": "抱歉，你刚才说什么？"
+      },
+      {
+        "role": "Colleague",
+        "en": "Friday night. Team dinner. Are you free?",
+        "cn": "周五晚上，组里聚餐，你有空吗？"
+      },
+      {
+        "role": "You",
+        "en": "Oh, yes. I can come.",
+        "cn": "哦，有空，我能去。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-02",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 2,
+      "parts": 20
+    },
+    "title": "Can you hear me now?",
+    "titleCn": "现在能听到我说话吗？",
+    "scene": "（研发英语 Day 05）周一的线上站会，大家说听不到你，你换了一副耳机再试。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "Sorry, we can't hear you.",
+        "cn": "抱歉，我们听不到你说话。"
+      },
+      {
+        "role": "You",
+        "en": "I changed my headphones. Can you hear me now?",
+        "cn": "现在能听到我说话吗？"
+      },
+      {
+        "role": "Manager",
+        "en": "Yes, we can hear you. Go ahead.",
+        "cn": "能听到了，你说吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-03",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 3,
+      "parts": 20
+    },
+    "title": "Alex, you're on mute.",
+    "titleCn": "Alex，你静音了。",
+    "scene": "（研发英语 Day 05）线上周会，轮到 Alex 汇报，他的嘴在动，但大家什么都听不到。",
+    "roles": [
+      "You",
+      "Manager",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "Alex, your turn.",
+        "cn": "Alex，到你了。"
+      },
+      {
+        "role": "You",
+        "en": "Alex, you're on mute.",
+        "cn": "Alex，你静音了。"
+      },
+      {
+        "role": "Colleague",
+        "en": "Oh, sorry! I was on mute.",
+        "cn": "哦，抱歉！我刚才静音了。"
+      },
+      {
+        "role": "Manager",
+        "en": "No problem. Please start.",
+        "cn": "没事，开始吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-04",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 4,
+      "parts": 20
+    },
+    "title": "Sorry, I didn't catch that.",
+    "titleCn": "抱歉，我没听清。",
+    "scene": "（研发英语 Day 05）跨组对接会上，对方组的同事很快地报了一个发布日期，你没听清。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "Our release is on December 10th.",
+        "cn": "我们 12 月 10 号发布。"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, I didn't catch that.",
+        "cn": "抱歉，我没听清。"
+      },
+      {
+        "role": "Colleague",
+        "en": "December 10th. A Thursday.",
+        "cn": "12 月 10 号，周四。"
+      },
+      {
+        "role": "You",
+        "en": "OK, thanks.",
+        "cn": "好，谢谢。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-05",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 5,
+      "parts": 20
+    },
+    "title": "Can you say that again?",
+    "titleCn": "你能再说一遍吗？",
+    "scene": "（研发英语 Day 05）在工位上，mentor 教你在本地启动服务，你在敲命令，没跟上。",
+    "roles": [
+      "You",
+      "Mentor"
+    ],
+    "turns": [
+      {
+        "role": "Mentor",
+        "en": "Run make dev, then check port 8080.",
+        "cn": "先跑 make dev，然后看一下 8080 端口。"
+      },
+      {
+        "role": "You",
+        "en": "Sorry. Can you say that again?",
+        "cn": "你能再说一遍吗？"
+      },
+      {
+        "role": "Mentor",
+        "en": "Sure. First, run make dev.",
+        "cn": "好。先跑 make dev。"
+      },
+      {
+        "role": "You",
+        "en": "OK, done. What is next?",
+        "cn": "好了，下一步呢？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-06",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 6,
+      "parts": 20
+    },
+    "title": "Could you speak up a little?",
+    "titleCn": "你能大声一点吗？",
+    "scene": "（研发英语 Day 05）全组在大会议室开周会，坐在最远那头的新同事 Mia 声音很小，你听不清。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "My plan is to add a cache.",
+        "cn": "我的方案是加一层缓存。"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, Mia. Could you speak up a little?",
+        "cn": "你能大声一点吗？"
+      },
+      {
+        "role": "Colleague",
+        "en": "Oh, sure. Is this better?",
+        "cn": "哦，好的。这样好点吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, much better. Thanks.",
+        "cn": "好多了，谢谢。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-07",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 7,
+      "parts": 20
+    },
+    "title": "Could you speak a bit slower, please?",
+    "titleCn": "你能说慢一点吗？",
+    "scene": "（研发英语 Day 05）第一次和美国同事 Tom 开视频会对接接口，对方语速很快，你只听懂一半。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "We call your API. Then you send the push.",
+        "cn": "我们调你的接口，然后你发推送。"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, Tom. Could you speak a bit slower, please?",
+        "cn": "你能说慢一点吗？"
+      },
+      {
+        "role": "Colleague",
+        "en": "Of course. Sorry, I talk fast.",
+        "cn": "当然。抱歉，我说话快。"
+      },
+      {
+        "role": "Colleague",
+        "en": "First, we call your API.",
+        "cn": "首先，我们调用你的接口。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-08",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 8,
+      "parts": 20
+    },
+    "title": "I missed the last part.",
+    "titleCn": "最后那部分我没听到。",
+    "scene": "（研发英语 Day 05）和经理的线上 1:1，你的手机突然响了，你低头挂掉电话，回过神来经理已经讲完了一段。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "So that's the plan for next week.",
+        "cn": "……这就是下周的计划。"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, I missed the last part.",
+        "cn": "最后那部分我没听到。"
+      },
+      {
+        "role": "Manager",
+        "en": "No problem. We start the load test on Monday.",
+        "cn": "没事。我们周一开始压测。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-09",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 9,
+      "parts": 20
+    },
+    "title": "Sorry, you cut out for a second.",
+    "titleCn": "抱歉，你的声音刚才断了一下。",
+    "scene": "（研发英语 Day 05）和在家办公的同事开 Slack 语音（huddle）查问题，对方说到一半，声音断了几秒。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "The problem is in the … … config.",
+        "cn": "问题出在……配置……"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, you cut out for a second.",
+        "cn": "抱歉，你的声音刚才断了一下。"
+      },
+      {
+        "role": "Colleague",
+        "en": "Sorry. The problem is in the Redis config.",
+        "cn": "抱歉。问题出在 Redis 配置上。"
+      },
+      {
+        "role": "You",
+        "en": "OK, I can hear you now.",
+        "cn": "好，现在听得到了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-10",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 10,
+      "parts": 20
+    },
+    "title": "Sorry, I got disconnected.",
+    "titleCn": "抱歉，我刚才掉线了。",
+    "scene": "（研发英语 Day 05）你在回家的地铁上用手机参加线上会，过隧道时掉线了一分钟，重新连了进来。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "Welcome back. What happened?",
+        "cn": "欢迎回来，怎么了？"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, I got disconnected.",
+        "cn": "抱歉，我刚才掉线了。"
+      },
+      {
+        "role": "Manager",
+        "en": "No problem. We are on the second topic now.",
+        "cn": "没事，我们现在在讲第二个议题。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-11",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 11,
+      "parts": 20
+    },
+    "title": "Can you spell that for me?",
+    "titleCn": "你能帮我拼一下吗？",
+    "scene": "（研发英语 Day 05）线上排查会上，SRE 让你去某个 K8s namespace 里看 pod，你没听出来是哪个词。",
+    "roles": [
+      "You",
+      "SRE"
+    ],
+    "turns": [
+      {
+        "role": "SRE",
+        "en": "The pods are in the presence-edge namespace.",
+        "cn": "pod 在 presence-edge 这个 namespace 里。"
+      },
+      {
+        "role": "You",
+        "en": "Can you spell that for me?",
+        "cn": "你能帮我拼一下吗？"
+      },
+      {
+        "role": "SRE",
+        "en": "Sure. P-R-E-S-E-N-C-E, then edge.",
+        "cn": "好的。P-R-E-S-E-N-C-E，后面是 edge。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks, I found it.",
+        "cn": "谢谢，找到了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-12",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 12,
+      "parts": 20
+    },
+    "title": "What does DRI stand for?",
+    "titleCn": "DRI 是什么的缩写？",
+    "scene": "（研发英语 Day 05）项目启动会上，经理说每个任务都要有一个 DRI，你第一次听到这个词。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "Every task needs a DRI.",
+        "cn": "每个任务都要有一个 DRI。"
+      },
+      {
+        "role": "You",
+        "en": "What does DRI stand for?",
+        "cn": "DRI 是什么的缩写？"
+      },
+      {
+        "role": "Manager",
+        "en": "Directly responsible individual. The owner of the task.",
+        "cn": "directly responsible individual，就是这个任务的负责人。"
+      },
+      {
+        "role": "You",
+        "en": "Got it. I can be the DRI for this.",
+        "cn": "明白了，这个我可以当 DRI。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-13",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 13,
+      "parts": 20
+    },
+    "title": "Can you give me an example?",
+    "titleCn": "你能举个例子吗？",
+    "scene": "（研发英语 Day 05）组里的技术分享会上，讲的同事说消息接口\"可以放心重试\"，你没太懂。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "Our API is safe to retry.",
+        "cn": "我们的接口可以放心重试。"
+      },
+      {
+        "role": "You",
+        "en": "Can you give me an example?",
+        "cn": "你能举个例子吗？"
+      },
+      {
+        "role": "Colleague",
+        "en": "Sure. A user sends the same message twice.",
+        "cn": "好。比如用户把同一条消息发了两次。"
+      },
+      {
+        "role": "Colleague",
+        "en": "We save it only once.",
+        "cn": "我们只存一次。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-14",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 14,
+      "parts": 20
+    },
+    "title": "Can you type it in the chat?",
+    "titleCn": "你能在聊天框里打出来吗？",
+    "scene": "（研发英语 Day 05）视频会上，同事口头念了一个 wiki 文档的链接，你记不下来。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "The link is wiki slash gateway slash v2.",
+        "cn": "链接是 wiki/gateway/v2。"
+      },
+      {
+        "role": "You",
+        "en": "Can you type it in the chat?",
+        "cn": "你能在聊天框里打出来吗？"
+      },
+      {
+        "role": "Colleague",
+        "en": "Sure. Done.",
+        "cn": "好，发了。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks. I see it now.",
+        "cn": "谢谢，看到了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-15",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 15,
+      "parts": 20
+    },
+    "title": "Is there a recording of this meeting?",
+    "titleCn": "这个会有录像吗？",
+    "scene": "（研发英语 Day 05）公司全员会（all-hands）快结束了，很多内容你没跟上，你在会议聊天框里问主持会议的经理。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "OK, that's all for today. Any questions?",
+        "cn": "好，今天就到这儿，有问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. Is there a recording of this meeting?",
+        "cn": "这个会有录像吗？"
+      },
+      {
+        "role": "Manager",
+        "en": "Yes. I will share it on Slack later.",
+        "cn": "有，我晚点发到 Slack 上。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-16",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 16,
+      "parts": 20
+    },
+    "title": "Can you zoom in? The text is too small.",
+    "titleCn": "能放大一点吗？字太小了。",
+    "scene": "（研发英语 Day 05）组里的代码走读会（code walkthrough）上，同事共享屏幕讲代码，你在笔记本上看不清字。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "Look at line 40. This is the bug.",
+        "cn": "看第 40 行，bug 就在这儿。"
+      },
+      {
+        "role": "You",
+        "en": "Can you zoom in? The text is too small.",
+        "cn": "能放大一点吗？字太小了。"
+      },
+      {
+        "role": "Colleague",
+        "en": "Oh, sorry. How about now?",
+        "cn": "哦，抱歉。现在呢？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, I can read it now.",
+        "cn": "嗯，现在看得清了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-17",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 17,
+      "parts": 20
+    },
+    "title": "Sorry, I joined late. What did I miss?",
+    "titleCn": "抱歉，我来晚了。我错过了什么？",
+    "scene": "（研发英语 Day 05）上一个会拖堂了，你晚了十分钟才进组里的周计划会。",
+    "roles": [
+      "You",
+      "Manager",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "Hi, welcome. We started ten minutes ago.",
+        "cn": "嗨，来啦。我们十分钟前开始的。"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, I joined late. What did I miss?",
+        "cn": "抱歉，我来晚了。我错过了什么？"
+      },
+      {
+        "role": "Colleague",
+        "en": "Not much. Just the dates for the release.",
+        "cn": "没多少，只聊了发布日期。"
+      },
+      {
+        "role": "You",
+        "en": "OK, thanks.",
+        "cn": "好，谢谢。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-18",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 18,
+      "parts": 20
+    },
+    "title": "Do you mean the gateway or the presence service?",
+    "titleCn": "你是说网关，还是在线状态服务？",
+    "scene": "（研发英语 Day 05）早上站会，经理说\"今晚要重启那个服务\"，你们组有两个服务都有可能。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "We will restart the service tonight.",
+        "cn": "今晚我们要重启那个服务。"
+      },
+      {
+        "role": "You",
+        "en": "Do you mean the gateway or the presence service?",
+        "cn": "你是说网关，还是在线状态服务？"
+      },
+      {
+        "role": "Manager",
+        "en": "The gateway. Presence is fine.",
+        "cn": "网关。presence 没问题。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-19",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 19,
+      "parts": 20
+    },
+    "title": "Sorry, I didn't get the part about the Redis key.",
+    "titleCn": "抱歉，Redis key 那部分我没听懂。",
+    "scene": "（研发英语 Day 05）方案评审会上，同事讲完了新的在线状态设计，问大家有没有问题。",
+    "roles": [
+      "You",
+      "Colleague"
+    ],
+    "turns": [
+      {
+        "role": "Colleague",
+        "en": "That's my design. Any questions?",
+        "cn": "这就是我的设计，有问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, I didn't get the part about the Redis key.",
+        "cn": "抱歉，Redis key 那部分我没听懂。"
+      },
+      {
+        "role": "Colleague",
+        "en": "No problem. Let me draw it for you.",
+        "cn": "没问题，我画给你看。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d05-20",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day05",
+      "title": "R&D English Day 05: When You Didn't Catch It in a Meeting",
+      "titleCn": "研发英语 Day 05：会议没听清",
+      "part": 20,
+      "parts": 20
+    },
+    "title": "Could you go over the last step one more time?",
+    "titleCn": "你能把最后一步再讲一遍吗？",
+    "scene": "（研发英语 Day 05）发布流程培训会上，mentor 讲完了上线的五个步骤，最后一步（回滚）你没记全。",
+    "roles": [
+      "You",
+      "Mentor"
+    ],
+    "turns": [
+      {
+        "role": "Mentor",
+        "en": "Step five is the rollback. Any questions?",
+        "cn": "第五步是回滚。有问题吗？"
+      },
+      {
+        "role": "You",
+        "en": "Could you go over the last step one more time?",
+        "cn": "你能把最后一步再讲一遍吗？"
+      },
+      {
+        "role": "Mentor",
+        "en": "Sure. First, open the deploy page.",
+        "cn": "好。先打开发布页面。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-01",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "There's an echo.",
+    "titleCn": "有回音。",
+    "scene": "（研发英语 Day 25）早上线上站会，Arjun 在会议室里用笔记本外放进会，大家一说话就听到回音，你提醒他一下。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Good morning, everyone!",
+        "cn": "大家早上好！"
+      },
+      {
+        "role": "You",
+        "en": "Hi Arjun. There's an echo.",
+        "cn": "有回音。"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Oh, sorry! I will use my headphones.",
+        "cn": "哦，抱歉！我戴上耳机。"
+      },
+      {
+        "role": "You",
+        "en": "Much better, thanks.",
+        "cn": "好多了，谢谢。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-02",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "Omar, you're frozen.",
+    "titleCn": "Omar，你的画面卡住了。",
+    "scene": "（研发英语 Day 25）你和 Omar 线上对接网关的新接口，他说到一半，画面不动了，声音也没了。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "The new API is ready, and you can...",
+        "cn": "新接口好了，你可以……"
+      },
+      {
+        "role": "You",
+        "en": "Omar, you're frozen.",
+        "cn": "Omar，你的画面卡住了。"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "Sorry! Can you see me now?",
+        "cn": "抱歉！现在能看到我吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, I can see you now.",
+        "cn": "嗯，现在能看到了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-03",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Can you see my screen?",
+    "titleCn": "你能看到我的屏幕吗？",
+    "scene": "（研发英语 Day 25）每两周一次的线上演示会，轮到你演示在线状态（presence）服务的新监控面板，你刚点了共享屏幕。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "OK, your turn. Please show us the demo.",
+        "cn": "好，轮到你了。给我们演示一下吧。"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Can you see my screen?",
+        "cn": "你能看到我的屏幕吗？"
+      },
+      {
+        "role": "Manager",
+        "en": "Yes, we can see it. Go ahead.",
+        "cn": "能，看到了。你讲吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-04",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "I will turn on my camera.",
+    "titleCn": "我把摄像头打开。",
+    "scene": "（研发英语 Day 25）你和印度同事 Priya 第一次视频通话，她开着摄像头，你的还关着。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "Hi, I'm Priya! Oh, I can't see you.",
+        "cn": "嗨，我是 Priya！哦，我看不到你。"
+      },
+      {
+        "role": "You",
+        "en": "Hi Priya! Just a second. I will turn on my camera.",
+        "cn": "我把摄像头打开。"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Great. Now I can see you!",
+        "cn": "太好了，现在能看到你了！"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-05",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "Can you let me in?",
+    "titleCn": "你能让我进会吗？",
+    "scene": "（研发英语 Day 25）别的组的 Maria 组织了一个线上架构评审，你点了链接后一直在等候室里，没人放你进去，你在 Slack 上私信她。",
+    "roles": [
+      "You",
+      "Maria (Organizer)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Organizer)",
+        "en": "The meeting started. Where are you?",
+        "cn": "会已经开始了，你在哪儿？"
+      },
+      {
+        "role": "You",
+        "en": "I'm in the waiting room. Can you let me in?",
+        "cn": "你能让我进会吗？"
+      },
+      {
+        "role": "Maria (Organizer)",
+        "en": "Oh, sorry! You're in now.",
+        "cn": "哦，抱歉！你已经进来了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-06",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "Can you send me the link?",
+    "titleCn": "你能把会议链接发给我吗？",
+    "scene": "（研发英语 Day 25）下午 Rahul 在 Slack 上说想马上线上聊几分钟 Redis 的事，但他没发会议链接。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Let's have a quick call now.",
+        "cn": "我们现在快速开个会吧。"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Can you send me the link?",
+        "cn": "你能把会议链接发给我吗？"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Here you go.",
+        "cn": "给你。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-07",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "Can you scroll down a bit?",
+    "titleCn": "你能往下滚一点吗？",
+    "scene": "（研发英语 Day 25）Sara 共享屏幕，带你看在线状态服务的 Go 代码，你想看函数下面的几行。",
+    "roles": [
+      "You",
+      "Sara (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Colleague)",
+        "en": "This is the main function.",
+        "cn": "这是 main 函数。"
+      },
+      {
+        "role": "You",
+        "en": "OK. Can you scroll down a bit?",
+        "cn": "你能往下滚一点吗？"
+      },
+      {
+        "role": "Sara (Colleague)",
+        "en": "Sure. Is this OK?",
+        "cn": "好，这样行吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, thanks. I can see it now.",
+        "cn": "行，谢谢，现在看到了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-08",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "OK, I will stop sharing now.",
+    "titleCn": "好，我现在停止共享。",
+    "scene": "（研发英语 Day 25）线上设计评审，你讲完了自己负责的网关部分，下一个轮到 Fatima 讲。",
+    "roles": [
+      "You",
+      "Fatima (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Thanks! Can I show my part now?",
+        "cn": "谢谢！现在我能讲我那部分了吗？"
+      },
+      {
+        "role": "You",
+        "en": "OK, I will stop sharing now.",
+        "cn": "好，我现在停止共享。"
+      },
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Thanks. Can you see my screen?",
+        "cn": "谢谢。能看到我的屏幕吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, we can see it.",
+        "cn": "能，看到了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-09",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Can I keep my camera off today?",
+    "titleCn": "我今天可以不开摄像头吗？",
+    "scene": "（研发英语 Day 25）你今天在家办公，网很慢，线上组会开始时经理请大家都开摄像头。",
+    "roles": [
+      "You",
+      "Manager"
+    ],
+    "turns": [
+      {
+        "role": "Manager",
+        "en": "Hi all. Please turn on your cameras.",
+        "cn": "大家好，请打开摄像头。"
+      },
+      {
+        "role": "You",
+        "en": "My internet is slow. Can I keep my camera off today?",
+        "cn": "我今天可以不开摄像头吗？"
+      },
+      {
+        "role": "Manager",
+        "en": "Sure, no problem.",
+        "cn": "可以，没问题。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d25-10",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day25",
+      "title": "R&D English Day 25: Online Meetings",
+      "titleCn": "研发英语 Day 25：线上会议",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "My mic doesn't work. I will rejoin the call.",
+    "titleCn": "我的麦克风用不了，我重新进一下会。",
+    "scene": "（研发英语 Day 25）线上和 SRE 组开会，轮到你讲时大家都听不到你，你确认没有静音，只好在会议聊天框里打字告诉 Ahmed。",
+    "roles": [
+      "You",
+      "Ahmed (SRE)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (SRE)",
+        "en": "Hello? We can't hear you.",
+        "cn": "喂？我们听不到你。"
+      },
+      {
+        "role": "You",
+        "en": "Sorry! My mic doesn't work. I will rejoin the call.",
+        "cn": "我的麦克风用不了，我重新进一下会。"
+      },
+      {
+        "role": "Ahmed (SRE)",
+        "en": "OK, we will wait.",
+        "cn": "好，我们等你。"
+      },
+      {
+        "role": "You",
+        "en": "I'm back. Can you hear me now?",
+        "cn": "我回来了。现在能听到我吗？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-01",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "OK, let's wrap up here.",
+    "titleCn": "好，我们就在这里收个尾吧。",
+    "scene": "（研发英语 Day 39）你主持后端组的线上周会，时间快到了，你提醒大家准备结束。",
+    "roles": [
+      "You",
+      "Sara (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Colleague)",
+        "en": "It's 10:55. We have five minutes left.",
+        "cn": "10 点 55 了，还剩五分钟。"
+      },
+      {
+        "role": "You",
+        "en": "OK, let's wrap up here.",
+        "cn": "好，我们就在这里收个尾吧。"
+      },
+      {
+        "role": "Sara (Colleague)",
+        "en": "Good idea. I'll stop sharing my screen.",
+        "cn": "好主意，我先停止共享屏幕。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-02",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "Who can take this one?",
+    "titleCn": "这个谁来接？",
+    "scene": "（研发英语 Day 39）迭代计划会（sprint planning）上，看板上还有一个没人认领的小工单，你问大家谁来做。",
+    "roles": [
+      "You",
+      "Priya (PM)",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "This ticket still has no owner.",
+        "cn": "这个工单还没有负责人。"
+      },
+      {
+        "role": "You",
+        "en": "Who can take this one?",
+        "cn": "这个谁来接？"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "I can take it. It looks small.",
+        "cn": "我来吧，看起来不大。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-03",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Let me quickly sum up the main points.",
+    "titleCn": "我快速总结一下要点。",
+    "scene": "（研发英语 Day 39）需求讨论会结束前，你作为记录人，向 PM 复述刚才讨论的要点，确保大家理解一致。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "I think we've covered everything today.",
+        "cn": "我觉得今天该讲的都讲到了。"
+      },
+      {
+        "role": "You",
+        "en": "Let me quickly sum up the main points.",
+        "cn": "我快速总结一下要点。"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "Great, go ahead.",
+        "cn": "好，你说。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-04",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "So we agreed to keep the old API for now.",
+    "titleCn": "所以我们说好了，先暂时保留旧的 API。",
+    "scene": "（研发英语 Day 39）网关接口改版的讨论会上大家争论了很久，最后你用一句话确认结论。",
+    "roles": [
+      "You",
+      "Maria (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Colleague)",
+        "en": "OK, so what's the final decision?",
+        "cn": "好，那最终决定是什么？"
+      },
+      {
+        "role": "You",
+        "en": "So we agreed to keep the old API for now.",
+        "cn": "所以我们说好了，先暂时保留旧的 API。"
+      },
+      {
+        "role": "Maria (Colleague)",
+        "en": "Yes, and we'll remove it next quarter.",
+        "cn": "对，下个季度再把它去掉。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-05",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "Omar, can you own the follow-up with the client team?",
+    "titleCn": "Omar，和客户端组的后续对接你来负责可以吗？",
+    "scene": "（研发英语 Day 39）在线状态（presence）协议调整的会上，需要有人去和客户端组对齐改动，你点名请 Omar 负责。",
+    "roles": [
+      "You",
+      "Fatima (Colleague)",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Colleague)",
+        "en": "The client team needs to know about this change.",
+        "cn": "客户端组得知道这个改动。"
+      },
+      {
+        "role": "You",
+        "en": "Omar, can you own the follow-up with the client team?",
+        "cn": "Omar，和客户端组的后续对接你来负责可以吗？"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "Sure. I'll message them after this meeting.",
+        "cn": "好，会后我给他们发消息。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-06",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "How about I do the API, and Arjun handles the database?",
+    "titleCn": "要不我来做 API，Arjun 负责数据库？",
+    "scene": "（研发英语 Day 39）经理来到你的工位，说一个新功能交给你和 Arjun 一起做，你当场提出分工方案。",
+    "roles": [
+      "You",
+      "Ahmed (Manager)",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Manager)",
+        "en": "You and Arjun will build this together. Any plan?",
+        "cn": "这个你和 Arjun 一起做，有什么计划吗？"
+      },
+      {
+        "role": "You",
+        "en": "How about I do the API, and Arjun handles the database?",
+        "cn": "要不我来做 API，Arjun 负责数据库？"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Works for me. I know those tables well.",
+        "cn": "我没问题，那几张表我很熟。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-07",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "I'll write up the action items and share them on Slack.",
+    "titleCn": "我把待办事项整理一下，发到 Slack 上。",
+    "scene": "（研发英语 Day 39）一场 Slack huddle（Slack 里的语音小会）快结束，PM 问谁来发会议记录，你主动接下。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "Can someone send out the notes?",
+        "cn": "有人能把会议记录发出来吗？"
+      },
+      {
+        "role": "You",
+        "en": "I'll write up the action items and share them on Slack.",
+        "cn": "我把待办事项整理一下，发到 Slack 上。"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "Perfect. Please tag the owners too.",
+        "cn": "太好了，记得也 @ 一下各项的负责人。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-08",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "I'll send a calendar invite for the same time next week.",
+    "titleCn": "我发个日历邀请，约在下周同一时间。",
+    "scene": "（研发英语 Day 39）和数据组每周一次的对接会快结束了，事情还没做完，你提议下周同一时间继续，并由你发邀请。",
+    "roles": [
+      "You",
+      "Sara (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Colleague)",
+        "en": "We should check this again next week.",
+        "cn": "下周我们应该再看一下这个。"
+      },
+      {
+        "role": "You",
+        "en": "I'll send a calendar invite for the same time next week.",
+        "cn": "我发个日历邀请，约在下周同一时间。"
+      },
+      {
+        "role": "Sara (Colleague)",
+        "en": "Great, I'll accept it when I see it.",
+        "cn": "好，我一收到就接受。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-09",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "We still have one open question, so let's take it offline.",
+    "titleCn": "我们还有一个问题没定，会后单独聊吧。",
+    "scene": "（研发英语 Day 39）全组设计评审会上，你和 Rahul 对缓存超时时间有分歧，其他人不需要参与，你提议两人会后再聊。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "But what about the cache timeout? We didn't decide.",
+        "cn": "那缓存超时呢？我们还没定。"
+      },
+      {
+        "role": "You",
+        "en": "We still have one open question, so let's take it offline.",
+        "cn": "我们还有一个问题没定，会后单独聊吧。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "OK. Let's talk after lunch.",
+        "cn": "行，午饭后聊。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d39-10",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day39",
+      "title": "R&D English Day 39: Wrapping Up Meetings",
+      "titleCn": "研发英语 Day 39：会议总结分工",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "When everyone has finished their part, let's meet again to review.",
+    "titleCn": "等大家都把自己那部分做完，我们再开会一起过一遍。",
+    "scene": "（研发英语 Day 39）会议室里，项目启动会刚分完工，同事问下次什么时候开，你建议等各自完成后再约评审会。",
+    "roles": [
+      "You",
+      "Fatima (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Colleague)",
+        "en": "When should we have the next meeting?",
+        "cn": "下次会什么时候开？"
+      },
+      {
+        "role": "You",
+        "en": "When everyone has finished their part, let's meet again to review.",
+        "cn": "等大家都把自己那部分做完，我们再开会一起过一遍。"
+      },
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Makes sense. Maybe by the end of next week.",
+        "cn": "有道理，大概下周结束之前吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-01",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "What's the reason for this change?",
+    "titleCn": "这次调整是出于什么原因？",
+    "scene": "（研发英语 Day 80）全组周会上，经理 Omar 宣布下个月起任务管理从 Trello 换到 Jira，你想知道为什么要换。",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "From next month, we'll move from Trello to Jira.",
+        "cn": "从下个月开始，我们从 Trello 换到 Jira。"
+      },
+      {
+        "role": "You",
+        "en": "What's the reason for this change?",
+        "cn": "这次调整是出于什么原因？"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "Jira works better with our other tools.",
+        "cn": "Jira 和我们其他工具配合得更好。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-02",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "How will this affect our team?",
+    "titleCn": "这件事对我们组会有什么影响？",
+    "scene": "（研发英语 Day 80）公司全员大会（all-hands）的问答环节，CTO Ahmed 说明年所有服务要迁到新的云平台，你举手提问。",
+    "roles": [
+      "You",
+      "Ahmed (CTO)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (CTO)",
+        "en": "Next year, we're moving all services to a new cloud platform.",
+        "cn": "明年我们要把所有服务迁到新的云平台。"
+      },
+      {
+        "role": "You",
+        "en": "How will this affect our team?",
+        "cn": "这件事对我们组会有什么影响？"
+      },
+      {
+        "role": "Ahmed (CTO)",
+        "en": "You'll need to update your deploy scripts. We'll help you.",
+        "cn": "你们需要更新部署脚本，我们会帮你们。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-03",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "I have a concern about the timeline.",
+    "titleCn": "我对时间安排有点顾虑。",
+    "scene": "（研发英语 Day 80）季度规划会上，PM Priya 说群视频通话三周后上线，你知道后端还有很多准备没做。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "We plan to launch group video calls in three weeks.",
+        "cn": "我们计划三周后上线群视频通话。"
+      },
+      {
+        "role": "You",
+        "en": "I have a concern about the timeline.",
+        "cn": "我对时间安排有点顾虑。"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "Sure. What's your concern?",
+        "cn": "好，你担心的是什么？"
+      },
+      {
+        "role": "You",
+        "en": "We haven't done any load testing yet.",
+        "cn": "我们还一次压测都没做。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-04",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "In my opinion, the first plan is simpler.",
+    "titleCn": "依我看，第一个方案更简单。",
+    "scene": "（研发英语 Day 80）架构评审会上，tech lead Fatima 在白板上画了消息搜索的两个方案，点名问你的看法。",
+    "roles": [
+      "You",
+      "Fatima (Tech Lead)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Tech Lead)",
+        "en": "Plan one uses MySQL, and plan two uses Elasticsearch. Wei, any thoughts?",
+        "cn": "方案一用 MySQL，方案二用 Elasticsearch。Wei，你怎么看？"
+      },
+      {
+        "role": "You",
+        "en": "In my opinion, the first plan is simpler.",
+        "cn": "依我看，第一个方案更简单。"
+      },
+      {
+        "role": "Fatima (Tech Lead)",
+        "en": "I agree. And we already know MySQL well.",
+        "cn": "我同意，而且我们对 MySQL 已经很熟了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-05",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "From the backend side, this is doable.",
+    "titleCn": "从后端这边看，这个能做。",
+    "scene": "（研发英语 Day 80）新功能的线上启动会（kickoff）上，PM Maria 想让用户能编辑已发送的消息，挨个问各端能不能做。",
+    "roles": [
+      "You",
+      "Maria (PM)",
+      "Ali (Mobile)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (PM)",
+        "en": "We want users to edit sent messages. Is that possible?",
+        "cn": "我们想让用户能编辑已发送的消息，能做吗？"
+      },
+      {
+        "role": "You",
+        "en": "From the backend side, this is doable.",
+        "cn": "从后端这边看，这个能做。"
+      },
+      {
+        "role": "Ali (Mobile)",
+        "en": "From the mobile side too. It's a small UI change.",
+        "cn": "移动端这边也能做，只是一个小的 UI 改动。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-06",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "What if we have no meetings on Wednesdays?",
+    "titleCn": "要不我们每周三都不开会，怎么样？",
+    "scene": "（研发英语 Day 80）月度团队会上，经理 Omar 说大家都反映会太多、没时间写代码，请大家出主意。",
+    "roles": [
+      "You",
+      "Omar (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Manager)",
+        "en": "Everyone says we have too many meetings. Any ideas?",
+        "cn": "大家都说会太多了，有什么主意吗？"
+      },
+      {
+        "role": "You",
+        "en": "What if we have no meetings on Wednesdays?",
+        "cn": "要不我们每周三都不开会，怎么样？"
+      },
+      {
+        "role": "Omar (Manager)",
+        "en": "I like that. Let's try it this month.",
+        "cn": "我喜欢这个主意，这个月就试试。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-07",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "Building on Arjun's point, we could show a check mark.",
+    "titleCn": "顺着 Arjun 的思路，我们可以显示一个对勾。",
+    "scene": "（研发英语 Day 80）聊天页面的设计讨论会上，Arjun 说用户经常不确定消息有没有发出去，你接着他的话提了个方案。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)",
+      "Sara (Designer)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Users often don't know if their message was sent.",
+        "cn": "用户常常不知道消息有没有发出去。"
+      },
+      {
+        "role": "You",
+        "en": "Building on Arjun's point, we could show a check mark.",
+        "cn": "顺着 Arjun 的思路，我们可以显示一个对勾。"
+      },
+      {
+        "role": "Sara (Designer)",
+        "en": "Nice idea. Like WhatsApp, right? One check means sent.",
+        "cn": "好主意，就像 WhatsApp 那样对吧？一个对勾表示已发送。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-08",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "Do we have any data to back this up?",
+    "titleCn": "我们有数据能支持这个说法吗？",
+    "scene": "（研发英语 Day 80）产品评审会上，PM Priya 说用户最想要的就是语音消息，想把它排成下个季度的第一优先级。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "Users want voice messages more than anything else.",
+        "cn": "用户最想要的就是语音消息。"
+      },
+      {
+        "role": "You",
+        "en": "That's interesting. Do we have any data to back this up?",
+        "cn": "我们有数据能支持这个说法吗？"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "Yes. We ran a user survey last month.",
+        "cn": "有。我们上个月做了一次用户调查。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-09",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Before we decide, I'd like to hear from the mobile team.",
+    "titleCn": "做决定之前，我想先听听移动端团队的意见。",
+    "scene": "（研发英语 Day 80）跨团队的接口评审会上，tech lead Fatima 想直接定下新的消息格式，可受影响最大的移动端同事 Ali 还一句话没说。",
+    "roles": [
+      "You",
+      "Fatima (Tech Lead)",
+      "Ali (Mobile)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Tech Lead)",
+        "en": "OK, I think we can go with the new message format.",
+        "cn": "好，我觉得可以就用新的消息格式了。"
+      },
+      {
+        "role": "You",
+        "en": "Before we decide, I'd like to hear from the mobile team.",
+        "cn": "做决定之前，我想先听听移动端团队的意见。"
+      },
+      {
+        "role": "Ali (Mobile)",
+        "en": "Thanks. We need one more field for the old app versions.",
+        "cn": "谢谢。为了兼容旧版 App，我们还需要加一个字段。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d80-10",
+    "category": "rdmeeting",
+    "chain": {
+      "id": "rd-day80",
+      "title": "R&D English Day 80: Speaking Up in Meetings",
+      "titleCn": "研发英语 Day 80：会议发言",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "I see it a bit differently. The real issue was late requirements.",
+    "titleCn": "我的看法有点不一样。真正的问题是需求来得太晚。",
+    "scene": "（研发英语 Day 80）迭代回顾会（retro）上，大家在聊这个版本为什么延期了。Rahul 认为是测试太慢，你觉得原因不在测试。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "The release was late because testing was too slow.",
+        "cn": "这个版本延期了，是因为测试太慢。"
+      },
+      {
+        "role": "You",
+        "en": "I see it a bit differently. The real issue was late requirements.",
+        "cn": "我的看法有点不一样。真正的问题是需求来得太晚。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Hmm, fair point. The requirements changed twice this sprint.",
+        "cn": "嗯，有道理。这个迭代需求改了两次。"
+      }
+    ]
+  }
+]

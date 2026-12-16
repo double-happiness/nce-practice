@@ -1,0 +1,1798 @@
+[
+  {
+    "id": "dlg-rd-d36-01",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "Looks good to me!",
+    "titleCn": "我看没问题！",
+    "scene": "（研发英语 Day 36）早上在电梯里碰到 Rahul，他问你他那个改配置的小 PR 看了没有，你昨晚已经看完，觉得没问题。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Hi, did you get a chance to check my PR?",
+        "cn": "嗨，你有空看我的 PR 了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, I just checked it. Looks good to me!",
+        "cn": "我看没问题！"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Great, thanks! I will merge it now.",
+        "cn": "太好了，谢谢！我这就合并。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-02",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "I left a few comments on your PR.",
+    "titleCn": "我在你的 PR 上留了几条评论。",
+    "scene": "（研发英语 Day 36）在咖啡机旁碰到 Priya，她问你对她的登录 PR 有没有意见，你上午已经在 PR 里写了评论。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "Hey, any feedback on my login PR?",
+        "cn": "嘿，我那个登录的 PR 你有什么意见吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, I left a few comments on your PR.",
+        "cn": "我在你的 PR 上留了几条评论。"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Thanks! I will check them after lunch.",
+        "cn": "谢谢！我午饭后看看。"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Most of them are small.",
+        "cn": "好。大部分都是小问题。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-03",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Nit: please rename this variable to userID.",
+    "titleCn": "小问题：请把这个变量改名为 userID。",
+    "scene": "（研发英语 Day 36）你在 GitHub 上重新看 Omar 改过的 PR，发现一个变量叫 u，看不出是什么意思，就在那一行留了评论。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "I updated the PR. Can you take another look?",
+        "cn": "我更新了 PR，你能再看一眼吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure. Nit: please rename this variable to userID.",
+        "cn": "小问题：请把这个变量改名为 userID。"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "Good point. I will change it now.",
+        "cn": "有道理，我现在就改。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks. Everything else looks good.",
+        "cn": "谢谢，其他都没问题。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-04",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "What do you think about using a map here?",
+    "titleCn": "这里用 map 你觉得怎么样？",
+    "scene": "（研发英语 Day 36）Arjun 坐在你旁边，和你一起看他的代码，他用循环在一个很长的列表里找用户，你想建议他换成 map。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Here I loop through the list to find the user.",
+        "cn": "这里我遍历列表来找这个用户。"
+      },
+      {
+        "role": "You",
+        "en": "OK. What do you think about using a map here?",
+        "cn": "这里用 map 你觉得怎么样？"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Good idea. A map lookup is much faster.",
+        "cn": "好主意，用 map 查找快多了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-05",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "I think this might cause a race condition.",
+    "titleCn": "我觉得这里可能会导致竞态条件。",
+    "scene": "（研发英语 Day 36）视频会上 Ahmed 共享屏幕讲他的 PR，你看到两个 goroutine 同时写同一个 map，却没有加锁。",
+    "roles": [
+      "You",
+      "Ahmed (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "Both goroutines update this map at the same time.",
+        "cn": "两个 goroutine 同时更新这个 map。"
+      },
+      {
+        "role": "You",
+        "en": "Hmm. I think this might cause a race condition.",
+        "cn": "我觉得这里可能会导致竞态条件。"
+      },
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "You're right. I will add a mutex.",
+        "cn": "你说得对，我加个互斥锁。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-06",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "What happens if the user goes offline suddenly?",
+    "titleCn": "如果用户突然掉线，会怎么样？",
+    "scene": "（研发英语 Day 36）Fatima 在 Slack huddle（语音通话）里给你讲她改的在线状态心跳逻辑，你想确认用户突然断网时会发生什么。",
+    "roles": [
+      "You",
+      "Fatima (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Colleague)",
+        "en": "The client sends a heartbeat every 30 seconds.",
+        "cn": "客户端每 30 秒发一次心跳。"
+      },
+      {
+        "role": "You",
+        "en": "What happens if the user goes offline suddenly?",
+        "cn": "如果用户突然掉线，会怎么样？"
+      },
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Good question. We mark the user offline after 90 seconds.",
+        "cn": "好问题。90 秒后我们把用户标成离线。"
+      },
+      {
+        "role": "You",
+        "en": "Got it. Can you add a test for that?",
+        "cn": "明白了。这个情况能加个测试吗？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-07",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "Should we add a timeout to this gRPC call?",
+    "titleCn": "我们要不要给这个 gRPC 调用加个超时？",
+    "scene": "（研发英语 Day 36）每周的 Code Review 例会上，Maria 在会议室大屏幕上讲她的网关 PR，你注意到调用用户服务的地方没有设超时。",
+    "roles": [
+      "You",
+      "Maria (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Colleague)",
+        "en": "This part calls the user service from the gateway.",
+        "cn": "这部分是网关调用户服务。"
+      },
+      {
+        "role": "You",
+        "en": "Should we add a timeout to this gRPC call?",
+        "cn": "我们要不要给这个 gRPC 调用加个超时？"
+      },
+      {
+        "role": "Maria (Colleague)",
+        "en": "Good catch. I will add a two-second timeout.",
+        "cn": "发现得好。我加一个两秒的超时。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-08",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "Can we split this function into two smaller ones?",
+    "titleCn": "我们能把这个函数拆成两个小一点的吗？",
+    "scene": "（研发英语 Day 36）你路过 Sara 的工位，她让你看一下屏幕上一个快 200 行的函数，你觉得太长、不好读。",
+    "roles": [
+      "You",
+      "Sara (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Colleague)",
+        "en": "Can you check this function? It's about 200 lines.",
+        "cn": "你能看下这个函数吗？大概 200 行。"
+      },
+      {
+        "role": "You",
+        "en": "It's a bit long. Can we split this function into two smaller ones?",
+        "cn": "我们能把这个函数拆成两个小一点的吗？"
+      },
+      {
+        "role": "Sara (Colleague)",
+        "en": "Sure. One for parsing and one for saving.",
+        "cn": "行。一个负责解析，一个负责保存。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-09",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Have you considered using one batch query instead of a loop?",
+    "titleCn": "你有没有考虑过用一次批量查询代替循环？",
+    "scene": "（研发英语 Day 36）午饭时 Imran 抱怨他的接口很慢，你一听就知道他是在循环里一条一条查 MySQL。",
+    "roles": [
+      "You",
+      "Imran (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Imran (Colleague)",
+        "en": "My API is slow. For each user, I query MySQL once.",
+        "cn": "我的接口很慢。每个用户我都查一次 MySQL。"
+      },
+      {
+        "role": "You",
+        "en": "Have you considered using one batch query instead of a loop?",
+        "cn": "你有没有考虑过用一次批量查询代替循环？"
+      },
+      {
+        "role": "Imran (Colleague)",
+        "en": "Not yet. I will try it this afternoon.",
+        "cn": "还没有。我今天下午试试。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d36-10",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day36",
+      "title": "R&D English Day 36: Writing Code Review Comments",
+      "titleCn": "研发英语 Day 36：写评审意见",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "Not a blocker. We can fix it in a follow-up PR.",
+    "titleCn": "这个不影响合并，我们可以在后续的 PR 里改。",
+    "scene": "（研发英语 Day 36）今天要发布，Lukas 在团队频道的 thread 里问你，你提的那条重构意见要不要先改完再合并。",
+    "roles": [
+      "You",
+      "Lukas (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Lukas (Colleague)",
+        "en": "Should I fix this first? We release today.",
+        "cn": "这个我要先改吗？我们今天发布。"
+      },
+      {
+        "role": "You",
+        "en": "Not a blocker. We can fix it in a follow-up PR.",
+        "cn": "这个不影响合并，我们可以在后续的 PR 里改。"
+      },
+      {
+        "role": "Lukas (Colleague)",
+        "en": "Great, thanks! I will create a ticket for it.",
+        "cn": "太好了，谢谢！我给它建个工单。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-01",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "Good catch, thanks! I'll fix it after lunch.",
+    "titleCn": "发现得好，谢谢！我午饭后就改。",
+    "scene": "（研发英语 Day 37）午饭时 Rahul 提到他看了你的 PR，发现你忘了关数据库连接，你当场道谢。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "I saw your PR. You forgot to close the DB connection.",
+        "cn": "我看了你的 PR，你忘了关数据库连接。"
+      },
+      {
+        "role": "You",
+        "en": "Good catch, thanks! I'll fix it after lunch.",
+        "cn": "发现得好，谢谢！我午饭后就改。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "No problem. Now let's eat!",
+        "cn": "没事。现在先吃饭吧！"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-02",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "Done. I've updated it in the latest commit.",
+    "titleCn": "改好了。我在最新的提交里更新了。",
+    "scene": "（研发英语 Day 37）在茶水间碰到 Sara，她问你有没有看到她关于错误处理的评论。",
+    "roles": [
+      "You",
+      "Sara (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Colleague)",
+        "en": "Did you see my comment about error handling?",
+        "cn": "你看到我关于错误处理的评论了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Done. I've updated it in the latest commit.",
+        "cn": "改好了。我在最新的提交里更新了。"
+      },
+      {
+        "role": "Sara (Colleague)",
+        "en": "Great, I'll check it after my coffee.",
+        "cn": "好的，我喝完咖啡就去看。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-03",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Fair point. I'll split this function into two.",
+    "titleCn": "说得有道理。我把这个函数拆成两个。",
+    "scene": "（研发英语 Day 37）代码评审会上 Ahmed 共享屏幕看你的代码，说有个函数太长了，你当场同意拆开。",
+    "roles": [
+      "You",
+      "Ahmed (Tech Lead)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Tech Lead)",
+        "en": "This function is over 200 lines. It's hard to read.",
+        "cn": "这个函数超过 200 行了，很难读。"
+      },
+      {
+        "role": "You",
+        "en": "Fair point. I'll split this function into two.",
+        "cn": "说得有道理。我把这个函数拆成两个。"
+      },
+      {
+        "role": "Ahmed (Tech Lead)",
+        "en": "Great. Maybe one for parsing and one for saving.",
+        "cn": "好的。也许一个负责解析，一个负责保存。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-04",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "Could you clarify this comment? I'm not sure I follow.",
+    "titleCn": "你能解释一下这条评论吗？我不太明白你的意思。",
+    "scene": "（研发英语 Day 37）Maria 路过你的工位，问你看没看到她的评论，你指着屏幕上那条评论请她解释。",
+    "roles": [
+      "You",
+      "Maria (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Colleague)",
+        "en": "Hi! Did you see my comment on your PR?",
+        "cn": "嗨！你看到我在你 PR 上的评论了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Could you clarify this comment? I'm not sure I follow.",
+        "cn": "你能解释一下这条评论吗？我不太明白你的意思。"
+      },
+      {
+        "role": "Maria (Colleague)",
+        "en": "Sure. I mean two goroutines can write to this map at once.",
+        "cn": "好的。我是说可能有两个 goroutine 同时写这个 map。"
+      },
+      {
+        "role": "You",
+        "en": "Ah, I see. I'll add a lock.",
+        "cn": "啊，明白了。我加个锁。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-05",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "Good idea, but can we do it in a follow-up PR?",
+    "titleCn": "好主意，不过我们能放到后续的 PR 里做吗？",
+    "scene": "（研发英语 Day 37）视频会议上 Omar 建议你顺便把整个模块的日志都改一遍，你不想让这次的 PR 范围变大。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "Can you also change the logs in this whole module?",
+        "cn": "你能顺便把整个模块的日志也改一下吗？"
+      },
+      {
+        "role": "You",
+        "en": "Good idea, but can we do it in a follow-up PR?",
+        "cn": "好主意，不过我们能放到后续的 PR 里做吗？"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "Sure, that makes sense. This PR is already big.",
+        "cn": "行，有道理。这个 PR 已经挺大了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-06",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "I've addressed all the comments. Could you take another look?",
+    "titleCn": "所有评论我都处理了。你能再看一下吗？",
+    "scene": "（研发英语 Day 37）下午你在 Slack 上私信 Priya，她先问你 PR 怎么样了。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "Hey, how's your PR going?",
+        "cn": "嘿，你的 PR 怎么样了？"
+      },
+      {
+        "role": "You",
+        "en": "I've addressed all the comments. Could you take another look?",
+        "cn": "所有评论我都处理了。你能再看一下吗？"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Sure, give me ten minutes. I'm in a call.",
+        "cn": "好的，给我十分钟，我在开会。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-07",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "I've opened a ticket to track this and linked it here.",
+    "titleCn": "我开了一个工单来跟踪这件事，并把链接贴在这里了。",
+    "scene": "（研发英语 Day 37）Fatima 在你的 PR 评论区指出一个老问题，不是你这次改出来的，你建了工单准备以后处理。",
+    "roles": [
+      "You",
+      "Fatima (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Not from your PR, but the old retry code has no limit.",
+        "cn": "不是你这个 PR 引入的，不过旧的重试代码没有次数上限。"
+      },
+      {
+        "role": "You",
+        "en": "I've opened a ticket to track this and linked it here.",
+        "cn": "我开了一个工单来跟踪这件事，并把链接贴在这里了。"
+      },
+      {
+        "role": "Fatima (Colleague)",
+        "en": "Perfect. We can discuss it in the planning meeting.",
+        "cn": "很好。我们可以在计划会上讨论。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-08",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "I did this on purpose, because old clients still use this field.",
+    "titleCn": "我是故意这么写的，因为老客户端还在用这个字段。",
+    "scene": "（研发英语 Day 37）团队 Slack 频道的讨论串里，Arjun 问你为什么还返回一个旧字段。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Why do we still return this old field? Nobody uses it.",
+        "cn": "为什么还返回这个旧字段？没人用了吧。"
+      },
+      {
+        "role": "You",
+        "en": "I did this on purpose, because old clients still use this field.",
+        "cn": "我是故意这么写的，因为老客户端还在用这个字段。"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Oh, I see. Maybe add a comment in the code.",
+        "cn": "哦，明白了。也许在代码里加一行注释。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-09",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "I see your point, but the gateway already checks the token.",
+    "titleCn": "我明白你的意思，不过网关已经校验过 token 了。",
+    "scene": "（研发英语 Day 37）在 Slack huddle 语音里，Rahul 建议你的服务里再校验一次 token，你解释网关那一层已经做了。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Should we check the token again in this service?",
+        "cn": "我们要不要在这个服务里再校验一次 token？"
+      },
+      {
+        "role": "You",
+        "en": "I see your point, but the gateway already checks the token.",
+        "cn": "我明白你的意思，不过网关已经校验过 token 了。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Oh, right. Then we don't need it here.",
+        "cn": "哦，对。那这里就不需要了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d37-10",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day37",
+      "title": "R&D English Day 37: Replying to Code Review",
+      "titleCn": "研发英语 Day 37：回复评审意见",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "If it's OK with you, I'll merge it after CI passes.",
+    "titleCn": "如果你没意见的话，等 CI 通过后我就合并。",
+    "scene": "（研发英语 Day 37）下班前在走廊碰到 Ahmed，他刚 approve 了你的 PR，你跟他确认合并的安排。",
+    "roles": [
+      "You",
+      "Ahmed (Tech Lead)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Tech Lead)",
+        "en": "I approved your PR. Nice work.",
+        "cn": "我批准了你的 PR，干得不错。"
+      },
+      {
+        "role": "You",
+        "en": "If it's OK with you, I'll merge it after CI passes.",
+        "cn": "如果你没意见的话，等 CI 通过后我就合并。"
+      },
+      {
+        "role": "Ahmed (Tech Lead)",
+        "en": "Yes, go ahead. Just watch the logs after the deploy.",
+        "cn": "可以，合吧。部署后注意看一下日志。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-01",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "The pipeline failed on my branch.",
+    "titleCn": "我分支上的流水线挂了。",
+    "scene": "（研发英语 Day 40）上午你在 Slack 上私信 mentor Arjun：你刚推了代码，流水线就变红了，第一次遇到，不知道从哪儿看起。",
+    "roles": [
+      "You",
+      "Arjun (Mentor)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Mentor)",
+        "en": "Hi! How is your first ticket going?",
+        "cn": "嗨！你的第一个工单做得怎么样？"
+      },
+      {
+        "role": "You",
+        "en": "Not great. The pipeline failed on my branch.",
+        "cn": "我分支上的流水线挂了。"
+      },
+      {
+        "role": "Arjun (Mentor)",
+        "en": "Don't worry, it happens a lot. Send me the link.",
+        "cn": "别担心，这很常见。把链接发我。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-02",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "Two unit tests are failing on main.",
+    "titleCn": "main 分支上有两个单元测试没过。",
+    "scene": "（研发英语 Day 40）早上你刚到工位，坐旁边的 Priya 看到团队的 CI 频道里一片红色告警，转头问你怎么回事。",
+    "roles": [
+      "You",
+      "Priya (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Colleague)",
+        "en": "Why is the CI channel all red this morning?",
+        "cn": "今天早上 CI 频道怎么一片红？"
+      },
+      {
+        "role": "You",
+        "en": "Two unit tests are failing on main.",
+        "cn": "main 分支上有两个单元测试没过。"
+      },
+      {
+        "role": "Priya (Colleague)",
+        "en": "Oh no. Are they in your service?",
+        "cn": "糟糕，是你们服务的吗？"
+      },
+      {
+        "role": "You",
+        "en": "No, they're in the payment service. I'll tell their team.",
+        "cn": "不是，是支付服务的，我去告诉他们组。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-03",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Don't merge yet. The pipeline is still running.",
+    "titleCn": "先别合并，流水线还在跑。",
+    "scene": "（研发英语 Day 40）你的 PR 已经有两个人 approve 了，Omar 在 PR 下面留言问能不能现在帮你合并，可 CI 还没跑完。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "Your PR has two approvals. Can I merge it now?",
+        "cn": "你的 PR 有两个 approve 了，我现在合吗？"
+      },
+      {
+        "role": "You",
+        "en": "Don't merge yet. The pipeline is still running.",
+        "cn": "先别合并，流水线还在跑。"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "No problem. Ping me when it's green.",
+        "cn": "没问题，变绿了 ping 我。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-04",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "The lint check failed because of a formatting issue.",
+    "titleCn": "lint 检查没过，是因为一个格式问题。",
+    "scene": "（研发英语 Day 40）下午 PM Sara 在 Slack 上问你：PR 都批了，为什么还没合并？",
+    "roles": [
+      "You",
+      "Sara (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (PM)",
+        "en": "Your PR is approved. Why isn't it merged yet?",
+        "cn": "你的 PR 已经批了，怎么还没合并？"
+      },
+      {
+        "role": "You",
+        "en": "The lint check failed because of a formatting issue.",
+        "cn": "lint 检查没过，是因为一个格式问题。"
+      },
+      {
+        "role": "Sara (PM)",
+        "en": "Is it a big problem?",
+        "cn": "问题大吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. I just need to run gofmt. Ten minutes.",
+        "cn": "不大，跑一下 gofmt 就行，十分钟。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-05",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "The test passes locally but keeps failing on CI.",
+    "titleCn": "这个测试在本地能过，但在 CI 上一直挂。",
+    "scene": "（研发英语 Day 40）午饭时，Ahmed 看你一直皱着眉头，问你是不是还在为上午那个测试发愁。",
+    "roles": [
+      "You",
+      "Ahmed (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "You look tired. Is it that test again?",
+        "cn": "你看起来很累，又是那个测试吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes. The test passes locally but keeps failing on CI.",
+        "cn": "这个测试在本地能过，但在 CI 上一直挂。"
+      },
+      {
+        "role": "Ahmed (Colleague)",
+        "en": "Check the Go version on CI. That happened to me too.",
+        "cn": "查一下 CI 上的 Go 版本，我也遇到过。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-06",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "It's a flaky test. It passed when I reran it.",
+    "titleCn": "这是个不稳定的测试，我重跑一遍就过了。",
+    "scene": "（研发英语 Day 40）QA 同事 Fatima 在 Slack 的讨论串里问你：早上那次红掉的构建，是不是真有 bug？",
+    "roles": [
+      "You",
+      "Fatima (QA)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (QA)",
+        "en": "I saw a red build this morning. Is it a real bug?",
+        "cn": "我早上看到一次红的构建，是真 bug 吗？"
+      },
+      {
+        "role": "You",
+        "en": "No. It's a flaky test. It passed when I reran it.",
+        "cn": "这是个不稳定的测试，我重跑一遍就过了。"
+      },
+      {
+        "role": "Fatima (QA)",
+        "en": "Good. But let's fix it soon. Flaky tests waste everyone's time.",
+        "cn": "好。不过尽快修掉吧，不稳定的测试浪费大家时间。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-07",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "The integration tests timed out. Redis didn't start in time.",
+    "titleCn": "集成测试超时了，Redis 没能及时起来。",
+    "scene": "（研发英语 Day 40）你和 DevOps 同事 Rahul 开视频，一起看 CI 上那个挂掉的集成测试任务。",
+    "roles": [
+      "You",
+      "Rahul (DevOps)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (DevOps)",
+        "en": "I'm looking at your failed job. What does the log say?",
+        "cn": "我在看你那个挂掉的任务，日志里写了什么？"
+      },
+      {
+        "role": "You",
+        "en": "The integration tests timed out. Redis didn't start in time.",
+        "cn": "集成测试超时了，Redis 没能及时起来。"
+      },
+      {
+        "role": "Rahul (DevOps)",
+        "en": "The CI machines are slow today. I'll give Redis more time.",
+        "cn": "今天 CI 机器比较慢，我给 Redis 多留点启动时间。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-08",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "Test coverage dropped below 80%, so the check failed.",
+    "titleCn": "测试覆盖率掉到了 80% 以下，所以检查没过。",
+    "scene": "（研发英语 Day 40）每周的组内同步会上，经理 Maria 问你：已读回执那个 PR 为什么还卡着没合？",
+    "roles": [
+      "You",
+      "Maria (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Manager)",
+        "en": "Why is the read receipt PR still blocked?",
+        "cn": "已读回执那个 PR 怎么还卡着？"
+      },
+      {
+        "role": "You",
+        "en": "Test coverage dropped below 80%, so the check failed.",
+        "cn": "测试覆盖率掉到了 80% 以下，所以检查没过。"
+      },
+      {
+        "role": "Maria (Manager)",
+        "en": "I see. Can you add a few tests today?",
+        "cn": "明白了，你今天能补几个测试吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sure. I'll add them before lunch.",
+        "cn": "可以，午饭前补上。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-09",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "Sorry, my PR broke the build. I'll revert it right now.",
+    "titleCn": "抱歉，是我的 PR 把构建搞挂了，我马上把它回退。",
+    "scene": "（研发英语 Day 40）团队的 #backend 频道里，Yusuf 发消息说 main 红了；你一看，是自己刚合进去的 PR 导致的。",
+    "roles": [
+      "You",
+      "Yusuf (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Yusuf (Colleague)",
+        "en": "Main is red. Does anyone know why?",
+        "cn": "main 红了，有人知道为什么吗？"
+      },
+      {
+        "role": "You",
+        "en": "Sorry, my PR broke the build. I'll revert it right now.",
+        "cn": "抱歉，是我的 PR 把构建搞挂了，我马上把它回退。"
+      },
+      {
+        "role": "Yusuf (Colleague)",
+        "en": "Thanks for the quick update. No worries, it happens.",
+        "cn": "谢谢及时说一声。没关系，常有的事。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d40-10",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day40",
+      "title": "R&D English Day 40: Tests and CI",
+      "titleCn": "研发英语 Day 40：测试与流水线",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "Can we skip this test for now and track it in a ticket?",
+    "titleCn": "这个测试能不能先跳过，再建个工单跟进？",
+    "scene": "（研发英语 Day 40）下午的技术讨论会上，Tech Lead Khalid 说有个测试每跑几次就挂一次，把大家的 PR 都卡住了。",
+    "roles": [
+      "You",
+      "Khalid (Tech Lead)"
+    ],
+    "turns": [
+      {
+        "role": "Khalid (Tech Lead)",
+        "en": "This test fails every few runs. It's blocking everyone's PRs.",
+        "cn": "这个测试每跑几次就挂一次，把大家的 PR 都卡住了。"
+      },
+      {
+        "role": "You",
+        "en": "Can we skip this test for now and track it in a ticket?",
+        "cn": "这个测试能不能先跳过，再建个工单跟进？"
+      },
+      {
+        "role": "Khalid (Tech Lead)",
+        "en": "Good idea. Please add the ticket number in a comment.",
+        "cn": "好主意，请在注释里写上工单号。"
+      },
+      {
+        "role": "You",
+        "en": "Sure. I'll fix it properly next week.",
+        "cn": "好，下周我把它好好修掉。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-01",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "The new version is live!",
+    "titleCn": "新版本上线了！",
+    "scene": "（研发英语 Day 41）晚上发布刚结束，同事 Joseph 在 #releases 频道里问进展，你告诉大家新版本已经上线。",
+    "roles": [
+      "You",
+      "Joseph (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Joseph (Colleague)",
+        "en": "Hey, how is the release going?",
+        "cn": "嘿，发布进行得怎么样？"
+      },
+      {
+        "role": "You",
+        "en": "All done. The new version is live!",
+        "cn": "新版本上线了！"
+      },
+      {
+        "role": "Joseph (Colleague)",
+        "en": "Nice work! I'll tell the support team.",
+        "cn": "干得好！我去告诉客服团队。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-02",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "We're good to go.",
+    "titleCn": "我们这边准备好了，可以发了。",
+    "scene": "（研发英语 Day 41）发布前的 go/no-go 检查会上，发布负责人 Ahmed 挨个问各团队准备好没有，轮到你们后端。",
+    "roles": [
+      "You",
+      "Ahmed (Release Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Ahmed (Release Manager)",
+        "en": "Backend team, are you ready for the release?",
+        "cn": "后端团队，发布准备好了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Yes, the config is ready. We're good to go.",
+        "cn": "我们这边准备好了，可以发了。"
+      },
+      {
+        "role": "Ahmed (Release Manager)",
+        "en": "Great. Mobile team, how about you?",
+        "cn": "好。移动端团队，你们呢？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-03",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "When are we shipping this feature?",
+    "titleCn": "这个功能我们什么时候上线？",
+    "scene": "（研发英语 Day 41）午饭时坐在 PM Maria 旁边，你想知道自己做的已读回执功能哪天上线，好安排手上的事。",
+    "roles": [
+      "You",
+      "Maria (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (PM)",
+        "en": "Your read receipts work looks great, by the way.",
+        "cn": "顺便说一句，你做的已读回执看起来很棒。"
+      },
+      {
+        "role": "You",
+        "en": "Thanks! When are we shipping this feature?",
+        "cn": "这个功能我们什么时候上线？"
+      },
+      {
+        "role": "Maria (PM)",
+        "en": "Next Tuesday, if QA signs off.",
+        "cn": "下周二，前提是 QA 签字通过。"
+      },
+      {
+        "role": "You",
+        "en": "Great. I'll update the docs before then.",
+        "cn": "好，我在那之前把文档更新好。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-04",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "Is it safe to deploy on a Friday?",
+    "titleCn": "周五发布安全吗？",
+    "scene": "（研发英语 Day 41）周五下午，Omar 在工位上说想把他的网关改动现在发上去，你担心周末出问题没人管。",
+    "roles": [
+      "You",
+      "Omar (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (Colleague)",
+        "en": "My gateway change is ready. I want to deploy it now.",
+        "cn": "我的网关改动好了，我想现在就发。"
+      },
+      {
+        "role": "You",
+        "en": "Hmm, is it safe to deploy on a Friday?",
+        "cn": "周五发布安全吗？"
+      },
+      {
+        "role": "Omar (Colleague)",
+        "en": "Good point. Let's do it on Monday morning.",
+        "cn": "有道理，周一早上再发吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-05",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "We're rolling it out to 10% of users first.",
+    "titleCn": "我们先给 10% 的用户放量。",
+    "scene": "（研发英语 Day 41）发布计划会上，QA Sara 问新的在线状态功能今天是不是所有用户都能用上，你解释说先小范围放量。",
+    "roles": [
+      "You",
+      "Sara (QA)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (QA)",
+        "en": "Will all users get the new presence feature today?",
+        "cn": "今天所有用户都能用上新的在线状态功能吗？"
+      },
+      {
+        "role": "You",
+        "en": "Not yet. We're rolling it out to 10% of users first.",
+        "cn": "我们先给 10% 的用户放量。"
+      },
+      {
+        "role": "Sara (QA)",
+        "en": "Makes sense. Tell me when it's 100%.",
+        "cn": "有道理。全量了告诉我一声。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-06",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "I'll keep an eye on the dashboards for the next hour.",
+    "titleCn": "接下来一个小时，我会盯着监控面板。",
+    "scene": "（研发英语 Day 41）晚上发布结束后的语音会议里，经理 Fatima 准备下线，问发布后谁来看监控。",
+    "roles": [
+      "You",
+      "Fatima (Manager)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Manager)",
+        "en": "The release is done. Who is watching the metrics?",
+        "cn": "发布完了。谁在看指标？"
+      },
+      {
+        "role": "You",
+        "en": "I'll keep an eye on the dashboards for the next hour.",
+        "cn": "接下来一个小时，我会盯着监控面板。"
+      },
+      {
+        "role": "Fatima (Manager)",
+        "en": "Thanks. Call me if anything looks strange.",
+        "cn": "谢谢。有什么异常就给我打电话。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-07",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "Let's hold off on the release. The fix isn't merged yet.",
+    "titleCn": "我们先别发布，修复还没合进去。",
+    "scene": "（研发英语 Day 41）发布前半小时，Rahul 在 Slack 上问能不能开始发布，你发现那个关键修复的 PR 还没合进 main 分支。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Can I start the release now?",
+        "cn": "我现在可以开始发布了吗？"
+      },
+      {
+        "role": "You",
+        "en": "Let's hold off on the release. The fix isn't merged yet.",
+        "cn": "我们先别发布，修复还没合进去。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "OK, I'll wait. Ping me when it's merged.",
+        "cn": "好，我等着。合进去了告诉我。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-08",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "Errors went up after the deploy, so I rolled it back.",
+    "titleCn": "发布之后错误变多了，所以我把它回滚了。",
+    "scene": "（研发英语 Day 41）第二天早上在茶水间，tech lead Arjun 问你为什么线上又变回了旧版本。",
+    "roles": [
+      "You",
+      "Arjun (Tech Lead)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Tech Lead)",
+        "en": "Hi, why is the old version back in production?",
+        "cn": "嗨，线上为什么又变回旧版本了？"
+      },
+      {
+        "role": "You",
+        "en": "Errors went up after the deploy, so I rolled it back.",
+        "cn": "发布之后错误变多了，所以我把它回滚了。"
+      },
+      {
+        "role": "Arjun (Tech Lead)",
+        "en": "Good call. Let's look at the logs together.",
+        "cn": "做得对。我们一起看看日志吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-09",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "What's our rollback plan if something goes wrong?",
+    "titleCn": "如果出了问题，我们的回滚方案是什么？",
+    "scene": "（研发英语 Day 41）发布计划评审会上，Imran 讲今晚 MySQL 表结构变更的步骤，但没提出了问题怎么退回去。",
+    "roles": [
+      "You",
+      "Imran (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Imran (Colleague)",
+        "en": "Tonight we'll add two new columns to the messages table.",
+        "cn": "今晚我们给消息表加两个新字段。"
+      },
+      {
+        "role": "You",
+        "en": "OK. What's our rollback plan if something goes wrong?",
+        "cn": "如果出了问题，我们的回滚方案是什么？"
+      },
+      {
+        "role": "Imran (Colleague)",
+        "en": "We can drop the new columns. The old code doesn't use them.",
+        "cn": "我们可以删掉新加的字段，旧代码用不到它们。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d41-10",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day41",
+      "title": "R&D English Day 41: Releases and Rollbacks",
+      "titleCn": "研发英语 Day 41：上线与回滚",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "It's behind a feature flag, so we can turn it off anytime.",
+    "titleCn": "这个功能有功能开关，我们随时可以把它关掉。",
+    "scene": "（研发英语 Day 41）视频会上，PM Priya 担心新的\"正在输入\"提示上线后用户不喜欢，问你到时候怎么办。",
+    "roles": [
+      "You",
+      "Priya (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (PM)",
+        "en": "I'm worried about the new typing indicator. What if users don't like it?",
+        "cn": "我有点担心新的\"正在输入\"提示。用户不喜欢怎么办？"
+      },
+      {
+        "role": "You",
+        "en": "Don't worry. It's behind a feature flag, so we can turn it off anytime.",
+        "cn": "这个功能有功能开关，我们随时可以把它关掉。"
+      },
+      {
+        "role": "Priya (PM)",
+        "en": "Great, that makes me feel better.",
+        "cn": "太好了，这样我放心多了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-01",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 1,
+      "parts": 10
+    },
+    "title": "This PR fixes the login timeout bug.",
+    "titleCn": "这个 PR 修复了登录超时的 bug。",
+    "scene": "（研发英语 Day 52）在茶水间，同事 Rahul 问你刚提的 PR 是做什么的，你用 PR 描述的第一句回答他。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "I saw your new PR. What is it about?",
+        "cn": "我看到你新提的 PR 了，是关于什么的？"
+      },
+      {
+        "role": "You",
+        "en": "This PR fixes the login timeout bug.",
+        "cn": "这个 PR 修复了登录超时的 bug。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Nice. Users have complained about that a lot.",
+        "cn": "不错，用户为这个投诉过很多次。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-02",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 2,
+      "parts": 10
+    },
+    "title": "Hi Fatima, I hope you're doing well.",
+    "titleCn": "Fatima 你好，希望你一切都好。",
+    "scene": "（研发英语 Day 52）第一次给另一个团队的 Fatima 写邮件，mentor Maria 在旁边教你怎么开头。",
+    "roles": [
+      "You",
+      "Maria (Mentor)"
+    ],
+    "turns": [
+      {
+        "role": "Maria (Mentor)",
+        "en": "Start with a friendly line, then ask your question.",
+        "cn": "先写一句友好的开头，再提你的问题。"
+      },
+      {
+        "role": "You",
+        "en": "Hi Fatima, I hope you're doing well.",
+        "cn": "Fatima 你好，希望你一切都好。"
+      },
+      {
+        "role": "Maria (Mentor)",
+        "en": "Good. Keep the rest short and clear.",
+        "cn": "很好，后面写得简短清楚就行。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-03",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 3,
+      "parts": 10
+    },
+    "title": "Please find the API doc attached.",
+    "titleCn": "API 文档在附件里，请查收。",
+    "scene": "（研发英语 Day 52）PM Omar 发邮件要接口文档，你回邮件把文档作为附件发给他。",
+    "roles": [
+      "You",
+      "Omar (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (PM)",
+        "en": "Could you send me the API doc before the meeting?",
+        "cn": "开会前你能把 API 文档发给我吗？"
+      },
+      {
+        "role": "You",
+        "en": "Please find the API doc attached.",
+        "cn": "API 文档在附件里，请查收。"
+      },
+      {
+        "role": "Omar (PM)",
+        "en": "Got it, thanks. I'll read it this afternoon.",
+        "cn": "收到，谢谢。我下午看。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-04",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 4,
+      "parts": 10
+    },
+    "title": "To test it, run the unit tests and check the logs.",
+    "titleCn": "要测试的话，跑一下单元测试，再看看日志。",
+    "scene": "（研发英语 Day 52）在 GitHub 的 PR 页面上，reviewer Priya 留言问怎么测试，你回复她并把测试方法补进 PR 描述。",
+    "roles": [
+      "You",
+      "Priya (Reviewer)"
+    ],
+    "turns": [
+      {
+        "role": "Priya (Reviewer)",
+        "en": "How can I test this change on my machine?",
+        "cn": "我怎么在自己电脑上测这个改动？"
+      },
+      {
+        "role": "You",
+        "en": "To test it, run the unit tests and check the logs.",
+        "cn": "要测试的话，跑一下单元测试，再看看日志。"
+      },
+      {
+        "role": "Priya (Reviewer)",
+        "en": "Thanks. Please add this to the PR description too.",
+        "cn": "谢谢，也把这句加到 PR 描述里吧。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-05",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 5,
+      "parts": 10
+    },
+    "title": "Feel free to reach out if anything is unclear.",
+    "titleCn": "如果有不清楚的地方，随时找我。",
+    "scene": "（研发英语 Day 52）给 QA 同事 Neha 演示完新功能，她说明天开始测，你告诉她有问题随时找你。",
+    "roles": [
+      "You",
+      "Neha (QA)"
+    ],
+    "turns": [
+      {
+        "role": "Neha (QA)",
+        "en": "Thanks for the demo. I'll start testing tomorrow.",
+        "cn": "谢谢你的演示，我明天开始测。"
+      },
+      {
+        "role": "You",
+        "en": "Feel free to reach out if anything is unclear.",
+        "cn": "如果有不清楚的地方，随时找我。"
+      },
+      {
+        "role": "Neha (QA)",
+        "en": "Sure. I'll ping you on Slack if I get stuck.",
+        "cn": "好的，卡住了我就在 Slack 上找你。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-06",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 6,
+      "parts": 10
+    },
+    "title": "I've split the big change into three smaller PRs.",
+    "titleCn": "我把这个大改动拆成了三个小 PR。",
+    "scene": "（研发英语 Day 52）Arjun 在 Slack 上问你的 presence 重构能不能 review 了，你告诉他已经拆成三个小 PR。",
+    "roles": [
+      "You",
+      "Arjun (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Is the presence refactor ready for review?",
+        "cn": "presence 重构可以 review 了吗？"
+      },
+      {
+        "role": "You",
+        "en": "I've split the big change into three smaller PRs.",
+        "cn": "我把这个大改动拆成了三个小 PR。"
+      },
+      {
+        "role": "Arjun (Colleague)",
+        "en": "Great, small PRs are much easier to review.",
+        "cn": "太好了，小 PR 好 review 多了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-07",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 7,
+      "parts": 10
+    },
+    "title": "I'm writing to give you an update on the migration.",
+    "titleCn": "我写这封邮件，是想跟你同步一下迁移的进展。",
+    "scene": "（研发英语 Day 52）数据组的 Sara 让你今天发邮件说明 MySQL 迁移的情况，这是你那封邮件正文的第一句。",
+    "roles": [
+      "You",
+      "Sara (Data Team)"
+    ],
+    "turns": [
+      {
+        "role": "Sara (Data Team)",
+        "en": "Can you email me the migration status today?",
+        "cn": "今天能发邮件跟我说说迁移的情况吗？"
+      },
+      {
+        "role": "You",
+        "en": "I'm writing to give you an update on the migration.",
+        "cn": "（邮件）我写这封邮件，是想跟你同步一下迁移的进展。"
+      },
+      {
+        "role": "Sara (Data Team)",
+        "en": "Thanks! Are we still on track for Monday?",
+        "cn": "谢谢！周一还能按计划完成吗？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-08",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 8,
+      "parts": 10
+    },
+    "title": "I've CC'd Ahmed because he owns the gateway service.",
+    "titleCn": "我抄送了 Ahmed，因为网关服务归他负责。",
+    "scene": "（研发英语 Day 52）其他团队的 Fatima 在邮件里问网关的问题，你把负责网关的 Ahmed 加进抄送，并在回信里说明。",
+    "roles": [
+      "You",
+      "Fatima (Other Team)",
+      "Ahmed (Gateway Lead)"
+    ],
+    "turns": [
+      {
+        "role": "Fatima (Other Team)",
+        "en": "Who can answer my questions about the gateway?",
+        "cn": "谁能回答我关于网关的问题？"
+      },
+      {
+        "role": "You",
+        "en": "I've CC'd Ahmed because he owns the gateway service.",
+        "cn": "我抄送了 Ahmed，因为网关服务归他负责。"
+      },
+      {
+        "role": "Ahmed (Gateway Lead)",
+        "en": "Hi Fatima, happy to help. What do you need?",
+        "cn": "Fatima 你好，很乐意帮忙。你需要什么？"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-09",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 9,
+      "parts": 10
+    },
+    "title": "This change is backward compatible, so old clients still work.",
+    "titleCn": "这个改动是向后兼容的，所以老版本客户端照样能用。",
+    "scene": "（研发英语 Day 52）需求评审会上，PM Omar 担心用户得先升级 App，你说明这次接口改动是向后兼容的。",
+    "roles": [
+      "You",
+      "Omar (PM)"
+    ],
+    "turns": [
+      {
+        "role": "Omar (PM)",
+        "en": "Do users need to update the app first?",
+        "cn": "用户需要先升级 App 吗？"
+      },
+      {
+        "role": "You",
+        "en": "This change is backward compatible, so old clients still work.",
+        "cn": "这个改动是向后兼容的，所以老版本客户端照样能用。"
+      },
+      {
+        "role": "Omar (PM)",
+        "en": "Great, so we don't need to wait for the app release.",
+        "cn": "太好了，那我们不用等 App 发版了。"
+      }
+    ]
+  },
+  {
+    "id": "dlg-rd-d52-10",
+    "category": "rdrelease",
+    "chain": {
+      "id": "rd-day52",
+      "title": "R&D English Day 52: PR Descriptions and Emails",
+      "titleCn": "研发英语 Day 52：PR描述与邮件",
+      "part": 10,
+      "parts": 10
+    },
+    "title": "This PR depends on PR 128, so please merge that one first.",
+    "titleCn": "这个 PR 依赖 PR 128，所以请先合并那个。",
+    "scene": "（研发英语 Day 52）午饭时 Rahul 说吃完饭就合你的 PR，你提醒他这个 PR 依赖另一个 PR，要先合那个。",
+    "roles": [
+      "You",
+      "Rahul (Colleague)"
+    ],
+    "turns": [
+      {
+        "role": "Rahul (Colleague)",
+        "en": "Your PR looks good. I'll merge it after lunch.",
+        "cn": "你的 PR 看着没问题，我吃完饭就合。"
+      },
+      {
+        "role": "You",
+        "en": "This PR depends on PR 128, so please merge that one first.",
+        "cn": "这个 PR 依赖 PR 128，所以请先合并那个。"
+      },
+      {
+        "role": "Rahul (Colleague)",
+        "en": "No problem. I'll check PR 128 first, then.",
+        "cn": "没问题，那我先看 PR 128。"
+      }
+    ]
+  }
+]
