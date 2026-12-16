@@ -71,6 +71,7 @@
       cell(info['read-vocab'], info['read-vocab'] && info['read-vocab'].tests, '阅读词汇量测次') +
       cell(info['global-vocab'], info['global-vocab'] && info['global-vocab'].tests, '总词汇量测次') +
       cell(info.dialogues, info.dialogues && info.dialogues.attempts, '情景对话练习轮次') +
+      cell(info.exams, info.exams && info.exams.count, '测验次数') +
       '</ul>';
   }
 
@@ -151,7 +152,7 @@
   function onShow(panel) {
     panel.innerHTML =
       '<div class="bk-wrap">' +
-      '<div class="bk-intro">把练习记录、收藏词、单词掌握、错题复习、学习计划一次性导出为 JSON 文件保存；' +
+      '<div class="bk-intro">把练习记录、收藏词、单词掌握、错题复习、学习计划、测验成绩一次性导出为 JSON 文件保存；' +
       '换设备或重装后再导入即可恢复。</div>' +
       '<div class="bk-card"><h3>📊 当前数据概览</h3><div class="bk-info"></div></div>' +
       '<div class="bk-card"><h3>💾 备份与恢复</h3>' +

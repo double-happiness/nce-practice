@@ -9,8 +9,11 @@ const { readJSON, writeJSONAtomic } = require('../lib/store');
 const router = express.Router();
 
 // 需要备份的运行时文件（按档案隔离，都在 data/profiles/<id>/ 下，可能不存在）
-// 注：课文原文(lesson-texts.json)是各档案共享的教材内容、随项目提交带走，不纳入按档案备份
-const KEYS = ['progress', 'srs', 'vocab', 'plan', 'words', 'transforms', 'ui', 'activity', 'listen-vocab', 'read-vocab', 'global-vocab', 'dialogues', 'ielts'];
+// 注：课文原文(lesson-texts.json)是各档案共享的教材内容、随项目提交带走，不纳入按档案备份；
+// client-ids.json 只是离线补传的去重缓存、不是学习数据，故意不备份。
+// exams（阶段测验历次成绩）2026-12 补入，备份格式 version 仍为 1：旧备份没有这个键，导入时不会动 exams.json；
+// 新备份导入到旧代码时多出的键会被跳过（导入只遍历 KEYS）。
+const KEYS = ['progress', 'srs', 'vocab', 'plan', 'words', 'transforms', 'ui', 'activity', 'listen-vocab', 'read-vocab', 'global-vocab', 'dialogues', 'ielts', 'exams'];
 const profile = require('../lib/profile');
 const fileOf = (key) => profile.file(`${key}.json`); // 备份/恢复只作用于当前档案
 
@@ -35,6 +38,14 @@ function countEntries(v) {
   if (Array.isArray(v)) return v.length;
   if (v && typeof v === 'object') return Object.keys(v).length;
   return 0;
+}
+
+// 个别键在「是对象」之外的结构校验，不合格的整键跳过、保留现有文件：
+// exams.exams 若存在却不是数组，/stats/training 对它 slice().sort() 会 TypeError → 500。
+// 没有 exams 字段的 {}（导出时档案里还没测过）照常写回，按覆盖语义清空历次成绩。
+function hasValidShape(key, v) {
+  if (key === 'exams') return v.exams === undefined || Array.isArray(v.exams);
+  return true;
 }
 
 // GET /backup/export —— 打包 5 个文件为可下载 JSON
@@ -64,6 +75,7 @@ router.post('/backup/import', (req, res) => {
     // 每个备份键都应是一个对象（{attempts}/{stars}/{items}…）。若是字符串/数组/null 直接写回，
     // 后续 load() 拿到的就不是预期结构，/grade、/stats、/plan 等会集体 TypeError → 500，需手动 reset 才能恢复。
     if (!v || typeof v !== 'object' || Array.isArray(v)) { skipped.push(k); continue; }
+    if (!hasValidShape(k, v)) { skipped.push(k); continue; }
     writeJSONAtomic(fileOf(k), v);
     restored.push(k);
   }
@@ -103,6 +115,7 @@ router.get('/backup/info', (req, res) => {
       writings: countEntries(v && v.writings),
       speakings: countEntries(v && v.speakings),
     })),
+    exams: build('exams', (v) => ({ exists: true, count: countEntries(v && v.exams) })),
   });
 });
 
