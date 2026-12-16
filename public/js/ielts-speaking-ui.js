@@ -3,6 +3,8 @@
 // 录音按 D4 只存在浏览器内存（MediaRecorder + blob URL），不上传不落盘；不支持或被拒绝时降级为只计时。
 // 作答时另用 Web Speech API 实时转写（Chrome 需联网，语音由浏览器发往在线识别服务），结束后统计流利度指标，
 // 只作 FC 自评参考、不自动打分；不支持 / 离线 / 被拒绝时降级为只录音。转写与指标随自评一起提交。
+// 自评提交可离线排队：服务连不上时由 NCE.outbox 暂存到本机、恢复后自动补传（服务端按 clientId 去重），
+// 结果页先显示本地预览 Band 并标「未同步」；录音不进队列（仍只在内存）。
 // 接口：GET /api/ielts/speaking?part=、GET /api/ielts/speaking/:id、POST /api/ielts/speaking/submit、GET /api/ielts/rubrics
 (function () {
   const NCE = window.NCE;
@@ -16,6 +18,7 @@
   const TALK_SEC = 120;
   const HINT = { 1: '建议每题答 20–30 秒：直接回答 + 原因或例子', 3: '建议每题答 40–60 秒：观点 + 解释 + 例子' };
   const CAN_RECORD = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  const OUTBOX_KIND = 'ielts-speaking'; // 离线补传队列里口语自评的 kind
 
   // ---- 实时转写与流利度统计的口径 ----
   // 与情景对话一致用 en-US：Chrome 对 en-GB 的识别支持较差（口音不影响，只是识别模型）
@@ -115,7 +118,7 @@
     session: null, // { item, part, idx, steps: [{ part, q, cue, sample, state, durationSec, audioUrl }], notes }
     timer: null,
     form: null,
-    result: null,
+    result: null, // { r: 服务端响应, scores, notes, sync: 'saved' | 'pending' | 'synced' | 'dropped', clientId }
     fc: null, // rubrics 里 speaking FC 的 checklist（流利度指标的对照文字），自评页加载
   };
   // 录音状态（只在内存）
@@ -802,6 +805,7 @@
     st.stage = 'list';
     const part = st.listPart;
     root.innerHTML =
+      '<div class="ies-pending-slot">' + pendingHtml() + '</div>' +
       '<div class="ie-row chips ies-parts">' +
       `<div class="chip${part === '1' ? ' active' : ''}" data-p="1">Part 1 · 日常问答</div>` +
       `<div class="chip${part === '2' ? ' active' : ''}" data-p="2">Part 2 + 3 · 题卡与追问</div>` +
@@ -849,6 +853,25 @@
     box.querySelectorAll('.ies-item').forEach((el) => {
       el.onclick = () => openItem(el.dataset.id);
     });
+  }
+
+  // 离线暂存、还没补传的口语自评条数（只在列表页提示）
+  function pendingCount() {
+    try {
+      return NCE.outbox && typeof NCE.outbox.pending === 'function' ? NCE.outbox.pending(OUTBOX_KIND) : 0;
+    } catch (e) {
+      console.warn('[ielts-speaking] 读取离线队列失败', e);
+      return 0;
+    }
+  }
+  function pendingHtml() {
+    const n = pendingCount();
+    if (!n) return '';
+    return `<div class="ie-warn" style="margin-bottom:12px">⏳ 有 ${n} 次口语自评暂存在本机、还没同步：联网或本机服务恢复后会自动保存到记录（录音不暂存）。</div>`;
+  }
+  function paintPending() {
+    const slot = root && root.querySelector('.ies-pending-slot');
+    if (slot) slot.innerHTML = pendingHtml();
   }
 
   // ---------- 练习 ----------
@@ -1177,6 +1200,7 @@
     let r;
     try {
       // Part 2 + 3 作为一次练习提交（part 取条目本身的 2），时长为各题作答时间之和
+      // 服务连不上时离线排队（录音不进队列），返回 { queued: true, clientId }
       r = await IE.post('/api/ielts/speaking/submit', {
         itemId: s.item.id,
         part: s.part,
@@ -1186,6 +1210,8 @@
         // 有转写时才带上（可选字段）；没有语音识别的作答不发
         ...(transcript ? { transcript } : {}),
         ...(fluency ? { metrics: metricsPayload(fluency) } : {}),
+      }, {
+        queueOffline: { kind: OUTBOX_KIND, label: sessionTitle(), queuedMsg: '服务暂时连不上：口语自评已暂存在本机，恢复后自动保存' },
       });
     } catch (e) {
       if (!alive() || st.stage !== 'score') return;
@@ -1195,25 +1221,48 @@
       return;
     }
     if (!alive() || st.stage !== 'score') return;
-    st.result = { r: r || {}, scores, notes };
+    const queued = !!(r && r.queued);
+    st.result = { r: queued ? {} : r || {}, scores, notes, sync: queued ? 'pending' : 'saved', clientId: queued ? r.clientId : null };
     renderResult();
+  }
+
+  // 同步状态说明：暂存未同步时 Band 是本地预览（与服务端同一算法：四维平均向下取整到 0.5）
+  function syncNoteHtml(sync) {
+    if (sync === 'pending') {
+      return '<div class="ie-warn" style="margin-top:12px">⏳ <b>未同步，联网后自动保存</b>：服务暂时连不上，这次自评（四维分数、备注、转写与流利度指标）已暂存在本机浏览器，' +
+        '联网或本机服务恢复后会自动保存到记录。上面的 Band 是在本地按四维平均向下取整到 0.5 算的预览。<br>' +
+        '录音不会暂存：只在本页内存里，离开口语页就释放，需要的话现在回听。</div>';
+    }
+    if (sync === 'synced') return '<div class="ie-note" style="margin-top:12px">✓ 已同步：这次暂存的自评已保存到记录。</div>';
+    if (sync === 'dropped') {
+      return '<div class="ie-err" style="margin-top:12px"><div class="ie-err-t">⚠️ 同步失败</div>' +
+        '<div class="ie-err-d">服务端拒收了这条暂存的自评（数据无效，比如题目已从题库移除），没有保存到记录。</div></div>';
+    }
+    return '';
+  }
+  function bandCardHtml() {
+    const { r, scores, sync } = st.result;
+    const vals = Object.values(scores);
+    const band = Number.isFinite(Number(r.band)) ? Number(r.band) : IE.floorHalf(vals.reduce((a, b) => a + b, 0) / vals.length);
+    const pending = sync === 'pending';
+    return (
+      `<div class="ies-band"><span class="ie-muted">自评 Band${pending ? '（本地预览）' : ''}</span><b>${esc(IE.fmtBand(band))}</b>` +
+      (pending ? '<span class="ie-pill warn">未同步</span>' : sync === 'synced' ? '<span class="ie-pill ok">已同步</span>' : '') +
+      '</div>' +
+      `<div style="font-size:14px;color:var(--ink-soft);margin-top:6px">${Object.keys(scores).map((k) => `${esc(k)} ${esc(IE.fmtBand(scores[k]))}`).join(' · ')}</div>` +
+      `<div class="ie-muted" style="margin-top:4px">作答共 ${esc(IE.fmtDuration(totalDuration()))}</div>` +
+      syncNoteHtml(sync)
+    );
   }
 
   function renderResult() {
     st.stage = 'result';
-    const { r, scores } = st.result;
-    const vals = Object.values(scores);
-    const band = Number.isFinite(Number(r.band)) ? Number(r.band) : IE.floorHalf(vals.reduce((a, b) => a + b, 0) / vals.length);
     root.innerHTML =
       '<div class="ies-top">' +
       '<button type="button" class="btn small ghost ies-back">← 题目列表</button>' +
       `<span class="t">${esc(sessionTitle())} · 结果</span>` +
       '</div>' +
-      '<div class="ie-card">' +
-      `<div class="ies-band"><span class="ie-muted">自评 Band</span><b>${esc(IE.fmtBand(band))}</b></div>` +
-      `<div style="font-size:14px;color:var(--ink-soft);margin-top:6px">${Object.keys(scores).map((k) => `${esc(k)} ${esc(IE.fmtBand(scores[k]))}`).join(' · ')}</div>` +
-      `<div class="ie-muted" style="margin-top:4px">作答共 ${esc(IE.fmtDuration(totalDuration()))}</div>` +
-      '</div>' +
+      `<div class="ie-card ies-bandcard">${bandCardHtml()}</div>` +
       `<div class="ie-card ies-fluency">${fluencyCardHtml(sessionFluency(), false)}</div>` +
       '<div class="ie-card">' +
       '<h3>🎧 回听与参考答案 <span class="ie-h3-sub">录音只在本页内存，离开口语页就释放</span></h3>' +
@@ -1228,6 +1277,23 @@
     root.querySelector('.ies-back').onclick = renderList;
     root.querySelector('.ies-again').onclick = renderList;
     root.querySelector('.ies-redo-all').onclick = () => openItem(id);
+  }
+
+  // 离线暂存的自评补传后：结果页把「未同步」改成「已同步」（或拒收），列表页刷新未同步条数
+  if (NCE.outbox && typeof NCE.outbox.onSynced === 'function') {
+    NCE.outbox.onSynced((res) => {
+      const items = (res && res.items) || [];
+      const R = st.result;
+      if (R && R.sync === 'pending' && R.clientId) {
+        if (items.some((it) => it && it.clientId === R.clientId)) R.sync = 'synced';
+        else if (res.dropped && pendingCount() === 0) R.sync = 'dropped'; // 不在成功列表、队列里也没了：被服务端拒收
+        if (R.sync !== 'pending' && alive() && st.stage === 'result') {
+          const card = root.querySelector('.ies-bandcard');
+          if (card) card.innerHTML = bandCardHtml();
+        }
+      }
+      if (alive() && st.stage === 'list') paintPending();
+    });
   }
 
   IE.registerPage('speaking', {

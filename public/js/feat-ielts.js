@@ -142,12 +142,42 @@
   function get(url) {
     return request(url, undefined, true);
   }
+  // opts.quiet：失败不弹 toast。
+  // opts.queueOffline：{ kind, label, queuedMsg, silent } —— 显式开启「可离线排队」：网络不通（断网 / 本机服务连不上）时
+  //   交给 NCE.outbox 暂存到本机，恢复后按序自动补传（服务端按 clientId 去重），此时返回 { queued: true, clientId }；
+  //   服务端已处理时照常返回响应 JSON。只给不需要服务端当场判分的提交用（如口语自评）；
+  //   听力 / 阅读交卷要靠服务端判分，不要开（它们保留「重新交卷」）。服务端明确报错（4xx / 5xx）不入队，照常抛错。
   function post(url, body, opts) {
+    const o = opts || {};
+    if (o.queueOffline && NCE.outbox && typeof NCE.outbox.post === 'function') return postQueued(url, body, o);
     return request(
       url,
       { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) },
-      !!(opts && opts.quiet)
+      !!o.quiet
     );
+  }
+  async function postQueued(url, body, o) {
+    const q = o.queueOffline || {};
+    let res;
+    try {
+      res = await NCE.outbox.post(url, body || {}, {
+        kind: q.kind || 'ielts',
+        label: q.label || '',
+        queuedMsg: q.queuedMsg,
+        silent: !!q.silent,
+      });
+    } catch (e) {
+      const err = e instanceof Error ? e : new Error(String(e));
+      // 带 status 的是服务端明确拒绝；不带的是本机暂存写不进去（outbox 已弹过「离线记录保存失败」），不重复弹
+      if (typeof err.status === 'number') {
+        if (!o.quiet) NCE.toast(err.message, 'bad');
+      } else {
+        err.status = 0;
+      }
+      throw err;
+    }
+    if (res && res.queued) return { queued: true, clientId: res.clientId };
+    return res ? res.data : null;
   }
   // 删除是用户主动操作，失败照常弹 toast
   function del(url) {
@@ -778,6 +808,17 @@
       if (el.isConnected) paint(false);
     };
     paint(false);
+  }
+
+  // 离线暂存的雅思提交补传成功后，正停在「记录」页就重新拉一次，刚同步的记录马上可见
+  // （别的子页每次进入都会重新拉数据，不用处理）
+  if (NCE.outbox && typeof NCE.outbox.onSynced === 'function') {
+    NCE.outbox.onSynced((res) => {
+      const items = (res && res.items) || [];
+      if (!items.some((it) => String((it && it.kind) || '').startsWith('ielts'))) return;
+      const visible = st.panel && !st.panel.classList.contains('hidden');
+      if (st.shellReady && visible && st.page === 'history') showPage('history');
+    });
   }
 
   NCE.ielts = {
