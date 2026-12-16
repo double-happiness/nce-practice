@@ -606,6 +606,9 @@
     setProfileData(data);
     if (st.active) renderShell();
     else renderOnboard();
+    // 第一次访问时这个请求可能发生在 SW 接管页面之前、没进缓存，之后服务连不上就整个雅思页打不开
+    // （题目再怎么预取也进不去）。外壳加载成功后补取一次，已缓存时 prefetchForOffline 会跳过
+    prefetchForOffline('shell', () => ['/api/ielts/profile']);
   }
 
   // ---------- 开启引导 ----------
