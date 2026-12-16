@@ -529,7 +529,7 @@
         return a + rates[k];
       }, 0);
       var avg = done.length ? Math.round(sum / done.length) : 0;
-      savePosFor(lesson, 0); // 本课听完，下次从头开始
+      savePosFor(book, lesson, 0); // 本课听完，下次从头开始
 
       // 存最近一次成绩 + 更新历史最好
       var rec = {
