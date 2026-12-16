@@ -434,7 +434,26 @@ function speakInLessonContext(text, ctx) {
   fallbackTts();
 }
 
-/** 课文原声切片：教材原文页强制；其余在课文详情页可见、或调用方显式传入本课（speak(text, { ctx })）时的长句使用（单词/短短语走真人+TTS） */
+// 短句片段的时长上限（秒）：每课第 1 句是标题，片段里还带着课号和听力问题，可长达 10 秒以上
+const SHORT_OFFICIAL_LINE_MAX_SEC = 5;
+
+/**
+ * ≤2 词的短句能否安全地走原声（原声页 / 显式传入本课时才会问到这里）：
+ * - 以 . ? ! 结尾：课文行、例句都带句末标点，生词表里的单词没有，单词 🔊 仍走真人发音；
+ * - trySpeakOfficial 将要播放的片段与句子完全一致：lookupOfficialSegment 还会做前缀匹配，短句容易命中更长的句子；
+ * - 片段不超过 SHORT_OFFICIAL_LINE_MAX_SEC：同一句出现多次时取第一处，若是带课号的标题行就放弃原声。
+ */
+function isShortOfficialLine(t) {
+  if (!/[.?!]["'’”)]*$/.test(t)) return false;
+  const seg = lookupOfficialSegment(t);
+  if (!seg || seg.n !== normSpeakLine(t)) return false;
+  return seg.end - seg.start <= SHORT_OFFICIAL_LINE_MAX_SEC;
+}
+
+/**
+ * 课文原声切片：教材原文页强制；其余在课文详情页可见、或调用方显式传入本课（speak(text, { ctx })）时的长句使用。
+ * ≤2 词的短句默认走真人+TTS（避免单词 🔊 误命中长录音）；在原声页或显式传入本课时，与 LRC 某句完全一致的短句也走原声。
+ */
 function shouldUseOfficialAudio(text) {
   const t = enOnly(firstAnswer(text) || text);
   if (!t) return false;
@@ -445,7 +464,10 @@ function shouldUseOfficialAudio(text) {
   if (!explicitCtx && state.articleTab === 'mine') return false; // 原创精读走 TTS，不用课文原声
   if (!explicitCtx && isLessonTextTab()) return true;
   const wc = t.split(/\s+/).filter(Boolean).length;
-  if (wc <= 2 && t.length <= 28) return false;
+  if (wc <= 2 && t.length <= 28) {
+    if (!explicitCtx && state.articleTab !== 'official') return false;
+    return isShortOfficialLine(t);
+  }
   return true;
 }
 
