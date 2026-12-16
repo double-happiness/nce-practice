@@ -43,6 +43,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
       router, contentWorld: .page, name: BridgeRouter.handlerName)
     UserScriptLoader.install(
       into: contentController, appRoot: AppPaths.bundleApp, includeSelftest: AppConfig.isSelftest)
+    if AppConfig.isSmokeProbe { installSmokeProbe(into: contentController) }
 
     webView = WKWebView(frame: view.bounds, configuration: config)
     webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -99,6 +100,27 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
         }
         load()
       }
+    }
+  }
+
+  /// `-smokeProbe` 启动时注入 T0 冒烟探针（在运行时脚本之后，见 ios/README.md）
+  private func installSmokeProbe(into contentController: WKUserContentController) {
+    guard let url = Bundle.main.url(forResource: "smoke-probe", withExtension: "js") else {
+      AppLog.shared.error(Self.logCategory, "Bundle 里没有 smoke-probe.js")
+      return
+    }
+    do {
+      // 模式只允许字母，直接拼进脚本也不会引入注入
+      let mode = AppConfig.smokeProbeMode.allSatisfy(\.isLetter) ? AppConfig.smokeProbeMode : "full"
+      let source =
+        "window.__NCE_SMOKE_PROBE_MODE__ = '\(mode)';\n"
+        + (try String(contentsOf: url, encoding: .utf8))
+      contentController.addUserScript(
+        UserScriptLoader.makeScript(
+          source: source, sourceURL: "app://localhost/__probe/smoke-probe.js"))
+      AppLog.shared.info(Self.logCategory, "已注入冒烟探针 smoke-probe.js（\(mode)）")
+    } catch {
+      AppLog.shared.error(Self.logCategory, "读取 smoke-probe.js 失败：\(String(describing: error))")
     }
   }
 
