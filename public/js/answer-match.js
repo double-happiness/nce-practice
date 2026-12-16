@@ -19,14 +19,25 @@
   // - 多敲的空格、全角空格
   // - 句尾多写/少写的 . ? !（填空常见）
   function normalizeAnswer(s) {
-    return String(s == null ? '' : s)
+    var trimmed = String(s == null ? '' : s)
       .replace(/[‘’ʼ]/g, "'") // ‘ ’ ʼ → '
       .replace(/[“”]/g, '"') // “ ” → "
       .replace(/[　 ]/g, ' ') // 全角空格 / nbsp → 半角空格
-      .trim()
-      .replace(/[.?!。？！]+$/, '') // 句尾标点（含全角 。？！）不参与判分
+      .trim();
+    return stripTrailingPunct(trimmed) // 句尾标点（含全角 。？！）不参与判分
       .replace(/\s+/g, ' ')
       .toLowerCase();
+  }
+
+  // 去掉末尾连续的句尾标点，结果与原写法 .replace(/[.?!。？！]+$/, '') 完全一致。
+  // 不用那个正则：它在「一长串标点后跟一个非标点字符」的输入上二次方回溯（8 万个 ! 加 x 约 3 秒），
+  // 服务端判分时会卡住整个事件循环；从末尾往前逐字符扫描是线性的。
+  // 一致性对比测试：scripts/test-answer-normalize.js
+  var TRAILING_PUNCT = '.?!。？！';
+  function stripTrailingPunct(s) {
+    var end = s.length;
+    while (end > 0 && TRAILING_PUNCT.indexOf(s.charAt(end - 1)) !== -1) end--;
+    return end === s.length ? s : s.slice(0, end);
   }
 
   // ---------- 口语等价写法（原 lib/answer-equiv.js）----------
