@@ -671,6 +671,543 @@
     return 1 - prev[wb.length] / Math.max(wa.length, wb.length);
   }
 
+  // ---------- 朗读整段（听全文）：完整台本逐句朗读，当前句高亮 ----------
+  // 完整台本只在用户点「▶ 朗读整段」时才取（练习接口隐藏学习者英文）；本页会话内缓存，再次打开可在点击里同步起播。
+  // 播放：逐句 speak，onend 后隔一小段停顿再读下一句（不一次塞满队列）；暂停 = 取消本句、继续时本句重读
+  // （speechSynthesis.pause/resume 在 Android 等环境不可靠）。token 每次暂停 / 跳句 / 关闭都递增，旧回调一律作废。
+  var LISTEN_GAP_MS = 300; // 句与句之间的停顿
+  var LISTEN_LOOP_GAP_MS = 1200; // 循环时读完一遍、从头再读前的停顿
+  var LISTEN_PREFS_KEY = 'nce-dlg-listen-prefs'; // { cn, loop }：界面偏好，不是学习数据，直接存 localStorage
+  var scriptCache = {};
+  var listen = null; // 当前「听全文」视图，见 openListen
+
+  function injectListenStyle() {
+    if (document.getElementById('dlg-listen-style')) return;
+    var css =
+      '.dlg-progress-r{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}' +
+      '.dlg-listen-mask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:990;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}' +
+      '.dlg-listen{background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);width:100%;max-width:640px;max-height:calc(100% - 24px);display:flex;flex-direction:column;overflow:hidden}' +
+      '.dlg-listen-hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #eef1f8}' +
+      '.dlg-listen-hd .t{flex:1;min-width:0;font-size:16px;font-weight:700;color:#123}' +
+      '.dlg-listen-hd .sub{font-size:13px;font-weight:400;color:#889;margin-left:4px}' +
+      '.dlg-listen-x{flex:none;width:36px;height:36px;border:none;border-radius:8px;background:transparent;font-size:18px;color:#667;cursor:pointer}' +
+      '.dlg-listen-x:hover{background:#f0f3fb}' +
+      '.dlg-listen-voices{padding:6px 14px;font-size:12px;color:#889;border-bottom:1px solid #f2f4f9}' +
+      '.dlg-listen-voices:empty{display:none}' +
+      '.dlg-listen-body{position:relative;flex:1;min-height:120px;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
+      '.dlg-listen-row{border:1px solid #e5e9f2;border-left:4px solid #cfd6e6;border-radius:10px;padding:8px 12px;cursor:pointer;background:#fff;transition:background .15s,border-color .15s}' +
+      '.dlg-listen-row:hover{background:#f6f8fc}' +
+      '.dlg-listen-row.you{border-left-color:#8fb0f0;background:#f7faff}' +
+      '.dlg-listen-row .r{font-size:12px;font-weight:600;color:#667;margin-bottom:2px}' +
+      '.dlg-listen-row .me{display:inline-block;font-size:11px;padding:0 6px;border-radius:999px;background:#2b57d6;color:#fff;margin-left:4px}' +
+      '.dlg-listen-row .en{font-size:16px;line-height:1.5;color:#123}' +
+      '.dlg-listen-row .cn{font-size:13px;color:#889;margin-top:4px}' +
+      '.dlg-listen-row .miss{color:#b45309;font-size:13px}' +
+      '.dlg-listen.no-cn .dlg-listen-row .cn{display:none}' +
+      '.dlg-listen-row.on{background:#fff7e0;border-color:#f0c36d;border-left-color:#e0a21b;box-shadow:0 0 0 2px rgba(224,162,27,.18)}' +
+      '.dlg-listen-status{padding:8px 14px 0;font-size:13px;color:#556;min-height:1.4em}' +
+      '.dlg-listen-ctrl{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 14px;justify-content:center}' +
+      '.dlg-listen-ctrl .dlg-btn{min-width:44px;min-height:40px}' +
+      '.dlg-listen-ctrl .dlg-btn.on{background:#e8f0ff;border-color:#2b57d6;color:#1a3fad}' +
+      '@media(max-width:760px){.dlg-listen-mask{padding:0;align-items:flex-end}' +
+      '.dlg-listen{max-width:none;max-height:92%;border-radius:16px 16px 0 0}' +
+      '.dlg-listen-ctrl{padding-bottom:calc(14px + env(safe-area-inset-bottom))}}';
+    var st = document.createElement('style');
+    st.id = 'dlg-listen-style';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function listenPrefs() {
+    try {
+      var p = JSON.parse(localStorage.getItem(LISTEN_PREFS_KEY) || 'null');
+      if (p && typeof p === 'object') return { cn: p.cn !== false, loop: !!p.loop };
+    } catch (e) {
+      console.warn('[dialogue] 读取朗读整段偏好失败', e);
+    }
+    return { cn: true, loop: false };
+  }
+
+  function saveListenPrefs(p) {
+    try {
+      localStorage.setItem(LISTEN_PREFS_KEY, JSON.stringify({ cn: !!p.cn, loop: !!p.loop }));
+    } catch (e) {
+      console.warn('[dialogue] 保存朗读整段偏好失败', e);
+    }
+  }
+
+  // 服务优先、不可达回退离线包；服务还是旧版、没有 /script 路由（404）时也退到离线包，离线包里没有才报错
+  function loadDialogueScript(id) {
+    if (scriptCache[id]) return Promise.resolve(scriptCache[id]);
+    function fromBundle(off) {
+      if (!off.getScript) throw new Error('离线包版本过旧，请刷新页面');
+      return off.getScript(id);
+    }
+    return dlgApi('/api/dialogue/' + encodeURIComponent(id) + '/script', fromBundle)
+      .catch(function (err) {
+        var off = offlineDlg();
+        if (err && err.status === 404 && off) return fromBundle(off);
+        throw err;
+      })
+      .then(function (s) {
+        if (!s || !Array.isArray(s.turns) || !s.turns.length) throw new Error('台本为空');
+        scriptCache[id] = s;
+        return s;
+      });
+  }
+
+  function isListening() {
+    return !!listen;
+  }
+
+  function ttsUsable() {
+    return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
+  }
+
+  // iOS Safari / WKWebView：speechSynthesis 要先在用户点击的同步调用栈里 speak 过一次，之后异步回调里的 speak 才出声。
+  // 台本需要异步加载时，先在点击里读一个静音的空格「解锁」
+  function unlockSpeech() {
+    if (!ttsUsable()) return;
+    try {
+      var u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    } catch (e) {
+      console.warn('[dialogue] 解锁语音朗读失败', e);
+    }
+  }
+
+  // onend 不触发（部分浏览器的已知问题）时的兜底：按约 2.4 词/秒估算再放宽一倍，超时就当这句读完
+  function listenWatchdogMs(text, rate) {
+    var words = String(text).split(/\s+/).filter(Boolean).length;
+    return Math.round((words / (2.4 * (rate || 1))) * 1000 * 2) + 4000;
+  }
+
+  // 停掉本句并作废旧回调、清掉句间停顿与看门狗定时器
+  function listenHalt(L) {
+    L.token++;
+    if (L.timer) {
+      clearTimeout(L.timer);
+      L.timer = null;
+    }
+    if (L.dog) {
+      clearTimeout(L.dog);
+      L.dog = null;
+    }
+    L.nextIdx = null;
+    L.keep = null;
+    if (NCE.stopAllSpeakAudio) NCE.stopAllSpeakAudio();
+    else if (window.speechSynthesis) {
+      try { speechSynthesis.cancel(); } catch (e) { console.warn('[dialogue] speechSynthesis.cancel 失败', e); }
+    }
+  }
+
+  function listenUtterance(L, turn, text) {
+    if (NCE.makeUtterance) return NCE.makeUtterance(text); // 顶栏语速 + 默认声音
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    return u;
+  }
+
+  // 从第 i 句开始读。用户点击触发时在点击的同步调用栈里 speak（iOS 要求）；之后由 onend 串行推进
+  function listenSpeak(i) {
+    var L = listen;
+    if (!L || !L.script) return;
+    var turns = L.script.turns;
+    if (i >= turns.length) {
+      listenFinish(L);
+      return;
+    }
+    listenHalt(L);
+    L.idx = Math.max(0, i);
+    L.note = '';
+    if (!ttsUsable()) {
+      L.state = 'unsupported';
+      updateListenUi();
+      return;
+    }
+    // 离线又没有本地英文声音：和 app.js 一样不交给浏览器（必然失败），只给一次安装语音的说明（toastSpeakFail 自带去重）
+    if (NCE.ttsOfflineNoLocalVoice && NCE.ttsOfflineNoLocalVoice()) {
+      if (NCE.toastSpeakFail) NCE.toastSpeakFail();
+      L.state = 'novoice';
+      updateListenUi();
+      return;
+    }
+    L.state = 'playing';
+    updateListenUi();
+    var turn = turns[L.idx];
+    var text = NCE.enOnly ? NCE.enOnly(turn.en) : String(turn.en || '');
+    if (!text) {
+      listenScheduleNext(L, LISTEN_GAP_MS); // 没有英文（旧离线包缺判分键）：跳过这句
+      return;
+    }
+    try { speechSynthesis.resume(); } catch (e) { /* 部分浏览器卡在 paused 状态，resume 失败无妨 */ }
+    var u = listenUtterance(L, turn, text);
+    var token = L.token;
+    var settled = false;
+    function settle(kind) {
+      if (settled) return;
+      settled = true;
+      if (token !== L.token || listen !== L) return; // 已暂停 / 跳句 / 关闭
+      if (L.dog) {
+        clearTimeout(L.dog);
+        L.dog = null;
+      }
+      L.keep = null;
+      if (kind === 'end') {
+        listenScheduleNext(L, LISTEN_GAP_MS);
+        return;
+      }
+      // 真错误统一走 app.js 的 toastSpeakFail（带去重）并停在本句，不逐句报错；
+      // 被别处的朗读打断（interrupted / canceled）只停在本句，点 ▶ 从本句继续
+      if (kind === 'error' && NCE.toastSpeakFail) NCE.toastSpeakFail();
+      L.state = kind === 'error' ? 'error' : 'paused';
+      updateListenUi();
+    }
+    u.onend = function () { settle('end'); };
+    u.onerror = function (ev) {
+      var code = ev && ev.error;
+      if (code === 'interrupted' || code === 'canceled') {
+        settle('interrupted');
+        return;
+      }
+      console.warn('[dialogue] 朗读整段出错', code);
+      settle('error');
+    };
+    L.dog = setTimeout(function () {
+      console.warn('[dialogue] 朗读整段：超时未收到结束事件，继续下一句');
+      settle('end');
+    }, listenWatchdogMs(text, u.rate));
+    L.keep = u; // 持有引用：utterance 被回收后部分浏览器不再触发 onend
+    try {
+      speechSynthesis.speak(u);
+    } catch (e) {
+      console.error('[dialogue] speechSynthesis.speak 失败', e);
+      settle('error');
+    }
+  }
+
+  function listenScheduleNext(L, gap) {
+    var next = L.idx + 1;
+    if (next >= L.script.turns.length) {
+      if (!L.prefs.loop) {
+        listenFinish(L);
+        return;
+      }
+      next = 0;
+      gap = LISTEN_LOOP_GAP_MS;
+    }
+    var token = L.token;
+    L.nextIdx = next;
+    L.timer = setTimeout(function () {
+      L.timer = null;
+      if (listen !== L || token !== L.token) return;
+      listenSpeak(next);
+    }, gap);
+  }
+
+  function listenFinish(L) {
+    listenHalt(L);
+    L.idx = L.script.turns.length - 1;
+    L.state = 'ended';
+    updateListenUi();
+  }
+
+  // reason：'hidden' 页面切到后台
+  function listenPause(L, reason) {
+    var resumeAt = L.timer && L.nextIdx != null ? L.nextIdx : L.idx; // 停在句间停顿：继续时从下一句开始
+    listenHalt(L);
+    L.idx = resumeAt;
+    L.state = 'paused';
+    L.note = reason || '';
+    updateListenUi();
+  }
+
+  function listenStop(L) {
+    listenHalt(L);
+    L.idx = 0;
+    L.state = 'stopped';
+    updateListenUi();
+  }
+
+  function onListenAction(act) {
+    var L = listen;
+    if (!L) return;
+    if (act === 'close') {
+      closeListen(true);
+      return;
+    }
+    if (act === 'cn' || act === 'loop') {
+      L.prefs[act] = !L.prefs[act];
+      saveListenPrefs(L.prefs);
+      updateListenUi();
+      return;
+    }
+    if (!L.script) return; // 台本还没加载好
+    var last = L.script.turns.length - 1;
+    if (act === 'toggle') {
+      if (L.state === 'playing') listenPause(L);
+      else if (L.state === 'stopped' || L.state === 'ended') listenSpeak(0);
+      else listenSpeak(L.idx); // 暂停 / 出错 / 没有声音时重试本句
+    } else if (act === 'stop') {
+      listenStop(L);
+    } else if (act === 'prev') {
+      listenSpeak(Math.max(0, L.idx - 1));
+    } else if (act === 'next') {
+      if (L.idx < last) listenSpeak(L.idx + 1);
+      else if (L.prefs.loop) listenSpeak(0);
+      else listenFinish(L);
+    }
+  }
+
+  function onListenKey(ev) {
+    if (!listen) return;
+    if (ev.key === 'Escape') {
+      ev.preventDefault();
+      closeListen(true);
+      return;
+    }
+    var row = ev.target && ev.target.closest ? ev.target.closest('.dlg-listen-row') : null;
+    if (row && (ev.key === 'Enter' || ev.key === ' ')) {
+      ev.preventDefault();
+      listenSpeak(Number(row.dataset.i));
+    }
+  }
+
+  function buildListenView(L) {
+    var dlg = L.dlg;
+    var mask = document.createElement('div');
+    mask.className = 'dlg-listen-mask';
+    mask.id = 'dlg-listen';
+    mask.innerHTML =
+      '<div class="dlg-listen" role="dialog" aria-modal="true" aria-label="朗读整段">' +
+      '<div class="dlg-listen-hd">' +
+      '<div class="t">▶ 朗读整段<span class="sub">' + NCE.escapeHtml(dlg.titleCn || dlg.title || '') + '</span></div>' +
+      '<button type="button" class="dlg-listen-x" data-act="close" title="关闭（Esc）" aria-label="关闭">✕</button>' +
+      '</div>' +
+      '<div class="dlg-listen-voices" id="dlg-listen-voices"></div>' +
+      '<div class="dlg-listen-body" id="dlg-listen-body"><div class="dlg-hint">正在加载完整台本…</div></div>' +
+      '<div class="dlg-listen-status" id="dlg-listen-status" aria-live="polite"></div>' +
+      '<div class="dlg-listen-ctrl">' +
+      '<button type="button" class="dlg-btn" data-act="prev" title="上一句" aria-label="上一句">⏮</button>' +
+      '<button type="button" class="dlg-btn primary" data-act="toggle" id="dlg-listen-toggle">⏸ 暂停</button>' +
+      '<button type="button" class="dlg-btn" data-act="next" title="下一句" aria-label="下一句">⏭</button>' +
+      '<button type="button" class="dlg-btn" data-act="stop" title="停止，回到第一句">⏹ 停止</button>' +
+      '<button type="button" class="dlg-btn" data-act="loop" title="读完一遍后从头循环">🔁 循环</button>' +
+      '<button type="button" class="dlg-btn" data-act="cn" title="显示 / 隐藏中文">中文</button>' +
+      '</div></div>';
+    mask.addEventListener('click', function (ev) {
+      if (ev.target === mask) {
+        closeListen(true); // 点遮罩空白处关闭
+        return;
+      }
+      var btn = ev.target.closest('[data-act]');
+      if (btn) {
+        if (!btn.disabled) onListenAction(btn.dataset.act);
+        return;
+      }
+      var row = ev.target.closest('.dlg-listen-row');
+      if (row) listenSpeak(Number(row.dataset.i)); // 点任意一句从那句开始读
+    });
+    return mask;
+  }
+
+  function renderListenScript(L) {
+    var body = L.el.querySelector('#dlg-listen-body');
+    body.innerHTML = L.script.turns
+      .map(function (t, i) {
+        var en = t.en
+          ? NCE.escapeHtml(t.en)
+          : '<span class="miss">（离线包缺这句英文，跳过朗读；联网后可读）</span>';
+        return (
+          '<div class="dlg-listen-row' + (t.practice ? ' you' : '') + '" data-i="' + i + '" role="button" tabindex="0">' +
+          '<div class="r">' + NCE.escapeHtml(t.role || '') + (t.practice ? '<span class="me">你</span>' : '') + '</div>' +
+          '<div class="en">' + en + '</div>' +
+          (t.cn ? '<div class="cn">' + NCE.escapeHtml(t.cn) + '</div>' : '') +
+          '</div>'
+        );
+      })
+      .join('');
+    L.rows = Array.prototype.slice.call(body.querySelectorAll('.dlg-listen-row'));
+    L.scrolledIdx = -1;
+  }
+
+  // 当前句不在可见区时滚到列表中部（只滚列表容器，不带动整页）
+  function scrollListenRow(L, row) {
+    var body = L.el.querySelector('#dlg-listen-body');
+    if (!body || !row) return;
+    var top = row.offsetTop;
+    var bottom = top + row.offsetHeight;
+    if (top >= body.scrollTop + 4 && bottom <= body.scrollTop + body.clientHeight - 4) return;
+    var target = Math.max(0, top - (body.clientHeight - row.offsetHeight) / 2);
+    if (typeof body.scrollTo === 'function') body.scrollTo({ top: target, behavior: 'smooth' });
+    else body.scrollTop = target;
+  }
+
+  function listenStatusText(L) {
+    var n = L.script ? L.script.turns.length : 0;
+    var pos = '第 ' + (L.idx + 1) + ' / ' + n + ' 句';
+    switch (L.state) {
+      case 'loading': return '正在加载完整台本…';
+      case 'failed': return '台本加载失败（' + L.note + '），请关闭后重试';
+      case 'playing': return '🔊 正在朗读 · ' + pos;
+      case 'paused':
+        return (L.note === 'hidden' ? '⏸ 页面切到后台，已暂停 · ' : '⏸ 已暂停 · ') + pos + '，点 ▶ 继续';
+      case 'error': return '朗读出错，已停在' + pos + '，点 ▶ 重试';
+      case 'novoice': return '离线时没有可用的本地英文声音，暂时无法朗读（可先看台本）';
+      case 'unsupported': return '当前浏览器不支持语音朗读，建议使用 Chrome / Edge / Safari';
+      case 'stopped': return '⏹ 已停止 · 点 ▶ 从第一句开始，或点任意一句从那句读';
+      case 'ended':
+        return '✓ 已读完一遍（共 ' + n + ' 句）· 点 ↻ 从头再听' + (L.prefs.loop ? '' : '，或打开 🔁 循环');
+      default: return '';
+    }
+  }
+
+  var LISTEN_TOGGLE_LABEL = {
+    playing: '⏸ 暂停',
+    paused: '▶ 继续',
+    error: '▶ 重试',
+    ended: '↻ 从头再听',
+  };
+
+  function updateListenUi() {
+    var L = listen;
+    if (!L || !L.el) return;
+    var el = L.el;
+    var ready = !!L.script;
+    var showIdx = ready && L.state !== 'stopped' && L.state !== 'ended';
+    L.rows.forEach(function (row, i) {
+      row.classList.toggle('on', showIdx && i === L.idx);
+    });
+    if (showIdx && L.scrolledIdx !== L.idx) {
+      L.scrolledIdx = L.idx;
+      scrollListenRow(L, L.rows[L.idx]);
+    }
+    if (!showIdx) L.scrolledIdx = -1;
+    el.querySelector('.dlg-listen').classList.toggle('no-cn', !L.prefs.cn);
+    var toggle = el.querySelector('#dlg-listen-toggle');
+    toggle.textContent = LISTEN_TOGGLE_LABEL[L.state] || '▶ 播放';
+    ['toggle', 'prev', 'next', 'stop'].forEach(function (act) {
+      el.querySelector('[data-act="' + act + '"]').disabled = !ready;
+    });
+    var loopBtn = el.querySelector('[data-act="loop"]');
+    loopBtn.classList.toggle('on', L.prefs.loop);
+    loopBtn.setAttribute('aria-pressed', L.prefs.loop ? 'true' : 'false');
+    var cnBtn = el.querySelector('[data-act="cn"]');
+    cnBtn.classList.toggle('on', L.prefs.cn);
+    cnBtn.setAttribute('aria-pressed', L.prefs.cn ? 'true' : 'false');
+    cnBtn.textContent = L.prefs.cn ? '中文 ✓' : '中文';
+    el.querySelector('#dlg-listen-status').textContent = listenStatusText(L);
+  }
+
+  // 打开「听全文」：必须由用户点击同步调用（iOS 要求第一次 speak 在点击的调用栈里）
+  function openListen(dlg) {
+    closeListen(false);
+    stopVoice(); // 停跟读识别 / 离线跟读录音 / 等标准音播完的定时器
+    var prevFocus = document.activeElement;
+    var L = {
+      dlg: dlg,
+      script: null,
+      idx: 0,
+      state: 'loading',
+      note: '',
+      token: 0,
+      timer: null,
+      nextIdx: null,
+      dog: null,
+      keep: null,
+      prefs: listenPrefs(),
+      el: null,
+      rows: [],
+      scrolledIdx: -1,
+      prevFocus: prevFocus,
+    };
+    listen = L;
+    listenHalt(L); // 停掉正在读的其他内容（练习自动朗读、🔊、真人发音）
+    injectListenStyle();
+    L.el = buildListenView(L);
+    document.body.appendChild(L.el);
+    document.addEventListener('keydown', onListenKey);
+    var toggle = L.el.querySelector('#dlg-listen-toggle');
+
+    var cached = scriptCache[dlg.id];
+    if (cached) {
+      L.script = cached;
+      renderListenScript(L);
+      listenSpeak(0); // 台本已缓存：在点击里同步起播
+      toggle.focus();
+      return;
+    }
+    unlockSpeech();
+    updateListenUi();
+    toggle.focus();
+    loadDialogueScript(dlg.id).then(
+      function (s) {
+        if (listen !== L) return; // 加载期间已关闭
+        L.script = s;
+        renderListenScript(L);
+        if (document.hidden) {
+          L.state = 'paused';
+          L.note = 'hidden';
+          updateListenUi();
+          return;
+        }
+        listenSpeak(0);
+      },
+      function (e) {
+        if (listen !== L) return;
+        console.error('[dialogue] 加载完整台本失败', e);
+        L.state = 'failed';
+        L.note = (e && e.message) || '未知原因';
+        updateListenUi();
+      }
+    );
+  }
+
+  // 关闭「听全文」并停止朗读。userAction：用户主动关闭（✕ / Esc / 点遮罩）时把焦点还给练习
+  function closeListen(userAction) {
+    var L = listen;
+    if (!L) return;
+    listen = null;
+    listenHalt(L);
+    document.removeEventListener('keydown', onListenKey);
+    if (L.el && L.el.parentNode) L.el.parentNode.removeChild(L.el);
+    if (userAction) restorePracticeFocus(L);
+  }
+
+  function restorePracticeFocus(L) {
+    var stage = dlgUi && dlgUi.stage;
+    var target = stage
+      ? stage.querySelector('#dlg-input:not(:disabled)') ||
+        stage.querySelector('#dlg-next') ||
+        stage.querySelector('#dlg-continue')
+      : null;
+    if (!target && L.prevFocus && document.body.contains(L.prevFocus)) target = L.prevFocus;
+    if (target && typeof target.focus === 'function') target.focus();
+  }
+
+  // mini：练习页头用小按钮；完成页与其他操作按钮同尺寸
+  function listenBtnHtml(mini) {
+    return '<button type="button" class="dlg-btn' + (mini ? ' mini' : '') +
+      '" id="dlg-listen-open" title="按顺序朗读这组对话的全部句子">▶ 朗读整段</button>';
+  }
+
+  function bindListenOpen(root, dlg) {
+    var btn = root.querySelector('#dlg-listen-open');
+    if (btn) btn.onclick = function () { openListen(dlg); };
+  }
+
+  // 练习里的自动朗读（对方台词、答错时的参考答案）：听全文进行中不触发
+  function practiceAutoSpeak(text) {
+    if (isListening()) return;
+    NCE.speak(text);
+  }
+
+  // 页面切到后台：停掉朗读并清定时器（停在当前句，回来点 ▶ 继续）
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && listen && listen.state === 'playing') listenPause(listen, 'hidden');
+  });
+
   var metaCache = null;
   var BK_KEY = 'nce-last-dialogue';
   var PER_PAGE = 25;
@@ -781,10 +1318,15 @@
 
   function onShow(panel) {
     injectStyle();
+    injectListenStyle();
     stopVoice();
+    closeListen(false);
     if (!panel._dlgVoiceWatcher && window.MutationObserver) {
       panel._dlgVoiceWatcher = new MutationObserver(function () {
-        if (panel.classList.contains('hidden')) stopVoice();
+        if (panel.classList.contains('hidden')) {
+          stopVoice();
+          closeListen(false); // 切到别的标签页：停掉朗读整段
+        }
       });
       panel._dlgVoiceWatcher.observe(panel, { attributes: true, attributeFilter: ['class'] });
     }
@@ -1108,6 +1650,7 @@
 
     function showList() {
       stopVoice();
+      closeListen(false);
       dlgUi.practicing = false;
       dlgUi.layout.classList.remove('dlg-practicing');
       dlgUi.mainHead.classList.remove('hidden');
@@ -1243,6 +1786,7 @@
     }
 
     function startDialogue(id) {
+      closeListen(false); // 切换对话（含「下一环」）
       dlgUi.practicing = true;
       dlgUi.layout.classList.add('dlg-practicing');
       dlgUi.mainHead.classList.add('hidden');
@@ -1338,7 +1882,8 @@
           ? ' <span class="dlg-chain-badge">链 ' + dlg.chain.part + '/' + dlg.chain.parts + '</span>'
           : '') +
         '</span>' +
-        '<span>第 ' + (turnIdx + 1) + ' / ' + dlg.turns.length + ' 轮</span>' +
+        '<span class="dlg-progress-r">第 ' + (turnIdx + 1) + ' / ' + dlg.turns.length + ' 轮' +
+        listenBtnHtml(true) + '</span>' +
         '</div>' +
         (dlg.chain
           ? '<div class="dlg-scene" style="background:#eef3ff;border-color:#c5d5f5">🔗 ' +
@@ -1348,6 +1893,7 @@
         '<div class="dlg-chat" id="dlg-chat"></div>' +
         '<div id="dlg-active"></div>';
       stage.appendChild(card);
+      bindListenOpen(card, dlg);
 
       var chatBox = card.querySelector('#dlg-chat');
       chatLog.forEach(function (entry) {
@@ -1403,7 +1949,7 @@
         '<button class="dlg-btn primary" id="dlg-continue">继续 →</button>' +
         '</div>' +
         '<div class="dlg-shadow-fb" id="dlg-shadow-fb"></div>';
-      NCE.speak(turn.en);
+      practiceAutoSpeak(turn.en);
       active.querySelector('#dlg-speak').onclick = function () {
         NCE.speak(turn.en);
       };
@@ -1623,7 +2169,7 @@
         });
 
         if (NCE.bindSpeakClicks) NCE.bindSpeakClicks(feedback);
-        if (!r.correct && primaryAnswer) NCE.speak(primaryAnswer);
+        if (!r.correct && primaryAnswer) practiceAutoSpeak(primaryAnswer);
 
         var nextBtn = feedback.querySelector('#dlg-next');
         nextBtn.focus();
@@ -1746,9 +2292,11 @@
         '<div class="dlg-actions" style="justify-content:center;margin-top:16px">' +
         nextBtn +
         '<button class="dlg-btn primary" id="dlg-retry">再练一遍</button>' +
+        listenBtnHtml() +
         '<button class="dlg-btn" id="dlg-back">返回列表</button>' +
         '</div>';
       stage.appendChild(card);
+      bindListenOpen(card, dlg);
 
       if (dlg.nextId && hooks.onNextPart) {
         card.querySelector('#dlg-next-part').onclick = function () {

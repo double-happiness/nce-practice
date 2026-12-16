@@ -1408,6 +1408,11 @@ window.NCE = {
   appendDictChips,
   escapeHtml: (s) => escapeHtml(s),
   escapeAttr: (s) => escapeAttr(s),
+  // 情景对话「朗读整段」逐句朗读用（js/feat-dialogue.js）：顶栏语速的 utterance、离线无本地声音的判断与提示、停掉其他朗读
+  makeUtterance,
+  ttsOfflineNoLocalVoice,
+  toastSpeakFail,
+  stopAllSpeakAudio,
 };
 
 function showLearn() {
