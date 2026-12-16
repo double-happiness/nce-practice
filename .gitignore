@@ -28,3 +28,9 @@ data/backups/
 
 # 本地环境变量（API key 等密钥，不入库；模板见 .env.example）
 .env
+
+# iOS App：工程由 xcodegen 从 ios/project.yml 生成，stage 输出与 DerivedData 都可再生成
+ios/build/
+ios/*.xcodeproj/
+# Info.plist 由 xcodegen 按 ios/project.yml 的 info 段生成
+ios/NCE/Resources/Info.plist
