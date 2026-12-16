@@ -767,7 +767,12 @@
     } else if (job.stopReason) {
       offToast(job.stopReason, 'warn');
     } else if (job.failures.length) {
-      offToast(row.title + '：' + job.failures.length + ' 项下载失败，可点「重试失败项」', 'warn');
+      // 与按钮文案保持一致（见 renderRow）：只剩失败项时按钮是「重试失败项」，否则是「继续（含重试 N 项失败）」
+      var onlyFailuresLeft = job.total > 0 && job.done + job.failures.length >= job.total;
+      offToast(
+        row.title + '：' + job.failures.length + ' 项下载失败，可点「' + (onlyFailuresLeft ? '重试失败项' : '继续') + '」补齐',
+        'warn'
+      );
     } else {
       offToast(row.title + ' 已全部下载，断网也能用', 'ok');
     }
