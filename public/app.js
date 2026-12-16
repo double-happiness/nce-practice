@@ -2633,8 +2633,10 @@ async function openLesson(book, lesson, opts) {
         console.warn('[learn] 生词本星标暂不可用（离线或服务未运行）', e);
         return { words: [] };
       }),
-      get(`/api/lesson-text/${book}/${lesson}`).catch(() => ({ text: null })),
-      get(`/api/official/${book}/${lesson}`).catch(() => null),
+      // 录入的教材原文、原声 LRC 都是可选数据：没有时页面自有说明，不弹全局提示
+      // （打开不存在的课时只该提示一次「该课程尚未收录」，不再多弹一条「请运行 import:official」）
+      quietGetJson(`/api/lesson-text/${book}/${lesson}`).catch(() => ({ text: null })),
+      quietGetJson(`/api/official/${book}/${lesson}`).catch(() => null),
     ]);
   } catch (e) {
     if (auto) console.warn('[learn] 自动打开上次的课失败（离线或本机服务未运行），已跳过', book, lesson, e);
