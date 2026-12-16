@@ -95,6 +95,7 @@
       '.dct-bad{color:#d12f2f;font-weight:600;text-decoration:underline dotted}' +
       '.dct-answer{margin-top:10px;padding:8px 12px;background:#f6f8fc;border-radius:8px;font-size:15px;color:#345}' +
       '.dct-cn{margin-top:4px;padding-top:4px;border-top:1px dashed #dbe2ef;color:#67718a;font-size:14px}' +
+      '.dct-sync{margin-top:8px;font-size:13px;color:#889}' +
       '.dct-summary{text-align:center;padding:20px}' +
       '.dct-summary .big{font-size:40px;font-weight:700;color:#2b57d6}' +
       '.dct-summary .sub{color:#667;margin-top:6px}';
@@ -329,6 +330,40 @@
     NCEStore.set(LS_POS, m);
   }
 
+  // ---------- 练习记录上报 ----------
+  // 走 NCE.outbox：断网 / 本机服务连不上时暂存到本地、恢复后自动补传（服务端按 clientId 去重，只记一次），
+  // 不弹全局「网络请求失败」；暂存或失败的情况写在本句结果区的 .dct-sync 里
+  function logActivity(correct, resultBox) {
+    var body = { correct: !!correct, source: 'dictation' };
+    function note(text) {
+      var el = resultBox && resultBox.querySelector('.dct-sync');
+      if (!el) return; // 已翻到别的句子，结果区已重绘
+      el.textContent = text;
+      el.hidden = false;
+    }
+    if (!NCE.outbox) {
+      // offline-outbox.js 未加载（例如旧版缓存）：退回原来的直接上报
+      console.warn('[dictation] NCE.outbox 未加载，练习记录直接上报，离线时不会补传');
+      NCE.api('/api/activity/log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      }).catch(function (e) {
+        console.warn('[dictation] 练习记录上报失败', e);
+      });
+      return;
+    }
+    NCE.outbox
+      .post('/api/activity/log', body, { kind: 'activity', label: '听写', silent: true })
+      .then(function (res) {
+        if (res && res.queued) note('📥 本句练习记录已暂存在本机，连上服务后自动同步。');
+      })
+      .catch(function (e) {
+        console.error('[dictation] 练习记录保存失败', e);
+        note('⚠️ 本句练习记录未能保存：' + ((e && e.message) || '未知错误'));
+      });
+  }
+
   // ---------- 单次听写会话 ----------
   function runSession(stage, book, lesson, sentences) {
     var speakCtx = { book: Number(book), lesson: Number(lesson) };
@@ -440,13 +475,6 @@
       var cmp = compare(standard.en, typed);
       rates[idx] = cmp.rate; // 同一句重做取最近一次
       savePosFor(book, lesson, idx);
-      if (NCE.api) {
-        NCE.api('/api/activity/log', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ correct: cmp.rate >= 60, source: 'dictation' }),
-        }).catch(function () {});
-      }
 
       var diffHtml = cmp.cells
         .map(function (c) {
@@ -472,7 +500,9 @@
           ? '<button class="dct-btn primary" id="dct-next">下一句 →</button>'
           : '<button class="dct-btn primary" id="dct-finish">查看小结 →</button>') +
         '<button class="dct-btn" id="dct-replay2">🔊 重听</button>' +
-        '</div>';
+        '</div>' +
+        '<div class="dct-sync" hidden></div>';
+      logActivity(cmp.rate >= 60, resultBox);
 
       resultBox.querySelector('#dct-replay2').onclick = function () {
         say(standard.en);
