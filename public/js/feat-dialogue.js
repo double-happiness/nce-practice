@@ -1531,7 +1531,7 @@
         '<div class="dlg-prompt">🎭 你是 <b>' + NCE.escapeHtml(turn.role) + '</b>，请说出：</div>' +
         '<div class="dlg-scene" style="margin-bottom:10px;font-size:16px;color:#123;background:#f6f8fc;border-color:#dbe4ff">' +
         NCE.escapeHtml(turn.cn) + '</div>' +
-        '<input class="dlg-input" id="dlg-input" autocomplete="off" spellcheck="false" placeholder="输入英文台词，回车提交…" />' +
+        '<input class="dlg-input" id="dlg-input" maxlength="1000" autocomplete="off" spellcheck="false" placeholder="输入英文台词，回车提交…" />' +
         '<div class="dlg-actions">' +
         '<button class="dlg-btn primary" id="dlg-submit">提交</button>' +
         (SpeechRec ? '<button class="dlg-btn" id="dlg-mic">🎤 开口说</button>' : '') +
