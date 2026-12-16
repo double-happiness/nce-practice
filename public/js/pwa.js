@@ -165,5 +165,670 @@
     requestNotificationPermission: requestNotificationPermission,
     getReminder: getReminder,
     setReminder: setReminder,
+    mountOfflineCard: mountOfflineCard,
   };
+
+  // ---------- 离线下载（设置卡「📥 离线下载」区）----------
+  // 原理：页面对目标 URL 发普通 fetch()（不带 Range），由 sw.js 负责写缓存：
+  //   /api/ 是 network-first，成功响应即缓存；/audio/nce/、/audio/pronunc/ 是 cache-first，未命中时整文件取回并缓存。
+  // 本模块不直接写缓存，也不写死缓存名（音频缓存名由 sw.js 管理，可能调整），
+  // 是否已下载一律用 caches.match(url) 跨全部缓存判断。
+  // 卡片挂在「学习计划」页的「⏰ 学习提醒」卡后面（该卡由 feat-plan.js 渲染），页面重绘后自动重新挂上；
+  // 下载任务和进度保存在本模块里，不随重绘丢失。
+  var OFF_CONCURRENCY = 3; // 同时下载的文件数
+  var OFF_CHECK_CONCURRENCY = 16; // 统计「已下载」时并发的 caches.match 数
+  var OFF_MAX_CONSECUTIVE_FAIL = 5; // 连续失败这么多项就暂停（多半是断网或本机服务停了）
+  var OFF_CACHE_WAIT_MS = 4000; // fetch 完成后，等 SW 把响应写进缓存的最长时间
+  // 各册原声 MP3 合计体积（public/audio/nce 实测，2026-12），只用于展示；未列出的册显示「体积未知」
+  var BOOK_AUDIO_MB = { 1: 91.6, 2: 150.9, 3: 167.9, 4: 141.1 };
+  // 打开任意一课都会请求的共享接口（app.js 的 init / loadLessons / openLesson），下载时顺带刷新一份
+  var OFF_SHARED_API = ['/api/meta', '/api/stats/lesson', '/api/vocab/stars'];
+
+  var off = {
+    rows: {}, // key（'b1'、'b2'…）→ 行状态
+    booksLoaded: false,
+    listError: '',
+    activeJob: null, // 同一时间只跑一个下载任务，避免超过并发上限
+    card: null, // 当前挂载的卡片元素
+    checking: null, // 正在进行的「已下载」统计（Promise），避免重复统计
+  };
+
+  var OFF_STYLE =
+    '.pwa-off-net{font-size:13px;margin-top:10px;color:#d97706}' +
+    '.pwa-off-net:empty{display:none}' +
+    '.pwa-off-rows{display:flex;flex-direction:column;gap:10px;margin-top:12px}' +
+    '.pwa-off-row{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid #eef2f7;border-radius:10px;background:#fbfcfe}' +
+    '.pwa-off-row.complete{background:#f0fdf4;border-color:#bbf7d0}' +
+    '.pwa-off-main{flex:1;min-width:0}' +
+    '.pwa-off-title{font-size:14px;color:#374151;font-weight:600}' +
+    '.pwa-off-meta{font-size:12px;color:#6b7280;margin-top:2px}' +
+    '.pwa-off-bar{height:6px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:6px}' +
+    '.pwa-off-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .3s}' +
+    '.pwa-off-row.complete .pwa-off-bar>i{background:linear-gradient(90deg,#34d399,#059669)}' +
+    '.pwa-off-msg{font-size:12px;color:#6b7280;margin-top:4px;line-height:1.5;word-break:break-all}' +
+    '.pwa-off-msg:empty{display:none}' +
+    '.pwa-off-msg.ok{color:#059669}.pwa-off-msg.warn{color:#d97706}.pwa-off-msg.err{color:#dc2626}' +
+    '.pwa-off-acts{display:flex;gap:6px;flex:none}' +
+    '.pwa-off-acts .pln-btn{white-space:nowrap}' +
+    '.pwa-off-cancel{background:#6b7280}.pwa-off-cancel:hover{background:#4b5563}' +
+    '@media (max-width:520px){.pwa-off-row{flex-wrap:wrap}.pwa-off-acts{width:100%;justify-content:flex-end}}';
+
+  var OFF_CARD_HTML =
+    '<h3>📥 离线下载</h3>' +
+    '<div class="pln-note">联网时把各册原声 MP3、课文和单词语法等课程数据提前存进<b>本浏览器</b>。' +
+    '之后断网，甚至本机服务没开（只要浏览器还能打开本站的离线页面），也能打开已下载的课、播放原声。' +
+    '内容只存在当前浏览器里：换浏览器、清除站点数据后需要重新下载。</div>' +
+    '<div class="pwa-off-net" id="pwa-off-net"></div>' +
+    '<div class="pwa-off-rows" id="pwa-off-rows"></div>';
+
+  function injectOfflineStyle() {
+    if (document.getElementById('pwa-off-style')) return;
+    var style = document.createElement('style');
+    style.id = 'pwa-off-style';
+    style.textContent = OFF_STYLE;
+    document.head.appendChild(style);
+  }
+
+  function offToast(msg, type) {
+    if (NCE.toast) NCE.toast(msg, type);
+  }
+
+  function isAbortError(err) {
+    return !!err && err.name === 'AbortError';
+  }
+
+  function abortError() {
+    var err = new Error('已取消');
+    err.name = 'AbortError';
+    return err;
+  }
+
+  function newController() {
+    if (typeof AbortController === 'function') return new AbortController();
+    // 极旧浏览器：无法中断进行中的请求，但取消后不再领取新任务
+    return { signal: undefined, abort: function () {} };
+  }
+
+  // 不能离线缓存时返回原因（给用户看），可以时返回空串
+  function offSupportProblem() {
+    if (!('caches' in window) || !('serviceWorker' in navigator)) {
+      return '当前浏览器或访问方式不支持离线缓存：需要通过 localhost 或 HTTPS 打开本站。';
+    }
+    if (!navigator.serviceWorker.controller) {
+      return '离线缓存服务（Service Worker）还没有接管本页：刷新一次页面后再下载。';
+    }
+    return '';
+  }
+
+  // 跨全部缓存查找；查找出错按未命中处理（只影响统计，不影响下载）
+  function cachedResponse(url) {
+    if (!('caches' in window)) return Promise.resolve(undefined);
+    return caches.match(url, { ignoreVary: true }).catch(function (err) {
+      console.warn('[pwa] caches.match 失败', url, err);
+      return undefined;
+    });
+  }
+
+  function responseError(resp, url) {
+    return resp
+      .json()
+      .then(
+        function (j) { return j && j.error; },
+        function () { return ''; }
+      )
+      .then(function (msg) {
+        var err = new Error(msg || '请求失败（HTTP ' + resp.status + '）');
+        err.url = url;
+        return err;
+      });
+  }
+
+  // 经 SW 取 JSON（在线取最新，离线回退缓存）；不走 NCE.api，避免失败时弹全局 toast
+  function fetchJson(url) {
+    return fetch(url, { credentials: 'same-origin' }).then(function (resp) {
+      if (!resp.ok) return responseError(resp, url).then(function (err) { throw err; });
+      return resp.json();
+    });
+  }
+
+  // 拦住「服务器上的 MP3 只是 Git LFS 指针」「返回的根本不是音频」两种情况
+  function assertAudioBody(resp, buf) {
+    var head = '';
+    try {
+      head = String.fromCharCode.apply(null, new Uint8Array(buf, 0, Math.min(24, buf.byteLength)));
+    } catch (e) {
+      head = '';
+    }
+    if (head.indexOf('version https://git-lfs') === 0) {
+      throw new Error('服务器上的 MP3 只是 Git LFS 指针文件：请在项目目录执行 git lfs pull 后重启服务');
+    }
+    var type = (resp.headers.get('content-type') || '').toLowerCase();
+    if (type && type.indexOf('audio/') !== 0 && type.indexOf('application/octet-stream') !== 0) {
+      throw new Error('返回的不是音频文件（' + type + '）');
+    }
+  }
+
+  // SW 写缓存是异步的（不阻塞响应），fetch 读完后轮询 caches.match 确认真的写进去了
+  function waitUntilCached(url, signal) {
+    var deadline = Date.now() + OFF_CACHE_WAIT_MS;
+    var delay = 10;
+    return new Promise(function (resolve, reject) {
+      (function poll() {
+        if (signal && signal.aborted) return reject(abortError());
+        cachedResponse(url).then(function (hit) {
+          if (hit) return resolve(hit);
+          if (Date.now() > deadline) {
+            return reject(new Error('已取回但没有写进离线缓存（Service Worker 未接管、存储空间不足或拒绝缓存）'));
+          }
+          // 小文件通常几毫秒就写完，先密后疏地轮询
+          setTimeout(poll, delay);
+          delay = Math.min(delay * 2, 160);
+        });
+      })();
+    });
+  }
+
+  // 确保 url 已在缓存里，返回一个可读的 Response（缓存命中的，或刚取回的副本）。
+  // opts.fresh：即使已缓存也重新取一次（用于目录、共享接口这类会变的数据）；opts.audio：校验是真音频。
+  function fetchIntoCache(url, signal, opts) {
+    opts = opts || {};
+    var lookup = opts.fresh ? Promise.resolve(undefined) : cachedResponse(url);
+    return lookup
+      .then(function (hit) {
+        if (hit) return hit;
+        if (signal && signal.aborted) throw abortError();
+        return fetch(url, { signal: signal, credentials: 'same-origin' }).then(function (resp) {
+          if (!resp.ok) return responseError(resp, url).then(function (err) { throw err; });
+          var copy = resp.clone();
+          return resp
+            .arrayBuffer()
+            .then(function (buf) {
+              if (opts.audio) assertAudioBody(resp, buf);
+              return waitUntilCached(url, signal);
+            })
+            .then(function () { return copy; });
+        });
+      })
+      .catch(function (err) {
+        if (isAbortError(err)) throw err;
+        if (err instanceof TypeError) {
+          // fetch 本身失败（断网、服务停了且 SW 没兜住）
+          err = new Error(navigator.onLine ? '网络请求失败：请确认本机服务在运行' : '网络已断开');
+        }
+        if (!err.url) err.url = url;
+        throw err;
+      });
+  }
+
+  // 以最多 limit 路并发依次处理 items；shouldStop() 为真时不再领取新任务。worker 不应 reject。
+  function eachLimit(items, limit, worker, shouldStop) {
+    var next = 0;
+    function lane() {
+      if (next >= items.length || (shouldStop && shouldStop())) return Promise.resolve();
+      var item = items[next++];
+      return Promise.resolve()
+        .then(function () { return worker(item); })
+        .then(lane);
+    }
+    var lanes = [];
+    for (var i = 0; i < Math.min(limit, items.length); i++) lanes.push(lane());
+    return Promise.all(lanes);
+  }
+
+  // 返回与 items 一一对应的「已缓存」布尔数组
+  function cachedFlags(items, test) {
+    var flags = new Array(items.length);
+    var indexes = items.map(function (_, i) { return i; });
+    return eachLimit(indexes, OFF_CHECK_CONCURRENCY, function (i) {
+      return test(items[i]).then(
+        function (ok) { flags[i] = !!ok; },
+        function () { flags[i] = false; }
+      );
+    }).then(function () { return flags; });
+  }
+
+  // ---- 按册：一课 = 课程详情 + 课文原文 + 原声 LRC + 原声 MP3（与 app.js openLesson 请求的接口一致）----
+  function lessonUrls(book, lesson) {
+    var tail = '/' + book + '/' + lesson;
+    return { lesson: '/api/lesson' + tail, text: '/api/lesson-text' + tail, official: '/api/official' + tail };
+  }
+
+  function isLessonCached(book, lesson) {
+    var u = lessonUrls(book, lesson);
+    return Promise.all([cachedResponse(u.lesson), cachedResponse(u.text), cachedResponse(u.official)]).then(function (hits) {
+      if (!hits[0] || !hits[1] || !hits[2]) return false;
+      // MP3 路径以原声接口返回的 audio 为准，不按命名规则拼
+      return hits[2].json().then(
+        function (official) {
+          if (!official || !official.audio) return true; // 该课没有原声，课程数据齐了就算下载完
+          return cachedResponse(official.audio).then(function (hit) { return !!hit; });
+        },
+        function () { return false; }
+      );
+    });
+  }
+
+  function lessonUnit(book, lesson) {
+    var u = lessonUrls(book, lesson);
+    return function (signal) {
+      return fetchIntoCache(u.lesson, signal)
+        .then(function () { return fetchIntoCache(u.text, signal); })
+        .then(function () { return fetchIntoCache(u.official, signal); })
+        .then(function (resp) { return resp.json(); })
+        .then(function (official) {
+          if (!official || !official.audio) return undefined;
+          return fetchIntoCache(official.audio, signal, { audio: true });
+        });
+    };
+  }
+
+  function listBookLessons(book) {
+    return fetchJson('/api/lessons?book=' + book).then(function (data) {
+      return ((data && data.lessons) || []).map(function (l) { return l.lesson; });
+    });
+  }
+
+  function checkBook(row) {
+    return listBookLessons(row.book).then(function (lessons) {
+      return cachedFlags(lessons, function (n) { return isLessonCached(row.book, n); }).then(function (flags) {
+        row.total = lessons.length;
+        row.cached = flags.filter(Boolean).length;
+      });
+    });
+  }
+
+  function prepareBook(row, job) {
+    var signal = job.controller.signal;
+    var book = row.book;
+    // 本册目录每次都取最新（与 app.js loadLessons 请求的 URL 完全一致，SW 按 URL 缓存）
+    return fetchIntoCache('/api/lessons?book=' + book, signal, { fresh: true })
+      .then(function (resp) { return resp.json(); })
+      .then(function (data) {
+        var lessons = ((data && data.lessons) || []).map(function (l) { return l.lesson; });
+        // 共享接口失败只记录，不影响课程本身的下载
+        var shared = eachLimit(OFF_SHARED_API, OFF_CONCURRENCY, function (url) {
+          return fetchIntoCache(url, signal, { fresh: true }).then(null, function (err) {
+            if (!isAbortError(err)) job.failures.push({ label: '共享数据', url: url, reason: err.message });
+          });
+        });
+        return shared
+          .then(function () {
+            return cachedFlags(lessons, function (n) { return isLessonCached(book, n); });
+          })
+          .then(function (flags) {
+            var units = [];
+            lessons.forEach(function (n, i) {
+              if (!flags[i]) units.push({ label: '第 ' + book + ' 册第 ' + n + ' 课', run: lessonUnit(book, n) });
+            });
+            return { total: lessons.length, done: lessons.length - units.length, units: units };
+          });
+      });
+  }
+
+  // ---- 行（册）列表与统计 ----
+  function ensureRow(key, props) {
+    var row = off.rows[key];
+    if (!row) {
+      row = { key: key, total: null, cached: null, checking: false, error: '', job: null, result: null };
+      off.rows[key] = row;
+    }
+    Object.keys(props).forEach(function (k) { row[k] = props[k]; });
+    return row;
+  }
+
+  function sortedRows() {
+    return Object.keys(off.rows)
+      .map(function (k) { return off.rows[k]; })
+      .sort(function (a, b) { return a.sort - b.sort; });
+  }
+
+  function loadRows() {
+    var tasks = [];
+    if (!off.booksLoaded) {
+      // 册列表来自 /api/meta 的 stats.lessonsByBook（应用启动就会请求，离线时一般已有缓存）
+      tasks.push(
+        fetchJson('/api/meta').then(
+          function (meta) {
+            var byBook = (meta && meta.stats && meta.stats.lessonsByBook) || {};
+            Object.keys(byBook)
+              .map(Number)
+              .filter(function (b) { return b > 0; })
+              .forEach(function (book) {
+                var row = ensureRow('b' + book, {
+                  kind: 'book',
+                  book: book,
+                  sort: book,
+                  title: '第 ' + book + ' 册 · 原声 + 课程数据',
+                  unit: '课',
+                  sizeMB: BOOK_AUDIO_MB[book] || null,
+                });
+                if (row.total == null) row.total = byBook[book];
+              });
+            off.booksLoaded = true;
+            off.listError = '';
+          },
+          function (err) {
+            off.listError = '读取教材目录失败：' + err.message;
+          }
+        )
+      );
+    }
+    return Promise.all(tasks);
+  }
+
+  function checkRow(row) {
+    if (row.job || !('caches' in window)) return Promise.resolve();
+    row.checking = true;
+    renderRow(row);
+    var check = checkBook(row);
+    return check
+      .then(
+        function () { row.error = ''; },
+        function (err) {
+          console.warn('[pwa] 统计已下载失败', row.key, err);
+          row.error = '统计已下载失败：' + err.message;
+        }
+      )
+      .then(function () {
+        row.checking = false;
+        renderRow(row);
+      });
+  }
+
+  function refreshOfflineStatus() {
+    if (off.checking) return off.checking;
+    off.checking = loadRows()
+      .then(function () {
+        renderAll();
+        return eachLimit(sortedRows(), 1, checkRow);
+      })
+      .catch(function (err) {
+        console.warn('[pwa] 刷新离线下载状态失败', err);
+      })
+      .then(function () {
+        off.checking = null;
+        renderAll();
+      });
+    return off.checking;
+  }
+
+  // ---- 下载任务 ----
+  function startJob(row) {
+    if (!row || row.job || off.activeJob) return;
+    var problem = offSupportProblem();
+    if (problem) {
+      offToast(problem, 'warn');
+      renderAll();
+      return;
+    }
+    if (!navigator.onLine) {
+      offToast('当前离线，联网后再下载', 'warn');
+      renderAll();
+      return;
+    }
+    var job = {
+      row: row,
+      controller: newController(),
+      cancelled: false,
+      userCancelled: false,
+      stopReason: '',
+      failures: [],
+      consecutiveFail: 0,
+      done: 0,
+      total: 0,
+    };
+    row.job = job;
+    row.result = null;
+    row.error = '';
+    off.activeJob = job;
+    renderAll();
+    var prepare = prepareBook(row, job);
+    prepare
+      .then(function (plan) {
+        job.total = plan.total;
+        job.done = plan.done;
+        renderRow(row);
+        return eachLimit(
+          plan.units,
+          OFF_CONCURRENCY,
+          function (unit) { return runUnit(job, unit); },
+          function () { return job.cancelled; }
+        );
+      })
+      .catch(function (err) {
+        if (job.cancelled || isAbortError(err)) return;
+        job.failures.push({ label: '准备下载清单', url: err.url || '', reason: err.message });
+      })
+      .then(function () { finishJob(job); });
+  }
+
+  function runUnit(job, unit) {
+    return unit
+      .run(job.controller.signal)
+      .then(
+        function () {
+          job.done++;
+          job.consecutiveFail = 0;
+        },
+        function (err) {
+          if (job.cancelled || isAbortError(err)) return;
+          job.failures.push({ label: unit.label, url: err.url || '', reason: err.message || String(err) });
+          job.consecutiveFail++;
+          if (job.consecutiveFail >= OFF_MAX_CONSECUTIVE_FAIL) {
+            stopJob(job, '连续 ' + OFF_MAX_CONSECUTIVE_FAIL + ' 项下载失败，已暂停：请确认网络和本机服务正常后再点「继续」');
+          }
+        }
+      )
+      .then(function () { renderRow(job.row); });
+  }
+
+  // 立即停止：中断进行中的请求，不再领取新任务；已写进缓存的保留
+  function stopJob(job, reason) {
+    if (job.cancelled) return;
+    job.cancelled = true;
+    job.stopReason = reason;
+    try {
+      job.controller.abort();
+    } catch (e) {
+      console.warn('[pwa] 中断下载请求失败', e);
+    }
+    renderRow(job.row);
+  }
+
+  function cancelJob(row) {
+    var job = row && row.job;
+    if (!job || job.cancelled) return;
+    job.userCancelled = true;
+    stopJob(job, '已取消：已下载的部分会保留，点「继续」可接着下载');
+  }
+
+  function finishJob(job) {
+    var row = job.row;
+    row.job = null;
+    if (off.activeJob === job) off.activeJob = null;
+    row.result = { stopReason: job.stopReason, userCancelled: job.userCancelled, failures: job.failures };
+    if (job.total) {
+      row.total = job.total;
+      row.cached = job.done; // 先用计数展示，随后按缓存重新核对
+    }
+    if (job.failures.length) console.warn('[pwa] 离线下载失败项', row.key, job.failures);
+    if (job.userCancelled) {
+      // 用户自己点的取消，不再弹提示
+    } else if (job.stopReason) {
+      offToast(job.stopReason, 'warn');
+    } else if (job.failures.length) {
+      offToast(row.title + '：' + job.failures.length + ' 项下载失败，可点「重试失败项」', 'warn');
+    } else {
+      offToast(row.title + ' 已全部下载，断网也能用', 'ok');
+    }
+    renderAll();
+    checkRow(row);
+  }
+
+  // ---- 渲染（只改文字和属性，不重建按钮，避免下载进度刷新时点不中「取消」）----
+  function findRowEl(row) {
+    return off.card ? off.card.querySelector('.pwa-off-row[data-key="' + row.key + '"]') : null;
+  }
+
+  function createRowEl(row) {
+    var el = document.createElement('div');
+    el.className = 'pwa-off-row';
+    el.dataset.key = row.key;
+    el.innerHTML =
+      '<div class="pwa-off-main"><div class="pwa-off-title"></div><div class="pwa-off-meta"></div>' +
+      '<div class="pwa-off-bar"><i></i></div><div class="pwa-off-msg"></div></div>' +
+      '<div class="pwa-off-acts">' +
+      '<button type="button" class="pln-btn small" data-act="start">下载</button>' +
+      '<button type="button" class="pln-btn small pwa-off-cancel" data-act="cancel" hidden>取消</button>' +
+      '</div>';
+    return el;
+  }
+
+  function resultMessage(row, complete) {
+    var r = row.result;
+    if (!r) return null;
+    if (r.stopReason) {
+      var tail = r.failures.length && !r.userCancelled ? '（失败示例：' + failureSample(r.failures) + '）' : '';
+      return { text: r.stopReason + tail, cls: 'warn' };
+    }
+    if (r.failures.length) {
+      return { text: '有 ' + r.failures.length + ' 项下载失败，点「重试失败项」再试。' + failureSample(r.failures), cls: 'err' };
+    }
+    if (complete) return { text: '已全部下载，断网也能用', cls: 'ok' };
+    return null;
+  }
+
+  function failureSample(failures) {
+    return failures
+      .slice(0, 2)
+      .map(function (f) { return f.label + '：' + f.reason; })
+      .join('；');
+  }
+
+  function renderRow(row) {
+    var el = findRowEl(row);
+    if (!el) return;
+    var job = row.job;
+    var size = row.sizeMB ? '约 ' + row.sizeMB + 'MB' : '体积未知';
+    var total = job && job.total ? job.total : row.total;
+    var done = job ? (job.total ? job.done : null) : row.cached;
+    var complete = !job && total > 0 && done != null && done >= total;
+    var meta;
+    if (job && !job.total) meta = size + ' · 正在准备下载清单…';
+    else if (done == null) meta = size + (total ? ' · 共 ' + total + ' ' + row.unit : '') + (row.checking ? ' · 正在统计已下载…' : '');
+    else meta = size + ' · 已下载 ' + done + '/' + total + ' ' + row.unit;
+    var pct = total > 0 && done != null ? Math.min(100, Math.round((done / total) * 100)) : 0;
+
+    var msg = { text: '', cls: '' };
+    var problem = offSupportProblem();
+    if (job) {
+      msg.text = job.cancelled
+        ? '正在停止…'
+        : '下载中（同时最多 ' + OFF_CONCURRENCY + ' 个文件）。可以先去别的页面学习，但不要关闭或刷新本页' +
+          (job.failures.length ? '；已有 ' + job.failures.length + ' 项失败，结束后可重试' : '');
+      msg.cls = job.failures.length ? 'warn' : '';
+    } else if (row.error) {
+      msg = { text: row.error, cls: 'err' };
+    } else {
+      msg = resultMessage(row, complete) || msg;
+    }
+
+    el.classList.toggle('complete', complete);
+    el.querySelector('.pwa-off-title').textContent = row.title;
+    el.querySelector('.pwa-off-meta').textContent = meta;
+    el.querySelector('.pwa-off-bar > i').style.width = pct + '%';
+    var msgEl = el.querySelector('.pwa-off-msg');
+    msgEl.textContent = msg.text;
+    msgEl.className = 'pwa-off-msg' + (msg.cls ? ' ' + msg.cls : '');
+
+    var startBtn = el.querySelector('[data-act="start"]');
+    var cancelBtn = el.querySelector('[data-act="cancel"]');
+    startBtn.hidden = !!job;
+    cancelBtn.hidden = !job;
+    cancelBtn.disabled = !!(job && job.cancelled);
+    var hasFailures = !!(row.result && row.result.failures.length);
+    startBtn.textContent = complete ? '✓ 已下载' : hasFailures ? '重试失败项' : done > 0 ? '继续' : '下载';
+    var why = '';
+    if (complete) why = '已全部下载';
+    else if (problem) why = problem;
+    else if (!navigator.onLine) why = '当前离线，联网后再下载';
+    else if (off.activeJob) why = '请等当前下载完成或先取消';
+    else if (row.checking) why = '正在统计已下载…';
+    startBtn.disabled = !!why;
+    startBtn.title = why;
+  }
+
+  function renderNet() {
+    var el = off.card && off.card.querySelector('#pwa-off-net');
+    if (!el) return;
+    var problem = offSupportProblem();
+    var text = problem;
+    if (!text && !navigator.onLine) text = '⚠ 当前离线：下载按钮已禁用，联网后再下载。已下载的内容照常可用。';
+    if (!text && off.listError) text = off.listError;
+    el.textContent = text;
+  }
+
+  function renderAll() {
+    if (!off.card || !off.card.isConnected) return;
+    renderNet();
+    var box = off.card.querySelector('#pwa-off-rows');
+    sortedRows().forEach(function (row, i) {
+      var el = findRowEl(row) || createRowEl(row);
+      if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
+      renderRow(row);
+    });
+  }
+
+  function onOfflineCardClick(e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!btn || btn.disabled) return;
+    var act = btn.dataset.act;
+    var rowEl = btn.closest('.pwa-off-row');
+    var row = rowEl && off.rows[rowEl.dataset.key];
+    if (act === 'start') startJob(row);
+    else if (act === 'cancel') cancelJob(row);
+  }
+
+  // 在 afterEl 后面插入离线下载卡；也可供其他页面显式调用
+  function mountOfflineCard(afterEl) {
+    if (!afterEl || !afterEl.parentNode) return null;
+    injectOfflineStyle();
+    var card = document.createElement('div');
+    card.className = 'pln-card pwa-off-card';
+    card.id = 'pwa-off-card';
+    card.innerHTML = OFF_CARD_HTML;
+    card.addEventListener('click', onOfflineCardClick);
+    afterEl.parentNode.insertBefore(card, afterEl.nextSibling);
+    off.card = card;
+    renderAll();
+    refreshOfflineStatus();
+    return card;
+  }
+
+  // feat-plan.js 每次显示「学习计划」都会整页重绘，提醒卡出现时把离线下载卡挂到它后面
+  function autoMountOfflineCard() {
+    if (off.card && off.card.isConnected) return;
+    var anchor = document.getElementById('pln-rem-install');
+    var reminderCard = anchor && anchor.closest ? anchor.closest('.pln-card') : null;
+    if (reminderCard) mountOfflineCard(reminderCard);
+  }
+
+  function watchForSettingsCard() {
+    var root = document.getElementById('feat-plan') || document.body;
+    if (!root || typeof MutationObserver !== 'function') return;
+    new MutationObserver(autoMountOfflineCard).observe(root, { childList: true, subtree: true });
+    autoMountOfflineCard();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchForSettingsCard);
+  else watchForSettingsCard();
+
+  window.addEventListener('offline', function () {
+    if (off.activeJob) stopJob(off.activeJob, '网络已断开，下载已暂停：联网后点「继续」接着下载');
+    renderAll();
+  });
+  window.addEventListener('online', renderAll);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', renderAll);
+  }
 })();
