@@ -6,7 +6,7 @@
 // - path：POSIX 子集 join / resolve / dirname / basename / extname / relative / normalize / isAbsolute / sep / delimiter / posix；
 //   resolve 的 cwd 是虚拟根（默认 /nce）
 // - crypto：randomUUID（WebCrypto；没有 randomUUID 时用 getRandomValues 生成 v4）
-// - process：env（活对象）/ pid / platform / cwd / nextTick / versions / argv / title
+// - process：env（活对象）/ pid（每次启动随机的正整数）/ platform / cwd / nextTick / versions / argv / title
 // - @anthropic-ai/sdk：只给 lib/ielts-ai.js 的 mapError 提供 instanceof 用的错误类；default 类一构造就抛错（MVP 不联网，L4 再接原生桥）
 // 其余函数一律显式抛 E_APP_UNSUPPORTED（message 带「模块.函数」），并通过 log 记一条 warn，不会静默返回 undefined。
 // lib/routes 没 require 的内置模块（events、os、util…）这里不提供，cjs-loader 会按 MODULE_NOT_FOUND 报出模块名。
@@ -434,13 +434,23 @@
     };
 
     // ---------- process ----------
+    // pid：每次启动（每次 createNodeShims）随机生成一个正整数，模仿 Node「每次启动 pid 不同」。
+    // lib/store.js 用 <pid>.<计数> 给损坏文件的备份命名（.corrupt.<pid>.<n>），计数每次启动归零；
+    // pid 若固定，第二次启动再遇到损坏时 copyFileSync 会覆盖上一次的备份。
+    function randomPid() {
+      const MAX = 0x7fffffff; // 2^31-1，与常见系统 pid 一样是正的 32 位有符号整数
+      if (webCrypto && typeof webCrypto.getRandomValues === 'function') {
+        return 1 + (webCrypto.getRandomValues(new Uint32Array(1))[0] % MAX);
+      }
+      return 1 + Math.floor(Math.random() * MAX);
+    }
     const env = opts.env && typeof opts.env === 'object' ? opts.env : {};
     if (!Object.prototype.hasOwnProperty.call(env, 'IELTS_AI_ENABLED')) env.IELTS_AI_ENABLED = '0';
     const schedule =
       typeof queueMicrotask === 'function' ? queueMicrotask : (fn) => Promise.resolve().then(fn);
     const process = stubAll('process', ['exit', 'on', 'once', 'off', 'emit', 'hrtime', 'memoryUsage', 'uptime', 'kill', 'chdir', 'umask', 'emitWarning'], {
       env,
-      pid: 1,
+      pid: randomPid(),
       platform: 'ios',
       versions: {},
       version: '',

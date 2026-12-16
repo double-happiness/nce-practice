@@ -6,7 +6,8 @@
  *
  * 覆盖：
  *   - path shim 与 Node path.posix 对拍；
- *   - VFS 读写、错误码与 message、路径规范化与逃逸、目录操作、原子写（tmp→rename 合并成一次正式写）、损坏文件另存；
+ *   - VFS 读写、错误码与 message、路径规范化与逃逸、目录操作、原子写（tmp→rename 合并成一次正式写）、
+ *     损坏文件另存（跨启动 pid 不同，备份不重名）；
  *   - 落盘批次：合并、rename 顺序、restoreBatch、flush（排队与等待、失败重试）、启动安全阀（overlay 未装载 / 装载失败禁止写）；
  *   - 多档案：首启写 profiles.json、create/remove 产生目录 rename 进 .trash、空档案不产生 rename、重启后装载；
  *   - fs/crypto/process/@anthropic-ai/sdk shim，不支持的调用抛 E_APP_UNSUPPORTED；
@@ -347,8 +348,30 @@ test('store.readJSON：JSON 损坏时另存 .corrupt.<pid>.<n> 并落盘，返�
   assert.deepStrictEqual(result, { items: [] });
   assert.ok(lines.some((l) => l.includes('JSON 解析失败')), '应打印损坏提示');
   const batch = rt.vfs.takeBatch();
-  assert.deepStrictEqual(batch.ops, [{ op: 'write', path: 'data/profiles/default/srs.json.corrupt.1.0', text: '{ broken' }]);
+  const pid = rt.shims.process.pid;
+  assert.deepStrictEqual(batch.ops, [{ op: 'write', path: `data/profiles/default/srs.json.corrupt.${pid}.0`, text: '{ broken' }]);
   assert.strictEqual(rt.vfs.readFile('/nce/data/profiles/default/srs.json'), '{ broken', '原文件保持不动');
+});
+
+test('损坏文件备份跨启动不重名：两次启动的 pid 不同，第二次的备份不会覆盖第一次的', () => {
+  const SRS = 'data/profiles/default/srs.json';
+  const disk = new Map([[SRS, '{ broken 1']]);
+  const names = [];
+  for (const [boot, text] of [[1, '{ broken 1'], [2, '{ broken 2']]) {
+    disk.set(SRS, text); // 第二次启动前文件又坏了一次（内容不同）
+    // 每次启动都是全新的 VFS + shim + 加载器；原生装载 overlay 时排除 *.corrupt.*（§5.2），store.js 的计数从 0 开始
+    const rt = createRuntime({ overlay: overlayFromDisk(disk), fresh: false });
+    const store = rt.req('lib/store.js');
+    quiet(() => store.readJSON(`/nce/${SRS}`, { items: {} }));
+    const ops = rt.vfs.takeBatch().ops;
+    assert.strictEqual(ops.length, 1, `第 ${boot} 次启动应只有一次备份写`);
+    assert.strictEqual(ops[0].path, `${SRS}.corrupt.${rt.shims.process.pid}.0`);
+    names.push(ops[0].path);
+    applyOps(disk, ops);
+  }
+  assert.notStrictEqual(names[0], names[1], '两次启动的备份名应不同');
+  assert.strictEqual(disk.get(names[0]), '{ broken 1', '第一次的备份应原样保留');
+  assert.strictEqual(disk.get(names[1]), '{ broken 2');
 });
 
 test('批次合并：同一文件只留最后内容；rename 保持顺序且作为屏障', () => {
@@ -650,7 +673,11 @@ test('crypto / process / @anthropic-ai/sdk shim', () => {
   expectCode(() => shims.crypto.randomBytes(8), 'E_APP_UNSUPPORTED', 'crypto.randomBytes');
 
   const proc = shims.process;
-  assert.strictEqual(proc.pid, 1);
+  // pid 每次创建 shim（每次启动）随机，正的 32 位整数；没有 WebCrypto 时退回 Math.random
+  assert.ok(Number.isInteger(proc.pid) && proc.pid >= 1 && proc.pid <= 0x7fffffff, `pid 应为正整数：${proc.pid}`);
+  const pids = new Set(Array.from({ length: 20 }, () => createNodeShims({ vfs, log() {} }).process.pid));
+  assert.strictEqual(pids.size, 20, '每次启动的 pid 应不同');
+  assert.ok(Number.isInteger(none.process.pid) && none.process.pid >= 1, '没有 WebCrypto 时 pid 仍是正整数');
   assert.strictEqual(proc.platform, 'ios');
   assert.strictEqual(proc.cwd(), '/nce');
   assert.strictEqual(proc.env.IELTS_AI_ENABLED, '0');
