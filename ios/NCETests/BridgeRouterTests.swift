@@ -74,9 +74,23 @@ final class BridgeRouterTests: XCTestCase {
     XCTAssertEqual(core.replyTimeout(for: "env.info"), 30)
     XCTAssertNil(core.replyTimeout(for: "log"))
     XCTAssertNil(core.replyTimeout(for: "logs.export"), "logs.export 要等用户关闭分享面板，不能有超时")
-    // T6/T7 的桩没覆盖，走默认值
-    XCTAssertEqual(StorageBridge().replyTimeout(for: "fs.commit"), 30)
-    XCTAssertEqual(SpeechBridge().replyTimeout(for: "speech.start"), 30)
+  }
+
+  /// T6/T7 的长操作：存储排在快照之后给宽，语音等权限框的不设原生超时
+  func testStorageAndSpeechDeclareLongTimeouts() {
+    let storage = StorageBridge()
+    for op in ["fs.commit", "fs.snapshot", "fs.snapshots.list", "fs.stats"] {
+      XCTAssertEqual(storage.replyTimeout(for: op), 120, op)
+    }
+    XCTAssertEqual(storage.replyTimeout(for: "fs.snapshots.restore"), 300)
+    XCTAssertEqual(
+      storage.nativeRoutes().first { $0.path == StorageBridge.packRoutePath }?.timeout, 120)
+
+    let speech = SpeechBridge()
+    XCTAssertNil(speech.replyTimeout(for: "speech.start"))
+    XCTAssertNil(speech.replyTimeout(for: "speech.availability"))
+    XCTAssertEqual(speech.replyTimeout(for: "speech.stop"), 30)
+    XCTAssertEqual(speech.replyTimeout(for: "speech.abort"), 30)
   }
 
   func testReplyIsDeliveredExactlyOnce() {

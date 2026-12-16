@@ -57,6 +57,16 @@ final class SpeechBridge: BridgeModule {
     observeSystemEvents()
   }
 
+  /// 看门狗时长（BridgeModule.replyTimeout）：speech.start 和带 requestPermission 的 speech.availability
+  /// 要等用户点系统权限框，不设原生超时（speech-polyfill 自己等 120 s，并把 E_TIMEOUT 当作「原生可能还在启动」处理）；
+  /// stop / abort 同步回复，用默认值。漏回复仍由 BridgeReply 的 deinit 兜底
+  func replyTimeout(for op: String) -> TimeInterval? {
+    switch op {
+    case "speech.start", "speech.availability": return nil
+    default: return BridgeRouter.defaultReplyTimeout
+    }
+  }
+
   func handle(_ call: BridgeCall, reply: @escaping (BridgeResult) -> Void) {
     do {
       switch call.op {

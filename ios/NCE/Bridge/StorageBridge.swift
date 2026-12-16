@@ -31,6 +31,16 @@ final class StorageBridge: BridgeModule {
     self.host = host
   }
 
+  /// 看门狗时长（BridgeModule.replyTimeout、NativeRoute.timeout）：fs.* 和 overlay pack 都在存储的串行队列上
+  /// 按到达顺序执行，可能排在每日快照、导入前快照或恢复之后，默认的 30 s 不够。
+  /// fs.commit 整文件覆盖、重放幂等，超时后页面重试也安全；恢复要先做恢复前快照再整体替换，给得最宽
+  static let queuedOperationTimeout: TimeInterval = 120
+  static let restoreTimeout: TimeInterval = 300
+
+  func replyTimeout(for op: String) -> TimeInterval? {
+    op == "fs.snapshots.restore" ? Self.restoreTimeout : Self.queuedOperationTimeout
+  }
+
   func handle(_ call: BridgeCall, reply: @escaping (BridgeResult) -> Void) {
     switch call.op {
     case "fs.commit": commit(call.args, reply: reply)
@@ -212,7 +222,8 @@ final class StorageBridge: BridgeModule {
 
   func nativeRoutes() -> [NativeRoute] {
     [
-      NativeRoute(path: Self.packRoutePath) { [store] request, respond in
+      NativeRoute(path: Self.packRoutePath, timeout: Self.queuedOperationTimeout) {
+        [store] request, respond in
         Self.servePack(store: store, request: request, respond: respond)
       }
     ]
