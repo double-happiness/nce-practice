@@ -11,7 +11,7 @@
  * 新 SW activate 时会清掉旧版本缓存。
  */
 
-var SW_VERSION = 'v24';
+var SW_VERSION = 'v25';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
 var CACHE_AUDIO = 'nce-audio-' + SW_VERSION;
@@ -30,6 +30,7 @@ var PRECACHE_URLS = [
   '/app.js',
   '/js/profile-store.js',
   '/js/pwa.js',
+  '/js/offline-outbox.js',
   '/js/feat-review.js',
   '/js/word-offline.js',
   '/js/dialogue-offline.js',
