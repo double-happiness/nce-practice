@@ -19,13 +19,14 @@ npm run ios:gen         # 由 ios/project.yml 生成 ios/NCE.xcodeproj（会覆�
 npm run ios:build:sim   # 模拟器构建（不签名）→ 启动模拟器 → 安装 → 启动 App
 npm run ios:test:sim    # 一键自测（T8）；T0 版只做到构建、安装、启动
 npm run ios:package     # 开发签名出包：预检 → stage → xcodegen → 归档 → 导出 IPA → 校验，IPA 在 ios/build/ipa/（约 574.7 MB）
-npm run ios:device      # 同上，出包后再装到数据线连着的 iPhone 并启动（即 --install）
+npm run ios:device      # 装到数据线连着的 iPhone：预检 → stage → xcodegen → 以这台 iPhone 为目标构建 → 校验 .app → 安装 → 启动（即 --install，不产出 IPA）
 ```
 
 `ios:package` / `ios:device` 的选项（跟在 `--` 后面；完整说明见 `node scripts/ios-package.js --help`）：
 
 ```bash
-npm run ios:device -- --team ABCDE12345              # 签名团队（也可用环境变量 NCE_TEAM_ID；默认从开发证书读出）
+npm run ios:device -- --team ABCDE12345              # 签名团队（也可用环境变量 NCE_TEAM_ID；默认从 Apple 签发的开发证书读出，有多个团队时必须指定）
+npm run ios:device -- --fix-wwdr                      # 签名身份因缺 Apple WWDR G3 中间证书而无效时，下载、核验后导入 login 钥匙串（不加只提示）
 npm run ios:device -- --device "<iPhone 名称或 UDID>"  # 连着多台设备时指定一台
 npm run ios:package -- --bundle-id io.github.xxx.nce  # 覆盖 Bundle ID（默认取 project.yml 的 NCE_BUNDLE_ID；换 ID 等于装成另一个 App，数据不互通）
 npm run ios:package -- --unsigned                     # 不签名，只出结构校验用的 IPA（不能装到手机）
@@ -59,15 +60,17 @@ NCE_DISPLAY_NAME: 英语学习库
 
 ## 真机安装
 
-> 状态：按设计和 T0 的模拟器结果写成，**还没有在真机上走过一遍**，T9 真机验收后修订。面向使用者的完整步骤（手机上的设置、7 天重签、数据迁移、快照恢复、常见问题）见 [`docs/ios-app-guide.md`](../docs/ios-app-guide.md)，这里只列开发者要用的命令和要点。
+> 状态：2026-12-16 用免费账号在 iPhone 14（iOS 26.5）上首次装机成功，走的是手工执行的 `xcodebuild … build` 加 `devicectl device install app`（就是现在 `ios:device` 的做法）；脚本自己的安装和启动这两步还没在真机上跑过，其余由 T9 验收后修订。面向使用者的完整步骤（手机上的设置、7 天重签、数据迁移、快照恢复、常见问题）见 [`docs/ios-app-guide.md`](../docs/ios-app-guide.md)，这里只列开发者要用的命令和要点。
 
 ### 一次性准备
 
 1. Xcode → Settings… → Accounts 登录 Apple ID。免费账号会出现「<名字> (Personal Team)」。
 2. Bundle ID：`io.github.double-happiness.nce` 本身就是按仓库所属的 GitHub 账号起的，可以先直接用；Xcode 报 Bundle ID 不可用时，再按上一节改 `project.yml`。**装上之后不要再改**：Bundle ID 变了就是另一个 App，沙盒里的学习数据不会带过去。
-3. 固定 Team：把 Team ID 填进 `project.yml` 的 `DEVELOPMENT_TEAM`，否则每次 `npm run ios:gen` 后都要在 Xcode 里重新选。Team ID 的查法：在 Xcode 里选过一次 Team 后，到 Build Settings 搜 `DEVELOPMENT_TEAM`。
+3. 固定 Team（只有走路径 A 才需要，`ios:device` 会从开发证书读出）：把 Team ID 填进 `project.yml` 的 `DEVELOPMENT_TEAM`，否则每次 `npm run ios:gen` 后都要在 Xcode 里重新选。Team ID 的查法：在 Xcode 里选过一次 Team 后，到 Build Settings 搜 `DEVELOPMENT_TEAM`。
 4. iPhone（iPhone 14，iOS 26.5）用数据线连 Mac，点「信任此电脑」；在「设置 → 隐私与安全性 → 开发者模式」里打开开发者模式并重启（需要已设锁屏密码；iPhone 连过 Xcode 后这个开关才会出现）。
 5. `git lfs pull`。stage 发现原声是 LFS 指针文件时会让构建失败。
+6. **装机前断开全流量 VPN**（例如公司的 Cisco AnyConnect）。VPN 接管默认路由后，Mac 连不上 iPhone 的 USB 网络通道，`devicectl` 显示 `unavailable`，系统日志里 remoted 报 `No route to host`；断开后立即恢复，装完再连。
+7. 开发证书要能链接到 Apple Root CA：`security find-identity -v -p codesigning` 应该列出 1 个有效身份。不带 `-v` 能看到、带 `-v` 是 0 个，通常是钥匙串缺「Apple Worldwide Developer Relations Certification Authority G3」中间证书，用 `npm run ios:device -- --fix-wwdr` 修。
 
 ### 路径 A：Xcode
 
@@ -80,34 +83,45 @@ open ios/NCE.xcodeproj
 2. 工具栏运行目标选这台 iPhone，点 Run（`⌘R`）。preBuildScripts 会先跑 `ios-stage.js`，失败时 Xcode 构建失败，在 Report navigator 里看 stage 的输出。
 3. 免费账号第一次装好后，启动会失败（不受信任的开发者）：在 iPhone 的「设置 → 通用 → VPN与设备管理」里信任这个 Apple ID，再 Run 一次。iOS 26 的菜单名待 T9 核对。
 
-### 路径 B：命令行
+### 路径 B：命令行（推荐）
 
-不在 `package.json` 里，用的是 Xcode 自带的 `xcodebuild` 和 `xcrun devicectl`（Xcode 15 起有 `devicectl`）。签名用的仍是 Xcode → Accounts 里登录的账户。**这条路径还没在真机上跑过（T9 验证）。**
+```bash
+npm run ios:device
+```
+
+签名用的仍是 Xcode → Accounts 里登录的账户。脚本依次做：
+
+1. **预检**：原声、Node、Xcode、xcodegen、签名身份、iPhone 一次查完，有问题一起列出来，不开始构建。签名身份会区分没有证书、证书过期、缺 WWDR G3 中间证书、有多个团队；iPhone 连不上而 VPN 开着时，会提示先断开 VPN。
+2. **构建**：以这台 iPhone 为目标执行 `xcodebuild … build`，带 `-allowProvisioningUpdates -allowProvisioningDeviceRegistration`。iPhone 没注册过时自动注册进 Team，再生成描述文件。
+3. **校验 .app**：版本、`content.pack` 的 sha1、原声数量、不含用户数据和密钥、签名有效、描述文件包含这台 iPhone。没通过就不安装。
+4. **安装、启动**：`devicectl device install app`，再 `devicectl device process launch`。最后醒目打印到期时间。
+
+为什么不用 `archive`：归档不管 `-destination` 写哪台设备，都按「Any iOS Device」签名，不会注册设备。Team 里还没有设备时会报 `Your team has no devices from which to generate a provisioning profile`。`ios:package`（出 IPA）走的是归档，所以要先成功跑过一次 `ios:device`。
+
+想手动分步做，或者要装 Debug 版：
 
 ```bash
 npm run ios:gen
 xcrun devicectl list devices                    # 找到 iPhone 的名称（Name）或标识（Identifier）
 
-# 构建并签名（DEVELOPMENT_TEAM 已写进 project.yml 的话可以不传）
 xcodebuild -project ios/NCE.xcodeproj -scheme NCE -configuration Debug \
-  -destination 'platform=iOS,name=<iPhone 名称>' \
-  -derivedDataPath ios/build/DerivedData \
+  -destination 'id=<UDID>' \
+  -derivedDataPath ios/build/DerivedData-device \
   -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
-  DEVELOPMENT_TEAM=<Team ID> build
+  DEVELOPMENT_TEAM=<Team ID> CODE_SIGN_STYLE=Automatic build
 
-# 安装并启动
-xcrun devicectl device install app --device '<iPhone 名称>' \
-  ios/build/DerivedData/Build/Products/Debug-iphoneos/NCE.app
-xcrun devicectl device process launch --device '<iPhone 名称>' io.github.double-happiness.nce
+xcrun devicectl device install app --device <UDID> \
+  ios/build/DerivedData-device/Build/Products/Debug-iphoneos/NCE.app
+xcrun devicectl device process launch --device <UDID> io.github.double-happiness.nce
 ```
 
-- `-allowProvisioningUpdates` 让 xcodebuild 自动创建、更新证书和描述文件；`-allowProvisioningDeviceRegistration` 在需要时把这台 iPhone 注册到账户下。
-- `-destination` 也可以写 `id=<UDID>`（`xcodebuild -project ios/NCE.xcodeproj -scheme NCE -showdestinations` 能列出来）。
-- 用 Release 构建时把 `-configuration` 改成 `Release`，产物在 `Release-iphoneos/`。Debug 和 Release 的区别：Debug 打开了 `isInspectable`（Mac 的 Safari →「开发」菜单里能调试这台 iPhone 上的页面），日志也多记 debug 级的每个资源请求。日常使用装哪个，等 T9 定。
+- UDID 在 Xcode → Window → Devices and Simulators 里看，或者用 `xcodebuild -project ios/NCE.xcodeproj -scheme NCE -showdestinations` 列出来。
+- `ios:device` 装的是 Release。Debug 的区别：打开了 `isInspectable`（Mac 的 Safari →「开发」菜单里能调试这台 iPhone 上的页面），日志也多记 debug 级的每个资源请求。
 
 ### 重签与更新
 
-- 免费账号的描述文件 7 天过期，过期后 App 打不开。用同一个 Team、同一个 Bundle ID 再走一遍路径 A 或 B，就是覆盖安装，又能用 7 天（设计 §11.4）。付费账号约一年一次。
+- 免费账号的描述文件 7 天过期，过期后 App 打不开。用同一个 Team、同一个 Bundle ID 再跑一次 `npm run ios:device`（或路径 A），就是覆盖安装（设计 §11.4）。付费账号约一年一次。
+- **重装不一定续满 7 天**：本机的描述文件没过期时，Xcode 会沿用它，到期时间不变（当天重复构建已确认；快到期时会不会提前换新，待 T9 验证）。以 `ios:device` 最后打印的到期时间为准。
 - 改了代码或 `data/` 之后，同样重新构建、覆盖安装。用户数据在沙盒的 overlay 里，按设计覆盖安装会保留；真机上是否保留由 T9 验证（附录 A「可靠性」）。
 - **不要删除 App 再装**：会删掉沙盒里的学习数据、快照和导出的备份。换 Team（比如从免费换到付费）时，系统可能拒绝覆盖安装、必须先删旧 App，所以换之前先导出备份（是否会被拒绝由 T9 验证）。
 
