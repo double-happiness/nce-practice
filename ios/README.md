@@ -43,12 +43,70 @@ NCE_DISPLAY_NAME: 英语学习库
 
 改完重新 `npm run ios:gen`。免费 Apple ID 要求 Bundle ID 全局唯一，装真机前把占位值换成自己的反向域名（例如 `io.github.<你的 GitHub 用户名>.nce`）。不要只在 Xcode 的 Signing 页里改：重新生成工程会被覆盖。测试目标的 Bundle ID 自动跟着变（`$(NCE_BUNDLE_ID).tests`）。
 
-## 真机安装（概要，T9 补全）
+## 真机安装
 
-1. Xcode → Settings → Accounts 登录 Apple ID。
-2. `npm run ios:gen`，打开工程，在 `NCE` 目标的 Signing & Capabilities 里选 Team（想固定下来就把 Team ID 填进 `project.yml` 的 `DEVELOPMENT_TEAM`）。
-3. iPhone 用 USB 连 Mac、信任电脑、打开开发者模式，选中 iPhone 点 Run。
-4. 免费账号的描述文件 7 天过期，到期要重新 Run（设计 §11.4）。
+> 状态：按设计和 T0 的模拟器结果写成，**还没有在真机上走过一遍**，T9 真机验收后修订。面向使用者的完整步骤（手机上的设置、7 天重签、数据迁移、快照恢复、常见问题）见 [`docs/ios-app-guide.md`](../docs/ios-app-guide.md)，这里只列开发者要用的命令和要点。
+
+### 一次性准备
+
+1. Xcode → Settings… → Accounts 登录 Apple ID。免费账号会出现「<名字> (Personal Team)」。
+2. Bundle ID：`io.github.double-happiness.nce` 本身就是按仓库所属的 GitHub 账号起的，可以先直接用；Xcode 报 Bundle ID 不可用时，再按上一节改 `project.yml`。**装上之后不要再改**：Bundle ID 变了就是另一个 App，沙盒里的学习数据不会带过去。
+3. 固定 Team：把 Team ID 填进 `project.yml` 的 `DEVELOPMENT_TEAM`，否则每次 `npm run ios:gen` 后都要在 Xcode 里重新选。Team ID 的查法：在 Xcode 里选过一次 Team 后，到 Build Settings 搜 `DEVELOPMENT_TEAM`。
+4. iPhone（iPhone 14，iOS 26.5）用数据线连 Mac，点「信任此电脑」；在「设置 → 隐私与安全性 → 开发者模式」里打开开发者模式并重启（需要已设锁屏密码；iPhone 连过 Xcode 后这个开关才会出现）。
+5. `git lfs pull`。stage 发现原声是 LFS 指针文件时会让构建失败。
+
+### 路径 A：Xcode
+
+```bash
+npm run ios:gen
+open ios/NCE.xcodeproj
+```
+
+1. `NCE` 目标 → Signing & Capabilities：勾选 Automatically manage signing，选 Team。
+2. 工具栏运行目标选这台 iPhone，点 Run（`⌘R`）。preBuildScripts 会先跑 `ios-stage.js`，失败时 Xcode 构建失败，在 Report navigator 里看 stage 的输出。
+3. 免费账号第一次装好后，启动会失败（不受信任的开发者）：在 iPhone 的「设置 → 通用 → VPN与设备管理」里信任这个 Apple ID，再 Run 一次。iOS 26 的菜单名待 T9 核对。
+
+### 路径 B：命令行
+
+不在 `package.json` 里，用的是 Xcode 自带的 `xcodebuild` 和 `xcrun devicectl`（Xcode 15 起有 `devicectl`）。签名用的仍是 Xcode → Accounts 里登录的账户。**这条路径还没在真机上跑过（T9 验证）。**
+
+```bash
+npm run ios:gen
+xcrun devicectl list devices                    # 找到 iPhone 的名称（Name）或标识（Identifier）
+
+# 构建并签名（DEVELOPMENT_TEAM 已写进 project.yml 的话可以不传）
+xcodebuild -project ios/NCE.xcodeproj -scheme NCE -configuration Debug \
+  -destination 'platform=iOS,name=<iPhone 名称>' \
+  -derivedDataPath ios/build/DerivedData \
+  -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
+  DEVELOPMENT_TEAM=<Team ID> build
+
+# 安装并启动
+xcrun devicectl device install app --device '<iPhone 名称>' \
+  ios/build/DerivedData/Build/Products/Debug-iphoneos/NCE.app
+xcrun devicectl device process launch --device '<iPhone 名称>' io.github.double-happiness.nce
+```
+
+- `-allowProvisioningUpdates` 让 xcodebuild 自动创建、更新证书和描述文件；`-allowProvisioningDeviceRegistration` 在需要时把这台 iPhone 注册到账户下。
+- `-destination` 也可以写 `id=<UDID>`（`xcodebuild -project ios/NCE.xcodeproj -scheme NCE -showdestinations` 能列出来）。
+- 用 Release 构建时把 `-configuration` 改成 `Release`，产物在 `Release-iphoneos/`。Debug 和 Release 的区别：Debug 打开了 `isInspectable`（Mac 的 Safari →「开发」菜单里能调试这台 iPhone 上的页面），日志也多记 debug 级的每个资源请求。日常使用装哪个，等 T9 定。
+
+### 重签与更新
+
+- 免费账号的描述文件 7 天过期，过期后 App 打不开。用同一个 Team、同一个 Bundle ID 再走一遍路径 A 或 B，就是覆盖安装，又能用 7 天（设计 §11.4）。付费账号约一年一次。
+- 改了代码或 `data/` 之后，同样重新构建、覆盖安装。用户数据在沙盒的 overlay 里，按设计覆盖安装会保留；真机上是否保留由 T9 验证（附录 A「可靠性」）。
+- **不要删除 App 再装**：会删掉沙盒里的学习数据、快照和导出的备份。换 Team（比如从免费换到付费）时，系统可能拒绝覆盖安装、必须先删旧 App，所以换之前先导出备份（是否会被拒绝由 T9 验证）。
+
+### 读真机上的日志和沙盒
+
+- iPhone 上：「文件」App →「我的 iPhone」→「英语学习库」，能看到 `Logs/`、`Exports/`、`Snapshots/`（`UIFileSharingEnabled`）。
+- 命令行（未在真机上跑过）：
+
+```bash
+xcrun devicectl device copy from --device '<iPhone 名称>' \
+  --domain-type appDataContainer --domain-identifier io.github.double-happiness.nce \
+  --source Documents/Logs --destination ./ios/build/device-logs
+```
 
 ## 目录与 Bundle 布局
 
