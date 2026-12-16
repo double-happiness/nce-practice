@@ -1,8 +1,12 @@
 'use strict';
 // 雅思备考 · 口语子页：Part 1 逐题作答；Part 2 准备 60 秒 → 作答 120 秒（到时只提示）→ Part 3 追问；最后四维自评。
 // 录音按 D4 只存在浏览器内存（MediaRecorder + blob URL），不上传不落盘；不支持或被拒绝时降级为只计时。
-// 作答时另用 Web Speech API 实时转写（Chrome 需联网，语音由浏览器发往在线识别服务），结束后统计流利度指标，
-// 只作 FC 自评参考、不自动打分；不支持 / 离线 / 被拒绝时降级为只录音。转写与指标随自评一起提交。
+// 作答时另用 Web Speech API 实时转写（默认关闭），结束后统计流利度指标，只作 FC 自评参考、不自动打分：
+// - 本机装了离线识别包（NCE.localAsr，public/js/local-asr.js）时优先本机识别（processLocally，在线也一样），
+//   语音不出本机；本机只有 command（短句）精度，长段口语可能识别不全，转写框和流利度卡标「仅供参考」。
+// - 否则走 Chrome 云端识别：需联网，语音由浏览器发往 Google 语音识别服务。
+// - 本机识别失败（语言包实际不可用）时：在线退回云端并提示，离线只录音。
+// 不支持 / 离线且无本机包 / 被拒绝时降级为只录音。转写与指标随自评一起提交。
 // 自评提交可离线排队：服务连不上时由 NCE.outbox 暂存到本机、恢复后自动补传（服务端按 clientId 去重），
 // 结果页先显示本地预览 Band 并标「未同步」；录音不进队列（仍只在内存）。
 // 接口：GET /api/ielts/speaking?part=、GET /api/ielts/speaking/:id、POST /api/ielts/speaking/submit、GET /api/ielts/rubrics
@@ -30,6 +34,8 @@
   const DEFAULT_FILLERS = ['um', 'uh', 'er', 'like', 'you know', 'I mean', 'actually', 'basically'];
   const MAX_FILLERS = 30;
   const NO_RESULT_MSG = '没有识别到内容：如果确实开口说了，可能是语音识别服务没有响应（Chrome 需要联网），只有录音、不计流利度。';
+  const NO_RESULT_LOCAL_MSG = '没有识别到内容：如果确实开口说了，可能是本机离线识别没听清（短句精度，长段连续口语容易漏识别），只有录音、不计流利度。';
+  const LOCAL_TAG = '离线识别（短句精度），仅供参考';
   // 连接词与复杂句标记；不含 and、so、but、then 这类最基础的连接（FC 自查清单要的是「不只是 and、so」）
   const CONNECTIVES = [
     'because', 'although', 'though', 'even though', 'whereas', 'while', 'which', 'who', 'whose', 'whom',
@@ -132,6 +138,8 @@
     quickEnds: 0, // 连续「刚启动就结束」的次数，超过上限就不再自动重启，防止重启风暴
     blocked: null, // { code, msg, sticky }：识别失败后的降级原因；sticky 表示本页不再尝试，否则只到本轮结束
     warned: false, // 本轮已经弹过降级提示
+    local: false, // 当前实例是否本机识别（processLocally）
+    localFailed: false, // 本机识别出过「语言包不可用」的错：本页不再用本机，直到重新下载成功
   };
   let root = null;
   let ctx = null;
@@ -178,27 +186,75 @@
     if (rec.denied) return '<div class="ies-rec-note off">⚠️ 麦克风不可用（权限被拒绝或没有设备），本次只计时；在地址栏重新允许麦克风后刷新即可录音。</div>';
     return '<div class="ies-rec-note">🎙 作答时自动录音，录音只保存在本页内存里用于回听，不上传、不落盘，离开口语页就释放。</div>';
   }
+  // 转写开关与说明；按「本机识别不上传 / 云端识别会上传到 Google」如实说明。lock 时（准备 / 作答中）开关和下载按钮禁用、不重绘
   function asrNoteHtml(lock) {
     const a = asrAvailability();
-    if (a.code === 'unsupported') return `<div class="ies-rec-note off">⚠️ ${esc(a.msg)}</div>`;
+    const lockAttr = ` data-lock="${lock ? 1 : 0}"`;
+    if (a.code === 'unsupported') return `<div class="ies-rec-note off ies-asr-note"${lockAttr}>⚠️ ${esc(a.msg)}</div>`;
     const sw = `<label class="ies-asr-sw"><input type="checkbox" class="ies-asr-toggle"${asrEnabled() ? ' checked' : ''}${lock ? ' disabled' : ''}>实时转写</label>`;
-    if (a.ok) {
-      return `<div class="ies-rec-note">📝 ${sw}：作答时用浏览器语音识别（${esc(ASR_LANG)}）实时显示文字，结束后统计流利度。Chrome 的识别需要联网，语音会由浏览器发送到在线识别服务。</div>`;
+    const install = installBtnHtml(lock);
+    const lang = esc(ASR_LANG);
+    let cls = 'ies-rec-note ies-asr-note';
+    let text;
+    if (a.ok && a.local) {
+      text = `📝 ${sw}：作答时用<b>本机离线识别</b>（${lang}）实时显示文字，结束后统计流利度。识别在本机完成，语音不上传；` +
+        '离线识别是短句精度，长段口语可能识别不全，转写和指标仅供参考。';
+    } else if (a.ok) {
+      text = `📝 ${sw}：作答时用浏览器语音识别（${lang}）实时显示文字，结束后统计流利度。当前走<b>云端识别</b>：语音会由 Chrome 发送到 Google 语音识别服务（需联网）。` +
+        (install ? '下载离线识别包后改为本机识别，语音不上传。' : '');
+    } else if (a.code === 'off') {
+      text = `📝 ${sw}：已关闭，作答只录音、不统计流利度。` +
+        (a.local
+          ? '开启后在本机识别，语音不上传。'
+          : '开启后语音会由 Chrome 发送到 Google 语音识别服务（云端识别，需联网）' + (install ? '；下载离线识别包后改为本机识别，语音不上传。' : '。'));
+    } else {
+      cls += ' off';
+      text = `⚠️ ${sw}：${esc(a.msg)}`;
     }
-    if (a.code === 'off') return `<div class="ies-rec-note">📝 ${sw}：已关闭，作答只录音、不统计流利度。</div>`;
-    return `<div class="ies-rec-note off">⚠️ ${sw}：${esc(a.msg)}</div>`;
+    return `<div class="${cls}"${lockAttr}>${text}${install}</div>`;
+  }
+  // 「下载离线识别包」按钮：本机状态为 downloadable 且在线时显示（本站点调 install() 之前，已装过的浏览器也可能报 downloadable，
+  // 点了会很快完成）；本机识别报过不可用时允许重新下载
+  function installBtnHtml(lock) {
+    const L = localAsr();
+    if (!L) return '';
+    const s = L.status(ASR_LANG);
+    if (s === 'downloading') return ' <button type="button" class="btn small ies-asr-install" disabled>⏳ 正在下载离线识别包…</button>';
+    if (!isOnline() || !(s === 'downloadable' || (asr.localFailed && s === 'available'))) return '';
+    return ` <button type="button" class="btn small ies-asr-install"${lock ? ' disabled' : ''}>⬇ 下载离线识别包（约 60MB，一次性）</button>`;
   }
   function bindAsrToggle(el) {
-    const box = el.querySelector('.ies-asr-toggle');
-    if (!box) return;
-    box.onchange = () => {
-      writePref('speaking-asr', box.checked);
-      const note = box.closest('.ies-rec-note');
-      if (!note) return;
-      note.insertAdjacentHTML('afterend', asrNoteHtml(false));
-      note.remove();
-      bindAsrToggle(el);
-    };
+    const note = el && el.querySelector('.ies-asr-note');
+    if (!note) return;
+    const box = note.querySelector('.ies-asr-toggle');
+    if (box) {
+      box.onchange = () => {
+        writePref('speaking-asr', box.checked);
+        repaintAsrNote(true);
+      };
+    }
+    const btn = note.querySelector('.ies-asr-install');
+    if (btn && !btn.disabled && localAsr()) {
+      // install() 必须在点击回调里同步发起：需要下载时没有用户手势会被浏览器拒绝
+      btn.onclick = () => {
+        localAsr().handleInstallClick(btn, {
+          lang: ASR_LANG,
+          onDone: () => {
+            asr.localFailed = false;
+            if (asr.blocked && asr.blocked.code === 'local-unavailable') asr.blocked = null;
+            repaintAsrNote();
+          },
+        });
+      };
+    }
+  }
+  // 重绘转写说明（本机状态、网络变化、切开关后）；准备 / 作答中（lock）不动，force 用于用户自己切开关
+  function repaintAsrNote(force) {
+    const note = root && root.isConnected && root.querySelector('.ies-asr-note');
+    if (!note || (note.dataset.lock === '1' && !force)) return;
+    note.insertAdjacentHTML('afterend', asrNoteHtml(note.dataset.lock === '1'));
+    note.remove();
+    bindAsrToggle(root);
   }
   // 申请麦克风；权限弹窗期间的多次调用共用同一次 getUserMedia，避免拿到多个 stream（只有最后一个会被释放）
   function ensureMic() {
@@ -311,18 +367,46 @@
     return window.SpeechRecognition || window.webkitSpeechRecognition || null;
   }
   function asrEnabled() {
-    // 默认关闭：开启后 Chrome 会把作答语音发到 Google 语音识别服务，需用户主动打开（设计 D4：录音不上传）
+    // 默认关闭，需用户主动打开（设计 D4：录音不上传）：没有本机离线识别包时，开启后 Chrome 会把作答语音发到 Google 语音识别服务
     return readPref('speaking-asr', false) === true;
   }
-  // 现在能不能开转写；不能时给出降级原因（只录音）
+  function isOnline() {
+    return typeof NCE.isOnline === 'function' ? NCE.isOnline() : navigator.onLine;
+  }
+  // 本机离线识别（public/js/local-asr.js）；浏览器不支持时为 null，保持原有的云端识别行为
+  function localAsr() {
+    const L = NCE.localAsr;
+    return L && L.supported ? L : null;
+  }
+  // 这一轮能不能用本机识别：语言包已就绪，且本页没出过「本机包不可用」的错
+  function localUsable() {
+    const L = localAsr();
+    return !!(L && L.isReady(ASR_LANG) && !asr.localFailed);
+  }
+  function offlineMsg() {
+    const L = localAsr();
+    const s = L ? L.status(ASR_LANG) : 'unsupported';
+    if (asr.localFailed) return '当前离线：本机离线识别包不可用（可能还没装好或被浏览器移除），云端识别又需要联网，作答只录音、不转写；联网后可重新下载离线识别包。';
+    if (s === 'downloading') return '当前离线：离线识别包还没下载完，作答只录音、不转写。';
+    if (s === 'downloadable' || s === 'unknown') {
+      return '当前离线：还没有下载离线识别包，Chrome 的云端语音识别需要联网，作答只录音、不转写。联网后点「下载离线识别包」（约 60MB，一次性），以后断网也能转写。';
+    }
+    return '当前离线：Chrome 的语音识别需要联网，作答只录音、不转写。';
+  }
+  // 现在能不能开转写；不能时给出降级原因（只录音）。local 表示这一轮会用本机识别
   function asrAvailability() {
-    if (!recCtor()) return { ok: false, code: 'unsupported', msg: '当前浏览器不支持语音识别（Web Speech API），作答只录音、不转写；Chrome 或 Edge 可用。' };
-    if (!asrEnabled()) return { ok: false, code: 'off', msg: '实时转写默认关闭，作答只录音。勾选「实时转写」可开启：开启后 Chrome 会把作答语音发送到 Google 语音识别服务（需联网），录音文件本身仍只留在本页内存。' };
-    if (asr.blocked) return { ok: false, code: asr.blocked.code, msg: asr.blocked.msg };
-    const needNet = typeof NCE.speechRecNeedsNetwork === 'function' ? NCE.speechRecNeedsNetwork() : true;
-    const online = typeof NCE.isOnline === 'function' ? NCE.isOnline() : navigator.onLine;
-    if (needNet && !online) return { ok: false, code: 'offline', msg: '当前离线：Chrome 的语音识别需要联网，作答只录音、不转写。' };
-    return { ok: true, code: 'ok', msg: '' };
+    if (!recCtor()) return { ok: false, code: 'unsupported', local: false, msg: '当前浏览器不支持语音识别（Web Speech API），作答只录音、不转写；Chrome 或 Edge 可用。' };
+    const local = localUsable();
+    if (!asrEnabled()) {
+      const how = local
+        ? '本机已装离线识别包，识别在本机完成、语音不上传'
+        : '开启后 Chrome 会把作答语音发送到 Google 语音识别服务（云端识别，需联网）' + (localAsr() ? '；下载离线识别包后可改为本机识别、语音不上传' : '');
+      return { ok: false, code: 'off', local, msg: `实时转写默认关闭，作答只录音。勾选「实时转写」可开启：${how}。录音文件本身仍只留在本页内存。` };
+    }
+    if (asr.blocked) return { ok: false, code: asr.blocked.code, local, msg: asr.blocked.msg };
+    // 本机识别不需要联网（与 NCE.speechRecNeedsNetwork 一致，另外考虑本页本机识别出过错的情况）；否则走云端，离线就只录音
+    if (!local && !isOnline()) return { ok: false, code: 'offline', local, msg: offlineMsg() };
+    return { ok: true, code: 'ok', local, msg: '' };
   }
   function asrErrorMsg(code) {
     if (code === 'not-allowed' || code === 'service-not-allowed') {
@@ -331,13 +415,22 @@
     if (code === 'network') return '语音识别连不上在线服务（Chrome 的识别需要联网），本轮只录音不转写。';
     if (code === 'audio-capture') return '语音识别拿不到麦克风（没有设备或被占用），本轮只录音不转写。';
     if (code === 'language-not-supported') return `浏览器的语音识别不支持 ${ASR_LANG}，只录音不转写。`;
+    if (code === 'local-unavailable') return '本机离线识别包不可用（可能还没装好或被浏览器移除），当前又离线，本轮只录音不转写；联网后可重新下载离线识别包。';
     if (code === 'restart-loop') return '语音识别反复中断，本轮后面只录音不转写。';
     if (code === 'init-failed' || code === 'start-failed') return '语音识别启动失败，本轮只录音不转写。';
     return `语音识别出错（${code}），本轮只录音不转写。`;
   }
   // 每题一份：committed 为已结束的识别会话文字，sessFinal / sessInterim 为当前会话的定稿和未定稿部分
+  // local / cloud：本题的转写用过本机离线识别 / 云端识别（本机为短句精度，转写与指标标「仅供参考」）
   function newAsrState() {
-    return { started: false, gotResult: false, fatal: '', error: '', committed: '', sessFinal: '', sessInterim: '', lastAt: 0, longPauses: 0 };
+    return { started: false, gotResult: false, fatal: '', error: '', committed: '', sessFinal: '', sessInterim: '', lastAt: 0, longPauses: 0, local: false, cloud: false };
+  }
+  function localTagHtml(a) {
+    if (!a || !a.local) return '';
+    const text = a.cloud
+      ? `部分转写来自${LOCAL_TAG}；本机识别中途不可用，后面改用了云端识别`
+      : `${LOCAL_TAG}（本机识别，语音未上传）`;
+    return `<div class="ies-mline">🔒 ${esc(text)}</div>`;
   }
   function squash(s) {
     return String(s || '').replace(/\s+/g, ' ').trim();
@@ -403,6 +496,7 @@
       return;
     }
     let r;
+    let local = false;
     try {
       const Ctor = recCtor();
       r = new Ctor();
@@ -410,12 +504,33 @@
       r.continuous = true;
       r.interimResults = true;
       r.maxAlternatives = 1;
+      // 本机包可用时在线也优先本机识别：语音不出本机，与「录音不上传」的设计一致
+      if (avail.local) {
+        local = localAsr().applyTo(r, ASR_LANG);
+        if (local) {
+          try {
+            r.quality = localAsr().QUALITY || 'command'; // 本机只有 command 精度可用（默认值也是它，显式设上防默认值变化）
+          } catch (e) {
+            console.warn('[ielts-speaking] 设置识别精度失败，按浏览器默认', e);
+          }
+        }
+      }
     } catch (e) {
       console.warn('[ielts-speaking] 语音识别初始化失败', e);
       asrBlock(step, 'init-failed', false);
       paintTranscript(step);
       return;
     }
+    if (avail.local && !local && !isOnline()) {
+      // 设不上 processLocally，离线又走不了云端：本页不再尝试本机识别，本题只录音
+      asr.localFailed = true;
+      step.asr.error = offlineMsg();
+      paintTranscript(step);
+      return;
+    }
+    asr.local = local;
+    if (local) step.asr.local = true;
+    else step.asr.cloud = true;
     // 事件只在创建实例时绑定一次；Chrome 中途自己结束时复用同一实例重启，不重复绑定
     r.onresult = (ev) => onAsrResult(r, step, ev);
     r.onerror = (ev) => onAsrError(r, step, ev);
@@ -469,9 +584,27 @@
     const code = (ev && ev.error) || 'unknown';
     // aborted：浏览器自己中止；no-speech：一段时间没听到声音。两者都等 onend 自动重启
     if (code === 'aborted' || code === 'no-speech') return;
-    console.warn('[ielts-speaking] 语音识别出错', code, ev && ev.message);
+    console.warn('[ielts-speaking] 语音识别出错', code, asr.local ? '(本机识别)' : '', ev && ev.message);
+    // 本机识别报「语言包不可用」（实测 language-not-supported，MDN 写 service-not-allowed）：之后不会再有 end 事件，
+    // 这里自己收尾；本页不再用本机，在线就退回云端继续本题，离线只录音
+    const L = localAsr();
+    if (asr.local && L && L.isLocalUnavailableError(code)) {
+      asr.localFailed = true;
+      asrStop();
+      if (!step.asr.gotResult) step.asr.local = false; // 本机一个字都没识别出来：本题的转写跟本机识别无关
+      L.refresh(ASR_LANG); // 状态回到真实值，转写说明随 onChange 重绘
+      if (isOnline() && asrStillTalking(step)) {
+        NCE.toast('本机离线识别不可用，本题改用云端识别：语音会发送到 Google 语音识别服务', 'warn');
+        asrStart(step);
+        return;
+      }
+      asrBlock(step, 'local-unavailable', false);
+      paintTranscript(step);
+      return;
+    }
     const sticky = code === 'not-allowed' || code === 'service-not-allowed' || code === 'language-not-supported';
     asrBlock(step, code, sticky);
+    asrStop(); // 按 error 收尾，不依赖 onend（本机识别出错后可能没有 end 事件）
     paintTranscript(step);
   }
   function onAsrEnd(r, step) {
@@ -508,7 +641,12 @@
     const a = step.asr || newAsrState();
     let status;
     if (a.error) status = `<span class="st off">⚠️ ${esc(a.error)}</span>`;
-    else if (asr.rec && asr.step === step) status = `<span class="st">📝 实时转写中（${esc(ASR_LANG)}）${a.gotResult ? '' : '，开口说就会出现文字'}</span>`;
+    else if (asr.rec && asr.step === step) {
+      const hint = a.gotResult ? '' : '，开口说就会出现文字';
+      status = asr.local
+        ? `<span class="st">📝 本机识别中（${esc(ASR_LANG)}）· ${esc(LOCAL_TAG)}${hint}</span>`
+        : `<span class="st">📝 实时转写中（${esc(ASR_LANG)}，云端识别）${hint}</span>`;
+    }
     else status = '<span class="st">📝 正在启动语音识别…</span>';
     const fixed = squash(`${a.committed} ${a.sessFinal}`);
     return status + esc(fixed) + (a.sessInterim ? ` <span class="im">${esc(a.sessInterim)}</span>` : '');
@@ -658,13 +796,14 @@
     if (!hasAsr(step)) {
       const a = step.asr;
       if (a && a.error) return `<div class="ies-mline">未转写：${esc(a.error)}</div>`;
-      if (a && a.started) return `<div class="ies-mline">📝 ${esc(NO_RESULT_MSG)}</div>`;
+      if (a && a.started) return `<div class="ies-mline">📝 ${esc(a.local ? NO_RESULT_LOCAL_MSG : NO_RESULT_MSG)}</div>`;
       return '';
     }
     const m = stepFluency(step, compilePhrases(fillerList()));
     const text = stepText(step);
     const body =
       `<div class="ies-tx">${text ? esc(text) : '<span class="im">（没有识别到内容）</span>'}</div>` +
+      localTagHtml(step.asr) +
       metricLineHtml(m) +
       (step.asr.fatal ? `<div class="ies-mline">⚠️ ${esc(step.asr.error)}（转写只到出错前）</div>` : '');
     return collapsed ? `<details><summary>📝 转写 · ${m.words} 词</summary>${body}</details>` : body;
@@ -700,7 +839,7 @@
     const steps = st.session ? st.session.steps : [];
     const failed = steps.find((x) => x.asr && x.asr.error);
     if (failed) return failed.asr.error;
-    if (steps.some((x) => x.asr && x.asr.started)) return NO_RESULT_MSG;
+    if (steps.some((x) => x.asr && x.asr.started)) return steps.some((x) => x.asr && x.asr.local) ? NO_RESULT_LOCAL_MSG : NO_RESULT_MSG;
     const a = asrAvailability();
     return a.ok ? '没有作答或语音识别没有启动' : a.msg;
   }
@@ -742,7 +881,13 @@
       `<b>连接与复杂句</b>：共 ${esc(String(agg.connectives))} 次、${esc(String(kinds))} 种${cTop ? '：' + esc(cTop) : ''}` +
       (need != null ? `，${kinds >= need ? '已达到' : '还没达到'}清单里的「${esc(String(need))} 种以上」` : '') + '。' + refHtml(refs.connective);
     const fillers = fillerList();
+    const localSteps = answeredWithAsr().filter((x) => x.asr.local).length;
+    const localNote = localSteps
+      ? `<div class="ie-warn" style="margin-bottom:10px">🔒 ${esc(LOCAL_TAG)}：有 ${localSteps} / ${agg.steps} 题用本机离线识别，` +
+        '本机只有短句精度，长段连续口语（如 Part 2 两分钟）可能识别不全，下面的转写和指标偏差会更大。</div>'
+      : '';
     return head +
+      localNote +
       `<div class="ies-mgrid">${grid}</div>` +
       `<div class="ies-fc"><div class="ies-fc-row">${pauseRow}</div><div class="ies-fc-row">${fillerRow}</div><div class="ies-fc-row">${connRow}</div></div>` +
       (st.fc ? '' : '<div class="ie-muted" style="margin-top:8px">评分说明没有加载到，暂时没有 FC 清单对照。</div>') +
@@ -813,6 +958,7 @@
       recNoteHtml(false) +
       '<div class="ies-list"><div class="ie-loading">正在加载口语题目…</div></div>';
     bindAsrToggle(root);
+    if (localAsr()) localAsr().refresh(ASR_LANG); // 别的标签页里装好了也能及时反映；状态变化时 onChange 重绘说明
     root.querySelectorAll('.ies-parts .chip').forEach((c) => {
       c.onclick = () => {
         if (c.dataset.p === st.listPart) return;
@@ -1302,6 +1448,11 @@
     root.querySelector('.ies-again').onclick = renderList;
     root.querySelector('.ies-redo-all').onclick = () => openItem(id);
   }
+
+  // 本机识别状态或网络变化时重绘转写说明（下载按钮、本机 / 云端文案）；准备 / 作答中不动
+  if (localAsr()) localAsr().onChange((lang) => { if (lang === ASR_LANG && alive()) repaintAsrNote(); });
+  window.addEventListener('online', () => { if (alive()) repaintAsrNote(); });
+  window.addEventListener('offline', () => { if (alive()) repaintAsrNote(); });
 
   // 离线暂存的自评补传后：结果页把「未同步」改成「已同步」（或拒收），列表页刷新未同步条数
   if (NCE.outbox && typeof NCE.outbox.onSynced === 'function') {

@@ -1142,7 +1142,7 @@ window.NCE = {
   captureDictReturn,
   normWordKey,
   toast,
-  speechRecNeedsNetwork: function () { return true; },
+  speechRecNeedsNetwork: function (lang) { var L = window.NCE && window.NCE.localAsr; return !(L && L.isReady(lang)); }, // 本机离线识别包可用时不需联网（js/local-asr.js）
   isOnline: function () { return navigator.onLine; },
   bindPassageLookup,
   bindPassageWords,
