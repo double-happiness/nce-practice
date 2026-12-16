@@ -732,6 +732,43 @@
     }
     if (!alive() || st.stage !== 'list') return;
     paintList(data && Array.isArray(data.items) ? data : { items: [] });
+    schedulePrefetch(listData.items);
+  }
+
+  // ---------- 离线预取：在线时把各题详情过一遍，Service Worker 按 network-first 写进缓存 ----------
+  // 这样服务连不上、只靠 PWA 缓存时，没打开过的题也能做。每次打开页面最多跑一次；
+  // 没有 SW 接管时（缓存不了）、离线时都不跑；已在缓存里的跳过；一个请求失败就停（多半是网络断了）
+  let prefetchStarted = false;
+  function schedulePrefetch(items) {
+    if (prefetchStarted || navigator.onLine === false) return;
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+    const urls = (items || []).filter((it) => it && typeof it.id === 'string').map((it) => '/api/ielts/listening/' + encodeURIComponent(it.id));
+    if (!urls.length) return;
+    prefetchStarted = true;
+    const idle = (fn) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 300));
+    let i = 0;
+    let fetched = 0;
+    const step = async () => {
+      if (i >= urls.length || navigator.onLine === false) {
+        if (fetched) console.info(`[ielts-listening] 已预取 ${fetched} 道听力题供离线使用`);
+        return;
+      }
+      const url = urls[i++];
+      try {
+        const cached = window.caches ? await window.caches.match(url) : null;
+        if (!cached) {
+          const r = await fetch(url);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          await r.arrayBuffer(); // 读完响应体，SW 那边的缓存写入不受页面影响
+          fetched++;
+        }
+      } catch (e) {
+        console.warn('[ielts-listening] 离线预取中止', url, e);
+        return;
+      }
+      idle(step);
+    };
+    idle(step);
   }
 
   function itemHtml(it) {
@@ -1507,14 +1544,18 @@
       if (!r || !Array.isArray(r.results)) throw new Error('服务端返回格式不对');
     } catch (e) {
       if (!alive() || st.stage !== 'run' || !st.section || st.section.id !== sectionId) return;
+      // status 0：请求根本没到服务端（服务没在运行，或页面是只靠离线缓存打开的）。判分要在服务端做，前端没有答案，不能离线判分
+      const unreachable = e && e.status === 0;
       st.phase = 'submit-failed';
-      st.submitError = e.message;
+      st.submitError = unreachable ? '本机服务连不上，答案已保留，恢复后点「重新交卷」' : e.message;
       st.submitArmed = true;
       paintStatus();
       const m = root.querySelector('.iel-msg');
       if (m) {
         m.className = 'ie-msg iel-msg bad';
-        m.textContent = `交卷失败：${e.message}。答案还在页面上，可以点「重新交卷」。`;
+        m.textContent = unreachable
+          ? '交卷失败：本机服务连不上（服务没在运行，或当前页面只靠离线缓存打开）。答案已保留在页面上，服务恢复后点「重新交卷」即可判分。'
+          : `交卷失败：${e.message}。答案还在页面上，可以点「重新交卷」。`;
       }
       return;
     }
