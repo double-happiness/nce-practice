@@ -802,10 +802,93 @@
     }
   }
 
+  // ---- 按角色分声音 ----
+  // 候选声音来自 NCE.englishVoices（app.js 的选声规则：排除趣味声音、本地优先、离线 / App 不用云端，默认声音排第一）。
+  // 角色顺序：对方（第一个出场的非学习者角色）→ 学习者 → 其余角色按出场顺序；第 k 个角色用第 k 个声音，
+  // 对方用默认声音，与练习里听到的一致。声音不够时循环共用，共用的角色把音高错开一点以便区分。
+  var ROLE_PITCHES = [1, 1.2, 0.85];
+
+  // 同一人声的增强版 / 不同语言包（如 "Daniel" 与 "Daniel (Enhanced)"）听起来几乎一样，只留排序靠前的一个
+  function voiceBaseName(v) {
+    return String(v.name || '')
+      .replace(/\s*\(.*$/, '')
+      .replace(/\b(enhanced|premium|compact)\b/gi, '')
+      .trim()
+      .toLowerCase();
+  }
+
+  function distinctVoices() {
+    var list = NCE.englishVoices ? NCE.englishVoices() : [];
+    var seen = {};
+    return list.filter(function (v) {
+      var k = voiceBaseName(v) || v.voiceURI || v.name;
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    });
+  }
+
+  function listenRoleOrder(turns) {
+    var others = [];
+    var learner = null;
+    turns.forEach(function (t) {
+      if (t.practice) {
+        if (learner == null) learner = t.role;
+      } else if (others.indexOf(t.role) < 0) {
+        others.push(t.role);
+      }
+    });
+    var order = others.slice(0, 1);
+    if (learner != null) order.push(learner);
+    return order.concat(others.slice(1));
+  }
+
+  // 声音列表变了（异步加载完成、断网 / 联网）才重新分配；返回值表示是否有变化
+  function assignRoleVoices(L) {
+    var voices = distinctVoices();
+    var key = voices.map(function (v) { return v.voiceURI || v.name; }).join('|');
+    if (L.voiceKey === key) return false;
+    L.voiceKey = key;
+    L.roleVoice = {};
+    if (!voices.length) return true; // 列表未加载：makeUtterance 用默认声音
+    listenRoleOrder(L.script.turns).forEach(function (role, k) {
+      L.roleVoice[role] = {
+        voice: voices[k % voices.length],
+        pitch: ROLE_PITCHES[Math.floor(k / voices.length) % ROLE_PITCHES.length],
+      };
+    });
+    return true;
+  }
+
+  function renderListenVoices(L) {
+    var box = L.el && L.el.querySelector('#dlg-listen-voices');
+    if (!box) return;
+    var roles = L.script ? listenRoleOrder(L.script.turns) : [];
+    var parts = roles
+      .filter(function (r) { return L.roleVoice && L.roleVoice[r]; })
+      .map(function (r) {
+        var rv = L.roleVoice[r];
+        var pitch = rv.pitch !== 1 ? (rv.pitch > 1 ? '（音高调高）' : '（音高调低）') : '';
+        return NCE.escapeHtml(r) + ' → ' + NCE.escapeHtml(rv.voice.name) + pitch;
+      });
+    box.innerHTML = parts.length ? '🗣 角色声音：' + parts.join('；') : '';
+  }
+
   function listenUtterance(L, turn, text) {
-    if (NCE.makeUtterance) return NCE.makeUtterance(text); // 顶栏语速 + 默认声音
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB';
+    var u;
+    if (NCE.makeUtterance) {
+      u = NCE.makeUtterance(text); // 顶栏语速 + 默认声音
+    } else {
+      u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+    }
+    if (assignRoleVoices(L)) renderListenVoices(L);
+    var rv = L.roleVoice && L.roleVoice[turn.role];
+    if (rv) {
+      u.voice = rv.voice;
+      u.lang = rv.voice.lang || u.lang;
+      u.pitch = rv.pitch;
+    }
     return u;
   }
 
@@ -1030,6 +1113,8 @@
       .join('');
     L.rows = Array.prototype.slice.call(body.querySelectorAll('.dlg-listen-row'));
     L.scrolledIdx = -1;
+    assignRoleVoices(L);
+    renderListenVoices(L);
   }
 
   // 当前句不在可见区时滚到列表中部（只滚列表容器，不带动整页）
@@ -1121,6 +1206,8 @@
       rows: [],
       scrolledIdx: -1,
       prevFocus: prevFocus,
+      voiceKey: null, // 上次分配声音时的声音列表，见 assignRoleVoices
+      roleVoice: null, // 角色 → { voice, pitch }
     };
     listen = L;
     listenHalt(L); // 停掉正在读的其他内容（练习自动朗读、🔊、真人发音）

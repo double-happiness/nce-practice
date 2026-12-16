@@ -1413,6 +1413,26 @@ window.NCE = {
   ttsOfflineNoLocalVoice,
   toastSpeakFail,
   stopAllSpeakAudio,
+  // 「朗读整段」按角色分声音：与 pickVoice 同一套规则（排除趣味声音、本地声音优先、离线 / App 里不用云端声音）的英文声音，
+  // 默认声音排第一，其余按 公认高质量 → en-GB → en-US → 其他英文 排序，旧版声音排最后；声音列表未加载时返回 []
+  englishVoices: function () {
+    if (!window.speechSynthesis) return [];
+    const all = speechSynthesis.getVoices();
+    if (!all.length) return [];
+    const localOnly = ttsLocalVoiceOnly();
+    const pool = preferOfflineCapable(voicePool(all)).filter(
+      (v) => /^en/i.test(v.lang) && !(localOnly && v.localService === false),
+    );
+    const langRank = (v) => (/en[-_]GB/i.test(v.lang) ? 0 : /en[-_]US/i.test(v.lang) ? 1 : 2);
+    const rank = (v) =>
+      (LEGACY_VOICE.test(v.name) ? 100 : 0) + (QUALITY_VOICE_NAME.test(v.name) ? 0 : 10) + langRank(v);
+    const sorted = pool.slice().sort((a, b) => rank(a) - rank(b)); // sort 稳定：同档保持系统顺序
+    // 默认声音挪到第一位；按 voiceURI / name 比较（getVoices 每次返回的对象不保证是同一个）
+    const first = ensureVoice();
+    const same = (v) => !!first && (v.voiceURI || v.name) === (first.voiceURI || first.name);
+    const head = sorted.filter(same);
+    return head.length ? head.slice(0, 1).concat(sorted.filter((v) => !same(v))) : sorted;
+  },
 };
 
 function showLearn() {
