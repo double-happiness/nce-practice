@@ -528,11 +528,20 @@ function trySpeakHuman(text, onFail) {
   return true;
 }
 
+// 播放当前课匹配到的原声片段。返回 false 表示没匹配到片段（调用方自行兜底）。
+// onFail(reason) 在匹配到了但 MP3 播不了时调用，reason 见 OFFICIAL_FAIL_SHORT 的键。
 function trySpeakOfficial(text, onFail) {
   const seg = lookupOfficialSegment(text);
   if (!seg) return false;
+  playOfficialSegment(seg, onFail, false);
+  return true;
+}
+
+const OFFICIAL_SEGMENT_LOAD_TIMEOUT_MS = 8000;
+
+function playOfficialSegment(seg, onFail, isRetry) {
   stopAllSpeakAudio();
-  const a = new Audio(seg.audio);
+  const a = new Audio(officialAudioSrc(seg.audio));
   officialSegmentAudio = a;
   const endAt = seg.end > seg.start ? seg.end : seg.start + 5;
   const maxMs = Math.max(400, (endAt - seg.start) * 1000 + 250);
@@ -545,13 +554,29 @@ function trySpeakOfficial(text, onFail) {
     a.onended = null;
     a.ontimeupdate = null;
     a.onerror = null;
+    a.onplaying = null;
+  }
+
+  // 别的朗读已经开始（用户又点了别的 🔊）时不再兜底，免得两段声音叠在一起
+  function othersSpeaking() {
+    return !!(officialSegmentAudio || humanAudio || (window.speechSynthesis && speechSynthesis.speaking));
   }
 
   function finish(failed) {
     if (done) return;
     done = true;
+    const superseded = officialSegmentAudio !== a; // 已被 stopAllSpeakAudio 停掉
     cleanup();
-    if (failed && onFail) onFail();
+    if (!failed || superseded) return;
+    diagnoseOfficialAudio(seg.audio).then(function (reason) {
+      if (othersSpeaking()) return;
+      if (reason === 'retry' && !isRetry) {
+        bustOfficialAudioUrl();
+        playOfficialSegment(seg, onFail, true);
+        return;
+      }
+      if (onFail) onFail(reason);
+    });
   }
 
   a.currentTime = seg.start;
@@ -563,14 +588,26 @@ function trySpeakOfficial(text, onFail) {
   };
   a.onended = function () { finish(false); };
   a.onerror = function () { finish(true); };
+  // 片段时长从真正开始出声算起：首次播放要等 SW 把整个文件取完，按 play() 调用时刻计时会把短句截掉
+  a.onplaying = function () {
+    a.onplaying = null;
+    if (stopTimer) clearTimeout(stopTimer);
+    stopTimer = setTimeout(function () {
+      if (officialSegmentAudio === a) {
+        a.pause();
+        finish(false);
+      }
+    }, maxMs);
+  };
   stopTimer = setTimeout(function () {
     if (officialSegmentAudio === a) {
       a.pause();
-      finish(false);
+      finish(true); // 迟迟加载不出来：按失败处理，交给调用方兜底
     }
-  }, maxMs);
-  a.play().catch(function () { finish(true); });
-  return true;
+  }, OFFICIAL_SEGMENT_LOAD_TIMEOUT_MS);
+  a.play().catch(function (e) {
+    finish(!(e && e.name === 'AbortError')); // AbortError：被暂停打断，不算失败
+  });
 }
 
 async function loadPronuncIndex() {
@@ -607,8 +644,14 @@ function speak(text, opts) {
     return;
   }
   if (isLessonTextTab()) {
-    const onFail = function () {
-      toast('本句无法匹配原声片段，请确认教材原文与录音一致', 'warn');
+    const onFail = function (reason) {
+      if (!reason) {
+        toast('本句无法匹配原声片段，请确认教材原文与录音一致', 'warn');
+        return;
+      }
+      // 匹配到了片段但 MP3 播不了（多为离线未缓存 / 服务连不上）：退到 TTS 并说明原因，不再完全无声
+      toastOfficialFallback(reason, '，已改用 TTS 朗读');
+      speakWithTts(t);
     };
     if (trySpeakOfficial(t, onFail)) return;
     onFail();
@@ -671,17 +714,37 @@ function speakPassageFull(tab, lines, onEnd) {
       if (onEnd) onEnd();
       return;
     }
-    const a = new Audio(p.audio);
-    officialLessonAudio = a;
-    a.onended = function () { if (onEnd) onEnd(); };
-    a.onerror = function () { toastOfficialAudioFail(); if (onEnd) onEnd(); };
-    a.play().catch(function () {
-      toastOfficialAudioFail();
-      if (onEnd) onEnd();
-    });
+    playPassageFullOfficial(p, lines, onEnd, false);
     return;
   }
   speakLines(lines, onEnd);
+}
+
+// 教材原文页「朗读全文」播整课 MP3；播不了时提示原因并退到 TTS 逐句朗读（失败只处理一次）
+function playPassageFullOfficial(p, lines, onEnd, isRetry) {
+  const a = new Audio(officialAudioSrc(p.audio));
+  officialLessonAudio = a;
+  let failed = false;
+  function fail() {
+    if (failed) return;
+    failed = true;
+    diagnoseOfficialAudio(p.audio).then(function (reason) {
+      if (officialLessonAudio !== a) return; // 用户已停止，或开始了别的朗读
+      if (reason === 'retry' && !isRetry) {
+        bustOfficialAudioUrl();
+        playPassageFullOfficial(p, lines, onEnd, true);
+        return;
+      }
+      toastOfficialFallback(reason, '，已改用 TTS 朗读全文');
+      speakLines(lines, onEnd);
+    });
+  }
+  a.onended = function () { if (onEnd) onEnd(); };
+  a.onerror = fail;
+  a.play().catch(function (e) {
+    if (e && e.name === 'AbortError') return; // 被「停止」打断
+    fail();
+  });
 }
 
 // ---------- 轻提示（toast，替代阻塞式 alert）----------
@@ -2099,14 +2162,22 @@ async function diagnoseOfficialAudio(src) {
   }
 }
 
-// 同一原因 4 秒内只提示一次（play().catch 与 audio.onerror 常常同时触发）
-let lastOfficialFailToast = { reason: '', ts: 0 };
+// 同一提示 4 秒内只弹一次（play().catch 与 audio.onerror 常常同时触发，连点几句也不刷屏）
+let lastOfficialFailToast = { key: '', ts: 0 };
+function toastOfficialOnce(key, msg) {
+  const now = Date.now();
+  if (lastOfficialFailToast.key === key && now - lastOfficialFailToast.ts < 4000) return;
+  lastOfficialFailToast = { key, ts: now };
+  toast(msg, 'warn');
+}
 function toastOfficialAudioFail(reason) {
   const key = OFFICIAL_FAIL_TOAST[reason] ? reason : 'retry';
-  const now = Date.now();
-  if (lastOfficialFailToast.reason === key && now - lastOfficialFailToast.ts < 4000) return;
-  lastOfficialFailToast = { reason: key, ts: now };
-  toast(OFFICIAL_FAIL_TOAST[key], 'warn');
+  toastOfficialOnce(key, OFFICIAL_FAIL_TOAST[key]);
+}
+// 原声失败、已退到 TTS 时的提示，例如「无法连接本机服务，已改用 TTS 朗读」
+function toastOfficialFallback(reason, suffix) {
+  const key = OFFICIAL_FAIL_SHORT[reason] ? reason : 'retry';
+  toastOfficialOnce('tts:' + key, OFFICIAL_FAIL_SHORT[key] + suffix);
 }
 
 function renderOfficialPassage(p) {
