@@ -180,9 +180,10 @@ app.post('/api/progress/reset', (req, res) => {
 });
 
 // ---- 自动挂载功能路由（routes/*.js），每个功能一个独立文件 ----
+// 按文件名排序挂载：readdir 的返回顺序不受保证，排序后各平台（含 iOS App 运行时）挂载顺序一致
 const routesDir = path.join(__dirname, 'routes');
 if (fs.existsSync(routesDir)) {
-  for (const f of fs.readdirSync(routesDir)) {
+  for (const f of fs.readdirSync(routesDir).sort()) {
     if (!f.endsWith('.js')) continue;
     try {
       app.use('/api', require(path.join(routesDir, f)));
