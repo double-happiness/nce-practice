@@ -273,15 +273,26 @@ function normSpeakLine(s) {
     .trim();
 }
 
+// speak(text, { ctx }) 同步执行期间由 speakInLessonContext 临时设置的「本次朗读所属课」，调用结束即清空
+let speakCallContext = null;
+
+/** 教材课文详情是否真的显示在屏幕上：offsetParent 为 null 说明自身或外层 #lessonsPanel 被隐藏（已切到听写等标签） */
+function isLessonDetailVisible() {
+  const wrap = $('lessonDetailWrap');
+  return !!wrap && !wrap.classList.contains('hidden') && wrap.offsetParent !== null;
+}
+
 function speakContextLesson() {
-  if (state.currentOfficialPassage && state.currentOfficialPassage.book != null) {
-    return { book: state.currentOfficialPassage.book, lesson: state.currentOfficialPassage.lesson };
-  }
-  if (state.currentLesson) {
-    return { book: state.currentLesson.book, lesson: state.currentLesson.lesson };
-  }
-  if (state.speakContext) return state.speakContext;
-  return null;
+  // 1) 调用方显式指定（听写等）：不受教材页当前开着哪一课影响
+  if (speakCallContext) return speakCallContext;
+  const p = state.currentOfficialPassage;
+  let learnCtx = null;
+  if (p && p.book != null) learnCtx = { book: p.book, lesson: p.lesson };
+  else if (state.currentLesson) learnCtx = { book: state.currentLesson.book, lesson: state.currentLesson.lesson };
+  // 2) 教材详情可见：以教材页当前的课为准（原有行为）
+  if (learnCtx && isLessonDetailVisible()) return learnCtx;
+  // 3) 不在教材页：优先功能模块通过 NCE.setSpeakContext 设置的课，再退回教材页最近打开的课
+  return state.speakContext || learnCtx;
 }
 
 function segmentsFromPassage(p) {
@@ -392,15 +403,47 @@ function showLessonTextTab() {
   return !hasOfficial || !lessonTextMatchesOfficial();
 }
 
-/** 课文原声切片：教材原文页强制；其余仅在课文详情页的长句使用（单词/短短语走真人+TTS） */
+/**
+ * speak(text, { ctx: { book, lesson } }) 的实现：调用方（听写等）显式给出本课，
+ * 句子与该课 LRC 一致时走原声片段（不依赖教材页开着哪一课、教材详情是否可见），否则真人发音 → TTS。
+ * 不经过教材页子标签（原创精读 / 教材原文）的分支：那些是教材页自己的状态，切到别的标签后仍会残留。
+ */
+function speakInLessonContext(text, ctx) {
+  const t = enOnly(firstAnswer(text) || text);
+  if (!t) {
+    toast('没有可朗读的英文内容', 'warn');
+    return;
+  }
+  const fallbackTts = function () { speakWithTts(t); };
+  const book = Number(ctx && ctx.book);
+  const lesson = Number(ctx && ctx.lesson);
+  if (Number.isInteger(book) && book > 0 && Number.isInteger(lesson) && lesson > 0) {
+    // lookupOfficialSegment 在 trySpeakOfficial 开头同步取片段，取完即可清空，不影响之后的其他朗读
+    speakCallContext = { book, lesson };
+    let started = false;
+    try {
+      started = shouldUseOfficialAudio(t) && trySpeakOfficial(t, fallbackTts);
+    } finally {
+      speakCallContext = null;
+    }
+    if (started) return;
+  } else {
+    console.warn('[speak] ctx 无效，按无上下文朗读', ctx);
+  }
+  if (trySpeakHuman(t, fallbackTts)) return;
+  fallbackTts();
+}
+
+/** 课文原声切片：教材原文页强制；其余在课文详情页可见、或调用方显式传入本课（speak(text, { ctx })）时的长句使用（单词/短短语走真人+TTS） */
 function shouldUseOfficialAudio(text) {
   const t = enOnly(firstAnswer(text) || text);
   if (!t) return false;
-  const wrap = $('lessonDetailWrap');
-  if (!wrap || wrap.classList.contains('hidden')) return false;
+  const explicitCtx = !!speakCallContext;
+  // 原来只看 #lessonDetailWrap 自身的 hidden class，切到其他标签后外层面板隐藏了仍算可见
+  if (!explicitCtx && !isLessonDetailVisible()) return false;
   if (!speakContextLesson()) return false;
-  if (state.articleTab === 'mine') return false; // 原创精读走 TTS，不用课文原声
-  if (isLessonTextTab()) return true;
+  if (!explicitCtx && state.articleTab === 'mine') return false; // 原创精读走 TTS，不用课文原声
+  if (!explicitCtx && isLessonTextTab()) return true;
   const wc = t.split(/\s+/).filter(Boolean).length;
   if (wc <= 2 && t.length <= 28) return false;
   return true;
@@ -533,7 +576,9 @@ async function loadOfficialSegments() {
   }
 }
 
-function speak(text) {
+// opts.ctx = { book, lesson }：调用方显式指定本句所属的课（听写等），见 speakInLessonContext
+function speak(text, opts) {
+  if (opts && opts.ctx) return speakInLessonContext(text, opts.ctx);
   const t = enOnly(firstAnswer(text) || text);
   if (!t) {
     toast('没有可朗读的英文内容', 'warn');

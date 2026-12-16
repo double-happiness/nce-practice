@@ -331,7 +331,8 @@
 
   // ---------- 单次听写会话 ----------
   function runSession(stage, book, lesson, sentences) {
-    if (NCE.setSpeakContext) NCE.setSpeakContext({ book: Number(book), lesson: Number(lesson) });
+    var speakCtx = { book: Number(book), lesson: Number(lesson) };
+    if (NCE.setSpeakContext) NCE.setSpeakContext(speakCtx);
     var idx = 0;
     var pk = posKey(book, lesson);
     var savedPos = Number(loadPosMap()[pk]);
@@ -342,6 +343,20 @@
     }
     var rates = {}; // idx -> 该句最近一次正确率（跳过的句子不计入平均）
     render();
+
+    // 朗读时显式带上本课：句子与本课 LRC 一致就走原声片段，不受教材页当前开着哪一课影响
+    function say(text) {
+      NCE.speak(text, { ctx: speakCtx });
+    }
+    // 答案区的 🔊 同样带上本课（NCE.bindSpeakClicks 不带上下文，离开教材页后只能走 TTS）
+    function bindSay(root) {
+      root.querySelectorAll('[data-speak]').forEach(function (el) {
+        el.onclick = function (e) {
+          e.stopPropagation();
+          say(el.dataset.speak);
+        };
+      });
+    }
 
     // 前后翻句：随时可用，不必先提交本句
     function nav(delta) {
@@ -403,18 +418,18 @@
       stage.appendChild(card);
 
       // 自动播放当前句
-      NCE.speak(s.en);
+      say(s.en);
       input.focus();
 
       card.querySelector('#dct-play').onclick = function () {
-        NCE.speak(s.en);
+        say(s.en);
       };
       card.querySelector('#dct-replay').onclick = function () {
-        NCE.speak(s.en);
+        say(s.en);
       };
       card.querySelector('#dct-reveal').onclick = function () {
         result.innerHTML = answerHtml(s);
-        if (NCE.bindSpeakClicks) NCE.bindSpeakClicks(result);
+        bindSay(result);
       };
       card.querySelector('#dct-submit').onclick = function () {
         doSubmit(s, input.value, result);
@@ -460,7 +475,7 @@
         '</div>';
 
       resultBox.querySelector('#dct-replay2').onclick = function () {
-        NCE.speak(standard.en);
+        say(standard.en);
       };
       var nextBtn = resultBox.querySelector('#dct-next');
       if (nextBtn) {
@@ -474,7 +489,7 @@
           finish();
         };
       }
-      if (NCE.bindSpeakClicks) NCE.bindSpeakClicks(resultBox);
+      bindSay(resultBox);
     }
 
     function finish() {
