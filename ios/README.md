@@ -2,7 +2,7 @@
 
 iPhone 上的离线独立 App：Swift 写的壳（WKWebView + `app://` scheme handler）原样加载 `public/`，App 专用脚本（`ios/runtime/`）在页面里拦截 `/api`，用原样的 `lib/`、`routes/` 处理请求。设计见 [`docs/design/ios-standalone-app-20261216.md`](../docs/design/ios-standalone-app-20261216.md)。
 
-**当前进度：T0 工程骨架。** 壳能在模拟器上加载 `public/`，`/api/*` 一律返回 501 JSON；运行时脚本、存储、语音识别都是接口桩，由 T3–T8 接手。
+**当前进度：** T0–T7 和出包脚本（`scripts/ios-package.js`）已合入；T8（自测、App 信息页、模拟器自动化）进行中；真机验收（T9）待做。
 
 ## 前置条件
 
@@ -14,11 +14,25 @@ iPhone 上的离线独立 App：Swift 写的壳（WKWebView + `app://` scheme ha
 ## 常用命令
 
 ```bash
-npm run ios:stage       # 校验后生成 ios/build/app/：content.pack（约 11.6 MB，67 个模块、327 个内容文件）、pack-report.json、userscripts.json、runtime/；构建出的 App 约 591 MB
+npm run ios:stage       # 校验后生成 ios/build/app/：content.pack（约 11.6 MB，67 个模块、327 个内容文件）、pack-report.json、userscripts.json、runtime/；构建出的 .app 约 588 MB
 npm run ios:gen         # 由 ios/project.yml 生成 ios/NCE.xcodeproj（会覆盖已生成的工程）
 npm run ios:build:sim   # 模拟器构建（不签名）→ 启动模拟器 → 安装 → 启动 App
 npm run ios:test:sim    # 一键自测（T8）；T0 版只做到构建、安装、启动
+npm run ios:package     # 开发签名出包：预检 → stage → xcodegen → 归档 → 导出 IPA → 校验，IPA 在 ios/build/ipa/（约 574.7 MB）
+npm run ios:device      # 同上，出包后再装到数据线连着的 iPhone 并启动（即 --install）
 ```
+
+`ios:package` / `ios:device` 的选项（跟在 `--` 后面；完整说明见 `node scripts/ios-package.js --help`）：
+
+```bash
+npm run ios:device -- --team ABCDE12345              # 签名团队（也可用环境变量 NCE_TEAM_ID；默认从开发证书读出）
+npm run ios:device -- --device "<iPhone 名称或 UDID>"  # 连着多台设备时指定一台
+npm run ios:package -- --bundle-id io.github.xxx.nce  # 覆盖 Bundle ID（默认取 project.yml 的 NCE_BUNDLE_ID；换 ID 等于装成另一个 App，数据不互通）
+npm run ios:package -- --unsigned                     # 不签名，只出结构校验用的 IPA（不能装到手机）
+npm run ios:package -- --verify                       # 不构建，只校验已有 IPA（默认 ios/build/ipa/ 下最新的一个，--ipa <文件> 指定）
+```
+
+`--method ad-hoc|app-store-connect` 和 `--upload`（上传 TestFlight，未验证）需要付费账号，见 `--help`。
 
 `ios:build:sim` 的选项（跟在 `--` 后面）：
 
@@ -28,7 +42,7 @@ npm run ios:build:sim -- --headless --no-launch   # 不开 Simulator 窗口、�
 npm run ios:build:sim -- -- -smokeProbe           # 第二个 -- 之后的参数原样传给 App
 ```
 
-- 构建产物在 `ios/build/DerivedData/`，App 约 580 MB（`public/` 577 MB）。增量构建约 5 秒，`public/` 和 `app/` 每次都会重新拷贝，改了前端文件直接重新构建即可。
+- 构建产物在 `ios/build/DerivedData/`，.app 约 588 MB（`public/` 577 MB），出成 IPA 约 574.7 MB。增量构建约 5 秒，`public/` 和 `app/` 每次都会重新拷贝，改了前端文件直接重新构建即可。
 - 在 Xcode 里打开：`npm run ios:gen` 后打开 `ios/NCE.xcodeproj`，scheme 选 `NCE`。
 - 单元测试：`xcodebuild -project ios/NCE.xcodeproj -scheme NCE -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath ios/build/DerivedData CODE_SIGNING_ALLOWED=NO test`
 
