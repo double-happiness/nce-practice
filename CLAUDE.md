@@ -15,6 +15,7 @@ public/          前端；public/js/feat-*.js 通过 NCE.registerFeature 自注�
 data/            题库/课程/对话/句型转换等内容分片（questions/、lessons/、dialogues/、transforms/ 下 *.json 自动合并）
 scripts/         数据校验、导入、词库构建、测试脚本
 docs/            用户指南、原声说明；docs/changes/ 为按日期的变更记录
+ios/             iPhone 离线 App：Swift 壳（ios/project.yml 由 xcodegen 生成工程）、注入运行时 ios/runtime/*.js；构建说明见 ios/README.md，使用指南见 docs/ios-app-guide.md
 ```
 
 ## 常用命令
@@ -27,6 +28,15 @@ npm run validate            # 数据校验（启动时也会自动跑）
 npm run test:equiv          # 判分等价引擎测试
 npm run test:wordlookup     # 查词检索测试
 npm run build:offline       # 重建离线词库/对话包并审计
+npm run test:backup         # 备份导出导入集成测试（含 exams）
+npm run test:ios-pack       # iOS：pack 编解码与 stage 各项检查
+npm run test:app-vfs        # iOS：VFS、Node shim、CommonJS 加载器（与 Node 原生 require 对拍）
+npm run test:app-runtime    # iOS：本地 API 与 Express 对拍
+npm run test:speech-polyfill   # iOS：语音识别 polyfill 与现有调用方的兼容
+npm run ios:stage           # iOS：校验并生成 ios/build/app/（content.pack 等）
+npm run ios:gen             # iOS：由 ios/project.yml 生成 ios/NCE.xcodeproj（需 brew install xcodegen）
+npm run ios:build:sim       # iOS：模拟器构建、安装、启动
+npm run ios:test:sim        # iOS：模拟器一键自测
 ```
 
 ## 编码约定
