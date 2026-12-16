@@ -803,7 +803,11 @@ async function init() {
   await NCEStore.ready; // 学习状态（最近课/已学/已掌握等）加载完再渲染，避免读到空值
   await loadPronuncIndex(); // 真人发音索引（离线可读 public/audio/）
   await loadOfficialSegments(); // 原声课文句子时间轴（离线可读）
-  state.meta = await api('/api/meta').catch(() => ({
+  // 启动阶段的元数据都有兜底值：拿不到（发版后接口缓存已清、本机服务又没开）时不弹提示，
+  // 页面用兜底数据照常启动，各功能区有自己的行内说明
+  state.meta = await quietGetJson('/api/meta').catch((e) => {
+    console.warn('[init] /api/meta 暂不可用，使用兜底数据', e);
+    return {
     books: [
       { id: 1, title: '第一册' },
       { id: 2, title: '第二册' },
@@ -813,8 +817,12 @@ async function init() {
     units: {},
     grammarByBook: {},
     stats: { total: 0, byBook: {}, byType: {}, lessonsByBook: {} },
-  }));
-  state.transformMeta = await api('/api/transform/meta').catch(() => null);
+    };
+  });
+  state.transformMeta = await quietGetJson('/api/transform/meta').catch((e) => {
+    console.warn('[init] /api/transform/meta 暂不可用', e);
+    return null;
+  });
   renderBookChips();
   renderUnitChips();
   renderGrammarChips();
