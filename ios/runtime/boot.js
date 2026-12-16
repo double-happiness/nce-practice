@@ -430,9 +430,18 @@
       ready: ready,
       error: null,
       version: { app: null, pack: null, ios: null },
+      // 页面脚本（speech-polyfill、app-panel、selftest）用的桥：call 失败时 reject 带 code 的 Error（超时 E_TIMEOUT），
+      // on 返回取消订阅函数。document start 时就建好，早于 speech-polyfill.js
       bridge: bridge
         ? { call: appCall, post: bridge.post, on: bridge.on, _emit: bridge._emit }
-        : { call: function () { return Promise.reject(new Error('原生桥不可用')); }, post: function () { return false; }, on: function () { return function () {}; }, _emit: function () { return 0; } },
+        : {
+            call: function (op) {
+              return Promise.reject(Object.assign(new Error('原生桥不可用（' + op + '）'), { code: 'E_NO_BRIDGE', op: op }));
+            },
+            post: function () { return false; },
+            on: function () { return function () {}; },
+            _emit: function () { return 0; },
+          },
       metrics: {
         bootStart: now(),
         packLoaded: null,
