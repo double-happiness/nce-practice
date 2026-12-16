@@ -14,7 +14,31 @@
   }
 
   // ---------- Service Worker 注册 ----------
-  if ('serviceWorker' in navigator) {
+  // iPhone 独立 App（运行时注入 window.__NCE_APP__）：资源已全部打包、/api 由页面内的 local-api 处理，
+  // 不注册 SW；以前注册过的（如早期版本）一并注销，免得它拦截请求、拿旧缓存。网页版没有这个变量，行为不变。
+  var IS_APP = !!window.__NCE_APP__;
+  if (IS_APP && 'serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrations === 'function') {
+    var warnUnregister = function (err) {
+      console.warn('[pwa] App 模式：注销 Service Worker 失败', err);
+    };
+    try {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then(function (regs) {
+          return Promise.all(
+            regs.map(function (reg) {
+              return reg.unregister();
+            })
+          ).then(function () {
+            if (regs.length) console.log('[pwa] App 模式：已注销 ' + regs.length + ' 个 Service Worker');
+          });
+        })
+        .catch(warnUnregister);
+    } catch (err) {
+      warnUnregister(err); // 防御：getRegistrations 同步抛错（如 SecurityError）时也只记日志，不影响页面
+    }
+  }
+  if (!IS_APP && 'serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker
         .register('/sw.js')
@@ -32,7 +56,7 @@
   // 没进缓存;之后服务连不上时一启动就弹「无法连接本机服务」。SW 第一次接管页面后把它们补取一次,
   // 由 sw.js 的 network-first 写进接口缓存。已被接管的老页面不会触发(没有这次 controllerchange)。
   var STARTUP_API_URLS = ['/api/meta', '/api/transform/meta', '/api/ui-state'];
-  if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+  if (!IS_APP && 'serviceWorker' in navigator && !navigator.serviceWorker.controller) {
     navigator.serviceWorker.addEventListener(
       'controllerchange',
       function () {
