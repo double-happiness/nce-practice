@@ -635,7 +635,8 @@
     else renderOnboard();
     // 第一次访问时这个请求可能发生在 SW 接管页面之前、没进缓存，之后服务连不上就整个雅思页打不开
     // （题目再怎么预取也进不去）。外壳加载成功后补取一次，已缓存时 prefetchForOffline 会跳过
-    prefetchForOffline('shell', () => ['/api/ielts/profile']);
+    // 外壳和默认子页「总览计划」用到的接口一起补：只补 profile 时，停服后外壳能开、总览仍显示加载失败
+    prefetchForOffline('shell', () => ['/api/ielts/profile', '/api/ielts/plan', '/api/ielts/summary']);
   }
 
   // ---------- 开启引导 ----------
