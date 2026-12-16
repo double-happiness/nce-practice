@@ -1918,7 +1918,13 @@ function filterToc() {
 }
 
 // 加载指定册的课程目录到左侧边栏（同时拉每课练习正确率，做目录角标）
+// openLesson 的请求序号：几次打开的请求并发时，只渲染最后发起的那次，慢请求不会把页面盖回旧的课
+let openLessonSeq = 0;
+
 async function loadLessons(book) {
+  // 目录开始加载时的 openLesson 序号：加载期间若有别的 openLesson（深链、goToLesson、用户点击），
+  // 目录就绪后就不再自动翻到书签课（深链往往在目录加载途中就打开了，等到目录就绪再记序号就晚了）
+  const seqAtLoad = openLessonSeq;
   const [data, statsRes] = await Promise.all([
     // 请求失败（离线且目录没缓存 / 服务连不上）要和「真没有课」区分开，别显示成「暂未收录」
     api('/api/lessons?book=' + book).catch(() => ({ lessons: [], failed: true })),
@@ -1973,17 +1979,16 @@ async function loadLessons(book) {
   // 书签行为：目录就绪后自动翻到上次学习的课
   const last = loadLastLesson();
   if (last && last.book === book && data.lessons.some((x) => x.lesson === last.lesson)) {
-    autoOpenLastLesson(book, last.lesson);
+    autoOpenLastLesson(book, last.lesson, seqAtLoad);
   }
 }
 
-// openLesson 的请求序号：几次打开的请求并发时，只渲染最后发起的那次，慢请求不会把页面盖回旧的课
-let openLessonSeq = 0;
 
 // 自动翻到上次学的课。断网且这课没缓存时不打开：用户什么都没点，不该一启动就弹「当前离线」
-async function autoOpenLastLesson(book, lesson) {
-  // 自动打开优先级最低：等缓存查询期间若已有别的 openLesson（goToLesson、深链、用户点击），就不再覆盖它
-  const seqAtStart = openLessonSeq;
+async function autoOpenLastLesson(book, lesson, seqAtLoad) {
+  // 自动打开优先级最低：从目录开始加载起（seqAtLoad）若已有别的 openLesson（goToLesson、深链、用户点击），
+  // 或等缓存查询期间又有，就不再覆盖它
+  const seqAtStart = typeof seqAtLoad === 'number' ? seqAtLoad : openLessonSeq;
   if (!navigator.onLine && window.caches) {
     let hit = null;
     try {
