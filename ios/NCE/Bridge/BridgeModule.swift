@@ -76,6 +76,12 @@ protocol BridgeHost: AnyObject {
   func reloadWebView()
   /// 弹出系统界面（分享面板、提示）用的控制器
   var presenter: UIViewController? { get }
+  /// 页面是否正在用麦克风（getUserMedia，含静音状态）。语音识别结束后据此决定能不能切走录音类别
+  var isPageCapturingMicrophone: Bool { get }
+}
+
+extension BridgeHost {
+  var isPageCapturingMicrophone: Bool { false }
 }
 
 /// 原生桥模块：一个模块负责一个或多个 op 命名空间。

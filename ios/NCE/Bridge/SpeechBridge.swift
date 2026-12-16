@@ -54,6 +54,7 @@ final class SpeechBridge: BridgeModule {
 
   func attach(host: BridgeHost) {
     self.host = host
+    audioSession.host = host
     observeSystemEvents()
   }
 
@@ -533,56 +534,94 @@ enum SpeechPermissions {
 
 // MARK: - 音频会话
 
+/// RecordingAudioSession 用到的那部分 AVAudioSession；测试换成假会话，记录调用顺序
+protocol AudioSessionControlling: AnyObject {
+  var category: AVAudioSession.Category { get }
+  func setCategory(
+    _ category: AVAudioSession.Category, mode: AVAudioSession.Mode,
+    options: AVAudioSession.CategoryOptions) throws
+  func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions) throws
+}
+
+extension AVAudioSession: AudioSessionControlling {}
+
 /// 识别期间切到 playAndRecord，结束后延迟恢复成 playback/spokenAudio（AppDelegate 的默认配置）。
-/// 进入识别时会话已经是 playAndRecord（例如页面的 getUserMedia 正在录音）就不动它，结束后也不恢复。只在主线程使用。
-private final class RecordingAudioSession {
+/// 进入识别时会话已经是 playAndRecord（例如页面的 getUserMedia 正在录音）就不动它，结束后也不恢复。
+/// 识别结束时页面还在录音（先识别、后录音）就推迟恢复，等它录完。只在主线程使用。
+final class RecordingAudioSession {
+  /// 延迟执行（默认主队列 asyncAfter）；测试换成手动推进
+  typealias Scheduler = (_ delay: TimeInterval, _ work: DispatchWorkItem) -> Void
+
   /// 结束后多久恢复：口语页 end 之后会马上重启识别，期间不来回切换类别
   static let restoreDelay: TimeInterval = 1.0
+  /// 页面还在录音时，隔多久再看一次
+  static let recheckInterval: TimeInterval = 2.0
 
+  weak var host: BridgeHost?
+  private let session: AudioSessionControlling
+  private let schedule: Scheduler
+  /// 类别是我们切成 playAndRecord 的，还没有恢复
   private var switched = false
-  private var restoreWork: DispatchWorkItem?
+  private var pendingCheck: DispatchWorkItem?
+
+  init(
+    session: AudioSessionControlling = AVAudioSession.sharedInstance(),
+    schedule: @escaping Scheduler = {
+      DispatchQueue.main.asyncAfter(deadline: .now() + $0, execute: $1)
+    }
+  ) {
+    self.session = session
+    self.schedule = schedule
+  }
 
   func enterRecording() throws {
-    cancelRestore()
-    let session = AVAudioSession.sharedInstance()
+    cancelCheck()
     if session.category != .playAndRecord {
       // defaultToSpeaker：识别期间 TTS / 原声仍从扬声器出声，而不是听筒
       try session.setCategory(
         .playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
       switched = true
     }
-    try session.setActive(true)
+    try session.setActive(true, options: [])
   }
 
   func scheduleRestore(after delay: TimeInterval) {
     guard switched else { return }
-    cancelRestore()
-    let work = DispatchWorkItem { [weak self] in
-      self?.restoreNow()
-    }
-    restoreWork = work
-    DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    scheduleCheck(after: delay)
   }
 
   func restoreAfterMediaServicesReset() {
-    cancelRestore()
+    cancelCheck()
     switched = true
-    restoreNow()
+    check()
   }
 
-  private func cancelRestore() {
-    restoreWork?.cancel()
-    restoreWork = nil
+  private func scheduleCheck(after delay: TimeInterval) {
+    cancelCheck()
+    let work = DispatchWorkItem { [weak self] in
+      self?.check()
+    }
+    pendingCheck = work
+    schedule(delay, work)
   }
 
-  private func restoreNow() {
-    restoreWork = nil
+  private func cancelCheck() {
+    pendingCheck?.cancel()
+    pendingCheck = nil
+  }
+
+  private func check() {
+    pendingCheck = nil
     guard switched else { return }
+    // 页面还在录音：切走 playAndRecord 会让它录不到声音，等录完再恢复
+    guard host?.isPageCapturingMicrophone != true else {
+      scheduleCheck(after: Self.recheckInterval)
+      return
+    }
     switched = false
     do {
-      let session = AVAudioSession.sharedInstance()
-      try session.setCategory(.playback, mode: .spokenAudio)
-      try session.setActive(true)
+      try session.setCategory(.playback, mode: .spokenAudio, options: [])
+      try session.setActive(true, options: [])
     } catch {
       AppLog.shared.error("speech", "恢复音频会话（playback）失败：\(String(describing: error))")
     }

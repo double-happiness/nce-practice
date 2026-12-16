@@ -139,6 +139,11 @@ final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost 
   func reloadWebView() {
     DispatchQueue.main.async { self.webView?.reload() }
   }
+
+  var isPageCapturingMicrophone: Bool {
+    guard let webView else { return false }
+    return webView.microphoneCaptureState != .none
+  }
 }
 
 /// 一次 JS → 原生调用的回复：保证 replyHandler 恰好调用一次，并且在主线程调用。
