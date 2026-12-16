@@ -2965,9 +2965,18 @@ async function updatePoolHint() {
   if (data) $('poolHint').textContent = `当前条件下题库共有 ${data.count} 道题可供练习。`;
 }
 
+// 顶栏统计小条是后台刷新、不是用户操作：离线或本机服务连不上时保留上次显示，不弹 toast，
+// 也不把 reject 抛给调用方（各处都是不 await 直接调用，抛出去会变成未处理的 Promise 错误）
 async function updateStatsMini() {
-  const s = await api('/api/progress');
-  $('statsMini').textContent = `累计 ${s.totalAttempts} 题 · 正确率 ${s.accuracy}% · 错题本 ${s.wrongCount}`;
+  try {
+    const r = await fetch('/api/progress');
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const s = await r.json();
+    const el = $('statsMini');
+    if (el) el.textContent = `累计 ${s.totalAttempts} 题 · 正确率 ${s.accuracy}% · 错题本 ${s.wrongCount}`;
+  } catch (e) {
+    console.warn('[stats] 刷新统计失败（离线或本机服务未运行），保留上次显示', e);
+  }
 }
 
 // ---------- 答题草稿（sessionStorage，防刷新丢失作答）----------
