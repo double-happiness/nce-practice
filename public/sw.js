@@ -13,7 +13,7 @@
  * 新 SW activate 时会清掉旧版本的静态 / API 缓存;音频缓存单独定版本,发版不清空。
  */
 
-var SW_VERSION = 'v34';
+var SW_VERSION = 'v35';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
 // 音频缓存与 SW_VERSION 解耦:用户播过 / 离线下载的 MP3 可达几百 MB,不能每次发版都清空。
@@ -247,9 +247,11 @@ function parseRange(header, size) {
     end = size - 1;
   } else {
     start = Number(m[1]);
+    // 末尾小于起点(如 bytes=5-2)在语法上无效:按 RFC 7233 忽略 Range、回 200 全量,而不是 416
+    if (m[2] !== '' && Number(m[2]) < start) return null;
     end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
   }
-  if (start >= size || start > end) return false;
+  if (start >= size) return false; // 起点越界才是真正的「范围无法满足」
   return { start: start, end: end };
 }
 
@@ -277,11 +279,14 @@ function respondFromBlob(blob, contentType, rangeHeader) {
 // 不能缓存的响应(404、LFS 指针等)原样转给页面,让媒体元素报错、页面据此提示。
 // 并发等待者各自需要一个新的 Response,所以存成工厂函数。
 // 200 但内容不是音频时加 X-NCE-Audio-Error: not-audio,页面诊断时据此提示执行 git lfs pull。
+// 原样透传(非音频 / 非 200)时 blob 已是解码后的内容:去掉描述原始传输编码和长度的头,按 blob 重新给长度
+var PASSTHROUGH_DROP_HEADERS = { 'content-encoding': true, 'content-length': true, 'transfer-encoding': true };
 function passthroughFactory(resp, blob) {
   var headers = {};
   resp.headers.forEach(function (v, k) {
-    headers[k] = v;
+    if (!PASSTHROUGH_DROP_HEADERS[k.toLowerCase()]) headers[k] = v;
   });
+  if (blob && typeof blob.size === 'number') headers['Content-Length'] = String(blob.size);
   if (resp.status === 200) headers['X-NCE-Audio-Error'] = 'not-audio';
   var nullBody = [204, 205, 304].indexOf(resp.status) >= 0;
   return function () {
