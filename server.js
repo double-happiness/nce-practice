@@ -34,6 +34,9 @@ if (fs.existsSync(routesDir)) {
       app.use('/api', require(path.join(routesDir, f)));
       console.log('挂载功能路由:', f);
     } catch (e) {
+      // 核心接口（题库、判分、进度、课程）挂不上时整个应用不可用：直接启动失败，问题第一时间暴露；
+      // 其他功能路由失败只影响各自功能，记日志后继续启动
+      if (f === 'core.js') throw e;
       console.error('路由加载失败:', f, '-', e.message);
     }
   }
