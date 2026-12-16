@@ -9,13 +9,18 @@
  * - /audio/nce/、/audio/pronunc/ 的 MP3:整文件缓存,按 Range 切片返回(见 handleAudio)。
  *
  * 升级方式:改动任何静态资源后把 SW_VERSION +1,
- * 新 SW activate 时会清掉旧版本缓存。
+ * 新 SW activate 时会清掉旧版本的静态 / API 缓存;音频缓存单独定版本,发版不清空。
  */
 
-var SW_VERSION = 'v27';
+var SW_VERSION = 'v28';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
-var CACHE_AUDIO = 'nce-audio-' + SW_VERSION;
+// 音频缓存与 SW_VERSION 解耦:用户播过 / 离线下载的 MP3 可达几百 MB,不能每次发版都清空。
+// MP3 只能通过 npm run import:official 更新,内容极少变化;真要让已缓存的音频整体失效,
+// 把 AUDIO_CACHE_VERSION +1(activate 时会删掉旧的音频缓存),或给文件换名。
+// (v27 及以前的音频缓存名是 'nce-audio-' + SW_VERSION,升级时按旧版本清理掉。)
+var AUDIO_CACHE_VERSION = 'v1';
+var CACHE_AUDIO = 'nce-audio-' + AUDIO_CACHE_VERSION;
 
 // 核心壳:index.html 实际引用的全部脚本与样式
 var PRECACHE_URLS = [
@@ -91,7 +96,8 @@ self.addEventListener('activate', function (event) {
       .then(function (keys) {
         return Promise.all(
           keys.map(function (key) {
-            // 清理旧版本缓存(nce- 前缀但版本不同)
+            // 清理旧版本缓存(nce- 前缀但不是当前在用的):静态 / API 随 SW_VERSION 换代,
+            // 音频只在 AUDIO_CACHE_VERSION 变化时换代,当前音频缓存保留
             if (key !== CACHE_STATIC && key !== CACHE_API && key !== CACHE_AUDIO && key.indexOf('nce-') === 0) {
               return caches.delete(key);
             }
