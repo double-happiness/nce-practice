@@ -308,6 +308,18 @@ function segmentsFromPassage(p) {
   return segs;
 }
 
+// 前缀匹配只在「大部分词都对得上」时接受：按词边界比较，较短一方的词数至少占较长一方的 60%。
+// 否则（如 "Yes?" 对 "Yes, it is. Thank you."、标题行 "Excuse me!" 对整句例句）播出的原声和文字对不上，
+// 宁可走真人发音 / TTS。返回匹配度（0 表示不接受）。
+const OFFICIAL_PREFIX_MIN_WORD_RATIO = 0.6;
+function officialPrefixScore(a, b) {
+  const shorter = a.length <= b.length ? a : b;
+  const longer = shorter === a ? b : a;
+  if (!longer.startsWith(shorter + ' ')) return 0;
+  const ratio = shorter.split(' ').length / longer.split(' ').length;
+  return ratio >= OFFICIAL_PREFIX_MIN_WORD_RATIO ? ratio : 0;
+}
+
 function lookupOfficialSegment(text) {
   const ctx = speakContextLesson();
   if (!ctx) return null;
@@ -323,10 +335,20 @@ function lookupOfficialSegment(text) {
   }
   if (!segs || !segs.length) return null;
 
-  let hit = segs.find((s) => s.n === n);
-  if (hit) return hit;
-  hit = segs.find((s) => n.startsWith(s.n) || s.n.startsWith(n));
-  return hit || null;
+  const exact = segs.find((s) => s.n === n);
+  if (exact) return exact;
+  // 调用方显式指定本课（听写等）时只认完全一致：听写要求听到的就是要写的那句
+  if (speakCallContext) return null;
+  let best = null;
+  let bestScore = 0;
+  for (const s of segs) {
+    const score = officialPrefixScore(n, s.n);
+    if (score > bestScore) {
+      best = s;
+      bestScore = score;
+    }
+  }
+  return best;
 }
 
 function stopOfficialSegmentAudio() {
