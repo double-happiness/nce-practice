@@ -10,7 +10,10 @@
  *   - 导入新格式备份能写回 exams；
  *   - 导入旧格式备份（data 里没有 exams 键）不会清空现有 exams；
  *   - exams 结构不对（exams.exams 不是数组）时整键跳过、保留现有数据，/stats/training 不 500；
- *   - 导出 → 导入往返后 exams 不变。
+ *   - 导出 → 导入往返后 exams 不变；
+ *   - 导入前逐键校验结构：exams 项为 null / 没有数值 ts、progress.attempts 不是数组等坏结构整键跳过，
+ *     响应带 skippedReasons；现有数据不变，读接口与判分都不 500；合格的键照常导入（部分导入）；
+ *   - 来自空档案的备份（各键都是 {}）补默认值后导入，读接口不 500。
  *
  * 【隔离方案】与 scripts/test-ielts-api.js 相同：lib/profile.js 的数据目录写死为 <repo>/data/profiles，
  *   所以启动服务（随机空闲端口）后先记下原档案 id，再 POST /api/profile/create 新建临时档案（会自动切过去），
@@ -142,6 +145,43 @@ async function importBackup(payload) {
 }
 const sortedTs = (list) => list.map((e) => e.ts).sort((a, b) => a - b);
 
+// 读当前档案学习数据的 GET 接口：导入任何备份后都不应 500（覆盖 FIELD_RULES 里各键的读取方）
+const READ_ENDPOINTS = [
+  '/api/progress', '/api/wrong',
+  '/api/stats/overview', '/api/stats/grammar', '/api/stats/recommend', '/api/stats/lesson', '/api/stats/training',
+  '/api/exam/history', '/api/srs/due', '/api/srs/stats', '/api/vocab/stars',
+  '/api/words/list?book=1&q=ab', '/api/words/stats', '/api/transform/stats', '/api/dialogue/stats',
+  '/api/plan/overview', '/api/badges', '/api/vocab-test/overview', '/api/vocab-test/trend',
+  '/api/listen-vocab/history', '/api/read-vocab/history', '/api/global-vocab/history',
+  '/api/ielts/profile', '/api/ielts/summary', '/api/ielts/weakness', '/api/ielts/mocks', '/api/ielts/external-tests',
+  '/api/ielts/history?type=writing', '/api/ui-state', '/api/backup/info', '/api/backup/export',
+];
+async function assertReadsOk(when) {
+  const bad = [];
+  for (const url of READ_ENDPOINTS) {
+    const r = await get(url);
+    if (r.status !== 200 || r.body === null) bad.push(`${url} → ${r.status} ${r.raw.slice(0, 120)}`);
+  }
+  assert.deepStrictEqual(bad, [], `${when}：这些读接口出错`);
+}
+// 用题库里的一道真题走一遍判分（写 progress 的路径：attempts.push、perQuestion[id].seen++、wrong[id]）
+async function gradeOnce() {
+  const q = isOk(await get('/api/questions?book=1&limit=1'), 'questions').questions[0];
+  assert.ok(q && q.id, '题库里应有第 1 册的题');
+  return isOk(await post('/api/grade', { answers: [{ id: q.id, response: '' }] }), 'grade');
+}
+// 导入一份只含 data 的备份，断言这些键被跳过且给出原因、没有任何键被恢复
+async function expectSkipped(data, keys) {
+  const r = await importBackup({ app: 'nce', version: 1, data });
+  assert.deepStrictEqual(r.restored, [], `不应恢复任何键：${JSON.stringify(r)}`);
+  assert.deepStrictEqual(r.skipped.slice().sort(), keys.slice().sort(), `跳过的键不对：${JSON.stringify(r)}`);
+  for (const k of keys) {
+    assert.strictEqual(typeof r.skippedReasons[k], 'string', `${k} 应有跳过原因：${JSON.stringify(r)}`);
+    assert.ok(r.skippedReasons[k].length > 0);
+  }
+  return r;
+}
+
 // =====================================================================
 // 用例（按顺序执行，后一个依赖前一个留下的状态）
 // =====================================================================
@@ -230,6 +270,90 @@ test('导入 exams 为 {}（来源档案还没测过）：按覆盖语义清空�
   const info = isOk(await get('/api/backup/info'));
   assert.deepStrictEqual(info.exams, { exists: true, count: 0 });
   isOk(await get('/api/stats/training'), 'stats/training');
+});
+
+test('复现：exams.exams 的项是 null 或 ts 不是数字时整键跳过并给出原因，/stats/training 与 /exam/history 不 500', async () => {
+  await importBackup({ app: 'nce', version: 1, data: { exams: { exams: [fakeExam(1), fakeExam(2)] } } });
+  const before = await examHistory();
+  assert.strictEqual(before.length, 2);
+  for (const bad of [[null, null], [{ ts: '1' }], [fakeExam(3), 5], [{ total: 10 }]]) {
+    const r = await expectSkipped({ exams: { exams: bad } }, ['exams']);
+    assert.match(r.skippedReasons.exams, /^exams\.exams\[\d+\] 应为带数值 ts 的对象$/, r.skippedReasons.exams);
+  }
+  assert.deepStrictEqual(await examHistory(), before, '跳过后现有成绩应原样保留');
+  isOk(await get('/api/stats/training'), 'stats/training');
+});
+
+test('复现：progress.attempts 不是数组时整键跳过，/progress 不 500、原有记录保留', async () => {
+  await gradeOnce();
+  const before = isOk(await get('/api/progress'), 'progress');
+  assert.ok(before.totalAttempts >= 1);
+  const r = await expectSkipped({ progress: { attempts: 'zzz' } }, ['progress']);
+  assert.strictEqual(r.skippedReasons.progress, 'progress.attempts 应为数组');
+  assert.deepStrictEqual(isOk(await get('/api/progress'), 'progress'), before);
+});
+
+test('各键的典型坏结构都被拦下：现有数据一字不变，所有读接口与判分仍正常', async () => {
+  const BAD = {
+    progress: [{ attempts: [null] }, { attempts: [], wrong: [], perQuestion: {} }, { perQuestion: { q1: null } }, { perQuestion: { q1: 5 } }, { wrong: null }],
+    srs: [{ items: null }, { items: [] }, { items: { a: null } }, { items: { a: 3 } }],
+    vocab: [{ stars: {} }, { stars: [null] }, { stars: ['apple'] }],
+    plan: ['x', [], null, 3],
+    words: [{ states: null }, { states: [] }, { states: { a: 1 } }, { extras: { a: null } }, { extras: 'x' }],
+    transforms: [{ attempts: {}, perStep: {} }, { attempts: [], perStep: null }, { attempts: [null], perStep: {} }, { attempts: [], perStep: { k: 3 } }],
+    ui: [[1], 'x'],
+    activity: [{ log: 'x' }, { log: [null] }],
+    'listen-vocab': [{ tests: [null] }],
+    'read-vocab': [{ tests: {} }],
+    'global-vocab': [{ tests: [1] }],
+    dialogues: [{ attempts: [], completed: null }, { attempts: [null], completed: {} }, { attempts: 'x', completed: {} }, { attempts: [], completed: { d1: 2 } }],
+    ielts: [{ writings: {} }, { profile: [] }, { listenings: 'x' }, { manualDone: null }],
+    exams: [{ exams: [{ ts: 'x' }] }, { exams: null }],
+  };
+  const before = (await exportBackup()).data;
+  for (const [key, list] of Object.entries(BAD)) {
+    for (const bad of list) {
+      const r = await expectSkipped({ [key]: bad }, [key]);
+      assert.ok(r.skippedReasons[key].startsWith(key), `原因应以键名开头：${r.skippedReasons[key]}`);
+    }
+  }
+  assert.deepStrictEqual((await exportBackup()).data, before, '坏备份不应改动任何现有数据');
+  await assertReadsOk('拦下坏备份后');
+  await gradeOnce();
+});
+
+test('合格与不合格的键在同一份备份里：合格的照常导入，不合格的列在 skipped / skippedReasons', async () => {
+  const r = await importBackup({
+    app: 'nce',
+    version: 1,
+    data: { vocab: { stars: [{ word: 'apple', cn: '苹果' }] }, srs: { items: null }, exams: { exams: [fakeExam(5)] }, unknown: 1 },
+  });
+  assert.deepStrictEqual(r.restored, ['vocab', 'exams']);
+  assert.deepStrictEqual(r.skipped, ['srs']);
+  assert.deepStrictEqual(Object.keys(r.skippedReasons), ['srs']);
+  assert.strictEqual(r.skippedReasons.srs, 'srs.items 应为对象');
+  const stars = isOk(await get('/api/vocab/stars'), 'vocab/stars');
+  assert.deepStrictEqual(stars.words.map((s) => s.word), ['apple']);
+  assert.deepStrictEqual(sortedTs(await examHistory()), [fakeExam(5).ts]);
+});
+
+test('来自空档案的备份（每个键都是 {}）：全部导入，缺的必需字段补默认值，读接口与判分都不 500', async () => {
+  const data = Object.fromEntries(Object.keys((await exportBackup()).data).map((k) => [k, {}]));
+  const r = await importBackup({ app: 'nce', version: 1, data });
+  assert.deepStrictEqual(r.skipped, [], JSON.stringify(r));
+  assert.deepStrictEqual(r.restored.slice().sort(), Object.keys(data).sort());
+  const after = (await exportBackup()).data;
+  assert.deepStrictEqual(after.progress, { attempts: [], wrong: {}, perQuestion: {} });
+  assert.deepStrictEqual(after.srs, { items: {} });
+  assert.deepStrictEqual(after.transforms, { attempts: [], perStep: {} });
+  assert.deepStrictEqual(after.dialogues, { attempts: [], completed: {} });
+  assert.deepStrictEqual(after.words, { states: {} });
+  assert.deepStrictEqual(after.exams, {}, 'exams 的读取方自带兜底，{} 原样写回');
+  const prog = isOk(await get('/api/progress'), 'progress');
+  assert.strictEqual(prog.totalAttempts, 0);
+  await assertReadsOk('导入空档案备份后');
+  await gradeOnce();
+  assert.strictEqual(isOk(await get('/api/progress')).totalAttempts, 1);
 });
 
 // =====================================================================
