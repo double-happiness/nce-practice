@@ -29,8 +29,8 @@
  * 输出稳定：条目按路径排序；buildId = <git 短哈希>[+dirty].<内容哈希前 12 位>，不含时间戳，
  * 所以同一份输入重复运行得到逐字节相同的 content.pack 和 pack-report.json。
  *
- * 副作用说明：数据校验会 require lib/data.js，进而触发 lib/profile.js 的 ensureInit()——
- * 和 npm run validate 一样，data/profiles/ 不存在时会建出默认档案。stage 本身不读也不打包 data/profiles/。
+ * 不写 data/：数据校验间接 require 的 lib/profile.js 加载时会 ensureInit()（建默认档案、迁移旧数据），
+ * stage 校验时用替身挡住它（见 runValidate）。stage 也不读、不打包 data/profiles/。产物只写到 --out 目录。
  */
 
 const fs = require('node:fs');
@@ -38,6 +38,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { parseArgs } = require('node:util');
+const Module = require('node:module');
 const packFormat = require('../ios/runtime/pack-format');
 const { IMPLEMENTED: SHIM_IMPLEMENTED } = require('../ios/runtime/node-shims');
 const { writeJSONAtomic } = require('../lib/store');
@@ -255,12 +256,47 @@ function measurePublic(repoRoot) {
 }
 
 // ---------- 2. 数据校验 ----------
+// stage 不能写 data/。但 scripts/validate.js 经 lib/data.js → lib/wordlookup.js → lib/ielts.js 间接 require 了
+// lib/profile.js，后者一加载就执行 ensureInit()：data/profiles/ 不存在时建默认档案，还会把 data/ 根下的旧版用户数据迁走。
+// 校验只读内容分片、不调用档案的任何函数，所以先用一个替身占住 require.cache 里的 lib/profile.js，不让真模块加载；
+// 校验结束后把这次新加载的模块（含替身）全部移出缓存，替身不会漏给之后的 require。lib/ 本身不改，网页版行为不变。
+
+// 替身：取到的成员都是调用即抛错的函数。校验哪天真用上了档案，会在这里明确失败，而不是悄悄写 data/
+function profileStub() {
+  return new Proxy({}, {
+    get(_, name) {
+      if (typeof name !== 'string') return undefined;
+      return () => {
+        throw stageError('E_STAGE_VALIDATE', `数据校验期间调用了 lib/profile.${name}()：stage 不读写档案数据，请检查 scripts/validate.js 引入的模块`);
+      };
+    },
+  });
+}
+
 function runValidate(repoRoot) {
   const validatePath = path.join(repoRoot, 'scripts', 'validate.js');
   if (!fs.existsSync(validatePath)) throw stageError('E_STAGE_VALIDATE', `找不到 ${toPosix(path.relative(repoRoot, validatePath))}，无法做数据校验`);
-  const { validate } = require(validatePath);
-  const { errors, warnings } = validate();
-  return { ran: true, errors, warnings };
+  const cachedBefore = new Set(Object.keys(require.cache));
+  const profilePath = path.join(repoRoot, 'lib', 'profile.js');
+  if (fs.existsSync(profilePath)) {
+    // require.cache 的键是真实路径（Node 解析时会跟随符号链接，如 macOS 的 /var → /private/var）
+    const key = fs.realpathSync(profilePath);
+    // 同一进程里已经加载过真模块时 ensureInit 早已执行，替身也挡不住，照常校验
+    if (!require.cache[key]) {
+      const stub = new Module(key, module);
+      stub.filename = key;
+      stub.exports = profileStub();
+      stub.loaded = true;
+      require.cache[key] = stub;
+    }
+  }
+  try {
+    const { validate } = require(validatePath);
+    const { errors, warnings } = validate();
+    return { ran: true, errors, warnings };
+  } finally {
+    for (const key of Object.keys(require.cache)) if (!cachedBefore.has(key)) delete require.cache[key];
+  }
 }
 
 // ---------- 3. 隐私检查：data/ 分类 ----------

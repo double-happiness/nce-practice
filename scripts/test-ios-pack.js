@@ -14,8 +14,8 @@
  *   - 临时仓库副本（系统临时目录，结束后删除）：放进档案、快照、密钥哨兵后 stage 仍通过且产物里搜不到哨兵；
  *     LFS 指针、shim 不支持的 API、require 闭包断裂、没归类的 data 条目、非 UTF-8、数据校验错误、输出目录保护都让 stage 失败。
  *
- * 副作用：真实仓库上的数据校验会 require lib/data.js，data/profiles/ 不存在时 lib/profile.js 会建默认档案（与 npm run validate 相同）；
- * 除此之外不写真实仓库的任何文件。
+ * 不写真实仓库的任何文件：stage 的数据校验用替身挡住 lib/profile.js 的 ensureInit，不会建 data/profiles/
+ * （临时仓库副本里有一条测试专门核对 stage 前后 data/ 不变）。
  */
 
 const assert = require('node:assert');
@@ -670,7 +670,8 @@ function getTempRepo() {
   const notUserData = (src) => !/^data\/(profiles|backups)(\/|$)/.test(toPosix(path.relative(ROOT, src)));
   for (const dir of ['lib', 'routes']) fs.cpSync(path.join(ROOT, dir), path.join(repo, dir), { recursive: true });
   fs.cpSync(path.join(ROOT, 'data'), path.join(repo, 'data'), { recursive: true, filter: notUserData });
-  for (const rel of ['scripts/validate.js', 'public/js/answer-match.js']) {
+  // scripts/ios-stage.js 也拷进来：命令行版的仓库根取自脚本所在位置，要在副本里跑就得用副本里的脚本
+  for (const rel of ['scripts/validate.js', 'scripts/ios-stage.js', 'public/js/answer-match.js']) {
     fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true });
     fs.copyFileSync(path.join(ROOT, rel), path.join(repo, rel));
   }
@@ -727,6 +728,50 @@ test('临时仓库副本：基线 stage 通过', () => {
   assert.strictEqual(report.lfs.files, 2);
   assert.strictEqual(report.stats.contentFiles, expectedContentPaths(getTempRepo()).length);
   assert.strictEqual(report.public.audioPronunc.files, 1);
+});
+
+// 目录树快照：相对路径 → 文件内容的 sha1（目录记为 'dir'），用来比对前后有没有被改动
+function treeDigest(root) {
+  const out = new Map();
+  const walk = (abs, rel) => {
+    for (const name of fs.readdirSync(abs).sort()) {
+      const childAbs = path.join(abs, name);
+      const childRel = rel ? `${rel}/${name}` : name;
+      const stat = fs.lstatSync(childAbs);
+      if (stat.isDirectory()) {
+        out.set(`${childRel}/`, 'dir');
+        walk(childAbs, childRel);
+      } else {
+        out.set(childRel, stat.isSymbolicLink() ? `symlink:${fs.readlinkSync(childAbs)}` : sha1(fs.readFileSync(childAbs)));
+      }
+    }
+  };
+  walk(root, '');
+  return out;
+}
+
+function diffDigest(before, after) {
+  const changes = [];
+  for (const [rel, digest] of after) {
+    if (!before.has(rel)) changes.push(`新增 ${rel}`);
+    else if (before.get(rel) !== digest) changes.push(`改动 ${rel}`);
+  }
+  for (const rel of before.keys()) if (!after.has(rel)) changes.push(`删除 ${rel}`);
+  return changes;
+}
+
+// 全新 clone 的情形：data/ 下没有 profiles/。数据校验会 require lib/*（lib/profile.js 加载时就会 ensureInit），
+// stage 不能因此建出默认档案或迁移 data/ 根下的旧数据
+test('临时仓库副本：命令行 stage（含数据校验）前后 data/ 内容不变，不建默认档案', () => {
+  const repo = getTempRepo();
+  const dataDir = path.join(repo, 'data');
+  assert.ok(!fs.existsSync(path.join(dataDir, 'profiles')), '前提：副本里没有 data/profiles/（模拟全新 clone）');
+  const before = treeDigest(dataDir);
+  const run = spawnSync(process.execPath, [path.join(repo, 'scripts', 'ios-stage.js'), '--out', path.join(tmpRoot(), 'out-fresh')], { encoding: 'utf8' });
+  assert.strictEqual(run.status, 0, `退出码 ${run.status}\n${run.stdout}\n${run.stderr}`);
+  assert.match(run.stdout, /数据校验：0 个错误/, '这条测试要求数据校验真的跑过');
+  const changes = diffDigest(before, treeDigest(dataDir));
+  assert.deepStrictEqual(changes, [], `stage 改动了 data/：\n  ${changes.join('\n  ')}`);
 });
 
 test('安全：放进档案、快照、.env、旧版用户数据、私有资料和临时文件后，stage 通过且产物里搜不到哨兵', () => {
@@ -917,11 +962,12 @@ test('运行时清单：注入清单里的脚本缺一个就失败，且不写�
   }
 });
 
-// 放在临时仓库测试的最后：validate 会 require 临时仓库的 lib（进程内缓存），并由 ensureInit 建出临时档案
-test('数据校验有错误时失败（临时仓库，跑它自己的 scripts/validate.js）', () => {
+// 放在临时仓库测试的最后：validate 会在本进程里 require 临时仓库的 lib（stage 校验完会把它们移出 require.cache）
+test('数据校验有错误时失败（临时仓库，跑它自己的 scripts/validate.js）；进程内校验同样不建档案', () => {
   withFiles(getTempRepo(), { 'data/questions/zz-bad.json': JSON.stringify([{ id: 'zz-bad-1', type: 'mcq', stem: '', answer: '' }]) }, () => {
     expectCode(() => iosStage.buildPack({ repoRoot: getTempRepo() }), 'E_STAGE_VALIDATE', 'zz-bad-1');
   });
+  assert.ok(!fs.existsSync(path.join(getTempRepo(), 'data', 'profiles')), '进程内跑数据校验也不应建出 data/profiles/');
 });
 
 // ---------- 运行 ----------
