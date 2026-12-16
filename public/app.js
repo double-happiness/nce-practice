@@ -2110,7 +2110,7 @@ const OFFICIAL_FAIL_SHORT = {
   retry: '原声加载失败',
 };
 const OFFICIAL_FAIL_TOAST = {
-  offline: '当前离线，本课原声尚未缓存。联网时打开或播放过的课，断网后也能播放。',
+  offline: '当前离线，本课原声尚未下载。联网后在原声播放条点「⬇ 离线下载本课」，之后断网也能播放。',
   unreachable: '无法连接本机服务，原声加载失败。请确认 npm start 仍在运行；已离线下载的课不受影响。',
   'not-audio': '原声文件不是有效音频（多为 Git LFS 指针）。请执行 git lfs pull，再硬刷新页面（Cmd+Shift+R）。',
   missing: '原声文件不存在（404）。请确认 public/audio/nce/ 下有本课 MP3，或运行 npm run import:official。',
@@ -2207,9 +2207,110 @@ function renderOfficialPassage(p) {
     `<button type="button" class="btn primary small" id="officialPlayBtn">▶ 播放原声</button>` +
     `<span class="official-time" id="officialTime">0:00</span>` +
     `<audio id="officialAudio" src="${escapeAttr(officialAudioSrc(p.audio))}" preload="metadata"></audio>` +
+    `<button type="button" class="btn ghost small" id="officialDlBtn" style="display:none" title="把本课课程数据和原声存到浏览器，本机服务连不上时也能打开和播放">⬇ 离线下载本课</button>` +
     `</div>` +
     `<div class="passage official-passage">${lines || escapeHtml(p.en || '')}</div>`
   );
+}
+
+// ---------- 离线下载本课 ----------
+// 课程数据接口带 X-NCE-Offline: 1 请求，SW 另存到不随发版清空的缓存（见 sw.js 的 CACHE_OFFLINE）；
+// MP3 不带 Range 整文件取，SW 写进音频缓存后才返回。都写好后，本机服务连不上时也能打开本课、播放原声。
+const OFFLINE_DATA_CACHE = 'nce-offline-v1'; // 须与 sw.js 的 CACHE_OFFLINE 一致
+const OFFLINE_HEADER = 'X-NCE-Offline';
+// 跟着下载、但不参与「已离线」判断的个人数据（生词本星标、各课正确率）：缺了课也能打开
+const LESSON_OFFLINE_EXTRA_URLS = ['/api/vocab/stars', '/api/stats/lesson'];
+
+// 判断「已离线」要核对的接口：打开一课（openLesson）要的课程数据 + 本册目录（loadLessons）
+function lessonOfflineDataUrls(book, lesson) {
+  return [
+    `/api/lesson/${book}/${lesson}`,
+    `/api/lesson-text/${book}/${lesson}`,
+    `/api/official/${book}/${lesson}`,
+    `/api/lessons?book=${book}`,
+  ];
+}
+
+function offlineDownloadReady() {
+  return !!(window.caches && navigator.serviceWorker && navigator.serviceWorker.controller);
+}
+
+async function isLessonOffline(book, lesson, audioPath) {
+  if (!window.caches) return false;
+  for (const url of lessonOfflineDataUrls(book, lesson)) {
+    if (!(await caches.match(url, { cacheName: OFFLINE_DATA_CACHE }))) return false;
+  }
+  return !audioPath || !!(await caches.match(audioPath));
+}
+
+async function fetchForOffline(url) {
+  const r = await fetch(url, { headers: { [OFFLINE_HEADER]: '1' } });
+  if (!r.ok) throw new Error(`下载失败：${url}（${r.status}）`);
+  return r;
+}
+
+// 下载一课供离线使用；成功 resolve { audio }，失败 reject 带中文 message
+async function downloadLessonOffline(book, lesson) {
+  if (!offlineDownloadReady()) throw new Error('离线功能未就绪（Service Worker 尚未接管页面），请刷新页面后再试');
+  if (!navigator.onLine) throw new Error('当前离线，联网后才能下载');
+  // 申请持久化存储，降低被浏览器回收的概率；要在点击的同步调用栈里发起，失败不影响下载
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch((e) => console.warn('[offline] 申请持久化存储失败', e));
+  }
+  const resps = await Promise.all(lessonOfflineDataUrls(book, lesson).map(fetchForOffline));
+  await Promise.all(LESSON_OFFLINE_EXTRA_URLS.map((u) =>
+    fetchForOffline(u).catch((e) => console.warn('[offline] 附带数据下载失败（不影响本课离线）', u, e))));
+  const official = await resps[2].json();
+  if (official.audio) {
+    const r = await fetch(official.audio); // 不带 Range：SW 整文件取回、写入音频缓存后才返回
+    const audioErr = r.headers.get('X-NCE-Audio-Error');
+    if (r.body) r.body.cancel().catch(() => {});
+    if (audioErr === 'not-audio') throw new Error(OFFICIAL_FAIL_TOAST['not-audio']);
+    if (audioErr || !r.ok) throw new Error(`原声 MP3 下载失败（${r.status}）`);
+  }
+  if (!(await isLessonOffline(book, lesson, official.audio))) {
+    throw new Error('写入浏览器缓存失败，可能是存储空间不足');
+  }
+  return { audio: official.audio || null };
+}
+
+// 供其他模块（如设置页按册下载）复用
+window.NCE.offlineLesson = {
+  download: downloadLessonOffline,
+  isOffline: isLessonOffline,
+  dataUrls: lessonOfflineDataUrls,
+};
+
+function bindOfficialDownload(view, audio, audioPath) {
+  const btn = view.querySelector('#officialDlBtn');
+  const p = state.currentOfficialPassage;
+  if (!btn || !p || p.book == null || !window.caches || !('serviceWorker' in navigator)) return;
+  const book = p.book;
+  const lesson = p.lesson;
+  btn.style.display = '';
+  function markDone() {
+    btn.textContent = '✓ 已离线';
+    btn.disabled = true;
+    btn.title = '本课课程数据和原声已存到浏览器，本机服务连不上时也能打开和播放';
+  }
+  isLessonOffline(book, lesson, audioPath)
+    .then((ok) => { if (ok) markDone(); })
+    .catch((e) => console.warn('[offline] 查询本课离线状态失败', e));
+  btn.onclick = function () {
+    btn.disabled = true;
+    btn.textContent = '⏳ 下载中…';
+    downloadLessonOffline(book, lesson).then(function () {
+      markDone();
+      // 之前加载失败过的播放器重新加载，下载完不用刷新就能播
+      if (audio.error) audio.src = officialAudioSrc(audioPath);
+      toast(`已离线下载 Lesson ${lesson}：本机服务连不上时也能打开和播放`, 'ok');
+    }).catch(function (e) {
+      console.warn('[offline] 离线下载本课失败', e);
+      btn.disabled = false;
+      btn.textContent = '⬇ 离线下载本课';
+      toast(e.message || '离线下载失败，请稍后重试', 'bad');
+    });
+  };
 }
 
 function bindOfficialPassage(view) {
@@ -2288,6 +2389,7 @@ function bindOfficialPassage(view) {
   };
 
   audio.onerror = handleFail;
+  bindOfficialDownload(view, audio, audioPath);
 
   audio.ontimeupdate = syncHighlight;
   audio.onended = function () {

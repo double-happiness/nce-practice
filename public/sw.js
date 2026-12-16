@@ -13,7 +13,7 @@
  * 新 SW activate 时会清掉旧版本的静态 / API 缓存;音频缓存单独定版本,发版不清空。
  */
 
-var SW_VERSION = 'v33';
+var SW_VERSION = 'v34';
 var CACHE_STATIC = 'nce-static-' + SW_VERSION;
 var CACHE_API = 'nce-api-' + SW_VERSION;
 // 音频缓存与 SW_VERSION 解耦:用户播过 / 离线下载的 MP3 可达几百 MB,不能每次发版都清空。
