@@ -34,6 +34,8 @@
     "ios:gen": "xcodegen generate --spec ios/project.yml",
     "ios:build:sim": "node scripts/ios-sim-test.js --build-only",
     "ios:test:sim": "node scripts/ios-sim-test.js",
+    "ios:package": "node scripts/ios-package.js",
+    "ios:device": "node scripts/ios-package.js --install",
     "scan:dialogue": "node scripts/scan-dialogue-coverage.js",
     "build:word-enrich": "node scripts/build-word-enrich.js",
     "build:lexicon-b1": "node scripts/build-lexicon-b1.js",
