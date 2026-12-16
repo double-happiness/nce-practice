@@ -186,6 +186,8 @@
   };
   let root = null;
   let ctx = null;
+  let listData = null; // 列表页当前显示的数据（网络变化时按新检测结果重绘提示用）
+  let netPending = false; // 子页不在前台时发生了断网 / 联网，回到前台再处理
   let chartDisposers = []; // 地图标注题的地图：NCE.ielts.chart.mount 返回的 resize 监听释放函数
 
   function alive() {
@@ -444,19 +446,25 @@
     return Math.round((words / (2.4 * rate)) * 1000 * 2.2) + 5000;
   }
 
+  // 离线时云端声音合成失败（synthesis-failed / network）：返回可替换的本地声音（同性别优先，按得分），否则 null
+  function offlineFallbackVoice(voice, err) {
+    if (navigator.onLine !== false || !voice || voice.localService !== false) return null;
+    if (err !== 'synthesis-failed' && err !== 'network') return null;
+    const list = allEnglishVoices()
+      .filter((v) => v !== voice && v.localService !== false)
+      .sort((a, b) => voiceScore(b) - voiceScore(a));
+    const g = voiceGender(voice);
+    return (g && list.find((v) => voiceGender(v) === g)) || list[0] || null;
+  }
+
   function speakChunks(chunks, cast, rate, token, done) {
     let i = 0;
-    const next = () => {
-      if (token !== sp.token) return;
-      if (i >= chunks.length) {
-        done(true);
-        return;
-      }
-      const text = chunks[i++];
+    // retried：本句已经换过一次本地声音，再失败就照常报错
+    const say = (text, voice, retried) => {
       const u = new window.SpeechSynthesisUtterance(text);
-      if (cast && cast.voice) {
-        u.voice = cast.voice;
-        u.lang = cast.voice.lang || 'en-GB';
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang || 'en-GB';
       } else u.lang = 'en-GB';
       u.pitch = cast ? cast.pitch : 1;
       u.rate = rate;
@@ -471,7 +479,20 @@
         else done(false, err);
       };
       u.onend = () => settle(true);
-      u.onerror = (ev) => settle(false, (ev && ev.error) || 'error');
+      u.onerror = (ev) => {
+        const err = (ev && ev.error) || 'error';
+        const alt = !retried && !settled && token === sp.token ? offlineFallbackVoice(voice, err) : null;
+        if (!alt) {
+          settle(false, err);
+          return;
+        }
+        settled = true;
+        clearTimer(dog);
+        console.warn(`[ielts-listening] 离线时云端声音 ${voice.name} 朗读失败（${err}），改用本地声音 ${alt.name} 重读本句`);
+        // 改写分配对象：这个说话人后面的句子直接用本地声音，不再每句先失败一次（全真模考共用同一引擎，一并受益）
+        if (cast) cast.voice = alt;
+        say(text, alt, true);
+      };
       dog = later(() => {
         console.warn('[ielts-listening] 朗读超时未收到结束事件，继续下一句');
         settle(true);
@@ -482,6 +503,14 @@
       } catch (e) {
         settle(false, e && e.message ? e.message : 'speak-failed');
       }
+    };
+    const next = () => {
+      if (token !== sp.token) return;
+      if (i >= chunks.length) {
+        done(true);
+        return;
+      }
+      say(chunks[i++], cast && cast.voice, false);
     };
     next();
   }
@@ -611,7 +640,7 @@
   const TTS_REASON_TEXT = {
     unsupported: '当前浏览器不支持语音合成（speechSynthesis），听力无法发声。建议用 Chrome / Edge / Safari。',
     novoice: '没有检测到可用的英文声音（系统没装英文语音包，或语音列表还没加载出来）。可以在系统设置里安装英文（英国）语音后点「重新检测」。',
-    'novoice-offline': '当前离线，系统里的英文声音都是需要联网的在线声音（如 Google 声音），离线时无法朗读。联网或安装本地英文语音后点「重新检测」。',
+    'novoice-offline': '当前离线，系统里的英文声音都是需要联网的在线声音（如 Google 声音），离线时无法朗读。联网后会自动恢复；也可以安装本地英文语音后点「重新检测」。',
   };
   const INSTALL_VOICE_HINT =
     '安装本地英文语音（以系统实际菜单为准）：macOS 系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音；' +
@@ -690,6 +719,7 @@
     st.stage = 'list';
     st.section = null;
     st.result = null;
+    listData = null;
     root.innerHTML = '<div class="ie-loading">正在加载听力题目…</div>';
     let data;
     try {
@@ -722,6 +752,7 @@
   }
 
   function paintList(data) {
+    listData = data;
     const items = data.items;
     let html = ttsNoteHtml();
     for (const part of [1, 2, 3, 4]) {
@@ -1176,6 +1207,12 @@
     const r = st.interruptReason;
     if (r === 'hidden') return '切到了别的页面或标签。考试音频只能播放一次，无法续播。';
     if (r === 'interrupted' || r === 'canceled') return '朗读被别的声音打断了。考试音频只能播放一次，无法续播。';
+    if (r === 'offline-voice') {
+      return (
+        '网络断开了：本场考试分配到的在线声音（如 Google 声音）离线无法朗读，考试已停止。考试音频只能播放一次，无法续播；' +
+        (st.tts && st.tts.ok ? '转为练习模式会改用本机的英文声音。' : '本机没有可离线使用的英文声音，转为练习模式可以看脚本做题。')
+      );
+    }
     return `${ttsErrorText(r)}。考试音频只能播放一次，无法续播。`;
   }
   // not-allowed：浏览器要求页面先有用户点击才允许朗读（自动播放策略）
@@ -1677,6 +1714,82 @@
     });
   }
 
+  // ---------- 网络变化：重新检测声音并重新分配 ----------
+  // 断网后云端声音（Google 等）不能再用，联网后又能用；分配只在进入题目时算一次，这里跟着网络状态更新
+  function castKey(cast) {
+    if (!cast) return '';
+    const one = (c) => (c && c.voice ? c.voice.voiceURI || c.voice.name : '-') + '@' + (c ? c.pitch : 1);
+    return Object.keys(cast.speakers).map((id) => `${id}=${one(cast.speakers[id])}`).join('|') + `|N=${one(cast.narrator)}`;
+  }
+  function castHasCloud(cast) {
+    if (!cast) return false;
+    return Object.values(cast.speakers).concat([cast.narrator]).some((c) => c && c.voice && c.voice.localService === false);
+  }
+  function recast() {
+    st.cast = st.tts && st.tts.ok && st.section ? castVoices(st.section, st.tts.voices) : null;
+  }
+
+  // 练习：分配变了就更新显示；正在播放则从当前段用新分配重播。有声音 / 没声音之间切换时整页重绘（作答在 st.answers 里，不丢）
+  function practiceVoiceChange(wasOk) {
+    if (st.phase === 'submitting') return;
+    const before = castKey(st.cast);
+    recast();
+    const playing = st.phase === 'playing';
+    if (wasOk !== st.tts.ok && st.phase !== 'submit-failed') {
+      haltAll();
+      if (playing) st.phase = 'paused';
+      if (!st.tts.ok) st.showScript = true;
+      paintRun();
+      if (playing && st.tts.ok) practicePlay(st.cursor, false);
+      return;
+    }
+    if (!st.tts.ok || castKey(st.cast) === before) return;
+    const el = root.querySelector('.iel-run .iel-cast');
+    if (el) el.outerHTML = castHtml();
+    if (playing) practicePlay(st.cursor, false);
+  }
+
+  // 考试：断网时如果本场分配里有云端声音、后面还有要播的内容，直接用明确原因中断，不等它报 synthesis-failed；
+  // 全是本地声音就照常考。联网恢复时考试中不换声音
+  function examVoiceChange() {
+    const pending = ['intro', 'narrating', 'reading', 'playing', 'narrating-end'].includes(st.phase);
+    if (!pending || navigator.onLine !== false || !castHasCloud(st.cast)) return;
+    recast(); // 先换好本地声音，「转为练习模式继续」时直接用；中断文案也要根据有没有本地声音来写
+    interruptExam('offline-voice');
+  }
+
+  function applyVoiceChange(wasOk) {
+    if (st.stage === 'list') {
+      if (listData) paintList(listData);
+    } else if (st.stage === 'intro') {
+      if (st.section && root.querySelector('.iel-start-exam')) {
+        recast();
+        paintIntro();
+      }
+    } else if (st.stage === 'run' && st.section) {
+      if (st.mode === 'exam') examVoiceChange();
+      else practiceVoiceChange(wasOk);
+    } else if (st.stage === 'review') {
+      recast(); // 复盘页重听用新分配；页面本身不重绘
+    }
+  }
+
+  let netSeq = 0;
+  async function onNetworkChange() {
+    if (!TTS_OK) return;
+    const seq = ++netSeq;
+    const wasOk = !!(st.tts && st.tts.ok);
+    await detectTts();
+    if (seq !== netSeq) return; // 连续断网 / 联网时只处理最后一次
+    if (!root || !root.isConnected || !st.visible || !alive()) {
+      netPending = true;
+      return;
+    }
+    applyVoiceChange(wasOk);
+  }
+  window.addEventListener('online', onNetworkChange);
+  window.addEventListener('offline', onNetworkChange);
+
   // ---------- 生命周期 ----------
   // 页面隐藏 / 切走标签：停止朗读和计时；考试中断，练习暂停
   function suspend(reason) {
@@ -1718,6 +1831,7 @@
       root = body;
       ctx = c;
       st.visible = true;
+      netPending = false; // renderList 会重新检测
       renderList();
     },
     // 准备页 / 作答中 / 复盘时切走再回来保留现场（作答中已在 pause 时停止朗读）
@@ -1725,6 +1839,10 @@
       if (!root || !root.isConnected || st.stage === 'list') return false;
       st.visible = true;
       paintStatus();
+      if (netPending) {
+        netPending = false;
+        onNetworkChange();
+      }
       return true;
     },
     pause() {
