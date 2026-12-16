@@ -3209,18 +3209,15 @@ function beginQuiz(questions) {
 
 async function startQuiz(wrongOnly) {
   let data;
-  if (wrongOnly) {
-    data = await api('/api/wrong');
-    if (!data.count) {
-      toast('错题本是空的，先去练习吧！', 'ok');
-      return;
-    }
-  } else {
-    data = await api('/api/questions?' + buildQuery().toString());
-    if (!data.count) {
-      toast('当前条件下没有题目，请调整筛选。');
-      return;
-    }
+  try {
+    data = await api(wrongOnly ? '/api/wrong' : '/api/questions?' + buildQuery().toString());
+  } catch (e) {
+    return; // 请求失败（例如服务停了）：api() 已弹过提示，留在选题页
+  }
+  if (!data.count) {
+    if (wrongOnly) toast('错题本是空的，先去练习吧！', 'ok');
+    else toast('当前条件下没有题目，请调整筛选。');
+    return;
   }
   beginQuiz(data.questions);
 }
