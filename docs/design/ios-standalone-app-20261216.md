@@ -139,6 +139,8 @@
 | L8 | 文案适配；备份纳入 lesson-texts、档案名、草稿 | 体验打磨 |
 | L9 | 不含原声的 NCELite 构建目标 | 开发迭代时 600 MB 的拷贝太慢 |
 
+- [x] L7 已实现 2026-12-17：锁屏和后台播放课文原声、锁屏控件（`ios/runtime/now-playing.js`、`AudioEventsBridge.swift`）；不含「播放时保持亮屏」，真机待验
+
 ---
 
 ## 3. 整体架构

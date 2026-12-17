@@ -1413,6 +1413,11 @@ window.NCE = {
   ttsOfflineNoLocalVoice,
   toastSpeakFail,
   stopAllSpeakAudio,
+  // iPhone App 的锁屏播放控件用（ios/runtime/now-playing.js），只读：当前课文信息、「朗读全文」的整课播放器、正在放的句子片段。
+  // 「原声课文」页的播放器是 #officialAudio，点过播放后不在 officialLessonAudio 里，调用方直接按 id 找
+  lessonPlayback: function () {
+    return { passage: state.currentOfficialPassage, fullAudio: officialLessonAudio, segmentAudio: officialSegmentAudio };
+  },
   // 「朗读整段」按角色分声音：与 pickVoice 同一套规则（排除趣味声音、本地声音优先、离线 / App 里不用云端声音）的英文声音，
   // 默认声音排第一，其余按 公认高质量 → en-GB → en-US → 其他英文 排序，旧版声音排最后；声音列表未加载时返回 []
   englishVoices: function () {
@@ -2524,6 +2529,11 @@ function bindOfficialPassage(view) {
   audio.onloadedmetadata = function () {
     if (timeEl) timeEl.textContent = '0:00 / ' + fmtAudioTime(audio.duration);
   };
+  // iPhone App 里锁屏控件、来电打断等不经过播放按钮就会改变播放状态，由 ios/runtime/now-playing.js 发这个事件让按钮文字跟上；
+  // 网页版没有代码发它
+  audio.addEventListener('nce:sync-ui', function () {
+    playBtn.textContent = audio.paused || audio.ended ? '▶ 播放原声' : '⏸ 暂停';
+  });
 
   lines.forEach(function (el) {
     const spk = el.querySelector('.spk');
