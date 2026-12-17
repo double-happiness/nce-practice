@@ -65,7 +65,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     webView.allowsBackForwardNavigationGestures = true  // hash 路由可以左滑返回
     webView.allowsLinkPreview = false
     // 安全区域：页面没有 viewport-fit=cover，WebKit 把布局视口排在状态栏之下，这里保持默认的自动内边距；
-    // 滚动内容仍会滑进状态栏后面，由下面的 statusBarBackdrop 盖住
+    // 滚动内容仍会滑进状态栏后面，由下面的 statusBarBackdrop 盖住；底部 Home 指示条见 applyBottomSafeArea
     webView.scrollView.contentInsetAdjustmentBehavior = .automatic
     #if DEBUG
       webView.isInspectable = true  // Mac 的 Safari「开发」菜单可以调试
@@ -83,6 +83,25 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
       guard let self else { return }
       AppLog.shared.info(Self.logCategory, "加载 \(AppConfig.startURL.absoluteString)")
       self.webView.load(URLRequest(url: AppConfig.startURL))
+    }
+  }
+
+  override func viewSafeAreaInsetsDidChange() {
+    super.viewSafeAreaInsetsDidChange()
+    applyBottomSafeArea()
+  }
+
+  /// 抵消底部安全区域对网页视口的影响，并把高度告诉页面（见 BottomSafeArea）。
+  /// 读窗口的安全区域：控制器自己的 safeAreaInsets 已经包含 additionalSafeAreaInsets
+  private func applyBottomSafeArea() {
+    guard let window = view.window else { return }
+    let bottom = window.safeAreaInsets.bottom
+    let insets = BottomSafeArea.compensated(additionalSafeAreaInsets, windowBottom: bottom)
+    if insets != additionalSafeAreaInsets { additionalSafeAreaInsets = insets }
+    webView?.evaluateJavaScript(BottomSafeArea.script(windowBottom: bottom)) { _, error in
+      guard let error else { return }
+      AppLog.shared.warn(
+        Self.logCategory, "写入底部安全区域高度失败：\(String(describing: error))")
     }
   }
 
@@ -285,6 +304,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     AppLog.shared.info(Self.logCategory, "页面加载完成 \(webView.url?.absoluteString ?? "")")
+    applyBottomSafeArea()  // 重新加载后根元素是新的，CSS 变量要再写一次
   }
 
   func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {

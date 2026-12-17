@@ -118,3 +118,12 @@ html[data-theme=midnight] .book { box-shadow: 2px 2px 0 rgba(0,0,0,.2), 0 26px 6
    只在 ios/runtime/boot.js 给 <html> 加了 nce-app 时生效，网页版没有这个 class，不受影响。 */
 html.nce-app { background-color: color-mix(in srgb, #fff 78%, var(--bg)); }
 html.nce-app[data-theme=midnight] { background-color: color-mix(in srgb, rgb(13 17 32) 60%, var(--bg)); }
+
+/* ================= iPhone 独立 App：底部 Home 指示条 =================
+   页面没有 viewport-fit=cover，env(safe-area-inset-bottom) 在 App 里恒为 0，贴底的浮层要自己留出 Home 指示条的高度。
+   --nce-safe-bottom 由原生写到 <html> 上（ios/NCE/App/BottomSafeArea.swift），没有指示条的机型是 0px。
+   基数与各浮层原来的下内边距一致：朗读整段 14px（feat-dialogue.js）、查词浮层 16px（feat-dictionary.js）。 */
+@media (max-width: 760px) {
+  html.nce-app .dlg-listen-ctrl { padding-bottom: calc(14px + var(--nce-safe-bottom, 0px)); }
+}
+html.nce-app .dict-overlay-body { padding-bottom: calc(16px + var(--nce-safe-bottom, 0px)); }
