@@ -863,19 +863,50 @@ async function modBackup(c) {
     check(n === (c.state.examCount || 0), 'exams 条数 ' + n + ' != ' + (c.state.examCount || 0));
     c.state.exported = file;
   });
-  const importFile = async (obj, label) => {
+  // 选文件后先显示预览，再点「合并」或「用备份覆盖」（确认框在各场景里统一自动确定）
+  const pickFile = async (obj, label) => {
     const file = path.join(WORK, 'import-' + label + '.json');
     fs.writeFileSync(file, JSON.stringify(obj));
     await go(page, 'backup');
     await page.setInputFiles('.bk-file', file);
-    await waitFor(async () => /已恢复|导入失败|不是本系统|不是有效/.test(await page.$eval('.bk-msg', (e) => e.textContent)), 5000, '导入结果');
+    await waitFor(() => page.$('.bk-preview:not([hidden]) .bk-rows'), 5000, '合并预览');
+    return page.$$eval('.bk-rows > div', (e) => e.map((x) => x.querySelector('dt').textContent + '：' + x.querySelector('dd').textContent));
+  };
+  const submitPicked = async (action) => {
+    await page.click(`.bk-preview [data-a="${action}"]`);
+    await waitFor(async () => /已恢复|完成|失败|部分/.test(await page.$eval('.bk-msg', (e) => e.textContent)), 5000, '导入结果');
     return page.$eval('.bk-msg', (e) => e.textContent);
+  };
+  const importFile = async (obj, label) => {
+    await pickFile(obj, label);
+    return submitPicked('overwrite');
   };
   await S('导入刚导出的备份：成功，exams 与导出时一致', async () => {
     const msg = await importFile(exported, 'same');
     check(/已恢复/.test(msg) && /exams/.test(msg), msg);
     await waitFor(() => page.$('.tab[data-tab="home"]'), 8000, '自动刷新后重新加载');
     await sleep(2200);
+  });
+  await S('合并备份：预览报新增多少，合并后两边的测验都在；再选同一份提示不用合并', async () => {
+    await openApp(page);
+    const other = JSON.parse(JSON.stringify(exported));
+    const extra = { ts: Date.now() - 86400000, scope: { book: 1 }, total: 10, correct: 7, accuracy: 70, passed: true, durationSec: 60 };
+    other.data.exams = { exams: [extra] };
+    const rows = await pickFile(other, 'merge');
+    check(rows.includes('测验：新增 1 次'), '预览不对：' + rows.join(' | '));
+    check(rows.includes('刷题：没有变化'), '预览不对：' + rows.join(' | '));
+    const msg = await submitPicked('merge');
+    check(/合并完成/.test(msg), msg);
+    await waitFor(() => page.$('.tab[data-tab="home"]'), 8000, '自动刷新后重新加载');
+    await sleep(2200);
+    const h = await page.evaluate(() => fetch('/api/exam/history?limit=100').then((r) => r.json()));
+    check(h.exams.length === (c.state.examCount || 0) + 1 && h.exams.some((e) => e.ts === extra.ts), '合并后测验 ' + h.exams.length + ' 次');
+    await openApp(page);
+    await pickFile(other, 'merge-again');
+    check(!(await page.$('.bk-preview [data-a="merge"]')), '没有变化时不该再给「合并」');
+    await page.click('.bk-preview [data-a="cancel"]');
+    // 恢复到合并前，免得影响后面的用例
+    await page.evaluate((b) => fetch('/api/backup/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }), exported);
   });
   await S('导入含坏字段的备份：坏键被跳过、好键仍导入、页面不崩，接口不 500', async () => {
     await openApp(page);
