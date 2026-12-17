@@ -144,7 +144,8 @@ ios/
   NCE/App/               AppDelegate、SceneDelegate、WebViewController、AppSchemeHandler、
                          UserScriptLoader、DownloadCoordinator（含 ShareSheet）、AppLog、AppPaths、AppConfig
   NCE/Bridge/            BridgeModule（协议、错误码）、BridgeRouter（含内置 CoreBridge）、SelftestBridge；
-                         StorageBridge（学习数据）、SpeechBridge（语音识别）、NotifyBridge（每日提醒的本地通知，L3）
+                         StorageBridge（学习数据）、SpeechBridge（语音识别）、NotifyBridge（每日提醒的本地通知，L3）、
+                         AudioEventsBridge（音频打断、耳机断开，L7）
   NCE/Storage/           OverlayStore、SnapshotManager、PackWriter、StorageBackgroundTask
   NCE/Resources/         Assets.xcassets（图标取自 public/icon.svg）、smoke-probe.js（T0 冒烟探针）
   NCETests/              XCTest（Range 解析、路径逃逸、注入路径、文件名清洗）
@@ -186,7 +187,9 @@ JS 调原生：`window.webkit.messageHandlers.nce.postMessage({ op, args })` 返
 
 错误码：§8.4 的 `E_BAD_ARGS`、`E_PATH`、`E_IO`、`E_NO_SPACE`、`E_NOT_FOUND`、`E_BUSY`、`E_DENIED`、`E_UNSUPPORTED`，加上路由层的 `E_UNKNOWN_OP`（op 不在白名单）、`E_FORBIDDEN`（来源不合法），以及接口桩专用的 `E_TODO`。
 
-原生调 JS：`BridgeHost.emit(channel:payload:)` → `window.__NCE_APP__.bridge._emit(channel, payload)`（`callAsyncJavaScript`，参数不拼字符串）；页面还没有 `__NCE_APP__` 时静默忽略。已接好 channel `app` 的 `foreground` / `background` / `memoryWarning`，channel `notify` 的 `active` / `timechange` / `fired` / `tapped`。
+原生调 JS：`BridgeHost.emit(channel:payload:)` → `window.__NCE_APP__.bridge._emit(channel, payload)`（`callAsyncJavaScript`，参数不拼字符串）；页面还没有 `__NCE_APP__` 时静默忽略。已接好 channel `app` 的 `foreground` / `background` / `memoryWarning`，channel `notify` 的 `active` / `timechange` / `fired` / `tapped`，channel `audio` 的 `interruption-began` / `interruption-ended`（带 `shouldResume`）/ `output-lost`。
+
+原生查页面：`BridgeRouter.queryPagePlayback` 问 `window.__NCE_APP__.makingSound()`，页面此刻有没有在出声；停用音频会话之前必须先问。不要改回 `WKWebView.requestMediaPlaybackState`，它不看有没有元素在放，原因和实测写在该方法的注释里。
 
 ## 沙盒目录与日志
 
@@ -217,6 +220,18 @@ xcrun simctl spawn <UDID> log show --last 5m --style compact \
 - 通知权限不能用 `simctl privacy` 预授权，要手动点弹窗，或用 XCUITest 点。
 - 模拟器的「设置」里没有「通知」这一页，「打开系统设置」按钮会停在设置首页；可以走「App → 英语学习库 → 通知」。
 - 重置通知权限：卸载 App 再装（会清掉模拟器里的学习数据）。
+
+## 调试锁屏播放
+
+- 锁屏控件在 `runtime/now-playing.js`，用 `navigator.mediaSession`。不要再加 `MPNowPlayingInfoCenter`：WebKit 播放时一定会替本 App 登记一份播放信息，两份会抢同一个控件。
+- 页面侧只依赖 `NCE.lessonPlayback()`、`#officialAudio` 上的 `nce:sync-ui` 事件，以及 `#officialPlayBtn`、`#prevLessonBtn`、`#nextLessonBtn`。改这些名字时 `npm run test:app-now-playing` 会失败。
+- 模拟器的锁屏卡片不画按钮，有时整张卡片都不出现；App 之间也不会互相打断音频。控件外观、来电、拔耳机只能在真机上看。
+- 看系统实际收到的标题、时长、进度（模拟器，播放一次之后）：
+
+```bash
+xcrun simctl spawn <UDID> log show --last 2m --info --debug --style compact \
+  --predicate 'subsystem == "com.apple.amp.mediaremote" AND eventMessage CONTAINS "Setting nowPlayingInfo"'
+```
 
 ## T0 验证结论（2026-12-16，iPhone 17 模拟器，iOS 26.4.1，Xcode 26.4.1）
 
