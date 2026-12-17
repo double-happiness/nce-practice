@@ -159,3 +159,8 @@ html.nce-app :is(input, textarea):not([type=radio], [type=checkbox], [type=range
   .wd-spell-input, .iev-spell-input, .iev-drill-input) {
   font-size: 16px;
 }
+
+/* ================= iPhone 独立 App：查词浮层的高度 =================
+   浮层贴底、高度随结果多少变化；iOS 弹键盘时不改变布局视口，边打字结果一变少，浮层就缩下去，
+   输入框跟着掉到键盘后面。高度固定成原来的上限，输入框就一直停在上面。 */
+html.nce-app .dict-overlay-sheet { height: min(88vh, 900px); }
