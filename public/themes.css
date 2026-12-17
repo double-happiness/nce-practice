@@ -137,6 +137,10 @@ html.nce-app[data-theme=midnight] .topbar {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+/* 打开带遮罩的浮层时，状态栏那一条跟着变暗：网页的遮罩画不进状态栏，不处理的话顶上会留一条亮边。
+   遮罩颜色和各浮层自己的遮罩一致：查词 42%（feat-dictionary.js），朗读整段、首次引导 45%（feat-dialogue.js、feat-level.js）。 */
+html.nce-app:has(.dict-overlay.open) { background-color: color-mix(in srgb, rgb(15 23 42) 42%, var(--nce-chrome-bg)); }
+html.nce-app:has(.dlg-listen-mask, .lv-ob-mask) { background-color: color-mix(in srgb, rgb(15 23 42) 45%, var(--nce-chrome-bg)); }
 
 /* ================= iPhone 独立 App：底部 Home 指示条 =================
    页面没有 viewport-fit=cover，env(safe-area-inset-bottom) 在 App 里恒为 0，贴底的浮层要自己留出 Home 指示条的高度。
