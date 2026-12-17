@@ -500,7 +500,11 @@
         submitImport({ ...backup, mode: 'merge' }, msg, infoBox);
       },
       overwrite() {
-        if (!window.confirm('导入会覆盖当前对应数据，确定继续？')) return;
+        const { current, backup: from } = result.body.profile;
+        const mismatch = from && from.name !== current.name
+          ? `备份来自档案${profileName(from)}，会覆盖掉当前档案${profileName(current)}的数据。\n`
+          : '';
+        if (!window.confirm(`${mismatch}导入会覆盖当前对应数据，确定继续？`)) return;
         closePreview();
         submitImport(backup, msg, infoBox);
       },
