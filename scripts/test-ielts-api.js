@@ -48,10 +48,13 @@ const assert = require('node:assert');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const net = require('node:net');
+const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const PROFILES_DIR = path.join(ROOT, 'data', 'profiles');
+// 备份导入会触发导入前快照，放到临时目录，不挤掉真实的快照；结束时删除
+const SNAPSHOT_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'nce-test-ielts-api-snapshots-'));
 const READY_LINE = '英语学习库: http://localhost:';
 const CHOICE_AS_INDEX = false; // 与前端一致：choice 传选项原文（空串表示不认识）
 
@@ -116,7 +119,7 @@ function startServer(port) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ['server.js'], {
       cwd: ROOT,
-      env: { ...process.env, PORT: String(port) },
+      env: { ...process.env, PORT: String(port), NCE_SNAPSHOT_DIR: SNAPSHOT_DIR },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let out = '';
@@ -1516,6 +1519,7 @@ async function main() {
       failed++;
     }
     killChild();
+    fs.rmSync(SNAPSHOT_DIR, { recursive: true, force: true });
   }
 
   console.log(`\n共 ${passed + failed} 项：通过 ${passed}，失败 ${failed}`);

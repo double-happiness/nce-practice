@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const data = require('./lib/data');
 const profile = require('./lib/profile');
-const { snapshotDaily } = require('./lib/snapshot');
+const { snapshotDaily, snapshotPreImport } = require('./lib/snapshot');
 const { validate } = require('./scripts/validate');
 
 const app = express();
@@ -23,6 +23,23 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // 浏览器会自动请求 favicon，未提供时避免 404 噪音
 app.get('/favicon.ico', (req, res) => res.status(204).end());
+
+// 导入备份（覆盖或合并）前先给全部学习数据做一份快照，导错了可以拷回来。
+// 放在这里而不是 routes/backup.js：iPhone App 只加载 routes，导入前的快照由原生做。
+app.post('/api/backup/import', (req, res, next) => {
+  const body = req.body || {};
+  if (body.app !== 'nce' || !body.data) return next(); // 不是备份文件，路由会返回 400，不用做快照
+  try {
+    snapshotPreImport();
+  } catch (e) {
+    console.error('导入前快照失败:', e.message);
+    if (body.mode === 'merge') {
+      return res.status(503).json({ ok: false, error: `合并前的自动备份没做成（${e.code || e.message}），为保护现有数据已取消合并` });
+    }
+    // 覆盖导入一直不依赖快照，快照失败不拦
+  }
+  next();
+});
 
 // ---- 自动挂载功能路由（routes/*.js），每个功能一个独立文件 ----
 // 按文件名排序挂载：readdir 的返回顺序不受保证，排序后各平台（含 iOS App 运行时）挂载顺序一致
