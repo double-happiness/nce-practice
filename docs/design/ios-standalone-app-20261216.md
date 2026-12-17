@@ -852,6 +852,7 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 | `speech` | `{ sessionId, type: 'start'、'audiostart'、'speechstart'、'result'、'speechend'、'audioend'、'error' 或 'end', results?: [{ transcript, confidence, isFinal }], error?, message? }` |
 | `app` | `{ type: 'foreground'、'background' 或 'memoryWarning' }` |
 | `notify` | `{ type: 'active'（回到前台）、'timechange'（跨天、改时间、换时区）、'fired'（App 在前台时到点弹出）或 'tapped'（点了提醒，随后用 notify.tapped 取走） }` |
+| `audio` | `{ type: 'interruption-began' }`、`{ type: 'interruption-ended', shouldResume }` 或 `{ type: 'output-lost' }`（耳机、蓝牙等外接输出断开）。由 `AudioEventsBridge` 推送，没有对应的 op；`now-playing.js` 据此恢复或暂停课文原声（L7） |
 
 **路径校验（原生侧）**：
 - 只允许 `data/` 开头的相对路径。
