@@ -42,6 +42,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     if SelftestBridge.shouldRegister() { router.register(SelftestBridge()) }
     router.register(StorageBridge())
     router.register(SpeechBridge())
+    router.register(NotifyBridge())  // 每日学习提醒（L3）
     router.registerNativeRoutes(on: schemeHandler)
 
     let config = WKWebViewConfiguration()

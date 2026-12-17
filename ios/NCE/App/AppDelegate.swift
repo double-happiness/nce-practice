@@ -1,5 +1,6 @@
 import AVFoundation
 import UIKit
+import UserNotifications
 
 /// 启动计数（env.info.launchCount），用来区分首次启动与重启
 enum AppLaunch {
@@ -32,6 +33,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
       ])
 
     configureAudioSession()
+    UNUserNotificationCenter.current().delegate = ReminderTapHandler.shared  // 点提醒打开 App（L3）
 
     // 每日快照（§3.5、§5.5）：在加载 WebView 之前做；T6 实现 SnapshotManager 后这里自动生效
     do {
