@@ -32,6 +32,7 @@
     "test:app-vfs": "node scripts/test-app-vfs.js",
     "test:app-runtime": "node scripts/test-app-runtime.js",
     "test:speech-polyfill": "node scripts/test-speech-polyfill.js",
+    "test:app-reminder": "node scripts/test-app-reminder.js",
     "ios:stage": "node scripts/ios-stage.js --out ios/build/app",
     "ios:gen": "xcodegen generate --spec ios/project.yml",
     "ios:build:sim": "node scripts/ios-sim-test.js --build-only",
