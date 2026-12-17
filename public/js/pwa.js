@@ -165,6 +165,12 @@
     }
   }
 
+  // 今日「听说读写」是否已全部达标(d 为 /api/plan/overview 的返回)。
+  // 网页版到点检查和 iPhone App 的通知排期(ios/runtime/reminder.js)都用它,口径只在这一处
+  function isTodayMet(d) {
+    return !!d && d.skillsTotal > 0 && d.skillsMet >= d.skillsTotal;
+  }
+
   // 每 30 秒检查一次;到点(或过点补提醒)且当天未提醒过 → 查今日达标情况再决定是否弹
   var CHECK_INTERVAL_MS = 30 * 1000;
   function reminderTick() {
@@ -178,8 +184,7 @@
     markFired(); // 先标记,避免请求返回前重复触发
     NCE.api('/api/plan/overview')
       .then(function (d) {
-        var allMet = d && d.skillsTotal > 0 && d.skillsMet >= d.skillsTotal;
-        if (allMet) return; // 今日听说读写已全部达标,不打扰
+        if (isTodayMet(d)) return; // 今日听说读写已全部达标,不打扰
         showNotification();
       })
       .catch(function () {
@@ -214,6 +219,7 @@
     requestNotificationPermission: requestNotificationPermission,
     getReminder: getReminder,
     setReminder: setReminder,
+    isTodayMet: isTodayMet,
     mountOfflineCard: mountOfflineCard,
   };
 
