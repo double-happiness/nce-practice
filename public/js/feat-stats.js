@@ -23,7 +23,7 @@
     .sta-sect h3{margin:0 0 10px;font-size:16px}
     .sta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
     .sta-cell{border-radius:10px;padding:12px 14px;color:#111;border:1px solid rgba(0,0,0,.06)}
-    .sta-cell .tag{font-weight:600;font-size:14px}
+    .sta-cell .tag{font-weight:600;font-size:14px;overflow-wrap:anywhere}
     .sta-cell .rate{font-size:20px;font-weight:700;margin-top:2px}
     .sta-cell .frac{font-size:12px;opacity:.8;margin-top:2px}
     .sta-lessons{display:flex;flex-direction:column;gap:8px}

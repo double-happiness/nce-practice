@@ -65,17 +65,24 @@ html[data-theme=paper] .option.selected { background: #f3e8ce; }
 
 /* ================= 深色玻璃 midnight ================= */
 html[data-theme=midnight] {
-  --brand: #7c5cff; --brand-dark: #6a5cff; --brand-2: #22d3ee;
+  /* --brand 大多用作文字色，在深底上要够亮；拿它当底色、上面写白字的地方改用 --brand-fill（见下） */
+  --brand: #a99aff; --brand-fill: #6a4fe8; --brand-dark: #6a5cff; --brand-2: #22d3ee;
   --accent-grad: linear-gradient(120deg, #22d3ee 0%, #6a5cff 52%, #a855f7 100%);
+  --accent-fill: linear-gradient(120deg, #0e7490 0%, #5b4bdb 52%, #9333ea 100%); /* 同色系压暗，白字对比度 ≥ 5 */
   --accent-grad-soft: linear-gradient(120deg, rgba(34, 211, 238, .16), rgba(124, 92, 255, .16));
   --bg: #080b14; --bg-tint-1: rgba(34, 211, 238, .14); --bg-tint-2: rgba(124, 92, 255, .18);
   --card: rgba(255, 255, 255, .05);
-  --ink: #e8ecf8; --ink-soft: #c2c9de; --muted: #8b93ad; --muted-2: #626b85;
+  --ink: #e8ecf8; --ink-soft: #c2c9de; --muted: #9aa3bd; --muted-2: #8f98b3;
   --border: rgba(255, 255, 255, .10); --border-soft: rgba(255, 255, 255, .08);
   --ok: #34d399; --bad: #fb7185;
   --ring: 0 0 0 3px rgba(124, 92, 255, .35);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
   --shadow-md: 0 14px 40px rgba(0, 0, 0, .5);
+  --topbar-bg: #0b0f1b; /* 等于原来的 rgba(13, 17, 32, .6) 叠在 --bg 上的颜色；App 的状态栏也取它，见文件末尾 */
+  --placeholder: #a3abc2;
+  --pop: #141a2b; /* 浮在页面上的菜单、弹层用不透明底，--card 太透，会和下面的字叠在一起 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a3abc2' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
+  color-scheme: dark; /* 没写底色的输入框、滚动条、日期控件跟着变深 */
 }
 /* 玻璃质感 + 覆盖硬编码白底 */
 html[data-theme=midnight] .panel {
@@ -83,25 +90,22 @@ html[data-theme=midnight] .panel {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, .05);
 }
-html[data-theme=midnight] .topbar { background: rgba(13, 17, 32, .6); }
+/* 顶栏用不透明底：60% 半透明滚到浅色书页上会发灰，字也看不清 */
+html[data-theme=midnight] .topbar { background: var(--topbar-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-theme=midnight] .tabs { background: rgba(255, 255, 255, .04); }
 html[data-theme=midnight] .tab:hover { background: rgba(255, 255, 255, .07); color: #fff; }
 html[data-theme=midnight] .chip:not(.active),
 html[data-theme=midnight] .btn:not(.primary),
 html[data-theme=midnight] .fill-input { background: rgba(255, 255, 255, .07); }
-/* 用 background 简写会把下拉箭头（background-image）一起清掉；箭头换成浅色，图形同 styles.css 的 select */
-html[data-theme=midnight] select {
-  background-color: rgba(255, 255, 255, .07);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a3abc2' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
-}
+/* 用 background 简写会把下拉箭头（background-image）一起清掉 */
+html[data-theme=midnight] select { background-color: rgba(255, 255, 255, .07); background-image: var(--select-arrow); }
 html[data-theme=midnight] select option { background: #141a2b; color: var(--ink); }
 html[data-theme=midnight] .btn.ghost { background: transparent; }
 html[data-theme=midnight] .btn.ghost:hover { background: rgba(255, 255, 255, .07); }
 html[data-theme=midnight] .q-card { background: rgba(255, 255, 255, .045); }
 html[data-theme=midnight] .q-stem,
 html[data-theme=midnight] .r-stem,
-html[data-theme=midnight] .panel h2,
-html[data-theme=midnight] .lesson-title { color: #fff; }
+html[data-theme=midnight] .panel h2 { color: #fff; }
 html[data-theme=midnight] .option { background: rgba(255, 255, 255, .045); color: var(--ink-soft); }
 html[data-theme=midnight] .option:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 html[data-theme=midnight] .option.selected { background: rgba(124, 92, 255, .16); color: #fff; }
@@ -111,20 +115,102 @@ html[data-theme=midnight] .r-card { background: rgba(255, 255, 255, .045); }
 html[data-theme=midnight] .r-card.ok { background: linear-gradient(90deg, rgba(52, 211, 153, .12), transparent 55%); }
 html[data-theme=midnight] .r-card.bad { background: linear-gradient(90deg, rgba(251, 113, 133, .12), transparent 55%); }
 html[data-theme=midnight] .q-tag { color: #8be9ff; border-color: rgba(34, 211, 238, .3); }
-/* 深色下书本作为「桌面上的一本纸书」，加投影更立体 */
-html[data-theme=midnight] .book { box-shadow: 2px 2px 0 rgba(0,0,0,.2), 0 26px 60px rgba(0, 0, 0, .6); }
+
+/* ---- 渐变底 / 品牌色底上的白字 ---- */
+html[data-theme=midnight] :is(.btn.primary, .chip.active, .tab.active, .subtab.active, .score, .iel-chip.cur, .ie-band-btn.on) { background: var(--accent-fill); }
+html[data-theme=midnight] :is(.voc-chip.on, .dict-chip.on, .dict-queue-btn.primary, .dict-return-fixed button, .iem-tab.on, .iem-choice.on, .ier-tabs button.on, .ier-choice.on, .ier-opt.on, .ier-hl-tool) { background: var(--brand-fill); }
+html[data-theme=midnight] :is(.chip.active .chip-count, .voc-chip.on .c, .score .sub) { color: #fff; opacity: 1; }
+
+/* ---- 底色写死成白色 / 浅色、文字跟着主题变浅的控件：把底色换成玻璃 ---- */
+html[data-theme=midnight] :is(.profile-btn, .subtab:not(.active), .dict-chip:not(.on), .dict-hist-item, .dict-item, .dict-pager button, .dict-queue-btn:not(.primary), .dict-overlay-full,
+  .voc-chip:not(.on), .voc-row, .voc-btn, .voc-pager button, .voc-review-btn, .lookup-chip) { background: rgba(255, 255, 255, .06); }
+html[data-theme=midnight] :is(.dict-col-item, .dict-ex-item, .dict-form-group, .dict-var-item, .dict-pat-item, .dict-syn-item, .dict-rel-item) { background: rgba(255, 255, 255, .05); }
+html[data-theme=midnight] :is(.dict-syn-item, .dict-rel-item) { border-color: var(--border); }
+html[data-theme=midnight] :is(.dict-pager button, .voc-pager button, .dict-queue-btn:not(.primary)) { color: var(--ink-soft); }
+html[data-theme=midnight] :is(.home-guide, .dict-queue-bar) { background: var(--accent-grad-soft); border-color: var(--border); }
+html[data-theme=midnight] .dict-queue-bar .ql { color: var(--ink-soft); }
+html[data-theme=midnight] :is(.srv-opt, .home-dict-row input, .voc-search input, .dict-search input, .srv-input, .wd-spell-input, .dlg-input, .tf-cat-search) { background: rgba(255, 255, 255, .06); color: var(--ink); }
+html[data-theme=midnight] :is(.pln-card, .srv-card, .srv-opt:not(:hover), .sta-card, .sta-lrow) { border-color: var(--border); }
+html[data-theme=midnight] .srv-opt:hover { background: rgba(255, 255, 255, .1); }
+html[data-theme=midnight] .voc-btn.know:hover { border-color: var(--ok); color: var(--ok); }
+html[data-theme=midnight] .voc-badge.new { background: rgba(255, 255, 255, .1); color: var(--ink-soft); }
+html[data-theme=midnight] .voc-badge.learning { background: rgba(251, 191, 36, .16); color: #fbbf24; }
+html[data-theme=midnight] .voc-badge.mastered { background: rgba(52, 211, 153, .16); color: var(--ok); }
+html[data-theme=midnight] .dict-badge.lv0 { color: #475569; }
+html[data-theme=midnight] .pln-cell:not([data-l="1"], [data-l="2"], [data-l="3"], [data-l="4"]) { background: rgba(255, 255, 255, .08); color: var(--muted); }
+html[data-theme=midnight] .dict-mark { background: rgba(250, 204, 21, .28); color: #fff; }
+html[data-theme=midnight] :is(.profile-menu, .lookup-pop, .dict-overlay-bar) { background: var(--pop); }
+html[data-theme=midnight] .lookup-chip { color: var(--brand); border-color: var(--border); }
+html[data-theme=midnight] .lookup-pop:hover { background: #1d2540; }
+html[data-theme=midnight] ::placeholder { color: var(--placeholder); opacity: 1; }
+html[data-theme=midnight] .help-wrap { --panel: rgba(255, 255, 255, .06); } /* 使用说明页的表头、代码块 */
+
+/* ---- 玻璃面板上写死的深色字：换成主题里的浅色 ---- */
+html[data-theme=midnight] :is(.pln-card h3, .pln-tasks li, .pln-plan-list li, .pln-rem-switch, .pwa-off-sec h4, .wd-spell-cn, .wd-total-num) { color: var(--ink-soft); }
+html[data-theme=midnight] :is(.pln-streak-txt, .pln-bar-top, .pln-lv-label, .pln-lv-note, .pln-rem-install, .pln-heat-range, .pln-legend, .pln-trend-empty, .pwa-off-line, .bk-intro,
+  .wd-toolbar label, .wd-progress-line, .wd-score, .wd-spell-hint, .wd-stat .lab, .wd-count, .wd-msg, .wd-empty, .lsv-row label, .rsv-row label, .gv-row label, .vtd-row label, .lsv-hist, .rsv-hist, .gv-hist, .gv-meta, .vtd-note,
+  .comp-head .sub, .srv-meta, .srv-ie-ins, .srv-ie-heading, .srv-exp, .srv-progress, .sta-card .lbl, .sta-empty, .sta-lrow .lt small) { color: var(--muted); }
+html[data-theme=midnight] :is(.srv-stat, .srv-stem .srv-ie-gap, .sta-card .num, .lsv-hist b, .rsv-hist b, .gv-hist b) { color: #8fb4ff; }
+html[data-theme=midnight] :is(.pln-done, .pln-msg, .pln-skill-count, .pln-rem-status.ok, .pwa-off-line.ok, .srv-empty, .wd-feedback.ok) { color: var(--ok); }
+html[data-theme=midnight] :is(.pln-todo, .pln-rem-status.warn, .pwa-off-net, .pwa-off-line.warn,
+  .srv-ie-hint, .ie-pill.warn, .iek-note, .iem-limit, .ier-limit, .iem-pick.warn, .iel-pick.warn, .ies-rec-note.off, .iev-lv1, .iev-rate .btn.vague, .iew-wc.low) { color: #fbbf24; }
+html[data-theme=midnight] :is(.pln-rem-status.err, .pwa-off-line.err, .sta-weak .chip, .wd-feedback.bad) { color: var(--bad); }
+/* 按课正确率的颜色是行内样式（feat-stats.js 的 barColor），深底上换成亮一档的 */
+html[data-theme=midnight] .sta-lrow .pct[style*="#dc2626"] { color: var(--bad) !important; }
+html[data-theme=midnight] .sta-lrow .pct[style*="#d97706"] { color: #fbbf24 !important; }
+html[data-theme=midnight] .sta-lrow .pct[style*="#059669"] { color: var(--ok) !important; }
+
+/* ---- 浅色的「纸」：课文书页，以及各练习页自带的白卡片 ----
+   这些地方底色是写死的浅色，深色主题的浅色变量漏进去就看不见了；在容器上把变量换回浅底用的一套，里面的文字跟着变深。
+   书页保持「深色桌面上的一本纸书」，不改成深色。新加浅底卡片时把容器写进这个列表。 */
+html[data-theme=midnight] :is(.book, .ex-card, .ex-bar, .ex-q, .tf-layout, .tf-card, .dlg-layout, .dlg-listen, .dct-card, .wd-card, .wd-list li, .lsv-card, .rsv-card, .gv-card, .vtd-card,
+  .comp-card, .lv-card, .lv-ob-card, .bk-card, .sta-vocab, .sta-rec-item, .srv-note, .srv-fb, .srv-ie-ctx, .sta-note, .lv-fb, .pln-fb, .pln-note, .pln-skill, .pln-badge, .pwa-off-row) {
+  --ink: #1b2030; --ink-soft: #3a4356; --muted: #5f6675; --muted-2: #646c7c; --placeholder: #646c7c;
+  --brand: #5b3fd6; --ok: #15803d; --bad: #c81e1e;
+  --border: #e4e8f2; --border-soft: #eef1f7; --bg: #eef1f8; --card: #fff;
+  --accent-grad-soft: linear-gradient(135deg, #eef3ff 0%, #f3efff 100%);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
+  color: var(--ink);
+  color-scheme: light;
+}
+/* 没写文字色的白底按钮：color-scheme: dark 之后浏览器默认给白字，要补上深色 */
+html[data-theme=midnight] :is(.wd-btn:not(.known, .vague, .unknown), .wd-mini:not(.ok, .no), .vt-miss-btn) { color: #1b2030; }
+/* 白卡片里的说明小字写死成浅灰（对白底只有 2.3–3.5:1），压深到 4.5:1 以上 */
+html[data-theme=midnight] :is(.ex-msg, .ex-q .qn, .lv-ob-opt .d, .lv-ob-skip, .lv-quad-n .u, .lv-quad-empty, .lv-hero-badge .lv-hero-sub, .comp-opt .no, .comp-hint, .comp-scene, .wd-card .c-hint, .wd-card .c-src, .wd-list .wd-src,
+  .bk-card .bk-hint, .lsv-opt .k, .rsv-opt .k, .gv-opt .k, .lsv-hint, .rsv-hint, .gv-hint, .lsv-note, .rsv-note, .gv-note, .vt-miss-hint, .vtd-empty, .vtd-rec th,
+  .pln-skill-sub, .pln-badge-hint, .dct-hint, .dct-sync, .tf-lookup-hint, .tf-sidebar-sub, .tf-main-sub, .tf-tags, .tf-hint, .tf-unit-sec, .tf-cat-item .cnt, .tf-group-hd .cnt,
+  .comp-review .cn, .comp-review .tag, .dlg-sidebar-sub, .dlg-hint, .dlg-cat-item .cnt, .dlg-group-hd .cnt, .dlg-main-title .sub, .dlg-item .m, .dlg-item .s, .dlg-item .t span, .dlg-chain-part .s, .dlg-chain-part .t span, .dlg-pager .pg, .tf-preview-item .meta,
+  .dlg-bubble .cn, .dlg-listen-row .cn, .dlg-listen-voices, .dlg-listen .sub) { color: #5a6170; }
+html[data-theme=midnight] .vtd-card svg text { fill: #5a6170; }
+html[data-theme=midnight] :is(.ex-rev .rmine.ok, .pln-skill-badge, .lv-trend-up, .comp-review .pick .ok, .srv-fb .tag.ok) { color: #15803d; }
+html[data-theme=midnight] :is(.comp-review .pick .no, .srv-fb .tag.no) { color: #b91c1c; }
+html[data-theme=midnight] .pln-badge:not(.earned) { opacity: .85; } /* 未获得的徽章原来 .62，叠在深底上字就糊了 */
+html[data-theme=midnight] .pln-badge:not(.earned) .pln-badge-hint { color: #3a4356; }
+html[data-theme=midnight] :is(.dlg-layout [style*="color:#889"], .srv-fb [style*="color:#94a3b8"]) { color: #5a6170 !important; }
+/* 测验正确率的颜色是行内样式（feat-exam.js 的 accColor），白底上换成深一档的 */
+html[data-theme=midnight] .ex-card [style*="color:#16a34a"] { color: #15803d !important; }
+html[data-theme=midnight] .ex-card [style*="color:#f59e0b"] { color: #b45309 !important; }
+/* 书页：投影更立体；目录小字、页码压深到 4.5:1 以上；上面给玻璃面板写的按钮规则在纸面上还原 */
+html[data-theme=midnight] .book {
+  --paper-muted: #75694a; --placeholder: #75694a;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.2), 0 26px 60px rgba(0, 0, 0, .6);
+}
+html[data-theme=midnight] .book :is(.toc-item .no, .lesson-stats) { color: #75694a; }
+html[data-theme=midnight] .book .toc-item.active :is(.t, .no) { color: #8c2f23; }
+html[data-theme=midnight] .book .toc-item.active .cn { color: #94503c; }
+html[data-theme=midnight] .book .btn.ghost:hover { background: #f0e7cf; color: #8c5a23; }
 
 /* ================= iPhone 独立 App：状态栏那一条的颜色 =================
    App 里状态栏后面由原生补一条背景（ios/NCE/App/WebViewController.swift），颜色取 WKWebView 的
    underPageBackgroundColor，也就是页面根元素的背景色；状态栏文字的深浅也按这个颜色定。
    这里把根元素背景色设成顶栏在当前主题下实际呈现的颜色（顶栏的半透明底色叠在 --bg 上），状态栏和顶栏连成一片。
-   比例与 .topbar 的底色保持一致：默认 rgba(255,255,255,.78)，深色玻璃 rgba(13,17,32,.6)。
+   要与 .topbar 的底色保持一致：默认按 rgba(255,255,255,.78) 的比例混合；深色玻璃的顶栏是不透明的 --topbar-bg，直接用同一个变量。
    只在 ios/runtime/boot.js 给 <html> 加了 nce-app 时生效，网页版没有这个 class，不受影响。 */
 html.nce-app {
   --nce-chrome-bg: color-mix(in srgb, #fff 78%, var(--bg));
   background-color: var(--nce-chrome-bg);
 }
-html.nce-app[data-theme=midnight] { --nce-chrome-bg: color-mix(in srgb, rgb(13 17 32) 60%, var(--bg)); }
+html.nce-app[data-theme=midnight] { --nce-chrome-bg: var(--topbar-bg); }
 /* WebKit 算 underPageBackgroundColor 时把 body 的底色叠在根元素上面，body 的底色不透明，上面设的颜色就被盖住了。
    这里把 body 的底色换成同色的最底层渐变：看起来一样，但不再算进 underPageBackgroundColor。
    前两层渐变照抄 styles.css 的 body，那边改了这里要一起改。 */
@@ -135,7 +221,7 @@ html.nce-app body {
     radial-gradient(1000px 520px at 100% 0%, var(--bg-tint-2) 0%, rgba(238, 247, 255, 0) 55%),
     linear-gradient(var(--bg), var(--bg));
 }
-/* 深色玻璃的顶栏是 60% 半透明，滚到浅色的课文书页上会发灰，和状态栏断成两截，字也看不清；App 里改成不透明的同一个颜色。 */
+/* 深色玻璃的顶栏必须不透明、和状态栏同色，否则滚到浅色的课文书页上会断成两截。网页版的顶栏现在也是同一个颜色，这条留作保证。 */
 html.nce-app[data-theme=midnight] .topbar {
   background: var(--nce-chrome-bg);
   -webkit-backdrop-filter: none;
