@@ -223,13 +223,16 @@
       '<div class="pln-card"><h3>📈 正确率趋势</h3>' + renderTrend(d.calendar) + '</div>';
 
     // ⏰ 学习提醒(依赖 js/pwa.js 提供的 NCE.pwa)
-    // iPhone 独立 App（运行时注入 window.__NCE_APP__）里没有浏览器通知、也无需「安装到桌面」，整张卡不渲染；
+    // iPhone 独立 App（运行时注入 window.__NCE_APP__）里没有浏览器通知、也无需「安装到桌面」，不用下面这张网页版的卡，
+    // 改由 loadAppReminderCard 渲染走原生本地通知的卡；原生桥不可用（没有 __NCE_APP__.reminder）时什么都不显示。
     // 网页版没有这个变量，行为不变
     const pwa = NCE.pwa;
     const inApp = !!window.__NCE_APP__;
+    const appReminder = inApp && pwa ? window.__NCE_APP__.reminder : null;
     let reminderCard = '';
     if (inApp) {
-      // 不渲染：离线下载卡（pwa.js）原本挂在这张卡后面，App 里也不挂
+      // 离线下载卡（pwa.js）原本挂在网页版提醒卡后面，App 里也不挂
+      if (appReminder) reminderCard = '<div id="pln-rem-slot"></div>';
     } else if (!pwa) {
       reminderCard =
         '<div class="pln-card"><h3>⏰ 学习提醒</h3>' +
@@ -325,6 +328,7 @@
 
     // ⏰ 学习提醒:开关 / 时间 / 安装入口
     if (pwa && !inApp) bindReminderCard(wrap, pwa);
+    if (appReminder) loadAppReminderCard(wrap, pwa, appReminder);
   }
 
   // 🏅 成就徽章卡：已获得=彩色，未获得=灰色+进度条；hover（title）显示达成条件
@@ -440,6 +444,127 @@
     }
 
     refreshStatus();
+  }
+
+  // ---------- iPhone App 的提醒卡（本地通知，见 ios/runtime/reminder.js）----------
+  const APP_NOTIFY_PATH = '「设置 → 通知 → 英语学习库」';
+
+  // 今天 / 明天 / M月D日；date 为 YYYY-MM-DD
+  function dayLabel(date) {
+    const [y, m, d] = date.split('-').map(Number);
+    const now = new Date();
+    const days = Math.round((new Date(y, m - 1, d) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    return ['今天', '明天'][days] || `${m}月${d}日`;
+  }
+
+  // 状态行：文字、样式，以及要不要显示「去系统设置」或「允许通知」按钮
+  function appReminderStatus(cfg, s) {
+    if (s.error) return { cls: 'err', text: `提醒没有排好（${s.error.code}）：${s.error.message}。重新打开 App 会再试一次。` };
+    if (!cfg.enabled) return { cls: 'warn', text: s.permission === 'default' ? '未开启。打开时手机会询问是否允许通知。' : '未开启。' };
+    if (s.permission === 'denied') {
+      return { cls: 'err', text: `提醒不会弹出：手机没有允许本 App 发通知。请到${APP_NOTIFY_PATH}打开「允许通知」，回来后自动生效。`, action: 'settings' };
+    }
+    if (s.permission !== 'granted') return { cls: 'warn', text: '提醒还没生效：需要先允许通知。', action: 'request' };
+    const next = s.nextDate ? `下次提醒：${dayLabel(s.nextDate)} ${cfg.time}` : '';
+    const met = s.metToday ? '今天已达标，不再提醒。' : '';
+    if (!s.banner) {
+      return { cls: 'warn', text: `已开启，${met}${next}。横幅被关掉了，提醒只会出现在通知中心；可到${APP_NOTIFY_PATH}打开「横幅」。`, action: 'settings' };
+    }
+    return { cls: 'ok', text: `已开启。${met}${next}` };
+  }
+
+  async function loadAppReminderCard(wrap, pwa, reminder) {
+    const slot = wrap.querySelector('#pln-rem-slot');
+    // 页面每次显示都重排一次：刚从别的页做完题过来，状态要是最新的
+    const synced = reminder.sync();
+    if (reminder.getState().supported === null) await synced; // 还不知道原生支不支持，先等结果
+    if (!reminder.getState().supported) {
+      slot.remove();
+      return;
+    }
+    const card = document.createElement('div');
+    card.className = 'pln-card';
+    card.id = 'pln-rem-card';
+    card.innerHTML =
+      '<h3>⏰ 学习提醒</h3>' +
+      '<div class="pln-rem-row">' +
+      '<label class="pln-rem-switch"><input type="checkbox" id="pln-rem-on"> 开启每日提醒</label>' +
+      // 字号小于 16px 的输入框，iOS 点上去会把整页放大
+      '<input class="pln-rem-time" id="pln-rem-time" type="time" style="font-size:16px">' +
+      '</div>' +
+      '<div class="pln-rem-status" id="pln-rem-status"></div>' +
+      '<button class="pln-btn small" id="pln-rem-action" type="button" style="margin-top:10px"></button>' +
+      '<div class="pln-note" style="margin-top:10px">到点时手机弹一条通知，不用联网，App 关着也会弹；当天「听说读写」已全部达标就不弹。' +
+      '提醒按当前档案的设置和进度走，切换档案后换成那个档案的。连续约两个月没打开 App 会自动停，打开一次就恢复。</div>';
+    slot.replaceWith(card);
+    bindAppReminderCard(card, pwa, reminder);
+  }
+
+  function bindAppReminderCard(card, pwa, reminder) {
+    const remOn = card.querySelector('#pln-rem-on');
+    const remTime = card.querySelector('#pln-rem-time');
+    const remStatus = card.querySelector('#pln-rem-status');
+    const action = card.querySelector('#pln-rem-action');
+
+    function refresh() {
+      const cfg = pwa.getReminder();
+      const status = appReminderStatus(cfg, reminder.getState());
+      remOn.checked = cfg.enabled;
+      remTime.value = cfg.time;
+      remTime.disabled = !cfg.enabled;
+      remStatus.className = 'pln-rem-status ' + status.cls;
+      remStatus.textContent = status.text;
+      action.hidden = !status.action;
+      action.textContent = status.action === 'request' ? '允许通知' : '打开系统设置';
+      action.onclick = status.action === 'request' ? turnOn : openSettings;
+    }
+
+    // 被拒绝时开关仍保持打开：用户去系统设置允许之后，回来就自动生效，不用再开一次
+    async function turnOn() {
+      remOn.disabled = true;
+      pwa.setReminder({ enabled: true, time: remTime.value || '20:00' });
+      try {
+        await reminder.requestPermission();
+        await reminder.sync();
+      } catch (e) {
+        if (NCE.toast) NCE.toast(`开启提醒失败：${e.message}`, 'error');
+      }
+      remOn.disabled = false;
+      refresh();
+    }
+
+    async function openSettings() {
+      try {
+        await reminder.openSettings();
+      } catch (e) {
+        if (NCE.toast) NCE.toast(`打不开系统设置，请手动到${APP_NOTIFY_PATH}`, 'error');
+      }
+    }
+
+    remOn.onchange = () => {
+      if (remOn.checked) {
+        turnOn();
+        return;
+      }
+      pwa.setReminder({ enabled: false });
+      reminder.sync();
+    };
+    // iOS 的时间滚轮每转一格就触发一次 change，停下来再保存和重排
+    let timeTimer = null;
+    remTime.onchange = () => {
+      clearTimeout(timeTimer);
+      timeTimer = setTimeout(() => {
+        pwa.setReminder({ time: remTime.value || '20:00' });
+        reminder.sync();
+      }, 400);
+    };
+
+    // 重排结束（含从系统设置回来后那次）就刷新；页面重绘后旧卡已不在文档里，顺便退订
+    const off = reminder.onChange(() => {
+      if (card.isConnected) refresh();
+      else off();
+    });
+    refresh();
   }
 
   NCE.registerFeature({
