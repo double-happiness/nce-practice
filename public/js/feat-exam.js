@@ -33,8 +33,8 @@
     .ex-badge.pass { background: #dcfce7; color: #15803d; }
     .ex-badge.fail { background: #fee2e2; color: #b91c1c; }
 
-    /* 答题页 */
-    .ex-bar { position: sticky; top: 0; z-index: 5; background: #fff; border: 1px solid #e2e8f0;
+    /* 答题页；计时条吸在顶栏下沿，top 写 0 会被吸顶的顶栏盖住 */
+    .ex-bar { position: sticky; top: var(--topbar-h, 64px); z-index: 5; background: #fff; border: 1px solid #e2e8f0;
       border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center;
       gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
     .ex-timer { font-size: 20px; font-weight: 700; color: #111; font-variant-numeric: tabular-nums; }

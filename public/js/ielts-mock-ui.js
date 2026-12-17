@@ -70,7 +70,8 @@
     .iem-step.skipped{opacity:.65}
     .iem-step b{display:block;font-size:14px;color:var(--ink)}
     .iem-step span{font-size:12px;color:var(--muted)}
-    .iem-bar{position:sticky;top:0;z-index:6;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+    /* 吸在顶栏下沿；顶栏本身也吸顶且层级更高，top 写 0 会整条被它盖住 */
+    .iem-bar{position:sticky;top:var(--topbar-h,64px);z-index:6;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
     html[data-theme=midnight] .iem-bar{background:#0f1424}
     .iem-bar-row{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
     .iem-phase{font-weight:800;color:var(--ink);font-size:14px}
@@ -1367,7 +1368,8 @@
     const el = root && root.querySelector(`.iem-group[data-si="${si}"][data-gi="${gi}"]`);
     const bar = root && root.querySelector('.iem-bar');
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 16;
+    const topbar = document.querySelector('.topbar'); // 顶栏和状态条叠着吸顶，两个的高度都要让开
+    const top = el.getBoundingClientRect().top + window.scrollY - (topbar ? topbar.offsetHeight : 0) - (bar ? bar.offsetHeight : 0) - 16;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
