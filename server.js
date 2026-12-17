@@ -24,20 +24,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 // 浏览器会自动请求 favicon，未提供时避免 404 噪音
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 
-// 导入备份（覆盖或合并）前先给全部学习数据做一份快照，导错了可以拷回来。
-// 放在这里而不是 routes/backup.js：iPhone App 只加载 routes，导入前的快照由原生做。
+// 把「导入前快照」交给 routes/backup.js，由它在确定有东西要写时调用。
+// 不让它自己 require：iPhone App 只加载 routes，那边的快照由原生在分发请求之前做。
 app.post('/api/backup/import', (req, res, next) => {
-  const body = req.body || {};
-  if (body.app !== 'nce' || !body.data) return next(); // 不是备份文件，路由会返回 400，不用做快照
-  try {
-    snapshotPreImport();
-  } catch (e) {
-    console.error('导入前快照失败:', e.message);
-    if (body.mode === 'merge') {
-      return res.status(503).json({ ok: false, error: `合并前的自动备份没做成（${e.code || e.message}），为保护现有数据已取消合并` });
-    }
-    // 覆盖导入一直不依赖快照，快照失败不拦
-  }
+  res.locals.takeSnapshot = snapshotPreImport;
   next();
 });
 

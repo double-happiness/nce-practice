@@ -16,10 +16,13 @@
 //
 // 合并导入（同一接口，请求体带 mode: 'merge'）：
 // - 结构校验、逐键写入、写到一半失败的报错都和覆盖相同；合并规则见 lib/backup-merge.js。
-// - 当前档案里结构已经坏掉的键同样跳过，不拿坏数据去合；没有变化的键不写文件。
+// - 当前档案里结构已经坏掉的键同样跳过，不拿坏数据去合；没有变化的键不写文件，全都没变化时也不做快照。
 // - 响应 { ok: true, mode: 'merge', restored: [写入的键], modules: [各模块新增、更新多少], skipped, skippedReasons }。
 //   写到一半失败可以直接再合并一次：已经合并过的部分重复合并不会变。
 // - 不带 mode（或 mode: 'overwrite'）是覆盖；别的值一律 400，拼错时不会误覆盖。
+//
+// 导入前快照（网页版）：server.js 通过 res.locals.takeSnapshot 交进来，确定有键要写时才做；
+// 做不成时合并返回 503 并取消，覆盖照常继续。App 里没有它，由原生在分发请求之前做。
 //
 // 合并预览（POST /backup/merge-preview）：只计算不写入。单独一个路径而不是导入接口的参数，因为：
 // - 页面文件更新了、服务还没重启时，旧服务会忽略不认识的参数、直接覆盖导入；换成新路径只会得到 404；
@@ -259,6 +262,19 @@ router.post('/backup/import', (req, res) => {
   const toWrite = merging ? plan.toWrite : plan.valid;
   const extra = merging ? { mode, modules: plan.modules } : {};
 
+  let finishSnapshot = () => {};
+  if (toWrite.length && res.locals.takeSnapshot) {
+    try {
+      finishSnapshot = res.locals.takeSnapshot();
+    } catch (e) {
+      console.error(`[backup] 导入前快照失败：${e.message}`);
+      if (merging) {
+        return res.status(503).json({ ok: false, error: `合并前的自动备份没做成（${e.code || e.message}），为保护现有数据已取消合并` });
+      }
+      // 覆盖导入一直不依赖快照，快照失败不拦
+    }
+  }
+
   // 第二步：统一写入。单个文件是原子的，多个文件之间不是；中途失败就停下，
   // 告诉用户哪些键已经写入、哪个键失败、哪些还没写，方便用快照回退到导入前
   const restored = [];
@@ -268,6 +284,7 @@ router.post('/backup/import', (req, res) => {
       writeJSONAtomic(fileOf(key), value);
     } catch (e) {
       console.error(`[backup] 导入写入 ${key} 失败：${e.message}`);
+      finishSnapshot(false);
       const notWritten = toWrite.slice(i + 1).map((x) => x.key);
       return res.status(500).json({
         ok: false,
@@ -285,6 +302,7 @@ router.post('/backup/import', (req, res) => {
     }
     restored.push(key);
   }
+  finishSnapshot(true);
   res.json({ ok: true, restored, skipped, skippedReasons, ...extra });
 });
 

@@ -147,11 +147,12 @@
     return (r.skipped || []).map((k) => `${keyLabel(k)}：${reasons[k] || '未通过结构校验'}`);
   }
 
-  // 导入写坏了怎么回到导入前：两边导入前都会自动做快照（网页版 lib/snapshot.js，App 由原生做）
+  // 写到一半失败后怎么回到导入前：两边导入前都会自动做快照。网页版失败那次的快照目录带 -unfinished 后缀，
+  // 重试不会挤掉它（lib/snapshot.js）；App 的快照由原生做，没有这个标记，重试后要挑时间最早的那份
   function rollbackHint() {
     return window.__NCE_APP__
-      ? '想回到导入前的状态：在 App 信息页恢复导入前自动做的快照（pre-import）。'
-      : '想回到导入前的状态：在 data/backups/ 里找到 pre-import- 开头、时间最近的那个目录（导入前自动做的快照），' +
+      ? '想回到导入前的状态：在 App 信息页恢复导入前自动做的快照（pre-import）；重试过几次的话，选第一次失败时的那份。'
+      : '想回到导入前的状态：在 data/backups/ 里找到名字以 -unfinished 结尾的目录（这次导入前自动做的快照），' +
         '把里面当前档案的文件拷回 data/profiles/<档案 id>/。';
   }
 

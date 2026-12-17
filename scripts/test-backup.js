@@ -19,7 +19,8 @@
  *   - 导出带档案名和图标；合并预览不写文件；
  *   - 合并导入：两个临时档案当两台设备，用真实接口各学各的，互相合并后数据一致、再合并一次没有变化；
  *     坏结构跳过、mode 拼错返回 400、写到一半失败后再合并一次能补齐；
- *   - 导入前快照：覆盖和合并都会做，最多留 5 份；快照做不成时合并返回 503、覆盖照常。
+ *   - 导入前快照：有东西要写才做，最多留 5 份；写到一半失败后反复重试也不会挤掉合并前那份；
+ *     快照做不成时合并返回 503、覆盖照常。
  *   合并规则本身的随机测试在 scripts/test-backup-merge.js。
  *
  * 【隔离方案】与 scripts/test-ielts-api.js 相同：lib/profile.js 的数据目录写死为 <repo>/data/profiles，
@@ -602,21 +603,28 @@ test('合并写到一半失败：500 列出进度；障碍排除后再合并一�
   assert.strictEqual(after.data.words.states.zebra.level, 1);
 });
 
-test('导入前快照：覆盖和合并都做，内容是导入前的数据，最多留 5 份；做不成时合并返回 503', async () => {
+test('导入前快照：覆盖和合并都做，内容是导入前的数据，最多留 5 份；没有变化的合并不做；做不成时合并返回 503', async () => {
   const b = await exportBackup();
   const before = readFiles(profileDir());
+  const star = (word) => ({ vocab: { stars: [{ word, cn: '快照' }] } });
   const snapshotAfter = async (payload) => {
     const old = new Set(preImportSnapshots());
     isOk(await post('/api/backup/import', payload));
-    const fresh = preImportSnapshots().filter((f) => !old.has(f));
-    assert.strictEqual(fresh.length, 1, '每次导入应多一份快照');
-    return readFiles(path.join(SNAPSHOT_DIR, fresh[0], ctx.tempId));
+    return preImportSnapshots().filter((f) => !old.has(f));
   };
-  const star = { vocab: { stars: [{ word: 'snapshot', cn: '快照' }] } };
-  assert.deepStrictEqual(await snapshotAfter({ ...b, data: star, mode: 'merge' }), before);
-  assert.deepStrictEqual((await snapshotAfter({ ...b, data: star }))['progress.json'], before['progress.json']);
-  for (let i = 0; i < 6; i++) isOk(await post('/api/backup/import', { ...b, mode: 'merge' }));
+  const [first, ...more] = await snapshotAfter({ ...b, data: star('snapshot'), mode: 'merge' });
+  assert.deepStrictEqual(more, []);
+  assert.deepStrictEqual(readFiles(path.join(SNAPSHOT_DIR, first, ctx.tempId)), before);
+
+  // 没有变化的合并、全部不合格的覆盖：什么都不写，也就不做快照，不会把上面那份挤掉
+  for (let i = 0; i < 7; i++) assert.deepStrictEqual(await snapshotAfter({ ...b, data: star('snapshot'), mode: 'merge' }), []);
+  assert.deepStrictEqual(await snapshotAfter({ ...b, data: { vocab: { stars: 'bad' } } }), []);
+  assert.ok(preImportSnapshots().includes(first));
+
+  assert.strictEqual((await snapshotAfter({ ...b, data: star('snapshot') })).length, 1, '覆盖导入也做');
+  for (let i = 0; i < 6; i++) assert.strictEqual((await snapshotAfter({ ...b, data: star(`s${i}`), mode: 'merge' })).length, 1);
   assert.strictEqual(preImportSnapshots().length, 5);
+  assert.ok(!preImportSnapshots().includes(first), '超过 5 份时清掉最早的');
 
   // 快照目录换成文件：复制必然失败
   const held = `${SNAPSHOT_DIR}-held`;
@@ -624,7 +632,7 @@ test('导入前快照：覆盖和合并都做，内容是导入前的数据，�
   fs.writeFileSync(SNAPSHOT_DIR, '');
   try {
     const now = readFiles(profileDir());
-    const r = await post('/api/backup/import', { ...b, data: { vocab: { stars: [{ word: 'nosnapshot' }] } }, mode: 'merge' });
+    const r = await post('/api/backup/import', { ...b, data: star('nosnapshot'), mode: 'merge' });
     assert.strictEqual(r.status, 503);
     assert.match(r.body.error, /已取消合并/);
     assert.deepStrictEqual(readFiles(profileDir()), now, '合并取消后数据不动');
@@ -633,6 +641,42 @@ test('导入前快照：覆盖和合并都做，内容是导入前的数据，�
     fs.rmSync(SNAPSHOT_DIR, { force: true });
     fs.renameSync(held, SNAPSHOT_DIR);
   }
+});
+
+test('合并写到一半失败后反复重试：合并前的那份快照一直在；成功后恢复成普通快照', async () => {
+  const b = await exportBackup();
+  const before = readFiles(profileDir());
+  const payload = (i) => ({
+    ...b,
+    mode: 'merge',
+    data: {
+      srs: { items: { [`1-1-${i}`]: { step: 0, dueAt: 1, reps: 0, lapses: 0, addedAt: 1 } } },
+      words: { states: { retry: { level: 1, correct: 0, wrong: 0, ts: 1 } }, extras: {} },
+    },
+  });
+  const wordsFile = path.join(profileDir(), 'words.json');
+  const unfinished = () => preImportSnapshots().filter((f) => f.endsWith('-unfinished'));
+  fs.rmSync(wordsFile);
+  fs.mkdirSync(wordsFile); // srs 写得进去，words 必然失败
+  let held;
+  try {
+    for (let i = 0; i < 8; i++) {
+      const r = await post('/api/backup/import', payload(i)); // 每次带一条新的 srs，保证每次都有东西要写、都会做快照
+      assert.deepStrictEqual([r.status, r.body.restored, r.body.failed], [500, ['srs'], 'words']);
+      held = held || unfinished()[0];
+      assert.deepStrictEqual(unfinished(), [held], `第 ${i + 1} 次重试后，受保护的应当还是第一次那份`);
+    }
+  } finally {
+    fs.rmSync(wordsFile, { recursive: true, force: true });
+    fs.writeFileSync(wordsFile, before['words.json']);
+    for (const f of fs.readdirSync(profileDir())) if (f.startsWith('words.json.tmp.')) fs.rmSync(path.join(profileDir(), f));
+  }
+  const srs = fs.readFileSync(path.join(SNAPSHOT_DIR, held, ctx.tempId, 'srs.json'), 'utf8');
+  assert.strictEqual(srs, before['srs.json'], '快照里应是第一次合并之前的数据');
+  assert.strictEqual(preImportSnapshots().length, 6, '受保护的 1 份 + 最近 5 份');
+  isOk(await post('/api/backup/import', payload(0)));
+  assert.deepStrictEqual(unfinished(), []);
+  assert.ok(preImportSnapshots().includes(held.replace('-unfinished', '')), '成功后去掉标记，内容还在');
 });
 
 // =====================================================================
