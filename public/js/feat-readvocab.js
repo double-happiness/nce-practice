@@ -14,7 +14,7 @@
     .rsv-intro { background: #f4fff7; border: 1px solid #d4edda; border-radius: 12px; padding: 16px 18px; font-size: 14px; color: #334; line-height: 1.8; }
     .rsv-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
     .rsv-row label { font-size: 14px; color: #555; }
-    .rsv-row select { padding: 7px 10px; border: 1px solid #ccd; border-radius: 8px; font-size: 14px; }
+    .rsv-row select { padding: 7px 34px 7px 10px; border: 1px solid #ccd; border-radius: 8px; font-size: 14px; }
     .rsv-btn { padding: 9px 18px; border: 1px solid #cfd6e6; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; color: #223; }
     .rsv-btn:hover { background: #f0f3fb; }
     .rsv-btn.primary { background: #15803d; border-color: #15803d; color: #fff; }

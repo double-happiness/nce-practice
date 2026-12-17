@@ -14,7 +14,7 @@
     .ex-h { font-size: 18px; font-weight: 700; color: #111; margin: 0 0 14px; }
     .ex-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
     .ex-row label { font-size: 14px; color: #444; display: flex; align-items: center; gap: 6px; }
-    .ex-row select { padding: 6px 10px; border: 1px solid #d0d7de; border-radius: 8px; font-size: 14px; }
+    .ex-row select { padding: 6px 34px 6px 10px; border: 1px solid #d0d7de; border-radius: 8px; font-size: 14px; }
     .ex-btn { padding: 9px 20px; border: 1px solid #2563eb; background: #2563eb; color: #fff;
       border-radius: 9px; cursor: pointer; font-size: 15px; font-weight: 600; }
     .ex-btn:hover { background: #1d4ed8; }

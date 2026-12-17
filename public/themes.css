@@ -56,10 +56,10 @@ html[data-theme=paper] {
 /* 米底上把纯白控件换成暖白，避免突兀（排除选中态，保留其渐变高亮） */
 html[data-theme=paper] .chip:not(.active),
 html[data-theme=paper] .btn:not(.primary),
-html[data-theme=paper] select,
 html[data-theme=paper] .fill-input,
 html[data-theme=paper] .q-card,
 html[data-theme=paper] .r-card { background: #fdfaf1; }
+html[data-theme=paper] select { background-color: #fdfaf1; } /* 用 background 简写会把下拉箭头（background-image）一起清掉 */
 html[data-theme=paper] .option:hover { background: #f7efdd; }
 html[data-theme=paper] .option.selected { background: #f3e8ce; }
 
@@ -88,8 +88,12 @@ html[data-theme=midnight] .tabs { background: rgba(255, 255, 255, .04); }
 html[data-theme=midnight] .tab:hover { background: rgba(255, 255, 255, .07); color: #fff; }
 html[data-theme=midnight] .chip:not(.active),
 html[data-theme=midnight] .btn:not(.primary),
-html[data-theme=midnight] select,
 html[data-theme=midnight] .fill-input { background: rgba(255, 255, 255, .07); }
+/* 用 background 简写会把下拉箭头（background-image）一起清掉；箭头换成浅色，图形同 styles.css 的 select */
+html[data-theme=midnight] select {
+  background-color: rgba(255, 255, 255, .07);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a3abc2' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
+}
 html[data-theme=midnight] select option { background: #141a2b; color: var(--ink); }
 html[data-theme=midnight] .btn.ghost { background: transparent; }
 html[data-theme=midnight] .btn.ghost:hover { background: rgba(255, 255, 255, .07); }

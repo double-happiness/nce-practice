@@ -62,6 +62,7 @@
     .wd-toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
     .wd-toolbar label { font-size: 13px; color: #555; display: flex; align-items: center; gap: 4px; }
     .wd-toolbar select, .wd-toolbar input[type=text] { padding: 5px 9px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 14px; }
+    .wd-toolbar select { padding-right: 34px; } /* 给下拉箭头留位置，见 styles.css 的 select */
     .wd-toolbar input[type=text] { min-width: 180px; }
     .wd-msg { text-align: center; color: #94a3b8; padding: 24px 0; }
     .wd-empty { text-align: center; color: #94a3b8; padding: 40px 0; }

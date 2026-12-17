@@ -17,7 +17,7 @@
     .gv-meta { font-size: 13px; color: #64748b; margin: 10px 0 0; }
     .gv-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
     .gv-row label { font-size: 14px; color: #555; }
-    .gv-row select { padding: 7px 10px; border: 1px solid #ccd; border-radius: 8px; font-size: 14px; }
+    .gv-row select { padding: 7px 34px 7px 10px; border: 1px solid #ccd; border-radius: 8px; font-size: 14px; }
     .gv-btn { padding: 9px 18px; border: 1px solid #cfd6e6; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; color: #223; }
     .gv-btn:hover { background: #f0f3fb; }
     .gv-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }

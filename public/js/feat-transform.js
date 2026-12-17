@@ -38,7 +38,7 @@
       '.tf-mode .tf-chip{font-size:13px;padding:5px 12px}' +
       '.tf-unit-group{width:100%;margin:4px 0 8px}' +
       '.tf-unit-sec{font-size:12px;color:#889;font-weight:600;margin:8px 0 4px}' +
-      '.tf-select{padding:8px 10px;border:1px solid #ccd;border-radius:8px;font-size:15px}' +
+      '.tf-select{padding:8px 34px 8px 10px;border:1px solid #ccd;border-radius:8px;font-size:15px}' +
       '.tf-btn{padding:9px 16px;border:1px solid #cfd6e6;border-radius:8px;background:#fff;cursor:pointer;font-size:15px;color:#223}' +
       '.tf-btn:hover{background:#f0f3fb}' +
       '.tf-btn.primary{background:#2b57d6;border-color:#2b57d6;color:#fff}' +

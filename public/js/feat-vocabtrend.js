@@ -20,7 +20,7 @@
     .vtd-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
     .vtd-row label { font-size: 14px; color: #555; }
     .vtd-row select {
-      padding: 7px 10px; border: 1px solid #ccd; border-radius: 8px; font-size: 14px;
+      padding: 7px 34px 7px 10px; border: 1px solid #ccd; border-radius: 8px; font-size: 14px;
     }
     .vtd-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #556; margin-bottom: 8px; }
     .vtd-legend span { display: inline-flex; align-items: center; gap: 6px; }
