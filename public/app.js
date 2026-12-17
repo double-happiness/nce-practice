@@ -2844,7 +2844,7 @@ async function openLesson(book, lesson, opts) {
       <div class="article-view" id="articleView"></div>
     </div>` +
     `<div class="sec-title">📝 重点单词 <button class="btn ghost small" id="readAllWords">🔊 全部单词连读</button></div>` +
-    `<div class="words-wrap"><table class="words"><tr><th>单词</th><th>词性</th><th>释义</th><th>例句（原创）</th></tr>${words}</table></div>` +
+    `<div class="words-wrap"><table class="words"><thead><tr><th>单词</th><th>词性</th><th>释义</th><th>例句（原创）</th></tr></thead><tbody>${words}</tbody></table></div>` +
     `<div class="sec-title">📐 语法精讲</div>${camRow}${grammar}` +
     `<div class="sec-title">💡 理解与记忆方法</div><div class="tips-box">${escapeHtml(l.tips || '').replace(/①|②|③|④/g, '<br>$&')}</div>` +
     (l.notes
