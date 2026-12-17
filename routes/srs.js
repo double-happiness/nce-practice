@@ -11,12 +11,9 @@ const wordSrs = require('../lib/word-srs');
 const dlgSrs = require('../lib/dialogue-srs');
 const ieltsSrs = require('../lib/ielts-srs');
 const { collectTurnAnswers } = require('../lib/dialogue-grade');
+const { applyReview, DAY } = require('../lib/study-rules');
 
 const router = express.Router();
-
-const STEPS = [0, 1, 2, 4, 7, 15, 30, 60];
-const DAY = 86400000;
-const LAPSE_DELAY = 600000;
 
 function load() {
   const obj = readJSON(profile.file('srs.json'), { items: {} });
@@ -181,15 +178,7 @@ router.post('/srs/grade', (req, res) => {
   const now = Date.now();
   const it = db.items[id] || { step: 0, dueAt: now, reps: 0, lapses: 0, addedAt: now };
 
-  it.reps++;
-  if (graded.correct) {
-    it.step = Math.min(it.step + 1, STEPS.length - 1);
-    it.dueAt = now + STEPS[it.step] * DAY;
-  } else {
-    it.step = 0;
-    it.dueAt = now + LAPSE_DELAY;
-    it.lapses++;
-  }
+  applyReview(it, graded.correct, now);
   db.items[id] = it;
   save(db);
 

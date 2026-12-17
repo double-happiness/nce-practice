@@ -6,6 +6,7 @@ const express = require('express');
 const data = require('../lib/data');
 const progress = require('../lib/progress');
 const { isCorrect } = require('../lib/grade');
+const { tallyQuestion } = require('../lib/study-rules');
 
 const router = express.Router();
 
@@ -120,13 +121,9 @@ router.post('/grade', (req, res) => {
       lesson: q.lesson,
     });
 
-    p.attempts.push({ id: q.id, correct, response: item.response, ts });
-    const pq = p.perQuestion[q.id] || { seen: 0, correct: 0 };
-    pq.seen++;
-    if (correct) pq.correct++;
-    p.perQuestion[q.id] = pq;
-    if (correct) delete p.wrong[q.id];
-    else p.wrong[q.id] = (p.wrong[q.id] || 0) + 1;
+    const attempt = { id: q.id, correct, response: item.response, ts };
+    p.attempts.push(attempt);
+    tallyQuestion(p, attempt);
   }
 
   progress.save(p);

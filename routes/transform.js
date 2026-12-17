@@ -8,6 +8,7 @@ const { readJSON, writeJSONAtomic } = require('../lib/store');
 const { KINDS, isCorrectStep } = require('../lib/transform-util');
 const { answerCn } = require('../lib/transform-cn');
 const cambridge = require('../lib/cambridge-grammar');
+const { tallyStep } = require('../lib/study-rules');
 
 const router = express.Router();
 
@@ -160,12 +161,9 @@ router.post('/transform/grade', (req, res) => {
   const correct = isCorrectStep(st, response);
 
   const db = load();
-  db.attempts.push({ id, step: idx, kind: st.kind, correct, ts: Date.now() });
-  const key = `${id}#${idx}`;
-  const ps = db.perStep[key] || { seen: 0, correct: 0 };
-  ps.seen++;
-  if (correct) ps.correct++;
-  db.perStep[key] = ps;
+  const attempt = { id, step: idx, kind: st.kind, correct, ts: Date.now() };
+  db.attempts.push(attempt);
+  tallyStep(db, attempt);
   save(db);
 
   res.json({
