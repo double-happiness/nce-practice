@@ -144,8 +144,8 @@ ios/
   NCE/App/               AppDelegate、SceneDelegate、WebViewController、AppSchemeHandler、
                          UserScriptLoader、DownloadCoordinator（含 ShareSheet）、AppLog、AppPaths、AppConfig
   NCE/Bridge/            BridgeModule（协议、错误码）、BridgeRouter（含内置 CoreBridge）、SelftestBridge；
-                         StorageBridge（T6 桩）、SpeechBridge（T7 桩）
-  NCE/Storage/           OverlayStore、SnapshotManager、PackWriter（T6 桩）
+                         StorageBridge（学习数据）、SpeechBridge（语音识别）、NotifyBridge（每日提醒的本地通知，L3）
+  NCE/Storage/           OverlayStore、SnapshotManager、PackWriter、StorageBackgroundTask
   NCE/Resources/         Assets.xcassets（图标取自 public/icon.svg）、smoke-probe.js（T0 冒烟探针）
   NCETests/              XCTest（Range 解析、路径逃逸、注入路径、文件名清洗）
   runtime/*.js           App 注入脚本（UMD，T3–T8 的接口桩）
@@ -182,10 +182,11 @@ JS 调原生：`window.webkit.messageHandlers.nce.postMessage({ op, args })` 返
 | `selftest.report` | ✅ T0 | `{ phase, result }` → 写 `Documents/selftest/<phase>.json`，回复 `{ path }`；phase 只允许 `[A-Za-z0-9_-]{1,40}`，result 必须是 JSON 对象或数组 |
 | `fs.*` | 桩（T6） | 回复 `E_TODO`；`/__native/fs/pack` 返回 501 |
 | `speech.*` | 桩（T7） | 回复 `E_TODO` |
+| `notify.*` | ✅ L3 | 每日提醒的本地通知：`status`、`request`、`schedule`、`cancel`、`settings`、`tapped`，参数和返回见设计 §8.4。排期由 `ios/runtime/reminder.js` 触发，通知正文固定写在 `NotifyBridge.swift` |
 
 错误码：§8.4 的 `E_BAD_ARGS`、`E_PATH`、`E_IO`、`E_NO_SPACE`、`E_NOT_FOUND`、`E_BUSY`、`E_DENIED`、`E_UNSUPPORTED`，加上路由层的 `E_UNKNOWN_OP`（op 不在白名单）、`E_FORBIDDEN`（来源不合法），以及接口桩专用的 `E_TODO`。
 
-原生调 JS：`BridgeHost.emit(channel:payload:)` → `window.__NCE_APP__.bridge._emit(channel, payload)`（`callAsyncJavaScript`，参数不拼字符串）；页面还没有 `__NCE_APP__` 时静默忽略。已接好 channel `app` 的 `foreground` / `background` / `memoryWarning`。
+原生调 JS：`BridgeHost.emit(channel:payload:)` → `window.__NCE_APP__.bridge._emit(channel, payload)`（`callAsyncJavaScript`，参数不拼字符串）；页面还没有 `__NCE_APP__` 时静默忽略。已接好 channel `app` 的 `foreground` / `background` / `memoryWarning`，channel `notify` 的 `active` / `timechange` / `fired` / `tapped`。
 
 ## 沙盒目录与日志
 
@@ -202,6 +203,20 @@ C=$(xcrun simctl get_app_container $UDID io.github.double-happiness.nce data)
 cat "$C"/Documents/Logs/app-*.log
 xcrun simctl spawn $UDID log stream --predicate 'subsystem == "io.github.double-happiness.nce"'   # 实时 os_log
 ```
+
+## 调试每日提醒
+
+- App 日志里搜 `[notify]`：每次排期有变化时记一行 `提醒已重排`，带 `count`（系统里实际待发条数）、`next`（最近一条的日期）、`added`、`removed`。
+- 看系统算出的触发时间（模拟器）：
+
+```bash
+xcrun simctl spawn <UDID> log show --last 5m --style compact \
+  --predicate 'process == "SpringBoard" AND category == "LocalNotifications"' | grep "trigger date"
+```
+
+- 通知权限不能用 `simctl privacy` 预授权，要手动点弹窗，或用 XCUITest 点。
+- 模拟器的「设置」里没有「通知」这一页，「打开系统设置」按钮会停在设置首页；可以走「App → 英语学习库 → 通知」。
+- 重置通知权限：卸载 App 再装（会清掉模拟器里的学习数据）。
 
 ## T0 验证结论（2026-12-16，iPhone 17 模拟器，iOS 26.4.1，Xcode 26.4.1）
 
