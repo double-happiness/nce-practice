@@ -760,6 +760,18 @@ test('由 dueAt 反推的复习时间等于真实的复习时间（每一档、�
   }
 });
 
+test('间隔表没有变：合并靠它从已存的 dueAt 倒推复习时间', () => {
+  assert.deepStrictEqual(
+    { STEPS: rules.STEPS, DAY: rules.DAY, LAPSE_DELAY: rules.LAPSE_DELAY },
+    { STEPS: [0, 1, 2, 4, 7, 15, 30, 60], DAY: 86400000, LAPSE_DELAY: 600000 },
+    '复习间隔表（lib/study-rules.js）被改了。用户已有的 dueAt 是按旧表算的，lastReviewAt 会把复习时间推错，' +
+      '合并两台设备时就会悄悄选错更新的那一边。请先按该文件里的说明把复习时间存进条目，再改表，最后更新这条测试。'
+  );
+  // 用写死的旧数据再核一遍：2026-12-01 08:00 复习，第 4 档（7 天）到期；答错 10 分钟后到期
+  assert.strictEqual(rules.lastReviewAt({ step: 4, dueAt: T0 + 7 * 86400000, reps: 4, lapses: 0, addedAt: 0 }), T0);
+  assert.strictEqual(rules.lastReviewAt({ step: 0, dueAt: T0 + 600000, reps: 5, lapses: 1, addedAt: 0 }), T0);
+});
+
 test('单词：最近标了「不认识」的不会被旧的「已掌握」盖掉；默写次数取较大', () => {
   const a = { states: { apple: { level: 3, correct: 5, wrong: 1, ts: T0 } }, extras: {} };
   const b = { states: { apple: { level: 0, correct: 2, wrong: 4, ts: T0 + 1 } }, extras: {} };
