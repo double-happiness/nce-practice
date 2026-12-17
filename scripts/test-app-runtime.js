@@ -1325,7 +1325,7 @@ test('boot：document start 同步建好 __NCE_APP__、固定 onLine、提供 nc
   await waitFor(() => app.version.app === '1.0 (7)', 1000, 'env.info');
   // 全部路由挂上，按文件名排序
   const routes = rt.localApi().routes();
-  assert.strictEqual(routes.length, 118, `路由数 ${routes.length}`);
+  assert.strictEqual(routes.length, 119, `路由数 ${routes.length}`);
   const files = rt.localApi().status().mounted;
   assert.deepStrictEqual(files, files.slice().sort());
   assert.strictEqual(files.length, 29);
@@ -1520,6 +1520,25 @@ test('boot：导入备份前先做 pre-import 快照；快照失败时返回 503
   assert.match(fail.body.error, /E_IO/);
   assert.strictEqual(rt.native.commits.length, commits, '没有导入');
   assert.deepStrictEqual((await rt.get('/api/ui-state')).body, { 'dct-best': 10 });
+});
+
+test('boot：合并导入同样先做 pre-import 快照；预览不做快照、不落盘；没有变化的合并不提交', async () => {
+  const rt = await startApp();
+  await rt.post('/api/ui-state', { 'dct-best': 50 });
+  const backup = (await rt.get('/api/backup/export')).body;
+  backup.data.ui = { 'dct-best': 90 };
+  const commits = rt.native.commits.length;
+  const preview = await rt.post('/api/backup/merge-preview', backup);
+  assert.strictEqual(preview.status, 200);
+  assert.strictEqual(preview.body.modules.find((m) => m.key === 'ui').updated, 1);
+  assert.deepStrictEqual([rt.native.snapshots.length, rt.native.commits.length], [0, commits], '预览不做快照、不提交');
+  const merged = await rt.post('/api/backup/import', { ...backup, mode: 'merge' });
+  assert.deepStrictEqual([merged.status, merged.body.restored], [200, ['ui']]);
+  assert.strictEqual(JSON.parse(rt.native.snapshots[0].files.get('data/profiles/default/ui.json'))['dct-best'], 50, '快照里是合并前的数据');
+  assert.strictEqual(JSON.parse(rt.native.files.get('data/profiles/default/ui.json'))['dct-best'], 90);
+  const after = rt.native.commits.length;
+  assert.deepStrictEqual((await rt.post('/api/backup/import', { ...backup, mode: 'merge' })).body.restored, []);
+  assert.strictEqual(rt.native.commits.length, after, '没有变化时不写文件');
 });
 
 test('boot：新建、切换、删除档案后同步 nce-app:pid、nce_pid 与 __NCE_APP__.profileId；删除时目录移入 .trash', async () => {
@@ -2268,6 +2287,29 @@ function buildCorpus() {
   });
   get('导入后 ui-state', '/api/ui-state');
   get('导入后 progress', '/api/progress');
+  // 合并：刚才覆盖时清掉了刷题记录，再把导出的备份合并回来，另加几条只有备份里有的
+  const mergeBody = (c) => {
+    const b = JSON.parse(JSON.stringify(c.backup));
+    const ts = c.now - 3 * 86400000;
+    b.profile = { name: '另一台设备', emoji: '📱' };
+    b.data.progress.attempts.push({ id: c.qids[0], correct: false, response: 'x', ts }, { id: c.qids[0], correct: true, response: 'a', ts: ts + 1 });
+    b.data.activity.log.push({ ts, correct: true, source: 'words' }, { ts, correct: true, source: 'words' });
+    b.data.srs.items[c.qids[0]] = { step: 3, dueAt: c.now + 86400000, reps: 4, lapses: 1, addedAt: ts };
+    b.data.words.states.merged = { level: 2, correct: 1, wrong: 0, ts };
+    b.data.ui['nce-viewed-lessons'] = ['1-1', '1-3'];
+    b.data.vocab = { stars: 'bad' };
+    return b;
+  };
+  post('backup/merge-preview', '/api/backup/merge-preview', mergeBody);
+  post('backup/merge-preview 格式不对 400', '/api/backup/merge-preview', { app: 'nce' });
+  get('预览后 progress 不变', '/api/progress');
+  post('backup/import 合并', '/api/backup/import', (c) => ({ ...mergeBody(c), mode: 'merge' }));
+  post('backup/import 再合并一次', '/api/backup/import', (c) => ({ ...mergeBody(c), mode: 'merge' }));
+  post('backup/import mode 拼错 400', '/api/backup/import', (c) => ({ ...mergeBody(c), mode: 'Merge' }));
+  get('合并后 progress', '/api/progress');
+  get('合并后 wrong', '/api/wrong');
+  get('合并后 badges', '/api/badges');
+  get('合并后 backup/export', '/api/backup/export');
   get('导入后 backup/info', '/api/backup/info');
   post('progress/reset', '/api/progress/reset');
   get('reset 后 progress', '/api/progress');
@@ -2480,7 +2522,7 @@ test('对拍：同一份请求语料在 App 运行时与真实 Express 上逐条
 // 只能走到错误路径的端点：写作 AI 批改在 App 里关闭（MVP，D4），两边都按「未开启」返回错误
 const EXPECTED_NO_2XX = ['POST /api/ielts/writing/:id/ai-review'];
 
-test('对拍：覆盖全部 118 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
+test('对拍：覆盖全部 119 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
   assert.ok(parity.routes, '依赖上一项对拍');
   const missing = parity.routes.filter((r) => !r.hits).map((r) => `${r.method} ${r.path}`);
   const noOk = parity.routes.filter((r) => r.hits && !r.ok && !EXPECTED_NO_2XX.includes(`${r.method} ${r.path}`)).map((r) => `${r.method} ${r.path}`);
