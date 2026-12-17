@@ -2148,14 +2148,36 @@ function bindPassageWords(root, book) {
   });
 }
 
-// 选中课文中的单词/短语，弹出查词典入口
+// 「查词典」浮动按钮：点了就查词、清掉选区，再由 onDone 移除按钮。放在哪里由调用方定
+function createLookupPop(text, book, className, onDone) {
+  const pop = document.createElement('button');
+  pop.type = 'button';
+  pop.className = className;
+  const label = text.length > 18 ? text.slice(0, 16) + '…' : text;
+  pop.textContent = `📕 查「${label}」`;
+  pop.onclick = (ev) => {
+    ev.stopPropagation();
+    goToDictionary(text, book);
+    window.getSelection().removeAllRanges();
+    onDone();
+  };
+  return pop;
+}
+
+const LOOKUP_MAX_LEN = 48; // 选区再长就是整句整段，不查
+const lookupBooks = new WeakMap(); // 绑定过选词查词典的容器 → 册号，触屏那一套按它判断选区在不在范围内
+let lastPointerType = ''; // 最近一次按下用的是 mouse / touch / pen，决定由哪一套弹
+
+// 选中课文中的单词/短语，弹出查词典入口。鼠标在松开时弹；触屏见下面的 bindTouchLookup
 function bindPassageLookup(root, book) {
   if (!root) return;
+  lookupBooks.set(root, book);
   let pop = null;
   function removePop() {
     if (pop) { pop.remove(); pop = null; }
   }
   root.onmouseup = (e) => {
+    if (lastPointerType === 'touch') return; // 轻点后浏览器会补发 mouseup，不处理，免得弹两次
     setTimeout(() => {
       if (e.target.closest('.pw')) {
         const sel = window.getSelection();
@@ -2164,28 +2186,93 @@ function bindPassageLookup(root, book) {
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed) return removePop();
       const raw = sel.toString().trim();
-      if (!raw || raw.length > 48) return removePop();
+      if (!raw || raw.length > LOOKUP_MAX_LEN) return removePop();
       const text = enOnly(raw) || raw;
       if (!text || text.length < 2) return removePop();
       removePop();
-      const range = sel.getRangeAt(0);
-      const rect = range.getBoundingClientRect();
-      pop = document.createElement('button');
-      pop.type = 'button';
-      pop.className = 'lookup-pop';
-      const label = text.length > 18 ? text.slice(0, 16) + '…' : text;
-      pop.textContent = `📕 查「${label}」`;
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      pop = createLookupPop(text, book, 'lookup-pop', removePop);
       pop.style.left = Math.min(rect.left, window.innerWidth - 180) + 'px';
       pop.style.top = (rect.bottom + 6) + 'px';
-      pop.onclick = (ev) => {
-        ev.stopPropagation();
-        goToDictionary(text, book);
-        sel.removeAllRanges();
-        removePop();
-      };
       document.body.appendChild(pop);
     }, 10);
   };
+}
+
+// ---------- 触屏选词查词典 ----------
+// iOS 长按选词、拖动选择手柄都不触发 mouseup，只有 selectionchange。这里在 document 上监听一次：
+// 手指离开屏幕、选区停下来之后才弹，选区一变就先收起，所以拖动过程中不会反复弹。
+const TOUCH_LOOKUP_DELAY_MS = 300;
+const TOUCH_LOOKUP_GAP = 20; // 按钮离选区的距离：让开选区右下角的选择手柄
+const TOUCH_LOOKUP_MENU = 70; // 系统「拷贝 / 查询」菜单占用的高度，它固定出现在选区上方（iOS 26 实测约 62）
+const TOUCH_LOOKUP_BOTTOM = 42; // 屏幕底部留给 Home 指示条的高度
+
+// 当前选区里可查的英文；不在绑定过的容器里、太长、没有英文，或已经滚出可见范围时返回 null
+function touchLookupTarget() {
+  const sel = window.getSelection();
+  if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
+  const range = sel.getRangeAt(0);
+  let root = range.startContainer;
+  while (root && !lookupBooks.has(root)) root = root.parentNode;
+  if (!root) return null;
+  const raw = sel.toString().trim();
+  if (!raw || raw.length > LOOKUP_MAX_LEN) return null;
+  const text = enOnly(raw);
+  if (text.length < 2 || !/[a-z]/i.test(text)) return null;
+  const rect = range.getBoundingClientRect();
+  const box = root.getBoundingClientRect();
+  const bar = document.querySelector('.topbar');
+  const top = Math.max(box.top, bar ? bar.getBoundingClientRect().bottom : 0);
+  if (rect.bottom <= top || rect.top >= Math.min(box.bottom, window.innerHeight)) return null;
+  return { text, rect, book: lookupBooks.get(root) };
+}
+
+function bindTouchLookup() {
+  let pop = null;
+  let timer = null;
+  let touching = false; // 手指还按在屏幕上
+  let tappingPop = false; // 正在点查词典按钮：点的时候系统可能先清掉选区，不能抢在 click 之前收起
+  function removePop() {
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function show() {
+    timer = null;
+    tappingPop = false;
+    removePop();
+    const target = touchLookupTarget();
+    if (!target) return;
+    const { text, rect, book } = target;
+    pop = createLookupPop(text, book, 'lookup-pop touch', removePop);
+    document.body.appendChild(pop);
+    const w = pop.offsetWidth;
+    const h = pop.offsetHeight;
+    const left = Math.min(Math.max(8, rect.left + rect.width / 2 - w / 2), window.innerWidth - w - 8);
+    // 放在选区下方，和选区上方的系统菜单错开；下方放不下时放到系统菜单的上面
+    let top = rect.bottom + TOUCH_LOOKUP_GAP;
+    if (top + h > window.innerHeight - TOUCH_LOOKUP_BOTTOM) top = rect.top - TOUCH_LOOKUP_MENU - h;
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(Math.max(8, top))}px`;
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = lastPointerType === 'touch' && !touching ? setTimeout(show, TOUCH_LOOKUP_DELAY_MS) : null;
+  }
+  function onChange() {
+    if (!tappingPop) removePop();
+    schedule();
+  }
+  function onTouch(e) {
+    touching = e.touches.length > 0;
+    if (e.type === 'touchstart') tappingPop = !!(pop && pop.contains(e.target));
+    schedule();
+  }
+  document.addEventListener('pointerdown', (e) => { lastPointerType = e.pointerType; }, { capture: true, passive: true });
+  ['touchstart', 'touchend', 'touchcancel'].forEach((type) => {
+    document.addEventListener(type, onTouch, { capture: true, passive: true });
+  });
+  document.addEventListener('selectionchange', onChange);
+  // 滚动时先收起，停下来后按新位置重新弹；capture 才收得到题干材料框自己的滚动
+  document.addEventListener('scroll', () => { if (pop || timer) onChange(); }, { capture: true, passive: true });
 }
 
 // 把一段文本按行拆成句子，每句带 🔊；可选中文翻译
@@ -3496,4 +3583,5 @@ function trackTopbarHeight() {
 }
 
 trackTopbarHeight();
+bindTouchLookup();
 init();
