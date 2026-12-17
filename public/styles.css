@@ -671,11 +671,16 @@ select:focus, .fill-input:focus { outline: none; border-color: var(--brand); box
   .learn-toc { max-height: 42vh; }
   .content-page { border-radius: 0 0 12px 8px; box-shadow: none; }
   .learn-placeholder { padding: 40px 12px; }
+  /* 课文页头部：操作按钮独占一行，「练本课语法」换到下一行靠右，不再被挤成竖排 */
+  #lessonDetailWrap .quiz-head { flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .lesson-actions { flex: 1 1 100%; }
+  #practiceThisBtn { margin-left: auto; white-space: nowrap; }
 }
 
 /* ---------------- 课程详情 ---------------- */
 .lesson-title { font-size: 24px; font-weight: 900; margin: 6px 0 2px; letter-spacing: .2px; }
 .lesson-title .cn { font-size: 15px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+@media (max-width: 560px) { .lesson-title .cn { display: block; margin-left: 0; } } /* 中文课名固定另起一行，不跟着英文折行位置变 */
 .lesson-scene {
   background: var(--accent-grad-soft); border-left: 4px solid var(--brand);
   padding: 14px 18px; border-radius: var(--radius-sm); margin: 16px 0 22px; font-size: 14px;
@@ -797,6 +802,8 @@ table.words .pos { color: var(--brand); font-size: 12px; font-weight: 600; }
 .art-tab.on { color: var(--brand, #2f6fed); border-bottom-color: var(--brand, #2f6fed); background: #fff; }
 .article-view { padding: 16px 18px; }
 .art-note { font-size: 13px; color: var(--muted, #6b7280); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+/* flex 会把「新概念」「英音原声」「课名」当成三个格子各自折行；窄屏放不下一行时按普通文字排 */
+@media (max-width: 760px) { .art-note { display: block; } }
 .art-empty { color: var(--muted, #6b7280); font-size: 14px; padding: 14px 0; }
 .passage-tools { margin-bottom: 8px; }
 .passage-tools .read-passage { display: inline-flex; align-items: center; gap: 4px; }
