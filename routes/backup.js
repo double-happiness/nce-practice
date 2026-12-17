@@ -10,12 +10,25 @@
 // - 合格但缺了必需字段的键（如来自还没刷过题的档案的 progress: {}）补空默认值后写入，保持覆盖语义。
 // - 先把所有键校验完，再统一写；校验阶段不动任何文件。写入中途失败（磁盘满、权限等）就停下，返回 500：
 //   { ok: false, error, restored: [已覆盖的键], failed: 失败的键, notWritten: [之后没写的键], skipped, skippedReasons }，
-//   方便用户用快照回退（网页版 data/backups/，App 里导入前会自动做快照）。多文件之间不做事务，和其他写接口一致。
+//   方便用户用快照回退（网页版 data/backups/pre-import-*，App 里在 App 信息页；导入前都会自动做一份）。
+//   多文件之间不做事务，和其他写接口一致。
 // - 整体不是 { app: 'nce', data: 对象 } 时 400。
+//
+// 合并导入（同一接口，请求体带 mode: 'merge'）：
+// - 结构校验、逐键写入、写到一半失败的报错都和覆盖相同；合并规则见 lib/backup-merge.js。
+// - 当前档案里结构已经坏掉的键同样跳过，不拿坏数据去合；没有变化的键不写文件。
+// - 响应 { ok: true, mode: 'merge', restored: [写入的键], modules: [各模块新增、更新多少], skipped, skippedReasons }。
+//   写到一半失败可以直接再合并一次：已经合并过的部分重复合并不会变。
+// - 不带 mode（或 mode: 'overwrite'）是覆盖；别的值一律 400，拼错时不会误覆盖。
+//
+// 合并预览（POST /backup/merge-preview）：只计算不写入。单独一个路径而不是导入接口的参数，因为：
+// - 页面文件更新了、服务还没重启时，旧服务会忽略不认识的参数、直接覆盖导入；换成新路径只会得到 404；
+// - App 对导入接口的每次请求都会先做快照，预览不该占用快照份数。
 const express = require('express');
 const path = require('path');
 const data = require('../lib/data');
 const { readJSON, writeJSONAtomic } = require('../lib/store');
+const { mergeModule } = require('../lib/backup-merge');
 
 const router = express.Router();
 
@@ -145,12 +158,27 @@ function checkKey(key, v) {
   return { value };
 }
 
+// 当前档案的名字和图标。写进备份只用来在合并前核对是不是同一个人的，旧代码会忽略这个字段
+function currentProfile() {
+  const { current, profiles } = profile.list();
+  const p = profiles.find((x) => x.id === current);
+  return { name: String(p.name || ''), emoji: String(p.emoji || '') };
+}
+
+// 备份里的档案信息；旧备份没有，来源又是用户文件，不合格就当没有
+function backupProfile(body) {
+  const p = body.profile;
+  if (!isPlainObject(p) || typeof p.name !== 'string' || !p.name.trim()) return null;
+  return { name: p.name.trim().slice(0, 20), emoji: typeof p.emoji === 'string' ? p.emoji.slice(0, 16) : '' };
+}
+
 // GET /backup/export —— 把 KEYS 对应的文件打包为可下载 JSON
 router.get('/backup/export', (req, res) => {
   const payload = {
     app: 'nce',
     version: 1,
     exportedAt: new Date().toISOString(),
+    profile: currentProfile(),
     data: readAll(),
   };
   res.setHeader('Content-Type', 'application/json');
@@ -158,29 +186,81 @@ router.get('/backup/export', (req, res) => {
   res.send(JSON.stringify(payload, null, 2));
 });
 
-// POST /backup/import —— 逐键校验，合格的键写回对应文件（语义见文件头）
-router.post('/backup/import', (req, res) => {
-  const body = req.body || {};
-  if (body.app !== 'nce' || !body.data || typeof body.data !== 'object') {
-    return res.status(400).json({ ok: false, error: '备份文件格式不正确（缺少 app:"nce" 或 data 对象）' });
-  }
-  // 第一步：所有键都校验完，再动任何文件
-  const toWrite = [];
+const isBackup = (body) => body.app === 'nce' && !!body.data && typeof body.data === 'object';
+const BAD_BACKUP = { ok: false, error: '备份文件格式不正确（缺少 app:"nce" 或 data 对象）' };
+
+// 校验备份里的每个键，合格的放进 valid: [{ key, value }]，不合格的记下原因
+function checkBackup(data) {
+  const valid = [];
   const skipped = [];
   const skippedReasons = {};
   for (const k of KEYS) {
-    if (!Object.prototype.hasOwnProperty.call(body.data, k)) continue;
-    const checked = checkKey(k, body.data[k]);
+    if (!Object.prototype.hasOwnProperty.call(data, k)) continue;
+    const checked = checkKey(k, data[k]);
     if (checked.error) {
       skipped.push(k);
       skippedReasons[k] = checked.error;
       continue;
     }
-    toWrite.push({ key: k, value: checked.value });
+    valid.push({ key: k, value: checked.value });
   }
+  return { valid, skipped, skippedReasons };
+}
+
+// 把校验过的备份和当前档案逐键合并，不写文件。
+// 返回 { toWrite: [{ key, value }]（只含有变化的键）, modules（统计）, skipped, skippedReasons }
+function planMerge(data) {
+  const { valid, skipped, skippedReasons } = checkBackup(data);
+  const toWrite = [];
+  const modules = [];
+  const skip = (key, reason) => {
+    skipped.push(key);
+    skippedReasons[key] = reason;
+  };
+  for (const { key, value: incoming } of valid) {
+    const current = checkKey(key, readJSON(fileOf(key), {}));
+    if (current.error) {
+      skip(key, `当前档案里的这部分数据已经损坏（${current.error}），不能合并`);
+      continue;
+    }
+    try {
+      const { value, ...stats } = mergeModule(key, current.value, incoming);
+      modules.push(stats);
+      if (stats.changed) toWrite.push({ key, value });
+    } catch (e) {
+      console.error(`[backup] 合并 ${key} 失败：${e.stack || e.message}`);
+      skip(key, `合并时出错（${e.message}），这部分没有改动`);
+    }
+  }
+  return { toWrite, modules, skipped, skippedReasons };
+}
+
+// POST /backup/merge-preview —— 合并后每个模块会新增、更新多少条；只计算，不写任何文件
+router.post('/backup/merge-preview', (req, res) => {
+  const body = req.body || {};
+  if (!isBackup(body)) return res.status(400).json(BAD_BACKUP);
+  const { modules, skipped, skippedReasons } = planMerge(body.data);
+  const exportedAt = typeof body.exportedAt === 'string' && Number.isFinite(Date.parse(body.exportedAt)) ? body.exportedAt : null;
+  res.json({ ok: true, modules, skipped, skippedReasons, profile: { current: currentProfile(), backup: backupProfile(body) }, exportedAt });
+});
+
+// POST /backup/import —— 逐键校验，合格的键写回对应文件；mode: 'merge' 时先和当前数据合并（语义见文件头）
+router.post('/backup/import', (req, res) => {
+  const body = req.body || {};
+  if (!isBackup(body)) return res.status(400).json(BAD_BACKUP);
+  const { mode = 'overwrite' } = body;
+  if (mode !== 'overwrite' && mode !== 'merge') {
+    return res.status(400).json({ ok: false, error: 'mode 只能是 merge（合并）或 overwrite（覆盖，缺省）' });
+  }
+  const merging = mode === 'merge';
+  // 第一步：所有键都校验（合并）完，再动任何文件
+  const plan = merging ? planMerge(body.data) : checkBackup(body.data);
+  const { skipped, skippedReasons } = plan;
+  const toWrite = merging ? plan.toWrite : plan.valid;
+  const extra = merging ? { mode, modules: plan.modules } : {};
 
   // 第二步：统一写入。单个文件是原子的，多个文件之间不是；中途失败就停下，
-  // 告诉用户哪些键已经覆盖、哪个键失败、哪些还没写，方便用快照回退到导入前
+  // 告诉用户哪些键已经写入、哪个键失败、哪些还没写，方便用快照回退到导入前
   const restored = [];
   for (let i = 0; i < toWrite.length; i++) {
     const { key, value } = toWrite[i];
@@ -193,18 +273,19 @@ router.post('/backup/import', (req, res) => {
         ok: false,
         error:
           `导入写入「${key}」时失败（${e.code || e.message}）。` +
-          `已覆盖：${restored.join('、') || '无'}；未写入：${[key, ...notWritten].join('、')}。` +
-          '当前档案可能只恢复了一部分，可用导入前的快照回退。',
+          `${merging ? '已合并' : '已覆盖'}：${restored.join('、') || '无'}；未写入：${[key, ...notWritten].join('、')}。` +
+          (merging ? '可以再合并一次，已经合并的部分不会重复。' : '当前档案可能只恢复了一部分，可用导入前的快照回退。'),
         restored,
         failed: key,
         notWritten,
         skipped,
         skippedReasons,
+        ...extra,
       });
     }
     restored.push(key);
   }
-  res.json({ ok: true, restored, skipped, skippedReasons });
+  res.json({ ok: true, restored, skipped, skippedReasons, ...extra });
 });
 
 // GET /backup/info —— 各文件概览，供前端展示
