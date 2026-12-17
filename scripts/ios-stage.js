@@ -148,7 +148,7 @@ const USERSCRIPTS = {
   always: [
     'runtime/bridge-client.js', 'runtime/pack-format.js', 'runtime/cjs-loader.js', 'runtime/vfs.js',
     'runtime/node-shims.js', 'runtime/mini-express.js', 'runtime/local-api.js', 'runtime/boot.js',
-    'runtime/speech-polyfill.js', 'runtime/app-panel.js',
+    'runtime/speech-polyfill.js', 'runtime/app-panel.js', 'runtime/reminder.js',
   ],
   selftest: ['runtime/selftest.js'],
 };
