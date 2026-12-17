@@ -13,6 +13,9 @@
 //   本文件                 包一层 HTMLMediaElement.prototype.play，认出谁是课文原声、谁是句子片段，登记元数据和控件动作
 //   原生 AudioEventsBridge 经 channel 'audio' 推 { type: 'interruption-began' | 'interruption-ended' | 'output-lost', shouldResume? }
 //
+// 另外给原生一个查询：window.__NCE_APP__.makingSound()，页面此刻有没有在出声（<audio>、new Audio()、TTS）。
+// 语音识别结束后停用音频会话之前要问它（BridgeRouter.queryPagePlayback）。
+//
 // 打断和拔耳机 WebKit 自己也会处理（模拟器上无法触发、没有验证过），这里再兜一层底：动作都是幂等的，WebKit 先做了就什么也不发生。
 //
 // UMD：浏览器里挂到 window.__NCE_APP_LIB__.nowPlaying 并自动安装；Node 里 module.exports（scripts/test-app-now-playing.js）。
@@ -67,6 +70,7 @@
     const originalPlay = proto.play;
     const tracked = new WeakSet(); // 已挂监听的媒体元素
     const segments = new WeakSet(); // 句子片段：放完即弃
+    const started = new Set(); // 开始播放后还没停下的媒体元素，课文以外的也算
 
     // 当前占着锁屏控件的课文原声：{ audio, inPage }。inPage：「原声课文」页的 #officialAudio；否则是「朗读全文」的游离播放器
     let current = null;
@@ -229,9 +233,30 @@
     function track(el) {
       if (tracked.has(el)) return;
       tracked.add(el);
-      el.addEventListener('play', function () { onPlay(el); });
+      el.addEventListener('play', function () {
+        started.add(el); // 打断后由 WebKit 恢复的不经过 play()
+        onPlay(el);
+      });
       el.addEventListener('pause', function () { onPause(el); });
       el.addEventListener('ended', function () { onEnded(el); });
+      // 停下就放手，不然放过的每个 new Audio() 都会一直留在内存里
+      ['pause', 'emptied', 'error'].forEach(function (type) {
+        el.addEventListener(type, function () {
+          if (el.paused || el.error) started.delete(el);
+        });
+      });
+    }
+
+    // 以元素此刻的状态为准：事件是异步的，started 只用来找到那些不在文档里的 new Audio()。
+    // 还在缓冲的也算，它马上就要出声
+    function isSounding(el) {
+      const hasSource = el.networkState !== 0; // 0 = NETWORK_EMPTY，src 被卸掉
+      return !el.paused && !el.ended && !el.muted && !el.error && hasSource;
+    }
+
+    function makingSound() {
+      const tts = win.speechSynthesis;
+      return Array.from(started).some(isSounding) || !!(tts && (tts.speaking || tts.pending));
     }
 
     function syncPage(el) {
@@ -297,6 +322,7 @@
     // ---------- 安装 ----------
     proto.play = function () {
       track(this);
+      started.add(this);
       if (isLessonAudio(this)) adopt(this); // 先登记再播放，控件一出现就是课文名
       else if (this === playback().segmentAudio) segments.add(this);
       return originalPlay.apply(this, arguments);
@@ -304,19 +330,27 @@
     function noteUserAction(event) {
       if (event.isTrusted) lastUserActionAt = now(); // 本文件用 click() 点页面按钮时不算
     }
+    // <audio controls>（录音回放）点系统按钮播放时不经过上面的 play()；媒体事件不冒泡，但捕获阶段能收到
+    function onDocumentPlay(event) {
+      track(event.target);
+      started.add(event.target);
+    }
     function onVisible() {
       if (!doc.hidden && current) syncPage(current.audio);
     }
     doc.addEventListener('click', noteUserAction, true);
+    doc.addEventListener('play', onDocumentPlay, true);
     doc.addEventListener('visibilitychange', onVisible);
     const off = bridge ? bridge.on(CHANNEL, onNativeEvent) : function () {};
 
     return {
+      makingSound: makingSound,
       // 测试用：恢复原来的 play、取消监听
       uninstall: function () {
         off();
         proto.play = originalPlay;
         doc.removeEventListener('click', noteUserAction, true);
+        doc.removeEventListener('play', onDocumentPlay, true);
         doc.removeEventListener('visibilitychange', onVisible);
         finishNavigation();
         clear();
@@ -336,7 +370,9 @@
       return null;
     }
     try {
-      return install(win, { bridge: bridge });
+      const handle = install(win, { bridge: bridge });
+      win.__NCE_APP__.makingSound = handle.makingSound;
+      return handle;
     } catch (e) {
       win.console.error(LOG_PREFIX + '安装失败：' + errorText(e));
       return null;

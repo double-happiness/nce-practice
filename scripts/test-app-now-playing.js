@@ -48,6 +48,9 @@ function createPage() {
       this.isConnected = false;
       this.playCount = 0;
       this.loadCount = 0;
+      this.muted = false;
+      this.error = null;
+      this.networkState = 1;
       this.listeners = {};
     }
     addEventListener(type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); }
@@ -72,7 +75,11 @@ function createPage() {
       this.later('ended');
     }
     removeAttribute(name) { if (name === 'src') this.src = ''; }
-    load() { this.loadCount += 1; }
+    load() {
+      this.loadCount += 1;
+      this.paused = true;
+      this.networkState = this.src ? 1 : 0;
+    }
   }
 
   const session = {
@@ -178,6 +185,7 @@ function createPage() {
     },
     get audio() { return elements.officialAudio; },
     get button() { return elements.officialPlayBtn; },
+    docEvent: emitDoc,
     setVisible(visible) { doc.hidden = !visible; emitDoc('visibilitychange'); },
   };
 }
@@ -502,6 +510,70 @@ test('没有课文在放时收到原生事件不出错', () => {
   assert.strictEqual(page.audio.playCount, 0);
 });
 
+// ---------- 原生来问：页面有没有在出声 ----------
+test('只预加载、没放过的不算在出声；放着算，暂停和放完不算', async () => {
+  const page = setup();
+  assert.strictEqual(page.handle.makingSound(), false);
+  page.button.tap();
+  assert.strictEqual(page.handle.makingSound(), true, 'play() 之后立刻算，不等 play 事件');
+  await flush();
+  page.button.tap();
+  assert.strictEqual(page.handle.makingSound(), false);
+  page.button.tap();
+  page.audio.finish();
+  assert.strictEqual(page.handle.makingSound(), false);
+});
+
+test('课文暂停时放单词发音（不在文档里）：算在出声', async () => {
+  const page = await playing();
+  page.act('pause');
+  await flush();
+  const word = new page.Media('/audio/pronunc/apple.mp3');
+  word.play();
+  await flush();
+  assert.strictEqual(page.handle.makingSound(), true);
+  word.finish();
+  assert.strictEqual(page.handle.makingSound(), false);
+  await flush();
+  word.paused = false; // 只为看它是否还被记着：停下之后应当已经放手，不占内存
+  word.ended = false;
+  assert.strictEqual(page.handle.makingSound(), false);
+});
+
+test('系统控件播放的录音回放：靠 document 捕获到的 play 事件算进来', async () => {
+  const page = setup();
+  const recording = new page.Media('blob:answer');
+  recording.paused = false; // 没有经过包装过的 play()
+  page.docEvent('play', { target: recording });
+  assert.strictEqual(page.handle.makingSound(), true);
+  recording.paused = true;
+  assert.strictEqual(page.handle.makingSound(), false);
+  assert.strictEqual(page.session.metadata, null, '录音回放不占锁屏控件');
+});
+
+test('静音、出错、src 被卸掉的不算；取消静音又算', async () => {
+  const page = await playing();
+  page.audio.muted = true;
+  assert.strictEqual(page.handle.makingSound(), false);
+  page.audio.muted = false;
+  assert.strictEqual(page.handle.makingSound(), true);
+  page.audio.networkState = 0;
+  assert.strictEqual(page.handle.makingSound(), false);
+  page.audio.networkState = 1;
+  page.audio.error = { code: 4 };
+  assert.strictEqual(page.handle.makingSound(), false);
+});
+
+test('朗读中或排队中的 TTS 算在出声', () => {
+  const page = setup();
+  page.win.speechSynthesis = { speaking: false, pending: false };
+  assert.strictEqual(page.handle.makingSound(), false);
+  page.win.speechSynthesis = { speaking: true, pending: false };
+  assert.strictEqual(page.handle.makingSound(), true);
+  page.win.speechSynthesis = { speaking: false, pending: true };
+  assert.strictEqual(page.handle.makingSound(), true);
+});
+
 // ---------- 安装 ----------
 test('网页版不安装；App 里缺 Media Session 时只告警', () => {
   const web = createPage();
@@ -514,6 +586,7 @@ test('网页版不安装；App 里缺 Media Session 时只告警', () => {
   app.win.webkit = { messageHandlers: { nce: {} } };
   app.win.__NCE_APP__ = { bridge: app.bridge };
   assert.ok(nowPlaying.autoInstall(app.win));
+  assert.strictEqual(app.win.__NCE_APP__.makingSound(), false, '原生从 __NCE_APP__ 上查');
   app.win.navigator = {};
   assert.strictEqual(nowPlaying.autoInstall(app.win), null);
   assert.strictEqual(app.warnings.length, 1);

@@ -145,45 +145,29 @@ final class BridgeRouter: NSObject, WKScriptMessageHandlerWithReply, BridgeHost 
     return webView.microphoneCaptureState != .none
   }
 
-  /// 媒体元素问 WebKit；TTS 不是媒体元素，requestMediaPlaybackState 的文档没说包含它，再问页面的 speechSynthesis
+  /// 问页面自己（now-playing.js 的 makingSound，包含 <audio>、new Audio() 和 TTS）。
+  /// 不用 WKWebView.requestMediaPlaybackState：只要有一个元素处于暂停态它就报 paused，哪怕另一个正在放；
+  /// 没有暂停态的元素时，连只预加载、没放过的也报 playing（iOS 26.4 模拟器实测，见 PagePlaybackTests）。
+  /// 页面还没加载好、没有这个函数时是 unknown
   func queryPagePlayback(_ completion: @escaping (PagePlayback) -> Void) {
     guard let webView else {
       completion(.unknown)
       return
     }
-    webView.requestMediaPlaybackState { [weak webView] state in
-      switch state {
-      case .playing:
-        completion(.playing)
-      case .none, .paused, .suspended:
-        guard let webView else {
-          completion(.unknown)
-          return
-        }
-        Self.querySpeechSynthesis(in: webView, completion)
-      @unknown default:
-        completion(.unknown)
-      }
-    }
-  }
-
-  private static func querySpeechSynthesis(
-    in webView: WKWebView, _ completion: @escaping (PagePlayback) -> Void
-  ) {
     let script = """
-      const tts = window.speechSynthesis;
-      return !!(tts && (tts.speaking || tts.pending));
+      const app = window.__NCE_APP__;
+      return app && typeof app.makingSound === 'function' ? app.makingSound() : null;
       """
     webView.callAsyncJavaScript(script, arguments: [:], in: nil, in: .page) { result in
       switch result {
       case .success(let value):
-        guard let speaking = value as? Bool else {
+        guard let sounding = value as? Bool else {
           completion(.unknown)
           return
         }
-        completion(speaking ? .playing : .quiet)
+        completion(sounding ? .playing : .quiet)
       case .failure(let error):
-        AppLog.shared.warn(logCategory, "查询页面朗读状态失败：\(String(describing: error))")
+        AppLog.shared.warn(Self.logCategory, "查询页面播放状态失败：\(String(describing: error))")
         completion(.unknown)
       }
     }

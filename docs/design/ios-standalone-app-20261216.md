@@ -798,6 +798,7 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
   error: null,                      // { message, stack }
   version: { app: '1.0 (1)', pack: '<buildId>', ios: '26.x' },
   bridge: { call, post, on, _emit },
+  makingSound(),                     // 页面此刻有没有在出声（<audio>、new Audio()、TTS）；now-playing.js 提供，原生停用音频会话前来问
   metrics: {
     bootStart, packLoaded, overlayLoaded, ready,          // performance.now()
     requests: [/* 最近 200 条 { method, path, status, ms } */],
