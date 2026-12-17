@@ -36,6 +36,7 @@ npm run test:app-vfs        # iOS：VFS、Node shim、CommonJS 加载器（与 N
 npm run test:app-runtime    # iOS：本地 API 与 Express 对拍
 npm run test:speech-polyfill   # iOS：语音识别 polyfill 与现有调用方的兼容
 npm run test:app-reminder      # iOS：每日提醒卡、通知权限和重排时机
+npm run test:app-now-playing   # iOS：锁屏播放控件、打断与拔耳机、页面是否在出声
 npm run ios:stage           # iOS：校验并生成 ios/build/app/（content.pack 等）
 npm run ios:gen             # iOS：由 ios/project.yml 生成 ios/NCE.xcodeproj（需 brew install xcodegen）
 npm run ios:build:sim       # iOS：模拟器构建、安装、启动
