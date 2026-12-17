@@ -3484,4 +3484,16 @@ function renderNotes(n) {
     .join('<br>');
 }
 
+// 顶栏的实际高度写进 --topbar-h，滚动定位和吸顶条都按它留位置：
+// 手机上顶栏会折行，高度还随档案名、统计文字变化，不能写死
+function trackTopbarHeight() {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const update = () => document.documentElement.style.setProperty('--topbar-h', `${bar.offsetHeight}px`);
+  update();
+  if (window.ResizeObserver) new ResizeObserver(update).observe(bar, { box: 'border-box' });
+  else window.addEventListener('resize', update);
+}
+
+trackTopbarHeight();
 init();

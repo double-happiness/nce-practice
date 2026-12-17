@@ -126,6 +126,7 @@
     .iek-fb.ok .iek-fb-h{color:var(--ok)}
     .iek-fb.bad .iek-fb-h{color:var(--bad)}
     .iek-fb b{color:var(--ink)}
+    .iek-quiz{scroll-margin-top:calc(var(--topbar-h,64px) + 16px)} /* 「再做一次」滚回小测开头时让开顶栏 */
     .iek-quiz-foot{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px}
     .iek-msg{font-size:13px;color:var(--muted)}
     .iek-msg.bad{color:var(--bad)}
@@ -481,7 +482,8 @@
   }
 
   function scrollToTop() {
-    const top = root ? root.getBoundingClientRect().top + window.scrollY - 80 : 0;
+    const bar = document.querySelector('.topbar'); // 顶栏吸顶，手机上折行后更高，按实际高度让开
+    const top = root ? root.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 64) - 16 : 0;
     if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
   }
 

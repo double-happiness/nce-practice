@@ -785,8 +785,9 @@ table.words .pos { color: var(--brand); font-size: 12px; font-weight: 600; }
   table.words td:nth-child(4)::before { content: '例句'; }
 }
 
-/* 点课后滚动到详情时，为吸顶栏留出空间，避免标题被遮 */
-#lessonDetailWrap { scroll-margin-top: 84px; }
+/* 点课后滚动到详情时，为吸顶栏留出空间，避免标题被遮。
+   --topbar-h 是顶栏的实际高度，由 app.js 的 trackTopbarHeight 写入（手机上顶栏折成三行，比桌面高一倍）；64px 是桌面高度，脚本没跑时兜底 */
+#lessonDetailWrap { scroll-margin-top: calc(var(--topbar-h, 64px) + 20px); }
 
 /* ---------------- 课文区（原文 / 原创精读 对照）---------------- */
 .article-box { border: 1px solid var(--border, #e4e8f2); border-radius: 12px; overflow: hidden; margin-bottom: 6px; }
