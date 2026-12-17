@@ -74,9 +74,10 @@
       '.tf-kinds{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}' +
       '.tf-kind{background:#f6f8fc;border-radius:10px;padding:8px 14px;font-size:14px;color:#345}' +
       '.tf-kind b{display:block;font-size:18px;color:#2b57d6}' +
-      '.tf-layout{display:flex;align-items:stretch;gap:0;margin-top:14px;min-height:max(420px,calc(100vh - 200px));border:1px solid #e5e9f2;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}' +
+      /* overflow:clip 同样裁圆角，但不像 hidden 那样成为滚动容器，里面的侧栏才能随页面吸顶；旧浏览器退回 hidden */
+      '.tf-layout{display:flex;align-items:stretch;gap:0;margin-top:14px;min-height:max(420px,calc(100vh - 200px));border:1px solid #e5e9f2;border-radius:12px;background:#fff;overflow:hidden;overflow:clip;box-shadow:0 1px 4px rgba(0,0,0,.04)}' +
       '.tf-sidebar{flex:0 0 248px;border-right:1px solid #e8ecf4;background:#f8faff}' +
-      '.tf-sidebar-sticky{position:sticky;top:14px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;padding:14px 12px}' +
+      '.tf-sidebar-sticky{position:sticky;top:calc(var(--topbar-h,64px) + 14px);max-height:calc(100vh - var(--topbar-h,64px) - 56px);display:flex;flex-direction:column;padding:14px 12px}' +
       '.tf-sidebar-head{font-size:13px;font-weight:700;color:#556;letter-spacing:.12em;margin-bottom:4px}' +
       '.tf-sidebar-sub{font-size:11px;color:#99a;margin-bottom:8px;line-height:1.4}' +
       '.tf-cat-mode{display:flex;gap:6px;margin-bottom:8px}' +

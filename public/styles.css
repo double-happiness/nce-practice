@@ -567,8 +567,9 @@ select:focus, .fill-input:focus { outline: none; border-color: var(--brand); box
   border-radius: 8px 0 0 8px;
 }
 .toc-sticky {
-  position: sticky; top: 14px;
-  max-height: calc(100vh - 28px);
+  /* 吸顶时停在顶栏下面，--topbar-h 见下面 #lessonDetailWrap 处的说明 */
+  position: sticky; top: calc(var(--topbar-h, 64px) + 14px);
+  max-height: calc(100vh - var(--topbar-h, 64px) - 28px);
   display: flex; flex-direction: column;
 }
 .toc-head {

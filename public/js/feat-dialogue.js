@@ -71,9 +71,10 @@
       '.dlg-shadow-fb .ok{color:#178a3a;font-weight:600}' +
       '.dlg-shadow-fb .bad{color:#d12f2f}' +
       /* 左场景目录 + 右对话列表 */
-      '.dlg-layout{display:flex;align-items:stretch;gap:0;margin-top:14px;min-height:420px;border:1px solid #e5e9f2;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}' +
+      /* overflow:clip 同样裁圆角，但不像 hidden 那样成为滚动容器，里面的侧栏才能随页面吸顶；旧浏览器退回 hidden */
+      '.dlg-layout{display:flex;align-items:stretch;gap:0;margin-top:14px;min-height:420px;border:1px solid #e5e9f2;border-radius:12px;background:#fff;overflow:hidden;overflow:clip;box-shadow:0 1px 4px rgba(0,0,0,.04)}' +
       '.dlg-sidebar{flex:0 0 240px;border-right:1px solid #e8ecf4;background:#f8faff}' +
-      '.dlg-sidebar-sticky{position:sticky;top:14px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;padding:14px 12px}' +
+      '.dlg-sidebar-sticky{position:sticky;top:calc(var(--topbar-h,64px) + 14px);max-height:calc(100vh - var(--topbar-h,64px) - 56px);display:flex;flex-direction:column;padding:14px 12px}' +
       '.dlg-sidebar-head{font-size:13px;font-weight:700;color:#556;letter-spacing:.12em;margin-bottom:4px}' +
       '.dlg-sidebar-sub{font-size:11px;color:#99a;margin-bottom:8px;line-height:1.4}' +
       '.dlg-cat-search{width:100%;margin-bottom:8px;padding:7px 10px;border:1px solid #dbe4ff;border-radius:8px;background:#fff;font-size:13px;color:#234}' +
