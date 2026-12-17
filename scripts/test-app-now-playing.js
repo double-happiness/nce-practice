@@ -422,6 +422,21 @@ test('打断前就是暂停的，或打断期间用户按了暂停：不恢复',
   assert.strictEqual(during.audio.paused, true);
 });
 
+test('放完的同时来电：通话结束后不从头重播', async () => {
+  for (const order of ['began-first', 'ended-first']) {
+    const page = await playing();
+    if (order === 'began-first') page.native(BEGAN);
+    page.audio.finish();
+    await flush();
+    if (order === 'ended-first') page.native(BEGAN);
+    await page.tick(5000);
+    page.native(ended(true));
+    await flush();
+    assert.strictEqual(page.audio.paused, true, order);
+    assert.strictEqual(page.button.textContent, '▶');
+  }
+});
+
 test('WebKit 已经自己恢复：不重复操作', async () => {
   const page = await playing();
   page.native(BEGAN);

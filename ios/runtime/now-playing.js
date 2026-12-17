@@ -251,6 +251,10 @@
         return;
       }
       if (!current || current.audio !== el) return;
+      if (el.ended) { // 自己放完的，不算被打断：否则恰好这时来电，通话结束后会从头重播
+        interruption = null;
+        return;
+      }
       lastStop = { audio: el, at: now() };
       if (interruption && interruption.audio === el && !interruption.stopped) {
         if (!userActedJustNow() && now() - interruption.at < INTERRUPTION_WINDOW_MS) interruption.stopped = true;
