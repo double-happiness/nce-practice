@@ -191,3 +191,9 @@ html.nce-app table.words td.w :is(.wstar, .wdict, .spk)::after { inset: -12px -2
 html.nce-app .theme-dot::after { inset: -8px -4px -14px; }
 /* 档案下拉里的改名、删除：点偏会变成切换档案 */
 html.nce-app .pf-op::after { inset: -11px -3px; }
+
+/* ================= iPhone 独立 App：打卡热力图 =================
+   1fr 等于 minmax(auto, 1fr)，格子又有 aspect-ratio: 1：390px 宽时 WebKit 给每格算出的最小宽度是 32px，
+   10 列撑出卡片，整页能左右拖动；Chrome 是 23px，没有这个问题。列宽下限改成 0 就和 Chrome 一致。 */
+html.nce-app .pln-heat { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+html.nce-app .pln-cell { white-space: nowrap; } /* 每月 1 号显示「12月」，不折行，避免把那一行撑高 */
