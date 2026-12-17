@@ -451,9 +451,9 @@ async function modExam(c) {
       const right = i % 2 === 0;
       if (q.type === 'mcq') {
         const opt = right ? ans : q.options.find((o) => o !== ans);
-        const sel = 'input[name="q_' + ids[i] + '"][value="' + opt.replace(/"/g, '\\"') + '"]';
+        const sel = 'input[name="ex_' + ids[i] + '"][value="' + opt.replace(/"/g, '\\"') + '"]';
         try { await page.check(sel); } catch (e) {
-          const info = await page.$$eval('input[name="q_' + ids[i] + '"]', (els) => els.map((x) => x.value + '|vis=' + !!(x.offsetWidth || x.offsetHeight)));
+          const info = await page.$$eval('input[name="ex_' + ids[i] + '"]', (els) => els.map((x) => x.value + '|vis=' + !!(x.offsetWidth || x.offsetHeight)));
           throw new Error('选 ' + ids[i] + ' 失败：' + sel + ' 页面上的选项 ' + JSON.stringify(info));
         }
       } else {

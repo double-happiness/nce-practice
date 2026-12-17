@@ -301,9 +301,10 @@
       const qn = `第 ${i + 1} 题 · Lesson ${esc(String(q.lesson))} · ${esc(q.lessonTitle || '')}`;
       let input;
       if (q.type === 'mcq') {
+        // name 用 ex_ 前缀：刷题页（app.js）的选项是 q_<题号>，两页同时在文档里，同名会被浏览器当成一组单选、互相清掉
         input = '<div class="ex-opts">' +
           (q.options || []).map((opt) =>
-            `<label class="ex-opt"><input type="radio" name="q_${escAttr(q.id)}" value="${escAttr(opt)}">` +
+            `<label class="ex-opt"><input type="radio" name="ex_${escAttr(q.id)}" value="${escAttr(opt)}">` +
             `<span>${esc(opt)}</span></label>`).join('') +
           '</div>';
       } else {
@@ -344,7 +345,7 @@
     return st.questions.map((q) => {
       let response = '';
       if (q.type === 'mcq') {
-        const sel = PANEL.querySelector(`input[name="q_${cssEsc(q.id)}"]:checked`);
+        const sel = PANEL.querySelector(`input[name="ex_${cssEsc(q.id)}"]:checked`);
         response = sel ? sel.value : '';
       } else {
         const inp = PANEL.querySelector(`.ex-fill[data-id="${cssEsc(q.id)}"]`);
