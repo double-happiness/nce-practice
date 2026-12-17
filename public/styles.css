@@ -210,6 +210,9 @@ body {
   background: var(--accent-grad);
 }
 .hidden { display: none; }
+/* 网页版和 iPhone App 说法不同的静态文案：两份都写在 HTML 里，按 <html class="nce-app">（ios/runtime/boot.js 加的）显示其中一份 */
+.app-only, html.nce-app .web-only { display: none; }
+html.nce-app .app-only { display: revert; }
 
 /* ---------------- 字段 ---------------- */
 .field { margin-bottom: 20px; }

@@ -52,13 +52,15 @@
   <main class="help-wrap">
     <a class="help-back" href="/#home">← 返回今日学习</a>
     <h1>📖 使用说明</h1>
-    <p class="help-lead">英语学习库：新概念英语 1–4 册配套练习，教材、刷题、听写、词典、句型转换与复习闭环。Markdown 版见仓库 <code>docs/用户指南.md</code>。</p>
+    <p class="help-lead">英语学习库：新概念英语 1–4 册配套练习，教材、刷题、听写、词典、句型转换与复习闭环。<span class="web-only">Markdown 版见仓库 <code>docs/用户指南.md</code>。</span></p>
 
     <h2>1. 快速开始</h2>
-    <pre>npm install    # 首次需联网
+    <pre class="web-only">npm install    # 首次需联网
 git lfs install &amp;&amp; git lfs pull   # 从 Git 克隆后拉原声 MP3
 npm start      # 打开 http://localhost:3737</pre>
-    <p>学习记录在本机 <code>data/</code>，无需账号。服务启动后<strong>断网仍可使用</strong>（原声/真人发音本地内置）。</p>
+    <p class="web-only">学习记录在本机 <code>data/</code>，无需账号。服务启动后<strong>断网仍可使用</strong>（原声/真人发音本地内置）。</p>
+    <p class="app-only">打开 App 就能用，<strong>不用联网，也不用连电脑</strong>：课文、题库、276 课原声和真人发音都在 App 里。</p>
+    <p class="app-only">学习记录保存在这台 iPhone 上，无需账号，和电脑上的网页版互相独立。要在两边搬记录，用 <strong>💾 数据备份</strong> 导出，再到另一边导入。</p>
 
     <h2>2. 界面四组标签</h2>
     <table>
@@ -224,8 +226,9 @@ npm start      # 打开 http://localhost:3737</pre>
     <div class="help-tip">🔒 <strong>开启实时转写前请知道</strong>：识别语言是 <strong>en-US</strong>；Chrome 会把作答语音发到 <strong>Google 的在线识别服务</strong>（需联网），<strong>录音文件本身仍只保存在页面内存里</strong>；转写文字和指标会随自评存进 <code>ielts.json</code>。浏览器不支持、离线或权限被拒时自动改为只录音。<strong>iPhone App 里识别始终在手机本机完成</strong>，不联网，语音不会发给 Google 或苹果。</div>
 
     <h3>导入自有资料</h3>
-    <pre>npm run import:ielts -- &lt;文件或目录&gt; --type vocab|writing|speaking</pre>
-    <p>词汇支持 CSV / JSON，写作、口语用 JSON；先校验字段、与已有内容判重，不覆盖。导入到 <code>data/ielts/local/</code>，只在本机使用、不入库，导入后重启服务生效。详见 <code>docs/雅思自有资料导入.md</code>。</p>
+    <pre class="web-only">npm run import:ielts -- &lt;文件或目录&gt; --type vocab|writing|speaking</pre>
+    <p class="app-only">导入要在电脑上用网页版的命令行工具做，App 里没有这个入口。</p>
+    <p class="web-only">词汇支持 CSV / JSON，写作、口语用 JSON；先校验字段、与已有内容判重，不覆盖。导入到 <code>data/ielts/local/</code>，只在本机使用、不入库，导入后重启服务生效。详见 <code>docs/雅思自有资料导入.md</code>。</p>
 
     <h3>成绩记录与分数估算</h3>
     <ul>
@@ -244,7 +247,8 @@ npm start      # 打开 http://localhost:3737</pre>
     </ul>
 
     <h3>写作 AI 批改（可选）</h3>
-    <ul>
+    <p class="app-only">App 里没有开启 AI 批改，只能查看从网页版导入的以前的结果。</p>
+    <ul class="web-only">
       <li>服务端配置了 <code>ANTHROPIC_API_KEY</code>（<code>.env</code> + <code>npm run start:env</code>）才会出现；写作交卷后或在 记录 → 写作 里点「🤖 AI 批改」，约 30–90 秒。</li>
       <li>给出四项分数与评语、总评、主要问题、逐句修改和一段示范改写；总分按四项平均向下取整到 0.5。</li>
       <li>每篇默认只批一次，「重新批改」会再计费；每天最多 20 次。单篇约 $0.07–0.13，作文会发送到 Anthropic 处理。</li>
@@ -277,36 +281,40 @@ npm start      # 打开 http://localhost:3737</pre>
     </table>
 
     <p>💬 情景对话：左侧 <strong>8 大类</strong> 二级目录 · <strong>73</strong> 类场景 · <strong>1202</strong> 组 · <strong>64</strong> 条对话链。</p>
-    <p>🎧 原声课文：276 课英音 MP3（1–4 册），详见 <code>docs/原声与发音.md</code>。</p>
+    <p>🎧 原声课文：276 课英音 MP3（1–4 册）<span class="web-only">，详见 <code>docs/原声与发音.md</code></span>。</p>
     <p>🎓 雅思备考：基础知识库 76 篇、438 道小测 · 词汇 1641 词 · 听力 23 个 section、230 题 · 阅读 17 篇、221 题 · 写作 94 题（Task 2 共 60、A 类 22 含流程图 4 和地图 4、书信 12）· 口语 96 条（Part 1 共 48 话题 × 4 题、Part 2 题卡 48 张 × Part 3 追问 4 题），全部原创。</p>
 
     <h2>10. 常见问题</h2>
     <dl class="help-faq">
       <dt>打不开页面？</dt>
-      <dd>确认终端已运行 <code>npm start</code>，访问 <code>http://localhost:3737</code>。</dd>
+      <dd class="web-only">确认终端已运行 <code>npm start</code>，访问 <code>http://localhost:3737</code>。</dd>
+      <dd class="app-only">从后台退出 App，再重新打开。</dd>
       <dt>没有发音？</dt>
       <dd>检查音量。课文句优先原声 MP3；单词用真人库或 TTS。TTS 需已安装英文语音。</dd>
       <dt>为什么是机器声不是原声？</dt>
       <dd>内容与 LRC 课文句不一致时会用 TTS；单独点单词通常播词发音。</dd>
       <dt>情景对话左侧是空的？</dt>
-      <dd>硬刷新（Cmd+Shift+R）；确认 <code>npm start</code> 已重启。正常应显示 8 个大类及其下场景。</dd>
-      <dt>克隆后原声播不了？</dt>
-      <dd>需安装 Git LFS 并执行 <code>git lfs pull</code>，见 <code>docs/原声与发音.md</code>。</dd>
+      <dd class="web-only">硬刷新（Cmd+Shift+R）；确认 <code>npm start</code> 已重启。正常应显示 8 个大类及其下场景。</dd>
+      <dd class="app-only">从后台退出 App，再重新打开。正常应显示 8 个大类及其下场景。</dd>
+      <dt class="web-only">克隆后原声播不了？</dt>
+      <dd class="web-only">需安装 Git LFS 并执行 <code>git lfs pull</code>，见 <code>docs/原声与发音.md</code>。</dd>
       <dt>两台设备怎么同步？</dt>
       <dd>无云同步。用数据备份导出 JSON，在另一台导入。</dd>
       <dt>断网能用吗？</dt>
-      <dd>可以。本机服务在跑即可；不访问外网 API。例外：雅思口语的「实时转写」（默认关闭）开启后要联网，离线时自动改为只录音。</dd>
+      <dd class="app-only">可以。学习内容都在 App 里，语音识别也在手机上完成，不用联网。</dd>
+      <dd class="web-only">可以。本机服务在跑即可；不访问外网 API。例外：雅思口语的「实时转写」（默认关闭）开启后要联网，离线时自动改为只录音。</dd>
       <dt>雅思口语录音会上传吗？</dt>
       <dd>录音文件不会，只在本机浏览器里回听，不上传、不保存，刷新或关闭页面即消失。只有手动勾选了「实时转写」时，Chrome 会把作答语音发到 Google 识别服务做转写；不勾选就不会。iPhone App 里的转写始终在手机本机完成，语音不上传。</dd>
       <dt>雅思听力没声音 / 考试模式是灰的？</dt>
       <dd>听力用浏览器语音合成，需要系统装有英文语音。提示没有英文声音时，装好英文（英国）语音后点「重新检测」；提示浏览器拦截朗读时，在页面上再点一次播放。没有声音时可用练习模式看脚本做题。</dd>
       <dt>雅思口语页没有录音？</dt>
-      <dd>浏览器不支持时会隐藏录音。请允许麦克风权限；浏览器只在 <code>localhost</code> 或 HTTPS 下开放麦克风，用局域网 IP 走 http 访问时无法录音。</dd>
+      <dd class="app-only">到「设置 → 英语学习库」里打开麦克风，再重新打开 App。</dd>
+      <dd class="web-only">浏览器不支持时会隐藏录音。请允许麦克风权限；浏览器只在 <code>localhost</code> 或 HTTPS 下开放麦克风，用局域网 IP 走 http 访问时无法录音。</dd>
       <dt>全局词为什么没有教材例句？</dt>
       <dd>仅教材收录词有课内例句与句型；全局词展开会标注「仅词库释义」。</dd>
     </dl>
 
-    <p style="margin-top:32px;font-size:13px;color:var(--muted)">完整 Markdown 版见 <code>docs/用户指南.md</code> · 原声说明 <code>docs/原声与发音.md</code> · 雅思自有资料导入 <code>docs/雅思自有资料导入.md</code> · 开发者见 <code>README.md</code></p>
+    <p class="web-only" style="margin-top:32px;font-size:13px;color:var(--muted)">完整 Markdown 版见 <code>docs/用户指南.md</code> · 原声说明 <code>docs/原声与发音.md</code> · 雅思自有资料导入 <code>docs/雅思自有资料导入.md</code> · 开发者见 <code>README.md</code></p>
   </main>
 </body>
 </html>
