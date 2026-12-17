@@ -173,3 +173,21 @@ html.nce-app :is(button, select, summary, .topbar, .tabs, .subtabs, .chip, .dict
   .spk, .wd-spk, .srv-spk, .vt-miss-spk, .voc-spk, .dict-spk, .wstar, .wdict, .voc-star) {
   -webkit-user-select: none;
 }
+
+/* ================= iPhone 独立 App：小图标的点击范围 =================
+   喇叭、收藏星、词典图标、主题圆点只有 20px 左右，手指偏 6px 就点空（实测）。
+   用透明的 ::after 把可点范围往外扩，外观和排版不变；扩多少以不盖住旁边可点的字为限。 */
+html.nce-app :is(.spk, .wd-spk, .srv-spk:not(.srv-btn), .vt-miss-spk, .voc-spk, .voc-star, .dict-spk, .dict-star,
+  .ex-spk, .iek-spk, .comp-spk, .wstar, .wdict, .theme-dot, .pf-op) { position: relative; }
+html.nce-app :is(.spk, .wd-spk, .srv-spk:not(.srv-btn), .vt-miss-spk, .voc-spk, .voc-star, .dict-spk, .dict-star,
+  .ex-spk, .iek-spk, .comp-spk, .wstar, .wdict, .theme-dot, .pf-op)::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px -8px -4px;
+}
+/* 课文单词表：☆ 📕 🔊 三个紧挨着，左右只扩 2px，上下扩到 44px */
+html.nce-app table.words td.w :is(.wstar, .wdict, .spk)::after { inset: -12px -2px; }
+/* 主题圆点：间距 8px，左右各占一半；下面是统计条（不可点），多扩一些 */
+html.nce-app .theme-dot::after { inset: -8px -4px -14px; }
+/* 档案下拉里的改名、删除：点偏会变成切换档案 */
+html.nce-app .pf-op::after { inset: -11px -3px; }
