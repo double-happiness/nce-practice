@@ -164,3 +164,12 @@ html.nce-app :is(input, textarea):not([type=radio], [type=checkbox], [type=range
    浮层贴底、高度随结果多少变化；iOS 弹键盘时不改变布局视口，边打字结果一变少，浮层就缩下去，
    输入框跟着掉到键盘后面。高度固定成原来的上限，输入框就一直停在上面。 */
 html.nce-app .dict-overlay-sheet { height: min(88vh, 900px); }
+
+/* ================= iPhone 独立 App：长按控件不选中文字 =================
+   WebKit 只认带前缀的 -webkit-user-select，各处写的 user-select: none 在 App 里不起作用：长按标签、按钮、
+   喇叭会选中上面的字，弹出「拷贝 / 查询」菜单。这里只管控件，课文、例句、释义照常可以长按选词。 */
+html.nce-app :is(button, select, summary, .topbar, .tabs, .subtabs, .chip, .dict-chip, .voc-chip, .toc-item,
+  .dlg-group-hd, .dlg-cat-item, .tf-group-hd, .tf-cat-item,
+  .spk, .wd-spk, .srv-spk, .vt-miss-spk, .voc-spk, .dict-spk, .wstar, .wdict, .voc-star) {
+  -webkit-user-select: none;
+}
