@@ -60,6 +60,16 @@
     .voc-review-btn{padding:7px 14px;border:1px solid var(--brand,#2f6fed);border-radius:8px;background:#eff6ff;
       color:var(--brand,#2f6fed);font-size:13px;font-weight:600;cursor:pointer}
     .voc-review-btn:hover{background:#dbeafe}
+    /* 手机宽度：右侧徽标 + 4 个按钮 + 星标占掉约 240px，释义只剩一字宽，星标还会超出卡片。
+       改成两行：第一行 🔊 / 单词与释义 / 星标，第二行徽标与按钮（main 的 flex-basis 让后面的元素换行） */
+    @media (max-width:560px){
+      .voc-row{flex-wrap:wrap;gap:8px 12px}
+      .voc-row>.voc-spk{align-self:flex-start}
+      .voc-main{flex:1 1 calc(100% - 76px)}
+      .voc-star{order:1;align-self:flex-start;margin-top:4px}
+      .voc-badge{order:2}
+      .voc-acts{order:3;margin-left:auto}
+    }
   `;
   document.head.appendChild(style);
 
