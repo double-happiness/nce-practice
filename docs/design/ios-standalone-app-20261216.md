@@ -131,7 +131,7 @@
 |---|---|---|
 | L1 | 原生 TTS 后备：AVSpeechSynthesizer 桥接成 `speechSynthesis` 的 polyfill | 真机上 `getVoices()` 缺声音，或朗读不稳 |
 | L2 | 语音识别方案 S2：页面采集 PCM 转给原生识别 | 真机上麦克风不能被两边同时使用（R1） |
-| L3 | 原生本地通知（每日提醒） | 用户需要 |
+| L3 | 原生本地通知（每日提醒）。- [x] 已实现 2026-12-16，见 §7.3.5 | 用户需要 |
 | L4 | 写作 AI：key 存 Keychain，由原生直连 | 用户在 D4 选了 B |
 | L5 | 合并导入（`lib/backup-merge.js`，网页版和 App 共用） | 两端交替使用 |
 | L6 | 运行时挪到 Web Worker | 真机上出现超过 100 ms 的卡顿 |
@@ -221,7 +221,7 @@ flowchart TB
 
 **public/ 里允许出现的 App 分支**（只限展示层，用 `window.__NCE_APP__` 判断，T2 负责）：
 - `pwa.js`：不挂离线下载卡。
-- `feat-plan.js`：不渲染提醒和安装卡。
+- `feat-plan.js`：不渲染网页版的提醒和安装卡；有 `__NCE_APP__.reminder`（原生支持 `notify`）时改渲染本地通知的提醒卡（L3）。
 - `feat-ielts.js:900`：AI 未开启时的文案。
 - `app.js:55-60`：安装声音的指引里加一行 iOS 的说明。
 
@@ -658,7 +658,13 @@ App 里 AI 未开启时的文案由 T2 改成「App 内未开启 AI 批改，只
 
 #### 7.3.5 通知、导出导入、剪贴板
 
-- **每日提醒**：WKWebView 里没有 `Notification` [spike §3.8]。MVP 在 App 里隐藏提醒卡（T2）；L3 改用原生的 `UNUserNotificationCenter`。
+- **每日提醒**：WKWebView 里没有 `Notification` [spike §3.8]。MVP 在 App 里隐藏提醒卡（T2）；L3（已实现）改用原生的 `UNUserNotificationCenter`：
+  - **排期**：本地通知触发时不运行页面代码，所以从今天起每天排一条一次性通知，共 60 天（系统上限 64 条）。今天已达标或已过点时不排今天那条。最后一条的正文说明提醒到此暂停、打开 App 会继续。
+  - **重排时机**：App 启动、回到前台、跨天或改时间、学习数据写入成功、改提醒设置，由 `ios/runtime/reminder.js` 触发；原生只增删有变化的几条。切换档案、导入备份之后页面会整页刷新，等同启动。
+  - **达标口径**：`pwa.js` 的 `isTodayMet`，与网页版提醒共用；读不到进度时照常提醒。
+  - **多档案**：只按当前档案的设置和进度走；当前档案没开提醒，就撤掉之前档案排的。
+  - **时区**：触发条件只有月、日、时、分，不带时区，按所在地时间触发。
+  - **正文**：固定写在原生，不接受页面传入，不含档案名和成绩。
 - **导出**：WKDownload 写到 `Documents/Exports/`，再弹 `UIActivityViewController`，可以 AirDrop 或存到「文件」（T0）。
 - **导入**：`<input type=file accept="application/json,.json">` 会调起「文件」选择器（待真机验证），然后用 FileReader 读成文本，不受 Blob 问题影响 [spike §6-1]。
 - **剪贴板**：`navigator.clipboard` 可用 [spike §3.8]。
@@ -725,7 +731,7 @@ Documents/                       「文件」App 可见
 {
   "always": ["runtime/bridge-client.js", "runtime/pack-format.js", "runtime/cjs-loader.js", "runtime/vfs.js",
              "runtime/node-shims.js", "runtime/mini-express.js", "runtime/local-api.js", "runtime/boot.js",
-             "runtime/speech-polyfill.js", "runtime/app-panel.js"],
+             "runtime/speech-polyfill.js", "runtime/app-panel.js", "runtime/reminder.js"],
   "selftest": ["runtime/selftest.js"]
 }
 ```
@@ -794,7 +800,8 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
     bootStart, packLoaded, overlayLoaded, ready,          // performance.now()
     requests: [/* 最近 200 条 { method, path, status, ms } */],
     pendingCommits, lastCommitError
-  }
+  },
+  reminder: { getState, sync, requestPermission, openSettings, onChange }   // L3：ios/runtime/reminder.js 挂上，提醒卡用
 }
 ```
 
@@ -819,10 +826,16 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 | `speech.availability` | `{ lang }` | `{ status: 'available' 或 'unavailable', authorized, reason? }` | — | T7 |
 | `speech.start` | `{ sessionId, lang, continuous, interimResults, contextualStrings? }` | `{ started: true }`；等权限期间被取消时 `{ started: false }` | `E_BUSY`：暂时不能开始，可重试（上一个 start 还在等权限、App 在后台、音频会话被占用、识别器暂时不可用）；`E_DENIED`：没有权限；`E_UNSUPPORTED`：这台设备不能离线识别这种语言；`E_IO`：麦克风启动失败 | T7 |
 | `speech.stop`、`speech.abort` | `{ sessionId }` | `{}` | — | T7 |
+| `notify.status` | — | `{ permission: 'granted'、'denied' 或 'default', banner }`；`banner` 为 false 表示系统设置里关了横幅。只读，不弹窗 | — | L3 |
+| `notify.request` | — | 同 `notify.status`；没问过时弹系统权限框，用户选完才回复（原生不设超时，JS 传 `timeoutMs: 0`） | — | L3 |
+| `notify.schedule` | `{ time: 'HH:MM', metDate?: 'YYYY-MM-DD' }`，`metDate` 是已达标、不用提醒的那一天 | `{ count, nextDate }`：系统里实际待发的条数和最近一条的日期；整体替换之前的排期 | `E_BAD_ARGS`、`E_DENIED`（没有通知权限）、`E_BUSY`（被更新的一次调用取代）、`E_IO` | L3 |
+| `notify.cancel` | — | `{}`，撤掉全部提醒 | — | L3 |
+| `notify.settings` | — | `{ opened }`，打开系统设置里本 App 的通知页 | `E_IO` | L3 |
+| `notify.tapped` | — | `{ tapped }`：App 是不是被点提醒打开的，读一次就清掉 | — | L3 |
 | （路由层，任意 op） | — | — | `E_UNKNOWN_OP`：op 不在白名单里，消息不会交给模块处理 | T0 |
 | （路由层，任意 op） | — | — | `E_FORBIDDEN`：消息不是来自主 frame 的 `app://localhost` | T0 |
 | （接口桩的 op） | — | — | `E_TODO`：接口桩，对应任务还没实现，消息形如 `E_TODO: TODO(T6)：fs.commit 尚未实现`；只给接口桩用 | T0 |
-| （路由层，任意 op） | — | — | `E_TIMEOUT`：op 超过看门狗时长还没回复，路由代为回复，之后迟到的回复被忽略。默认 30 s；模块用 `replyTimeout(for:)` 按 op 覆盖：`fs.*` 120 s、`fs.snapshots.restore` 300 s，`log`、`logs.export`、`speech.start`、`speech.availability` 不设超时。另外，模块没调 `reply` 就被释放时，路由回 `E_IO: 内部错误，操作未返回` | T0 |
+| （路由层，任意 op） | — | — | `E_TIMEOUT`：op 超过看门狗时长还没回复，路由代为回复，之后迟到的回复被忽略。默认 30 s；模块用 `replyTimeout(for:)` 按 op 覆盖：`fs.*` 120 s、`fs.snapshots.restore` 300 s，`log`、`logs.export`、`speech.start`、`speech.availability`、`notify.request` 不设超时。另外，模块没调 `reply` 就被释放时，路由回 `E_IO: 内部错误，操作未返回` | T0 |
 | `fs.commit` | — | — | `E_RESTORED`：快照刚恢复、页面重新加载之前，原生拒绝旧页面的写入；local-api 收到后停止提交，不重试、不进 degraded（旧版原生回 `E_IO` + 消息前缀「快照刚恢复」，local-api 仍兼容） | T6 |
 
 **部分提交（`fs.commit` 的 `partial: true`）**：
@@ -838,6 +851,7 @@ createBridge(window) → { available, call(op, args, { timeoutMs }) → Promise,
 |---|---|
 | `speech` | `{ sessionId, type: 'start'、'audiostart'、'speechstart'、'result'、'speechend'、'audioend'、'error' 或 'end', results?: [{ transcript, confidence, isFinal }], error?, message? }` |
 | `app` | `{ type: 'foreground'、'background' 或 'memoryWarning' }` |
+| `notify` | `{ type: 'active'（回到前台）、'timechange'（跨天、改时间、换时区）、'fired'（App 在前台时到点弹出）或 'tapped'（点了提醒，随后用 notify.tapped 取走） }` |
 
 **路径校验（原生侧）**：
 - 只允许 `data/` 开头的相对路径。
