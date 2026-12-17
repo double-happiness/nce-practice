@@ -361,6 +361,19 @@ function checkNothingLost(side, merged, who) {
   for (const [date, keys] of Object.entries(side.ielts.manualDone || {})) {
     for (const k of keys) assert.ok(merged.ielts.manualDone[date].includes(k), `${who} 的打勾丢了 ${date} ${k}`);
   }
+  const done = (m) => mockLib.SECTIONS.filter((k) => m.sections[k].state === 'done');
+  for (const m of side.ielts.mocks || []) {
+    const got = merged.ielts.mocks.find((x) => x.id === m.id);
+    assert.ok(done(got).length >= done(m).length, `${who} 的模考 ${m.id} 做完的部分变少了`);
+    if (m.status === 'finished') assert.strictEqual(got.status, 'finished', `${who} 已出分的模考被改成 ${got.status}`);
+  }
+  const active = (merged.ielts.mocks || []).filter((m) => m.status === 'in-progress').length;
+  const had = (side.ielts.mocks || []).some((m) => m.status === 'in-progress');
+  assert.ok(active <= 1, `合并后有 ${active} 套进行中的模考`);
+  if (had && !active) {
+    // 进行中的那套只会因为另一台做完或放弃了同一套而消失，不能两套都被合并放弃
+    assert.ok(side.ielts.mocks.filter((m) => m.status === 'in-progress').every((m) => merged.elsewhere.has(m.id)), '进行中的模考全没了');
+  }
   for (const w of side.ielts.writings || []) {
     if (w.ai) assert.ok(merged.ielts.writings.find((x) => x.id === w.id).ai, `${who} 的 AI 批改丢了`);
   }
@@ -445,8 +458,10 @@ function mergeBoth(a, b) {
   freeze(b);
   const ab = mergeBackup(a, b);
   const ba = mergeBackup(b, a);
+  // 在某一台上已经出分或放弃了的模考
+  const elsewhere = new Set([a, b].flatMap((d) => d.ielts.mocks || []).filter((m) => m.status !== 'in-progress').map((m) => m.id));
   for (const [side, who] of [[a, 'A'], [b, 'B']]) {
-    checkNothingLost(side, ab.data, who);
+    checkNothingLost(side, { ...ab.data, elsewhere }, who);
     checkNoRegression(side, ab.data, who);
   }
   assert.deepStrictEqual(learning(ab.data), learning(ba.data), '两个方向合并的学习数据不一致');
@@ -503,6 +518,11 @@ function randomScenario(seed) {
     logs.push(...study(a, r, clock, r.int(6), removals));
     logs.push(...study(b, r, clock, r.int(6), removals));
   }
+  // 三分之一的场景里两台各自往下做模考：接着做同一套，或者各开一套
+  const mockOnBoth = (n) => {
+    if (r.chance(0.33)) for (const d of [a, b, a, b]) for (let i = r.int(n); i > 0; i--) OPS.mock(d, r, clock());
+  };
+  mockOnBoth(6);
   const [a1, b1] = mergeBoth(a, b);
   checkLatestWins(a, b, a1);
 
@@ -522,6 +542,7 @@ function randomScenario(seed) {
   b = deviceFrom(b1, a, b);
   study(a, r, clock, r.int(8), removals);
   study(b, r, clock, r.int(8), removals);
+  mockOnBoth(4);
   const [a2] = mergeBoth(a, b);
   checkLatestWins(a, b, a2);
 }
@@ -635,9 +656,16 @@ test('三台设备：先后顺序不影响最后的记录', () => {
     study(base, r, clock, 6, false);
     const [a, b, c] = [copyDevice(base), copyDevice(base), copyDevice(base)];
     for (const d of [a, b, c, a, b]) study(d, r, clock, r.int(6), false);
+    // 三台各有一套没做完的模考时，先合并哪两台会影响留下哪一套；只要求模考一套不少、进行中的最多一套
+    const mocksOf = (data) => {
+      const list = data.ielts.mocks || [];
+      assert.ok(list.filter((m) => m.status === 'in-progress').length <= 1);
+      if (data.ielts.mocks) data.ielts.mocks = list.map(({ status: _s, ...m }) => m);
+      return data;
+    };
     const left = mergeBackup(mergeBackup(a, b).data, c).data;
     const right = mergeBackup(a, mergeBackup(b, c).data).data;
-    assert.deepStrictEqual(learning(left), learning(right));
+    assert.deepStrictEqual(mocksOf(learning(left)), mocksOf(learning(right)));
   }
 });
 
@@ -851,6 +879,65 @@ test('雅思：AI 批改不丢，两边都批过取新的；同一套模考出�
   const finished = { ...clone(m), status: 'finished', finishedAt: T0 + 50, updatedAt: T0 + 50, result: { listening: null, reading: null, writing: null, speaking: null, overall: null, complete: false } };
   for (const [x, y] of [[abandoned, finished], [finished, abandoned]]) {
     assert.deepStrictEqual(mergeModule('ielts', { mocks: [x] }, { mocks: [y] }).value.mocks, [finished]);
+  }
+});
+
+test('雅思：两台各开了一套模考 → 只留一套进行中，另一套记为放弃、做完的部分还在；方向无关，重复合并不变', () => {
+  const start = (id, ts) => mockLib.createMock({ id, paper: PAPER, examType: 'A', now: ts });
+  const listeningDone = (m, ts) => {
+    mockLib.beginSection(m, 'listening', ts - 1);
+    m.sections.listening = { ...m.sections.listening, state: 'done', submittedAt: ts, band: 6, durationSec: 60, raw: 20, total: 40, answers: { 'l1-a': { 1: 'x' } } };
+    m.updatedAt = ts;
+    return m;
+  };
+  const cases = [
+    ['做得多的留下，哪怕更早开始、更久没动', listeningDone(start('m1', T0), T0 + 10), start('m2', T0 + 500), 'm1'],
+    ['做得一样多，留最近还在做的', start('m1', T0), start('m2', T0 + 500), 'm2'],
+    ['同一毫秒开始，也只留一套', start('m1', T0), start('m2', T0), 'm1'],
+  ];
+  for (const [name, m1, m2, keep] of cases) {
+    const a = freeze({ mocks: [m1] });
+    const b = freeze({ mocks: [m2] });
+    const ab = mergeModule('ielts', a, b);
+    const byId = Object.fromEntries(ab.value.mocks.map((m) => [m.id, m]));
+    const lose = keep === 'm1' ? m2 : m1;
+    assert.strictEqual(byId[keep].status, 'in-progress', name);
+    assert.deepStrictEqual(byId[lose.id], { ...lose, status: 'abandoned' }, `${name}：除了状态都不变`);
+    assert.strictEqual(ab.parts.find((p) => p.name === 'mocks').closed, 1);
+    assert.deepStrictEqual(mergeModule('ielts', b, a).value, ab.value, `${name}：方向无关`);
+    for (const again of [a, b]) {
+      const r = mergeModule('ielts', ab.value, again);
+      assert.deepStrictEqual([r.value, r.changed, r.parts.find((p) => p.name === 'mocks').closed], [ab.value, false, 0], `${name}：再合并一次不变`);
+    }
+  }
+  // 被放弃的那套在没同步的那台上又往下做了：下次合并以做得多的为准，仍然只有一套
+  const a = { mocks: [start('m1', T0)] };
+  const b = { mocks: [start('m2', T0 + 5)] };
+  const synced = mergeModule('ielts', a, b).value; // m1 被放弃
+  const kept = { mocks: [listeningDone(clone(a.mocks[0]), T0 + 99)] };
+  for (const [x, y] of [[synced, kept], [kept, synced]]) {
+    const r = mergeModule('ielts', x, y).value.mocks;
+    assert.deepStrictEqual(r.map((m) => [m.id, m.status]), [['m1', 'in-progress'], ['m2', 'abandoned']]);
+  }
+});
+
+test('雅思：同一套模考在两台上进度不同 → 整套取做完部分多的；一样多取较新的；放弃的不会变回进行中', () => {
+  const m = mockLib.createMock({ id: 'm1', paper: PAPER, examType: 'A', now: T0 });
+  const step = (from, ts, states) => {
+    const c = { ...clone(from), updatedAt: ts };
+    Object.entries(states).forEach(([k, state]) => {
+      c.sections[k] = { ...c.sections[k], state, startedAt: ts, submittedAt: ts };
+      if (state === 'done') Object.assign(c.sections[k], { band: 6, durationSec: 9, raw: 1, total: 40 });
+    });
+    return c;
+  };
+  const one = step(m, T0 + 50, { listening: 'done' });
+  const two = step(m, T0 + 20, { listening: 'done', reading: 'done' });
+  const skipped = step(m, T0 + 60, { listening: 'done', reading: 'skipped' });
+  const closed = { ...clone(one), status: 'abandoned' };
+  for (const [x, y, want] of [[one, two, two], [one, skipped, skipped], [m, one, one], [one, closed, closed]]) {
+    assert.deepStrictEqual(mergeModule('ielts', { mocks: [x] }, { mocks: [y] }).value.mocks, [want]);
+    assert.deepStrictEqual(mergeModule('ielts', { mocks: [y] }, { mocks: [x] }).value.mocks, [want]);
   }
 });
 

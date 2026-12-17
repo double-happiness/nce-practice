@@ -306,6 +306,7 @@
         const amount = (n) => (unit ? `${noun ? noun + ' ' : ''}${n} ${unit}` : noun);
         if (p.added) added.push(amount(p.added));
         if (p.updated) updated.push(amount(p.updated));
+        if (p.closed) extra.push('两边各有一套没做完的模考，只能留一套：保留做得多的，另一套记为放弃，做完的部分还在');
         if (p.trimmed) extra.push(`超出最多保留的条数，最早的 ${p.trimmed} 条不再保留`);
       }
       if ((m.kept || []).includes('settings')) extra.push('两边的设置不同，保留这台设备的');
