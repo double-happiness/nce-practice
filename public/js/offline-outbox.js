@@ -168,7 +168,7 @@
     function queueIt() {
       return enqueue(url, payload, opts).then(function (item) {
         if (!item) throw new Error('离线记录保存失败');
-        if (!opts.silent && NCE.toast) NCE.toast(opts.queuedMsg || '已离线保存，联网后自动同步', 'warn');
+        if (!opts.silent && NCE.toast) NCE.toast(opts.queuedMsg || (window.__NCE_APP__ ? '已暂存，稍后自动保存' : '已离线保存，联网后自动同步'), 'warn');
         return { queued: true, clientId: item.clientId };
       });
     }

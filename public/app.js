@@ -16,6 +16,10 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
+// iPhone 独立 App（运行时注入 window.__NCE_APP__）：没有本机服务、npm、git 可操作，加载失败的提示换成 App 里能照做的说法
+const IN_APP = !!window.__NCE_APP__;
+const APP_REINSTALL_HINT = '请在电脑上重新安装 App（直接覆盖，不要先删除）。';
+
 // 统一请求出口：网络失败 / 服务端报错时 toast 提示（否则界面会静默失败）。
 // 调用方仍会收到 reject，需要兜底值的地方照常用 .catch(() => fallback)。
 let lastApiToast = { msg: '', ts: 0 };
@@ -24,7 +28,7 @@ async function api(url, opts) {
   try {
     r = await fetch(url, opts);
   } catch (e) {
-    apiErrorToast('网络请求失败，请确认服务是否在运行');
+    apiErrorToast(IN_APP ? '操作失败，请退出 App 重新打开' : '网络请求失败，请确认服务是否在运行');
     throw e;
   }
   if (!r.ok) {
@@ -2010,8 +2014,11 @@ async function loadLessons(book) {
   updateTocProgress();
 
   if (!data.lessons.length) {
+    const failedHint = IN_APP
+      ? '<p class="hint">本册目录加载失败，请退出 App 重新打开。</p>'
+      : `<p class="hint">本册目录加载失败：${navigator.onLine ? '无法连接本机服务（npm start 是否在运行？）' : '当前离线，且本册目录还没有缓存'}。联网时打开过的课，断网后也能打开。</p>`;
     box.innerHTML = data.failed
-      ? `<p class="hint">本册目录加载失败：${navigator.onLine ? '无法连接本机服务（npm start 是否在运行？）' : '当前离线，且本册目录还没有缓存'}。联网时打开过的课，断网后也能打开。</p>`
+      ? failedHint
       : '<p class="hint">该册课程内容暂未收录，敬请期待。</p>';
     return;
   }
@@ -2329,6 +2336,18 @@ const OFFICIAL_FAIL_TOAST = {
   missing: '原声文件不存在（404）。请确认 public/audio/nce/ 下有本课 MP3，或运行 npm run import:official。',
   retry: '原声播放失败，请稍后重试。',
 };
+if (IN_APP) {
+  Object.assign(OFFICIAL_FAIL_SHORT, {
+    unreachable: '原声加载失败',
+    'not-audio': '原声文件损坏',
+    missing: '没有找到本课原声',
+  });
+  Object.assign(OFFICIAL_FAIL_TOAST, {
+    unreachable: '原声加载失败，请退出 App 重新打开。',
+    'not-audio': `原声文件损坏，${APP_REINSTALL_HINT}`,
+    missing: `没有找到本课原声，${APP_REINSTALL_HINT}`,
+  });
+}
 const LFS_POINTER_PREFIX = 'version https://git-lfs';
 const OFFICIAL_PROBE_TIMEOUT_MS = 4000;
 
@@ -2680,7 +2699,9 @@ function renderArticleView(l, which) {
       bindPassageLookup(view, l.book);
       bindPassageWords(view, l.book);
     } else {
-      view.innerHTML = '<div class="art-empty">本课原声文件缺失。请确认 <code>public/audio/nce/</code> 目录下已有对应 MP3，或运行 <code>npm run import:official -- --source "…/英音"</code> 重新导入。</div>';
+      view.innerHTML = IN_APP
+        ? `<div class="art-empty">没有找到本课原声，${APP_REINSTALL_HINT}</div>`
+        : '<div class="art-empty">本课原声文件缺失。请确认 <code>public/audio/nce/</code> 目录下已有对应 MP3，或运行 <code>npm run import:official -- --source "…/英音"</code> 重新导入。</div>';
     }
     return;
   }

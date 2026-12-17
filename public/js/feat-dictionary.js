@@ -1206,8 +1206,10 @@
       }
       if (!d) {
         panelEl.querySelector('.dict-count').textContent = '';
-        box.innerHTML =
-          '<div class="dict-empty">词典服务暂时不可用，请确认本地服务已启动后刷新重试。<br>' +
+        // iPhone 独立 App 里没有本地服务和联网缓存，直接让用户重开
+        box.innerHTML = window.__NCE_APP__
+          ? '<div class="dict-empty">词典加载失败，请退出 App 重新打开。</div>'
+          : '<div class="dict-empty">词典服务暂时不可用，请确认本地服务已启动后刷新重试。<br>' +
           '<span style="font-size:13px">若显示「当前离线」，请先联网打开一次词典以缓存数据。</span></div>';
         return;
       }

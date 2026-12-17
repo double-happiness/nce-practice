@@ -1548,7 +1548,7 @@
       var pending = pendingRecords();
       var tag = '';
       if (isOfflineMode()) {
-        tag = ' <span style="color:#b45309">（离线模式 · 练习记录联网后自动同步' +
+        tag = ' <span style="color:#b45309">（' + (IN_APP ? '练习记录先暂存，稍后自动保存' : '离线模式 · 练习记录联网后自动同步') +
           (pending ? ' · 待同步 ' + pending + ' 条' : '') + '）</span>';
       } else if (pending) {
         tag = ' <span style="color:#b45309">（' + pending + ' 条离线练习记录待同步）</span>';
@@ -2313,7 +2313,7 @@
           primaryAnswer = NCE.firstAnswer ? NCE.firstAnswer(r.answer) : r.answer;
         }
         var verdictHtml = pendingOnly
-          ? '<div class="dlg-verdict">⏳ 已离线保存，联网后自动判分</div>'
+          ? '<div class="dlg-verdict">⏳ ' + (IN_APP ? '已暂存，稍后自动判分' : '已离线保存，联网后自动判分') + '</div>'
           : '<div class="dlg-verdict ' + (r.correct ? 'ok' : 'bad') + '">' +
             (r.correct ? '✓ 正确！' : (skipped ? '参考答案：' : '✗ 不对，看看参考答案')) + '</div>' +
             '<div class="dlg-answer">📖 ' + answersHtml + answerCnHtml + '</div>';
@@ -2411,14 +2411,14 @@
         .post('/api/dialogue/complete', body, {
           kind: OUTBOX_KIND,
           label: '情景对话完成记录',
-          queuedMsg: '已离线保存，联网后自动同步',
+          queuedMsg: IN_APP ? '已暂存，稍后自动保存' : '已离线保存，联网后自动同步',
         })
         .then(
           function (res) {
             if (res.queued) {
               probeServer();
               var note = stage.querySelector('#dlg-sync-note');
-              if (note) note.textContent = '📥 已离线保存，联网后自动同步';
+              if (note) note.textContent = IN_APP ? '📥 已暂存，稍后自动保存' : '📥 已离线保存，联网后自动同步';
               if (dlgUi && dlgUi.renderHist) dlgUi.renderHist();
               return;
             }

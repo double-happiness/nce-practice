@@ -285,7 +285,7 @@
           if (!st.books.some((b) => b.book === st.book)) st.book = st.books[0].book;
           renderSetup();
         })
-        .catch(() => renderEmpty('加载失败，请确认服务是否在运行。'));
+        .catch(() => renderEmpty(window.__NCE_APP__ ? '加载失败，请退出 App 重新打开。' : '加载失败，请确认服务是否在运行。'));
     },
   });
 })();

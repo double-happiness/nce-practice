@@ -26,7 +26,7 @@
     const q = readOfflineQueue();
     q.push({ type, payload, ts: Date.now() });
     writeOfflineQueue(q);
-    if (toast) toast('已暂存，联网后自动同步', 'warn');
+    if (toast) toast(window.__NCE_APP__ ? '已暂存，下次打开 App 时自动保存' : '已暂存，联网后自动同步', 'warn');
   }
 
   async function flushOfflineQueue() {

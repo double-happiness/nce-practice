@@ -120,7 +120,7 @@
     try {
       r = await fetch(url, opts);
     } catch (e) {
-      const err = new Error('网络请求失败，请确认服务是否在运行');
+      const err = new Error(window.__NCE_APP__ ? '操作失败，请退出 App 重新打开' : '网络请求失败，请确认服务是否在运行');
       err.status = 0;
       if (!quiet) NCE.toast(err.message, 'bad');
       throw err;

@@ -1546,15 +1546,20 @@
       if (!alive() || st.stage !== 'run' || !st.section || st.section.id !== sectionId) return;
       // status 0：请求根本没到服务端（服务没在运行，或页面是只靠离线缓存打开的）。判分要在服务端做，前端没有答案，不能离线判分
       const unreachable = e && e.status === 0;
+      const inApp = !!window.__NCE_APP__; // iPhone 独立 App 里没有本机服务，只提示重新交卷
       st.phase = 'submit-failed';
-      st.submitError = unreachable ? '本机服务连不上，答案已保留，恢复后点「重新交卷」' : e.message;
+      st.submitError = unreachable
+        ? (inApp ? '交卷没有成功，答案已保留，请点「重新交卷」' : '本机服务连不上，答案已保留，恢复后点「重新交卷」')
+        : e.message;
       st.submitArmed = true;
       paintStatus();
       const m = root.querySelector('.iel-msg');
       if (m) {
         m.className = 'ie-msg iel-msg bad';
         m.textContent = unreachable
-          ? '交卷失败：本机服务连不上（服务没在运行，或当前页面只靠离线缓存打开）。答案已保留在页面上，服务恢复后点「重新交卷」即可判分。'
+          ? (inApp
+            ? '交卷失败。答案已保留在页面上，请再点一次「重新交卷」。'
+            : '交卷失败：本机服务连不上（服务没在运行，或当前页面只靠离线缓存打开）。答案已保留在页面上，服务恢复后点「重新交卷」即可判分。')
           : `交卷失败：${e.message}。答案还在页面上，可以点「重新交卷」。`;
       }
       return;

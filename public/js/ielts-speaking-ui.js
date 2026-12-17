@@ -1075,6 +1075,7 @@
   function pendingHtml() {
     const n = pendingCount();
     if (!n) return '';
+    if (IN_APP) return `<div class="ie-warn" style="margin-bottom:12px">⏳ 有 ${n} 次口语自评先暂存在手机里，稍后会自动保存到记录（录音不暂存）。</div>`;
     return `<div class="ie-warn" style="margin-bottom:12px">⏳ 有 ${n} 次口语自评暂存在本机、还没同步：联网或本机服务恢复后会自动保存到记录（录音不暂存）。</div>`;
   }
   function paintPending() {
@@ -1419,7 +1420,7 @@
         ...(transcript ? { transcript } : {}),
         ...(fluency ? { metrics: metricsPayload(fluency) } : {}),
       }, {
-        queueOffline: { kind: OUTBOX_KIND, label: sessionTitle(), queuedMsg: '服务暂时连不上：口语自评已暂存在本机，恢复后自动保存' },
+        queueOffline: { kind: OUTBOX_KIND, label: sessionTitle(), queuedMsg: IN_APP ? '口语自评先暂存在手机里，稍后自动保存' : '服务暂时连不上：口语自评已暂存在本机，恢复后自动保存' },
       });
     } catch (e) {
       if (!alive() || st.stage !== 'score') return;
@@ -1436,6 +1437,11 @@
 
   // 同步状态说明：暂存未同步时 Band 是本地预览（与服务端同一算法：四维平均向下取整到 0.5）
   function syncNoteHtml(sync) {
+    if (sync === 'pending' && IN_APP) {
+      return '<div class="ie-warn" style="margin-top:12px">⏳ <b>还没保存到记录</b>：这次自评（四维分数、备注、转写与流利度指标）先暂存在手机里，稍后会自动保存。' +
+        '上面的 Band 是按四维平均向下取整到 0.5 算的预览。<br>' +
+        '录音不会暂存：离开口语页就释放，需要的话现在回听。</div>';
+    }
     if (sync === 'pending') {
       return '<div class="ie-warn" style="margin-top:12px">⏳ <b>未同步，联网后自动保存</b>：服务暂时连不上，这次自评（四维分数、备注、转写与流利度指标）已暂存在本机浏览器，' +
         '联网或本机服务恢复后会自动保存到记录。上面的 Band 是在本地按四维平均向下取整到 0.5 算的预览。<br>' +
