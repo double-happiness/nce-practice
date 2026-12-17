@@ -230,6 +230,7 @@
     input.autocomplete = 'off';
     input.spellcheck = false;
     input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('autocorrect', 'off');
     if (Number.isInteger(ie.maxLength) && ie.maxLength > 0) input.maxLength = ie.maxLength;
     input.placeholder = ie.wordLimitLabel ? `输入答案（${ie.wordLimitLabel}）` : '输入答案后提交';
     body.appendChild(input);
@@ -410,6 +411,10 @@
         const input = document.createElement('input');
         input.className = 'srv-input';
         input.type = 'text';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.setAttribute('autocapitalize', 'off');
+        input.setAttribute('autocorrect', 'off');
         input.placeholder = '输入答案后提交';
         body.appendChild(input);
         getResponse = () => input.value;

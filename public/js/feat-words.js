@@ -317,7 +317,7 @@
       '</div>' +
       '<div class="wd-spell-cn"></div>' +
       '<div class="wd-spell-hint"></div>' +
-      '<input class="wd-spell-input" type="text" placeholder="拼写这个单词，回车提交" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<input class="wd-spell-input" type="text" placeholder="拼写这个单词，回车提交" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
       '<div class="wd-feedback"></div>' +
       '<div class="wd-score"></div>';
     body.querySelector('[data-a="restart"]').onclick = () => loadSpellPool(body);

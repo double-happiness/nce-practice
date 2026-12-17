@@ -309,7 +309,7 @@
           '</div>';
       } else {
         input = `<input class="ex-fill" type="text" data-id="${escAttr(q.id)}" placeholder="填写答案" ` +
-          'autocomplete="off" autocapitalize="off" spellcheck="false">';
+          'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">';
       }
       return `<div class="ex-q" data-id="${escAttr(q.id)}">` +
         `<div class="qn">${qn}</div>` +

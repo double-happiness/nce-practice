@@ -166,7 +166,7 @@
       '<div class="tf-sidebar-head">练习目录</div>' +
       '<div class="tf-sidebar-sub">按课次或语法点浏览，点击条目选定范围</div>' +
       '<div class="tf-cat-mode" id="tf-cat-mode"></div>' +
-      '<input class="tf-cat-search" id="tf-cat-search" type="text" placeholder="🔍 搜课次 / 语法点…" autocomplete="off" />' +
+      '<input class="tf-cat-search" id="tf-cat-search" type="text" placeholder="🔍 搜课次 / 语法点…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />' +
       '<div class="tf-cat-toc" id="tf-cat-toc"></div>' +
       '</div></aside>' +
       '<div class="tf-main">' +
@@ -678,7 +678,7 @@
         (NCE.speakBtnHtml ? NCE.speakBtnHtml(step.prompt) : '') +
         NCE.escapeHtml(step.prompt) + '</div>' +
         (NCE.bindPassageLookup ? '<div class="tf-lookup-hint">💡 选中下方英文句子中的单词可查词典</div>' : '') +
-        '<input class="tf-input" id="tf-input" autocomplete="off" spellcheck="false" placeholder="输入英文句子，回车提交…" />' +
+        '<input class="tf-input" id="tf-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="输入英文句子，回车提交…" />' +
         '<div class="tf-actions"><button class="tf-btn primary" id="tf-submit">提交</button></div>' +
         '<div id="tf-feedback"></div>';
       stage.appendChild(card);

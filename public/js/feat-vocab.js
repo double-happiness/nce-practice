@@ -173,7 +173,7 @@
       `<div class="voc-tools">
         <div class="voc-books">${books.map((b) => `<span class="voc-chip ${b.id === V.book ? 'on' : ''}" data-book="${b.id}">新概念${b.id}</span>`).join('')}</div>
         <div class="voc-filters">${FILTERS.map((f) => `<span class="voc-chip ${V.filter === f.k ? 'on' : ''}" data-f="${f.k}">${f.label}<span class="c">0</span></span>`).join('')}</div>
-        <div class="voc-search"><input type="text" placeholder="搜索单词或释义…" value="${escapeAttr(V.q)}"></div>
+        <div class="voc-search"><input type="text" placeholder="搜索单词或释义…" value="${escapeAttr(V.q)}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
       </div>
       <div class="voc-list"></div>
       <div class="voc-pager"></div>`;

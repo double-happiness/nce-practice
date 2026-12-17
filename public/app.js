@@ -1655,7 +1655,7 @@ async function renderHome() {
     `<div class="home-card home-dict-card">
       <div class="hc-title">📕 教材词典</div>
       <div class="home-dict-row">
-        <input type="text" id="homeDictQ" placeholder="查单词或中文释义…" autocomplete="off">
+        <input type="text" id="homeDictQ" placeholder="查单词或中文释义…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <button class="btn primary" id="homeDictBtn" type="button">查询</button>
       </div>
       <div class="hc-sub">在新概念教材词库中检索，支持英文、中文与例句${starCount ? ` · 已收藏 <b>${starCount}</b> 个生词` : ''}</div>
@@ -3245,7 +3245,7 @@ function questionCardHtml(q, index) {
     });
     body += '</div>';
   } else {
-    body = `<input class="fill-input" type="text" name="q_${q.id}" placeholder="在此输入答案" autocomplete="off">`;
+    body = `<input class="fill-input" type="text" name="q_${q.id}" placeholder="在此输入答案" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`;
   }
   return meta + stem + body;
 }

@@ -940,7 +940,7 @@
       '<div class="dict-queue-slot"></div>' +
       '<div class="dict-tools">' +
       '<div class="dict-search">' +
-      `<input type="text" class="dict-q" placeholder="英文 / 中文 / 例句 / 音标…" value="${escapeAttr(st.q)}" autocomplete="off">` +
+      `<input type="text" class="dict-q" placeholder="英文 / 中文 / 例句 / 音标…" value="${escapeAttr(st.q)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">` +
       `<button type="button" class="dict-clear${st.q.trim() ? '' : ' hidden'}" title="清空">×</button>` +
       '<span class="dict-kbd">/</span>' +
       '</div>' +

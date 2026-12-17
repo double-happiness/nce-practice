@@ -1499,13 +1499,13 @@
       '<div class="dlg-sidebar-sticky">' +
       '<div class="dlg-sidebar-head">场景目录</div>' +
       '<div class="dlg-sidebar-sub">二级：大类 → 场景</div>' +
-      '<input class="dlg-cat-search" id="dlg-cat-search" type="text" placeholder="🔍 搜大类 / 场景…" autocomplete="off" />' +
+      '<input class="dlg-cat-search" id="dlg-cat-search" type="text" placeholder="🔍 搜大类 / 场景…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />' +
       '<div class="dlg-cat-toc" id="dlg-cat-toc"></div>' +
       '</div></aside>' +
       '<div class="dlg-main">' +
       '<div class="dlg-main-head" id="dlg-main-head">' +
       '<h3 class="dlg-main-title" id="dlg-cat-title"></h3>' +
-      '<input class="dlg-list-search" id="dlg-list-search" type="text" placeholder="🔍 搜标题 / 情景描述…" autocomplete="off" />' +
+      '<input class="dlg-list-search" id="dlg-list-search" type="text" placeholder="🔍 搜标题 / 情景描述…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />' +
       '</div>' +
       '<div class="dlg-stage" id="dlg-stage"></div>' +
       '</div>';
@@ -2242,7 +2242,7 @@
         '<div class="dlg-prompt">🎭 你是 <b>' + NCE.escapeHtml(turn.role) + '</b>，请说出：</div>' +
         '<div class="dlg-scene" style="margin-bottom:10px;font-size:16px;color:#123;background:#f6f8fc;border-color:#dbe4ff">' +
         NCE.escapeHtml(turn.cn) + '</div>' +
-        '<input class="dlg-input" id="dlg-input" maxlength="1000" autocomplete="off" spellcheck="false" placeholder="输入英文台词，回车提交…" />' +
+        '<input class="dlg-input" id="dlg-input" maxlength="1000" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="输入英文台词，回车提交…" />' +
         '<div class="dlg-actions">' +
         '<button class="dlg-btn primary" id="dlg-submit">提交</button>' +
         (SpeechRec ? '<button class="dlg-btn" id="dlg-mic">🎤 开口说</button>' : '') +

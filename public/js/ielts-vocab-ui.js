@@ -235,7 +235,7 @@
     box.innerHTML =
       '<div class="ie-row">' +
       `<select class="iev-topic-sel" aria-label="话题">${topicOptionsHtml()}</select>` +
-      `<input type="search" class="ie-input iev-q" placeholder="搜单词或中文…" value="${escAttr(st.q)}" maxlength="50" autocomplete="off">` +
+      `<input type="search" class="ie-input iev-q" placeholder="搜单词或中文…" value="${escAttr(st.q)}" maxlength="50" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">` +
       '</div>' +
       '<div class="ie-row chips iev-cefr">' +
       `<div class="chip${st.cefr ? '' : ' active'}" data-c="">全部级别</div>` +
@@ -493,7 +493,7 @@
     box.innerHTML =
       '<div class="iev-spell-cn"></div>' +
       '<div class="iev-spell-hint"></div>' +
-      '<input type="text" class="ie-input iev-spell-input" placeholder="拼写这个单词，回车提交" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<input type="text" class="ie-input iev-spell-input" placeholder="拼写这个单词，回车提交" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
       '<div class="iev-fb"></div>' +
       '<div class="iev-prog"></div>';
     box.querySelector('.iev-spell-input').onkeydown = (e) => {
@@ -900,7 +900,7 @@
           q.options.map((o, i) => `<button type="button" class="iev-opt" data-i="${i}"><span class="k">${'ABCD'.charAt(i)}.</span>${esc(o)}</button>`).join('') +
           '</div>'
         : '<div class="iev-drill-row">' +
-          `<input type="text" class="ie-input iev-drill-input" placeholder="${escAttr(def.inputHint)}" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false">` +
+          `<input type="text" class="ie-input iev-drill-input" placeholder="${escAttr(def.inputHint)}" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">` +
           '<button type="button" class="btn primary iev-drill-submit">提交</button>' +
           '<button type="button" class="btn iev-drill-skip">🤷 不会</button>' +
           '</div>') +

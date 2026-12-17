@@ -1841,7 +1841,7 @@
       (isG ? '<div class="ie-muted" style="margin-top:6px">开头写 Dear …，至少 150 词</div>' : '') +
       (isA ? '<div class="iem-chart" style="margin-top:10px"></div>' : '') +
       '</div>' +
-      `<textarea class="iem-ta" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="在这里写 ${TASK_LABEL[k]}，至少 ${MIN_WORDS[k]} 词…（考场没有拼写检查，这里也关掉了）"></textarea>` +
+      `<textarea class="iem-ta" spellcheck="false" autocorrect="off" autocapitalize="sentences" autocomplete="off" placeholder="在这里写 ${TASK_LABEL[k]}，至少 ${MIN_WORDS[k]} 词…（考场没有拼写检查，这里也关掉了）"></textarea>` +
       '<div class="iem-wc"></div>';
     if (isA) {
       const el = body.querySelector('.iem-chart');

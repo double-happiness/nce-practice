@@ -933,7 +933,7 @@
       '识别服务常把 um、uh 过滤掉，填充词往往偏少；like 只在不像动词 / 介词用法时计入；重复词是同一个词紧挨着出现两次。</div>' +
       (editable
         ? '<details class="ies-fcfg"><summary>调整填充词（当前 ' + fillers.length + ' 个）</summary>' +
-          `<input type="text" class="ie-input ies-fillers" maxlength="600" value="${escAttr(fillers.join(', '))}" aria-label="填充词，逗号分隔">` +
+          `<input type="text" class="ie-input ies-fillers" maxlength="600" value="${escAttr(fillers.join(', '))}" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="填充词，逗号分隔">` +
           '<div class="ie-row" style="margin-top:8px"><button type="button" class="btn small ies-fsave">保存并重算</button><button type="button" class="btn small ghost ies-freset">恢复默认</button></div>' +
           '</details>'
         : '');

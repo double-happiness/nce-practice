@@ -418,7 +418,7 @@
       `<span class="iew-wc"></span>` +
       '<span class="iew-saved"></span>' +
       '</div>' +
-      `<textarea class="iew-ta" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="在这里写作，至少 ${min} 词…（考场没有拼写检查，这里也关掉了）"></textarea>` +
+      `<textarea class="iew-ta" spellcheck="false" autocorrect="off" autocapitalize="sentences" autocomplete="off" placeholder="在这里写作，至少 ${min} 词…（考场没有拼写检查，这里也关掉了）"></textarea>` +
       '<div class="ie-row" style="margin-top:12px">' +
       '<button type="button" class="btn primary iew-done">写完了，去自评 →</button>' +
       '<button type="button" class="btn small ghost iew-timer-toggle">⏸ 暂停计时</button>' +

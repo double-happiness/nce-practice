@@ -436,6 +436,9 @@
       input.placeholder = '在此输入你听到的句子…';
       input.setAttribute('autocomplete', 'off');
       input.spellcheck = false;
+      // iPhone 的自动纠错 / 首字母大写会改掉学生写的答案，影响判分
+      input.setAttribute('autocapitalize', 'off');
+      input.setAttribute('autocorrect', 'off');
       card.appendChild(input);
 
       var actions = document.createElement('div');
