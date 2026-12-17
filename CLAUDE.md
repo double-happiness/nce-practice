@@ -30,7 +30,8 @@ npm run test:wordlookup     # 查词检索测试
 npm run test:dialogue-script   # 情景对话「朗读整段」完整台本接口与离线取台本测试
 npm run test:grade-answers  # POST /api/grade 答案项容错接口测试
 npm run build:offline       # 重建离线词库/对话包并审计
-npm run test:backup         # 备份导出导入集成测试（含 exams）
+npm run test:backup         # 备份导出导入集成测试（含 exams、合并导入、导入前快照）
+npm run test:backup-merge   # 两台设备学习记录合并的随机测试；加 -- --perf 只测耗时
 npm run test:ios-pack       # iOS：pack 编解码与 stage 各项检查
 npm run test:app-vfs        # iOS：VFS、Node shim、CommonJS 加载器（与 Node 原生 require 对拍）
 npm run test:app-runtime    # iOS：本地 API 与 Express 对拍
