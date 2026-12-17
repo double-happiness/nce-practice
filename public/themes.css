@@ -150,3 +150,12 @@ html.nce-app:has(.dlg-listen-mask, .lv-ob-mask) { background-color: color-mix(in
   html.nce-app .dlg-listen-ctrl { padding-bottom: calc(14px + var(--nce-safe-bottom, 0px)); }
 }
 html.nce-app .dict-overlay-body { padding-bottom: calc(16px + var(--nce-safe-bottom, 0px)); }
+
+/* ================= iPhone 独立 App：输入框字号 =================
+   iOS 在输入框字号小于 16px 时，聚焦会自动放大整页，收起键盘后也不缩回去，右侧内容被切掉。
+   App 里把文字输入框统一到 16px；本来就更大的（拼写、填词输入框）排除在外，新加大于 16px 的输入框也要加进来。
+   select、日期和时间输入框弹的是系统菜单或选择器，实测不放大，保持原字号。 */
+html.nce-app :is(input, textarea):not([type=radio], [type=checkbox], [type=range], [type=file], [type=date], [type=time],
+  .wd-spell-input, .iev-spell-input, .iev-drill-input) {
+  font-size: 16px;
+}
