@@ -116,8 +116,27 @@ html[data-theme=midnight] .book { box-shadow: 2px 2px 0 rgba(0,0,0,.2), 0 26px 6
    这里把根元素背景色设成顶栏在当前主题下实际呈现的颜色（顶栏的半透明底色叠在 --bg 上），状态栏和顶栏连成一片。
    比例与 .topbar 的底色保持一致：默认 rgba(255,255,255,.78)，深色玻璃 rgba(13,17,32,.6)。
    只在 ios/runtime/boot.js 给 <html> 加了 nce-app 时生效，网页版没有这个 class，不受影响。 */
-html.nce-app { background-color: color-mix(in srgb, #fff 78%, var(--bg)); }
-html.nce-app[data-theme=midnight] { background-color: color-mix(in srgb, rgb(13 17 32) 60%, var(--bg)); }
+html.nce-app {
+  --nce-chrome-bg: color-mix(in srgb, #fff 78%, var(--bg));
+  background-color: var(--nce-chrome-bg);
+}
+html.nce-app[data-theme=midnight] { --nce-chrome-bg: color-mix(in srgb, rgb(13 17 32) 60%, var(--bg)); }
+/* WebKit 算 underPageBackgroundColor 时把 body 的底色叠在根元素上面，body 的底色不透明，上面设的颜色就被盖住了。
+   这里把 body 的底色换成同色的最底层渐变：看起来一样，但不再算进 underPageBackgroundColor。
+   前两层渐变照抄 styles.css 的 body，那边改了这里要一起改。 */
+html.nce-app body {
+  background-color: transparent;
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, var(--bg-tint-1) 0%, rgba(231, 236, 255, 0) 60%),
+    radial-gradient(1000px 520px at 100% 0%, var(--bg-tint-2) 0%, rgba(238, 247, 255, 0) 55%),
+    linear-gradient(var(--bg), var(--bg));
+}
+/* 深色玻璃的顶栏是 60% 半透明，滚到浅色的课文书页上会发灰，和状态栏断成两截，字也看不清；App 里改成不透明的同一个颜色。 */
+html.nce-app[data-theme=midnight] .topbar {
+  background: var(--nce-chrome-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 
 /* ================= iPhone 独立 App：底部 Home 指示条 =================
    页面没有 viewport-fit=cover，env(safe-area-inset-bottom) 在 App 里恒为 0，贴底的浮层要自己留出 Home 指示条的高度。
