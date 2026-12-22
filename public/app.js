@@ -634,10 +634,10 @@ function trySpeakHuman(text, onFail) {
   function finish(failed) {
     if (done) return;
     done = true;
-    if (humanAudio === a) {
-      humanAudio = null;
-      releaseBoost();
-    }
+    // 已被停止或换成了别的词：play() 被打断也会走到这里，不算失败，否则会改用 TTS 重读、把新的那个词掐掉
+    if (humanAudio !== a) return;
+    humanAudio = null;
+    releaseBoost();
     if (failed && onFail) onFail();
   }
   a.onended = function () { finish(false); };
