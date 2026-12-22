@@ -106,14 +106,23 @@
     if (cur.length) writePending(cur.filter(function (k) { return keys.indexOf(k) < 0; }));
   }
 
+  // 正在推送的键、每个键的写入次数：reload() 据此判断读回来的值是不是比本地旧
+  var inflight = {};
+  var writes = {};
+  function addInflight(keys, delta) {
+    keys.forEach(function (k) { inflight[k] = (inflight[k] || 0) + delta; });
+  }
+
   function push(patch) {
     var keys = Object.keys(patch);
+    addInflight(keys, 1);
     return fetch('/api/ui-state', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(patch),
     }).then(
       function (r) {
+        addInflight(keys, -1);
         if (r.ok) {
           clearPending(patch);
           return;
@@ -128,6 +137,7 @@
         console.warn('[NCEStore] 服务器拒收状态同步（' + r.status + '）', keys);
       },
       function (e) {
+        addInflight(keys, -1);
         markPending(keys);
         console.warn('[NCEStore] 同步到服务器失败，已记为待同步（数据在本地镜像中），联网后自动补推', e);
       }
@@ -159,12 +169,33 @@
     if (document.visibilityState === 'visible') flushPending();
   });
 
-  var ready = fetch('/api/ui-state')
-    .then(function (r) {
+  function fetchServer() {
+    return fetch('/api/ui-state').then(function (r) {
       // 离线时 SW 无缓存会返回 503 { error }：那不是服务器状态，不能拿它覆盖（清空）本地镜像
       if (!r.ok) throw new Error('读取 /api/ui-state 失败（' + r.status + '）');
       return r.json();
-    })
+    });
+  }
+
+  // 缓存和本地镜像改成服务器状态，keep 里的键保留本地值。返回值有变化的键
+  function adoptServer(server, keep) {
+    var changed = [];
+    KEYS.forEach(function (k) {
+      if (keep.indexOf(k) >= 0) return;
+      var before = JSON.stringify(cache[k]);
+      if (server[k] !== undefined && server[k] !== null) {
+        cache[k] = server[k];
+        mirrorWrite(k, server[k]);
+      } else {
+        delete cache[k];
+        mirrorRemove(k);
+      }
+      if (JSON.stringify(cache[k]) !== before) changed.push(k);
+    });
+    return changed;
+  }
+
+  var ready = fetchServer()
     .then(function (server) {
       var pending = readPending();
       // 服务器完全为空 → 首次启用，把本地旧数据一次性迁移上去；
@@ -174,28 +205,49 @@
         if (Object.keys(cache).length) return push(cache);
         return;
       }
-      KEYS.forEach(function (k) {
-        if (pending.indexOf(k) >= 0) return; // 待同步：保留本地值，下面补推
-        if (server[k] !== undefined && server[k] !== null) {
-          cache[k] = server[k];
-          mirrorWrite(k, server[k]);
-        } else {
-          delete cache[k];
-          mirrorRemove(k);
-        }
-      });
+      adoptServer(server, pending); // 待同步的键保留本地值，下面补推
       if (pending.length) flushPending();
     })
     .catch(function (e) {
       console.warn('[NCEStore] 读取服务器状态失败，本次使用本地镜像', e);
     });
 
+  // 两台设备同步改动了服务器上的数据后重新读一次，免得页面拿旧值写回去（js/feat-sync.js 调用）。
+  // 保留本地值的键：待同步的、读取期间正在推送或又被改过的（读回来的可能是写入前的旧值）。
+  // 返回 Promise<{ ok, changed }>，失败时 ok 为 false、缓存不动；多次调用依次执行。
+  function doReload() {
+    var writesBefore = Object.assign({}, writes);
+    var pushing = KEYS.filter(function (k) { return inflight[k] > 0; });
+    return fetchServer()
+      .then(function (server) {
+        // 别的标签页切换了档案：读到的是另一个档案的状态，不能写进这个页面
+        if (readPid() !== pid) throw new Error('当前档案已在别处切换');
+        var keep = KEYS.filter(function (k) {
+          return pushing.indexOf(k) >= 0 || writes[k] !== writesBefore[k];
+        }).concat(readPending());
+        var changed = adoptServer(server, keep);
+        flushPending();
+        return { ok: true, changed: changed };
+      })
+      .catch(function (e) {
+        console.warn('[NCEStore] 重新读取服务器状态失败，继续用现有数据', e);
+        return { ok: false, changed: [] };
+      });
+  }
+  var reloading = ready;
+  function reload() {
+    reloading = reloading.then(doReload);
+    return reloading;
+  }
+
   window.NCEStore = {
     profileId: pid,
     ready: ready,
+    reload: reload,
     get: function (k) { return cache[k]; },
     set: function (k, v) {
       cache[k] = v;
+      writes[k] = (writes[k] || 0) + 1;
       mirrorWrite(k, v);
       push((function () { var p = {}; p[k] = v; return p; })());
     },
