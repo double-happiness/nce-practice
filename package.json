@@ -35,6 +35,7 @@
     "test:app-runtime": "node scripts/test-app-runtime.js",
     "test:speech-polyfill": "node scripts/test-speech-polyfill.js",
     "test:app-reminder": "node scripts/test-app-reminder.js",
+    "test:app-sync": "node scripts/test-app-sync.js",
     "test:app-now-playing": "node scripts/test-app-now-playing.js",
     "ios:stage": "node scripts/ios-stage.js --out ios/build/app",
     "ios:gen": "xcodegen generate --spec ios/project.yml",
