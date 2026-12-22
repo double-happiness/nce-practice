@@ -551,7 +551,77 @@ function stopHumanAudio() {
     humanAudio.pause();
     humanAudio.currentTime = 0;
     humanAudio = null;
+    releaseBoost();
   }
+}
+
+// ---------- 单词发音响度统一 ----------
+// 真人发音来自不同的人，录音轻重差很多；pronunc-index.json 里每条的 gain（dB）是调到同一响度要补的量，
+// 由 scripts/build-pronunc-gain.js 算出。调低直接用 audio.volume；调高超出了 volume 的上限 1，要经过 Web Audio。
+// iPhone（App 和 Safari）按原音量播放：volume 在那里改不了，接入 Web Audio 会影响锁屏控件和静音键的行为。
+const BOOST_READY_TIMEOUT_MS = 300;
+const BOOST_IDLE_MS = 10000;
+let boostContext = null;
+let boostNodes = null; // 正在放大播放的那条音频的节点，同一时刻只有一条
+let boostIdleTimer = null;
+
+function boostSupported() {
+  if (window.__NCE_APP__ || !(window.AudioContext || window.webkitAudioContext)) return false;
+  const probe = new Audio();
+  probe.volume = 0.5;
+  return probe.volume === 0.5; // iOS 上恒为 1
+}
+
+// 返回可用的 AudioContext；不支持或迟迟启动不了时返回 null
+async function readyBoostContext() {
+  clearTimeout(boostIdleTimer);
+  try {
+    if (!boostContext) {
+      if (!boostSupported()) return null;
+      boostContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (boostContext.state !== 'running') {
+      await Promise.race([
+        boostContext.resume(),
+        new Promise((resolve) => { setTimeout(resolve, BOOST_READY_TIMEOUT_MS); }),
+      ]);
+    }
+    return boostContext.state === 'running' ? boostContext : null;
+  } catch (e) {
+    console.warn('[speak] 无法放大音量，按原音量播放', e);
+    return null;
+  }
+}
+
+function releaseBoost() {
+  if (boostNodes) {
+    boostNodes.forEach((node) => node.disconnect());
+    boostNodes = null;
+  }
+  if (!boostContext) return;
+  // 闲下来就挂起，不一直占着音频设备（否则电脑可能不会自动睡眠）
+  clearTimeout(boostIdleTimer);
+  boostIdleTimer = setTimeout(() => {
+    boostContext.suspend().catch((e) => console.warn('[speak] 挂起音频失败', e));
+  }, BOOST_IDLE_MS);
+}
+
+async function playHumanAtGain(a, gainDb) {
+  const factor = Number.isFinite(gainDb) ? Math.pow(10, gainDb / 20) : 1;
+  if (factor <= 1) {
+    a.volume = factor;
+    return a.play();
+  }
+  const ctx = await readyBoostContext();
+  if (humanAudio !== a) return undefined; // 等待期间已被停止，或换成了别的词
+  if (ctx) {
+    const source = ctx.createMediaElementSource(a);
+    const gain = ctx.createGain();
+    gain.gain.value = factor;
+    source.connect(gain).connect(ctx.destination);
+    boostNodes = [source, gain];
+  }
+  return a.play();
 }
 
 function trySpeakHuman(text, onFail) {
@@ -564,12 +634,15 @@ function trySpeakHuman(text, onFail) {
   function finish(failed) {
     if (done) return;
     done = true;
-    if (humanAudio === a) humanAudio = null;
+    if (humanAudio === a) {
+      humanAudio = null;
+      releaseBoost();
+    }
     if (failed && onFail) onFail();
   }
   a.onended = function () { finish(false); };
   a.onerror = function () { finish(true); };
-  a.play().catch(function () { finish(true); });
+  playHumanAtGain(a, entry.gain).catch(function () { finish(true); });
   return true;
 }
 

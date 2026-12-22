@@ -191,6 +191,7 @@ async function main() {
 
   console.log('Done:', ok, 'new/downloaded,', skip, 'already cached,', fail, 'failed');
   if (!dryRun) console.log('Index:', INDEX_PATH);
+  if (!dryRun && ok) console.log('有新下载的发音，请再运行 npm run build:pronunc-gain 统一响度');
 }
 
 main().catch((e) => {

@@ -58,6 +58,8 @@
     "import": "node scripts/import.js",
     "import:tf": "node scripts/import-transforms.js",
     "fetch:pronunc": "node scripts/fetch-pronunc.js",
+    "build:pronunc-gain": "node scripts/build-pronunc-gain.js",
+    "test:pronunc-gain": "node scripts/build-pronunc-gain.js --check",
     "import:official": "node scripts/import-nce-official.js",
     "import:lesson-texts": "node scripts/import-lesson-texts.js",
     "import:ielts": "node scripts/import-ielts-local.js",
