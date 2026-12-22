@@ -30,7 +30,7 @@
   api.autoInstall(root);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const DEFAULT_PORT = 3737;
-  const WRITE_DELAY_MS = 20000;
+  const WRITE_DELAY_MS = 5000; // 太长的话，学完马上切走就来不及送出
   const HELLO_TIMEOUT_MS = 3000;
   // 首次登录时系统会弹「本地网络」权限框，请求要等用户点完才有结果，不能用同步时的短超时
   const LOGIN_TIMEOUT_MS = 20000;
@@ -331,10 +331,27 @@
       if (loggingIn) throw syncError('E_BUSY', '正在登录，请稍等');
       linkEpoch++;
       cancelWriteTimer();
+      const old = link || (await localRequest('/api/sync/local')).link;
       await localRequest('/api/sync/link', { link: null });
+      if (old) dropFromComputer(old); // 不等结果：连不上电脑也能退出
       link = null;
       loaded = true;
       notify();
+    }
+
+    // 让电脑把这台手机从已登录设备里去掉；连不上就算了，可以在电脑上手动移除
+    async function dropFromComputer(old) {
+      try {
+        const base = await findServer(old);
+        await remoteRequest(base, '/api/sync/logout', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + old.token },
+          body: {},
+          timeoutMs: LOGIN_TIMEOUT_MS,
+        });
+      } catch (e) {
+        warn('退出登录时没能通知电脑（' + describeError(e).code + '）');
+      }
     }
 
     async function deviceName() {

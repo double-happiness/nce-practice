@@ -232,11 +232,15 @@ test('重新登录：沿用设备号；同一账号保留 ackId，换了电脑�
   assert.strictEqual(next.ackId, null);
 });
 
-test('退出登录：只清登录信息，之后不再同步', async () => {
+test('退出登录：只清登录信息，通知电脑移除设备，之后不再同步', async () => {
   const page = await loggedInPage();
   await page.sync.logout();
   assert.deepStrictEqual(page.lastLocal('/api/sync/link').body, { link: null });
   assert.strictEqual(page.sync.getState().loggedIn, false);
+  await tick(20);
+  const last = page.remote[page.remote.length - 1];
+  assert.strictEqual(last.path, '/api/sync/logout', '通知电脑移除这台设备');
+  assert.strictEqual(last.args.headers.Authorization, 'Bearer ' + TOKEN);
   const before = page.remote.length;
   assert.deepStrictEqual((await page.sync.sync({ reason: 'manual' })).changed, []);
   page.foreground();

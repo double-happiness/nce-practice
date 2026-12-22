@@ -185,6 +185,45 @@ test('一边的某个模块数据坏了：跳过它，另一边的不受影响�
   assert.deepStrictEqual(starsOf('phone'), ['a', 'z']);
 });
 
+test('端到端：真实的 App 运行时登录电脑、自动同步、退出登录', async () => {
+  const syncLib = require('../ios/runtime/sync');
+  const doc = { readyState: 'complete', addEventListener() {} };
+  const pageHandlers = {};
+  const win = { document: doc, console: { warn() {} }, crypto: globalThis.crypto, NCEStore: { profileId: 'default' }, fetch: (url, init) => fetch(phone + url, init) };
+  win.__NCE_APP__ = {
+    profileId: 'default',
+    ready: Promise.resolve(),
+    bridge: {
+      on: (channel, fn) => { pageHandlers[channel] = fn; return () => {}; },
+      async call(op, args) {
+        if (op === 'sync.info') return { deviceName: '测试手机', defaultHost: '' };
+        assert.strictEqual(op, 'sync.request');
+        const res = await fetch(args.url, { method: args.method, headers: { 'Content-Type': 'application/json', ...args.headers }, body: args.body });
+        return { status: res.status, body: await res.text() };
+      },
+    },
+  };
+  write('mac', 'vocab', { stars: [star('a')] });
+  write('phone', 'words', { states: { pen: { level: 1, correct: 0, wrong: 0, ts: T0 } }, extras: {} });
+  const app = syncLib.install(win, { writeDelayMs: 50 });
+  const { code } = ok(await call(mac, 'POST', '/api/sync/code', {}));
+  await assert.rejects(app.login({ address: mac, code: code === '111111' ? '222222' : '111111' }), /登录码不对/);
+  const state = await app.login({ address: mac.replace('http://', ''), code: ` ${code.slice(0, 3)} ${code.slice(3)}` });
+  assert.strictEqual(state.loggedIn, true);
+  assert.strictEqual(state.lastError, null, JSON.stringify(state.lastError));
+  assertSame('登录后');
+  assert.deepStrictEqual(starsOf('phone'), ['a']);
+  assert.ok(read('mac', 'words').states.pen);
+  write('mac', 'vocab', { stars: [star('z')] }); // 电脑上取消 a、收藏 z
+  const r = await app.sync({ reason: 'manual' });
+  assert.strictEqual(r.error, null);
+  assert.deepStrictEqual(starsOf('phone'), ['z']);
+  await app.logout();
+  for (let i = 0; i < 50 && ok(await call(mac, 'GET', '/api/sync/status')).devices.length; i++) await new Promise((done) => setTimeout(done, 20));
+  assert.strictEqual(ok(await call(mac, 'GET', '/api/sync/status')).devices.length, 0, '电脑上的设备也移除了');
+  assert.deepStrictEqual(starsOf('phone'), ['z'], '退出登录不动学习数据');
+});
+
 test('登录码：输错、过期、用过一次、输错太多次都不行；token 不对和移除设备后 401', async () => {
   assert.strictEqual((await call(mac, 'POST', '/api/sync/login', { code: '000000', deviceId: 'phone-0001' })).status, 401);
   const { code } = ok(await call(mac, 'POST', '/api/sync/code', {}));
