@@ -23,7 +23,7 @@
  *     快照做不成时合并返回 503、覆盖照常。
  *   合并规则本身的随机测试在 scripts/test-backup-merge.js。
  *
- * 【隔离方案】与 scripts/test-ielts-api.js 相同：lib/profile.js 的数据目录写死为 <repo>/data/profiles，
+ * 【隔离方案】与 scripts/test-ielts-api.js 相同：档案目录由 scripts/isolate-profiles.js 换成临时目录，不碰真实学习数据；
  *   所以启动服务（随机空闲端口）后先记下原档案 id，再 POST /api/profile/create 新建临时档案（会自动切过去），
  *   之后所有读写都落在临时档案；finally 里切回原档案 → remove 临时档案（移入 data/profiles/.trash/）
  *   → 删掉 .trash 里属于它的目录 → 杀掉服务进程。合并用例还会再建一个临时档案，同样清理。
@@ -39,7 +39,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const PROFILES_DIR = path.join(ROOT, 'data', 'profiles');
+const { PROFILES_DIR } = require('./isolate-profiles'); // 须在加载 lib/ 之前
 const SNAPSHOT_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'nce-test-backup-snapshots-'));
 const READY_LINE = '英语学习库: http://localhost:';
 

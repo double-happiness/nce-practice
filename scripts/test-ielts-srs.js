@@ -5,6 +5,7 @@
 // 用法：node scripts/test-ielts-srs.js
 // 隔离：profile.file 被改指向临时目录，雅思内容夹具也写在临时目录，不读写任何真实档案学习数据。
 
+require('./isolate-profiles'); // 须在加载 lib/ 之前
 const fs = require('fs');
 const os = require('os');
 const path = require('path');

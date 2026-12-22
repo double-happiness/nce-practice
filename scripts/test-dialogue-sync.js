@@ -3,6 +3,7 @@
 // 隔离：进程内挂载 routes/dialogue.js、routes/activity.js，并把 lib/profile 的 file() 指到系统临时目录，
 // 不读写 data/profiles 下任何真实学习数据；结束后删除临时目录。
 
+require('./isolate-profiles'); // 须在加载 lib/ 之前
 const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');

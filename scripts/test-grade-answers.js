@@ -18,7 +18,7 @@ const path = require('node:path');
 const express = require('express');
 
 const ROOT = path.join(__dirname, '..');
-const PROFILES_DIR = path.join(ROOT, 'data', 'profiles');
+const { PROFILES_DIR } = require('./isolate-profiles'); // 须在加载 lib/ 之前
 const profile = require('../lib/profile');
 const data = require('../lib/data');
 

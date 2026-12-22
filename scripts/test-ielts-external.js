@@ -7,6 +7,7 @@
 // 用 lib/profile.js 新建临时档案（create 会自动切过去），结束时切回原档案、删除临时档案并清掉 data/profiles/.trash/ 里的对应目录。
 // 与其他接口测试一样，被 kill -9 硬杀时当前档案会停在临时档案上，需要手动切回；运行期间不要同时操作同一数据目录的服务。
 
+const { PROFILES_DIR } = require('./isolate-profiles'); // 须在加载 lib/ 之前
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -287,7 +288,7 @@ async function integration() {
     try {
       if (profile.currentId() !== original) profile.switchTo(original);
       profile.remove(tempId);
-      const trash = path.join(__dirname, '..', 'data', 'profiles', '.trash');
+      const trash = path.join(PROFILES_DIR, '.trash');
       if (fs.existsSync(trash)) {
         for (const d of fs.readdirSync(trash)) if (d.startsWith(`${tempId}-`)) fs.rmSync(path.join(trash, d), { recursive: true, force: true });
         if (!fs.readdirSync(trash).length) fs.rmdirSync(trash);

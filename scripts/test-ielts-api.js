@@ -5,11 +5,11 @@
  * 运行：node scripts/test-ielts-api.js      有失败时退出码 1
  *
  * 【隔离方案】
- *   lib/profile.js 的数据目录写死为 <repo>/data/profiles，不支持环境变量改目录，所以：
+ *   档案目录由 scripts/isolate-profiles.js 换成临时目录，不碰真实学习数据；在它里面：
  *   1. 启动服务（随机空闲端口，PORT 环境变量）后，第一件事 GET /api/profile/list 记录原档案 id；
  *   2. POST /api/profile/create 新建临时档案「ielts-api-test-xxxx」（create 会自动切过去），
  *      此后所有读写（含 ielts.json、activity.json、备份导出）都落在临时档案；
- *   3. finally 中：切回原档案 -> remove 临时档案（服务端会把目录移入 data/profiles/.trash/）
+ *   3. finally 中：切回原档案 -> remove 临时档案（服务端会把目录移入 .trash/）
  *      -> 脚本再把 .trash 里属于该临时档案的目录彻底删除（.trash 为空则一并删除）-> 杀掉服务进程。
  *   注意：若脚本被 kill -9 等硬杀，finally 不会执行，当前档案会停在临时档案上，需手动切回。
  *   为覆盖「当前处于第几周」等依赖 startDate 的场景，个别用例会直接改写临时档案目录下的 ielts.json
@@ -52,7 +52,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const PROFILES_DIR = path.join(ROOT, 'data', 'profiles');
+const { PROFILES_DIR } = require('./isolate-profiles'); // 须在加载 lib/ 之前
 // 备份导入会触发导入前快照，放到临时目录，不挤掉真实的快照；结束时删除
 const SNAPSHOT_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'nce-test-ielts-api-snapshots-'));
 const READY_LINE = '英语学习库: http://localhost:';
