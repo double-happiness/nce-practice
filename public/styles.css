@@ -707,6 +707,7 @@ table.words tr.word-highlight { background: #fff8e1 !important; box-shadow: inse
 table.words .w { font-weight: 700; }
 /* 图标一组、单词一组：单词长短不同时都和图标在同一行，音标对齐单词 */
 table.words .w-cell, table.words .w-eg { display: flex; align-items: baseline; gap: 6px; }
+table.words .w-eg .spk { position: relative; top: -.5px; }
 table.words .w-icons { flex: none; white-space: nowrap; }
 @media (min-width: 761px) { table.words td:nth-child(3) { min-width: 5.2em; } } /* 别把释义挤成一两个字一行 */
 table.words .phon { color: var(--muted); font-size: 12px; }
@@ -826,7 +827,7 @@ table.words .pos { color: var(--brand); font-size: 12px; font-weight: 600; }
 .passage { display: flex; flex-direction: column; gap: 7px; }
 .passage .pl { font-size: 15px; line-height: 1.7; color: var(--ink, #1b2030); padding-left: 26px; text-indent: -26px; } /* 换行后与首行文字对齐 */
 .passage .pl > * { text-indent: 0; }
-.passage .pl .spk { cursor: pointer; opacity: .55; width: 22px; }
+.passage .pl .spk { cursor: pointer; opacity: .55; width: 22px; position: relative; top: -1.5px; }
 .passage .pl .spk:hover { opacity: 1; }
 .passage-cn { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border, #e4e8f2);
   color: var(--muted, #667); font-size: 14px; line-height: 1.7; }

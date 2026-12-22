@@ -85,7 +85,7 @@
     .dict-badge.lv2 { background: #dbeafe; color: #1d4ed8; }
     .dict-badge.lv3 { background: #dcfce7; color: #15803d; }
     .dict-spk { cursor: pointer; font-size: 18px; opacity: .65; border: none; background: none; padding: 0; line-height: 1; }
-    .dict-detail .dict-spk { flex: none; width: 22px; font-size: 16px; text-align: left; } /* 22 + 间距 6 = 下面译文的缩进 28 */
+    .dict-detail .dict-spk { flex: none; width: 22px; font-size: 16px; text-align: left; position: relative; top: 1px; } /* 22 + 间距 6 = 下面译文的缩进 28 */
     .dict-spk:hover { opacity: 1; }
     .dict-star {
       cursor: pointer; font-size: 20px; line-height: 1; flex: none;

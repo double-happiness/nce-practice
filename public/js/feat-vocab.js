@@ -40,6 +40,7 @@
     .voc-cn{font-size:13px;color:var(--ink-soft,#3a4356);margin-top:2px}
     .voc-eg{font-size:12px;color:var(--ink-soft,#3a4356);margin-top:3px;line-height:1.5;
       display:flex;align-items:baseline;gap:4px} /* 例句换行后与首行文字对齐，不缩到喇叭下面 */
+    .voc-eg .voc-spk{font-size:14px;position:relative;top:1px} /* 喇叭图形比字高，按基线排会偏上，往下挪一点居中 */
     .voc-badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;flex:none}
     .voc-badge.new{background:#f1f3f7;color:#8b93a2}
     .voc-badge.learning{background:#fff4e5;color:#c47f17}
