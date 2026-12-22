@@ -515,6 +515,7 @@
   function onShow(panel) {
     panel.innerHTML =
       '<div class="bk-wrap">' +
+      '<div class="bk-sync-mount"></div>' +
       '<div class="bk-intro">把练习记录、收藏词、单词掌握、错题复习、学习计划、测验成绩一次性导出为 JSON 文件保存；' +
       '换设备或重装后再导入即可恢复。两台设备上都学过，也可以用它把两边的记录合在一起。</div>' +
       '<div class="bk-card"><h3>📊 当前数据概览</h3><div class="bk-info"></div></div>' +
@@ -541,6 +542,8 @@
     fileInput.onchange = () => doImport(fileInput, msg, infoBox, previewBox);
 
     renderInfo(infoBox);
+    // 「两台设备同步」卡片由 js/feat-sync.js 渲染
+    if (NCE.mountSyncCard) NCE.mountSyncCard(panel.querySelector('.bk-sync-mount'));
   }
 
   NCE.registerFeature({ id: 'backup', label: '数据备份', icon: '💾', onShow });

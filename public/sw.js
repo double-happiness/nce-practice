@@ -4,6 +4,7 @@
  * 策略:
  * - /api/ 的 GET 请求:network-first,成功后写入缓存,离线时回退缓存;
  *   非 GET(如判分 POST /api/grade)一律不拦截、不缓存。
+ *   /api/sync/(两台设备同步)例外:直接走网络,不缓存。
  *   带请求头 X-NCE-Offline: 1 的(页面「离线下载」发出)另存到不随发版清空的 CACHE_OFFLINE。
  * - 静态资源(html/js/css/svg 等同源 GET):stale-while-revalidate。
  * - 页面导航请求离线时回退到预缓存的 /index.html(App Shell)。
@@ -62,6 +63,7 @@ var PRECACHE_URLS = [
   '/js/feat-globalvocab.js',
   '/js/feat-vocabtrend.js',
   '/js/feat-backup.js',
+  '/js/feat-sync.js',
   '/js/feat-exam.js',
   '/js/feat-comprehension.js',
   '/js/feat-ielts.js',
@@ -409,6 +411,9 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(handleAudio(request, url));
     return;
   }
+
+  // 两台设备同步:登录码、设备状态都是实时的,不拦截、不缓存
+  if (url.pathname.indexOf('/api/sync/') === 0) return;
 
   // API:network-first
   if (url.pathname.indexOf('/api/') === 0) {
