@@ -71,7 +71,7 @@
     .ies-rec-note.off{color:#d97706}
     .ies-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
     .ies-top .t{font-weight:700;color:var(--ink);font-size:14px}
-    .ies-q{font-size:19px;font-weight:700;color:var(--ink);line-height:1.6;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+    .ies-q{font-size:19px;font-weight:700;color:var(--ink);line-height:1.6;display:flex;gap:8px;align-items:baseline}
     .ies-cue{border:2px dashed var(--border);border-radius:var(--radius-sm);padding:14px 16px}
     .ies-cue .t{font-size:17px;font-weight:800;color:var(--ink);line-height:1.5}
     .ies-cue .say{font-size:13px;color:var(--muted);margin:8px 0 2px}

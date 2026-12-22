@@ -42,7 +42,7 @@
     .ex-prog { font-size: 14px; color: #64748b; }
     .ex-q { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; background: #fff; }
     .ex-q .qn { font-size: 13px; color: #94a3b8; margin-bottom: 4px; }
-    .ex-q .qstem { font-size: 16px; color: #111; margin-bottom: 12px; line-height: 1.6; display: flex; align-items: flex-start; gap: 6px; }
+    .ex-q .qstem { font-size: 16px; color: #111; margin-bottom: 12px; line-height: 1.6; display: flex; align-items: baseline; gap: 6px; }
     .ex-spk { border: none; background: none; cursor: pointer; font-size: 16px; opacity: .65; padding: 0; flex: none; }
     .ex-spk:hover { opacity: 1; }
     .ex-opts { display: flex; flex-direction: column; gap: 8px; }
@@ -67,7 +67,8 @@
     .ex-rev { border: 1px solid #e2e8f0; border-radius: 11px; padding: 14px 16px; margin-bottom: 12px; }
     .ex-rev.ok { border-left: 4px solid #16a34a; }
     .ex-rev.bad { border-left: 4px solid #dc2626; }
-    .ex-rev .rstem { font-size: 15px; color: #111; margin-bottom: 8px; line-height: 1.6; display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+    .ex-rev .rstem { font-size: 15px; color: #111; margin-bottom: 8px; line-height: 1.6; display: flex; align-items: baseline; gap: 6px; }
+    .ex-rev .rstem > span { flex: 1; min-width: 0; }
     .ex-rev .rline { font-size: 14px; margin: 3px 0; }
     .ex-rev .rmine.ok { color: #16a34a; }
     .ex-rev .rmine.bad { color: #dc2626; }

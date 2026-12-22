@@ -2935,9 +2935,10 @@ async function openLesson(book, lesson, opts) {
 
   const words = (l.words || []).map((w) => {
     const starred = state.vocabStars.has(normWordKey(w.word));
-    return `<tr><td class="w"><span class="wstar${starred ? ' on' : ''}" data-word="${escapeAttr(w.word)}" title="${starred ? '移出生词本' : '加入生词本'}">${starred ? '★' : '☆'}</span><span class="wdict" data-word="${escapeAttr(w.word)}" title="查词典">📕</span><span class="spk" data-speak="${escapeAttr(w.word)}">🔊</span> ${escapeHtml(w.word)}<div class="phon">${escapeHtml(w.phon || '')}</div></td>` +
+    return `<tr><td class="w"><div class="w-cell"><span class="w-icons"><span class="wstar${starred ? ' on' : ''}" data-word="${escapeAttr(w.word)}" title="${starred ? '移出生词本' : '加入生词本'}">${starred ? '★' : '☆'}</span><span class="wdict" data-word="${escapeAttr(w.word)}" title="查词典">📕</span><span class="spk" data-speak="${escapeAttr(w.word)}">🔊</span></span>` +
+      `<div>${escapeHtml(w.word)}<div class="phon"><span class="phon-t">${escapeHtml(w.phon || '')}</span></div></div></div></td>` +
       `<td class="pos">${escapeHtml(w.pos || '')}</td><td>${escapeHtml(w.cn || '')}</td>` +
-      `<td>${escapeHtml(w.eg || '')}${w.eg ? ` <span class="spk" data-speak="${escapeAttr(w.eg)}">🔊</span>` : ''}</td></tr>`;
+      `<td>${w.eg ? `<div class="w-eg"><span class="spk" data-speak="${escapeAttr(w.eg)}">🔊</span><span>${escapeHtml(w.eg)}</span></div>` : ''}</td></tr>`;
   }).join('');
 
   const grammar = (l.grammar || []).map((g) => {
@@ -3474,7 +3475,7 @@ async function startQuiz(wrongOnly) {
 function questionCardHtml(q, index) {
   const tags = (q.grammar || []).map((g) => `<span class="q-tag">${g}</span>`).join('');
   const meta = `<div class="q-meta">第${q.book}册 · Lesson ${q.lesson} ${q.lessonTitle || ''} ${tags}</div>`;
-  const stem = `<div class="q-stem">${index + 1}. ${speakBtnHtml(q.stem)} ${escapeHtml(q.stem)}</div>`;
+  const stem = `<div class="q-stem"><span>${index + 1}.</span> ${speakBtnHtml(q.stem)} <span class="stem-text">${escapeHtml(q.stem)}</span></div>`;
   let body = '';
   if (q.type === 'mcq') {
     body = '<div class="options">';
@@ -3662,7 +3663,7 @@ function renderResult(result) {
     const card = document.createElement('div');
     card.className = 'r-card ' + (r.correct ? 'ok' : 'bad');
     card.innerHTML =
-      `<div class="r-stem">${speakBtnHtml(r.stem)} ${escapeHtml(r.stem)}</div>` +
+      `<div class="r-stem">${speakBtnHtml(r.stem)} <span class="stem-text">${escapeHtml(r.stem)}</span></div>` +
       `<div class="r-line">你的答案：<span class="${r.correct ? 'yes' : 'no'}">${escapeHtml(r.response || '（未作答）')}</span>` +
       (r.correct ? ' ✓' : ` ✗　正确答案：${formatAnswersWithSpeak(r.answer) || `<span class="yes">${escapeHtml(answerText)}</span>`}`) +
       `</div>` +

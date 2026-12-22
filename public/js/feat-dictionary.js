@@ -84,7 +84,8 @@
     .dict-badge.lv1 { background: #fef3c7; color: #b45309; }
     .dict-badge.lv2 { background: #dbeafe; color: #1d4ed8; }
     .dict-badge.lv3 { background: #dcfce7; color: #15803d; }
-    .dict-spk { cursor: pointer; font-size: 18px; opacity: .65; }
+    .dict-spk { cursor: pointer; font-size: 18px; opacity: .65; border: none; background: none; padding: 0; line-height: 1; }
+    .dict-detail .dict-spk { flex: none; width: 22px; font-size: 16px; text-align: left; } /* 22 + 间距 6 = 下面译文的缩进 28 */
     .dict-spk:hover { opacity: 1; }
     .dict-star {
       cursor: pointer; font-size: 20px; line-height: 1; flex: none;
@@ -151,11 +152,11 @@
       font-size: 14px; line-height: 1.55; color: var(--ink-soft, #3a4356);
       padding: 8px 10px; background: #f8fafc; border-radius: 8px;
     }
-    .dict-col-en, .dict-ex-en { font-weight: 600; color: var(--ink, #1b2030); display: flex; align-items: flex-start; gap: 6px; }
+    .dict-col-en, .dict-ex-en { font-weight: 600; color: var(--ink, #1b2030); display: flex; align-items: baseline; gap: 6px; }
     .dict-col-en > span, .dict-ex-en > span, .dict-pat-li-en > span { flex: 1; min-width: 0; }
-    .dict-col-cn, .dict-ex-cn, .dict-ex-src { font-size: 13px; color: var(--muted, #6b7280); margin-top: 2px; }
+    .dict-col-cn, .dict-ex-cn, .dict-ex-src { font-size: 13px; color: var(--muted, #6b7280); margin-top: 2px; padding-left: 28px; }
     .dict-ex-src { margin-top: 4px; }
-    .dict-ex-go { margin-top: 4px; font-size: 13px; }
+    .dict-ex-go { margin: 4px 0 0 28px; font-size: 13px; text-align: left; }
     .dict-pat-item {
       padding: 10px 12px; background: #f0f5ff; border-radius: 8px; border-left: 3px solid var(--brand, #2f6fed);
     }
@@ -164,7 +165,7 @@
     .dict-pat-exs { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 13px; color: var(--muted, #6b7280); line-height: 1.6; }
     .dict-pat-li { margin-bottom: 8px; }
     .dict-pat-li:last-child { margin-bottom: 0; }
-    .dict-pat-li-en { display: flex; align-items: flex-start; gap: 6px; color: var(--ink, #1b2030); font-weight: 600; }
+    .dict-pat-li-en { display: flex; align-items: baseline; gap: 6px; color: var(--ink, #1b2030); font-weight: 600; }
     .dict-pat-cn { font-size: 13px; color: var(--muted, #6b7280); margin-top: 2px; padding-left: 28px; }
     .dict-detail-empty { font-size: 13px; color: var(--muted-2, #9aa2b1); }
     .dict-form-groups { display: flex; flex-direction: column; gap: 10px; }
@@ -173,7 +174,7 @@
     .dict-form-table { width: 100%; border-collapse: collapse; font-size: 14px; }
     .dict-form-table td { padding: 4px 0; vertical-align: top; line-height: 1.5; }
     .dict-form-label { color: var(--muted, #6b7280); width: 38%; padding-right: 8px; white-space: nowrap; }
-    .dict-form-val { color: var(--ink, #1b2030); font-weight: 600; display: flex; align-items: flex-start; gap: 6px; }
+    .dict-form-val { color: var(--ink, #1b2030); font-weight: 600; display: flex; align-items: baseline; gap: 6px; }
     .dict-syn-list, .dict-rel-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .dict-syn-item, .dict-rel-item {
       display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;

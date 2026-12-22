@@ -33,6 +33,7 @@
       '.dlg-item .m{font-size:12px;color:#aab;margin-top:6px}' +
       '.dlg-progress{font-size:14px;color:#667;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}' +
       '.dlg-chat{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:340px;overflow-y:auto;padding:4px}' +
+      '.dlg-bubble .say{display:flex;align-items:baseline;gap:6px}.dlg-bubble .say .spk{flex:none}' +
       '.dlg-bubble{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5}' +
       '.dlg-bubble.them{align-self:flex-start;background:#f0f3fb;border:1px solid #dbe4ff;color:#234}' +
       '.dlg-bubble.you{align-self:flex-end;background:#e8f0ff;border:1px solid #c5d5f5;color:#123}' +
@@ -2079,8 +2080,9 @@
       b.className = cls;
       b.innerHTML =
         '<div class="role">' + NCE.escapeHtml(entry.role) + '</div>' +
+        '<div class="say">' +
         (NCE.speakBtnHtml && (entry.en || entry.userText) ? NCE.speakBtnHtml(entry.en || entry.userText) : '') +
-        NCE.escapeHtml(entry.en || entry.userText || '') +
+        '<span>' + NCE.escapeHtml(entry.en || entry.userText || '') + '</span></div>' +
         (entry.cn ? '<div class="cn">' + NCE.escapeHtml(entry.cn) + '</div>' : '');
       if (NCE.bindSpeakClicks) NCE.bindSpeakClicks(b);
       box.appendChild(b);

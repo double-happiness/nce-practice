@@ -42,7 +42,8 @@
       .comp-btn.ghost:hover{background:#f3f4f6}
       .comp-progress{font-size:13px;color:#6b7280;margin-bottom:8px}
       .comp-scene{font-size:13px;color:#9ca3af;margin-bottom:10px}
-      .comp-stem{font-size:19px;line-height:1.7;color:#111827;margin:8px 0 14px;word-break:break-word;display:flex;align-items:flex-start;gap:6px}
+      .comp-stem{font-size:19px;line-height:1.7;color:#111827;margin:8px 0 14px;word-break:break-word;display:flex;align-items:baseline;gap:6px}
+      .comp-stem-text{flex:1;min-width:0}
       .comp-stem .blank{color:#2563eb;font-weight:700;letter-spacing:1px}
       .comp-listen{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
       .comp-listen .ear{font-size:40px;line-height:1}
@@ -165,11 +166,11 @@
     } else if (q.type === 'cloze') {
       stem = `
         <div class="comp-hint">选出适合填入空格的单词</div>
-        <div class="comp-stem">${compSpk(q.en)}${esc(q.en).replace(/_{3,}/, '<span class="blank">_____</span>')}</div>`;
+        <div class="comp-stem">${compSpk(q.en)}<span class="comp-stem-text">${esc(q.en).replace(/_{3,}/, '<span class="blank">_____</span>')}</span></div>`;
     } else {
       stem = `
         <div class="comp-hint">读句子，选出正确的中文意思</div>
-        <div class="comp-stem">${compSpk(q.en)}${esc(q.en)}</div>`;
+        <div class="comp-stem">${compSpk(q.en)}<span class="comp-stem-text">${esc(q.en)}</span></div>`;
     }
 
     const opts = q.options
