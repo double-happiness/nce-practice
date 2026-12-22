@@ -118,18 +118,18 @@ html[data-theme=midnight] .q-tag { color: #8be9ff; border-color: rgba(34, 211, 2
 
 /* ---- 渐变底 / 品牌色底上的白字 ---- */
 html[data-theme=midnight] :is(.btn.primary, .chip.active, .tab.active, .subtab.active, .score, .iel-chip.cur, .ie-band-btn.on) { background: var(--accent-fill); }
-html[data-theme=midnight] :is(.voc-chip.on, .dict-chip.on, .dict-queue-btn.primary, .dict-return-fixed button, .iem-tab.on, .iem-choice.on, .ier-tabs button.on, .ier-choice.on, .ier-opt.on, .ier-hl-tool) { background: var(--brand-fill); }
+html[data-theme=midnight] :is(.voc-chip.on, .voc-pager button.on, .dict-chip.on, .dict-queue-btn.primary, .dict-return-fixed button, .iem-tab.on, .iem-choice.on, .ier-tabs button.on, .ier-choice.on, .ier-opt.on, .ier-hl-tool) { background: var(--brand-fill); }
 html[data-theme=midnight] :is(.chip.active .chip-count, .voc-chip.on .c, .score .sub) { color: #fff; opacity: 1; }
 
 /* ---- 底色写死成白色 / 浅色、文字跟着主题变浅的控件：把底色换成玻璃 ---- */
 html[data-theme=midnight] :is(.profile-btn, .subtab:not(.active), .dict-chip:not(.on), .dict-hist-item, .dict-item, .dict-pager button, .dict-queue-btn:not(.primary), .dict-overlay-full,
-  .voc-chip:not(.on), .voc-row, .voc-btn, .voc-pager button, .voc-review-btn, .lookup-chip) { background: rgba(255, 255, 255, .06); }
+  .voc-chip:not(.on), .voc-row, .voc-btn, .voc-pager button:not(.on), .voc-review-btn, .lookup-chip) { background: rgba(255, 255, 255, .06); }
 html[data-theme=midnight] :is(.dict-col-item, .dict-ex-item, .dict-form-group, .dict-var-item, .dict-pat-item, .dict-syn-item, .dict-rel-item) { background: rgba(255, 255, 255, .05); }
 html[data-theme=midnight] :is(.dict-syn-item, .dict-rel-item) { border-color: var(--border); }
-html[data-theme=midnight] :is(.dict-pager button, .voc-pager button, .dict-queue-btn:not(.primary)) { color: var(--ink-soft); }
+html[data-theme=midnight] :is(.dict-pager button, .voc-pager button:not(.on), .dict-queue-btn:not(.primary)) { color: var(--ink-soft); }
 html[data-theme=midnight] :is(.home-guide, .dict-queue-bar) { background: var(--accent-grad-soft); border-color: var(--border); }
 html[data-theme=midnight] .dict-queue-bar .ql { color: var(--ink-soft); }
-html[data-theme=midnight] :is(.srv-opt, .home-dict-row input, .voc-search input, .dict-search input, .srv-input, .wd-spell-input, .dlg-input, .tf-cat-search) { background: rgba(255, 255, 255, .06); color: var(--ink); }
+html[data-theme=midnight] :is(.srv-opt, .home-dict-row input, .voc-search input, .voc-pager input, .dict-search input, .srv-input, .wd-spell-input, .dlg-input, .tf-cat-search) { background: rgba(255, 255, 255, .06); color: var(--ink); }
 html[data-theme=midnight] :is(.pln-card, .srv-card, .srv-opt:not(:hover), .sta-card, .sta-lrow) { border-color: var(--border); }
 html[data-theme=midnight] .srv-opt:hover { background: rgba(255, 255, 255, .1); }
 html[data-theme=midnight] .voc-btn.know:hover { border-color: var(--ok); color: var(--ok); }
