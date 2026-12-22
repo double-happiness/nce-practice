@@ -214,7 +214,7 @@ if (window.speechSynthesis) {
 // 「英文句 + 空格 + 中文译文」：去掉整段译文，否则译文里的数字和字母（如「2015年」）会被接着读出来。
 // 译文后面还有成句的英文时不动（中英混排的多句文本）
 function dropTrailingCn(s) {
-  const m = /[.?!,;:]["'’”)]*\s+[“‘《（(]*[一-鿿]/.exec(s);
+  const m = /[.?!,;:]["'’”)]*(?:\s+[“‘《（(]*|（)[一-鿿]/.exec(s);
   if (!m) return s;
   const rest = s.slice(m.index + 1);
   return /[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(rest) ? s : s.slice(0, m.index + 1);
