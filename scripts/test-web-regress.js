@@ -162,10 +162,14 @@ const REJECTION_HOOK = `
 
 // ---------- 页面侧钩子（页面加载前注入）----------
 // - 记录红色 toast（.toast.bad）、出声的文本（speechSynthesis.speak 包一层）
+// - 记录播放过的音频元素（__played）：单词发音、句子片段用 new Audio() 播放，不在页面 DOM 里，$$('audio') 查不到
 // - 场景 A 把 navigator.onLine 固定为 false
 const HOOK_COMMON = `
   window.__badToasts = [];
   window.__spoken = [];
+  window.__played = [];
+  var _play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { window.__played.push(this); return _play.call(this); };
   new MutationObserver(function (list) {
     list.forEach(function (m) {
       m.addedNodes.forEach(function (n) {
@@ -308,22 +312,22 @@ async function modLearn(c) {
     await page.waitForSelector('#dictOverlay.open', { timeout: 4000 });
     const w = await page.$eval('.official-line[data-i="2"] .pw', (e) => e.dataset.w);
     await waitFor(async () => (await panelText(page, '#dictOverlay')).toLowerCase().includes(w.toLowerCase()) && await page.$('#dictOverlay .dict-spk'), 6000, '浮层里出现 ' + w);
-    await page.evaluate(() => { window.__spoken.length = 0; });
+    await page.evaluate(() => { window.__spoken.length = 0; window.__played.length = 0; });
     await page.click('#dictOverlay .dict-spk >> nth=0');
     await sleep(400);
     const spoken = await page.evaluate(() => window.__spoken.length);
-    const playing = await page.$$eval('audio', (a) => a.some((x) => !x.paused)).catch(() => false);
+    const playing = await page.evaluate(() => window.__played.length > 0);
     check(spoken > 0 || playing, '点 🔊 后没有发音（speechSynthesis / 音频都没动）');
     await page.click('#dictOverlay .dict-overlay-back');
     await waitFor(async () => !(await page.$('#dictOverlay.open')), 3000, '关闭浮层');
   });
   await S('点课文句子旁的 🔊 触发朗读', async () => {
     await go(page, 'learn');
-    await page.evaluate(() => { window.__spoken.length = 0; });
+    await page.evaluate(() => { window.__spoken.length = 0; window.__played.length = 0; });
     await page.click('#lessonDetail .official-line .spk >> nth=0');
     await sleep(300);
     const spoken = await page.evaluate(() => window.__spoken.length);
-    const audioPlaying = await page.$$eval('audio', (a) => a.some((x) => !x.paused)).catch(() => false);
+    const audioPlaying = await page.evaluate(() => window.__played.length > 0);
     check(spoken > 0 || audioPlaying, '没有触发 speechSynthesis 或音频');
   });
   if (mode === 'B') return;
