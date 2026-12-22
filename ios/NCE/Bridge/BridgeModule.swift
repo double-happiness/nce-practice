@@ -23,6 +23,8 @@ enum BridgeErrorCode {
   static let forbidden = "E_FORBIDDEN"
   /// 路由层看门狗：op 在模块声明的时限内没有回复（§8.4 表里没有超时码，这里补一个）
   static let timeout = "E_TIMEOUT"
+  /// 局域网同步连不上电脑（SyncBridge）
+  static let offline = "E_OFFLINE"
   /// 接口桩：对应任务还没实现
   static let todo = "E_TODO"
 }

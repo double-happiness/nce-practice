@@ -14,6 +14,8 @@ settings:
     # 免费 Apple ID 要求 Bundle ID 全局唯一，装真机前把占位值换成自己的反向域名
     NCE_BUNDLE_ID: io.github.double-happiness.nce
     NCE_DISPLAY_NAME: 英语学习库
+    # 登录同步时预填的电脑地址（如 xxx.local:3737）；ios-package.js 构建时传入本机名，这里留空
+    NCE_SYNC_HOST: ""
     # ===== 版本号 =====
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
@@ -93,6 +95,15 @@ targets:
         # 缺这两项时，页面一用麦克风或语音识别 App 就会崩溃 [spike §6-11]
         NSMicrophoneUsageDescription: 跟读、情景对话和雅思口语练习需要使用麦克风录音
         NSSpeechRecognitionUsageDescription: 情景对话「开口说」和雅思口语实时转写需要把你的发音转成文字，识别只在本机进行
+        # 局域网同步（SyncBridge）用 http 连自己的电脑：只放开本地网络，公网仍要求 https
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          # 100.64/10（Tailscale 等组网用的地址段）不算在上面的「本地网络」里，实测会被拦（-1022），单独放开这一段
+          NSExceptionDomains:
+            100.64.0.0/10:
+              NSExceptionAllowsInsecureHTTPLoads: true
+        NSLocalNetworkUsageDescription: 只用来和你电脑上的学习库同步学习记录
+        NCESyncHost: $(NCE_SYNC_HOST)
         UIBackgroundModes: [audio]
         # Documents（快照、导出的备份、日志）在「文件」App 里可见
         UIFileSharingEnabled: true

@@ -44,6 +44,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     router.register(SpeechBridge())
     router.register(NotifyBridge())  // 每日学习提醒（L3）
     router.register(AudioEventsBridge())  // 打断、拔耳机 → 页面（L7 锁屏播放）
+    router.register(SyncBridge())  // 局域网同步；页面调用 sync.request 时才联网
     router.registerNativeRoutes(on: schemeHandler)
 
     let config = WKWebViewConfiguration()

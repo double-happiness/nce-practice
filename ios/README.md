@@ -145,7 +145,7 @@ ios/
                          UserScriptLoader、DownloadCoordinator（含 ShareSheet）、AppLog、AppPaths、AppConfig
   NCE/Bridge/            BridgeModule（协议、错误码）、BridgeRouter（含内置 CoreBridge）、SelftestBridge；
                          StorageBridge（学习数据）、SpeechBridge（语音识别）、NotifyBridge（每日提醒的本地通知，L3）、
-                         AudioEventsBridge（音频打断、耳机断开，L7）
+                         AudioEventsBridge（音频打断、耳机断开，L7）、SyncBridge（局域网同步的网络通道）
   NCE/Storage/           OverlayStore、SnapshotManager、PackWriter、StorageBackgroundTask
   NCE/Resources/         Assets.xcassets（图标取自 public/icon.svg）、smoke-probe.js（T0 冒烟探针）
   NCETests/              XCTest（Range 解析、路径逃逸、注入路径、文件名清洗）
@@ -184,8 +184,12 @@ JS 调原生：`window.webkit.messageHandlers.nce.postMessage({ op, args })` 返
 | `fs.*` | 桩（T6） | 回复 `E_TODO`；`/__native/fs/pack` 返回 501 |
 | `speech.*` | 桩（T7） | 回复 `E_TODO` |
 | `notify.*` | ✅ L3 | 每日提醒的本地通知：`status`、`request`、`schedule`、`cancel`、`settings`、`tapped`，参数和返回见设计 §8.4。排期由 `ios/runtime/reminder.js` 触发，通知正文固定写在 `NotifyBridge.swift` |
+| `sync.request` | ✅ | 局域网同步的网络通道：`{ url, method: "GET"\|"POST", headers?, body?, timeoutMs? }` → `{ status, body }`，非 2xx 照常返回。只允许 `http://`，主机只能是 `localhost`、`*.local` 和内网 IPv4；`timeoutMs` 是总时限，默认 15000、上限 60000；请求体上限 10 MB、响应 20 MB；不缓存、不带 cookie。连不上 `E_OFFLINE`，超时 `E_TIMEOUT`，没有本地网络权限 `E_DENIED`，重定向到局域网之外 `E_BAD_ARGS`，响应超限 `E_IO`。`bridge.call` 自己的默认超时是 10 秒，调用时要另传更长的 `timeoutMs` |
+| `sync.info` | ✅ | `{ deviceName, defaultHost }`。`deviceName` 在 iOS 16 以后通常只是「iPhone」；`defaultHost` 来自 build setting `NCE_SYNC_HOST`，`ios:package` / `ios:device` 会填 `<本机 LocalHostName>.local:3737`（可用同名环境变量覆盖），其他构建为空 |
 
-错误码：§8.4 的 `E_BAD_ARGS`、`E_PATH`、`E_IO`、`E_NO_SPACE`、`E_NOT_FOUND`、`E_BUSY`、`E_DENIED`、`E_UNSUPPORTED`，加上路由层的 `E_UNKNOWN_OP`（op 不在白名单）、`E_FORBIDDEN`（来源不合法），以及接口桩专用的 `E_TODO`。
+除了用户登录后的局域网同步（`sync.request`，登录本身也走它），App 不发网络请求；网页层的 http(s)、ws(s) 仍全部被拦截。
+
+错误码：§8.4 的 `E_BAD_ARGS`、`E_PATH`、`E_IO`、`E_NO_SPACE`、`E_NOT_FOUND`、`E_BUSY`、`E_DENIED`、`E_UNSUPPORTED`，加上路由层的 `E_UNKNOWN_OP`（op 不在白名单）、`E_FORBIDDEN`（来源不合法），`sync.request` 的 `E_OFFLINE`，以及接口桩专用的 `E_TODO`。
 
 原生调 JS：`BridgeHost.emit(channel:payload:)` → `window.__NCE_APP__.bridge._emit(channel, payload)`（`callAsyncJavaScript`，参数不拼字符串）；页面还没有 `__NCE_APP__` 时静默忽略。已接好 channel `app` 的 `foreground` / `background` / `memoryWarning`，channel `notify` 的 `active` / `timechange` / `fired` / `tapped`，channel `audio` 的 `interruption-began` / `interruption-ended`（带 `shouldResume`）/ `output-lost`。
 
