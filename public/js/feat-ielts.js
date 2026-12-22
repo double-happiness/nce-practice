@@ -40,6 +40,9 @@
     .ie-card h3{margin:0 0 12px;font-size:15px;color:var(--ink-soft);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
     .ie-card h3 .ie-h3-sub{font-size:12px;font-weight:600;color:var(--muted)}
     .ie-muted{color:var(--muted);font-size:13px}
+    .ie-bi .ie-cn{color:var(--muted);font-family:inherit;font-size:.94em}
+    .ie-bi.hide-cn .ie-cn{display:none}
+    .ie-cn-toggle{display:inline-flex;align-items:center;gap:6px;margin:8px 0 4px;font-size:13px;color:var(--muted);cursor:pointer}
     .ie-note{font-size:13px;color:var(--ink-soft);line-height:1.75;background:var(--accent-grad-soft);border:1px solid var(--border-soft);border-radius:var(--radius-sm);padding:10px 14px}
     .ie-warn{font-size:13px;color:var(--ink-soft);line-height:1.75;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);border-radius:var(--radius-sm);padding:10px 14px}
     .ie-err{padding:14px 16px;border-radius:var(--radius-sm);background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.28);color:var(--ink-soft);font-size:14px;line-height:1.7}
@@ -344,6 +347,36 @@
     return label.includes(name) ? label : name + label;
   }
   // 按档案隔离的 localStorage key（与 profile-store.js 一致：default 档案不加前缀）
+  // ---------- 范文中英对照 ----------
+  // 英文每段后面跟对应的中文段；是否显示中文由开关控制，所有范文共用，记在本机
+  const SHOW_CN_KEY = 'nce-ielts-show-cn';
+  function showCn() {
+    try { return localStorage.getItem(SHOW_CN_KEY) !== '0'; } catch (e) { return true; }
+  }
+  function splitParas(text) {
+    return String(text || '').replace(/\r\n?/g, '\n').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  }
+  function bilingualHtml(en, cn) {
+    const para = (p, cls) => `<p${cls ? ` class="${cls}" lang="zh-CN"` : ''}>${esc(p).replace(/\n/g, '<br>')}</p>`;
+    const ens = splitParas(en);
+    const cns = splitParas(cn);
+    if (!cns.length) return ens.map((p) => para(p)).join('');
+    // 段数对不上时不硬配：先全部英文，再全部中文
+    const body = ens.length === cns.length
+      ? ens.map((p, i) => para(p) + para(cns[i], 'ie-cn')).join('')
+      : ens.map((p) => para(p)).join('') + cns.map((p) => para(p, 'ie-cn')).join('');
+    return `<div class="ie-bi${showCn() ? '' : ' hide-cn'}"><label class="ie-cn-toggle"><input type="checkbox"${showCn() ? ' checked' : ''}> 显示中文</label>${body}</div>`;
+  }
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches || !e.target.matches('.ie-cn-toggle input')) return;
+    const on = e.target.checked;
+    try { localStorage.setItem(SHOW_CN_KEY, on ? '1' : '0'); } catch (err) { /* 存不了就只在本次生效 */ }
+    document.querySelectorAll('.ie-bi').forEach((box) => {
+      box.classList.toggle('hide-cn', !on);
+      box.querySelector('.ie-cn-toggle input').checked = on;
+    });
+  });
+
   function storeKey(name) {
     const pid = (window.NCEStore && window.NCEStore.profileId) || 'default';
     const k = 'nce-ielts-' + name;
@@ -984,6 +1017,7 @@
     aiStatus,
     mountAiReview,
     storeKey,
+    bilingualHtml,
     errorHtml,
     bindRetry,
     rubricDims,

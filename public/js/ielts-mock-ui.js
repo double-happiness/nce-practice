@@ -2010,9 +2010,9 @@
     const p1 = L.items.part1;
     const p2 = L.items.part2;
     L.steps = [
-      ...(p1.questions || []).filter((q) => q && q.q).map((q) => ({ part: 1, q: q.q, sample: q.sample || '' })),
-      { part: 2, cue: p2.cueCard || {}, sample: p2.sample || '' },
-      ...(Array.isArray(p2.part3) ? p2.part3 : []).filter((x) => x && x.q).map((x) => ({ part: 3, q: x.q, sample: x.sample || '' })),
+      ...(p1.questions || []).filter((q) => q && q.q).map((q) => ({ part: 1, q: q.q, sample: q.sample || '', sampleCn: q.sampleCn || '' })),
+      { part: 2, cue: p2.cueCard || {}, sample: p2.sample || '', sampleCn: p2.sampleCn || '' },
+      ...(Array.isArray(p2.part3) ? p2.part3 : []).filter((x) => x && x.q).map((x) => ({ part: 3, q: x.q, sample: x.sample || '', sampleCn: x.sampleCn || '' })),
     ].map((s) => Object.assign(s, { state: 'ready', durationSec: 0, audioUrl: null, label: stepLabel(s) }));
     L.idx = 0;
     L.phase = 'answer';
@@ -2229,7 +2229,7 @@
         '<div class="iem-sitem">' +
         `<b>${esc(s.label)}</b><div class="ie-muted">用时 ${esc(IE.fmtDuration(s.durationSec))}</div>` +
         (s.audioUrl ? `<audio class="iem-audio" controls src="${esc(s.audioUrl)}"></audio>` : '') +
-        (s.sample ? `<details><summary class="ie-muted" style="cursor:pointer">参考答案（建议先回听自己的再看）</summary>${paragraphsHtml(s.sample)}</details>` : '') +
+        (s.sample ? `<details><summary class="ie-muted" style="cursor:pointer">参考答案（建议先回听自己的再看）</summary>${IE.bilingualHtml(s.sample, s.sampleCn)}</details>` : '') +
         '</div>'
       ).join('') +
       '</div></div>' +

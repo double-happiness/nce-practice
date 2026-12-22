@@ -371,7 +371,13 @@ test('考试日最远 364 天，与 52 周上限对齐', () => {
 
 // ---------------- Task 1 流程图 / 地图题校验 ----------------
 // 以夹具里的 w1a-01 为底（范文字数等已合法），只替换 chart
-const chartItem = (id, chart) => ({ ...JSON.parse(JSON.stringify(ielts.getWriting('w1a-01'))), id, chart });
+const chartItem = (id, chart) => ({
+  ...JSON.parse(JSON.stringify(ielts.getWriting('w1a-01'))),
+  id,
+  chart,
+  promptCn: '题目译文',
+  modelAnswerCn: '范文译文',
+});
 const goodProcess = () => ({
   type: 'process',
   title: 'How paper is recycled',

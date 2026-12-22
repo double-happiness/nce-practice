@@ -149,13 +149,17 @@
   function alive() {
     return ctx && ctx.isActive();
   }
-  function paragraphsHtml(text) {
-    const paras = String(text || '').replace(/\r\n?/g, '\n').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-    return paras.map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+  // step：{ q, qCn, cue, sample, sampleCn }。题目的中文也放在参考答案里，作答前看不到
+  function stepCn(step) {
+    if (step.part !== 2) return step.qCn || '';
+    const cue = step.cue || {};
+    return [cue.titleCn, (cue.pointsCn || []).join('；'), cue.finalCn].filter(Boolean).join('\n');
   }
-  function sampleHtml(sample, label) {
+  function sampleHtml(step, label) {
+    const { sample } = step;
     if (!sample || !String(sample).trim()) return '';
-    return `<details class="ies-sample"><summary>${esc(label || '参考答案')}（建议先自己说完再看）</summary>${paragraphsHtml(sample)}</details>`;
+    const cn = stepCn(step);
+    return `<details class="ies-sample"><summary>${esc(label || '参考答案')}（建议先自己说完再看）</summary>${cn ? `<p class="ie-muted">题目：${esc(cn).replace(/\n/g, '<br>')}</p>` : ''}${IE.bilingualHtml(sample, step.sampleCn)}</details>`;
   }
   function spk(text) {
     return text ? `<span class="spk ies-spk" data-speak="${escAttr(text)}" title="听题">🔊</span>` : '';
@@ -1102,11 +1106,11 @@
     const part = Number(item.part) === 2 ? 2 : 1;
     let steps;
     if (part === 2) {
-      steps = [{ part: 2, cue: item.cueCard || {}, sample: item.sample || '' }].concat(
-        (Array.isArray(item.part3) ? item.part3 : []).filter((x) => x && x.q).map((x) => ({ part: 3, q: x.q, sample: x.sample || '' }))
+      steps = [{ part: 2, cue: item.cueCard || {}, sample: item.sample || '', sampleCn: item.sampleCn || '' }].concat(
+        (Array.isArray(item.part3) ? item.part3 : []).filter((x) => x && x.q).map((x) => ({ part: 3, q: x.q, qCn: x.qCn || '', sample: x.sample || '', sampleCn: x.sampleCn || '' }))
       );
     } else {
-      steps = (Array.isArray(item.questions) ? item.questions : []).filter((x) => x && x.q).map((x) => ({ part: 1, q: x.q, sample: x.sample || '' }));
+      steps = (Array.isArray(item.questions) ? item.questions : []).filter((x) => x && x.q).map((x) => ({ part: 1, q: x.q, qCn: x.qCn || '', sample: x.sample || '', sampleCn: x.sampleCn || '' }));
     }
     if (!steps.length) {
       root.innerHTML = '<div class="ies-top"><button type="button" class="btn small ghost ies-back">← 题目列表</button></div><div class="ie-empty">这个条目没有题目内容。</div>';
@@ -1170,7 +1174,7 @@
       clock = `<div class="ies-phase">本题用时 ${esc(IE.fmtDuration(step.durationSec))}${step.audioUrl ? '' : ' · 未录音'}</div>` +
         (step.audioUrl ? `<audio class="ies-audio" controls src="${escAttr(step.audioUrl)}"></audio>` : '') +
         stepTxHtml(step, false) +
-        sampleHtml(step.sample, step.part === 2 ? '参考答案（Part 2）' : '参考答案');
+        sampleHtml(step, step.part === 2 ? '参考答案（Part 2）' : '参考答案');
       const nextLabel = isLast ? '去自评 →' : step.part === 2 ? '进入 Part 3 追问 →' : '下一题 →';
       actions = `<button type="button" class="btn primary ies-next">${nextLabel}</button><button type="button" class="btn small ies-redo">重答本题</button>`;
     }
@@ -1384,7 +1388,7 @@
         `<div class="ies-step-s">${x.state === 'done' ? `用时 ${esc(IE.fmtDuration(x.durationSec))}${x.audioUrl ? '' : ' · 未录音'}` : '未作答'}</div>` +
         (x.audioUrl ? `<audio class="ies-audio" controls src="${escAttr(x.audioUrl)}"></audio>` : '') +
         (x.state === 'done' ? stepTxHtml(x, true) : '') +
-        sampleHtml(x.sample, '参考答案') +
+        sampleHtml(x, '参考答案') +
         '</div>'
       );
     }).join('');

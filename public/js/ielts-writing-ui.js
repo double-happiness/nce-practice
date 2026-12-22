@@ -391,13 +391,14 @@
     const isG = Number(it.task) === 1 && it.variant === 'G';
     const isA = Number(it.task) === 1 && !isG;
     const bullets = isG && Array.isArray(it.bullets) ? it.bullets.filter(Boolean) : [];
+    const bulletsCn = isG && Array.isArray(it.bulletsCn) ? it.bulletsCn.filter(Boolean) : [];
     return (
       '<div class="ie-card iew-prompt">' +
       `<div class="iew-prompt-text">${esc(it.prompt || '')}</div>` +
       (bullets.length ? `<ul class="iew-bullets">${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '') +
       (isG && it.tone ? `<div class="ie-muted" style="margin-top:6px">语气：${esc(TONE_LABEL[it.tone] || it.tone)} · 开头写 Dear …，至少 150 词</div>` : '') +
       (isA ? '<div class="iew-chart"></div>' : '') +
-      (it.promptCn ? `<details><summary>中文题意</summary>${esc(it.promptCn)}</details>` : '') +
+      (it.promptCn ? `<details><summary>中文题意</summary>${esc(it.promptCn)}${bulletsCn.length ? `<ul class="iew-bullets">${bulletsCn.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</details>` : '') +
       helpersHtml(it) +
       '</div>'
     );
@@ -596,7 +597,7 @@
       `<h3>📖 范文对照${it.modelBand != null ? ` <span class="ie-h3-sub">范文约 Band ${esc(IE.fmtBand(it.modelBand))}</span>` : ''}</h3>` +
       '<div class="iew-compare">' +
       `<div class="iew-col"><div class="iew-col-h">我的作文（${wc} 词）</div><div class="iew-essay">${paragraphsHtml(st.text)}</div></div>` +
-      `<div class="iew-col"><div class="iew-col-h">范文（${countWords(model)} 词）</div><div class="iew-essay">${model ? paragraphsHtml(model) : '<p class="ie-muted">这道题暂无范文</p>'}</div></div>` +
+      `<div class="iew-col"><div class="iew-col-h">范文（${countWords(model)} 词）</div><div class="iew-essay">${model ? IE.bilingualHtml(model, it.modelAnswerCn) : '<p class="ie-muted">这道题暂无范文</p>'}</div></div>` +
       '</div>' +
       (extras.length ? `<details><summary>范文提纲与句型</summary>${extras.join('')}</details>` : '') +
       '</div>' +

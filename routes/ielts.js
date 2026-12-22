@@ -383,7 +383,7 @@ function writingStats(writings) {
   return m;
 }
 
-// GET /ielts/writing?task=&variant=&topic=&qtype= —— 列表不含 modelAnswer，带本人提交次数与最高分
+// GET /ielts/writing?task=&variant=&topic=&qtype= —— 列表不含 modelAnswer 及其译文，带本人提交次数与最高分
 router.get('/ielts/writing', (req, res) => {
   const task = strParam(req.query.task);
   const variant = strParam(req.query.variant);
@@ -404,7 +404,7 @@ router.get('/ielts/writing', (req, res) => {
       return true;
     })
     .map((w) => {
-      const { modelAnswer, ...rest } = w;
+      const { modelAnswer, modelAnswerCn, ...rest } = w;
       const s = stats.get(w.id) || { done: 0, bestBand: null };
       return { ...rest, done: s.done, bestBand: s.bestBand };
     });

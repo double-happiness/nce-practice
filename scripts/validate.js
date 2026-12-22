@@ -48,6 +48,7 @@ function validate() {
   let wordPhonEmpty = 0;
   let wordEgEmpty = 0;
   let wordCnEmpty = 0;
+  let wordEgNoCn = 0;
 
   data.getLessons().forEach((l, i) => {
     const where = `lessons[${i}] L${l.lesson}`;
@@ -58,6 +59,7 @@ function validate() {
       if (!w.word) errors.push(`${where}.words[${j}]: 缺少 word`);
       if (!w.phon) wordPhonEmpty++;
       if (!w.eg) wordEgEmpty++;
+      else if (!/[\u4e00-\u9fff]/.test(w.eg)) wordEgNoCn++;
       if (!w.cn) wordCnEmpty++;
     });
   });
@@ -80,6 +82,7 @@ function validate() {
   if (allWordCount && wordEgEmpty / allWordCount > 0.4) {
     warnings.push(`lessons: 空 eg 词条 ${wordEgEmpty}/${allWordCount}（${Math.round(100 * wordEgEmpty / allWordCount)}%），建议运行 npm run backfill:words`);
   }
+  if (wordEgNoCn) warnings.push(`lessons: ${wordEgNoCn} 条例句没有中文译文（格式：英文句 + 空格 + 中文）`);
   if (allWordCount && wordPhonEmpty / allWordCount > 0.05) {
     warnings.push(`lessons: 空 phon 词条 ${wordPhonEmpty}/${allWordCount}（${Math.round(100 * wordPhonEmpty / allWordCount)}%）`);
   }
@@ -385,6 +388,8 @@ function validateIelts(content) {
       return;
     }
     if (!isNonEmptyStr(w.prompt)) errors.push(`${where}: 缺少 prompt`);
+    if (!isNonEmptyStr(w.promptCn)) warnings.push(`${where}: 缺少 promptCn 题目译文`);
+    if (!isNonEmptyStr(w.modelAnswerCn)) warnings.push(`${where}: 缺少 modelAnswerCn 范文译文`);
     if (!isNonEmptyStr(w.modelAnswer)) {
       errors.push(`${where}: 缺少 modelAnswer`);
     } else {
@@ -464,6 +469,7 @@ function validateIelts(content) {
     list.forEach((x, j) => {
       if (!x || !isNonEmptyStr(x.q)) errors.push(`${where}.${field}[${j}]: 缺少 q`);
       if (!x || !isNonEmptyStr(x.sample)) errors.push(`${where}.${field}[${j}]: 缺少 sample`);
+      if (x && (!isNonEmptyStr(x.qCn) || !isNonEmptyStr(x.sampleCn))) warnings.push(`${where}.${field}[${j}]: 缺少 qCn 或 sampleCn 译文`);
     });
   };
 
@@ -481,6 +487,7 @@ function validateIelts(content) {
         errors.push(`${where}: cueCard 须含 title、非空 points 与 final`);
       }
       if (!isNonEmptyStr(s.sample)) errors.push(`${where}: 缺少 sample`);
+      if (!isNonEmptyStr(s.sampleCn)) warnings.push(`${where}: 缺少 sampleCn 译文`);
       checkQA(s.part3, where, 'part3');
     } else {
       errors.push(`${where}: part 必须是 1 或 2（Part 3 放在 Part 2 条目的 part3 里）`);
