@@ -98,6 +98,32 @@ function preferOfflineCapable(list) {
   return local.length ? local : (unknown.length ? unknown : cloud);
 }
 
+// 用户在顶栏指定的朗读声音（存声音的 voiceURI）；空 = 自动挑。各系统自带的声音音色、轻重差别很大
+const TTS_VOICE_KEY = 'nce-tts-voice';
+let ttsVoiceChoice = '';
+try { ttsVoiceChoice = localStorage.getItem(TTS_VOICE_KEY) || ''; } catch (e) { /* 读不到就按自动 */ }
+const ACCENT_LABEL = { GB: '英音', US: '美音', AU: '澳音', IE: '爱尔兰', ZA: '南非', IN: '印度' };
+
+// 可选的声音：当前能用的英文声音，去掉趣味音和机器感重的旧版声音
+function voiceChoices() {
+  if (!window.speechSynthesis) return [];
+  return preferOfflineCapable(voicePool(speechSynthesis.getVoices()))
+    .filter((v) => /^en/i.test(v.lang) && !NOVELTY_VOICE.test(v.name) && !LEGACY_VOICE.test(v.name));
+}
+
+function renderVoiceSelect() {
+  const sel = document.getElementById('ttsVoice');
+  if (!sel) return;
+  const voices = voiceChoices();
+  document.getElementById('ttsVoiceWrap').hidden = voices.length < 2;
+  sel.replaceChildren(new Option('自动', ''), ...voices.map((v) => {
+    const region = (v.lang.split(/[-_]/)[1] || '').toUpperCase();
+    return new Option(`${v.name} ${ACCENT_LABEL[region] || region}`.trim(), v.voiceURI);
+  }));
+  // 指定的声音暂时不可用（已卸载、离线）时显示「自动」，但保留选择，恢复后继续用
+  sel.value = voices.some((v) => v.voiceURI === ttsVoiceChoice) ? ttsVoiceChoice : '';
+}
+
 function pickVoice() {
   if (!window.speechSynthesis) return;
   const all = speechSynthesis.getVoices();
@@ -106,7 +132,9 @@ function pickVoice() {
   // 先在正常声音里按 en-GB → en-US → 其他英文挑；全是旧版声音时才用旧版声音兜底
   // （所以没有 Daniel/Samantha 时会选 Karen/Moira 等其他口音，而不是落到 Junior）
   const normal = pool.filter((v) => !LEGACY_VOICE.test(v.name));
-  VOICE = pickEnglishVoice(normal) || pickEnglishVoice(pool);
+  const chosen = ttsVoiceChoice && voiceChoices().find((v) => v.voiceURI === ttsVoiceChoice);
+  VOICE = chosen || pickEnglishVoice(normal) || pickEnglishVoice(pool);
+  renderVoiceSelect();
   TTS_CLOUD_ONLY = !!(VOICE && VOICE.localService === false);
   // 声音列表已加载、离线且挑不到可离线用的英文声音（比如系统只有 Google 云端声音）：主动说明一次
   if (ttsLocalVoiceOnly() && !VOICE) noticeOfflineNoVoice();
@@ -197,6 +225,16 @@ function noticeOfflineNoVoice() {
 }
 
 if (window.speechSynthesis) {
+  // 脚本加载时就绑定：等页面初始化完再绑，刚打开时的切换会丢
+  const voiceSel = document.getElementById('ttsVoice');
+  if (voiceSel) {
+    voiceSel.onchange = () => {
+      ttsVoiceChoice = voiceSel.value;
+      try { localStorage.setItem(TTS_VOICE_KEY, ttsVoiceChoice); } catch (e) { /* 存不了就只在本次生效 */ }
+      pickVoice();
+      speakWithTts('Her handbag is black.'); // 试听：直接走语音合成，不会碰上真人录音
+    };
+  }
   pickVoice();
   speechSynthesis.onvoiceschanged = pickVoice;
   window.addEventListener('online', function () {

@@ -87,6 +87,8 @@ body {
   cursor: pointer;
   white-space: nowrap;
 }
+.tts-rate[hidden] { display: none; }
+#ttsVoice { max-width: 132px; text-overflow: ellipsis; }
 .tts-rate select { padding: 5px 26px 5px 10px; font-size: 12px; border-radius: 8px; }
 
 /* 档案切换（顶栏） */
