@@ -211,8 +211,16 @@ if (window.speechSynthesis) {
   window.addEventListener('offline', pickVoice);
 }
 // 只保留英文部分再朗读：去掉中文、全角标点，以及 emoji/符号（否则 TTS 会读出杂音）
+// 「英文句 + 空格 + 中文译文」：去掉整段译文，否则译文里的数字和字母（如「2015年」）会被接着读出来。
+// 译文后面还有成句的英文时不动（中英混排的多句文本）
+function dropTrailingCn(s) {
+  const m = /[.?!,;:]["'’”)]*\s+[“‘《（(]*[一-鿿]/.exec(s);
+  if (!m) return s;
+  const rest = s.slice(m.index + 1);
+  return /[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(rest) ? s : s.slice(0, m.index + 1);
+}
 function enOnly(s) {
-  return String(s || '')
+  return dropTrailingCn(String(s || ''))
     .replace(/[一-鿿]/g, ' ') // CJK 汉字
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}]/gu, ' ') // emoji/箭头/杂项符号
     // 弯撇号统一成直撇号；ASCII 撇号必须保留，否则 isn't / I'm 会变成 isn t / I m 被逐字母读出
