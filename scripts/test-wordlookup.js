@@ -63,6 +63,15 @@ for (const e of dict) {
 
 assert(egFalsePos === 0, `例句译文诱发误匹配 ${egFalsePos} 条（应为 0）`);
 
+// 每个词都要有例句和译文；译文以引号开头、同一句先收了无译文的，也要能显示出中文
+const { getWordDetail, splitEg } = require('../lib/word-detail');
+const quoted = splitEg('"When did you buy it?" she asked. “您什么时候买的？”她问道。');
+assert(quoted.en === '"When did you buy it?" she asked.' && quoted.cn.startsWith('“您'), '译文以引号开头时应能拆出中文');
+const noCn = dict.filter((e) => !splitEg(e.eg) || !splitEg(e.eg).cn);
+assert(noCn.length === 0, `${noCn.length} 个词缺例句或译文（如 ${noCn[0] && noCn[0].word}）`);
+const detailNoCn = dict.filter((e) => getWordDetail(e.word).examples.some((x) => !x.cn));
+assert(detailNoCn.length === 0, `${detailNoCn.length} 个词的词典例句缺译文（如 ${detailNoCn[0] && detailNoCn[0].word}）`);
+
 if (failed) {
   console.error(`\n${failed} 项未通过`);
   process.exit(1);

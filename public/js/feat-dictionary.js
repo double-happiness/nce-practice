@@ -530,7 +530,7 @@
       html +=
         '<div class="dict-detail-empty" style="margin-bottom:10px;padding:0;background:none">' +
         '🌐 全局词库' + (detail.bandLabel ? ' · ' + escapeHtml(detail.bandLabel) : '') +
-        ' · 仅词库释义，无教材例句' +
+        ' · 不在教材词表中' +
         '</div>';
     }
     if (forms.length) {
@@ -617,7 +617,7 @@
     }
     if (exs.length) {
       html +=
-        '<div class="dict-sec"><div class="dict-sec-title">教材例句</div><div class="dict-ex-list">' +
+        '<div class="dict-sec"><div class="dict-sec-title">例句</div><div class="dict-ex-list">' +
         exs.map((ex) =>
           '<div class="dict-ex-item">' +
           `<div class="dict-ex-en">${spkBtn(ex.en)}<span>${hl(ex.en, q)}</span></div>` +

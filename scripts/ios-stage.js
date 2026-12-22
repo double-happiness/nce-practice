@@ -92,6 +92,7 @@ const DATA_LAYOUT = {
     'lessons.json': FILE,
     'meta.json': FILE,
     'global-vocab.json': FILE,
+    'global-vocab-eg.json': FILE,
     'word-enrich.json': FILE,
     'lesson-texts.json': FILE, // D9：当用户数据，App 里编辑后由 overlay 遮住包内版本
     official: { type: 'dir', entries: { 'passages.json': FILE } },

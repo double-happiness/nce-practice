@@ -500,7 +500,7 @@ localStorage 里的 UI 镜像、outbox、草稿和各种设置（[盘点 §5.2]�
 
 **内容分片**（白名单，依据 [盘点 §4.1]）：
 - `data/` 下的分片目录：`questions/`、`lessons/`、`articles/`、`transforms/`、`dialogues/`。
-- `data/` 下的单个文件：`questions.json`、`lessons.json`、`meta.json`、`official/passages.json`、`global-vocab.json`、`word-enrich.json`、`word-lexicon*.json`、`reference/cambridge-grammar.json`、`lesson-texts.json`。
+- `data/` 下的单个文件：`questions.json`、`lessons.json`、`meta.json`、`official/passages.json`、`global-vocab.json`、`global-vocab-eg.json`、`word-enrich.json`、`word-lexicon*.json`、`reference/cambridge-grammar.json`、`lesson-texts.json`。
 - 雅思目录 `data/ielts/` 下：`vocab/`、`writing/`、`speaking/`、`listening/`、`reading/`、`knowledge/` 六个分片目录，以及 `plan.json`、`rubrics.json`。
 
 合计约 10.5 MB。
