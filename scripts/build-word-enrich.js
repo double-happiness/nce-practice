@@ -15,6 +15,10 @@ const MANUAL = {
   ...require('../data/word-enrich-manual-daily.json'),
 };
 
+// 自动截取的短语 → 整条短语的中文（逐条人工核过）。不在表里的短语不收录：
+// 只配单词释义会误导，而且脚本截出来的有不少是不成意群的半截话
+const PHRASE_CN = require('../data/word-phrase-cn.json');
+
 // ---------- 词类表（封闭类，用于短语边界判断） ----------
 
 const AUX = new Set([
@@ -412,15 +416,13 @@ function buildFromLessons(key) {
   const colSeen = new Set();
   const exSeen = new Set();
 
-  // 短语中文：短语级中文难以从整句可靠截取，回退用词义（人工表里有精修的短语中文）
-  let wordCn = '';
-
-  function addCol(en, cn) {
-    if (!en) return;
+  function addCol(en) {
+    const cn = en && PHRASE_CN[colKey(en)];
+    if (!cn) return;
     const ck = en.toLowerCase();
     if (colSeen.has(ck)) return;
     colSeen.add(ck);
-    collocations.push({ en, cn: cn || '' });
+    collocations.push({ en, cn });
   }
   function addEx(en, cn) {
     if (!en) return;
@@ -433,19 +435,18 @@ function buildFromLessons(key) {
   for (const l of lessonsForKey(key)) {
     for (const w of l.words || []) {
       if (normKey(w.word) !== key) continue;
-      if (!wordCn && w.cn) wordCn = String(w.cn).trim();
       const p = splitEg(w.eg);
       if (p) {
         addEx(p.en, p.cn);
         const phrase = extractPhrase(p.en, key);
-        if (phrase) addCol(phrase, wordCn);
+        if (phrase) addCol(phrase);
       }
     }
     for (const g of l.grammar || []) {
       for (const ex of g.examples || []) {
         const en = enFromGrammarExample(ex);
         const phrase = extractPhrase(en, key);
-        if (phrase) addCol(phrase, wordCn);
+        if (phrase) addCol(phrase);
       }
     }
   }
