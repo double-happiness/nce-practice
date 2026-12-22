@@ -312,7 +312,7 @@ function extractPhrase(en, key) {
       const tOffNow = targetOffset();
       const targetEnd = tOffNow + (te - ts);
       // 目标词前面紧跟限定词 ⇒ 本句中作名词用（a picnic by …），不适用短语动词的结尾介词豁免
-      const usedAsNoun = tOffNow > 0 &&
+      const usedAsNoun = tOffNow > 0 && tOffNow <= phrase.length &&
         ['det', 'demo'].includes(classOf(phrase[tOffNow - 1].toLowerCase()));
       const dangling =
         cls === 'det' || cls === 'demo' || cls === 'conj' || cls === 'aux' ||
