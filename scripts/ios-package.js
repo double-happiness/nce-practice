@@ -43,7 +43,7 @@
  *
  * 版本号：CFBundleShortVersionString = package.json 的 version；CFBundleVersion = git 提交数（单调递增）。
  * 两者都通过 build settings（MARKETING_VERSION、CURRENT_PROJECT_VERSION）传给 xcodebuild，不改 project.yml。
- * 同步地址：把本机的 <LocalHostName>.local:3737 写进 App（NCE_SYNC_HOST），登录同步时预填；可用同名环境变量覆盖，设为空则不预填。
+ * 同步地址：把本机的局域网 IP 写进 App（NCE_SYNC_HOST），登录同步时预填；没连网时用 <LocalHostName>.local；可用同名环境变量覆盖，设为空则不预填。
  * Bundle ID 通过 NCE_BUNDLE_ID 覆盖：project.yml 里 PRODUCT_BUNDLE_IDENTIFIER = $(NCE_BUNDLE_ID)，测试目标随之变化。
  *
  * 为什么 --install 用 build 而不是 archive：archive 不管 -destination 写的是哪台设备，实际都按「Any iOS Device」签名，
@@ -58,6 +58,7 @@ const crypto = require('node:crypto');
 const { spawn, spawnSync } = require('node:child_process');
 const { parseArgs } = require('node:util');
 const packFormat = require('../ios/runtime/pack-format');
+const { lanIPv4s } = require('../lib/lan-address');
 const { readJSON, writeJSONAtomic } = require('../lib/store');
 
 const REPO_ROOT = path.join(__dirname, '..');
@@ -787,12 +788,14 @@ function signingHints(output, ctx) {
   return hints;
 }
 
-/** App 登录同步时预填的电脑地址：环境变量 NCE_SYNC_HOST 优先，否则用本机的 <LocalHostName>.local:3737；读不到就留空，由用户手填 */
+/** App 登录同步时预填的电脑地址：环境变量 NCE_SYNC_HOST 优先，否则用本机的局域网 IP，没有时用 <LocalHostName>.local；都读不到就留空，由用户手填 */
 function syncHost() {
   if (process.env.NCE_SYNC_HOST !== undefined) return process.env.NCE_SYNC_HOST.trim();
+  const [ip] = lanIPv4s();
+  if (ip) return `${ip}:3737`;
   const result = run('scutil', ['--get', 'LocalHostName'], { allowFail: true });
   const name = result.status === 0 ? result.stdout.trim() : '';
-  if (!name) warn('读不到本机的 LocalHostName，App 里不预填同步地址（可用环境变量 NCE_SYNC_HOST 指定）');
+  if (!name) warn('读不到本机的局域网 IP 和 LocalHostName，App 里不预填同步地址（可用环境变量 NCE_SYNC_HOST 指定）');
   return name ? `${name}.local:3737` : '';
 }
 
