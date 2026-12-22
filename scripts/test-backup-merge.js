@@ -168,7 +168,7 @@ const OPS = {
     if (kind === 'known') s.level = Math.min(3, s.level + 1);
     if (kind === 'unknown') s.level = 0;
     if (kind === 'spellOk') { s.correct++; s.level = Math.min(3, s.level + 1); }
-    if (kind === 'spellBad') { s.wrong++; s.level = Math.max(0, s.level - 1); }
+    if (kind === 'spellBad' || kind === 'vague') { s.wrong++; s.level = Math.max(0, s.level - 1); }
     s.ts = ts;
     d.words.states[key] = s;
     if (r.chance(0.5)) d.words.extras[key] = { word: key, cn: `释义${r.int(3)}`, source: 'extra' };

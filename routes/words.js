@@ -30,6 +30,11 @@ function ensureState(states, key) {
   if (!states[key]) states[key] = { level: 0, correct: 0, wrong: 0, ts: 0 };
   return states[key];
 }
+// 没记牢（默写拼错、背诵选「模糊」）：错误次数 +1，掌握度降一级，最低到 0
+function demote(s) {
+  s.wrong = (s.wrong || 0) + 1;
+  s.level = Math.max(0, s.level - 1);
+}
 
 function saveExtra(v, key, meta) {
   if (!meta || !meta.cn) return;
@@ -127,7 +132,7 @@ router.post('/words/rate', (req, res) => {
     s.level = Math.min(3, s.level + 1);
     correct = true;
   } else if (rating === 'unknown') s.level = 0;
-  else if (rating === 'vague') { /* keep */ }
+  else if (rating === 'vague') demote(s);
   else return res.status(400).json({ ok: false, error: 'rating 非法' });
   s.ts = Date.now();
   if (body.cn) saveExtra(v, key, body);
@@ -186,8 +191,7 @@ router.post('/words/spell', (req, res) => {
     s.correct++;
     s.level = Math.min(3, s.level + 1);
   } else {
-    s.wrong++;
-    s.level = Math.max(0, s.level - 1);
+    demote(s);
   }
   s.ts = Date.now();
   saveWords(v);

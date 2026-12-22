@@ -2141,6 +2141,7 @@ function buildCorpus() {
   get('words/detail', '/api/words/detail?word=book');
   get('words/stats', '/api/words/stats?book=1');
   post('words/rate', '/api/words/rate', { word: 'book', rating: 'known' });
+  post('words/rate 模糊', '/api/words/rate', { word: 'book', rating: 'vague' });
   post('words/rate 非法 400', '/api/words/rate', { word: 'book', rating: 'meh' });
   post('words/mark-missed', '/api/words/mark-missed', { words: ['pen', { word: 'desk', cn: '桌子', pos: 'n.' }], book: 1 });
   post('words/spell 对', '/api/words/spell', { word: 'book', input: 'Book ' });
