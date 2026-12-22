@@ -376,7 +376,7 @@ function extractPhrase(en, key) {
 function splitEg(eg) {
   if (!eg) return null;
   const s = String(eg).trim();
-  const idx = s.search(/\s[一-鿿（(]/);
+  const idx = s.search(/\s(?:[一-鿿（(]|[“‘《]+[一-鿿])/);
   if (idx > 0) return { en: s.slice(0, idx).trim(), cn: s.slice(idx).trim() };
   return { en: s, cn: '' };
 }

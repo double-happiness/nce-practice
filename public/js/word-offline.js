@@ -69,7 +69,7 @@
 
   function egEnglishPart(eg) {
     var s = String(eg || '').trim();
-    var idx = s.search(/\s[\u4e00-\u9fff（(]/);
+    var idx = s.search(/\s(?:[\u4e00-\u9fff（(]|[“‘《]+[\u4e00-\u9fff])/);
     return (idx > 0 ? s.slice(0, idx) : s).trim().toLowerCase();
   }
 
