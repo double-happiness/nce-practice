@@ -33,6 +33,7 @@ npm run build:pronunc-gain  # 重算单词发音的响度增益（需 ffmpeg；f
 npm run test:pronunc-gain   # 检查每条单词发音都有响度增益
 npm run build:offline       # 重建离线词库/对话包并审计
 npm run test:backup         # 备份导出导入集成测试（含 exams、合并导入、导入前快照）
+npm run test:sync           # 两台设备同步：三方合并、登录码、丢包重试、随机操作后两边一致
 npm run test:backup-merge   # 两台设备学习记录合并的随机测试；加 -- --perf 只测耗时
 npm run test:ios-pack       # iOS：pack 编解码与 stage 各项检查
 npm run test:app-vfs        # iOS：VFS、Node shim、CommonJS 加载器（与 Node 原生 require 对拍）

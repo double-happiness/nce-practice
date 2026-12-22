@@ -5,7 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const data = require('./lib/data');
 const profile = require('./lib/profile');
-const { snapshotDaily, snapshotPreImport } = require('./lib/snapshot');
+const { snapshotDaily, snapshotPreImport, snapshotPreSync } = require('./lib/snapshot');
+const { createSyncRouter } = require('./lib/sync-server');
 const { validate } = require('./scripts/validate');
 
 const app = express();
@@ -30,6 +31,9 @@ app.post('/api/backup/import', (req, res, next) => {
   res.locals.takeSnapshot = snapshotPreImport;
   next();
 });
+
+// 手机登录和两台设备同步的电脑端。不放在 routes/：那里的文件会一起打进 iPhone App
+app.use('/api', createSyncRouter({ takeSnapshot: snapshotPreSync }));
 
 // ---- 自动挂载功能路由（routes/*.js），每个功能一个独立文件 ----
 // 按文件名排序挂载：readdir 的返回顺序不受保证，排序后各平台（含 iOS App 运行时）挂载顺序一致

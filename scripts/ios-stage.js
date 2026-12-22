@@ -55,6 +55,7 @@ const EXCLUDED_MODULES = {
   'lib/pronunc-util.js': '只给 scripts/fetch-pronunc.js 用',
   'lib/answer-variant.js': '只给 scripts/scan-dialogue-coverage.js 用',
   'lib/snapshot.js': '快照改由原生做（§5.5）',
+  'lib/sync-server.js': '两台设备同步的电脑端，App 是手机端',
 };
 // App 的 node-shims / mini-express 提供的内置模块（§4.3）；Node 内置的那几个也接受 node: 前缀（与 cjs-loader 一致）
 const SHIM_BUILTINS = new Set(['fs', 'path', 'crypto', 'express', '@anthropic-ai/sdk']);

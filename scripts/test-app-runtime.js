@@ -1325,10 +1325,10 @@ test('boot：document start 同步建好 __NCE_APP__、固定 onLine、提供 nc
   await waitFor(() => app.version.app === '1.0 (7)', 1000, 'env.info');
   // 全部路由挂上，按文件名排序
   const routes = rt.localApi().routes();
-  assert.strictEqual(routes.length, 119, `路由数 ${routes.length}`);
+  assert.strictEqual(routes.length, 122, `路由数 ${routes.length}`);
   const files = rt.localApi().status().mounted;
   assert.deepStrictEqual(files, files.slice().sort());
-  assert.strictEqual(files.length, 29);
+  assert.strictEqual(files.length, 30);
   assertNativeMatchesVfs(rt);
 });
 
@@ -2131,6 +2131,17 @@ function buildCorpus() {
   post('dialogue/complete 计数非法 400', '/api/dialogue/complete', (c) => ({ id: c.dlgId, correct: 2, total: 1 }));
   get('dialogue/stats 写后读', '/api/dialogue/stats');
 
+  // ---- 两台设备同步（手机端本地接口） ----
+  get('sync/local 未登录', '/api/sync/local');
+  post('sync/apply 未登录 409', '/api/sync/apply', { id: 'r1', sent: {}, result: {} });
+  post('sync/link 不完整 400', '/api/sync/link', { link: { token: 't' } });
+  post('sync/link 登录', '/api/sync/link', { link: { token: 't', serverId: 's', deviceId: 'phone-0001', base: 'http://192.168.1.2:3737', ackId: null } });
+  post('sync/link 部分更新', '/api/sync/link', { patch: { lastError: null } });
+  post('sync/apply', '/api/sync/apply', { id: 'r1', sent: { vocab: { stars: [] } }, result: { vocab: { stars: [{ word: 'sync', cn: '同步' }] } } });
+  post('sync/apply 数据有问题 400', '/api/sync/apply', { id: 'r2', sent: { vocab: { stars: [] } }, result: { vocab: { stars: 'x' } } });
+  post('sync/link 退出登录', '/api/sync/link', { link: null });
+  get('sync/local 退出后', '/api/sync/local');
+
   // ---- 词汇 ----
   get('vocab/words（死端点）', '/api/vocab/words?book=1');
   post('vocab/star', '/api/vocab/star', { word: 'apple', cn: '苹果', book: 1, lesson: 5 });
@@ -2523,7 +2534,7 @@ test('对拍：同一份请求语料在 App 运行时与真实 Express 上逐条
 // 只能走到错误路径的端点：写作 AI 批改在 App 里关闭（MVP，D4），两边都按「未开启」返回错误
 const EXPECTED_NO_2XX = ['POST /api/ielts/writing/:id/ai-review'];
 
-test('对拍：覆盖全部 119 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
+test('对拍：覆盖全部 122 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
   assert.ok(parity.routes, '依赖上一项对拍');
   const missing = parity.routes.filter((r) => !r.hits).map((r) => `${r.method} ${r.path}`);
   const noOk = parity.routes.filter((r) => r.hits && !r.ok && !EXPECTED_NO_2XX.includes(`${r.method} ${r.path}`)).map((r) => `${r.method} ${r.path}`);
