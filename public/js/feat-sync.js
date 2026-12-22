@@ -372,6 +372,7 @@
   const appSync = () => (window.__NCE_APP__ && window.__NCE_APP__.sync) || null;
   let phoneState = null; // 最近一次 getState()
   let relogin = false; // 已登录但要重新输入登录码
+  let editingAddress = false; // 已登录，正在改电脑地址
   let touched = false; // 打开页面后有没有点按、输入过
   let manual = false; // 正在等用户点出来的同步或登录：结果写在卡片里，不另弹提示
   let lastResult = null; // 最近一次同步的结果 { changed, reason, error }
@@ -379,10 +380,10 @@
   // 出错原因对应的下一步
   function nextSteps(code) {
     const connect = [
+      '核对地址：照电脑「数据备份」页上显示的数字地址填，例如 192.168.1.5。换过 Wi-Fi 后地址会变。',
       '手机和电脑连同一个 Wi-Fi。',
       '电脑没有睡眠，学习库还开着。',
       '关掉手机和电脑上的 VPN 再试（公司 VPN 可能挡住连接）。',
-      '电脑的备份页上列了几个地址时，换另一个试试。',
     ];
     return {
       E_CODE: ['在电脑的备份页重新生成登录码，10 分钟内输入。每个登录码只能用一次。'],
@@ -478,6 +479,29 @@
     renderPhone();
   }
 
+  async function submitAddress(form, submit) {
+    const c = mountedCard();
+    const label = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = '正在连接…';
+    showMsg(c.msg, '', '');
+    manual = true;
+    lastResult = null;
+    try {
+      phoneState = await appSync().setAddress(form.elements.address.value); // 改好后 App 会马上同步一次
+    } catch (e) {
+      submit.disabled = false;
+      submit.textContent = label;
+      showMsg(c.msg, 'bad', `地址没有改：${reasonOf(e)}`, nextSteps(e && e.code));
+      return;
+    } finally {
+      manual = false;
+    }
+    editingAddress = false;
+    showSyncResult(c, '✓ 地址已更新', lastResult);
+    renderPhone();
+  }
+
   async function manualSync() {
     const c = mountedCard();
     showMsg(c.msg, '', '');
@@ -529,11 +553,32 @@
     return [node('label', 'bk-sync-field', label, input), input];
   }
 
-  function loginForm() {
-    const [addressField, address] = field('电脑地址', 'address', {
-      type: 'text', inputmode: 'url', autocapitalize: 'none', autocorrect: 'off', autocomplete: 'off', spellcheck: 'false',
-      placeholder: 'http://192.168.1.5:3737',
+  const addressInput = () => field('电脑地址', 'address', {
+    type: 'text', inputmode: 'url', autocapitalize: 'none', autocorrect: 'off', autocomplete: 'off', spellcheck: 'false',
+    placeholder: '192.168.1.5',
+  });
+
+  function addressForm() {
+    const [addressField, address] = addressInput();
+    address.value = phoneState.base;
+    const submit = button('bk-btn', '保存并同步');
+    submit.type = 'submit';
+    const cancel = button('bk-btn ghost', '取消', () => {
+      editingAddress = false;
+      showMsg(mountedCard().msg, '', '');
+      renderPhone();
     });
+    const form = node('form', '', addressField, node('div', 'bk-actions', submit, cancel));
+    form.noValidate = true;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      submitAddress(form, submit);
+    };
+    return [node('p', '', '照电脑「我的 → 数据备份」页上显示的数字地址填。还是同一台电脑时，不用重新登录。'), form];
+  }
+
+  function loginForm() {
+    const [addressField, address] = addressInput();
     const [codeField, code] = field('6 位登录码', 'code', {
       type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', placeholder: '000000',
     });
@@ -583,13 +628,20 @@
     const out = button('bk-btn ghost', '退出登录');
     out.disabled = busy;
     out.onclick = () => logout(out);
+    const move = button('bk-btn ghost', '改地址', () => {
+      editingAddress = true;
+      showMsg(mountedCard().msg, '', '');
+      renderPhone();
+    });
+    move.disabled = busy;
     return [
       node('dl', 'bk-rows',
         row('账号', state.profileName || '—'),
-        row('电脑', state.serverName || state.base || '—'),
+        row('电脑', state.serverName || '—'),
+        row('地址', state.base || '—'),
         row('上次同步', timeText(state.lastSyncAt))),
       err && node('div', 'bk-warn', `上次同步没有成功：${reasonOf(err)}`, bullets('', nextSteps(err.code))),
-      node('div', 'bk-actions', main, out),
+      node('div', 'bk-actions', main, move, out),
     ];
   }
 
@@ -615,6 +667,10 @@
       renderIfChanged(c.view, ['form', relogin], loginForm);
       return;
     }
+    if (editingAddress) {
+      renderIfChanged(c.view, 'address', addressForm);
+      return;
+    }
     const busy = !!s.busy;
     renderIfChanged(c.view, [s.profileName, s.serverName, s.base, timeText(s.lastSyncAt), busy, s.lastError], () => accountView(s, busy));
   }
@@ -625,6 +681,7 @@
       return;
     }
     relogin = false;
+    editingAddress = false;
     c.view = node('div');
     body.append(c.view);
     phoneState = appSync().getState();

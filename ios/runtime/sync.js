@@ -12,6 +12,8 @@
 //   getState()                 { loggedIn, busy, serverName, profileName, base, lastSyncAt, lastError }
 //   login({ address, code })   登录并立刻同步一次，返回 Promise<state>；登录失败 reject（带 code、中文 message），
 //                              登录成功但随后的同步失败不算登录失败，原因在 state.lastError
+//   setAddress(address)        电脑地址变了时改地址，不用重新登录：先核对是登录时的那台电脑，不是就 reject、不改；
+//                              改好后立刻同步一次，返回 Promise<state>
 //   sync({ reason })           返回 Promise<{ changed, reason, error }>，不会 reject：失败时 error 是 { code, message }。
 //                              正在同步时再调，本轮结束后补跑一轮，返回的是同一个 Promise，changed 是两轮合起来的
 //   logout()                   只删本机的登录信息，不动学习数据
@@ -173,7 +175,7 @@
           warn('连不上 ' + base + '（' + describeError(e).code + '）');
         }
       }
-      throw problem || syncError('E_OFFLINE', '连不上电脑，请确认电脑上的学习库开着，并且和手机在同一个 Wi-Fi');
+      throw problem || syncError('E_OFFLINE', '连不上电脑。可能是电脑的地址变了，也可能是学习库没开，或和手机不在同一个 Wi-Fi');
     }
 
     async function exchange(base, saved, data) {
@@ -327,6 +329,26 @@
       return getState();
     }
 
+    async function setAddress(address) {
+      if (loggingIn) throw syncError('E_BUSY', '正在登录，请稍等');
+      const base = normalizeAddress(address);
+      const epoch = linkEpoch;
+      const profileId = app.profileId;
+      const saved = (await localRequest('/api/sync/local')).link;
+      if (!saved) throw syncError('E_LOGIN', '还没有登录');
+      const info = await hello(base, HELLO_TIMEOUT_MS);
+      if (info.serverId !== saved.serverId) throw syncError('E_OTHER_SERVER', '这个地址是另一台电脑，不是登录时的那台');
+      if (epoch !== linkEpoch || profileId !== app.profileId || profileChanging()) {
+        throw syncError('E_PROFILE', '途中切换了档案或登录信息，请重试');
+      }
+      linkEpoch++; // 正在跑的那轮用的是旧地址，作废，由下面的同步补上
+      link = saved;
+      loaded = true;
+      await patchLink({ base });
+      await sync({ reason: 'address' });
+      return getState();
+    }
+
     async function logout() {
       if (loggingIn) throw syncError('E_BUSY', '正在登录，请稍等');
       linkEpoch++;
@@ -467,7 +489,7 @@
       );
     }
 
-    app.sync = { getState, login, sync, logout, onChange, defaultHost };
+    app.sync = { getState, login, setAddress, sync, logout, onChange, defaultHost };
     start();
     return app.sync;
   }

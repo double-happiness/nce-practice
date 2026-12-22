@@ -232,6 +232,33 @@ test('重新登录：沿用设备号；同一账号保留 ackId，换了电脑�
   assert.strictEqual(next.ackId, null);
 });
 
+test('改地址：是同一台电脑就换过去并同步，不重新登录；不是或连不上就保持原样', async () => {
+  const moved = 'http://192.168.1.99:3737';
+  const other = 'http://192.168.1.50:3737';
+  const page = await loggedInPage({ servers: { [moved]: createServer(), [other]: createServer({ serverId: 'mac-2' }) } });
+  assert.strictEqual(page.sync.getState().lastError.code, 'E_OFFLINE', '旧地址已经连不上');
+  const base = page.link.base;
+  await assert.rejects(page.sync.setAddress('我的电脑'), { code: 'E_ADDRESS' });
+  await assert.rejects(page.sync.setAddress('192.168.1.50'), { code: 'E_OTHER_SERVER' });
+  await assert.rejects(page.sync.setAddress('192.168.1.51'), { code: 'E_OFFLINE' });
+  assert.strictEqual(page.link.base, base);
+  assert.strictEqual(page.exchanges().length, 0, '没核对通过之前不发数据和 token');
+
+  const state = await page.sync.setAddress('192.168.1.99');
+  assert.strictEqual(state.base, moved);
+  assert.strictEqual(state.lastError, null);
+  assert.strictEqual(page.link.base, moved);
+  assert.strictEqual(page.exchanges().length, 1);
+  assert.strictEqual(page.count('/api/sync/login'), 0);
+  assert.strictEqual(page.events.filter((e) => e.result).pop().result.reason, 'address');
+});
+
+test('没登录时改地址：直接拒绝', async () => {
+  const page = await startedPage();
+  await assert.rejects(page.sync.setAddress('192.168.1.5'), { code: 'E_LOGIN' });
+  assert.strictEqual(page.remote.length, 0);
+});
+
 test('退出登录：只清登录信息，通知电脑移除设备，之后不再同步', async () => {
   const page = await loggedInPage();
   await page.sync.logout();

@@ -228,7 +228,7 @@ final class SyncExchange: NSObject, URLSessionDataDelegate {
   }
 
   static let timeoutError = BridgeError(
-    code: BridgeErrorCode.timeout, message: "电脑没有及时响应，请确认电脑没有睡眠、和手机在同一 Wi-Fi")
+    code: BridgeErrorCode.timeout, message: "电脑没有响应。可能是地址不对，也可能是电脑睡眠了，或和手机不在同一个 Wi-Fi")
   private static let deniedError = BridgeError(
     code: BridgeErrorCode.denied,
     message: "没有本地网络权限：刚弹出询问的话，点「允许」后重试；否则到 设置 → 隐私与安全性 → 本地网络 里打开本 App")
