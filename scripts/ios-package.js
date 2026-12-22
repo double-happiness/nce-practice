@@ -43,6 +43,7 @@
  *
  * 版本号：CFBundleShortVersionString = package.json 的 version；CFBundleVersion = git 提交数（单调递增）。
  * 两者都通过 build settings（MARKETING_VERSION、CURRENT_PROJECT_VERSION）传给 xcodebuild，不改 project.yml。
+ * 同步地址：把本机的 <LocalHostName>.local:3737 写进 App（NCE_SYNC_HOST），登录同步时预填；可用同名环境变量覆盖，设为空则不预填。
  * Bundle ID 通过 NCE_BUNDLE_ID 覆盖：project.yml 里 PRODUCT_BUNDLE_IDENTIFIER = $(NCE_BUNDLE_ID)，测试目标随之变化。
  *
  * 为什么 --install 用 build 而不是 archive：archive 不管 -destination 写的是哪台设备，实际都按「Any iOS Device」签名，
@@ -786,9 +787,23 @@ function signingHints(output, ctx) {
   return hints;
 }
 
+/** App 登录同步时预填的电脑地址：环境变量 NCE_SYNC_HOST 优先，否则用本机的 <LocalHostName>.local:3737；读不到就留空，由用户手填 */
+function syncHost() {
+  if (process.env.NCE_SYNC_HOST !== undefined) return process.env.NCE_SYNC_HOST.trim();
+  const result = run('scutil', ['--get', 'LocalHostName'], { allowFail: true });
+  const name = result.status === 0 ? result.stdout.trim() : '';
+  if (!name) warn('读不到本机的 LocalHostName，App 里不预填同步地址（可用环境变量 NCE_SYNC_HOST 指定）');
+  return name ? `${name}.local:3737` : '';
+}
+
 /** archive 和 build 共用的 build settings */
 function buildSettings(ctx) {
-  const settings = [`MARKETING_VERSION=${ctx.version}`, `CURRENT_PROJECT_VERSION=${ctx.build}`, `NCE_BUNDLE_ID=${ctx.bundleId}`];
+  const settings = [
+    `MARKETING_VERSION=${ctx.version}`,
+    `CURRENT_PROJECT_VERSION=${ctx.build}`,
+    `NCE_BUNDLE_ID=${ctx.bundleId}`,
+    `NCE_SYNC_HOST=${syncHost()}`,
+  ];
   if (ctx.unsigned) return [...settings, 'CODE_SIGNING_ALLOWED=NO'];
   return [...settings, 'CODE_SIGN_STYLE=Automatic', `DEVELOPMENT_TEAM=${ctx.team.teamId}`];
 }
