@@ -374,9 +374,18 @@ function stopOfficialSegmentAudio() {
   }
 }
 
-function stopAllSpeakAudio() {
+// 「原声课文」页的播放器点过播放后就不在 officialLessonAudio 里了（见 stopOfficialAudio），要单独暂停，
+// 否则它会和接着响起的单句 / 单词朗读叠在一起。只暂停、不回到开头，之后可以从原处继续播。
+function pauseLessonPlayer() {
+  const player = $('officialAudio');
+  if (player && !player.paused) player.pause();
+}
+
+// opts.keepLessonPlayer：不碰「原声课文」页的播放器（它自己的播放按钮、点句子跳转，以及切换标签页时用）
+function stopAllSpeakAudio(opts) {
   stopHumanAudio();
   stopOfficialAudio();
+  if (!(opts && opts.keepLessonPlayer)) pauseLessonPlayer();
   if (window.speechSynthesis) speechSynthesis.cancel();
 }
 
@@ -1002,8 +1011,8 @@ document.addEventListener('click', (e) => {
   if (window.NCE.isDictOverlayOpen && window.NCE.isDictOverlayOpen()) {
     window.NCE.closeDictOverlay({ restoreScroll: false });
   }
-  // 切换标签时打断正在进行的朗读，避免听写/对话等页面的自动朗读串到新页面继续读
-  stopAllSpeakAudio();
+  // 切换标签时打断正在进行的朗读，避免听写/对话等页面的自动朗读串到新页面继续读；整课原声仍可边听边看别的页
+  stopAllSpeakAudio({ keepLessonPlayer: true });
   const tabId = el.dataset.tab;
   if (tabId === 'dictionary' && location.hash.startsWith('#dictionary?')) return;
   if (tabId === 'dictionary' && !location.hash.includes('?')) {
@@ -2615,7 +2624,7 @@ function bindOfficialPassage(view) {
   }
 
   playBtn.onclick = function () {
-    stopAllSpeakAudio();
+    stopAllSpeakAudio({ keepLessonPlayer: true });
     if (!audio.paused && !audio.ended) {
       audio.pause();
       playBtn.textContent = '▶ 播放原声';
@@ -2637,9 +2646,11 @@ function bindOfficialPassage(view) {
   };
   // iPhone App 里锁屏控件、来电打断等不经过播放按钮就会改变播放状态，由 ios/runtime/now-playing.js 发这个事件让按钮文字跟上；
   // 网页版没有代码发它
-  audio.addEventListener('nce:sync-ui', function () {
+  function syncPlayBtn() {
     playBtn.textContent = audio.paused || audio.ended ? '▶ 播放原声' : '⏸ 暂停';
-  });
+  }
+  audio.addEventListener('nce:sync-ui', syncPlayBtn);
+  audio.onpause = syncPlayBtn; // 被别的朗读暂停时，按钮文字跟上
 
   lines.forEach(function (el) {
     const spk = el.querySelector('.spk');
@@ -2650,7 +2661,7 @@ function bindOfficialPassage(view) {
       };
     }
     el.onclick = function () {
-      stopAllSpeakAudio();
+      stopAllSpeakAudio({ keepLessonPlayer: true });
       startPlay(Number(el.dataset.t) || 0);
       playBtn.textContent = '⏸ 暂停';
       lines.forEach((x) => x.classList.remove('active'));
