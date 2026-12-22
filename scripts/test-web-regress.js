@@ -878,8 +878,8 @@ async function modBackup(c) {
   };
   const submitPicked = async (action) => {
     await page.click(`.bk-preview [data-a="${action}"]`);
-    await waitFor(async () => /已恢复|完成|失败|部分/.test(await page.$eval('.bk-msg', (e) => e.textContent)), 5000, '导入结果');
-    return page.$eval('.bk-msg', (e) => e.textContent);
+    await waitFor(async () => /已恢复|完成|失败|部分/.test(await page.$eval('.bk-card:not(.bk-sync) .bk-msg', (e) => e.textContent)), 5000, '导入结果');
+    return page.$eval('.bk-card:not(.bk-sync) .bk-msg', (e) => e.textContent);
   };
   const importFile = async (obj, label) => {
     await pickFile(obj, label);
@@ -934,13 +934,13 @@ async function modBackup(c) {
     const msg = await importFile(bad, 'bad');
     check(/部分导入/.test(msg) && /已恢复/.test(msg), '没有显示「部分导入」：' + msg.slice(0, 120));
     // cc85731：跳过的部分逐条列出原因，有跳过时不自动刷新、给「刷新页面」按钮
-    const items = await page.$$eval('.bk-msg li', (e) => e.map((x) => x.textContent));
+    const items = await page.$$eval('.bk-card:not(.bk-sync) .bk-msg li', (e) => e.map((x) => x.textContent));
     check(items.length === 5, '跳过明细条数=' + items.length + '：' + items.join(' | ').slice(0, 200));
     check(items.every((x) => x.includes('：') && x.length > 8), '明细缺原因：' + items.join(' | ').slice(0, 200));
-    check(await page.$('.bk-msg .bk-btn'), '缺「刷新页面」按钮');
+    check(await page.$('.bk-card:not(.bk-sync) .bk-msg .bk-btn'), '缺「刷新页面」按钮');
     await sleep(2200);
-    check(await page.$('.bk-msg li'), '有跳过项时页面自己刷新了，用户看不到原因');
-    await page.click('.bk-msg .bk-btn');
+    check(await page.$('.bk-card:not(.bk-sync) .bk-msg li'), '有跳过项时页面自己刷新了，用户看不到原因');
+    await page.click('.bk-card:not(.bk-sync) .bk-msg .bk-btn');
     await openApp(page);
     check(!(await page.$('.toast.bad')), '导入后出现红色提示');
   });
