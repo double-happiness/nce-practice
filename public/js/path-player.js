@@ -52,6 +52,7 @@
       .path-play { max-width: 720px; margin: 0 auto; color: var(--ink); scroll-margin-top: calc(var(--topbar-h, 64px) + 12px); }
       .path-play :is(h2, h3, p) { margin: 0; }
       .path-play [hidden] { display: none !important; }
+      .path-play-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .path-play-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
       .path-play-icon { flex: none; min-width: 40px; min-height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 13px; cursor: pointer; }
       .path-play-track { flex: 1; min-width: 40px; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 22%, transparent); overflow: hidden; }
@@ -216,7 +217,12 @@
   function newSession(mode, ref, el, ctx) {
     const root = document.createElement('div');
     root.className = 'path-play';
+    // 读屏播报区：常驻在 root 旁边，整块重画时不会换掉，只改里面的文字
+    const live = document.createElement('div');
+    live.className = 'path-play-live';
+    live.setAttribute('role', 'status');
     return {
+      live,
       mode, // lesson | placement
       ref,
       ctx: ctx || {},
@@ -263,7 +269,7 @@
     session.el = el;
     if (ctx) session.ctx = ctx;
     el.innerHTML = '';
-    el.appendChild(session.root);
+    el.append(session.root, session.live);
     session.root.onclick = onClick;
     session.root.oninput = onInput;
     attach();
@@ -295,7 +301,10 @@
     detach();
     S = null;
     overlayOpen = false;
-    if (session && session.root.parentNode) session.root.parentNode.removeChild(session.root);
+    if (session) {
+      session.root.remove();
+      session.live.remove();
+    }
     return session;
   }
 
@@ -401,7 +410,15 @@
   }
 
   // 取队首的题。必须在点击里同步执行：iOS 只允许由点击触发的朗读
+  // 先清空再写入，连续两次相同的文字（「答对了」）也会播报
+  function announce(text) {
+    const session = S;
+    session.live.textContent = '';
+    setTimeout(() => { session.live.textContent = text; }, 50);
+  }
+
   function openQuestion() {
+    S.live.textContent = '';
     const q = S.queue[0];
     const redo = S.first.has(q.id);
     S.cur = {
@@ -843,7 +860,7 @@
     return `<div class="path-play-cols">
       <div>${m.left.map((idx, i) => cell('L', idx, i)).join('')}</div>
       <div>${m.right.map((idx, i) => cell('R', idx, i)).join('')}</div></div>
-      <p class="path-play-sub" role="status">${m.miss ? '这两个不是一对，再试一次' : result ? '' : '先点一个英文，再点它的中文意思'}</p>`;
+      <p class="path-play-sub">${m.miss ? '这两个不是一对，再试一次' : result ? '' : '先点一个英文，再点它的中文意思'}</p>`;
   }
 
   // 拼句：连词成句要用上全部词块；拼出英文有多余的词，选了就能检查
@@ -881,7 +898,7 @@
     const acts = [btn('next', '继续', { primary: true })];
     if (!result.ok && q.kind === 'type_en') acts.push(btn('override', '我的意思也对'));
     if (!result.ok && hasGrammarOverlay()) acts.push(btn('grammar', '看本单元语法'));
-    return `<div class="path-play-fb ${result.ok ? 'ok' : 'bad'}" role="status"><div class="t">${title}</div>${parts.join('')}
+    return `<div class="path-play-fb ${result.ok ? 'ok' : 'bad'}"><div class="t">${title}</div>${parts.join('')}
       <div class="path-play-acts">${acts.join('')}</div></div>`;
   }
 
@@ -931,7 +948,9 @@
   }
   function showFeedback() {
     focusPrimary();
-    S.root.querySelector('.path-play-fb').scrollIntoView({ block: 'nearest' });
+    const fb = S.root.querySelector('.path-play-fb');
+    announce([...fb.querySelectorAll('.t, .en span, p')].map((n) => n.textContent).join('，'));
+    fb.scrollIntoView({ block: 'nearest' });
   }
 
   // ---------- 操作 ----------
@@ -967,6 +986,7 @@
       return;
     }
     render();
+    if (m.miss) announce('这两个不是一对，再试一次');
     // 重画后焦点会丢：键盘操作时留在原来那一格，已配对的格子不能聚焦就回到题目
     const cell = fromKeyboard && S.root.querySelector(`[data-side="${side}"][data-i="${idx}"]:not(:disabled)`);
     (cell || S.root.querySelector('.path-play-q')).focus({ preventScroll: true });

@@ -27,6 +27,7 @@
   const style = document.createElement('style');
   style.textContent = `
     .path-story-wrap { max-width: 760px; margin: 0 auto; color: var(--ink); }
+    .path-story-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .path-story-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
     .path-story-head h2 { margin: 0; font-size: 20px; line-height: 1.4; }
     .path-story-titles { flex: 1; min-width: 0; }
@@ -265,14 +266,18 @@
   function createSession(kind, id, ctx) {
     const root = document.createElement('div');
     root.className = 'path-story-wrap';
-    const s = { kind, id, ctx: ctx || {}, root, data: null, error: '', answers: {}, activeMs: 0, touchedAt: Date.now() };
+    // 读屏播报区：和 root 并排常驻，整块重画时不会换掉，只改里面的文字
+    const live = document.createElement('div');
+    live.className = 'path-story-live';
+    live.setAttribute('role', 'status');
+    const s = { kind, id, ctx: ctx || {}, root, live, data: null, error: '', answers: {}, activeMs: 0, touchedAt: Date.now() };
     NCE.bindPassageWords(root);
     root.addEventListener('click', (e) => onClick(s, e));
     return s;
   }
 
   function mount(s, el) {
-    el.replaceChildren(s.root);
+    el.replaceChildren(s.root, s.live);
   }
 
   // 离开当前内容，交还给 feat-path.js
@@ -357,11 +362,18 @@
   }
 
   function feedbackHtml(answered, answer, explain) {
-    return `<div class="path-story-fb" role="status">
+    return `<div class="path-story-fb">
       <b class="${answered.ok ? 'ok' : 'bad'}">${answered.ok ? '✓ 答对了' : '✗ 不对'}</b>
       ${answered.ok ? '' : `<div>正确答案：${esc(answer)}</div>`}
       ${explain ? `<div>${esc(explain)}</div>` : ''}
     </div>`;
+  }
+
+  // 先清空再写入，连续两次相同的文字（「答对了」）也会播报
+  function announceResult(s, ok, answer, explain) {
+    s.live.textContent = '';
+    const text = [ok ? '答对了' : `不对，正确答案：${answer}`, explain].filter(Boolean).join('，');
+    setTimeout(() => { s.live.textContent = text; }, 50);
   }
 
   async function load(s, url, onData) {
@@ -561,6 +573,7 @@
     haltSpeech();
     s.answers[check.id] = { response, ok };
     render(s);
+    announceResult(s, ok, check.kind === 'order' ? check.answers[0] : check.answer, check.explain);
     showNextStep(s);
     // 答完露出原句并读一遍；自动播放在理解题停下，等用户点「继续」
     if (check.hideLine && check.hideLine <= s.shown && canHear(s, check.hideLine)) readLine(s, check.hideLine);
@@ -924,6 +937,7 @@
       const response = quiz.options[Number(d.value)];
       s.answers[quiz.id] = { response, ok: response === quiz.answer };
       render(s);
+      announceResult(s, response === quiz.answer, quiz.answer, quiz.explain);
       if (s.tts) speakQuiz(quiz);
       if (point.quiz.every((q) => s.answers[q.id])) submit(s, point.id, point.quiz.map((q) => q.id));
     },
@@ -950,7 +964,7 @@
     mask.className = 'path-story-overlay';
     mask.innerHTML = '<div class="path-story-sheet" role="dialog" aria-modal="true" aria-label="语法讲解" tabindex="-1"></div>';
     const sheet = mask.firstElementChild;
-    sheet.appendChild(s.root);
+    sheet.append(s.root, s.live);
     mask.addEventListener('click', (e) => { if (e.target === mask) dismissOverlay(); });
     overlay = { s, mask, sheet, onClose: opts && opts.onClose, focusBack: document.activeElement, bodyOverflow: document.body.style.overflow };
     document.body.appendChild(mask);
