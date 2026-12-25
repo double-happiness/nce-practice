@@ -8,6 +8,7 @@
 //   openGrammarOverlay(unitId, { onClose })  答题页答错时用的浮层，不影响下面的页面
 //   stop()      停止朗读、关掉浮层、清理监听；已读到的位置和作答都保留
 //   isActive()  el 里是否还有打开着的故事或语法（stop 之后仍为 true；退出、进入下一步或 el 被清空后为 false）
+//   hasUnsaved() 有没有「丢了就找不回」的内容：读到一半的作答、做到一半的小题、没保存成功的成绩
 // }
 // ctx = { onExit(), go(next) }，由 feat-path.js 提供。
 (function () {
@@ -219,13 +220,35 @@
     document.addEventListener('click', onLeaveClick, true); // 重复添加同一个函数无副作用
   }
 
+  // 成绩提交中或提交失败（4xx、5xx）：离开就丢了。断网排进离线队列的不算
+  function saveFailed(s) {
+    return !!s && Object.values(s.saves || {}).some((save) => save.state === 'saving' || save.state === 'error');
+  }
+
+  function sessionUnsaved(s) {
+    if (!s || !s.data) return false;
+    if (saveFailed(s)) return true;
+    if (s.kind === 'story') return !s.done && Object.keys(s.answers).length > 0;
+    return s.data.points.some((p) => p.quiz.some((q) => s.answers[q.id]) && !p.quiz.every((q) => s.answers[q.id]));
+  }
+
+  const hasUnsaved = () => sessionUnsaved(current) || !!(overlay && sessionUnsaved(overlay.s));
+
+  window.addEventListener('beforeunload', (e) => {
+    if (!hasUnsaved()) return;
+    e.preventDefault();
+    e.returnValue = ''; // 旧版浏览器靠它触发提示
+  });
+
+  const LOSE_SCORE = '这次的成绩还没有保存，退出后会丢掉。确定退出吗？';
+
   function stop() {
     if (current && current.kind === 'story') {
       current.auto = false;
       current.replay = false;
     }
     haltSpeech();
-    closeOverlay();
+    if (!(overlay && saveFailed(overlay.s))) closeOverlay(); // 成绩没保存成功的浮层留着，免得丢掉
     document.removeEventListener('click', onLeaveClick, true);
     if (isActive()) render(current);
   }
@@ -261,7 +284,9 @@
   }
 
   function exit(s) {
-    if (s.kind === 'story' && !s.done && Object.keys(s.answers).length
+    if (saveFailed(s)) {
+      if (!window.confirm(LOSE_SCORE)) return;
+    } else if (s.kind === 'story' && !s.done && Object.keys(s.answers).length
       && !window.confirm('故事还没读完，退出后要从头读。确定退出吗？')) return;
     leave(s, s.ctx.onExit);
   }
@@ -391,7 +416,7 @@
 
   // ---------- 小故事 ----------
   function openStory(el, storyId, ctx) {
-    const same = current && current.kind === 'story' && current.id === storyId && current.data && !current.done;
+    const same = current && current.kind === 'story' && current.id === storyId && current.data && (!current.done || saveFailed(current));
     haltSpeech();
     if (same) {
       current.ctx = ctx || {};
@@ -926,7 +951,7 @@
     mask.innerHTML = '<div class="path-story-sheet" role="dialog" aria-modal="true" aria-label="语法讲解" tabindex="-1"></div>';
     const sheet = mask.firstElementChild;
     sheet.appendChild(s.root);
-    mask.addEventListener('click', (e) => { if (e.target === mask) closeOverlay(); });
+    mask.addEventListener('click', (e) => { if (e.target === mask) dismissOverlay(); });
     overlay = { s, mask, sheet, onClose: opts && opts.onClose, focusBack: document.activeElement, bodyOverflow: document.body.style.overflow };
     document.body.appendChild(mask);
     document.body.style.overflow = 'hidden';
@@ -934,6 +959,12 @@
     watchLeave();
     sheet.focus({ preventScroll: true });
     loadGrammar(s);
+  }
+
+  // 用户主动关浮层：成绩没保存成功时先确认
+  function dismissOverlay() {
+    if (overlay && saveFailed(overlay.s) && !window.confirm(LOSE_SCORE)) return;
+    closeOverlay();
   }
 
   function closeOverlay() {
@@ -954,7 +985,7 @@
     e.stopPropagation();
     if (e.key === 'Escape') {
       e.preventDefault();
-      closeOverlay();
+      dismissOverlay();
       return;
     }
     if (e.key !== 'Tab') return;
@@ -986,7 +1017,7 @@
     if (btn) {
       const act = btn.dataset.act;
       if (act === 'exit') {
-        if (s.overlay) closeOverlay();
+        if (s.overlay) dismissOverlay();
         else exit(s);
         return;
       }
@@ -998,5 +1029,5 @@
     if (row && window.getSelection().isCollapsed) toggleCn(s, Number(row.dataset.line));
   }
 
-  NCE.pathStory = { openStory, openGrammar, openGrammarOverlay, stop, isActive };
+  NCE.pathStory = { openStory, openGrammar, openGrammarOverlay, stop, isActive, hasUnsaved };
 })();
