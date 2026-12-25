@@ -1,8 +1,9 @@
 'use strict';
-// 闯关：答题（普通关、挑战关）。设计见 docs/design/learning-path-20261225.md §4.7、§4.8、§6、§7.1、§8。
+// 闯关：答题（普通关、挑战关）和定级测试。设计见 docs/design/learning-path-20261225.md §4.7、§4.8、§6、§7.1、§7.4、§8。
 //
 // 对外接口（feat-path.js 调用）：
 //   NCE.pathPlayer.openLesson(el, ref, ctx)   在 el 里开始一关；同一关没做完时接着做，不重新取题
+//   NCE.pathPlayer.openPlacement(el, ctx)     在 el 里开始定级测试
 //   NCE.pathPlayer.stop()                     停朗读、移除全局监听。没做完的进度留在内存里，再次打开或点页面即可继续
 //   NCE.pathPlayer.isActive()                 el 里是否还显示着答题页（含结果页）
 // ctx = { onExit(), go(next) }，next 为 { type, ref, title }。
@@ -31,6 +32,8 @@
     type_en: '写出整句英文',
     choice: '理解选择',
   };
+  const PLACEMENT_PASS = 3; // 每轮 4 题，答对 3 题以上算会（§7.4）
+  const PLACEMENT_LONG_MS = 8 * 60 * 1000; // 超过 8 分钟提示可以提前结束
   const OPTION_KINDS = ['cloze', 'choose_cn', 'listen', 'choice'];
 
   let S = null; // 当前会话，见 newSession
@@ -84,7 +87,7 @@
       .path-play-tile.used { visibility: hidden; }
       .path-play-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .path-play-cols > div { display: grid; gap: 10px; align-content: start; }
-      .path-play .path-play-cell.done { opacity: .5; }
+      .path-play .path-play-cell.done { opacity: .65; }
       .path-play-input { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 18px; line-height: 1.5; resize: vertical; }
       .path-play-input:focus { outline: none; border-color: var(--brand); box-shadow: var(--ring); }
       .path-play-input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
@@ -213,13 +216,14 @@
     const root = document.createElement('div');
     root.className = 'path-play';
     return {
-      mode, // lesson
+      mode, // lesson | placement
       ref,
       ctx: ctx || {},
       el,
       root,
-      view: 'loading', // loading | error | grammar | words | start | question | submitting | result
+      view: 'loading', // loading | error | grammar | words | start | question | submitting | result | intro | placed
       data: null,
+      place: null, // 定级进度，见 loadPlacement
       questions: [],
       queue: [], // 待做的题，答错的重新排到队尾
       first: new Map(), // 题目 id → 首次作答 { response, ok, override }
@@ -249,7 +253,8 @@
   function hasUnsaved(session) {
     if (!session) return false;
     if (session.view === 'submitting') return true;
-    if (session.view === 'result') return !!session.error;
+    if (session.view === 'result' || session.view === 'placed') return !!session.error;
+    if (session.place && session.view === 'question') return session.place.rounds.length > 0 || session.place.answers.length > 0;
     return session.view === 'question' && (session.first.size > 0 || !!session.cur.result);
   }
 
@@ -301,7 +306,7 @@
   // 已有会话时怎么处理。返回 true 表示已接着做，不用新开
   function resumeExisting(mode, ref, el, ctx) {
     if (!S) return false;
-    const same = S.mode === mode && S.ref === ref && S.view !== 'result' && S.view !== 'error';
+    const same = S.mode === mode && S.ref === ref && !['result', 'placed', 'error'].includes(S.view);
     const keep = same || (hasUnsaved(S) && !S.paused && !window.confirm(`「${S.data.title}」还没做完，换一关会丢掉这次的作答。确定要换吗？`));
     if (!keep) {
       teardown();
@@ -317,6 +322,13 @@
     S = newSession('lesson', ref, el, ctx);
     mount(S, el, ctx);
     await loadLesson(S);
+  }
+
+  async function openPlacement(el, ctx) {
+    if (resumeExisting('placement', 'placement', el, ctx)) return;
+    S = newSession('placement', 'placement', el, ctx);
+    mount(S, el, ctx);
+    await loadPlacement(S);
   }
 
   async function loadLesson(session) {
@@ -404,6 +416,7 @@
       tiles: redo ? shuffle(q.tiles || []) : q.tiles || [],
       picked: [], // 已选词块的下标
       text: '',
+      selected: null, // 定级时先选再确认
       plays: 0,
       match: q.kind === 'match' ? newMatch(q) : null,
       result: null, // { ok, response, override }
@@ -528,6 +541,95 @@
     focusPrimary();
   }
 
+  // ---------- 定级（§7.4）----------
+  async function loadPlacement(session) {
+    session.view = 'loading';
+    render();
+    let data;
+    try {
+      [data] = await Promise.all([NCE.api('/api/path/placement'), waitForVoice()]);
+    } catch (e) {
+      if (S === session) showError(e.message);
+      return;
+    }
+    if (S !== session) return;
+    const sections = (data.sections || []).map((s) => Object.assign({}, s, { questions: knownQuestions(s.questions) }));
+    if (!sections.length || sections.some((s) => !s.questions.length)) {
+      showError('定级测试还没有准备好');
+      return;
+    }
+    session.data = Object.assign({}, data, { sections, title: '定级测试' });
+    session.view = 'intro';
+    render();
+    focusPrimary();
+  }
+
+  function beginPlacement() {
+    const { sections, startIndex } = S.data;
+    // lo、hi 是还没确定的范围；at 是这一轮考的定级点
+    S.place = { lo: 0, hi: sections.length - 1, at: Math.min(Math.max(startIndex || 0, 0), sections.length - 1), rounds: [], answers: [] };
+    S.questions = sections.flatMap((s) => s.questions);
+    S.lastTick = Date.now();
+    openRound();
+  }
+
+  function openRound() {
+    S.place.answers = [];
+    S.queue = S.data.sections[S.place.at].questions.slice();
+    if (S.place.rounds.length) openQuestion();
+    else startQuestions();
+  }
+
+  // 定级中途不显示对错，答完直接下一题；response 为空串表示「不会」
+  function placementAnswer(response) {
+    const p = S.place;
+    const { q } = S.cur;
+    tick();
+    stopSpeech();
+    p.answers.push({ id: q.id, response, ok: response !== '' && gradeLocal(q, response) });
+    S.queue.shift();
+    if (S.queue.length) {
+      openQuestion();
+      return;
+    }
+    const passed = p.answers.filter((a) => a.ok).length >= PLACEMENT_PASS;
+    p.rounds.push({ sectionId: S.data.sections[p.at].id, answers: p.answers.map(({ id, response: text }) => ({ id, response: text })) });
+    p.answers = [];
+    if (passed) p.lo = p.at + 1;
+    else p.hi = p.at - 1;
+    if (p.lo > p.hi) {
+      submitPlacement();
+      return;
+    }
+    p.at = Math.floor((p.lo + p.hi) / 2);
+    openRound();
+  }
+
+  // 只交做完的轮次：做到一半的一轮题数不够，会被当成没通过
+  async function submitPlacement() {
+    const session = S;
+    stopSpeech();
+    session.view = 'submitting';
+    session.error = '';
+    render();
+    const body = { durationSec: Math.round(session.activeMs / 1000), rounds: session.place.rounds };
+    let result = null;
+    let error = '';
+    try {
+      const res = await NCE.outbox.post('/api/path/placement/submit', body, { kind: 'path', label: '闯关定级', silent: true });
+      result = res.queued ? { queued: true } : res.data;
+    } catch (e) {
+      console.error('[path] 提交定级失败', e);
+      error = e.message;
+    }
+    if (S !== session) return;
+    session.result = result;
+    session.error = error;
+    session.view = 'placed';
+    render();
+    focusPrimary();
+  }
+
   // ---------- 画面 ----------
   const btn = (act, label, opts) => {
     const o = opts || {};
@@ -551,6 +653,8 @@
     question: viewQuestion,
     submitting: () => '<p class="path-play-muted path-play-center" role="status">正在保存…</p>',
     result: viewResult,
+    intro: viewIntro,
+    placed: viewPlaced,
   };
 
   function render() {
@@ -594,7 +698,53 @@
       <div class="path-play-acts">${btn('begin', '开始挑战', { primary: true })}</div>`;
   }
 
+  function viewIntro() {
+    const { rounds, sections } = S.data;
+    const perRound = Math.max(...sections.map((s) => s.questions.length));
+    return `${cardBar(S.data.title)}
+      <div class="path-play-card"><p>测一测，从合适的地方开始。</p>
+      <p>最多 ${rounds} 轮、${rounds * perRound} 题。题目会随你的回答变难或变简单，中途不显示对错。</p>
+      <p>不确定就点「不会」，不用猜。跳过的单元随时可以回去学。</p></div>
+      <div class="path-play-acts">${btn('beginPlacement', '开始测试', { primary: true })}${btn('exit', '先不测')}</div>`;
+  }
+
+  function viewPlaced() {
+    const back = (primary) => btn('exit', '回到闯关地图', { primary });
+    if (S.error) {
+      return `<div class="path-play-note"><span>没有保存成功：${esc(S.error)}</span>${btn('resubmitPlacement', '重新提交')}</div>
+        <div class="path-play-acts">${back(false)}</div>`;
+    }
+    const r = S.result;
+    if (r.queued) {
+      return `<div class="path-play-center"><p class="path-play-big">测完了</p>
+        <p>现在连不上服务，作答已离线保存。联网后自动提交，再打开闯关就能看到起点。</p></div>
+        <div class="path-play-acts">${back(true)}</div>`;
+    }
+    const start = r.section ? `从「${esc(r.section.cefr)} · ${esc(r.section.title)}」开始` : '现有的阶段你都会了';
+    const go = r.section && r.current ? btn('goPlaced', '开始：' + r.current.title, { primary: true }) : '';
+    return `<div class="path-play-center"><p class="path-play-muted">定级结果</p>
+        <p class="path-play-big">${start}</p>
+        <p>答对 ${r.correct} / ${r.total}${r.skippedUnits ? `，跳过前面 ${r.skippedUnits} 个单元` : ''}</p>
+        ${r.skippedUnits ? '<p class="path-play-muted">跳过的单元随时可以回去学</p>' : ''}</div>
+      <div class="path-play-acts">${go}${back(!go)}</div>`;
+  }
+
+  function placementBar() {
+    const { place, cur, data } = S;
+    const total = data.sections[place.at].questions.length;
+    const n = total - S.queue.length;
+    const pct = Math.round(((place.rounds.length + n / total) / Math.max(data.rounds || 1, place.rounds.length + 1)) * 100);
+    // 至少做完一轮才有结果可用
+    const long = place.rounds.length && S.activeMs > PLACEMENT_LONG_MS && !cur.result
+      ? `<div class="path-play-note"><span>已经测了 8 分钟，可以用前面 ${place.rounds.length} 轮的结果结束。</span>${btn('finishPlacement', '结束测试')}</div>` : '';
+    return `<div class="path-play-bar">
+      <button type="button" class="path-play-icon" data-act="exit" aria-label="退出">✕</button>
+      <div class="path-play-track" role="progressbar" aria-label="进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+      <span class="path-play-count">第 ${place.rounds.length + 1} 轮 ${n + 1} / ${total}</span></div>${long}`;
+  }
+
   function questionBar() {
+    if (S.place) return placementBar();
     const total = S.questions.length;
     const done = S.first.size;
     const label = S.cur.redo ? `错题剩 ${S.queue.length}` : `${S.questions.indexOf(S.cur.q) + 1} / ${total}`;
@@ -656,7 +806,7 @@
   function optionsHtml(cur) {
     const { result, q } = cur;
     const cls = (o) => {
-      if (!result) return '';
+      if (!result) return o === cur.selected ? ' sel' : '';
       if (o === q.answer) return ' ok';
       return o === result.response ? ' bad' : '';
     };
@@ -702,12 +852,14 @@
 
   // 拼句：连词成句要用上全部词块；拼出英文有多余的词，选了就能检查
   function canCheck(cur) {
+    if (OPTION_KINDS.includes(cur.q.kind)) return cur.selected !== null;
     if (cur.q.kind === 'type_en' || (cur.q.kind === 'dictation' && !cur.quiet)) return !!cur.text.trim();
     if (cur.q.kind === 'build') return cur.picked.length > 0;
     return cur.picked.length === cur.tiles.length;
   }
 
   function actionsHtml(cur) {
+    if (S.place) return `<div class="path-play-acts">${btn('check', '下一题', { primary: true, disabled: !canCheck(cur) })}${btn('unknown', '不会')}</div>`;
     if (cur.q.kind === 'match' || OPTION_KINDS.includes(cur.q.kind)) return '';
     return `<div class="path-play-acts">${btn('check', '检查', { primary: true, disabled: !canCheck(cur) })}</div>`;
   }
@@ -770,7 +922,8 @@
     // 触屏上不主动聚焦输入框，免得一出题键盘就弹出来挡住题目
     const target = (finePointer() && root.querySelector('.path-play-input')) || root.querySelector('.path-play-q');
     target.focus({ preventScroll: true });
-    if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
+    const topbar = document.querySelector('.topbar'); // 顶栏吸顶，会盖住题目
+    if (root.getBoundingClientRect().top < (topbar ? topbar.offsetHeight : 0)) root.scrollIntoView({ block: 'start' });
   }
   function focusPrimary() {
     const b = S.root.querySelector('[data-primary]');
@@ -851,7 +1004,7 @@
   }
 
   function exit() {
-    const warning = S.view === 'result' ? '这次的成绩还没有保存，退出后会丢掉。确定退出吗？' : '还没做完，退出后这次的作答不会保存。确定退出吗？';
+    const warning = ['result', 'placed'].includes(S.view) ? '这次的成绩还没有保存，退出后会丢掉。确定退出吗？' : '还没做完，退出后这次的作答不会保存。确定退出吗？';
     if (hasUnsaved(S) && !window.confirm(warning)) return;
     const { ctx, ref, view, result } = teardown();
     // 带上这次的结果：断网时地图要靠它把下一关设为可学（queued 为 true，next 是下一关）
@@ -860,7 +1013,7 @@
 
   const ACTIONS = {
     exit,
-    retry: () => loadLesson(S),
+    retry: () => (S.mode === 'placement' ? loadPlacement(S) : loadLesson(S)),
     words() {
       if ((S.data.words || []).length || (S.data.phrases || []).length) {
         S.view = 'words';
@@ -892,7 +1045,25 @@
       el.setAttribute('aria-pressed', String(S.autoread));
       el.textContent = `答后朗读：${S.autoread ? '开' : '关'}`;
     },
-    option: (d) => answer(S.cur.options[d.i]),
+    beginPlacement,
+    unknown: () => placementAnswer(''),
+    finishPlacement: submitPlacement,
+    resubmitPlacement: submitPlacement,
+    goPlaced() {
+      const { result, ctx } = S;
+      teardown();
+      ctx.go({ type: 'lesson', ref: result.current.ref, title: result.current.title });
+    },
+    option(d) {
+      if (!S.place) {
+        answer(S.cur.options[d.i]);
+        return;
+      }
+      // 定级没有反馈，点错了要能改，所以先选中，再点「下一题」
+      S.cur.selected = S.cur.options[d.i];
+      render();
+      focusPrimary();
+    },
     pick(d, e) {
       S.cur.picked.push(Number(d.i));
       redrawTiles(e.detail === 0);
@@ -906,7 +1077,9 @@
       const cur = S.cur;
       if (!canCheck(cur)) return;
       const typed = cur.q.kind === 'type_en' || (cur.q.kind === 'dictation' && !cur.quiet);
-      answer(typed ? cur.text.trim() : cur.picked.map((i) => cur.tiles[i]).join(' '));
+      const response = typed ? cur.text.trim() : cur.picked.map((i) => cur.tiles[i]).join(' ');
+      if (S.place) placementAnswer(cur.selected !== null ? cur.selected : response);
+      else answer(response);
     },
     override() {
       Object.assign(S.cur.result, { ok: true, override: true });
@@ -994,6 +1167,7 @@
 
   NCE.pathPlayer = {
     openLesson,
+    openPlacement,
     stop,
     isActive: () => !!S && S.root.isConnected,
   };
