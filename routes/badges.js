@@ -4,6 +4,7 @@
 const express = require('express');
 const profile = require('../lib/profile');
 const { readJSON } = require('../lib/store');
+const learningPath = require('../lib/learning-path-progress');
 
 const router = express.Router();
 
@@ -15,7 +16,7 @@ function startOfDay(ts) {
   return d.getTime();
 }
 
-/** 汇总所有练习活动：刷题(progress) + 句型转换(transforms) + 单词/听写/对话等(activity) */
+/** 汇总所有练习活动：刷题(progress) + 句型转换(transforms) + 单词/听写/对话等(activity) + 闯关(path) */
 function collectAllAttempts(quizAttempts) {
   const out = [];
   for (const a of quizAttempts) {
@@ -29,6 +30,7 @@ function collectAllAttempts(quizAttempts) {
   for (const a of Array.isArray(act.log) ? act.log : []) {
     if (a && typeof a.ts === 'number') out.push({ ts: a.ts, correct: !!a.correct });
   }
+  for (const a of learningPath.collectAttempts()) out.push({ ts: a.ts, correct: a.correct });
   return out;
 }
 

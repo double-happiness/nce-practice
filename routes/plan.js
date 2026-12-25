@@ -4,6 +4,7 @@ const express = require('express');
 const progress = require('../lib/progress');
 const profile = require('../lib/profile');
 const activity = require('../lib/activity');
+const learningPath = require('../lib/learning-path-progress');
 const { readJSON, writeJSONAtomic } = require('../lib/store');
 
 const router = express.Router();
@@ -27,6 +28,7 @@ const SOURCE_LABEL = {
   'ielts-knowledge': '雅思基础',
   'ielts-mock': '雅思模考',
   'ielts-vocab': '雅思词汇诊断',
+  path: '闯关',
 };
 
 // 听·说·读·写·记 五技能每日闭环。每个技能绑定已被记录的活动来源，做了即自动完成；tab 用于前端「去做 →」深链。
@@ -125,7 +127,7 @@ function loadTransformAttempts() {
   return obj && Array.isArray(obj.attempts) ? obj.attempts : [];
 }
 
-/** 汇总计入今日目标的所有活动（刷题/转换/背单词/词汇测/听写/对话） */
+/** 汇总计入今日目标的所有活动（刷题/转换/背单词/词汇测/听写/对话/闯关） */
 function collectAllAttempts() {
   const p = progress.load();
   const out = (Array.isArray(p.attempts) ? p.attempts : []).map((a) => ({
@@ -141,6 +143,8 @@ function collectAllAttempts() {
     if (!a || typeof a.ts !== 'number') continue;
     out.push({ ts: a.ts, correct: !!a.correct, source: a.source || 'other' });
   }
+  // 闯关直接读 path.json：每关十几题，写进 activity.json 会很快挤掉旧记录
+  for (const a of learningPath.collectAttempts()) out.push(a);
   return out;
 }
 
@@ -184,6 +188,10 @@ router.get('/plan/overview', (req, res) => {
     });
   }
 
+  const metricNote = attempts.some((a) => a.source === 'path')
+    ? '今日目标统计刷题、句型转换、背单词、词汇量测试、听写、情景对话、闯关、雅思写作与口语等所有练习次数'
+    : '今日目标统计刷题、句型转换、背单词、词汇量测试、听写、情景对话、雅思写作与口语等所有练习次数';
+
   const skills = buildSkills(today.by, level);
   const skillsMet = skills.filter((s) => s.met).length;
 
@@ -202,7 +210,7 @@ router.get('/plan/overview', (req, res) => {
     skillsTotal: skills.length,
     calendar,
     totalDays: byDate.size,
-    metricNote: '今日目标统计刷题、句型转换、背单词、词汇量测试、听写、情景对话、雅思写作与口语等所有练习次数',
+    metricNote,
   });
 });
 
