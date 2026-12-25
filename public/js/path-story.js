@@ -156,56 +156,25 @@
     speechSynthesis.speak(u);
   }
 
-  // 录音时长，读不到时用估计值
-  function recordingMs(audio, fallbackMs) {
-    return new Promise((resolve) => {
-      const probe = new Audio();
-      probe.preload = 'metadata';
-      probe.onloadedmetadata = () => resolve(Number.isFinite(probe.duration) ? probe.duration * 1000 : fallbackMs);
-      probe.onerror = () => resolve(fallbackMs);
-      probe.src = audio[0].url;
-    });
-  }
-
-  // 走 NCE.speakPlain。设计没有约定它怎么通知播完，所以这样判断：
-  // 返回 Promise 就先等它结束，再等语音合成空闲，并且至少过了录音的时长；返回（或 resolve）false、reject 算失败。
+  // 走 NCE.speakPlain：结果为 'ended' 读完、'stopped' 被停止或换成了别的、'failed' 录音和 TTS 都没能出声
   function speakPlain(text, opts, cleanup, onDone) {
     const run = beginSpeech(cleanup, onDone);
-    const audio = opts.audio || [];
-    const startedAt = Date.now();
-    const guessMs = estimateMs(text);
-    let minMs = audio.length ? Infinity : 500;
-    let settled = true;
-    const fail = (e) => {
-      console.warn('[path-story] speakPlain 没能出声', e || '');
-      run.finish('error');
-    };
-    if (audio.length) recordingMs(audio, guessMs).then((ms) => { minMs = ms + 300; });
-    const ret = NCE.speakPlain(text, opts);
-    if (ret === false) {
-      fail();
-      return;
-    }
-    if (ret && typeof ret.then === 'function') {
-      settled = false;
-      ret.then((ok) => {
-        settled = true;
-        if (ok === false) fail();
-      }, fail);
-    }
-    const maxMs = Math.max(guessMs * 3, 5000) + 10000;
-    const tick = () => {
-      if (!run.alive()) return;
-      const elapsed = Date.now() - startedAt;
-      const synth = window.speechSynthesis;
-      const talking = !!synth && (synth.speaking || synth.pending);
-      if (elapsed > maxMs || (settled && !talking && elapsed >= minMs)) {
-        run.finish('end');
-        return;
+    const reasons = { ended: 'end', stopped: 'interrupted', failed: 'error' };
+    NCE.speakPlain(text, opts).then(
+      (result) => {
+        if (result === 'failed') console.warn('[path-story] speakPlain 没能出声');
+        run.finish(reasons[result] || 'end');
+      },
+      (e) => {
+        console.warn('[path-story] speakPlain 出错', e);
+        run.finish('error');
       }
-      speech.timer = setTimeout(tick, 150);
-    };
-    speech.timer = setTimeout(tick, 150);
+    );
+    // 个别浏览器不触发朗读结束事件，留足时间后按读完处理，免得自动播放卡住
+    speech.timer = setTimeout(() => {
+      console.warn('[path-story] 没有等到朗读结束，按读完处理');
+      run.finish('end');
+    }, estimateMs(text) * 3 + 15000);
   }
 
   // 等声音列表加载；录音不需要它
