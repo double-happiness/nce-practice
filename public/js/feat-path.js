@@ -9,6 +9,9 @@
   // ---------- 注入样式（类名前缀 path-map-）----------
   const style = document.createElement('style');
   style.textContent = `
+    /* 撑到一屏高，内容还没加载出来时也能滚到位 */
+    .path-map-stage { min-height: 100vh; }
+    .path-map-panel { scroll-margin-top: calc(var(--topbar-h, 64px) + 12px); }
     .path-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .path-map-head h2 { margin-bottom: 6px; }
     .path-map-stats { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
@@ -518,6 +521,12 @@
     stageEl.hidden = true;
   }
 
+  // 手机上标签栏占掉大半屏，打开的内容和「开始」按钮都在屏幕外：标签栏太高时滚到内容处
+  function showStage() {
+    const panel = stageEl.parentElement;
+    if (panel.getBoundingClientRect().top > window.innerHeight * 0.4) panel.scrollIntoView({ block: 'start' });
+  }
+
   // ref 为空表示定级。module 是渲染它的模块，open(el, ctx) 负责调用
   function openChild(module, ref, open) {
     if (!module) {
@@ -531,6 +540,7 @@
     stageEl.hidden = false;
     mapEl.hidden = true;
     window.scrollTo(0, 0);
+    showStage();
     child = module;
     childEl = el;
     const queuedBefore = NCE.outbox ? NCE.outbox.pending() : 0;
@@ -630,6 +640,8 @@
     mapEl.className = 'path-map';
     mapEl.addEventListener('click', onMapClick);
     stageEl = document.createElement('div');
+    stageEl.className = 'path-map-stage';
+    panel.classList.add('path-map-panel');
     stageEl.hidden = true;
     panel.replaceChildren(mapEl, stageEl);
     // 切走标签时让子页面停止朗读，内容留着，回来接着做。
