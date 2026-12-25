@@ -1325,10 +1325,10 @@ test('boot：document start 同步建好 __NCE_APP__、固定 onLine、提供 nc
   await waitFor(() => app.version.app === '1.0 (7)', 1000, 'env.info');
   // 全部路由挂上，按文件名排序
   const routes = rt.localApi().routes();
-  assert.strictEqual(routes.length, 122, `路由数 ${routes.length}`);
+  assert.strictEqual(routes.length, 132, `路由数 ${routes.length}`);
   const files = rt.localApi().status().mounted;
   assert.deepStrictEqual(files, files.slice().sort());
-  assert.strictEqual(files.length, 30);
+  assert.strictEqual(files.length, 31);
   assertNativeMatchesVfs(rt);
 });
 
@@ -1869,7 +1869,7 @@ test('boot：按 userscripts.json 的顺序以浏览器方式加载 ios/runtime/
 // ======================================================================
 // 5. 与真实 Express 对拍
 // ======================================================================
-const parity = { results: [], skipped: [], cookieMismatches: [], express: null, app: null, routes: null };
+const parity = { results: [], skipped: [], cookieMismatches: [], pathFailures: [], express: null, app: null, routes: null };
 
 function copyRecursive(from, to, skip) {
   const stat = fs.statSync(from);
@@ -1996,6 +1996,164 @@ const first = (list, what) => {
   if (!Array.isArray(list) || !list.length) throw new Error(`没有可用的${what}`);
   return list[0];
 };
+
+// ---------- 闯关语料（docs/design/learning-path-20261225.md §15.2「对拍语料」） ----------
+// 顺序固定：两边学习记录相同，选出的旧句复习题也相同；须排在其他任何闯关记录之前。
+// 题目 id、答案一律从响应里取，只写死单元 id 和题数，换句子不用改这里。
+// 每条另外核对状态码和行为（两边一起错时对拍本身看不出来），不符的记进 parity.pathFailures。
+function addPathCorpus(add) {
+  const step = (method, name, url, status, check, json) => {
+    const label = `闯关 ${name}`;
+    const capture = (j, c, res) => {
+      try {
+        assert.strictEqual(res.status, status, JSON.stringify(j));
+        if (check) check(j, c);
+      } catch (e) {
+        parity.pathFailures.push(`${label}：${e.message}`);
+      }
+    };
+    add(method, label, url, json === undefined ? { capture } : { json, capture });
+  };
+  const get = (name, url, check) => step('GET', name, url, 200, check);
+  const post = (name, url, json, check) => step('POST', name, url, 200, check, json);
+  const getFail = (name, url, status) => step('GET', name, url, status);
+  const postFail = (name, url, status, json) => step('POST', name, url, status, null, json);
+
+  const isSentence = (q) => /\.l\d\.s\d+:/.test(q.id);
+  const sentenceId = (id) => id.split(':')[0];
+  const reviewsOf = (lesson) => lesson.questions.filter((q) => q.review);
+  const rightResponse = (q) => {
+    if (q.kind === 'match') return { wrong: [] };
+    return q.answers ? q.answers[0] : q.answer;
+  };
+  const wrongResponse = (q) => (q.kind === 'match' ? { wrong: [q.pairs[0].key] } : 'zzz');
+  // wrongIds 里的题故意答错，其余按响应里带的答案作答
+  const answersFor = (questions, wrongIds = []) =>
+    questions.map((q) => ({ id: q.id, response: wrongIds.includes(q.id) ? wrongResponse(q) : rightResponse(q) }));
+  const run = (c, ref, clientId, answers) => ({ ref, durationSec: 120, answers, clientId, clientTs: c.now });
+
+  get('1 无记录取第一关', '/api/path/lesson/greetings-intro.l1', (j, c) => {
+    c.pathFirst = j;
+    assert.strictEqual(j.questions.length, 14);
+    assert.strictEqual(reviewsOf(j).length, 0, '没有记录时不出复习题');
+  });
+  post('2 提交第一关，错两道句子题', '/api/path/submit', (c) => {
+    c.pathMissed = c.pathFirst.questions.filter(isSentence).slice(0, 2).map((q) => q.id);
+    return run(c, 'greetings-intro.l1', 'path-run-0001', answersFor(c.pathFirst.questions, c.pathMissed));
+  }, (j, c) => {
+    assert.deepStrictEqual([j.duplicate, j.correct, j.total], [false, 12, 14]);
+    assert.deepStrictEqual(j.wrong.slice().sort(), c.pathMissed.slice().sort());
+    assert.strictEqual(j.next.ref, 'greetings-intro.l2');
+  });
+  get('3 下一单元带两道旧句', '/api/path/lesson/family-people.l1', (j, c) => {
+    c.pathSecond = j;
+    assert.strictEqual(j.questions.length, 16);
+    assert.deepStrictEqual(reviewsOf(j).map((q) => sentenceId(q.id)).sort(), c.pathMissed.map(sentenceId).sort(), '复习题应是刚答错的两句');
+  });
+  const secondRun = (c) => {
+    const [fixed, stillWrong] = reviewsOf(c.pathSecond).map((q) => q.id);
+    c.pathFixed = sentenceId(fixed);
+    c.pathStillWrong = sentenceId(stillWrong);
+    return run(c, 'family-people.l1', 'path-run-0002', answersFor(c.pathSecond.questions, [stillWrong]));
+  };
+  post('4 提交，复习题一对一错', '/api/path/submit', (c) => (c.pathSecondBody = secondRun(c)), (j, c) => {
+    c.pathSecondResult = j;
+    assert.deepStrictEqual([j.duplicate, j.correct, j.total], [false, 15, 16]);
+    assert.deepStrictEqual(j.review, { correct: 1, total: 2 });
+  });
+  post('5 同一 clientId 重交', '/api/path/submit', (c) => c.pathSecondBody, (j, c) => {
+    assert.deepStrictEqual(j, { ...c.pathSecondResult, duplicate: true });
+  });
+  get('6 答对的旧句不再优先', '/api/path/lesson/family-people.l2', (j, c) => {
+    c.pathThird = j;
+    const picked = reviewsOf(j).map((q) => sentenceId(q.id));
+    assert.ok(picked.includes(c.pathStillWrong), '仍错的句子应再出现');
+    assert.ok(!picked.includes(c.pathFixed), '刚答对的句子不应优先出现');
+  });
+  // 全部答错：错词写进 words.json、srs.json，落盘内容由后面的文件对拍比较
+  post('整关答错，错词进复习', '/api/path/submit', (c) => run(c, 'family-people.l2', 'path-run-0003', answersFor(c.pathThird.questions, c.pathThird.questions.map((q) => q.id))), (j) => {
+    assert.strictEqual(j.correct, 0);
+    assert.ok(j.reviewWords.length > 0, '应有单词进入复习');
+    assert.strictEqual(j.next.ref, 'family-people.st1');
+  });
+
+  // ---- 地图、单元 ----
+  get('地图', '/api/path/overview', (j, c) => {
+    c.pathSectionId = j.sections[0].id;
+    assert.deepStrictEqual([j.totals.doneLessons, j.placement.taken], [3, false]);
+  });
+  get('阶段', (c) => `/api/path/section/${c.pathSectionId}`, (j) => assert.ok(j.units.some((u) => u.id === 'greetings-intro')));
+  getFail('阶段不存在', '/api/path/section/no-such-section', 404);
+  get('单元', '/api/path/unit/greetings-intro', (j) => assert.strictEqual(j.nodes[0].status, 'done'));
+  getFail('单元不存在', '/api/path/unit/no-such-unit', 404);
+  getFail('关卡不存在', '/api/path/lesson/greetings-intro.l9', 404);
+
+  // ---- 挑战、故事、语法 ----
+  get('挑战关', '/api/path/lesson/greetings-intro.ch', (j, c) => {
+    c.pathChallenge = j;
+    assert.strictEqual(j.kind, 'challenge');
+    assert.ok(j.questions.some((q) => q.kind === 'type_en'), '挑战关应有整句输入题');
+  });
+  post('提交挑战，「我的意思也对」', '/api/path/submit', (c) => {
+    const typed = c.pathChallenge.questions.find((q) => q.kind === 'type_en').id;
+    const answers = answersFor(c.pathChallenge.questions, [typed]).map((a) => (a.id === typed ? { ...a, override: true } : a));
+    return run(c, 'greetings-intro.ch', 'path-run-0004', answers);
+  }, (j) => assert.deepStrictEqual([j.correct === j.total, j.next], [true, null]));
+  get('故事', '/api/path/story/greetings-intro.st1', (j, c) => (c.pathStory = j));
+  getFail('故事不存在', '/api/path/story/greetings-intro.st9', 404);
+  post('提交故事', '/api/path/submit', (c) => run(c, 'greetings-intro.st1', 'path-run-0005', answersFor(c.pathStory.checks)), (j) => {
+    assert.deepStrictEqual([j.correct === j.total, j.stars], [true, 0]);
+  });
+  get('语法', '/api/path/grammar/greetings-intro', (j, c) => (c.pathPoint = j.points[0]));
+  getFail('语法不存在', '/api/path/grammar/no-such-unit', 404);
+  post('提交语法小题', '/api/path/submit', (c) => run(c, c.pathPoint.id, 'path-run-0006', answersFor(c.pathPoint.quiz)), (j) => {
+    assert.deepStrictEqual([j.correct === j.total, j.next], [true, null]);
+  });
+  postFail('提交缺 ref', '/api/path/submit', 400, { answers: [] });
+  postFail('answers 非数组', '/api/path/submit', 400, { ref: 'greetings-intro.l1', answers: 'x' });
+  postFail('没有可识别的作答', '/api/path/submit', 400, { ref: 'greetings-intro.l1', answers: [{ id: 'nope:order', response: 'x' }] });
+  postFail('提交的关卡不存在', '/api/path/submit', 404, { ref: 'no-such-unit.l1', answers: [] });
+
+  // ---- 来源 ----
+  get('来源总览', '/api/path/sources', (j) => assert.ok(Array.isArray(j.sources)));
+  get('单元署名', '/api/path/sources?unit=greetings-intro', (j) => assert.strictEqual(j.unit, 'greetings-intro'));
+  getFail('署名单元不存在', '/api/path/sources?unit=no-such-unit', 404);
+  getFail('署名 unit 重复', '/api/path/sources?unit=greetings-intro&unit=family-people', 404);
+
+  // ---- 定级：起点那轮全对，最后一个定级点全错 ----
+  get('定级题', '/api/path/placement', (j, c) => {
+    c.pathPlacement = j;
+    assert.ok(j.sections.length >= 2);
+    assert.ok(j.sections.every((s) => s.questions.length === 4), '每个定级点 4 题');
+  });
+  const placementBody = (c) => {
+    const { sections, startIndex } = c.pathPlacement;
+    const last = sections[sections.length - 1];
+    return {
+      durationSec: 200,
+      rounds: [
+        { sectionId: sections[startIndex].id, answers: answersFor(sections[startIndex].questions) },
+        { sectionId: last.id, answers: answersFor(last.questions, last.questions.map((q) => q.id)) },
+      ],
+      clientId: 'path-place-0001',
+      clientTs: c.now,
+    };
+  };
+  post('提交定级', '/api/path/placement/submit', (c) => (c.pathPlacementBody = placementBody(c)), (j, c) => {
+    c.pathPlaced = j;
+    assert.deepStrictEqual(j.rounds.map((r) => r.passed), [true, false]);
+    assert.deepStrictEqual([j.duplicate, j.correct, j.total], [false, 4, 8]);
+    assert.ok(j.section && j.skippedUnits > 0, '应定到靠后的阶段并跳过前面的单元');
+  });
+  post('定级重交', '/api/path/placement/submit', (c) => c.pathPlacementBody, (j, c) => {
+    assert.deepStrictEqual(j, { ...c.pathPlaced, duplicate: true, rounds: [] });
+  });
+  postFail('定级 rounds 为空', '/api/path/placement/submit', 400, { rounds: [] });
+  postFail('定级阶段不存在', '/api/path/placement/submit', 400, { rounds: [{ sectionId: 'no-such-section', answers: [] }] });
+  get('定级后的地图', '/api/path/overview', (j, c) => {
+    assert.deepStrictEqual([j.placement.taken, j.placement.sectionId], [true, c.pathPlaced.section.id]);
+  });
+}
 
 function buildCorpus() {
   const S = [];
@@ -2281,6 +2439,9 @@ function buildCorpus() {
   get('ielts/weakness', '/api/ielts/weakness?days=30');
   get('ielts/weakness days 非法 400', '/api/ielts/weakness?days=abc');
 
+  // ---- 闯关（放在写后读和备份之前：让每日目标、徽章、备份导出带上闯关记录） ----
+  addPathCorpus(add);
+
   // ---- 写后读：统计类在大量写入之后再看一遍 ----
   for (const p of ['/api/progress', '/api/wrong', '/api/stats/overview', '/api/stats/training', '/api/plan/overview', '/api/badges', '/api/srs/due?limit=10', '/api/srs/stats', '/api/words/stats', '/api/vocab-test/overview', '/api/backup/info']) {
     get(`写后读 ${p}`, p);
@@ -2526,6 +2687,7 @@ test('对拍：同一份请求语料在 App 运行时与真实 Express 上逐条
   console.log(`    对拍 ${parity.results.length} 条：归一化后一致 ${parity.results.length - bad.length}，逐字节一致 ${strict}`);
   assert.ok(!bad.length, '不一致项：\n' + bad.map((r) => `  ${r.method} ${r.url}（${r.name}）\n    ${r.diffs.join('\n    ')}`).join('\n'));
   assert.deepStrictEqual(parity.skipped, [], '语料里有请求因前置数据缺失没跑');
+  assert.deepStrictEqual(parity.pathFailures, [], '闯关语料的状态码或行为不符');
   assert.deepStrictEqual(parity.cookieMismatches, [], 'nce_pid 不一致');
   assert.strictEqual(strict, parity.results.length, '固定了时钟、随机数和 UUID 之后，应当逐字节一致：\n' + parity.results.filter((r) => !r.strict).map((r) => `  ${r.method} ${r.url}`).join('\n'));
   assert.strictEqual(rt.app.state, 'ready');
@@ -2534,7 +2696,7 @@ test('对拍：同一份请求语料在 App 运行时与真实 Express 上逐条
 // 只能走到错误路径的端点：写作 AI 批改在 App 里关闭（MVP，D4），两边都按「未开启」返回错误
 const EXPECTED_NO_2XX = ['POST /api/ielts/writing/:id/ai-review'];
 
-test('对拍：覆盖全部 122 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
+test('对拍：覆盖全部 132 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
   assert.ok(parity.routes, '依赖上一项对拍');
   const missing = parity.routes.filter((r) => !r.hits).map((r) => `${r.method} ${r.path}`);
   const noOk = parity.routes.filter((r) => r.hits && !r.ok && !EXPECTED_NO_2XX.includes(`${r.method} ${r.path}`)).map((r) => `${r.method} ${r.path}`);
