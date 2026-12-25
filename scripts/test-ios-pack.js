@@ -682,6 +682,9 @@ function getTempRepo() {
   fs.mkdirSync(path.join(repo, 'public', 'audio', 'nce'), { recursive: true });
   fs.mkdirSync(path.join(repo, 'public', 'audio', 'pronunc'), { recursive: true });
   for (const name of ['b1-l001.mp3', 'b1-l003.mp3']) fs.writeFileSync(path.join(repo, 'public', 'audio', 'nce', name), Buffer.concat([Buffer.from('ID3'), Buffer.alloc(200, 1)]));
+  // 闯关内容会校验引用的录音是否存在，要带上真实文件
+  const pathAudio = path.join(ROOT, 'public', 'audio', 'path');
+  if (fs.existsSync(pathAudio)) fs.cpSync(pathAudio, path.join(repo, 'public', 'audio', 'path'), { recursive: true });
   fs.writeFileSync(path.join(repo, 'public', 'audio', 'pronunc', 'apple.mp3'), Buffer.concat([Buffer.from('ID3'), Buffer.alloc(50, 2)]));
   fs.writeFileSync(path.join(repo, 'public', 'index.html'), '<!doctype html>\n');
   tempRepo = repo;
