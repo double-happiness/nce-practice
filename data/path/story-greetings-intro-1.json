@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "greetings-intro.st1",
+  "unit": "greetings-intro",
+  "title": "Two Sam Hills",
+  "titleCn": "两个萨姆·希尔",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "anna",
+      "name": "Anna"
+    },
+    {
+      "id": "sam",
+      "name": "Sam Hill"
+    },
+    {
+      "id": "young",
+      "name": "Young Man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Anna is at the station. She is nervous.",
+      "cn": "安娜在车站，她有点紧张。"
+    },
+    {
+      "speaker": "anna",
+      "en": "Excuse me. Are you Sam Hill?",
+      "cn": "打扰一下，您是萨姆·希尔吗？"
+    },
+    {
+      "speaker": "sam",
+      "en": "Yes, I am. Hello!",
+      "cn": "对，我就是。你好！"
+    },
+    {
+      "speaker": "anna",
+      "en": "I'm Anna, from City Bank. Welcome!",
+      "cn": "我是城市银行的安娜，欢迎您！"
+    },
+    {
+      "speaker": "sam",
+      "en": "Thanks, Anna. You are very kind.",
+      "cn": "谢谢你，安娜，你人真好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sam is old, and he is very happy.",
+      "cn": "萨姆年纪大了，他非常开心。"
+    },
+    {
+      "speaker": "anna",
+      "en": "Are you ready? The meeting is at ten.",
+      "cn": "您准备好了吗？会议十点开始。"
+    },
+    {
+      "speaker": "sam",
+      "en": "The meeting? I'm not here for work!",
+      "cn": "会议？我不是来工作的呀！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man at the door is young, and he is worried.",
+      "cn": "门口的那个男人很年轻，一脸着急。"
+    },
+    {
+      "speaker": "young",
+      "en": "Hello. Are you Anna? I am Sam Hill.",
+      "cn": "你好，你是安娜吗？我是萨姆·希尔。"
+    },
+    {
+      "speaker": "anna",
+      "en": "Oh no! You are Sam Hill, and he is Sam Hill too!",
+      "cn": "天哪！您是萨姆·希尔，他也是萨姆·希尔！"
+    },
+    {
+      "speaker": "young",
+      "en": "Nice to meet you, Sam.",
+      "cn": "很高兴认识您，萨姆。"
+    },
+    {
+      "speaker": "sam",
+      "en": "Nice to meet you too, Sam! I'm hungry. Are you?",
+      "cn": "我也很高兴认识你，萨姆！我饿了，你们呢？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "greetings-intro.st1.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "安娜在哪里？",
+      "options": [
+        "At the bank",
+        "At the station",
+        "At home"
+      ],
+      "answer": "At the station",
+      "explain": "第 1 行说 Anna is at the station。"
+    },
+    {
+      "id": "greetings-intro.st1.c2",
+      "afterLine": 2,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Sam",
+        "you",
+        "Are",
+        "Hill?"
+      ],
+      "answers": [
+        "Are you Sam Hill?"
+      ],
+      "hideLine": 2,
+      "explain": "疑问句把 be 动词 are 放到主语 you 前面。"
+    },
+    {
+      "id": "greetings-intro.st1.c3",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对不起，安娜，你迟到了。",
+        "谢谢你，安娜，你很漂亮。",
+        "谢谢你，安娜，你人真好。"
+      ],
+      "answer": "谢谢你，安娜，你人真好。",
+      "hideLine": 5,
+      "explain": "kind 是“好心的、友善的”。"
+    },
+    {
+      "id": "greetings-intro.st1.c4",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "关于老萨姆，哪一句是对的？",
+      "options": [
+        "He is not here for work.",
+        "He is from City Bank.",
+        "He is ready for the meeting."
+      ],
+      "answer": "He is not here for work.",
+      "explain": "他说 I'm not here for work，可见他不是来开会的。"
+    },
+    {
+      "id": "greetings-intro.st1.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "安娜为什么吃惊？",
+      "options": [
+        "The young man is angry.",
+        "The old man is sad.",
+        "They are both Sam Hill."
+      ],
+      "answer": "They are both Sam Hill.",
+      "explain": "年轻人和老人都叫 Sam Hill，安娜接错了人。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "station",
+      "cn": "车站"
+    },
+    {
+      "word": "nervous",
+      "cn": "紧张的"
+    },
+    {
+      "word": "kind",
+      "cn": "友善的"
+    },
+    {
+      "word": "meeting",
+      "cn": "会议"
+    },
+    {
+      "word": "worried",
+      "cn": "着急的，担心的"
+    }
+  ]
+}

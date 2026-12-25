@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "everyday-objects.st2",
+  "unit": "everyday-objects",
+  "title": "Is This Art?",
+  "titleCn": "这是艺术吗？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "vera",
+      "name": "Vera"
+    },
+    {
+      "id": "carl",
+      "name": "Carl"
+    },
+    {
+      "id": "guard",
+      "name": "Guard"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Vera and Carl are in a museum. It is a quiet day.",
+      "cn": "薇拉和卡尔在一家博物馆里。今天很安静。"
+    },
+    {
+      "speaker": "carl",
+      "en": "These pictures are boring. What is that?",
+      "cn": "这些画真无聊。那是什么？"
+    },
+    {
+      "speaker": "vera",
+      "en": "It's an old chair, and that is a paper bag.",
+      "cn": "是一把旧椅子，那个是纸袋。"
+    },
+    {
+      "speaker": "carl",
+      "en": "A chair and a bag? Is this art?",
+      "cn": "一把椅子和一个袋子？这是艺术吗？"
+    },
+    {
+      "speaker": "vera",
+      "en": "Of course! The chair is life. The bag is hope.",
+      "cn": "当然！椅子是生活，袋子是希望。"
+    },
+    {
+      "speaker": "carl",
+      "en": "And what is the apple?",
+      "cn": "那苹果是什么？"
+    },
+    {
+      "speaker": "vera",
+      "en": "The apple is love, Carl. It is so beautiful!",
+      "cn": "苹果是爱，卡尔。太美了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now ten visitors are here, and ten phones are ready.",
+      "cn": "这会儿来了十位参观者，十部手机都准备好了。"
+    },
+    {
+      "speaker": "guard",
+      "en": "Excuse me, everyone. That is my chair.",
+      "cn": "各位，打扰一下。那是我的椅子。"
+    },
+    {
+      "speaker": "vera",
+      "en": "Are you the artist? You are a genius!",
+      "cn": "您就是那位艺术家？您真是天才！"
+    },
+    {
+      "speaker": "guard",
+      "en": "No, I'm a guard. And that is my lunch!",
+      "cn": "不是，我是保安。那个是我的午饭！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The visitors are very quiet now.",
+      "cn": "参观者们一下子安静了。"
+    },
+    {
+      "speaker": "carl",
+      "en": "So hope is a sandwich, and love is an apple!",
+      "cn": "原来希望是三明治，爱是苹果！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "everyday-objects.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "卡尔觉得那些画怎么样？",
+      "options": [
+        "They are boring.",
+        "They are old.",
+        "They are beautiful."
+      ],
+      "answer": "They are boring.",
+      "explain": "他说 These pictures are boring。"
+    },
+    {
+      "id": "everyday-objects.st2.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "薇拉认为椅子代表什么？",
+      "options": [
+        "Lunch",
+        "Hope",
+        "Life"
+      ],
+      "answer": "Life",
+      "explain": "她说 The chair is life；代表希望的是袋子。"
+    },
+    {
+      "id": "everyday-objects.st2.c3",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "苹果是爱，卡尔。太美了！",
+        "苹果是红色的，卡尔。太大了！",
+        "苹果是希望，卡尔。太贵了！"
+      ],
+      "answer": "苹果是爱，卡尔。太美了！",
+      "hideLine": 7,
+      "explain": "love 是“爱”，beautiful 是“美丽的”。"
+    },
+    {
+      "id": "everyday-objects.st2.c4",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "my",
+        "is",
+        "chair.",
+        "That"
+      ],
+      "answers": [
+        "That is my chair."
+      ],
+      "hideLine": 9,
+      "explain": "that 指较远处的一件东西，后面用 is。"
+    },
+    {
+      "id": "everyday-objects.st2.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "椅子上的“艺术品”其实是什么？",
+      "options": [
+        "An artist's work",
+        "The guard's lunch",
+        "Carl's bag"
+      ],
+      "answer": "The guard's lunch",
+      "explain": "保安说 that is my lunch，袋子和苹果是他的午饭。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "museum",
+      "cn": "博物馆"
+    },
+    {
+      "word": "boring",
+      "cn": "无聊的"
+    },
+    {
+      "word": "hope",
+      "cn": "希望"
+    },
+    {
+      "word": "visitor",
+      "cn": "参观者"
+    },
+    {
+      "word": "genius",
+      "cn": "天才"
+    },
+    {
+      "word": "guard",
+      "cn": "保安"
+    }
+  ]
+}

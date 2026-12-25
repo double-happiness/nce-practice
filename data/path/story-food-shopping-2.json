@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "food-shopping.st2",
+  "unit": "food-shopping",
+  "title": "The Midnight Shop",
+  "titleCn": "午夜小店",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "greg",
+      "name": "Greg"
+    },
+    {
+      "id": "tina",
+      "name": "Tina"
+    },
+    {
+      "id": "pip",
+      "name": "Pip"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "This month, Greg and Tina don't eat any sugar.",
+      "cn": "这个月，格雷格和蒂娜一点糖都不吃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At midnight, Greg goes to the kitchen. He is very hungry.",
+      "cn": "半夜十二点，格雷格走进厨房。他饿极了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His wife, Tina, is at the table with an empty plate.",
+      "cn": "他的妻子蒂娜坐在桌边，面前放着一个空盘子。"
+    },
+    {
+      "speaker": "greg",
+      "en": "Tina! Why are you here?",
+      "cn": "蒂娜！你怎么在这儿？"
+    },
+    {
+      "speaker": "tina",
+      "en": "I... I need some water.",
+      "cn": "我……我要喝点水。"
+    },
+    {
+      "speaker": "greg",
+      "en": "Water? On a plate?",
+      "cn": "水？用盘子喝？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then they hear their son, Pip. He is under the table!",
+      "cn": "这时他们听到了儿子皮普的声音。他在桌子底下！"
+    },
+    {
+      "speaker": "pip",
+      "en": "Good evening, Dad! How many biscuits do you want?",
+      "cn": "晚上好，爸爸！你要几块饼干？"
+    },
+    {
+      "speaker": "greg",
+      "en": "You have biscuits? How much are they?",
+      "cn": "你有饼干？多少钱？"
+    },
+    {
+      "speaker": "pip",
+      "en": "They are one dollar each. The milk is free.",
+      "cn": "一美元一块，牛奶免费。"
+    },
+    {
+      "speaker": "tina",
+      "en": "The biscuits are great, Greg. I come here every night!",
+      "cn": "饼干很好吃，格雷格。我每天晚上都来！"
+    },
+    {
+      "speaker": "greg",
+      "en": "Every night? How much money do you have, Pip?",
+      "cn": "每天晚上？皮普，你有多少钱了？"
+    },
+    {
+      "speaker": "pip",
+      "en": "I have sixty dollars. Thank you, Mum!",
+      "cn": "我有六十美元了。谢谢妈妈！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "food-shopping.st2.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "这个月格雷格和蒂娜不吃什么？",
+      "options": [
+        "Meat",
+        "Sugar",
+        "Bread"
+      ],
+      "answer": "Sugar",
+      "explain": "第 1 行说 don't eat any sugar。"
+    },
+    {
+      "id": "food-shopping.st2.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "格雷格为什么不相信蒂娜的话？",
+      "options": [
+        "She has some milk.",
+        "She has a cup.",
+        "She has a plate."
+      ],
+      "answer": "She has a plate.",
+      "explain": "蒂娜说想喝水，面前却放着一个盘子。"
+    },
+    {
+      "id": "food-shopping.st2.c3",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "biscuits",
+        "you",
+        "How",
+        "many",
+        "do",
+        "want?"
+      ],
+      "answers": [
+        "How many biscuits do you want?"
+      ],
+      "hideLine": 8,
+      "explain": "biscuits 可数，用 How many，后面接 do you want。"
+    },
+    {
+      "id": "food-shopping.st2.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "一美元一块，牛奶免费。",
+        "一美元一块，牛奶卖完了。",
+        "两美元一块，牛奶也要钱。"
+      ],
+      "answer": "一美元一块，牛奶免费。",
+      "hideLine": 10,
+      "explain": "free 在这里是“免费的”。"
+    },
+    {
+      "id": "food-shopping.st2.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "到这里我们知道了蒂娜的什么秘密？",
+      "options": [
+        "She doesn't like biscuits.",
+        "She makes the biscuits.",
+        "She eats biscuits every night."
+      ],
+      "answer": "She eats biscuits every night.",
+      "explain": "她说 I come here every night，可见她每晚都来吃饼干。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "midnight",
+      "cn": "午夜"
+    },
+    {
+      "word": "sugar",
+      "cn": "糖"
+    },
+    {
+      "word": "empty",
+      "cn": "空的"
+    },
+    {
+      "word": "plate",
+      "cn": "盘子"
+    },
+    {
+      "word": "free",
+      "cn": "免费的"
+    }
+  ]
+}

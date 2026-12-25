@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "compare-advice",
+  "points": [
+    {
+      "id": "compare-advice.g1",
+      "title": "A 比 B 更……：-er than / more … than",
+      "explain": "短词加 -er：tall 变 taller；hot 双写变 hotter，busy 变 busier。长词前面加 more：more expensive。good 变 better，bad 变 worse。中文“比”放在前面，英语的 than 放在形容词后面。-er 和 more 不能同时用。",
+      "pattern": "A + be + 形容词-er / more + 形容词 + than + B",
+      "examples": [
+        {
+          "en": "My room is smaller than your room.",
+          "cn": "我的房间比你的小。"
+        },
+        {
+          "en": "This coat is more expensive than that one.",
+          "cn": "这件外套比那件贵。"
+        },
+        {
+          "en": "Today is hotter than yesterday.",
+          "cn": "今天比昨天热。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She is more taller than me.",
+          "right": "She is taller than me.",
+          "why": "taller 已经是“更高”，不再加 more。"
+        },
+        {
+          "wrong": "The bus is cheap than the taxi.",
+          "right": "The bus is cheaper than the taxi.",
+          "why": "中文“比出租车便宜”不变词，英语有 than 就要用比较级。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compare-advice.g1.q1",
+          "stem": "Tom is ___ than his brother.",
+          "cn": "",
+          "options": [
+            "taller",
+            "tall",
+            "tallest",
+            "more taller"
+          ],
+          "answer": "taller",
+          "explain": "than 前面用比较级，tall 直接加 -er。"
+        },
+        {
+          "id": "compare-advice.g1.q2",
+          "stem": "This book is ___ than that one.",
+          "cn": "",
+          "options": [
+            "interesting",
+            "most interesting",
+            "interestinger",
+            "more interesting"
+          ],
+          "answer": "more interesting",
+          "explain": "interesting 是长词，前面加 more。"
+        },
+        {
+          "id": "compare-advice.g1.q3",
+          "stem": "Your idea is ___ than my idea.",
+          "cn": "",
+          "options": [
+            "good",
+            "better",
+            "gooder",
+            "best"
+          ],
+          "answer": "better",
+          "explain": "good 的比较级是 better。"
+        }
+      ],
+      "related": [
+        "形容词比较级"
+      ]
+    },
+    {
+      "id": "compare-advice.g2",
+      "title": "最……：the -est / the most …",
+      "explain": "三个或更多里面排第一，用最高级。短词加 -est，长词前加 most，good 变 best，bad 变 worst。中文只说“最高”，英语前面还要有 the；但已经有 my、his 时就不加 the：my best friend。说范围，地方和集体用 in。",
+      "pattern": "the + 形容词-est / the most + 形容词（+ in 范围）",
+      "examples": [
+        {
+          "en": "This is the cheapest hotel in the city.",
+          "cn": "这是市里最便宜的酒店。"
+        },
+        {
+          "en": "She is the youngest in our class.",
+          "cn": "她是我们班年龄最小的。"
+        },
+        {
+          "en": "It is the most popular dish here.",
+          "cn": "这是这里最受欢迎的菜。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He is tallest boy in my class.",
+          "right": "He is the tallest boy in my class.",
+          "why": "“最高的男孩”只有一个，前面要加 the。"
+        },
+        {
+          "wrong": "It is the most big park here.",
+          "right": "It is the biggest park here.",
+          "why": "big 是短词，用 biggest，不用 most。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compare-advice.g2.q1",
+          "stem": "This is the ___ of the three restaurants.",
+          "cn": "",
+          "options": [
+            "better",
+            "well",
+            "best",
+            "goodest"
+          ],
+          "answer": "best",
+          "explain": "三家里比较，用最高级；good 的最高级是 best。"
+        },
+        {
+          "id": "compare-advice.g2.q2",
+          "stem": "January is the ___ month of the year here.",
+          "cn": "",
+          "options": [
+            "coldest",
+            "colder",
+            "cold",
+            "most coldest"
+          ],
+          "answer": "coldest",
+          "explain": "在一年十二个月里比较，用 coldest；-est 和 most 不能叠用。"
+        },
+        {
+          "id": "compare-advice.g2.q3",
+          "stem": "It is ___ most expensive phone in the shop.",
+          "cn": "",
+          "options": [
+            "than",
+            "more",
+            "is",
+            "the"
+          ],
+          "answer": "the",
+          "explain": "最高级 most expensive 前面要加 the。"
+        }
+      ],
+      "related": [
+        "形容词最高级"
+      ]
+    },
+    {
+      "id": "compare-advice.g3",
+      "title": "给建议用 should，说能不能用 can",
+      "explain": "should 是“应该”，用来给建议，语气比较温和；can 是“能、会、可以”。两个词用法一样：所有人称不变，后面直接接动词原形，不加 to。否定是 shouldn't、can't，提问直接提前，不用 do / does。",
+      "pattern": "主语 + should / can（+ not）+ 动词原形；Should / Can + 主语 + 动词原形 ?",
+      "examples": [
+        {
+          "en": "You should drink more water.",
+          "cn": "你应该多喝水。"
+        },
+        {
+          "en": "You can take a bus from here.",
+          "cn": "你可以从这里坐公交车。"
+        },
+        {
+          "en": "Should I bring an umbrella?",
+          "cn": "我该带伞吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You should to tell your teacher.",
+          "right": "You should tell your teacher.",
+          "why": "should 后面直接接动词，不加 to。"
+        },
+        {
+          "wrong": "She cans swim.",
+          "right": "She can swim.",
+          "why": "can 不跟主语变化，she 后面也不加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compare-advice.g3.q1",
+          "stem": "You look cold. You ___ wear a coat.",
+          "cn": "",
+          "options": [
+            "should to",
+            "should",
+            "shoulds",
+            "are"
+          ],
+          "answer": "should",
+          "explain": "should 不加 -s，也不加 to，直接接 wear。"
+        },
+        {
+          "id": "compare-advice.g3.q2",
+          "stem": "My sister can ___ three languages.",
+          "cn": "",
+          "options": [
+            "speaks",
+            "to speak",
+            "speak",
+            "speaking"
+          ],
+          "answer": "speak",
+          "explain": "can 后面用动词原形。"
+        },
+        {
+          "id": "compare-advice.g3.q3",
+          "stem": "It is very cold. You ___ go out without a coat.",
+          "cn": "",
+          "options": [
+            "shouldn't",
+            "don't should",
+            "not should",
+            "aren't"
+          ],
+          "answer": "shouldn't",
+          "explain": "should 的否定是 shouldn't，不用 don't 帮忙。"
+        }
+      ],
+      "related": [
+        "情态动词",
+        "情态动词can"
+      ]
+    }
+  ]
+}

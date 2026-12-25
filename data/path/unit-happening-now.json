@@ -1,0 +1,2812 @@
+{
+  "format": 1,
+  "id": "happening-now",
+  "title": "正在发生的事",
+  "cefr": "A2",
+  "grammar": [
+    "现在进行时 am/is/are + 动词-ing，表示此刻正在做的事",
+    "否定在 be 后加 not，疑问把 be 提到主语前",
+    "一般现在时说习惯（usually），现在进行时说此刻或今天的临时情况（now、today）",
+    "like 这类表示喜好的动词一般不用进行时"
+  ],
+  "words": [
+    {
+      "word": "sleep",
+      "pos": "v.",
+      "cn": "睡觉",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "cook",
+      "pos": "v.",
+      "cn": "做饭",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "sing",
+      "pos": "v.",
+      "cn": "唱歌",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "dance",
+      "pos": "v.",
+      "cn": "跳舞",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "wear",
+      "pos": "v.",
+      "cn": "穿；戴",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "coat",
+      "pos": "n.",
+      "cn": "外套；大衣",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "rain",
+      "pos": "v.",
+      "cn": "下雨",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "wait",
+      "pos": "v.",
+      "cn": "等待",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "watch",
+      "pos": "v.",
+      "cn": "观看",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "draw",
+      "pos": "v.",
+      "cn": "画",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "listen",
+      "pos": "v.",
+      "cn": "听",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "music",
+      "pos": "n.",
+      "cn": "音乐",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "talk",
+      "pos": "v.",
+      "cn": "说话；交谈",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "swim",
+      "pos": "v.",
+      "cn": "游泳",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "laugh",
+      "pos": "v.",
+      "cn": "笑",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "wash",
+      "pos": "v.",
+      "cn": "洗",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "clean",
+      "pos": "v.",
+      "cn": "清洁；打扫",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "outside",
+      "pos": "adv.",
+      "cn": "在外面",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "noise",
+      "pos": "n.",
+      "cn": "声音；噪音",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "cry",
+      "pos": "v.",
+      "cn": "哭",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "busy",
+      "pos": "adj.",
+      "cn": "忙的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "run",
+      "pos": "v.",
+      "cn": "跑",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "carry",
+      "pos": "v.",
+      "cn": "提；搬",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "still",
+      "pos": "adv.",
+      "cn": "仍然；还",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "right now",
+      "cn": "现在；此刻",
+      "level": 1
+    },
+    {
+      "en": "at the moment",
+      "cn": "此刻；目前",
+      "level": 3
+    },
+    {
+      "en": "listen to music",
+      "cn": "听音乐",
+      "level": 2
+    },
+    {
+      "en": "wait for the bus",
+      "cn": "等公交车",
+      "level": 1
+    },
+    {
+      "en": "look for",
+      "cn": "寻找",
+      "level": 3
+    },
+    {
+      "en": "look at",
+      "cn": "看着",
+      "level": 4
+    },
+    {
+      "en": "talk on the phone",
+      "cn": "打电话",
+      "level": 2
+    },
+    {
+      "en": "do homework",
+      "cn": "做作业",
+      "level": 2
+    },
+    {
+      "en": "take a shower",
+      "cn": "洗澡",
+      "level": 4
+    },
+    {
+      "en": "have lunch",
+      "cn": "吃午饭",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "happening-now.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The baby is sleeping.",
+      "cn": "宝宝正在睡觉。",
+      "altEn": [
+        "The baby is sleeping now.",
+        "The baby is sleeping right now.",
+        "The baby is sleeping at the moment.",
+        "The baby is asleep."
+      ],
+      "avoid": [],
+      "target": [
+        "sleep"
+      ],
+      "reviewWords": [
+        "sleep"
+      ],
+      "tiles": [
+        "the",
+        "baby",
+        "is",
+        "sleeping"
+      ],
+      "extraTiles": [
+        "are",
+        "sleep"
+      ],
+      "cloze": {
+        "stem": "The baby is ___.",
+        "answer": "sleeping",
+        "distractors": [
+          "sleep",
+          "sleeps",
+          "slept"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My wife is cooking right now.",
+      "cn": "我妻子正在做饭。",
+      "altEn": [
+        "My wife is cooking now.",
+        "My wife is cooking at the moment.",
+        "My wife is cooking."
+      ],
+      "avoid": [],
+      "target": [
+        "cook",
+        "right now"
+      ],
+      "reviewWords": [
+        "cook"
+      ],
+      "tiles": [
+        "my",
+        "wife",
+        "is",
+        "cooking",
+        "right",
+        "now"
+      ],
+      "extraTiles": [
+        "cooks",
+        "are"
+      ],
+      "cloze": {
+        "stem": "My wife is ___ right now.",
+        "answer": "cooking",
+        "distractors": [
+          "cook",
+          "cooks",
+          "cooked"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "408273",
+          "author": "CM",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/408273",
+          "changes": []
+        },
+        "cn": {
+          "id": "408275",
+          "author": "GlossaMatik",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/408275",
+          "changes": []
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-32364.mp3",
+          "text": "My wife is cooking right now.",
+          "from": "tatoeba",
+          "id": "32364",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "1999ea3b20c7eeab738cb229b6a500b0b303c02fa6bbf87ad07fcafba84dbc89",
+          "gain": -0.7
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "A bird is singing in the tree.",
+      "cn": "一只鸟正在树上唱歌。",
+      "altEn": [
+        "There's a bird singing in the tree.",
+        "A bird is singing in a tree.",
+        "There is a bird singing in the tree.",
+        "A bird is singing in the tree now."
+      ],
+      "avoid": [],
+      "target": [
+        "sing"
+      ],
+      "reviewWords": [
+        "sing"
+      ],
+      "tiles": [
+        "a",
+        "bird",
+        "is",
+        "singing",
+        "in",
+        "the",
+        "tree"
+      ],
+      "extraTiles": [
+        "are",
+        "sing"
+      ],
+      "cloze": {
+        "stem": "A bird is ___ in the tree.",
+        "answer": "singing",
+        "distractors": [
+          "sing",
+          "sings",
+          "sang"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "278169",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/278169",
+          "changes": []
+        },
+        "cn": {
+          "id": "943457",
+          "author": "Martha",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/943457",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "一隻鳥正在樹上唱歌。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-796019.mp3",
+          "text": "A bird is singing in the tree.",
+          "from": "tatoeba",
+          "id": "796019",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "69335b9f52b1ce6de2cb281cf06c140f62866aab4edaebefc2b5e1cf7876b5b2",
+          "gain": -9.3
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "They are dancing.",
+      "cn": "他们在跳舞。",
+      "altEn": [
+        "They're dancing.",
+        "They're dancing now.",
+        "They are dancing now.",
+        "They are dancing right now.",
+        "They're dancing right now.",
+        "They are dancing at the moment.",
+        "They're dancing at the moment."
+      ],
+      "avoid": [],
+      "target": [
+        "dance"
+      ],
+      "reviewWords": [
+        "dance"
+      ],
+      "tiles": [
+        "they",
+        "are",
+        "dancing"
+      ],
+      "extraTiles": [
+        "dance",
+        "is"
+      ],
+      "cloze": {
+        "stem": "They ___ dancing.",
+        "answer": "are",
+        "distractors": [
+          "is",
+          "am",
+          "do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "What are you doing right now?",
+      "cn": "你现在在做什么？",
+      "altEn": [
+        "What are you doing now?",
+        "What are you doing at the moment?",
+        "What are you doing?"
+      ],
+      "avoid": [],
+      "target": [
+        "right now"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "what",
+        "are",
+        "you",
+        "doing",
+        "right",
+        "now"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "What are you ___ right now?",
+        "answer": "doing",
+        "distractors": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "569284",
+          "author": "CM",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/569284",
+          "changes": []
+        },
+        "cn": {
+          "id": "420046",
+          "author": "sysko",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/420046",
+          "changes": []
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-39868.mp3",
+          "text": "What are you doing right now?",
+          "from": "tatoeba",
+          "id": "39868",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "3c5f82f4eb0c0ce1cd8c935e5e81eb3702fb7a85b9d4cabe6f793e888c7cef22",
+          "gain": 3.3
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "She's wearing a hat.",
+      "cn": "她戴着一顶帽子。",
+      "altEn": [
+        "She is wearing a hat.",
+        "She has a hat on.",
+        "She's got a hat on."
+      ],
+      "avoid": [],
+      "target": [
+        "wear"
+      ],
+      "reviewWords": [
+        "wear"
+      ],
+      "tiles": [
+        "she's",
+        "wearing",
+        "a",
+        "hat"
+      ],
+      "extraTiles": [
+        "wear",
+        "an"
+      ],
+      "cloze": {
+        "stem": "She's ___ a hat.",
+        "answer": "wearing",
+        "distractors": [
+          "wear",
+          "wears",
+          "wore"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "569423",
+          "author": "Scott",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/569423",
+          "changes": []
+        },
+        "cn": {
+          "id": "762010",
+          "author": "Martha",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/762010",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "她戴著一頂帽子。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc/tatoeba-695790.mp3",
+          "text": "She's wearing a hat.",
+          "from": "tatoeba",
+          "id": "695790",
+          "author": "RB",
+          "license": "CC-BY-NC-4.0",
+          "url": "https://tatoeba.org/en/user/profile/RB",
+          "sha256": "807fc3338214564dba7bbef31ba8f17023634d9bca73895eb72b50b03bbbb6ff",
+          "gain": -4.2
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "It's still raining.",
+      "cn": "还在下雨。",
+      "altEn": [
+        "It is still raining."
+      ],
+      "avoid": [],
+      "target": [
+        "rain",
+        "still"
+      ],
+      "reviewWords": [
+        "rain",
+        "still"
+      ],
+      "tiles": [
+        "it's",
+        "still",
+        "raining"
+      ],
+      "extraTiles": [
+        "yet",
+        "rain"
+      ],
+      "cloze": {
+        "stem": "It's still ___.",
+        "answer": "raining",
+        "distractors": [
+          "rain",
+          "rains",
+          "rained"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "32643",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/32643",
+          "changes": []
+        },
+        "cn": {
+          "id": "3706734",
+          "author": "egg0073",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3706734",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "還在下雨。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-5753.mp3",
+          "text": "It's still raining.",
+          "from": "tatoeba",
+          "id": "5753",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "c27dfbc502cb359ea2a39c769d33b6003d4f93ee4540ed78ccd0954bd8ce9bd3",
+          "gain": -4.3
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I am waiting for the bus.",
+      "cn": "我在等公交车。",
+      "altEn": [
+        "I'm waiting for the bus.",
+        "I'm waiting for a bus.",
+        "I am waiting for the bus now.",
+        "I'm waiting for the bus now.",
+        "I am waiting for the bus right now.",
+        "I'm waiting for the bus right now.",
+        "I am waiting for the bus at the moment.",
+        "I'm waiting for the bus at the moment.",
+        "I am waiting for a bus now.",
+        "I'm waiting for a bus now.",
+        "I am waiting for a bus right now.",
+        "I'm waiting for a bus right now.",
+        "I am waiting for a bus at the moment.",
+        "I'm waiting for a bus at the moment.",
+        "I am waiting for a bus."
+      ],
+      "avoid": [],
+      "target": [
+        "wait",
+        "wait for the bus"
+      ],
+      "reviewWords": [
+        "wait"
+      ],
+      "tiles": [
+        "I",
+        "am",
+        "waiting",
+        "for",
+        "the",
+        "bus"
+      ],
+      "extraTiles": [
+        "to",
+        "wait"
+      ],
+      "cloze": {
+        "stem": "I am ___ for the bus.",
+        "answer": "waiting",
+        "distractors": [
+          "wait",
+          "waits",
+          "waited"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Tom is watching TV.",
+      "cn": "汤姆在看电视。",
+      "altEn": [
+        "Tom's watching TV.",
+        "Tom is watching television.",
+        "Tom is watching TV now."
+      ],
+      "avoid": [],
+      "target": [
+        "watch"
+      ],
+      "reviewWords": [
+        "watch"
+      ],
+      "tiles": [
+        "Tom",
+        "is",
+        "watching",
+        "TV"
+      ],
+      "extraTiles": [
+        "looking",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Tom is ___ TV.",
+        "answer": "watching",
+        "distractors": [
+          "watch",
+          "watches",
+          "watched"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "1660849",
+          "author": "Amastan",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1660849",
+          "changes": []
+        },
+        "cn": {
+          "id": "13231332",
+          "author": "atitarev",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/13231332",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "湯姆在看電視。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-76522.mp3",
+          "text": "Tom is watching TV.",
+          "from": "tatoeba",
+          "id": "76522",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "96a404038b8692385f5a50e24451ebe39789e219e274f6e2778bb5da0b55d9eb",
+          "gain": -4.5
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I'm drawing a bird.",
+      "cn": "我在画一只鸟。",
+      "altEn": [
+        "I am drawing a bird.",
+        "I'm drawing a picture of a bird."
+      ],
+      "avoid": [],
+      "target": [
+        "draw"
+      ],
+      "reviewWords": [
+        "draw"
+      ],
+      "tiles": [
+        "I'm",
+        "drawing",
+        "a",
+        "bird"
+      ],
+      "extraTiles": [
+        "draw",
+        "is"
+      ],
+      "cloze": {
+        "stem": "I'm ___ a bird.",
+        "answer": "drawing",
+        "distractors": [
+          "draw",
+          "draws",
+          "drew"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "6873282",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6873282",
+          "changes": []
+        },
+        "cn": {
+          "id": "10645543",
+          "author": "DaoSeng",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/10645543",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "我在畫一隻鳥。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-591704.mp3",
+          "text": "I'm drawing a bird.",
+          "from": "tatoeba",
+          "id": "591704",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "9f9b7d94d9af05175a41e08e0bbbc07e6fbaba9b47062b3377db23c51f1e3a43",
+          "gain": -4.9
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Are you listening to music?",
+      "cn": "你在听音乐吗？",
+      "altEn": [
+        "Are you listening to music now?",
+        "Are you listening to music right now?",
+        "Are you listening to music at the moment?"
+      ],
+      "avoid": [],
+      "target": [
+        "listen",
+        "music",
+        "listen to music"
+      ],
+      "reviewWords": [
+        "listen",
+        "music"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "listening",
+        "to",
+        "music"
+      ],
+      "extraTiles": [
+        "hearing",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you listening to music?",
+        "answer": "Are",
+        "distractors": [
+          "Is",
+          "Do",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "He is not working today.",
+      "cn": "他今天不上班。",
+      "altEn": [
+        "He isn't working today.",
+        "He's not working today.",
+        "Today he is not working.",
+        "Today he isn't working.",
+        "Today he's not working.",
+        "He is not at work today.",
+        "He isn't at work today.",
+        "He's not at work today.",
+        "He is not going to work today.",
+        "He isn't going to work today.",
+        "He's not going to work today.",
+        "He does not work today.",
+        "He doesn't work today.",
+        "He is off work today.",
+        "He's off work today."
+      ],
+      "avoid": [],
+      "target": [
+        "work"
+      ],
+      "reviewWords": [
+        "work"
+      ],
+      "tiles": [
+        "he",
+        "is",
+        "not",
+        "working",
+        "today"
+      ],
+      "extraTiles": [
+        "work",
+        "are"
+      ],
+      "cloze": {
+        "stem": "He is not ___ today.",
+        "answer": "working",
+        "distractors": [
+          "work",
+          "works",
+          "worked"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Is she talking on the phone?",
+      "cn": "她在打电话吗？",
+      "altEn": [
+        "Is she on the phone?",
+        "Is she talking on the phone now?",
+        "Is she talking on the phone right now?",
+        "Is she talking on the phone at the moment?",
+        "Is she speaking on the phone?",
+        "Is she making a phone call?"
+      ],
+      "avoid": [],
+      "target": [
+        "talk",
+        "talk on the phone"
+      ],
+      "reviewWords": [
+        "talk"
+      ],
+      "tiles": [
+        "is",
+        "she",
+        "talking",
+        "on",
+        "the",
+        "phone"
+      ],
+      "extraTiles": [
+        "are",
+        "say"
+      ],
+      "cloze": {
+        "stem": "___ she talking on the phone?",
+        "answer": "Is",
+        "distractors": [
+          "Are",
+          "Does",
+          "Do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "He is swimming in the river.",
+      "cn": "他正在河里游泳。",
+      "altEn": [
+        "He's swimming in the river.",
+        "He is swimming in the river now."
+      ],
+      "avoid": [],
+      "target": [
+        "swim"
+      ],
+      "reviewWords": [
+        "swim"
+      ],
+      "tiles": [
+        "he",
+        "is",
+        "swimming",
+        "in",
+        "the",
+        "river"
+      ],
+      "extraTiles": [
+        "are",
+        "swim"
+      ],
+      "cloze": {
+        "stem": "He is ___ in the river.",
+        "answer": "swimming",
+        "distractors": [
+          "swim",
+          "swims",
+          "swam"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "300671",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/300671",
+          "changes": []
+        },
+        "cn": {
+          "id": "363260",
+          "author": "nickyeow",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/363260",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "他正在河裏游泳。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-21766.mp3",
+          "text": "He is swimming in the river.",
+          "from": "tatoeba",
+          "id": "21766",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "29a0577d598c6d401243077618684126ef9cc44a664ec3bc4d248752f3508b99",
+          "gain": -5.6
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Who are you waiting for?",
+      "cn": "你在等谁？",
+      "altEn": [
+        "Who are you waiting for right now?",
+        "Whom are you waiting for?"
+      ],
+      "avoid": [],
+      "target": [
+        "wait"
+      ],
+      "reviewWords": [
+        "wait"
+      ],
+      "tiles": [
+        "who",
+        "are",
+        "you",
+        "waiting",
+        "for"
+      ],
+      "extraTiles": [
+        "is",
+        "wait"
+      ],
+      "cloze": {
+        "stem": "Who are you ___ for?",
+        "answer": "waiting",
+        "distractors": [
+          "wait",
+          "waits",
+          "waited"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "15904",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/15904",
+          "changes": []
+        },
+        "cn": {
+          "id": "781493",
+          "author": "Martha",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/781493",
+          "changes": [
+            "繁转简",
+            "标点/空格规范化"
+          ],
+          "original": "你在等誰?"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-879061.mp3",
+          "text": "Who are you waiting for?",
+          "from": "tatoeba",
+          "id": "879061",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "ba072596eaab4f64746b2f3147eb857b00e344ab3b095b0ce507caaa23bb2725",
+          "gain": -7.9
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "I am not writing a letter.",
+      "cn": "我没在写信。",
+      "altEn": [
+        "I'm not writing a letter.",
+        "I'm not writing a letter now."
+      ],
+      "avoid": [],
+      "target": [
+        "write"
+      ],
+      "reviewWords": [
+        "write"
+      ],
+      "tiles": [
+        "I",
+        "am",
+        "not",
+        "writing",
+        "a",
+        "letter"
+      ],
+      "extraTiles": [
+        "write",
+        "is"
+      ],
+      "cloze": {
+        "stem": "I am not ___ a letter.",
+        "answer": "writing",
+        "distractors": [
+          "write",
+          "writes",
+          "wrote"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "258460",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/258460",
+          "changes": []
+        },
+        "cn": {
+          "id": "917986",
+          "author": "Martha",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/917986",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "我沒在寫信。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "by/tatoeba-1285250.mp3",
+          "text": "I am not writing a letter.",
+          "from": "tatoeba",
+          "id": "1285250",
+          "author": "rul",
+          "license": "CC-BY-4.0",
+          "url": "https://tatoeba.org/en/user/profile/rul",
+          "sha256": "eff3ac2a025ae5ed0d78f7f4ddf6b8eeb7292798de9a81f30219dc2ccc3fb5f5",
+          "gain": -5.8
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Who is cooking in the kitchen?",
+      "cn": "谁在厨房做饭？",
+      "altEn": [
+        "Who's cooking in the kitchen?",
+        "Who's cooking in the kitchen now?",
+        "Who is cooking in the kitchen now?",
+        "Who is cooking in the kitchen right now?",
+        "Who's cooking in the kitchen right now?",
+        "Who is cooking in the kitchen at the moment?",
+        "Who's cooking in the kitchen at the moment?",
+        "Who is in the kitchen cooking?",
+        "Who's in the kitchen cooking?"
+      ],
+      "avoid": [],
+      "target": [
+        "cook"
+      ],
+      "reviewWords": [
+        "cook"
+      ],
+      "tiles": [
+        "who",
+        "is",
+        "cooking",
+        "in",
+        "the",
+        "kitchen"
+      ],
+      "extraTiles": [
+        "cook",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Who is ___ in the kitchen?",
+        "answer": "cooking",
+        "distractors": [
+          "cook",
+          "cooks",
+          "cooked"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "They're washing their hands.",
+      "cn": "他们正在洗手。",
+      "altEn": [
+        "They are washing their hands.",
+        "They're washing their hands now."
+      ],
+      "avoid": [],
+      "target": [
+        "wash"
+      ],
+      "reviewWords": [
+        "wash"
+      ],
+      "tiles": [
+        "they're",
+        "washing",
+        "their",
+        "hands"
+      ],
+      "extraTiles": [
+        "them",
+        "wash"
+      ],
+      "cloze": {
+        "stem": "They're washing ___ hands.",
+        "answer": "their",
+        "distractors": [
+          "they",
+          "them",
+          "theirs"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "485155",
+          "author": "CM",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/485155",
+          "changes": []
+        },
+        "cn": {
+          "id": "488455",
+          "author": "nickyeow",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/488455",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "他們正在洗手。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-1114712.mp3",
+          "text": "They're washing their hands.",
+          "from": "tatoeba",
+          "id": "1114712",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "710d851bcea70a9bfc770f080073dc97564d9f71c8423be2010443f11611a709",
+          "gain": -3.3
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "What are you laughing at?",
+      "cn": "你在笑什么呢？",
+      "altEn": [
+        "What are you laughing about?"
+      ],
+      "avoid": [],
+      "target": [
+        "laugh"
+      ],
+      "reviewWords": [
+        "laugh"
+      ],
+      "tiles": [
+        "what",
+        "are",
+        "you",
+        "laughing",
+        "at"
+      ],
+      "extraTiles": [
+        "laugh",
+        "is"
+      ],
+      "cloze": {
+        "stem": "What are you ___ at?",
+        "answer": "laughing",
+        "distractors": [
+          "laugh",
+          "laughs",
+          "laughed"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "24686",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/24686",
+          "changes": []
+        },
+        "cn": {
+          "id": "4879268",
+          "author": "musclegirlxyp",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4879268",
+          "changes": []
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-4326.mp3",
+          "text": "What are you laughing at?",
+          "from": "tatoeba",
+          "id": "4326",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "fdc7bd413976835effd39c82bc23755c06a1554ce3eeba2532cf5ba5ea6722fd",
+          "gain": -2.8
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "They are not playing games. They are doing homework.",
+      "cn": "他们没在玩游戏，他们在做作业。",
+      "altEn": [
+        "They're not playing games. They're doing homework.",
+        "They aren't playing games. They're doing their homework.",
+        "They are not playing games. They're doing homework.",
+        "They aren't playing games. They are doing homework.",
+        "They aren't playing games. They're doing homework.",
+        "They're not playing games. They are doing homework.",
+        "They are not playing games. They are doing their homework.",
+        "They're not playing games. They're doing their homework.",
+        "They are doing homework, not playing games.",
+        "They're doing homework, not playing games.",
+        "They are doing their homework, not playing games.",
+        "They're doing their homework, not playing games."
+      ],
+      "avoid": [],
+      "target": [
+        "do homework"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "they",
+        "are",
+        "not",
+        "playing",
+        "games",
+        "they",
+        "are",
+        "doing",
+        "homework"
+      ],
+      "extraTiles": [
+        "do",
+        "play"
+      ],
+      "cloze": {
+        "stem": "They are not playing games. They are ___ homework.",
+        "answer": "doing",
+        "distractors": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l3.s01",
+      "level": 3,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I usually walk to school, but today I am taking the bus.",
+      "cn": "我平时走路上学，但今天坐公交车。",
+      "altEn": [
+        "I usually walk to school, but today I'm taking the bus.",
+        "I usually walk to school, but I am taking the bus today.",
+        "I usually walk to school, but I'm taking the bus today.",
+        "I usually walk to school, but today I am taking a bus.",
+        "I usually walk to school, but today I'm taking a bus.",
+        "I usually walk to school, but today I am going by bus.",
+        "I usually walk to school, but today I'm going by bus.",
+        "I usually walk to school, but today I am going on the bus.",
+        "I usually walk to school, but today I'm going on the bus.",
+        "I usually go to school on foot, but today I am taking the bus.",
+        "I usually go to school on foot, but today I'm taking the bus.",
+        "I usually go to school on foot, but today I am going by bus.",
+        "I usually go to school on foot, but today I'm going by bus."
+      ],
+      "avoid": [],
+      "target": [
+        "usually",
+        "walk"
+      ],
+      "reviewWords": [
+        "usually",
+        "walk"
+      ],
+      "tiles": [
+        "I",
+        "usually",
+        "walk",
+        "to",
+        "school",
+        "but",
+        "today",
+        "I",
+        "am",
+        "taking",
+        "the",
+        "bus"
+      ],
+      "extraTiles": [
+        "takes",
+        "is"
+      ],
+      "cloze": {
+        "stem": "I usually walk to school, but today I am ___ the bus.",
+        "answer": "taking",
+        "distractors": [
+          "take",
+          "takes",
+          "took"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l3.s02",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "She usually drinks tea, but she is drinking coffee now.",
+      "cn": "她平时喝茶，但现在在喝咖啡。",
+      "altEn": [
+        "She usually drinks tea, but she's drinking coffee now.",
+        "She usually drinks tea, but now she's drinking coffee.",
+        "She usually drinks tea, but now she is drinking coffee.",
+        "She usually drinks tea, but right now she is drinking coffee.",
+        "She usually drinks tea, but right now she's drinking coffee.",
+        "She usually drinks tea, but she is drinking coffee right now.",
+        "She usually drinks tea, but she's drinking coffee right now.",
+        "She usually drinks tea, but she is drinking coffee at the moment.",
+        "She usually drinks tea, but she's drinking coffee at the moment.",
+        "She usually drinks tea, but she is having coffee now.",
+        "She usually drinks tea, but she's having coffee now."
+      ],
+      "avoid": [],
+      "target": [
+        "usually",
+        "drink"
+      ],
+      "reviewWords": [
+        "usually",
+        "drink"
+      ],
+      "tiles": [
+        "she",
+        "usually",
+        "drinks",
+        "tea",
+        "but",
+        "she",
+        "is",
+        "drinking",
+        "coffee",
+        "now"
+      ],
+      "extraTiles": [
+        "drink",
+        "are"
+      ],
+      "cloze": {
+        "stem": "She usually ___ tea, but she is drinking coffee now.",
+        "answer": "drinks",
+        "distractors": [
+          "drink",
+          "drinking",
+          "drunk"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l3.s03",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Please be quiet. The baby is still sleeping.",
+      "cn": "请安静，宝宝还在睡觉。",
+      "altEn": [
+        "Please be quiet. The baby is still asleep.",
+        "Be quiet, please. The baby is still sleeping.",
+        "Be quiet, please. The baby is still asleep."
+      ],
+      "avoid": [],
+      "target": [
+        "still",
+        "sleep"
+      ],
+      "reviewWords": [
+        "still",
+        "sleep"
+      ],
+      "tiles": [
+        "please",
+        "be",
+        "quiet",
+        "the",
+        "baby",
+        "is",
+        "still",
+        "sleeping"
+      ],
+      "extraTiles": [
+        "yet",
+        "sleep"
+      ],
+      "cloze": {
+        "stem": "Please be quiet. The baby ___ still sleeping.",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "am",
+          "does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l3.s04",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "My dad is cleaning the car outside.",
+      "cn": "我爸爸在外面洗车。",
+      "altEn": [
+        "My dad is washing the car outside.",
+        "My dad is washing his car outside.",
+        "My dad is cleaning his car outside.",
+        "My father is washing the car outside.",
+        "My father is washing his car outside.",
+        "My father is cleaning the car outside.",
+        "My father is cleaning his car outside.",
+        "My dad is outside cleaning the car.",
+        "My dad is outside washing the car."
+      ],
+      "avoid": [],
+      "target": [
+        "clean",
+        "outside"
+      ],
+      "reviewWords": [
+        "clean",
+        "outside"
+      ],
+      "tiles": [
+        "my",
+        "dad",
+        "is",
+        "cleaning",
+        "the",
+        "car",
+        "outside"
+      ],
+      "extraTiles": [
+        "clean",
+        "are"
+      ],
+      "cloze": {
+        "stem": "My dad is ___ the car outside.",
+        "answer": "cleaning",
+        "distractors": [
+          "clean",
+          "cleans",
+          "cleaned"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l3.s05",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "What is that noise? Is someone crying?",
+      "cn": "那是什么声音？有人在哭吗？",
+      "altEn": [
+        "What's that noise? Is someone crying?",
+        "What's that noise? Is somebody crying?",
+        "What is that noise? Is somebody crying?",
+        "What is that noise? Is anyone crying?",
+        "What's that noise? Is anyone crying?",
+        "What is that noise? Is anybody crying?",
+        "What's that noise? Is anybody crying?",
+        "What is that sound? Is someone crying?",
+        "What's that sound? Is someone crying?",
+        "What is that sound? Is somebody crying?",
+        "What's that sound? Is somebody crying?",
+        "What is that sound? Is anyone crying?",
+        "What's that sound? Is anyone crying?",
+        "What is that sound? Is anybody crying?",
+        "What's that sound? Is anybody crying?"
+      ],
+      "avoid": [],
+      "target": [
+        "noise",
+        "cry"
+      ],
+      "reviewWords": [
+        "noise",
+        "cry"
+      ],
+      "tiles": [
+        "what",
+        "is",
+        "that",
+        "noise",
+        "is",
+        "someone",
+        "crying"
+      ],
+      "extraTiles": [
+        "cry",
+        "does"
+      ],
+      "cloze": {
+        "stem": "What is that noise? Is someone ___?",
+        "answer": "crying",
+        "distractors": [
+          "cry",
+          "cries",
+          "cried"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l3.s06",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "I'm looking for my phone.",
+      "cn": "我在找我的手机。",
+      "altEn": [
+        "I am looking for my phone.",
+        "I'm looking for my mobile phone.",
+        "I am looking for my mobile phone.",
+        "I'm looking for my cell phone.",
+        "I'm trying to find my phone."
+      ],
+      "avoid": [],
+      "target": [
+        "look for"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I'm",
+        "looking",
+        "for",
+        "my",
+        "phone"
+      ],
+      "extraTiles": [
+        "look",
+        "to"
+      ],
+      "cloze": {
+        "stem": "I'm ___ for my phone.",
+        "answer": "looking",
+        "distractors": [
+          "look",
+          "looks",
+          "looked"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "6873166",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6873166",
+          "changes": []
+        },
+        "cn": {
+          "id": "10461343",
+          "author": "DaoSeng",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/10461343",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "我在找我的手機。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-597633.mp3",
+          "text": "I'm looking for my phone.",
+          "from": "tatoeba",
+          "id": "597633",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "aceb37c3cba696db518911f15e5f91346284a72f29395785c2bc22024102538d",
+          "gain": -3.1
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l3.s07",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "I'm busy cooking at the moment.",
+      "cn": "我现在正忙着做饭。",
+      "altEn": [
+        "I'm busy cooking right now.",
+        "I am busy cooking at the moment.",
+        "I'm busy cooking now."
+      ],
+      "avoid": [],
+      "target": [
+        "busy",
+        "cook",
+        "at the moment"
+      ],
+      "reviewWords": [
+        "busy",
+        "cook"
+      ],
+      "tiles": [
+        "I'm",
+        "busy",
+        "cooking",
+        "at",
+        "the",
+        "moment"
+      ],
+      "extraTiles": [
+        "cook",
+        "is"
+      ],
+      "cloze": {
+        "stem": "I'm busy ___ at the moment.",
+        "answer": "cooking",
+        "distractors": [
+          "cook",
+          "cooks",
+          "cooked"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "6873081",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6873081",
+          "changes": []
+        },
+        "cn": {
+          "id": "919957",
+          "author": "Martha",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/919957",
+          "changes": [
+            "繁转简",
+            "译文用词调整"
+          ],
+          "original": "我此刻正忙著做飯。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-601524.mp3",
+          "text": "I'm busy cooking at the moment.",
+          "from": "tatoeba",
+          "id": "601524",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "6373ad4ab09c2936f3863c0626866b17b7e7f9558e00d0e99d596e82c7a113af",
+          "gain": -3.9
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "It is raining, but they are still running in the park.",
+      "cn": "正在下雨，但他们还在公园里跑步。",
+      "altEn": [
+        "It's raining, but they're still running in the park.",
+        "It's raining, but they are still running in the park.",
+        "It is raining, but they're still running in the park.",
+        "It is raining, but they are still running in the park now.",
+        "It's raining, but they're still running in the park now.",
+        "It is raining, but they are still running in the park right now.",
+        "It's raining, but they're still running in the park right now.",
+        "It is raining, but they are still jogging in the park now.",
+        "It's raining, but they're still jogging in the park now.",
+        "It is raining, but they are still jogging in the park right now.",
+        "It's raining, but they're still jogging in the park right now.",
+        "It is raining, but they are still jogging in the park.",
+        "It's raining, but they're still jogging in the park."
+      ],
+      "avoid": [],
+      "target": [
+        "rain",
+        "run",
+        "still"
+      ],
+      "reviewWords": [
+        "rain",
+        "run",
+        "still"
+      ],
+      "tiles": [
+        "it",
+        "is",
+        "raining",
+        "but",
+        "they",
+        "are",
+        "still",
+        "running",
+        "in",
+        "the",
+        "park"
+      ],
+      "extraTiles": [
+        "run",
+        "yet"
+      ],
+      "cloze": {
+        "stem": "It is raining, but they are still ___ in the park.",
+        "answer": "running",
+        "distractors": [
+          "run",
+          "runs",
+          "ran"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Everyone is waiting for Tom.",
+      "cn": "大家都在等汤姆。",
+      "altEn": [
+        "Everybody is waiting for Tom.",
+        "Everyone's waiting for Tom.",
+        "Everybody's waiting for Tom."
+      ],
+      "avoid": [],
+      "target": [
+        "wait"
+      ],
+      "reviewWords": [
+        "wait"
+      ],
+      "tiles": [
+        "everyone",
+        "is",
+        "waiting",
+        "for",
+        "Tom"
+      ],
+      "extraTiles": [
+        "are",
+        "to"
+      ],
+      "cloze": {
+        "stem": "Everyone ___ waiting for Tom.",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "am",
+          "do"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "2094820",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2094820",
+          "changes": []
+        },
+        "cn": {
+          "id": "6084396",
+          "author": "verdastelo9604",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6084396",
+          "changes": [
+            "繁转简",
+            "译文用词调整"
+          ],
+          "original": "每個人都在等湯姆。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-101653.mp3",
+          "text": "Everyone is waiting for Tom.",
+          "from": "tatoeba",
+          "id": "101653",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "d99c06774c201aa63b029ba989f8bdf4fbf46dd9b4f96f2d31045177873a6415",
+          "gain": -6.2
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l3.s10",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "They're talking in the kitchen.",
+      "cn": "他们正在厨房里说话。",
+      "altEn": [
+        "They are talking in the kitchen.",
+        "They're chatting in the kitchen.",
+        "They're in the kitchen talking."
+      ],
+      "avoid": [],
+      "target": [
+        "talk"
+      ],
+      "reviewWords": [
+        "talk"
+      ],
+      "tiles": [
+        "they're",
+        "talking",
+        "in",
+        "the",
+        "kitchen"
+      ],
+      "extraTiles": [
+        "talk",
+        "is"
+      ],
+      "cloze": {
+        "stem": "They're ___ in the kitchen.",
+        "answer": "talking",
+        "distractors": [
+          "talk",
+          "talks",
+          "talked"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "9460806",
+          "author": "sundown",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/9460806",
+          "changes": []
+        },
+        "cn": {
+          "id": "866058",
+          "author": "Martha",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/866058",
+          "changes": [
+            "繁转简"
+          ],
+          "original": "他們正在廚房裡說話。"
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "by/tatoeba-1123732.mp3",
+          "text": "They're talking in the kitchen.",
+          "from": "tatoeba",
+          "id": "1123732",
+          "author": "Them",
+          "license": "CC-BY-4.0",
+          "url": "https://tatoeba.org/en/user/profile/Them",
+          "sha256": "ed8179fa64eb7f7085104ed3bddb3424406614d1152356340322fec75aecfc6b",
+          "gain": 2.7
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "My son is playing in the rain.",
+      "cn": "我儿子在雨里玩。",
+      "altEn": [
+        "My son is playing in the rain now.",
+        "My son is out playing in the rain."
+      ],
+      "avoid": [],
+      "target": [
+        "rain"
+      ],
+      "reviewWords": [
+        "rain"
+      ],
+      "tiles": [
+        "my",
+        "son",
+        "is",
+        "playing",
+        "in",
+        "the",
+        "rain"
+      ],
+      "extraTiles": [
+        "play",
+        "are"
+      ],
+      "cloze": {
+        "stem": "My son is ___ in the rain.",
+        "answer": "playing",
+        "distractors": [
+          "play",
+          "plays",
+          "played"
+        ]
+      },
+      "source": {
+        "from": "tatoeba",
+        "en": {
+          "id": "274433",
+          "author": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/274433",
+          "changes": []
+        },
+        "cn": {
+          "id": "10752754",
+          "author": "GlossaMatik",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/10752754",
+          "changes": []
+        }
+      },
+      "audio": [
+        {
+          "kind": "human",
+          "file": "nc-nd/tatoeba-342374.mp3",
+          "text": "My son is playing in the rain.",
+          "from": "tatoeba",
+          "id": "342374",
+          "author": "CK",
+          "license": "CC-BY-NC-ND-3.0",
+          "url": "https://tatoeba.org/en/audio/of/CK",
+          "sha256": "6809dd6e78c546df8492e35a6a5ba24206631202c931248b0c5fa350379f92c0",
+          "gain": -0.2
+        }
+      ]
+    },
+    {
+      "id": "happening-now.l4.s02",
+      "level": 4,
+      "use": "cloze",
+      "ch": "type_en",
+      "en": "My parents usually have lunch at home, but today they are eating in a restaurant.",
+      "cn": "我父母平时在家吃午饭，但今天他们在餐馆吃。",
+      "altEn": [
+        "My parents usually have lunch at home, but today they're eating in a restaurant.",
+        "My parents usually have lunch at home, but today they're eating out.",
+        "My parents usually have lunch at home, but they are eating in a restaurant today.",
+        "My parents usually have lunch at home, but they're eating in a restaurant today.",
+        "My parents usually have lunch at home, but they are eating at a restaurant today.",
+        "My parents usually have lunch at home, but they're eating at a restaurant today.",
+        "My parents usually eat lunch at home, but they are eating in a restaurant today.",
+        "My parents usually eat lunch at home, but they're eating in a restaurant today.",
+        "My parents usually eat lunch at home, but they are eating at a restaurant today.",
+        "My parents usually eat lunch at home, but they're eating at a restaurant today.",
+        "My parents usually have lunch at home, but today they are eating at a restaurant.",
+        "My parents usually have lunch at home, but today they're eating at a restaurant.",
+        "My parents usually have lunch at home, but today they are having lunch in a restaurant.",
+        "My parents usually have lunch at home, but today they're having lunch in a restaurant.",
+        "My parents usually have lunch at home, but today they are eating out.",
+        "My parents usually eat lunch at home, but today they are eating at a restaurant.",
+        "My parents usually eat lunch at home, but today they're eating at a restaurant.",
+        "My parents usually eat lunch at home, but today they are having lunch in a restaurant.",
+        "My parents usually eat lunch at home, but today they're having lunch in a restaurant.",
+        "My parents usually eat lunch at home, but today they are eating out.",
+        "My parents usually eat lunch at home, but today they're eating out.",
+        "My parents usually eat lunch at home, but today they are eating in a restaurant.",
+        "My parents usually eat lunch at home, but today they're eating in a restaurant."
+      ],
+      "avoid": [],
+      "target": [
+        "usually",
+        "have lunch"
+      ],
+      "reviewWords": [
+        "usually"
+      ],
+      "tiles": [
+        "my",
+        "parents",
+        "usually",
+        "have",
+        "lunch",
+        "at",
+        "home",
+        "but",
+        "today",
+        "they",
+        "are",
+        "eating",
+        "in",
+        "a",
+        "restaurant"
+      ],
+      "extraTiles": [
+        "eats",
+        "is"
+      ],
+      "cloze": {
+        "stem": "My parents usually have lunch at home, but today they are ___ in a restaurant.",
+        "answer": "eating",
+        "distractors": [
+          "eat",
+          "eats",
+          "ate"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s03",
+      "level": 4,
+      "use": "cloze",
+      "ch": "type_en",
+      "en": "She likes music, and she is listening to her favourite song right now.",
+      "cn": "她喜欢音乐，现在正在听她最喜欢的歌。",
+      "altEn": [
+        "She likes music, and she's listening to her favourite song right now.",
+        "She likes music, and right now she's listening to her favourite song.",
+        "She likes music, and she is listening to her favourite song now.",
+        "She likes music, and she's listening to her favourite song now.",
+        "She likes music, and she is listening to her favourite song at the moment.",
+        "She likes music, and she's listening to her favourite song at the moment.",
+        "She likes music, and she is listening to her favorite song right now.",
+        "She likes music, and she's listening to her favorite song right now.",
+        "She likes music, and she is listening to her favorite song now.",
+        "She likes music, and she's listening to her favorite song now.",
+        "She likes music, and she is listening to her favorite song at the moment.",
+        "She likes music, and she's listening to her favorite song at the moment.",
+        "She loves music, and she is listening to her favourite song right now.",
+        "She loves music, and she's listening to her favourite song right now.",
+        "She loves music, and she is listening to her favourite song now.",
+        "She loves music, and she's listening to her favourite song now.",
+        "She loves music, and she is listening to her favourite song at the moment.",
+        "She loves music, and she's listening to her favourite song at the moment.",
+        "She loves music, and she is listening to her favorite song right now.",
+        "She loves music, and she's listening to her favorite song right now.",
+        "She loves music, and she is listening to her favorite song now.",
+        "She loves music, and she's listening to her favorite song now.",
+        "She loves music, and she is listening to her favorite song at the moment.",
+        "She loves music, and she's listening to her favorite song at the moment.",
+        "She likes music, and right now she is listening to her favourite song.",
+        "She likes music, and now she is listening to her favourite song.",
+        "She likes music, and now she's listening to her favourite song."
+      ],
+      "avoid": [],
+      "target": [
+        "listen",
+        "right now"
+      ],
+      "reviewWords": [
+        "listen"
+      ],
+      "tiles": [
+        "she",
+        "likes",
+        "music",
+        "and",
+        "she",
+        "is",
+        "listening",
+        "to",
+        "her",
+        "favourite",
+        "song",
+        "right",
+        "now"
+      ],
+      "extraTiles": [
+        "liking",
+        "hearing"
+      ],
+      "cloze": {
+        "stem": "She likes music, and she is ___ to her favourite song right now.",
+        "answer": "listening",
+        "distractors": [
+          "listen",
+          "listens",
+          "listened"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Why are you wearing a coat? It is not cold today.",
+      "cn": "你为什么穿着外套？今天不冷。",
+      "altEn": [
+        "Why are you wearing a coat? It isn't cold today.",
+        "Why are you wearing a coat? It's not cold today.",
+        "Why are you wearing a coat? Today it is not cold.",
+        "Why are you wearing a coat? Today it isn't cold.",
+        "Why are you wearing a coat? Today it's not cold.",
+        "Why are you wearing a jacket? It is not cold today.",
+        "Why are you wearing a jacket? It isn't cold today.",
+        "Why are you wearing a jacket? It's not cold today.",
+        "Why are you wearing a jacket? Today it is not cold.",
+        "Why are you wearing a jacket? Today it isn't cold.",
+        "Why are you wearing a jacket? Today it's not cold.",
+        "Why do you have a coat on? It is not cold today.",
+        "Why do you have a coat on? It isn't cold today.",
+        "Why do you have a coat on? It's not cold today."
+      ],
+      "avoid": [],
+      "target": [
+        "wear",
+        "coat"
+      ],
+      "reviewWords": [
+        "wear",
+        "coat"
+      ],
+      "tiles": [
+        "why",
+        "are",
+        "you",
+        "wearing",
+        "a",
+        "coat",
+        "it",
+        "is",
+        "not",
+        "cold",
+        "today"
+      ],
+      "extraTiles": [
+        "does",
+        "wear"
+      ],
+      "cloze": {
+        "stem": "Why ___ you wearing a coat? It is not cold today.",
+        "answer": "are",
+        "distractors": [
+          "does",
+          "do",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s05",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "The TV is on, but nobody is watching it.",
+      "cn": "电视开着，但没人在看。",
+      "altEn": [
+        "The TV is on, but no one is watching it.",
+        "The TV is on, but nobody is watching.",
+        "The TV is on, but no one is watching.",
+        "The television is on, but nobody is watching it.",
+        "The television is on, but nobody is watching.",
+        "The television is on, but no one is watching it.",
+        "The television is on, but no one is watching.",
+        "The TV is on, but there is nobody watching it.",
+        "The TV is on, but there's nobody watching it."
+      ],
+      "avoid": [],
+      "target": [
+        "watch"
+      ],
+      "reviewWords": [
+        "watch"
+      ],
+      "tiles": [
+        "the",
+        "TV",
+        "is",
+        "on",
+        "but",
+        "nobody",
+        "is",
+        "watching",
+        "it"
+      ],
+      "extraTiles": [
+        "watch",
+        "anybody"
+      ],
+      "cloze": {
+        "stem": "The TV is on, but nobody is ___ it.",
+        "answer": "watching",
+        "distractors": [
+          "watch",
+          "watches",
+          "watched"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Call him later. He is taking a shower at the moment.",
+      "cn": "晚点再给他打电话，他现在正在洗澡。",
+      "altEn": [
+        "Call him later. He's having a shower at the moment.",
+        "Call him later. He's taking a shower at the moment.",
+        "Call him later. He is taking a shower now.",
+        "Call him later. He's taking a shower now.",
+        "Call him later. He is taking a shower right now.",
+        "Call him later. He's taking a shower right now.",
+        "Call him later. He is having a shower at the moment.",
+        "Call him later. He is having a shower now.",
+        "Call him later. He's having a shower now.",
+        "Call him later. He is having a shower right now.",
+        "Call him later. He's having a shower right now.",
+        "Phone him later. He is taking a shower at the moment.",
+        "Phone him later. He's taking a shower at the moment.",
+        "Phone him later. He is taking a shower now.",
+        "Phone him later. He's taking a shower now.",
+        "Phone him later. He is taking a shower right now.",
+        "Phone him later. He's taking a shower right now.",
+        "Phone him later. He is having a shower at the moment.",
+        "Phone him later. He's having a shower at the moment.",
+        "Phone him later. He is having a shower now.",
+        "Phone him later. He's having a shower now.",
+        "Phone him later. He is having a shower right now.",
+        "Phone him later. He's having a shower right now.",
+        "Please call him later. He is taking a shower at the moment.",
+        "Please call him later. He's taking a shower at the moment.",
+        "Call him later. He is in the shower at the moment.",
+        "Call him later. He's in the shower at the moment.",
+        "Call him later. He is in the shower now.",
+        "Call him later. He's in the shower now.",
+        "Call him later. He is in the shower right now.",
+        "Call him later. He's in the shower right now."
+      ],
+      "avoid": [],
+      "target": [
+        "take a shower",
+        "at the moment"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "call",
+        "him",
+        "later",
+        "he",
+        "is",
+        "taking",
+        "a",
+        "shower",
+        "at",
+        "the",
+        "moment"
+      ],
+      "extraTiles": [
+        "take",
+        "making"
+      ],
+      "cloze": {
+        "stem": "Call him later. He is ___ a shower at the moment.",
+        "answer": "taking",
+        "distractors": [
+          "take",
+          "takes",
+          "took"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s07",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "The girls are singing and dancing, and everyone is laughing.",
+      "cn": "女孩们在唱歌跳舞，大家都在笑。",
+      "altEn": [
+        "The girls are singing and dancing, and everyone is smiling.",
+        "The girls are singing and dancing, and everybody is laughing.",
+        "The girls are singing and dancing, and everybody is smiling.",
+        "The girls are singing and dancing. Everyone is laughing."
+      ],
+      "avoid": [],
+      "target": [
+        "sing",
+        "dance",
+        "laugh"
+      ],
+      "reviewWords": [
+        "sing",
+        "dance",
+        "laugh"
+      ],
+      "tiles": [
+        "the",
+        "girls",
+        "are",
+        "singing",
+        "and",
+        "dancing",
+        "and",
+        "everyone",
+        "is",
+        "laughing"
+      ],
+      "extraTiles": [
+        "laugh",
+        "sing"
+      ],
+      "cloze": {
+        "stem": "The girls are singing and dancing, and everyone ___ laughing.",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "am",
+          "do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s08",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "He works in a shop, but he is not working this week.",
+      "cn": "他在商店工作，但这周不上班。",
+      "altEn": [
+        "He works in a shop, but he isn't working this week.",
+        "He works in a shop, but he's not working this week.",
+        "He works in a store, but he is not working this week.",
+        "He works in a store, but he isn't working this week.",
+        "He works in a store, but he's not working this week.",
+        "He works at a shop, but he is not working this week.",
+        "He works at a shop, but he isn't working this week.",
+        "He works at a shop, but he's not working this week.",
+        "He works at a store, but he is not working this week.",
+        "He works at a store, but he isn't working this week.",
+        "He works at a store, but he's not working this week.",
+        "He works in a shop, but this week he is not working.",
+        "He works in a shop, but this week he isn't working.",
+        "He works in a shop, but this week he's not working.",
+        "He works in a shop, but he is not at work this week.",
+        "He works in a shop, but he isn't at work this week.",
+        "He works in a shop, but he's not at work this week.",
+        "He works in a shop, but he is off work this week.",
+        "He works in a shop, but he's off work this week.",
+        "He works in a shop, but he is off this week.",
+        "He works in a shop, but he's off this week."
+      ],
+      "avoid": [],
+      "target": [
+        "work"
+      ],
+      "reviewWords": [
+        "work"
+      ],
+      "tiles": [
+        "he",
+        "works",
+        "in",
+        "a",
+        "shop",
+        "but",
+        "he",
+        "is",
+        "not",
+        "working",
+        "this",
+        "week"
+      ],
+      "extraTiles": [
+        "work",
+        "do"
+      ],
+      "cloze": {
+        "stem": "He works in a shop, but he is not ___ this week.",
+        "answer": "working",
+        "distractors": [
+          "work",
+          "works",
+          "worked"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s09",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Look at those boys. They are carrying a very big table.",
+      "cn": "看那些男孩，他们抬着一张很大的桌子。",
+      "altEn": [
+        "Look at those boys. They're carrying a very big table.",
+        "Look at those boys. They are carrying a very large table.",
+        "Look at those boys. They're carrying a very large table.",
+        "Look at those boys. They are carrying a really big table.",
+        "Look at those boys. They're carrying a really big table.",
+        "Look at those boys. They are carrying a huge table.",
+        "Look at those boys. They're carrying a huge table."
+      ],
+      "avoid": [],
+      "target": [
+        "look at",
+        "carry"
+      ],
+      "reviewWords": [
+        "carry"
+      ],
+      "tiles": [
+        "look",
+        "at",
+        "those",
+        "boys",
+        "they",
+        "are",
+        "carrying",
+        "a",
+        "very",
+        "big",
+        "table"
+      ],
+      "extraTiles": [
+        "that",
+        "carry"
+      ],
+      "cloze": {
+        "stem": "Look at ___ boys. They are carrying a very big table.",
+        "answer": "those",
+        "distractors": [
+          "that",
+          "this",
+          "it"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "happening-now.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "I usually do homework in the evening, but I am doing it now.",
+      "cn": "我平时晚上做作业，但现在我正在做。",
+      "altEn": [
+        "I usually do homework in the evening, but I'm doing it now.",
+        "I usually do my homework in the evening, but now I'm doing it.",
+        "I usually do homework in the evening, but now I am doing it.",
+        "I usually do homework in the evening, but now I'm doing it.",
+        "I usually do homework in the evening, but I am doing it right now.",
+        "I usually do homework in the evening, but I'm doing it right now.",
+        "I usually do homework in the evening, but I am doing it at the moment.",
+        "I usually do homework in the evening, but I'm doing it at the moment.",
+        "I usually do my homework in the evening, but I am doing it now.",
+        "I usually do my homework in the evening, but I'm doing it now.",
+        "I usually do my homework in the evening, but now I am doing it.",
+        "I usually do my homework in the evening, but I am doing it right now.",
+        "I usually do my homework in the evening, but I'm doing it right now.",
+        "I usually do my homework in the evening, but I am doing it at the moment.",
+        "I usually do my homework in the evening, but I'm doing it at the moment.",
+        "I usually do homework at night, but I am doing it now.",
+        "I usually do homework at night, but I'm doing it now.",
+        "I usually do homework in the evenings, but I am doing it now.",
+        "I usually do homework in the evenings, but I'm doing it now.",
+        "I usually do my homework at night, but I am doing it now.",
+        "I usually do my homework at night, but I'm doing it now.",
+        "I usually do my homework in the evenings, but I am doing it now.",
+        "I usually do my homework in the evenings, but I'm doing it now."
+      ],
+      "avoid": [],
+      "target": [
+        "usually",
+        "do homework"
+      ],
+      "reviewWords": [
+        "usually"
+      ],
+      "tiles": [
+        "I",
+        "usually",
+        "do",
+        "homework",
+        "in",
+        "the",
+        "evening",
+        "but",
+        "I",
+        "am",
+        "doing",
+        "it",
+        "now"
+      ],
+      "extraTiles": [
+        "does",
+        "make"
+      ],
+      "cloze": {
+        "stem": "I usually ___ homework in the evening, but I am doing it now.",
+        "answer": "do",
+        "distractors": [
+          "doing",
+          "does",
+          "done"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

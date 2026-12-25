@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "happening-now",
+  "points": [
+    {
+      "id": "happening-now.g1",
+      "title": "正在做：be + 动词-ing",
+      "explain": "说此刻正在做的事，要两样东西：am / is / are，加动词-ing，少一个都不行。中文一个“在”字就够，所以常常漏掉 be。拼写：make 去掉 e 变 making，run、sit 双写最后的字母变 running、sitting。",
+      "pattern": "主语 + am / is / are + 动词-ing",
+      "examples": [
+        {
+          "en": "I am washing the car.",
+          "cn": "我正在洗车。"
+        },
+        {
+          "en": "The children are playing outside.",
+          "cn": "孩子们在外面玩。"
+        },
+        {
+          "en": "Look! It is snowing.",
+          "cn": "看！下雪了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She reading a book.",
+          "right": "She is reading a book.",
+          "why": "漏了 is。-ing 不能单独当谓语。"
+        },
+        {
+          "wrong": "They are play football.",
+          "right": "They are playing football.",
+          "why": "有了 are，动词还要加 -ing。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "happening-now.g1.q1",
+          "stem": "Be quiet! The baby ___.",
+          "cn": "",
+          "options": [
+            "sleeping",
+            "is sleep",
+            "are sleeping",
+            "is sleeping"
+          ],
+          "answer": "is sleeping",
+          "explain": "The baby 是一个，用 is，动词加 -ing，两样都要有。"
+        },
+        {
+          "id": "happening-now.g1.q2",
+          "stem": "We ___ for the bus now.",
+          "cn": "",
+          "options": [
+            "is waiting",
+            "are waiting",
+            "waiting",
+            "are wait"
+          ],
+          "answer": "are waiting",
+          "explain": "We 配 are，动词用 waiting。"
+        },
+        {
+          "id": "happening-now.g1.q3",
+          "stem": "He is ___ in the park.",
+          "cn": "",
+          "options": [
+            "runing",
+            "runs",
+            "running",
+            "run"
+          ],
+          "answer": "running",
+          "explain": "is 后面用 -ing 形式，run 要双写 n。"
+        }
+      ],
+      "related": [
+        "现在进行时"
+      ]
+    },
+    {
+      "id": "happening-now.g2",
+      "title": "没在做、在做吗：还是动 be",
+      "explain": "句子里已经有 am / is / are，否定就在它后面加 not，提问就把它提前，不用 do / does 帮忙。用 What、Where 提问时，疑问词放最前，be 紧跟其后，再说主语。",
+      "pattern": "主语 + be + not + 动词-ing；（疑问词 +）be + 主语 + 动词-ing ?",
+      "examples": [
+        {
+          "en": "I'm not working today.",
+          "cn": "我今天不上班。"
+        },
+        {
+          "en": "Are you listening to me?",
+          "cn": "你在听我说话吗？"
+        },
+        {
+          "en": "Where are they going?",
+          "cn": "他们要去哪儿？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Do you watching TV?",
+          "right": "Are you watching TV?",
+          "why": "后面是 watching，提问用 are，不用 do。"
+        },
+        {
+          "wrong": "What you are reading?",
+          "right": "What are you reading?",
+          "why": "中文“你在读什么”语序不变，英语要把 are 放到 you 前面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "happening-now.g2.q1",
+          "stem": "___ he washing the car?",
+          "cn": "",
+          "options": [
+            "Is",
+            "Does",
+            "Are",
+            "Do"
+          ],
+          "answer": "Is",
+          "explain": "看到 washing 就用 be 动词，he 配 Is。"
+        },
+        {
+          "id": "happening-now.g2.q2",
+          "stem": "They ___ studying. They are sleeping.",
+          "cn": "",
+          "options": [
+            "don't",
+            "isn't",
+            "not",
+            "aren't"
+          ],
+          "answer": "aren't",
+          "explain": "studying 前面要有 be，They 的否定用 aren't。"
+        },
+        {
+          "id": "happening-now.g2.q3",
+          "stem": "What ___ you looking at?",
+          "cn": "",
+          "options": [
+            "do",
+            "are",
+            "is",
+            "does"
+          ],
+          "answer": "are",
+          "explain": "looking 要和 be 搭配，you 配 are。"
+        }
+      ],
+      "related": [
+        "现在进行时",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "happening-now.g3",
+      "title": "平时做，还是现在做",
+      "explain": "看时间词：every day、usually 说习惯，用一般现在时；now、Look!、Listen! 说眼前，用 be + 动词-ing。like、know、want 表示想法和感受，说现在也不用 -ing，中文“我知道”就是 I know。",
+      "pattern": "习惯：动词原形 / 动词-s；此刻：am / is / are + 动词-ing",
+      "examples": [
+        {
+          "en": "I usually drink tea, but today I am drinking coffee.",
+          "cn": "我平时喝茶，但今天在喝咖啡。"
+        },
+        {
+          "en": "She takes the bus to work every day.",
+          "cn": "她每天坐公交车上班。"
+        },
+        {
+          "en": "I know your brother.",
+          "cn": "我认识你弟弟。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I am knowing the answer.",
+          "right": "I know the answer.",
+          "why": "know 说的是状态，不是动作，不加 -ing。"
+        },
+        {
+          "wrong": "Listen! She sings.",
+          "right": "Listen! She is singing.",
+          "why": "Listen! 提示事情正在发生，用 be + -ing。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "happening-now.g3.q1",
+          "stem": "My dad usually ___ up at six.",
+          "cn": "",
+          "options": [
+            "get",
+            "is getting",
+            "gets",
+            "getting"
+          ],
+          "answer": "gets",
+          "explain": "usually 说的是习惯，主语是一个人，用 gets。"
+        },
+        {
+          "id": "happening-now.g3.q2",
+          "stem": "Where is Tom? He ___ a shower now.",
+          "cn": "",
+          "options": [
+            "is having",
+            "has",
+            "have",
+            "having"
+          ],
+          "answer": "is having",
+          "explain": "now 提示正在进行，用 is having。"
+        },
+        {
+          "id": "happening-now.g3.q3",
+          "stem": "I ___ her phone number.",
+          "cn": "",
+          "options": [
+            "am knowing",
+            "knows",
+            "knowing",
+            "know"
+          ],
+          "answer": "know",
+          "explain": "know 表示状态，不用进行时；I 后面用原形。"
+        }
+      ],
+      "related": [
+        "现在进行时",
+        "一般现在时",
+        "频率副词"
+      ]
+    }
+  ]
+}

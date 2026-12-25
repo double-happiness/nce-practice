@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "greetings-intro",
+  "points": [
+    {
+      "id": "greetings-intro.g1",
+      "title": "谁在做主语：I / you / he / she / it / we / they",
+      "explain": "说“谁怎么样”，先把“谁”放在句首。中文里“他、她、它”读音一样，英语要分清：男的用 he，女的用 she，东西和天气用 it。I 永远大写；you 既是“你”也是“你们”。中文常省掉主语，英语不能省。",
+      "pattern": "人称代词 + am / is / are + ……",
+      "examples": [
+        {
+          "en": "We are from China.",
+          "cn": "我们来自中国。"
+        },
+        {
+          "en": "It is cold today.",
+          "cn": "今天很冷。"
+        },
+        {
+          "en": "They are busy today.",
+          "cn": "他们今天很忙。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Is very hot.",
+          "right": "It is very hot.",
+          "why": "中文说“很热”就够了，英语说天气必须有主语 it。"
+        },
+        {
+          "wrong": "Mum is at home. He is tired.",
+          "right": "Mum is at home. She is tired.",
+          "why": "妈妈是女性，用 she。开口前先想一下是男是女。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "greetings-intro.g1.q1",
+          "stem": "Dad is at home. ___ is tired.",
+          "cn": "爸爸在家，他累了。",
+          "options": [
+            "She",
+            "They",
+            "He",
+            "We"
+          ],
+          "answer": "He",
+          "explain": "爸爸是男性，一个人，用 He。"
+        },
+        {
+          "id": "greetings-intro.g1.q2",
+          "stem": "Tom and Amy are at home. ___ are hungry.",
+          "cn": "",
+          "options": [
+            "They",
+            "He",
+            "She",
+            "It"
+          ],
+          "answer": "They",
+          "explain": "Tom 和 Amy 是两个人，后面又是 are，用 They。"
+        },
+        {
+          "id": "greetings-intro.g1.q3",
+          "stem": "___ is sunny today.",
+          "cn": "今天天气晴朗。",
+          "options": [
+            "I",
+            "You",
+            "They",
+            "It"
+          ],
+          "answer": "It",
+          "explain": "说天气用 It 作主语，it 配 is。"
+        }
+      ],
+      "related": [
+        "人称代词"
+      ]
+    },
+    {
+      "id": "greetings-intro.g2",
+      "title": "am / is / are 跟着主语走",
+      "explain": "口诀：我用 am，你用 are，他她它用 is，两个或更多都用 are。中文说“我很累”没有“是”，英语却不能少了 be 动词：I am tired。看到人名先数人数：一个人用 is，两个人用 are。",
+      "pattern": "I am … / He, She, It is … / You, We, They are …",
+      "examples": [
+        {
+          "en": "I am a little tired.",
+          "cn": "我有点累。"
+        },
+        {
+          "en": "Ben is at work.",
+          "cn": "本在上班。"
+        },
+        {
+          "en": "You and Lucy are early.",
+          "cn": "你和露西来早了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I very happy.",
+          "right": "I am very happy.",
+          "why": "“很”只对应 very，形容词前还要有 be 动词。"
+        },
+        {
+          "wrong": "Tom and I am friends.",
+          "right": "Tom and I are friends.",
+          "why": "别被旁边的 I 骗了，主语是两个人，用 are。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "greetings-intro.g2.q1",
+          "stem": "Lily ___ ten today.",
+          "cn": "",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "is",
+          "explain": "Lily 是一个人，相当于 she，用 is。"
+        },
+        {
+          "id": "greetings-intro.g2.q2",
+          "stem": "Lily and Jack ___ late.",
+          "cn": "",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explain": "两个人作主语，用 are。"
+        },
+        {
+          "id": "greetings-intro.g2.q3",
+          "stem": "I ___ from Shanghai.",
+          "cn": "",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "am",
+          "explain": "I 只配 am。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "人称代词"
+      ]
+    },
+    {
+      "id": "greetings-intro.g3",
+      "title": "说“不是”和问“是吗”",
+      "explain": "否定：在 be 后面加 not，is not 可缩成 isn't，are not 可缩成 aren't。提问：把 be 提到主语前面，不用找词翻译“吗”。简短回答 Yes 时不能缩写，要说 Yes, I am.；回答 No 可以缩写：No, I'm not.",
+      "pattern": "主语 + be + not … / Am, Is, Are + 主语 + … ?",
+      "examples": [
+        {
+          "en": "I am not hungry.",
+          "cn": "我不饿。"
+        },
+        {
+          "en": "Are you busy now?",
+          "cn": "你现在忙吗？"
+        },
+        {
+          "en": "Is she from Canada?",
+          "cn": "她来自加拿大吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You are cold?",
+          "right": "Are you cold?",
+          "why": "日常口语有时靠升调这样问，但标准问法是把 are 提前，先练熟这个。"
+        },
+        {
+          "wrong": "Are you Chinese? Yes, I'm.",
+          "right": "Are you Chinese? Yes, I am.",
+          "why": "Yes 的简短回答以 be 结尾，不能缩写。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "greetings-intro.g3.q1",
+          "stem": "___ they at home?",
+          "cn": "",
+          "options": [
+            "Is",
+            "Am",
+            "Be",
+            "Are"
+          ],
+          "answer": "Are",
+          "explain": "they 配 are，提问时放到句首。"
+        },
+        {
+          "id": "greetings-intro.g3.q2",
+          "stem": "Is he at home? Yes, he ___.",
+          "cn": "",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "is",
+          "explain": "用 is 问就用 is 答，主语是 he。"
+        },
+        {
+          "id": "greetings-intro.g3.q3",
+          "stem": "Ben ___ late. He is early.",
+          "cn": "",
+          "options": [
+            "aren't",
+            "not",
+            "isn't",
+            "am not"
+          ],
+          "answer": "isn't",
+          "explain": "Ben 是一个人，否定用 isn't；单独一个 not 缺少 be 动词。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "疑问句"
+      ]
+    }
+  ]
+}

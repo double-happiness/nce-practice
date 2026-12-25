@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "daily-routine.st1",
+  "unit": "daily-routine",
+  "title": "Breakfast for Pudding",
+  "titleCn": "布丁的早饭",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "lane",
+      "name": "Mrs Lane"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ivy and Omar live in the same flat, but they work at different times.",
+      "cn": "艾薇和奥马尔住在同一套公寓，但上班时间不一样。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy works in a bakery. She gets up at five and feeds Pudding, the cat.",
+      "cn": "艾薇在面包店上班。她五点起床，给猫咪布丁喂食。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar works at a hospital at night. He comes home at seven.",
+      "cn": "奥马尔在医院上夜班，七点回家。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Good morning, Pudding. Do you want breakfast?",
+      "cn": "早上好，布丁。你想吃早饭吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pudding always looks hungry. He never says no.",
+      "cn": "布丁总是一副很饿的样子，从来不拒绝。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday, Ivy and Omar have lunch together.",
+      "cn": "星期天，艾薇和奥马尔一起吃午饭。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Pudding is so fat! I don't understand. He has breakfast at five.",
+      "cn": "布丁太胖了！我真不明白。它五点就吃早饭了。"
+    },
+    {
+      "speaker": "omar",
+      "en": "At five? But I give him breakfast at seven!",
+      "cn": "五点？可我七点也给它吃早饭！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then their neighbour, Mrs Lane, comes to the door.",
+      "cn": "这时，邻居莱恩太太来到了门口。"
+    },
+    {
+      "speaker": "lane",
+      "en": "Hello! Is this your cat? He visits me every day at nine.",
+      "cn": "你们好！这是你们的猫吗？它每天九点都来找我。"
+    },
+    {
+      "speaker": "omar",
+      "en": "What does he do at your home?",
+      "cn": "它在您家做什么？"
+    },
+    {
+      "speaker": "lane",
+      "en": "He eats breakfast, of course. The poor cat is so hungry!",
+      "cn": "当然是吃早饭啦。可怜的猫咪，饿坏了！"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Three breakfasts! Pudding, you work very hard!",
+      "cn": "三顿早饭！布丁，你可真够忙的！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "daily-routine.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "奥马尔什么时候回家？",
+      "options": [
+        "At nine",
+        "At seven",
+        "At five"
+      ],
+      "answer": "At seven",
+      "explain": "第 3 行说 He comes home at seven。"
+    },
+    {
+      "id": "daily-routine.st1.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "want",
+        "Do",
+        "breakfast?",
+        "you"
+      ],
+      "answers": [
+        "Do you want breakfast?"
+      ],
+      "hideLine": 4,
+      "explain": "一般现在时的疑问句用 Do 开头，动词用原形 want。"
+    },
+    {
+      "id": "daily-routine.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "到这里，两人发现了什么？",
+      "options": [
+        "Pudding eats fish at night.",
+        "Pudding never eats breakfast.",
+        "Pudding eats breakfast twice."
+      ],
+      "answer": "Pudding eats breakfast twice.",
+      "explain": "艾薇五点喂一次，奥马尔七点又喂一次。twice 是“两次”。"
+    },
+    {
+      "id": "daily-routine.st1.c4",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "它在您家做什么？",
+        "它在您家睡哪里？",
+        "它什么时候去您家？"
+      ],
+      "answer": "它在您家做什么？",
+      "hideLine": 11,
+      "explain": "What does he do 问的是“它做什么”。"
+    },
+    {
+      "id": "daily-routine.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "莱恩太太觉得布丁怎么样？",
+      "options": [
+        "He is lazy.",
+        "He is fat.",
+        "He is hungry."
+      ],
+      "answer": "He is hungry.",
+      "explain": "她说 The poor cat is so hungry，不知道它已经吃过两顿了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bakery",
+      "cn": "面包店"
+    },
+    {
+      "word": "feed",
+      "cn": "喂"
+    },
+    {
+      "word": "visit",
+      "cn": "拜访"
+    },
+    {
+      "word": "twice",
+      "cn": "两次"
+    },
+    {
+      "word": "poor",
+      "cn": "可怜的"
+    }
+  ]
+}

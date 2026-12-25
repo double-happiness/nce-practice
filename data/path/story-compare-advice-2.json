@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "id": "compare-advice.st2",
+  "unit": "compare-advice",
+  "title": "The Worst Magician",
+  "titleCn": "最差的魔术师",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "eli",
+      "name": "Eli"
+    },
+    {
+      "id": "kira",
+      "name": "Kira"
+    },
+    {
+      "id": "otto",
+      "name": "Grandpa Otto"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Eli loved magic, but he was the most nervous boy in his class.",
+      "cn": "伊莱喜欢魔术，可他是班里最容易紧张的男孩。"
+    },
+    {
+      "speaker": "eli",
+      "en": "The school show is tonight, and I can only do three tricks. What should I do?",
+      "cn": "学校演出就在今晚，我只会变三个魔术。我该怎么办？"
+    },
+    {
+      "speaker": "kira",
+      "en": "You should wear a bigger hat. Good magicians have big hats!",
+      "cn": "你应该戴一顶更大的帽子。厉害的魔术师都戴大帽子！"
+    },
+    {
+      "speaker": "otto",
+      "en": "You shouldn't worry. Just smile, Eli.",
+      "cn": "你不用担心。保持微笑就好，伊莱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, Eli walked onto the stage. His new hat was bigger than his head.",
+      "cn": "那天晚上，伊莱走上舞台。他的新帽子比脑袋还大。"
+    },
+    {
+      "speaker": "eli",
+      "en": "Good evening! I can make this egg disappear!",
+      "cn": "晚上好！我能让这个鸡蛋消失！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The hat fell over his eyes, and he dropped the egg on his shoes.",
+      "cn": "帽子滑下来遮住了眼睛，鸡蛋掉在了他的鞋上。"
+    },
+    {
+      "speaker": "eli",
+      "en": "Look! It isn't in my hand now!",
+      "cn": "看！它现在不在我手里了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Some people laughed. Eli's face was red, but he didn't stop.",
+      "cn": "有些人笑了。伊莱脸红了，但他没有停下来。"
+    },
+    {
+      "speaker": "eli",
+      "en": "Kira, I can find your card. Is it the king?",
+      "cn": "基拉，我能找到你的牌。是国王吗？"
+    },
+    {
+      "speaker": "kira",
+      "en": "No, it isn't. It's the queen.",
+      "cn": "不是，是王后。"
+    },
+    {
+      "speaker": "eli",
+      "en": "Of course! The king is on holiday.",
+      "cn": "当然！国王去度假了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "People laughed louder. For the last trick, Eli opened a box.",
+      "cn": "大家笑得更大声了。最后一个魔术，伊莱打开了一个箱子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He wanted his white rabbit, but he found Grandpa's slippers.",
+      "cn": "他要的是他的白兔，找到的却是爷爷的拖鞋。"
+    },
+    {
+      "speaker": "eli",
+      "en": "Ladies and gentlemen, my rabbit is now a pair of slippers!",
+      "cn": "女士们先生们，我的兔子现在变成了一双拖鞋！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone stood up and laughed. It was the funniest show of the year.",
+      "cn": "所有人都站了起来，哈哈大笑。这是全年最好笑的演出。"
+    },
+    {
+      "speaker": "otto",
+      "en": "You are the worst magician in town, Eli, and the best comedian!",
+      "cn": "伊莱，你是镇上最差的魔术师，也是最棒的喜剧演员！"
+    },
+    {
+      "speaker": "eli",
+      "en": "Thanks, Grandpa! Should I learn better tricks?",
+      "cn": "谢谢爷爷！我应该学些更好的魔术吗？"
+    },
+    {
+      "speaker": "kira",
+      "en": "No, you shouldn't. You should buy more eggs!",
+      "cn": "不用。你应该多买些鸡蛋！"
+    },
+    {
+      "speaker": "otto",
+      "en": "And can I have my slippers back? My feet are cold!",
+      "cn": "还有，能把拖鞋还给我吗？我的脚好冷！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "compare-advice.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "基拉给了伊莱什么建议？",
+      "options": [
+        "Wear a bigger hat",
+        "Learn a new trick",
+        "Buy a rabbit"
+      ],
+      "answer": "Wear a bigger hat",
+      "explain": "她说 You should wear a bigger hat。"
+    },
+    {
+      "id": "compare-advice.st2.c2",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "make",
+        "can",
+        "egg",
+        "disappear!",
+        "I",
+        "this"
+      ],
+      "answers": [
+        "I can make this egg disappear!"
+      ],
+      "hideLine": 6,
+      "explain": "can 后面用动词原形 make；make + 东西 + 动词原形表示“让……做”。"
+    },
+    {
+      "id": "compare-advice.st2.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "鸡蛋怎么了？",
+      "options": [
+        "It was in his hat.",
+        "It fell on his shoes.",
+        "It disappeared."
+      ],
+      "answer": "It fell on his shoes.",
+      "explain": "伊莱把鸡蛋掉在了自己的鞋上，并没有真的变没。"
+    },
+    {
+      "id": "compare-advice.st2.c4",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对不起！王后去度假了。",
+        "当然！国王去度假了。",
+        "当然！国王今天生病了。"
+      ],
+      "answer": "当然！国王去度假了。",
+      "hideLine": 12,
+      "explain": "on holiday 是“在度假”。"
+    },
+    {
+      "id": "compare-advice.st2.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "爷爷觉得伊莱怎么样？",
+      "options": [
+        "He is too serious.",
+        "He is a great magician.",
+        "He is very funny."
+      ],
+      "answer": "He is very funny.",
+      "explain": "爷爷说他是最差的魔术师、最棒的喜剧演员，也就是说他很好笑。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "magician",
+      "cn": "魔术师"
+    },
+    {
+      "word": "trick",
+      "cn": "戏法，把戏"
+    },
+    {
+      "word": "disappear",
+      "cn": "消失"
+    },
+    {
+      "word": "holiday",
+      "cn": "假期"
+    },
+    {
+      "word": "slippers",
+      "cn": "拖鞋"
+    },
+    {
+      "word": "comedian",
+      "cn": "喜剧演员"
+    }
+  ]
+}

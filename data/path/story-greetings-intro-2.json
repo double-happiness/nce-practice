@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "greetings-intro.st2",
+  "unit": "greetings-intro",
+  "title": "Who Is Coco?",
+  "titleCn": "可可是谁？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "coco",
+      "name": "Coco"
+    },
+    {
+      "id": "bell",
+      "name": "Mrs Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ben is new here. He is at the door of Flat 5.",
+      "cn": "本刚搬来这里。他站在 5 号公寓的门口。"
+    },
+    {
+      "speaker": "coco",
+      "en": "Hello! Hello!",
+      "cn": "你好！你好！"
+    },
+    {
+      "speaker": "ben",
+      "en": "Hello! I'm Ben, from Flat 6. Who are you?",
+      "cn": "你好！我是 6 号公寓的本。你是谁？"
+    },
+    {
+      "speaker": "coco",
+      "en": "I am Coco. I am beautiful!",
+      "cn": "我是可可。我很漂亮！"
+    },
+    {
+      "speaker": "ben",
+      "en": "Oh! Nice to meet you, Coco. Are you alone?",
+      "cn": "哦！很高兴认识你，可可。你一个人在家吗？"
+    },
+    {
+      "speaker": "coco",
+      "en": "I am hungry! I am hungry!",
+      "cn": "我饿了！我饿了！"
+    },
+    {
+      "speaker": "ben",
+      "en": "Are you OK? Is Mrs Bell at home?",
+      "cn": "你没事吧？贝尔太太在家吗？"
+    },
+    {
+      "speaker": "coco",
+      "en": "Coco is good. Ben is bad!",
+      "cn": "可可乖，本坏！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben is not happy now.",
+      "cn": "这下本不高兴了。"
+    },
+    {
+      "speaker": "bell",
+      "en": "Good evening! I am Mrs Bell. Are you OK?",
+      "cn": "晚上好！我是贝尔太太。你还好吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "I am fine, but Coco is hungry. And she is rude!",
+      "cn": "我没事，可是可可饿了，而且她很没礼貌！"
+    },
+    {
+      "speaker": "bell",
+      "en": "Coco? Oh, I am so sorry!",
+      "cn": "可可？哎呀，真对不起！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Coco is in the kitchen. She is small, green and very loud.",
+      "cn": "可可在厨房里。她小小的、绿绿的，嗓门特别大。"
+    },
+    {
+      "speaker": "bell",
+      "en": "Coco is the parrot!",
+      "cn": "可可就是那只鹦鹉！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "greetings-intro.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "本住在哪里？",
+      "options": [
+        "Flat 6",
+        "Flat 4",
+        "Flat 5"
+      ],
+      "answer": "Flat 6",
+      "explain": "他自我介绍说 I'm Ben, from Flat 6；5 号是他正站着的门口。"
+    },
+    {
+      "id": "greetings-intro.st2.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我生气了！我生气了！",
+        "我饿了！我饿了！",
+        "我累了！我累了！"
+      ],
+      "answer": "我饿了！我饿了！",
+      "hideLine": 6,
+      "explain": "hungry 是“饿的”，不要和 angry（生气的）混淆。"
+    },
+    {
+      "id": "greetings-intro.st2.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "at",
+        "Mrs",
+        "Bell",
+        "home?",
+        "Is"
+      ],
+      "answers": [
+        "Is Mrs Bell at home?"
+      ],
+      "hideLine": 7,
+      "explain": "疑问句以 Is 开头，后面接主语 Mrs Bell。"
+    },
+    {
+      "id": "greetings-intro.st2.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "本为什么不高兴？",
+      "options": [
+        "Mrs Bell is late.",
+        "Coco is rude to him.",
+        "He is hungry."
+      ],
+      "answer": "Coco is rude to him.",
+      "explain": "可可刚说 Ben is bad，很没礼貌。"
+    },
+    {
+      "id": "greetings-intro.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "可可到底是谁？",
+      "options": [
+        "The cook",
+        "The new neighbour",
+        "The parrot"
+      ],
+      "answer": "The parrot",
+      "explain": "贝尔太太最后说 Coco is the parrot。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "flat",
+      "cn": "公寓"
+    },
+    {
+      "word": "alone",
+      "cn": "独自的"
+    },
+    {
+      "word": "rude",
+      "cn": "没礼貌的"
+    },
+    {
+      "word": "loud",
+      "cn": "大声的，吵的"
+    },
+    {
+      "word": "parrot",
+      "cn": "鹦鹉"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "id": "compare-advice.st1",
+  "unit": "compare-advice",
+  "title": "The Tallest Sunflower",
+  "titleCn": "最高的向日葵",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "stan",
+      "name": "Stan"
+    },
+    {
+      "id": "paula",
+      "name": "Paula"
+    },
+    {
+      "id": "judge",
+      "name": "Judge"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Stan and Paula were neighbours. They both wanted to grow the tallest sunflower in town.",
+      "cn": "斯坦和葆拉是邻居。两个人都想种出镇上最高的向日葵。"
+    },
+    {
+      "speaker": "stan",
+      "en": "My sunflower is taller than your sunflower this year.",
+      "cn": "今年我的向日葵比你的高。"
+    },
+    {
+      "speaker": "paula",
+      "en": "Taller? You should clean your glasses, Stan!",
+      "cn": "更高？斯坦，你该擦擦眼镜了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Stan bought the most expensive plant food in the shop.",
+      "cn": "斯坦买了店里最贵的花肥。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Paula played music to her flower every evening.",
+      "cn": "葆拉每天晚上给她的花放音乐。"
+    },
+    {
+      "speaker": "stan",
+      "en": "Can you turn off that music? My flower can't sleep!",
+      "cn": "你能把音乐关了吗？我的花都睡不着了！"
+    },
+    {
+      "speaker": "paula",
+      "en": "Then your flower should learn to dance!",
+      "cn": "那你的花应该学学跳舞！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In August, a judge came to their gardens.",
+      "cn": "八月，一位评委来到了他们的花园。"
+    },
+    {
+      "speaker": "judge",
+      "en": "Stan's flower is two metres tall. Paula's flower is two metres tall, too.",
+      "cn": "斯坦的花高两米。葆拉的花也高两米。"
+    },
+    {
+      "speaker": "stan",
+      "en": "That can't be right! You should look again.",
+      "cn": "这不可能！您应该再量一次。"
+    },
+    {
+      "speaker": "judge",
+      "en": "They are the same. But what is that behind the fence?",
+      "cn": "它们一样高。不过，篱笆后面那是什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a third sunflower between the two gardens. It was much taller!",
+      "cn": "两个花园之间还有第三棵向日葵。它高多了！"
+    },
+    {
+      "speaker": "judge",
+      "en": "This is the tallest sunflower in town! Who planted it?",
+      "cn": "这才是镇上最高的向日葵！是谁种的？"
+    },
+    {
+      "speaker": "paula",
+      "en": "I didn't. Did you, Stan?",
+      "cn": "不是我。是你吗，斯坦？"
+    },
+    {
+      "speaker": "stan",
+      "en": "No, but I think it ate my plant food.",
+      "cn": "不是，不过我看它吃了我的花肥。"
+    },
+    {
+      "speaker": "paula",
+      "en": "And it listened to my music!",
+      "cn": "它还听了我的音乐！"
+    },
+    {
+      "speaker": "judge",
+      "en": "Then you should share the prize. It is a dinner for two.",
+      "cn": "那你们应该分享这个奖品：一顿双人晚餐。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They argued all evening, but it was the best dinner of the year.",
+      "cn": "他们争论了一整晚，但那是一年里最棒的一顿晚餐。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "compare-advice.st1.c1",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "更高？斯坦，你该浇浇花了！",
+        "更高？斯坦，你该擦擦眼镜了！",
+        "更矮？斯坦，你该买副新眼镜了！"
+      ],
+      "answer": "更高？斯坦，你该擦擦眼镜了！",
+      "hideLine": 3,
+      "explain": "should 是“应该”，clean your glasses 是“擦眼镜”。"
+    },
+    {
+      "id": "compare-advice.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "葆拉为她的花做了什么？",
+      "options": [
+        "She put it in the house.",
+        "She bought expensive food for it.",
+        "She played music to it."
+      ],
+      "answer": "She played music to it.",
+      "explain": "葆拉每晚放音乐；买最贵花肥的是斯坦。"
+    },
+    {
+      "id": "compare-advice.st1.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "两个人的花，哪一棵更高？",
+      "options": [
+        "They are the same.",
+        "Paula's flower is taller.",
+        "Stan's flower is taller."
+      ],
+      "answer": "They are the same.",
+      "explain": "评委说两棵花都是两米高。"
+    },
+    {
+      "id": "compare-advice.st1.c4",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "town!",
+        "is",
+        "tallest",
+        "sunflower",
+        "This",
+        "the",
+        "in"
+      ],
+      "answers": [
+        "This is the tallest sunflower in town!"
+      ],
+      "hideLine": 13,
+      "explain": "最高级 tallest 前面要加 the，范围 in town 放在后面。"
+    },
+    {
+      "id": "compare-advice.st1.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "第三棵向日葵为什么长得那么高？",
+      "options": [
+        "The judge planted it.",
+        "It was in the shop.",
+        "It got the food and the music."
+      ],
+      "answer": "It got the food and the music.",
+      "explain": "它长在两个花园之间，既吃到了花肥，又听到了音乐。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sunflower",
+      "cn": "向日葵"
+    },
+    {
+      "word": "plant food",
+      "cn": "花肥"
+    },
+    {
+      "word": "judge",
+      "cn": "评委"
+    },
+    {
+      "word": "fence",
+      "cn": "篱笆"
+    },
+    {
+      "word": "share",
+      "cn": "分享"
+    },
+    {
+      "word": "prize",
+      "cn": "奖品"
+    },
+    {
+      "word": "argue",
+      "cn": "争论"
+    }
+  ]
+}

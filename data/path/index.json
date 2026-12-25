@@ -1,0 +1,4381 @@
+{
+  "format": 1,
+  "levels": [
+    {
+      "cefr": "A1",
+      "title": "入门",
+      "sections": [
+        {
+          "id": "a1-1",
+          "title": "认识彼此",
+          "goal": "能介绍自己和身边的人，说清来自哪里、感觉怎样、怎么联系",
+          "units": [
+            {
+              "id": "greetings-intro",
+              "kind": "core",
+              "theme": "问候与自我介绍",
+              "canDo": "能跟人打招呼，说出自己和他人的姓名、身份"
+            },
+            {
+              "id": "where-from",
+              "kind": "core",
+              "theme": "国家与国籍",
+              "canDo": "能说 My name is...、I am a...，问答来自哪个国家和城市"
+            },
+            {
+              "id": "titles-politeness",
+              "kind": "practice",
+              "practiceOf": [
+                "greetings-intro"
+              ],
+              "theme": "礼貌称呼与道歉",
+              "canDo": "能用得体的称呼打招呼、道歉和告别"
+            },
+            {
+              "id": "feelings-now",
+              "kind": "core",
+              "theme": "情绪与状态",
+              "canDo": "能说出自己和别人此刻的感受，并简单回应"
+            },
+            {
+              "id": "what-are-they-like",
+              "kind": "practice",
+              "practiceOf": [
+                "feelings-now"
+              ],
+              "theme": "性格初印象",
+              "canDo": "能用简单形容词说出对一个人的第一印象"
+            },
+            {
+              "id": "is-it-open",
+              "kind": "core",
+              "theme": "店铺与场所的状态",
+              "canDo": "能问答某个地方开没开门、现在怎么样"
+            },
+            {
+              "id": "family-people",
+              "kind": "core",
+              "theme": "家庭与人际关系",
+              "canDo": "能介绍家人和朋友，说明人物关系"
+            },
+            {
+              "id": "big-family-tree",
+              "kind": "practice",
+              "practiceOf": [
+                "family-people"
+              ],
+              "theme": "亲戚与家谱",
+              "canDo": "能看着家谱说清亲戚之间的关系"
+            },
+            {
+              "id": "numbers-contact",
+              "kind": "core",
+              "theme": "数字与个人信息",
+              "canDo": "能说出我们、他们的号码和地址，听懂年龄等个人信息"
+            },
+            {
+              "id": "pets-and-names",
+              "kind": "practice",
+              "practiceOf": [
+                "family-people",
+                "numbers-contact"
+              ],
+              "theme": "宠物",
+              "canDo": "能说出宠物的名字、年龄和特点"
+            },
+            {
+              "id": "everyday-objects",
+              "kind": "core",
+              "theme": "日常物品",
+              "canDo": "能指着身边的东西说出名称和数量"
+            },
+            {
+              "id": "job-titles",
+              "kind": "practice",
+              "practiceOf": [
+                "greetings-intro",
+                "everyday-objects"
+              ],
+              "theme": "职业名称",
+              "canDo": "能用 a/an 说出自己和别人的职业"
+            },
+            {
+              "id": "in-my-bag",
+              "kind": "practice",
+              "practiceOf": [
+                "everyday-objects"
+              ],
+              "theme": "随身小物",
+              "canDo": "能说出随身带的东西及其特点"
+            },
+            {
+              "id": "irregular-plurals",
+              "kind": "core",
+              "theme": "不规则复数",
+              "canDo": "能正确说出不按 -s 变化的复数"
+            },
+            {
+              "id": "around-the-classroom",
+              "kind": "practice",
+              "practiceOf": [
+                "everyday-objects"
+              ],
+              "theme": "教室里的东西",
+              "canDo": "能指出教室里远近不同的物品"
+            }
+          ]
+        },
+        {
+          "id": "a1-2",
+          "title": "日常节奏",
+          "goal": "能描述物品和人的样子，说清日程、频率和日期",
+          "units": [
+            {
+              "id": "colours-shapes",
+              "kind": "core",
+              "theme": "物品外观",
+              "canDo": "能用颜色、形状和大小描述一件东西，帮别人认出它"
+            },
+            {
+              "id": "patterns-materials",
+              "kind": "practice",
+              "practiceOf": [
+                "colours-shapes"
+              ],
+              "theme": "图案与质地",
+              "canDo": "能说出一件东西的图案和手感"
+            },
+            {
+              "id": "whose-things",
+              "kind": "core",
+              "theme": "物品归属",
+              "canDo": "能问清东西是谁的，并说明归属"
+            },
+            {
+              "id": "old-and-new-things",
+              "kind": "practice",
+              "practiceOf": [
+                "whose-things"
+              ],
+              "theme": "反义形容词",
+              "canDo": "能用成对的反义形容词比较两件物品的状态"
+            },
+            {
+              "id": "daily-routine",
+              "kind": "core",
+              "theme": "日常作息",
+              "canDo": "能说出自己和他人一天的安排及时间"
+            },
+            {
+              "id": "telling-time",
+              "kind": "core",
+              "theme": "钟点表达",
+              "canDo": "能准确说出和听懂几点几分"
+            },
+            {
+              "id": "morning-rush",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine"
+              ],
+              "theme": "早晨的准备",
+              "canDo": "能说出早上出门前要做的事"
+            },
+            {
+              "id": "night-shift",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine"
+              ],
+              "theme": "夜间工作者",
+              "canDo": "能介绍上夜班的人一天怎么过"
+            },
+            {
+              "id": "how-often",
+              "kind": "core",
+              "theme": "习惯与周末",
+              "canDo": "能说明自己做事的频率和周末习惯"
+            },
+            {
+              "id": "weekly-timetable",
+              "kind": "practice",
+              "practiceOf": [
+                "how-often"
+              ],
+              "theme": "课程与社团安排",
+              "canDo": "能看表说出一周里哪天做什么"
+            },
+            {
+              "id": "dates-birthdays",
+              "kind": "core",
+              "theme": "月份、季节与节日",
+              "canDo": "能说出日期、生日和节日所在的月份"
+            },
+            {
+              "id": "public-holidays",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "dates-birthdays"
+              ],
+              "theme": "世界各地的节日日期",
+              "canDo": "能说出几个节日在什么时候、人们做什么"
+            },
+            {
+              "id": "appearance-have-got",
+              "kind": "core",
+              "theme": "外貌",
+              "canDo": "能描述人的长相，让别人认出来"
+            },
+            {
+              "id": "family-resemblance",
+              "kind": "practice",
+              "practiceOf": [
+                "appearance-have-got"
+              ],
+              "theme": "家人之间的相似",
+              "canDo": "能说出家人在长相上的相同和不同"
+            },
+            {
+              "id": "things-we-have",
+              "kind": "core",
+              "theme": "拥有的物品",
+              "canDo": "能问答家里有没有某样东西"
+            }
+          ]
+        },
+        {
+          "id": "a1-3",
+          "title": "喜好与选择",
+          "goal": "能谈喜好、点餐、买衣服、聊学习，说出自己会做什么",
+          "units": [
+            {
+              "id": "likes-hobbies",
+              "kind": "core",
+              "theme": "爱好",
+              "canDo": "能说出自己和别人的喜好，并问对方的看法"
+            },
+            {
+              "id": "music-tastes",
+              "kind": "practice",
+              "practiceOf": [
+                "likes-hobbies"
+              ],
+              "theme": "音乐喜好",
+              "canDo": "能谈喜欢哪类音乐并说明程度"
+            },
+            {
+              "id": "board-game-night",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "likes-hobbies"
+              ],
+              "theme": "桌游与休闲",
+              "canDo": "能说明一个简单游戏怎么玩、是否喜欢"
+            },
+            {
+              "id": "food-shopping",
+              "kind": "core",
+              "theme": "食物与买东西",
+              "canDo": "能说出想买的食物和数量，并问价格"
+            },
+            {
+              "id": "fridge-check",
+              "kind": "practice",
+              "practiceOf": [
+                "appearance-have-got",
+                "food-shopping"
+              ],
+              "theme": "家中存货",
+              "canDo": "能说出家里还有什么、还缺什么"
+            },
+            {
+              "id": "breakfasts-of-the-world",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "food-shopping"
+              ],
+              "theme": "不同国家的早餐",
+              "canDo": "能说出不同地方的人早上吃什么喝什么"
+            },
+            {
+              "id": "ordering-food",
+              "kind": "core",
+              "theme": "小店点单",
+              "canDo": "能看菜单礼貌地点餐，说明要什么、不要什么"
+            },
+            {
+              "id": "what-i-dont-eat",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "appearance-have-got"
+              ],
+              "theme": "饮食禁忌",
+              "canDo": "能说明自己不吃什么并询问食物里有什么"
+            },
+            {
+              "id": "clothes-choices",
+              "kind": "core",
+              "theme": "衣服与尺码",
+              "canDo": "能挑衣服，说明想要哪一件、合不合适"
+            },
+            {
+              "id": "dressing-for-the-day",
+              "kind": "practice",
+              "practiceOf": [
+                "clothes-choices"
+              ],
+              "theme": "场合与着装",
+              "canDo": "能说出不同场合穿什么合适"
+            },
+            {
+              "id": "prices-and-money",
+              "kind": "core",
+              "theme": "金额与大数字",
+              "canDo": "能听懂和说出价格与较大的数字"
+            },
+            {
+              "id": "school-questions",
+              "kind": "core",
+              "theme": "学习与学科",
+              "canDo": "能用完整问句了解别人的学习情况，并说明原因"
+            },
+            {
+              "id": "study-habits",
+              "kind": "practice",
+              "practiceOf": [
+                "school-questions"
+              ],
+              "theme": "学习方式",
+              "canDo": "能问答彼此怎么学习、在哪学习"
+            },
+            {
+              "id": "can-do-skills",
+              "kind": "core",
+              "theme": "能力与特长",
+              "canDo": "能说明自己会做什么、做得怎么样"
+            },
+            {
+              "id": "clever-machines",
+              "kind": "practice",
+              "practiceOf": [
+                "can-do-skills"
+              ],
+              "theme": "家用机器与机器人",
+              "canDo": "能说出一台机器会做和不会做的事"
+            }
+          ]
+        },
+        {
+          "id": "a1-4",
+          "title": "走进社区",
+          "goal": "能聊工作和出行，礼貌请求帮助，说明身体不适并邀请朋友",
+          "units": [
+            {
+              "id": "jobs-workplaces",
+              "kind": "core",
+              "theme": "职业",
+              "canDo": "能介绍一个人的工作内容和工作地点"
+            },
+            {
+              "id": "tools-of-the-trade",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "jobs-workplaces"
+              ],
+              "theme": "工作用具",
+              "canDo": "能说出不同职业的人用什么、做什么"
+            },
+            {
+              "id": "getting-to-work",
+              "kind": "core",
+              "theme": "交通与通勤",
+              "canDo": "能说明出行方式、所需时间和远近"
+            },
+            {
+              "id": "on-the-road",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "getting-to-work"
+              ],
+              "theme": "街上的交通",
+              "canDo": "能描述每天上学路上看到的交通"
+            },
+            {
+              "id": "polite-requests",
+              "kind": "core",
+              "theme": "请求与许可",
+              "canDo": "能礼貌地请人帮忙、征求同意并回应"
+            },
+            {
+              "id": "shared-flat-favours",
+              "kind": "practice",
+              "practiceOf": [
+                "polite-requests"
+              ],
+              "theme": "室友之间帮忙",
+              "canDo": "能向室友提出和回应小请求"
+            },
+            {
+              "id": "phone-and-text",
+              "kind": "practice",
+              "practiceOf": [
+                "polite-requests"
+              ],
+              "theme": "电话与短信",
+              "canDo": "能接打简单电话、留下口信"
+            },
+            {
+              "id": "body-health",
+              "kind": "core",
+              "theme": "身体与小病",
+              "canDo": "能说明哪里疼、需要什么"
+            },
+            {
+              "id": "a-healthy-day",
+              "kind": "practice",
+              "practiceOf": [
+                "how-often",
+                "body-health"
+              ],
+              "theme": "健康习惯",
+              "canDo": "能说出每天需要做什么来保持健康"
+            },
+            {
+              "id": "reasons-and-results",
+              "kind": "core",
+              "theme": "原因与结果",
+              "canDo": "能把原因和结果连成一句话"
+            },
+            {
+              "id": "animals-nature",
+              "kind": "core",
+              "theme": "动物与自然环境",
+              "canDo": "能谈论动物的特点和生活的地方"
+            },
+            {
+              "id": "farm-day",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "animals-nature"
+              ],
+              "theme": "农场的动物与产出",
+              "canDo": "能说出农场动物提供什么、农夫做什么"
+            },
+            {
+              "id": "under-the-sea",
+              "kind": "practice",
+              "practiceOf": [
+                "appearance-have-got",
+                "can-do-skills",
+                "animals-nature"
+              ],
+              "theme": "海洋动物",
+              "canDo": "能说出海洋动物的样子和本领"
+            },
+            {
+              "id": "invite-friends",
+              "kind": "core",
+              "theme": "邀请与聚会",
+              "canDo": "能邀请朋友、提出建议并接受或婉拒"
+            },
+            {
+              "id": "visiting-a-home",
+              "kind": "core",
+              "theme": "做客与待客",
+              "canDo": "能在做客时寒暄、接受招待并道别"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cefr": "A2",
+      "title": "初级",
+      "sections": [
+        {
+          "id": "a2-1",
+          "title": "此处此刻",
+          "goal": "能描述住处和周围，看懂规则，说明正在发生的事",
+          "units": [
+            {
+              "id": "home-directions",
+              "kind": "core",
+              "theme": "住所与方位",
+              "canDo": "能描述住处的布局，问路并指路"
+            },
+            {
+              "id": "furnish-a-flat",
+              "kind": "practice",
+              "practiceOf": [
+                "home-directions"
+              ],
+              "theme": "布置新家",
+              "canDo": "能说明家具放在哪里、为什么放那里"
+            },
+            {
+              "id": "office-floors",
+              "kind": "practice",
+              "practiceOf": [
+                "dates-birthdays",
+                "home-directions"
+              ],
+              "theme": "办公楼与楼层",
+              "canDo": "能告诉别人某个部门在几楼、怎么走"
+            },
+            {
+              "id": "recipe-steps",
+              "kind": "core",
+              "theme": "做菜与说明",
+              "canDo": "能按步骤说明怎样做一道简单的菜"
+            },
+            {
+              "id": "how-to-use-it",
+              "kind": "practice",
+              "practiceOf": [
+                "recipe-steps"
+              ],
+              "theme": "使用说明",
+              "canDo": "能一步步教别人使用一台机器"
+            },
+            {
+              "id": "workout-moves",
+              "kind": "practice",
+              "practiceOf": [
+                "body-health",
+                "recipe-steps"
+              ],
+              "theme": "运动指令",
+              "canDo": "能听懂和说出简单的运动指令"
+            },
+            {
+              "id": "around-town",
+              "kind": "core",
+              "theme": "城市漫步",
+              "canDo": "能描述行走路线和沿途看到的地方"
+            },
+            {
+              "id": "village-map",
+              "kind": "practice",
+              "practiceOf": [
+                "home-directions",
+                "around-town"
+              ],
+              "theme": "乡村与户外地点",
+              "canDo": "能根据地图介绍一个村子有什么、怎么走"
+            },
+            {
+              "id": "enough-for-all",
+              "kind": "core",
+              "theme": "数量与准备",
+              "canDo": "能估算一次活动需要多少东西，说明够不够"
+            },
+            {
+              "id": "waste-less-food",
+              "kind": "practice",
+              "practiceOf": [
+                "enough-for-all"
+              ],
+              "theme": "减少食物浪费",
+              "canDo": "能谈冰箱里的东西够不够、会不会浪费"
+            },
+            {
+              "id": "happening-now",
+              "kind": "core",
+              "theme": "当下动作",
+              "canDo": "能描述此刻正在发生的事，并与平时习惯对比"
+            },
+            {
+              "id": "street-performers",
+              "kind": "practice",
+              "practiceOf": [
+                "home-directions",
+                "happening-now"
+              ],
+              "theme": "街头表演",
+              "canDo": "能现场描述一场街头表演"
+            },
+            {
+              "id": "getting-warmer",
+              "kind": "core",
+              "theme": "正在发生的变化",
+              "canDo": "能描述周围正在慢慢发生的变化"
+            },
+            {
+              "id": "picture-people",
+              "kind": "core",
+              "theme": "人物与场景描述",
+              "canDo": "能描述照片里人物的样子、动作和气氛"
+            },
+            {
+              "id": "video-call-abroad",
+              "kind": "practice",
+              "practiceOf": [
+                "happening-now",
+                "picture-people"
+              ],
+              "theme": "远程聊近况",
+              "canDo": "能在视频通话中说说自己和家人最近在忙什么"
+            },
+            {
+              "id": "someone-somewhere",
+              "kind": "core",
+              "theme": "不确定的人和事",
+              "canDo": "能谈论不确定的人、物和地点"
+            },
+            {
+              "id": "empty-house",
+              "kind": "practice",
+              "practiceOf": [
+                "home-directions",
+                "someone-somewhere"
+              ],
+              "theme": "探索老屋",
+              "canDo": "能描述一栋老房子里有什么、没有什么"
+            },
+            {
+              "id": "house-rules",
+              "kind": "core",
+              "theme": "规则与义务",
+              "canDo": "能说明必须、不必和禁止做的事"
+            },
+            {
+              "id": "pool-rules",
+              "kind": "practice",
+              "practiceOf": [
+                "house-rules"
+              ],
+              "theme": "公共场所的规定",
+              "canDo": "能说明泳池、健身房等地方的规定"
+            },
+            {
+              "id": "signs-and-symbols",
+              "kind": "core",
+              "theme": "标识与告示",
+              "canDo": "能看懂常见标识并向别人解释"
+            }
+          ]
+        },
+        {
+          "id": "a2-2",
+          "title": "过去的故事",
+          "goal": "能讲清过去发生的事、当时的情景和从前的习惯",
+          "units": [
+            {
+              "id": "past-experiences",
+              "kind": "core",
+              "theme": "往事",
+              "canDo": "能讲述过去做过的事"
+            },
+            {
+              "id": "first-day-at-work",
+              "kind": "practice",
+              "practiceOf": [
+                "recipe-steps",
+                "past-experiences"
+              ],
+              "theme": "新工作的开头",
+              "canDo": "能讲述第一天上班的经过和心情"
+            },
+            {
+              "id": "a-meal-to-remember",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences"
+              ],
+              "theme": "难忘的饭",
+              "canDo": "能讲述一次特别的聚餐"
+            },
+            {
+              "id": "town-then-now",
+              "kind": "core",
+              "theme": "家乡变化",
+              "canDo": "能说出一个地方过去的样子和现在的不同"
+            },
+            {
+              "id": "school-days",
+              "kind": "practice",
+              "practiceOf": [
+                "town-then-now"
+              ],
+              "theme": "学生时代",
+              "canDo": "能描述自己上学时的学校和老师"
+            },
+            {
+              "id": "trip-questions",
+              "kind": "core",
+              "theme": "旅行回顾",
+              "canDo": "能询问和回答一次旅行的细节"
+            },
+            {
+              "id": "cycling-holiday",
+              "kind": "practice",
+              "practiceOf": [
+                "around-town",
+                "trip-questions"
+              ],
+              "theme": "骑行旅行",
+              "canDo": "能讲述一次骑行的路线和见闻"
+            },
+            {
+              "id": "what-was-it-like",
+              "kind": "core",
+              "theme": "评价过去的经历",
+              "canDo": "能询问并评价一次经历好在哪里"
+            },
+            {
+              "id": "bad-day",
+              "kind": "core",
+              "theme": "连环小意外",
+              "canDo": "能按顺序讲清一件事的经过"
+            },
+            {
+              "id": "lucky-find",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "bad-day"
+              ],
+              "theme": "捡到与发现",
+              "canDo": "能讲述一次意外发现东西的经过"
+            },
+            {
+              "id": "lost-and-returned",
+              "kind": "practice",
+              "practiceOf": [
+                "family-people",
+                "whose-things",
+                "trip-questions"
+              ],
+              "theme": "找回失物",
+              "canDo": "能说明丢了什么、在哪里丢的、怎么找回"
+            },
+            {
+              "id": "during-the-storm",
+              "kind": "core",
+              "theme": "过去的场景",
+              "canDo": "能描述过去某一刻大家正在做什么"
+            },
+            {
+              "id": "how-long-it-lasted",
+              "kind": "core",
+              "theme": "时间长短与起止",
+              "canDo": "能说清过去的事从何时到何时、持续多久"
+            },
+            {
+              "id": "used-to-childhood",
+              "kind": "core",
+              "theme": "童年习惯",
+              "canDo": "能谈论过去的习惯和现在的变化"
+            },
+            {
+              "id": "grandparents-work",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "used-to-childhood"
+              ],
+              "theme": "消失的职业",
+              "canDo": "能讲述老一辈的工作和生活方式"
+            },
+            {
+              "id": "object-history",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "used-to-childhood"
+              ],
+              "theme": "日常物品的历史",
+              "canDo": "能简单讲述一件日常物品如何改变"
+            },
+            {
+              "id": "great-explorers",
+              "kind": "practice",
+              "practiceOf": [
+                "dates-birthdays",
+                "past-experiences"
+              ],
+              "theme": "探险家的故事",
+              "canDo": "能按时间顺序讲述一次著名的航行或登山"
+            },
+            {
+              "id": "how-it-went",
+              "kind": "core",
+              "theme": "比赛与表现",
+              "canDo": "能评价一个人做事的方式"
+            },
+            {
+              "id": "cooking-contest",
+              "kind": "practice",
+              "practiceOf": [
+                "enough-for-all",
+                "how-it-went"
+              ],
+              "theme": "比赛现场",
+              "canDo": "能评价每个人做得怎么样"
+            },
+            {
+              "id": "do-it-myself",
+              "kind": "core",
+              "theme": "自理与小修补",
+              "canDo": "能说明自己独立完成了什么、互相做了什么"
+            }
+          ]
+        },
+        {
+          "id": "a2-3",
+          "title": "计划与选择",
+          "goal": "能安排将来、比较选项、谈条件和可能性",
+          "units": [
+            {
+              "id": "plans-weather",
+              "kind": "core",
+              "theme": "将来打算",
+              "canDo": "能谈打算和天气预测"
+            },
+            {
+              "id": "garden-plans",
+              "kind": "practice",
+              "practiceOf": [
+                "plans-weather"
+              ],
+              "theme": "园艺计划",
+              "canDo": "能说明今年打算在花园里做什么"
+            },
+            {
+              "id": "new-year-goals",
+              "kind": "practice",
+              "practiceOf": [
+                "school-questions",
+                "plans-weather"
+              ],
+              "theme": "个人目标",
+              "canDo": "能说出自己新一年的打算和理由"
+            },
+            {
+              "id": "fixed-arrangements",
+              "kind": "core",
+              "theme": "日程安排",
+              "canDo": "能确认、更改已经约定的安排"
+            },
+            {
+              "id": "offers-promises",
+              "kind": "core",
+              "theme": "提议与承诺",
+              "canDo": "能当场提出帮忙、作出承诺和决定"
+            },
+            {
+              "id": "weekend-suggestions",
+              "kind": "core",
+              "theme": "提建议与商量",
+              "canDo": "能提出、接受和否决周末活动建议"
+            },
+            {
+              "id": "if-it-rains",
+              "kind": "core",
+              "theme": "条件与准备",
+              "canDo": "能说明在某种情况下会怎么做"
+            },
+            {
+              "id": "road-safety",
+              "kind": "practice",
+              "practiceOf": [
+                "house-rules",
+                "if-it-rains"
+              ],
+              "theme": "交通安全",
+              "canDo": "能提醒别人在路上注意什么、不注意会怎样"
+            },
+            {
+              "id": "what-to-wear-when",
+              "kind": "practice",
+              "practiceOf": [
+                "plans-weather",
+                "if-it-rains"
+              ],
+              "theme": "按天气打包",
+              "canDo": "能根据天气预报决定带什么"
+            },
+            {
+              "id": "compare-advice",
+              "kind": "core",
+              "theme": "比较与劝告",
+              "canDo": "能比较事物并给出建议"
+            },
+            {
+              "id": "city-or-country",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice"
+              ],
+              "theme": "城乡生活对比",
+              "canDo": "能比较城市和乡村生活并说出偏好"
+            },
+            {
+              "id": "world-records",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice"
+              ],
+              "theme": "纪录与极限",
+              "canDo": "能说出一些世界之最并向别人提问"
+            },
+            {
+              "id": "sleep-advice",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice"
+              ],
+              "theme": "睡眠建议",
+              "canDo": "能给睡不好的人提出合理建议"
+            },
+            {
+              "id": "study-tips",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice"
+              ],
+              "theme": "备考建议",
+              "canDo": "能给要考试的同学提建议并比较办法"
+            },
+            {
+              "id": "just-as-good",
+              "kind": "core",
+              "theme": "产品对比",
+              "canDo": "能说明两样东西相同或不如之处"
+            },
+            {
+              "id": "travel-options",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "just-as-good"
+              ],
+              "theme": "出行方式比较",
+              "canDo": "能比较几种出行方式的价格、时间和舒适度"
+            },
+            {
+              "id": "gift-ideas",
+              "kind": "core",
+              "theme": "挑礼物",
+              "canDo": "能根据对方的特点挑礼物并说明理由"
+            },
+            {
+              "id": "too-big-to-carry",
+              "kind": "core",
+              "theme": "尺寸与能力",
+              "canDo": "能说明某物是否合适、某事能否做到"
+            },
+            {
+              "id": "it-might-be",
+              "kind": "core",
+              "theme": "可能性",
+              "canDo": "能谈论不确定的将来和各种可能"
+            },
+            {
+              "id": "homes-of-the-future",
+              "kind": "practice",
+              "practiceOf": [
+                "plans-weather",
+                "it-might-be"
+              ],
+              "theme": "未来住宅",
+              "canDo": "能猜测未来的房子会是什么样"
+            }
+          ]
+        },
+        {
+          "id": "a2-4",
+          "title": "经历与联系",
+          "goal": "能谈人生经历、近况，说明用途和来历",
+          "units": [
+            {
+              "id": "errands-purpose",
+              "kind": "core",
+              "theme": "办事与目的",
+              "canDo": "能说明做事的目的和对别人的期望"
+            },
+            {
+              "id": "sharing-chores",
+              "kind": "core",
+              "theme": "分工与请人做事",
+              "canDo": "能请家人分担家务并说明谁负责什么"
+            },
+            {
+              "id": "learning-new-things",
+              "kind": "core",
+              "theme": "兴趣班",
+              "canDo": "能谈学习新技能的打算和感受"
+            },
+            {
+              "id": "online-class",
+              "kind": "practice",
+              "practiceOf": [
+                "learning-new-things"
+              ],
+              "theme": "网课体验",
+              "canDo": "能谈论网课的好处和麻烦"
+            },
+            {
+              "id": "ever-tried",
+              "kind": "core",
+              "theme": "人生经历",
+              "canDo": "能谈有过和从未有过的经历"
+            },
+            {
+              "id": "food-festival",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "ever-tried"
+              ],
+              "theme": "尝鲜经历",
+              "canDo": "能谈论吃过和没吃过的食物"
+            },
+            {
+              "id": "wild-encounters",
+              "kind": "practice",
+              "practiceOf": [
+                "during-the-storm",
+                "ever-tried"
+              ],
+              "theme": "看见野生动物",
+              "canDo": "能讲述见过的野生动物和当时的情形"
+            },
+            {
+              "id": "just-already-yet",
+              "kind": "core",
+              "theme": "进度与准备",
+              "canDo": "能说明事情做完了没有"
+            },
+            {
+              "id": "office-tasks",
+              "kind": "practice",
+              "practiceOf": [
+                "just-already-yet"
+              ],
+              "theme": "工作进度",
+              "canDo": "能汇报哪些工作做完了、哪些还没有"
+            },
+            {
+              "id": "since-then",
+              "kind": "core",
+              "theme": "持续的状态",
+              "canDo": "能说明某种状态持续了多久"
+            },
+            {
+              "id": "collectors",
+              "kind": "practice",
+              "practiceOf": [
+                "since-then"
+              ],
+              "theme": "长期收藏",
+              "canDo": "能谈论一个人收藏什么、收藏了多久"
+            },
+            {
+              "id": "local-news",
+              "kind": "core",
+              "theme": "近况与新闻",
+              "canDo": "能把新消息和具体经过分开讲清楚"
+            },
+            {
+              "id": "weather-reports",
+              "kind": "practice",
+              "practiceOf": [
+                "plans-weather",
+                "ever-tried",
+                "local-news"
+              ],
+              "theme": "天气新闻",
+              "canDo": "能听懂并复述一条天气新闻"
+            },
+            {
+              "id": "people-who-help",
+              "kind": "core",
+              "theme": "人与物的说明",
+              "canDo": "能用从句说明是哪个人、哪样东西"
+            },
+            {
+              "id": "kind-of-thing",
+              "kind": "core",
+              "theme": "解释不知道的词",
+              "canDo": "能在不知道某个词时用别的话说清楚"
+            },
+            {
+              "id": "made-in-town",
+              "kind": "core",
+              "theme": "物品来历",
+              "canDo": "能说明东西由什么做成、在哪里制造、何时建成"
+            },
+            {
+              "id": "field-to-table",
+              "kind": "practice",
+              "practiceOf": [
+                "recipe-steps",
+                "made-in-town"
+              ],
+              "theme": "食物的来历",
+              "canDo": "能按步骤说明一种食物是怎么来的"
+            },
+            {
+              "id": "famous-buildings",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town"
+              ],
+              "theme": "著名建筑",
+              "canDo": "能介绍一座建筑何时由谁建造、用来做什么"
+            },
+            {
+              "id": "small-business",
+              "kind": "practice",
+              "practiceOf": [
+                "since-then",
+                "local-news",
+                "made-in-town"
+              ],
+              "theme": "小生意",
+              "canDo": "能介绍一家小店卖什么、开了多久、为什么受欢迎"
+            },
+            {
+              "id": "i-think-that",
+              "kind": "core",
+              "theme": "说出想法与希望",
+              "canDo": "能用完整句子表达看法、希望和确信程度"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cefr": "B1",
+      "title": "中级",
+      "sections": [
+        {
+          "id": "b1-1",
+          "title": "日常与变化",
+          "goal": "能连贯讲述生活中的变化和经历，交代先后与背景",
+          "units": [
+            {
+              "id": "pace-of-life",
+              "kind": "core",
+              "theme": "现代生活与忙碌",
+              "canDo": "能谈论生活节奏的变化，并表达对某些习惯的不满"
+            },
+            {
+              "id": "commuter-diaries",
+              "kind": "practice",
+              "practiceOf": [
+                "pace-of-life"
+              ],
+              "theme": "通勤观察",
+              "canDo": "能描述通勤路上常见的人和事，并表达感受"
+            },
+            {
+              "id": "coffee-culture",
+              "kind": "practice",
+              "practiceOf": [
+                "daily-routine",
+                "pace-of-life"
+              ],
+              "theme": "咖啡馆与社交习惯",
+              "canDo": "能比较不同地方喝咖啡的习惯及其社交意义"
+            },
+            {
+              "id": "spend-time-doing",
+              "kind": "core",
+              "theme": "时间花在哪里",
+              "canDo": "能说明时间和精力花在什么事上，并评价是否值得"
+            },
+            {
+              "id": "travel-mishaps",
+              "kind": "core",
+              "theme": "叙事与旅行",
+              "canDo": "能生动讲述一段旅途意外，交代背景和转折"
+            },
+            {
+              "id": "stuck-in-snow",
+              "kind": "practice",
+              "practiceOf": [
+                "during-the-storm",
+                "travel-mishaps"
+              ],
+              "theme": "极端天气中的旅程",
+              "canDo": "能讲述因天气滞留时大家如何应对"
+            },
+            {
+              "id": "night-train",
+              "kind": "practice",
+              "practiceOf": [
+                "during-the-storm",
+                "travel-mishaps"
+              ],
+              "theme": "长途火车之旅",
+              "canDo": "能讲述夜车上的见闻和偶遇"
+            },
+            {
+              "id": "backpacking-budget",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "too-big-to-carry"
+              ],
+              "theme": "穷游记",
+              "canDo": "能说明如何用很少的钱旅行并讲述遇到的麻烦"
+            },
+            {
+              "id": "first-time-ever",
+              "kind": "core",
+              "theme": "第一次与难得的经历",
+              "canDo": "能强调某次经历是第几次、有多难得"
+            },
+            {
+              "id": "before-that-day",
+              "kind": "core",
+              "theme": "往事与发现",
+              "canDo": "能说明过去两件事的先后，解释原因"
+            },
+            {
+              "id": "family-legend",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "before-that-day"
+              ],
+              "theme": "家族传说",
+              "canDo": "能转述一个家族故事并说明哪些部分可信"
+            },
+            {
+              "id": "old-letters",
+              "kind": "practice",
+              "practiceOf": [
+                "used-to-childhood",
+                "before-that-day"
+              ],
+              "theme": "从信件了解过去",
+              "canDo": "能根据旧信件推想写信人的生活"
+            },
+            {
+              "id": "about-to-leave",
+              "kind": "core",
+              "theme": "差一点就发生的事",
+              "canDo": "能说明当时正要做什么、却发生了什么"
+            },
+            {
+              "id": "first-pay-packet",
+              "kind": "practice",
+              "practiceOf": [
+                "before-that-day"
+              ],
+              "theme": "第一次挣钱",
+              "canDo": "能讲述自己第一次挣钱的经历和用途"
+            },
+            {
+              "id": "settling-abroad",
+              "kind": "core",
+              "theme": "异乡生活",
+              "canDo": "能谈论适应新环境的过程"
+            },
+            {
+              "id": "flat-sharing",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "settling-abroad"
+              ],
+              "theme": "与陌生人同住",
+              "canDo": "能谈合租中的习惯差异和相处办法"
+            },
+            {
+              "id": "language-mix-up",
+              "kind": "practice",
+              "practiceOf": [
+                "during-the-storm",
+                "before-that-day"
+              ],
+              "theme": "语言误会",
+              "canDo": "能讲述一次因语言造成的误会并说明原因"
+            },
+            {
+              "id": "house-swap",
+              "kind": "practice",
+              "practiceOf": [
+                "someone-somewhere",
+                "settling-abroad"
+              ],
+              "theme": "住进别人的家",
+              "canDo": "能谈住进陌生人家中的发现和感受"
+            },
+            {
+              "id": "street-food-stories",
+              "kind": "practice",
+              "practiceOf": [
+                "ever-tried",
+                "pace-of-life"
+              ],
+              "theme": "街头小吃与小贩",
+              "canDo": "能讲述一种街头小吃和卖它的人"
+            },
+            {
+              "id": "in-the-end",
+              "kind": "core",
+              "theme": "时间与顺序的细微差别",
+              "canDo": "能准确区分“最后”“终于”“来得及”等意思"
+            }
+          ]
+        },
+        {
+          "id": "b1-2",
+          "title": "身心与自然",
+          "goal": "能谈健康、性格与自然环境，说明能力与持续的变化",
+          "units": [
+            {
+              "id": "been-training",
+              "kind": "core",
+              "theme": "健身与恢复",
+              "canDo": "能说明一直在做的事及其结果"
+            },
+            {
+              "id": "morning-swimmers",
+              "kind": "practice",
+              "practiceOf": [
+                "since-then",
+                "been-training"
+              ],
+              "theme": "坚持户外运动",
+              "canDo": "能介绍一群人坚持的运动和带来的改变"
+            },
+            {
+              "id": "desk-job-aches",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "been-training"
+              ],
+              "theme": "久坐与身体",
+              "canDo": "能说明久坐带来的问题和正在尝试的办法"
+            },
+            {
+              "id": "allergy-season",
+              "kind": "practice",
+              "practiceOf": [
+                "ever-tried"
+              ],
+              "theme": "过敏与预防",
+              "canDo": "能说明过敏的症状、原因和预防办法"
+            },
+            {
+              "id": "managed-to",
+              "kind": "core",
+              "theme": "能力与成功完成",
+              "canDo": "能区分有能力做和某次成功做到"
+            },
+            {
+              "id": "places-on-the-map",
+              "kind": "core",
+              "theme": "地理与地貌",
+              "canDo": "能介绍一个地区的位置、地貌和气候"
+            },
+            {
+              "id": "island-life",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "places-on-the-map"
+              ],
+              "theme": "海岛生活",
+              "canDo": "能介绍小岛生活的便利与不便"
+            },
+            {
+              "id": "river-journey",
+              "kind": "practice",
+              "practiceOf": [
+                "around-town",
+                "places-on-the-map"
+              ],
+              "theme": "一条河的旅程",
+              "canDo": "能沿着一条河介绍地形、城镇和用途"
+            },
+            {
+              "id": "desert-nights",
+              "kind": "practice",
+              "practiceOf": [
+                "animals-nature"
+              ],
+              "theme": "极端环境中的生活",
+              "canDo": "能说明人和动物怎样适应沙漠"
+            },
+            {
+              "id": "mountain-rescue",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "during-the-storm",
+                "managed-to"
+              ],
+              "theme": "山地救援",
+              "canDo": "能讲述一次救援的经过和教训"
+            },
+            {
+              "id": "sort-it-out",
+              "kind": "core",
+              "theme": "整理与断舍离",
+              "canDo": "能谈论整理、处理物品和解决家务难题"
+            },
+            {
+              "id": "second-hand-clothes",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "sort-it-out"
+              ],
+              "theme": "二手服装",
+              "canDo": "能谈旧衣的去处和买二手的理由"
+            },
+            {
+              "id": "paperless-home",
+              "kind": "practice",
+              "practiceOf": [
+                "ever-tried",
+                "sort-it-out"
+              ],
+              "theme": "整理文件",
+              "canDo": "能说明如何整理和保存重要文件"
+            },
+            {
+              "id": "so-do-i",
+              "kind": "core",
+              "theme": "性格与友谊",
+              "canDo": "能比较人与人之间的相同和不同"
+            },
+            {
+              "id": "childhood-friends",
+              "kind": "practice",
+              "practiceOf": [
+                "since-then",
+                "so-do-i"
+              ],
+              "theme": "老朋友",
+              "canDo": "能讲述一段友谊如何开始和延续"
+            },
+            {
+              "id": "siblings-compared",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "so-do-i"
+              ],
+              "theme": "兄弟姐妹",
+              "canDo": "能比较兄弟姐妹的性格并讨论成长影响"
+            },
+            {
+              "id": "quiet-people",
+              "kind": "practice",
+              "practiceOf": [
+                "learning-new-things",
+                "so-do-i"
+              ],
+              "theme": "内向与外向",
+              "canDo": "能说明内向和外向的人各自的长处"
+            },
+            {
+              "id": "both-and",
+              "kind": "core",
+              "theme": "成对连接",
+              "canDo": "能用成对连词把两件事说得更紧凑"
+            },
+            {
+              "id": "adjective-prepositions",
+              "kind": "core",
+              "theme": "形容词与介词",
+              "canDo": "能说明对事物的兴趣、恐惧和熟悉程度"
+            },
+            {
+              "id": "numbers-and-units",
+              "kind": "core",
+              "theme": "分数、小数与单位",
+              "canDo": "能准确说出分数、小数、面积和速度"
+            }
+          ]
+        },
+        {
+          "id": "b1-3",
+          "title": "提问与职场",
+          "goal": "能得体提问，谈规则、学业与职业选择",
+          "units": [
+            {
+              "id": "could-you-tell-me",
+              "kind": "core",
+              "theme": "调查与访问",
+              "canDo": "能得体地提问并完成一次小调查"
+            },
+            {
+              "id": "street-interviews",
+              "kind": "practice",
+              "practiceOf": [
+                "could-you-tell-me"
+              ],
+              "theme": "随机采访",
+              "canDo": "能礼貌地拦住路人提问并整理回答"
+            },
+            {
+              "id": "customer-feedback",
+              "kind": "practice",
+              "practiceOf": [
+                "enough-for-all",
+                "could-you-tell-me"
+              ],
+              "theme": "意见反馈",
+              "canDo": "能读懂并概括顾客反馈，提出改进"
+            },
+            {
+              "id": "what-to-do-next",
+              "kind": "core",
+              "theme": "疑问词加不定式",
+              "canDo": "能说明知不知道该怎么做、去哪、问谁"
+            },
+            {
+              "id": "rules-at-work",
+              "kind": "core",
+              "theme": "职场规范",
+              "canDo": "能说明过去与现在的义务、许可和建议"
+            },
+            {
+              "id": "office-culture",
+              "kind": "practice",
+              "practiceOf": [
+                "rules-at-work"
+              ],
+              "theme": "职场文化",
+              "canDo": "能说明一家公司的风气和潜规则"
+            },
+            {
+              "id": "workplace-accident",
+              "kind": "practice",
+              "practiceOf": [
+                "during-the-storm",
+                "rules-at-work"
+              ],
+              "theme": "工作安全事故",
+              "canDo": "能说明事故经过、原因和今后的预防"
+            },
+            {
+              "id": "dress-codes",
+              "kind": "practice",
+              "practiceOf": [
+                "i-think-that",
+                "rules-at-work"
+              ],
+              "theme": "着装规定讨论",
+              "canDo": "能就着装规定表达赞成或反对的理由"
+            },
+            {
+              "id": "neednt-bother",
+              "kind": "core",
+              "theme": "必要与不必要",
+              "canDo": "能说明没必要做某事并委婉制止"
+            },
+            {
+              "id": "career-plans",
+              "kind": "core",
+              "theme": "职业规划",
+              "canDo": "能区分打算、安排、预测来谈职业计划"
+            },
+            {
+              "id": "remote-working",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "career-plans"
+              ],
+              "theme": "远程工作",
+              "canDo": "能比较在家和在办公室工作的利弊"
+            },
+            {
+              "id": "part-time-jobs",
+              "kind": "practice",
+              "practiceOf": [
+                "spend-time-doing",
+                "been-training"
+              ],
+              "theme": "学生兼职",
+              "canDo": "能谈学生兼职的收获和代价"
+            },
+            {
+              "id": "first-cv",
+              "kind": "practice",
+              "practiceOf": [
+                "learning-new-things",
+                "ever-tried",
+                "local-news"
+              ],
+              "theme": "写简历",
+              "canDo": "能选择和说明简历中该写的经历"
+            },
+            {
+              "id": "would-you-mind",
+              "kind": "core",
+              "theme": "更委婉的请求",
+              "canDo": "能根据对象和场合调整请求的客气程度"
+            },
+            {
+              "id": "until-i-graduate",
+              "kind": "core",
+              "theme": "大学与学业",
+              "canDo": "能说明学业安排中的先后和条件"
+            },
+            {
+              "id": "choosing-a-degree",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "until-i-graduate"
+              ],
+              "theme": "选专业",
+              "canDo": "能比较几个专业并说明选择依据"
+            },
+            {
+              "id": "gap-year-plans",
+              "kind": "practice",
+              "practiceOf": [
+                "career-plans",
+                "until-i-graduate"
+              ],
+              "theme": "间隔年",
+              "canDo": "能说明间隔年的计划并回应质疑"
+            },
+            {
+              "id": "exam-nerves",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "until-i-graduate"
+              ],
+              "theme": "考试压力",
+              "canDo": "能描述考前紧张并给出应对办法"
+            },
+            {
+              "id": "student-budget",
+              "kind": "practice",
+              "practiceOf": [
+                "enough-for-all",
+                "if-it-rains",
+                "until-i-graduate"
+              ],
+              "theme": "学生理财",
+              "canDo": "能制订并解释一个月的预算"
+            },
+            {
+              "id": "its-easy-for",
+              "kind": "core",
+              "theme": "评价做某事的难易",
+              "canDo": "能说明一件事对谁来说容易、困难或需要多久"
+            }
+          ]
+        },
+        {
+          "id": "b1-4",
+          "title": "选择与转述",
+          "goal": "能谈假设中的选择，准确转述他人的话，说明习惯与偏好",
+          "units": [
+            {
+              "id": "if-i-were-you",
+              "kind": "core",
+              "theme": "选择与假想",
+              "canDo": "能谈论假设的情况并委婉给建议"
+            },
+            {
+              "id": "lottery-winner",
+              "kind": "practice",
+              "practiceOf": [
+                "if-i-were-you"
+              ],
+              "theme": "突如其来的财富",
+              "canDo": "能讨论突然有钱会怎样改变生活"
+            },
+            {
+              "id": "desert-island",
+              "kind": "practice",
+              "practiceOf": [
+                "errands-purpose",
+                "if-i-were-you"
+              ],
+              "theme": "荒岛生存",
+              "canDo": "能说明在极端情况下会怎么选择并为此辩护"
+            },
+            {
+              "id": "swapping-lives",
+              "kind": "practice",
+              "practiceOf": [
+                "so-do-i",
+                "if-i-were-you"
+              ],
+              "theme": "换位思考",
+              "canDo": "能设想过别人的生活会发现什么"
+            },
+            {
+              "id": "unless-otherwise",
+              "kind": "core",
+              "theme": "警告与条件",
+              "canDo": "能用不同方式说明不做某事的后果"
+            },
+            {
+              "id": "she-said-that",
+              "kind": "core",
+              "theme": "转述与传话",
+              "canDo": "能准确转述别人说过的话"
+            },
+            {
+              "id": "celebrity-rumours",
+              "kind": "practice",
+              "practiceOf": [
+                "it-might-be",
+                "she-said-that"
+              ],
+              "theme": "名人八卦",
+              "canDo": "能转述传闻并区分事实与猜测"
+            },
+            {
+              "id": "radio-phone-in",
+              "kind": "practice",
+              "practiceOf": [
+                "she-said-that"
+              ],
+              "theme": "电台热线",
+              "canDo": "能转述几位听众对同一话题的看法"
+            },
+            {
+              "id": "the-thing-is",
+              "kind": "core",
+              "theme": "引出重点与理由",
+              "canDo": "能自然地引出要点、困难和真正原因"
+            },
+            {
+              "id": "he-asked-whether",
+              "kind": "core",
+              "theme": "面谈与指令",
+              "canDo": "能转述问题、请求和命令"
+            },
+            {
+              "id": "doctors-orders",
+              "kind": "practice",
+              "practiceOf": [
+                "he-asked-whether"
+              ],
+              "theme": "转述医嘱",
+              "canDo": "能准确向家人转述医生的问题和嘱咐"
+            },
+            {
+              "id": "family-meeting",
+              "kind": "practice",
+              "practiceOf": [
+                "she-said-that"
+              ],
+              "theme": "家庭决定",
+              "canDo": "能转述家庭讨论中各人的意见和决定"
+            },
+            {
+              "id": "remember-to-stop",
+              "kind": "core",
+              "theme": "记忆与习惯",
+              "canDo": "能辨别并使用接不同形式意义不同的动词"
+            },
+            {
+              "id": "memory-tricks",
+              "kind": "practice",
+              "practiceOf": [
+                "remember-to-stop"
+              ],
+              "theme": "记忆方法",
+              "canDo": "能介绍一种记忆方法并说明为什么有效"
+            },
+            {
+              "id": "screen-time",
+              "kind": "practice",
+              "practiceOf": [
+                "if-it-rains",
+                "remember-to-stop"
+              ],
+              "theme": "屏幕使用习惯",
+              "canDo": "能分析自己的屏幕习惯并设定界限"
+            },
+            {
+              "id": "rather-than",
+              "kind": "core",
+              "theme": "偏好与取舍",
+              "canDo": "能明确说出更愿意做什么并比较理由"
+            },
+            {
+              "id": "favourite-teacher",
+              "kind": "practice",
+              "practiceOf": [
+                "used-to-childhood",
+                "errands-purpose",
+                "he-asked-whether"
+              ],
+              "theme": "影响自己的人",
+              "canDo": "能介绍一位老师如何影响了自己"
+            },
+            {
+              "id": "neighbour-dispute",
+              "kind": "practice",
+              "practiceOf": [
+                "unless-otherwise",
+                "she-said-that"
+              ],
+              "theme": "邻里纠纷",
+              "canDo": "能转述双方说法并提出折中办法"
+            },
+            {
+              "id": "advice-column",
+              "kind": "practice",
+              "practiceOf": [
+                "if-i-were-you",
+                "he-asked-whether"
+              ],
+              "theme": "读者来信",
+              "canDo": "能读懂求助信并写出有分寸的回信"
+            },
+            {
+              "id": "ghost-story-retold",
+              "kind": "practice",
+              "practiceOf": [
+                "during-the-storm",
+                "she-said-that"
+              ],
+              "theme": "转述一个鬼故事",
+              "canDo": "能转述别人的奇异经历并提出合理解释"
+            }
+          ]
+        },
+        {
+          "id": "b1-5",
+          "title": "能力与制作",
+          "goal": "能说明长处与分工，描述制作、维修和服务过程",
+          "units": [
+            {
+              "id": "good-at-solving",
+              "kind": "core",
+              "theme": "技能与志愿者",
+              "canDo": "能介绍自己的长处并举例说明"
+            },
+            {
+              "id": "sign-language",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "good-at-solving"
+              ],
+              "theme": "手语与沟通",
+              "canDo": "能介绍手语如何使用、怎样学习"
+            },
+            {
+              "id": "coding-for-beginners",
+              "kind": "practice",
+              "practiceOf": [
+                "what-to-do-next",
+                "good-at-solving"
+              ],
+              "theme": "学编程",
+              "canDo": "能说明初学编程的步骤和常见困难"
+            },
+            {
+              "id": "lifeguard-training",
+              "kind": "practice",
+              "practiceOf": [
+                "house-rules",
+                "good-at-solving"
+              ],
+              "theme": "急救培训",
+              "canDo": "能说明急救培训学了什么、为什么重要"
+            },
+            {
+              "id": "as-well-as",
+              "kind": "core",
+              "theme": "补充与并列信息",
+              "canDo": "能流畅地补充信息、列举优点"
+            },
+            {
+              "id": "make-it-work",
+              "kind": "core",
+              "theme": "团队合作",
+              "canDo": "能谈论分工、支持和影响他人"
+            },
+            {
+              "id": "school-play-crew",
+              "kind": "practice",
+              "practiceOf": [
+                "ever-tried",
+                "make-it-work"
+              ],
+              "theme": "幕后团队",
+              "canDo": "能说明演出幕后各人的分工和配合"
+            },
+            {
+              "id": "team-captain",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-went",
+                "just-as-good",
+                "make-it-work"
+              ],
+              "theme": "体育团队中的领导",
+              "canDo": "能评价一位队长如何带动团队"
+            },
+            {
+              "id": "moving-office",
+              "kind": "practice",
+              "practiceOf": [
+                "career-plans",
+                "make-it-work"
+              ],
+              "theme": "搬迁与协调",
+              "canDo": "能说明一次大型搬迁如何安排"
+            },
+            {
+              "id": "wedding-planner",
+              "kind": "practice",
+              "practiceOf": [
+                "until-i-graduate",
+                "make-it-work"
+              ],
+              "theme": "策划婚礼",
+              "canDo": "能说明策划一场活动要协调哪些人和事"
+            },
+            {
+              "id": "how-it-is-made",
+              "kind": "core",
+              "theme": "制造与发明",
+              "canDo": "能描述一个生产过程和一项发明的来历"
+            },
+            {
+              "id": "chocolate-factory",
+              "kind": "practice",
+              "practiceOf": [
+                "recipe-steps",
+                "how-it-is-made"
+              ],
+              "theme": "食品生产",
+              "canDo": "能按流程介绍巧克力生产并提到工人"
+            },
+            {
+              "id": "recycling-plant",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made"
+              ],
+              "theme": "回收处理",
+              "canDo": "能说明废品被回收后经过哪些步骤"
+            },
+            {
+              "id": "printing-in-3d",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "how-it-is-made"
+              ],
+              "theme": "三维打印",
+              "canDo": "能说明一项新技术的用途和限制"
+            },
+            {
+              "id": "get-passive",
+              "kind": "core",
+              "theme": "口语中的 get 结构",
+              "canDo": "能用口语方式讲述发生在自己身上的事"
+            },
+            {
+              "id": "have-it-done",
+              "kind": "core",
+              "theme": "城市服务与翻修",
+              "canDo": "能谈论请人完成的服务和工程"
+            },
+            {
+              "id": "shoe-repair",
+              "kind": "practice",
+              "practiceOf": [
+                "have-it-done"
+              ],
+              "theme": "传统修理店",
+              "canDo": "能说明请人修补物品的过程和价钱"
+            },
+            {
+              "id": "car-trouble",
+              "kind": "practice",
+              "practiceOf": [
+                "picture-people",
+                "have-it-done"
+              ],
+              "theme": "汽车保养",
+              "canDo": "能向修理工描述故障并听懂建议"
+            },
+            {
+              "id": "portrait-session",
+              "kind": "practice",
+              "practiceOf": [
+                "picture-people",
+                "have-it-done"
+              ],
+              "theme": "拍照与形象",
+              "canDo": "能说明一次专业拍摄的安排和要求"
+            },
+            {
+              "id": "compound-nouns",
+              "kind": "core",
+              "theme": "复合名词",
+              "canDo": "能用复合名词更简洁地表达"
+            },
+            {
+              "id": "adverb-comments",
+              "kind": "core",
+              "theme": "用副词表明态度",
+              "canDo": "能用句子副词表达态度并放对位置"
+            }
+          ]
+        },
+        {
+          "id": "b1-6",
+          "title": "推理与消费",
+          "goal": "能根据证据推测，描述趋势与原因，分析消费和设计",
+          "units": [
+            {
+              "id": "must-be-true",
+              "kind": "core",
+              "theme": "推理与谜题",
+              "canDo": "能根据证据推测现在的情况"
+            },
+            {
+              "id": "missing-painting",
+              "kind": "practice",
+              "practiceOf": [
+                "during-the-storm",
+                "must-be-true"
+              ],
+              "theme": "博物馆失窃案",
+              "canDo": "能根据线索推断谁有嫌疑"
+            },
+            {
+              "id": "ancient-ruins",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "must-be-true"
+              ],
+              "theme": "古迹之谜",
+              "canDo": "能根据遗迹推测古人的生活"
+            },
+            {
+              "id": "optical-illusions",
+              "kind": "practice",
+              "practiceOf": [
+                "picture-people",
+                "must-be-true"
+              ],
+              "theme": "视觉错觉",
+              "canDo": "能说明看到的与实际不同并尝试解释"
+            },
+            {
+              "id": "as-if",
+              "kind": "core",
+              "theme": "描述印象",
+              "canDo": "能说明某人某事给人的印象及依据"
+            },
+            {
+              "id": "more-and-more",
+              "kind": "core",
+              "theme": "消费与经济",
+              "canDo": "能描述变化趋势并比较程度"
+            },
+            {
+              "id": "fashion-trends",
+              "kind": "practice",
+              "practiceOf": [
+                "more-and-more"
+              ],
+              "theme": "时尚变化",
+              "canDo": "能描述流行趋势并评价快时尚"
+            },
+            {
+              "id": "online-shopping",
+              "kind": "practice",
+              "practiceOf": [
+                "ever-tried",
+                "more-and-more"
+              ],
+              "theme": "网购习惯",
+              "canDo": "能比较网购与实体店并说明趋势"
+            },
+            {
+              "id": "advertising-tricks",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "make-it-work"
+              ],
+              "theme": "广告技巧",
+              "canDo": "能识别常见的广告手法并说明效果"
+            },
+            {
+              "id": "pocket-money",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "more-and-more"
+              ],
+              "theme": "孩子与金钱",
+              "canDo": "能就零花钱问题表达看法并给出理由"
+            },
+            {
+              "id": "rising-prices",
+              "kind": "practice",
+              "practiceOf": [
+                "more-and-more"
+              ],
+              "theme": "物价上涨",
+              "canDo": "能说明价格变化及其对生活的影响"
+            },
+            {
+              "id": "the-young-and-old",
+              "kind": "core",
+              "theme": "泛指一类人",
+              "canDo": "能谈论社会上的不同人群"
+            },
+            {
+              "id": "so-that-everyone",
+              "kind": "core",
+              "theme": "设计与无障碍",
+              "canDo": "能说明设计的目的和效果"
+            },
+            {
+              "id": "supermarket-layout",
+              "kind": "practice",
+              "practiceOf": [
+                "make-it-work",
+                "so-that-everyone"
+              ],
+              "theme": "超市里的设计",
+              "canDo": "能解释商店布局如何影响顾客"
+            },
+            {
+              "id": "playground-for-all",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "so-that-everyone"
+              ],
+              "theme": "儿童公园设计",
+              "canDo": "能为公共空间提出包容的设计建议"
+            },
+            {
+              "id": "packaging-problems",
+              "kind": "practice",
+              "practiceOf": [
+                "have-it-done",
+                "so-that-everyone"
+              ],
+              "theme": "包装设计",
+              "canDo": "能评价包装的优缺点并提出改进"
+            },
+            {
+              "id": "airport-signs",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "so-that-everyone"
+              ],
+              "theme": "标识系统设计",
+              "canDo": "能说明好的标识如何帮助人们"
+            },
+            {
+              "id": "because-of-that",
+              "kind": "core",
+              "theme": "原因的多种说法",
+              "canDo": "能用不同结构说明原因"
+            },
+            {
+              "id": "a-friend-of-mine",
+              "kind": "core",
+              "theme": "所属关系的细节",
+              "canDo": "能准确表达所属和部分关系"
+            }
+          ]
+        },
+        {
+          "id": "b1-7",
+          "title": "健康、网络与人物",
+          "goal": "能权衡利弊、描述网络生活，介绍有影响的人",
+          "units": [
+            {
+              "id": "although-its-healthy",
+              "kind": "core",
+              "theme": "饮食与营养",
+              "canDo": "能权衡饮食选择的利弊"
+            },
+            {
+              "id": "fast-food-debate",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "although-its-healthy"
+              ],
+              "theme": "快餐与社会",
+              "canDo": "能就快餐的影响表达有让步的看法"
+            },
+            {
+              "id": "school-lunches",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made",
+                "although-its-healthy"
+              ],
+              "theme": "校园饮食",
+              "canDo": "能评价学校午餐并提出可行的改进"
+            },
+            {
+              "id": "vegetarian-week",
+              "kind": "practice",
+              "practiceOf": [
+                "been-training",
+                "although-its-healthy"
+              ],
+              "theme": "饮食实验",
+              "canDo": "能讲述一次饮食尝试的感受与发现"
+            },
+            {
+              "id": "hardly-any",
+              "kind": "core",
+              "theme": "少量与不足",
+              "canDo": "能准确表达数量少及其语气"
+            },
+            {
+              "id": "places-where",
+              "kind": "core",
+              "theme": "网络与数字生活",
+              "canDo": "能用从句准确说明人、地点、时间和物品"
+            },
+            {
+              "id": "friends-online",
+              "kind": "practice",
+              "practiceOf": [
+                "places-where"
+              ],
+              "theme": "网络友谊",
+              "canDo": "能说明网络友谊与现实友谊的异同"
+            },
+            {
+              "id": "gaming-world",
+              "kind": "practice",
+              "practiceOf": [
+                "although-its-healthy",
+                "places-where"
+              ],
+              "theme": "电子游戏",
+              "canDo": "能说明电子游戏的吸引力和问题"
+            },
+            {
+              "id": "online-privacy",
+              "kind": "practice",
+              "practiceOf": [
+                "unless-otherwise",
+                "places-where"
+              ],
+              "theme": "网络隐私",
+              "canDo": "能说明如何保护个人信息并解释原因"
+            },
+            {
+              "id": "podcast-club",
+              "kind": "practice",
+              "practiceOf": [
+                "been-training",
+                "places-where"
+              ],
+              "theme": "播客与声音节目",
+              "canDo": "能推荐一个节目并说明喜欢的原因"
+            },
+            {
+              "id": "even-only-just",
+              "kind": "core",
+              "theme": "焦点副词的位置",
+              "canDo": "能通过副词位置准确表达强调内容"
+            },
+            {
+              "id": "who-changed-things",
+              "kind": "core",
+              "theme": "人物传记",
+              "canDo": "能写出有层次的人物介绍"
+            },
+            {
+              "id": "women-in-science",
+              "kind": "practice",
+              "practiceOf": [
+                "although-its-healthy",
+                "who-changed-things"
+              ],
+              "theme": "女性科学家",
+              "canDo": "能介绍一位科学家的贡献和遇到的阻碍"
+            },
+            {
+              "id": "sports-legends",
+              "kind": "practice",
+              "practiceOf": [
+                "ever-tried",
+                "who-changed-things"
+              ],
+              "theme": "体育人物",
+              "canDo": "能介绍一位运动员的生涯起伏"
+            },
+            {
+              "id": "accidental-inventors",
+              "kind": "practice",
+              "practiceOf": [
+                "before-that-day",
+                "who-changed-things"
+              ],
+              "theme": "意外的发明",
+              "canDo": "能讲述一项意外发明的经过"
+            },
+            {
+              "id": "local-heroes",
+              "kind": "practice",
+              "practiceOf": [
+                "people-who-help",
+                "so-that-everyone",
+                "places-where",
+                "who-changed-things"
+              ],
+              "theme": "社区里的普通人",
+              "canDo": "能推荐一位值得表扬的普通人并说明理由"
+            },
+            {
+              "id": "musicians-life",
+              "kind": "practice",
+              "practiceOf": [
+                "past-experiences",
+                "who-changed-things"
+              ],
+              "theme": "音乐人的一生",
+              "canDo": "能按时间写出一位音乐人的小传"
+            },
+            {
+              "id": "apart-from",
+              "kind": "core",
+              "theme": "排除与例外",
+              "canDo": "能说明例外、排除和补充"
+            },
+            {
+              "id": "food-labels",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made",
+                "hardly-any"
+              ],
+              "theme": "标签与消费者",
+              "canDo": "能读懂标签上的关键信息并作出选择"
+            },
+            {
+              "id": "smart-watch-health",
+              "kind": "practice",
+              "practiceOf": [
+                "been-training",
+                "places-where"
+              ],
+              "theme": "用设备记录健康",
+              "canDo": "能解读自己的健康数据并评价这类设备"
+            }
+          ]
+        },
+        {
+          "id": "b1-8",
+          "title": "环境与得失",
+          "goal": "能讨论环境行动的条件与后果，表达遗憾和愿望",
+          "units": [
+            {
+              "id": "as-long-as",
+              "kind": "core",
+              "theme": "气候与环保",
+              "canDo": "能谈论环境问题的条件和后果"
+            },
+            {
+              "id": "plastic-free-week",
+              "kind": "practice",
+              "practiceOf": [
+                "good-at-solving",
+                "as-long-as"
+              ],
+              "theme": "减塑挑战",
+              "canDo": "能讲述减塑尝试中的困难和替代办法"
+            },
+            {
+              "id": "urban-gardens",
+              "kind": "practice",
+              "practiceOf": [
+                "so-that-everyone",
+                "as-long-as"
+              ],
+              "theme": "城市农园",
+              "canDo": "能说明城市种植对社区的好处"
+            },
+            {
+              "id": "water-shortage",
+              "kind": "practice",
+              "practiceOf": [
+                "because-of-that",
+                "as-long-as"
+              ],
+              "theme": "缺水与节水",
+              "canDo": "能说明缺水的原因、后果和应对措施"
+            },
+            {
+              "id": "endangered-animals",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made",
+                "as-long-as"
+              ],
+              "theme": "濒危动物",
+              "canDo": "能说明一种动物为什么濒危、怎样保护"
+            },
+            {
+              "id": "electric-cars",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "as-long-as"
+              ],
+              "theme": "电动汽车",
+              "canDo": "能比较电动车与燃油车并预测趋势"
+            },
+            {
+              "id": "extreme-weather",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made",
+                "as-long-as"
+              ],
+              "theme": "极端天气与应对",
+              "canDo": "能报道极端天气的影响和救助行动"
+            },
+            {
+              "id": "beach-clean-up",
+              "kind": "practice",
+              "practiceOf": [
+                "enough-for-all",
+                "if-it-rains",
+                "as-long-as"
+              ],
+              "theme": "志愿清洁",
+              "canDo": "能说明一次清洁活动的组织与发现"
+            },
+            {
+              "id": "in-case",
+              "kind": "core",
+              "theme": "预防与准备",
+              "canDo": "能说明为预防什么而做准备，并区别于条件"
+            },
+            {
+              "id": "if-i-had-known",
+              "kind": "core",
+              "theme": "转折与遗憾",
+              "canDo": "能谈论过去未发生的可能"
+            },
+            {
+              "id": "missed-chances",
+              "kind": "practice",
+              "practiceOf": [
+                "about-to-leave",
+                "if-i-had-known"
+              ],
+              "theme": "错过与遗憾",
+              "canDo": "能讲述一次错过的机会及其后果"
+            },
+            {
+              "id": "wrong-turn",
+              "kind": "practice",
+              "practiceOf": [
+                "before-that-day",
+                "if-i-had-known"
+              ],
+              "theme": "偶然改变人生",
+              "canDo": "能说明一个小错误如何带来意外的好结果"
+            },
+            {
+              "id": "exam-failure",
+              "kind": "practice",
+              "practiceOf": [
+                "if-i-had-known"
+              ],
+              "theme": "失败与重来",
+              "canDo": "能反思一次失败并说明下一步怎么做"
+            },
+            {
+              "id": "could-have-been",
+              "kind": "core",
+              "theme": "评价过去的选择",
+              "canDo": "能温和地批评或安慰过去的做法"
+            },
+            {
+              "id": "i-wish-i-could",
+              "kind": "core",
+              "theme": "压力与心理",
+              "canDo": "能表达愿望与遗憾，并谈论缓解压力"
+            },
+            {
+              "id": "perfect-day",
+              "kind": "practice",
+              "practiceOf": [
+                "if-i-were-you",
+                "i-wish-i-could"
+              ],
+              "theme": "理想生活",
+              "canDo": "能描述理想的一天并与现实对比"
+            },
+            {
+              "id": "work-stress",
+              "kind": "practice",
+              "practiceOf": [
+                "good-at-solving",
+                "i-wish-i-could"
+              ],
+              "theme": "工作压力",
+              "canDo": "能说明工作压力的来源并寻求帮助"
+            },
+            {
+              "id": "noisy-city",
+              "kind": "practice",
+              "practiceOf": [
+                "as-if",
+                "i-wish-i-could"
+              ],
+              "theme": "噪声污染",
+              "canDo": "能抱怨噪声并提出改善建议"
+            },
+            {
+              "id": "suppose-we",
+              "kind": "core",
+              "theme": "多种假设方式",
+              "canDo": "能用不同方式提出假设并引导讨论"
+            },
+            {
+              "id": "food-miles",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "although-its-healthy"
+              ],
+              "theme": "食物里程",
+              "canDo": "能说明食品运输对环境的影响并讨论取舍"
+            }
+          ]
+        },
+        {
+          "id": "b1-9",
+          "title": "文化与城市",
+          "goal": "能评价作品、介绍传统，概括城市生活的状况",
+          "units": [
+            {
+              "id": "moving-and-moved",
+              "kind": "core",
+              "theme": "电影与艺术",
+              "canDo": "能评价一部作品并说明理由"
+            },
+            {
+              "id": "film-festival",
+              "kind": "practice",
+              "practiceOf": [
+                "places-where",
+                "moving-and-moved"
+              ],
+              "theme": "电影活动",
+              "canDo": "能介绍电影节并推荐一部影片"
+            },
+            {
+              "id": "book-club",
+              "kind": "practice",
+              "practiceOf": [
+                "although-its-healthy",
+                "moving-and-moved"
+              ],
+              "theme": "读书会",
+              "canDo": "能概括一本书并回应不同看法"
+            },
+            {
+              "id": "street-art",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "moving-and-moved"
+              ],
+              "theme": "涂鸦与公共艺术",
+              "canDo": "能讨论街头艺术是艺术还是破坏"
+            },
+            {
+              "id": "classical-night",
+              "kind": "practice",
+              "practiceOf": [
+                "first-time-ever",
+                "moving-and-moved"
+              ],
+              "theme": "古典音乐会",
+              "canDo": "能描述初次听音乐会的感受和礼仪"
+            },
+            {
+              "id": "photo-exhibition",
+              "kind": "practice",
+              "practiceOf": [
+                "visiting-a-home",
+                "who-changed-things",
+                "moving-and-moved"
+              ],
+              "theme": "摄影展",
+              "canDo": "能说明一张照片为什么打动人"
+            },
+            {
+              "id": "so-and-such",
+              "kind": "core",
+              "theme": "加强语气",
+              "canDo": "能自然地强调程度并说明结果"
+            },
+            {
+              "id": "isnt-it",
+              "kind": "core",
+              "theme": "传统与节庆",
+              "canDo": "能用反意问句确认信息、展开闲谈，介绍传统"
+            },
+            {
+              "id": "wedding-customs",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "isnt-it"
+              ],
+              "theme": "婚俗对比",
+              "canDo": "能比较两种婚礼习俗并解释含义"
+            },
+            {
+              "id": "tea-ceremony",
+              "kind": "practice",
+              "practiceOf": [
+                "recipe-steps",
+                "made-in-town",
+                "isnt-it"
+              ],
+              "theme": "茶文化",
+              "canDo": "能按步骤介绍茶礼并说明讲究"
+            },
+            {
+              "id": "lunar-new-year",
+              "kind": "practice",
+              "practiceOf": [
+                "used-to-childhood",
+                "made-in-town",
+                "isnt-it"
+              ],
+              "theme": "春节",
+              "canDo": "能向外国朋友介绍春节的习俗与变化"
+            },
+            {
+              "id": "superstitions",
+              "kind": "practice",
+              "practiceOf": [
+                "if-it-rains",
+                "first-time-ever",
+                "isnt-it"
+              ],
+              "theme": "迷信与习惯",
+              "canDo": "能谈各地迷信并说明自己的态度"
+            },
+            {
+              "id": "do-it-yourself-emphasis",
+              "kind": "core",
+              "theme": "反身代词的强调用法",
+              "canDo": "能强调亲自、本身，并用好相关固定表达"
+            },
+            {
+              "id": "most-of-the-city",
+              "kind": "core",
+              "theme": "城市与人口",
+              "canDo": "能概括一组人或数据的情况"
+            },
+            {
+              "id": "bike-friendly-city",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "most-of-the-city"
+              ],
+              "theme": "城市骑行",
+              "canDo": "能概括骑行调查结果并支持或反对修自行车道"
+            },
+            {
+              "id": "city-parks",
+              "kind": "practice",
+              "practiceOf": [
+                "so-that-everyone",
+                "most-of-the-city"
+              ],
+              "theme": "公园与绿地",
+              "canDo": "能说明绿地对居民的作用"
+            },
+            {
+              "id": "city-of-languages",
+              "kind": "practice",
+              "practiceOf": [
+                "most-of-the-city"
+              ],
+              "theme": "多元社区",
+              "canDo": "能概括社区的多样性并举例"
+            },
+            {
+              "id": "night-in-the-city",
+              "kind": "practice",
+              "practiceOf": [
+                "although-its-healthy",
+                "most-of-the-city"
+              ],
+              "theme": "夜间经济",
+              "canDo": "能介绍城市夜生活并讨论管理问题"
+            },
+            {
+              "id": "all-every-whole",
+              "kind": "core",
+              "theme": "整体与个体",
+              "canDo": "能准确区分整体和个体的说法"
+            },
+            {
+              "id": "worth-doing",
+              "kind": "core",
+              "theme": "评价价值",
+              "canDo": "能说明某事是否值得做"
+            }
+          ]
+        },
+        {
+          "id": "b1-10",
+          "title": "社会观点",
+          "goal": "能就公益、教育、科技等议题陈述观点、权衡利弊并作预测",
+          "units": [
+            {
+              "id": "lend-a-hand",
+              "kind": "core",
+              "theme": "公益与社区",
+              "canDo": "能谈论公益行动及其作用"
+            },
+            {
+              "id": "food-bank",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "lend-a-hand"
+              ],
+              "theme": "食物救助",
+              "canDo": "能说明食物银行如何运作、为谁服务"
+            },
+            {
+              "id": "animal-shelter",
+              "kind": "practice",
+              "practiceOf": [
+                "make-it-work",
+                "lend-a-hand"
+              ],
+              "theme": "流浪动物收容",
+              "canDo": "能介绍收容所的工作并劝人领养"
+            },
+            {
+              "id": "older-volunteers",
+              "kind": "practice",
+              "practiceOf": [
+                "been-training",
+                "the-young-and-old"
+              ],
+              "theme": "老年志愿者",
+              "canDo": "能说明老年人参与社会的意义"
+            },
+            {
+              "id": "blood-donors",
+              "kind": "practice",
+              "practiceOf": [
+                "if-it-rains",
+                "made-in-town"
+              ],
+              "theme": "献血",
+              "canDo": "能说明献血流程并消除他人疑虑"
+            },
+            {
+              "id": "impersonal-you",
+              "kind": "core",
+              "theme": "泛指的主语",
+              "canDo": "能用不同主语谈论一般情况而不针对个人"
+            },
+            {
+              "id": "they-warned-us",
+              "kind": "core",
+              "theme": "网络诈骗与劝告",
+              "canDo": "能转述建议、警告、道歉和指责"
+            },
+            {
+              "id": "parents-online-safety",
+              "kind": "practice",
+              "practiceOf": [
+                "as-long-as",
+                "they-warned-us"
+              ],
+              "theme": "儿童网络安全",
+              "canDo": "能给家长提出具体的网络安全建议"
+            },
+            {
+              "id": "lost-savings",
+              "kind": "practice",
+              "practiceOf": [
+                "before-that-day",
+                "they-warned-us"
+              ],
+              "theme": "投资骗局",
+              "canDo": "能讲述一个骗局的经过并提醒他人"
+            },
+            {
+              "id": "consumer-rights",
+              "kind": "practice",
+              "practiceOf": [
+                "she-said-that",
+                "they-warned-us"
+              ],
+              "theme": "消费者权益",
+              "canDo": "能有理有据地要求退换或赔偿"
+            },
+            {
+              "id": "in-my-view",
+              "kind": "core",
+              "theme": "教育话题讨论",
+              "canDo": "能有条理地说明观点、理由和例子"
+            },
+            {
+              "id": "homework-debate",
+              "kind": "practice",
+              "practiceOf": [
+                "in-my-view"
+              ],
+              "theme": "家庭作业争论",
+              "canDo": "能陈述正反两方理由并得出结论"
+            },
+            {
+              "id": "phones-in-class",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made",
+                "in-my-view"
+              ],
+              "theme": "课堂手机管理",
+              "canDo": "能评价一项校规并提出折中方案"
+            },
+            {
+              "id": "learning-languages-young",
+              "kind": "practice",
+              "practiceOf": [
+                "more-and-more"
+              ],
+              "theme": "早期语言学习",
+              "canDo": "能用例子和理由讨论学外语的最佳年龄"
+            },
+            {
+              "id": "for-instance",
+              "kind": "core",
+              "theme": "举例与细化",
+              "canDo": "能用例子和细节支撑观点"
+            },
+            {
+              "id": "it-is-true-but",
+              "kind": "core",
+              "theme": "先承认再反驳",
+              "canDo": "能先认可对方再提出自己的观点"
+            },
+            {
+              "id": "this-time-next-year",
+              "kind": "core",
+              "theme": "未来科技生活",
+              "canDo": "能描述将来某一刻的情景并作预测"
+            },
+            {
+              "id": "driverless-cars",
+              "kind": "practice",
+              "practiceOf": [
+                "this-time-next-year"
+              ],
+              "theme": "自动驾驶",
+              "canDo": "能预测自动驾驶的影响并表达担忧"
+            },
+            {
+              "id": "jobs-of-tomorrow",
+              "kind": "practice",
+              "practiceOf": [
+                "the-young-and-old",
+                "this-time-next-year"
+              ],
+              "theme": "未来工作",
+              "canDo": "能预测哪些工作会消失或出现并说明理由"
+            },
+            {
+              "id": "cashless-society",
+              "kind": "practice",
+              "practiceOf": [
+                "plans-weather",
+                "managed-to",
+                "although-its-healthy"
+              ],
+              "theme": "无现金社会",
+              "canDo": "能讨论无现金支付对不同人群的影响"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cefr": "B2",
+      "title": "中高级",
+      "sections": [
+        {
+          "id": "b2-1",
+          "title": "研究、规划与代际",
+          "goal": "能精确呈现过程、进度与变化，比较世代并还原事件",
+          "units": [
+            {
+              "id": "years-of-research",
+              "kind": "core",
+              "theme": "科研之路",
+              "canDo": "能精确说明研究过程、持续时间与成果"
+            },
+            {
+              "id": "citizen-science",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "years-of-research"
+              ],
+              "theme": "公众参与科研",
+              "canDo": "能说明普通人如何参与科学研究、数据是否可靠"
+            },
+            {
+              "id": "lab-mistake",
+              "kind": "practice",
+              "practiceOf": [
+                "could-have-been",
+                "years-of-research"
+              ],
+              "theme": "科研诚信",
+              "canDo": "能讨论研究出错或造假的后果"
+            },
+            {
+              "id": "field-interviews",
+              "kind": "practice",
+              "practiceOf": [
+                "she-said-that",
+                "years-of-research"
+              ],
+              "theme": "田野访谈",
+              "canDo": "能说明质性研究的做法和难点"
+            },
+            {
+              "id": "by-2050",
+              "kind": "core",
+              "theme": "基建与城市规划",
+              "canDo": "能讨论长期项目的进度与预期结果"
+            },
+            {
+              "id": "high-speed-rail",
+              "kind": "practice",
+              "practiceOf": [
+                "by-2050"
+              ],
+              "theme": "高铁项目",
+              "canDo": "能权衡大型交通项目的收益与代价"
+            },
+            {
+              "id": "delayed-bridge",
+              "kind": "practice",
+              "practiceOf": [
+                "because-of-that",
+                "by-2050"
+              ],
+              "theme": "工程延误",
+              "canDo": "能解释工程延期的原因并追究责任"
+            },
+            {
+              "id": "after-the-games",
+              "kind": "practice",
+              "practiceOf": [
+                "worth-doing",
+                "by-2050"
+              ],
+              "theme": "大型赛事的遗产",
+              "canDo": "能讨论主办大型赛事是否值得"
+            },
+            {
+              "id": "new-town",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "by-2050"
+              ],
+              "theme": "新城建设",
+              "canDo": "能评价一座规划新城的设计与人气"
+            },
+            {
+              "id": "was-to-become",
+              "kind": "core",
+              "theme": "叙述中的“日后”",
+              "canDo": "能在叙事中预告后来发生的事"
+            },
+            {
+              "id": "generations-apart",
+              "kind": "core",
+              "theme": "代际与怀旧",
+              "canDo": "能对比不同世代的习惯与价值观"
+            },
+            {
+              "id": "living-with-parents",
+              "kind": "practice",
+              "practiceOf": [
+                "because-of-that",
+                "generations-apart"
+              ],
+              "theme": "成年子女与父母同住",
+              "canDo": "能分析年轻人不搬出去住的原因与影响"
+            },
+            {
+              "id": "family-recipes",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "generations-apart"
+              ],
+              "theme": "饮食传承",
+              "canDo": "能说明家庭饮食如何随世代改变"
+            },
+            {
+              "id": "handwriting-today",
+              "kind": "practice",
+              "practiceOf": [
+                "although-its-healthy",
+                "generations-apart"
+              ],
+              "theme": "手写与打字",
+              "canDo": "能就手写是否过时进行论证"
+            },
+            {
+              "id": "what-must-have-happened",
+              "kind": "core",
+              "theme": "事故调查",
+              "canDo": "能根据证据推断过去并评价当时的做法"
+            },
+            {
+              "id": "railway-accident",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "what-must-have-happened"
+              ],
+              "theme": "铁路事故",
+              "canDo": "能根据报告重建事故并提出改进"
+            },
+            {
+              "id": "unsolved-disappearance",
+              "kind": "practice",
+              "practiceOf": [
+                "as-if",
+                "what-must-have-happened"
+              ],
+              "theme": "历史悬案",
+              "canDo": "能比较几种推测并评价其可能性"
+            },
+            {
+              "id": "gradable-adjectives",
+              "kind": "core",
+              "theme": "程度与极端形容词",
+              "canDo": "能为不同形容词选对程度副词"
+            },
+            {
+              "id": "compound-adjectives",
+              "kind": "core",
+              "theme": "复合形容词",
+              "canDo": "能用复合形容词压缩信息"
+            }
+          ]
+        },
+        {
+          "id": "b2-2",
+          "title": "信息、经济与自然",
+          "goal": "能谨慎评价信息，概括经济现象，紧凑描写自然与人生选择",
+          "units": [
+            {
+              "id": "it-is-said-that",
+              "kind": "core",
+              "theme": "媒体与虚假信息",
+              "canDo": "能谨慎转述来源不确定的信息"
+            },
+            {
+              "id": "photo-manipulation",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made",
+                "it-is-said-that"
+              ],
+              "theme": "图像造假",
+              "canDo": "能讨论修图与合成图像带来的问题"
+            },
+            {
+              "id": "newspaper-decline",
+              "kind": "practice",
+              "practiceOf": [
+                "it-is-said-that"
+              ],
+              "theme": "纸媒衰落",
+              "canDo": "能分析纸媒衰落的原因与社会影响"
+            },
+            {
+              "id": "undercover-reporters",
+              "kind": "practice",
+              "practiceOf": [
+                "it-is-said-that"
+              ],
+              "theme": "调查报道",
+              "canDo": "能讨论调查记者的方法是否合乎伦理"
+            },
+            {
+              "id": "what-algorithms-show",
+              "kind": "practice",
+              "practiceOf": [
+                "more-and-more",
+                "it-is-said-that"
+              ],
+              "theme": "信息茧房",
+              "canDo": "能说明推荐算法如何影响看法"
+            },
+            {
+              "id": "the-rise-of",
+              "kind": "core",
+              "theme": "经济与不平等",
+              "canDo": "能用名词化结构概括经济现象"
+            },
+            {
+              "id": "gender-pay-gap",
+              "kind": "practice",
+              "practiceOf": [
+                "the-rise-of"
+              ],
+              "theme": "性别薪酬差距",
+              "canDo": "能用数据和名词化表达讨论薪酬差距"
+            },
+            {
+              "id": "minimum-wage-rise",
+              "kind": "practice",
+              "practiceOf": [
+                "because-of-that",
+                "the-rise-of"
+              ],
+              "theme": "最低工资",
+              "canDo": "能权衡提高最低工资的利弊"
+            },
+            {
+              "id": "gig-economy",
+              "kind": "practice",
+              "practiceOf": [
+                "although-its-healthy",
+                "the-rise-of"
+              ],
+              "theme": "零工经济",
+              "canDo": "能分析零工工作的自由与风险"
+            },
+            {
+              "id": "rural-poverty",
+              "kind": "practice",
+              "practiceOf": [
+                "the-rise-of"
+              ],
+              "theme": "乡村贫困",
+              "canDo": "能说明乡村衰落的原因和可行的办法"
+            },
+            {
+              "id": "walking-into-the-wild",
+              "kind": "core",
+              "theme": "自然考察与海洋",
+              "canDo": "能用紧凑结构描写考察过程"
+            },
+            {
+              "id": "deep-sea-dive",
+              "kind": "practice",
+              "practiceOf": [
+                "made-in-town",
+                "walking-into-the-wild"
+              ],
+              "theme": "深海探索",
+              "canDo": "能用分词结构描写深海见闻"
+            },
+            {
+              "id": "polar-station",
+              "kind": "practice",
+              "practiceOf": [
+                "walking-into-the-wild"
+              ],
+              "theme": "极地科考站",
+              "canDo": "能描写极地生活及其心理挑战"
+            },
+            {
+              "id": "jungle-survey",
+              "kind": "practice",
+              "practiceOf": [
+                "more-and-more",
+                "walking-into-the-wild"
+              ],
+              "theme": "雨林调查",
+              "canDo": "能描写雨林调查并说明其意义"
+            },
+            {
+              "id": "when-asked",
+              "kind": "core",
+              "theme": "省略的状语从句",
+              "canDo": "能用省略结构让句子更简洁"
+            },
+            {
+              "id": "seen-to-leave",
+              "kind": "core",
+              "theme": "感官与使役动词的被动",
+              "canDo": "能把目击和要求用被动准确表达"
+            },
+            {
+              "id": "who-i-would-be",
+              "kind": "core",
+              "theme": "人生选择",
+              "canDo": "能讨论过去选择对现在的影响"
+            },
+            {
+              "id": "career-switch",
+              "kind": "practice",
+              "practiceOf": [
+                "the-thing-is",
+                "who-i-would-be"
+              ],
+              "theme": "中年转行",
+              "canDo": "能分析转行的代价和意义"
+            },
+            {
+              "id": "emigrating",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "who-i-would-be"
+              ],
+              "theme": "移居他国的决定",
+              "canDo": "能权衡移民的得失并作假设"
+            },
+            {
+              "id": "his-leaving-early",
+              "kind": "core",
+              "theme": "动名词的逻辑主语",
+              "canDo": "能准确说明谁的行为造成了什么"
+            }
+          ]
+        },
+        {
+          "id": "b2-3",
+          "title": "条件与让步",
+          "goal": "能协商条件、推进让步论证，说明多层原因与后果",
+          "units": [
+            {
+              "id": "on-condition-that",
+              "kind": "core",
+              "theme": "创业与合同",
+              "canDo": "能谈判条件并说明例外情况"
+            },
+            {
+              "id": "family-business",
+              "kind": "practice",
+              "practiceOf": [
+                "on-condition-that"
+              ],
+              "theme": "家族企业",
+              "canDo": "能讨论家族企业的传承与冲突"
+            },
+            {
+              "id": "crowdfunding",
+              "kind": "practice",
+              "practiceOf": [
+                "they-warned-us",
+                "on-condition-that"
+              ],
+              "theme": "众筹",
+              "canDo": "能介绍众筹项目并说明风险"
+            },
+            {
+              "id": "who-owns-an-idea",
+              "kind": "practice",
+              "practiceOf": [
+                "a-friend-of-mine",
+                "on-condition-that"
+              ],
+              "theme": "知识产权",
+              "canDo": "能讨论创意归属和合理使用"
+            },
+            {
+              "id": "in-that-given-that",
+              "kind": "core",
+              "theme": "限定理由与前提",
+              "canDo": "能精确限定理由、前提和角度"
+            },
+            {
+              "id": "high-time-we-changed",
+              "kind": "core",
+              "theme": "住房与城市生活",
+              "canDo": "能委婉表达偏好、不满与迫切建议"
+            },
+            {
+              "id": "tiny-homes",
+              "kind": "practice",
+              "practiceOf": [
+                "compound-adjectives",
+                "high-time-we-changed"
+              ],
+              "theme": "微型住宅",
+              "canDo": "能评价小户型生活的利弊与适用人群"
+            },
+            {
+              "id": "co-housing",
+              "kind": "practice",
+              "practiceOf": [
+                "on-condition-that",
+                "high-time-we-changed"
+              ],
+              "theme": "合作居住",
+              "canDo": "能说明合作居住如何运作、适合谁"
+            },
+            {
+              "id": "rent-control",
+              "kind": "practice",
+              "practiceOf": [
+                "because-of-that",
+                "high-time-we-changed"
+              ],
+              "theme": "租金管制",
+              "canDo": "能就租金管制作有让步的论证"
+            },
+            {
+              "id": "lest-we-forget",
+              "kind": "core",
+              "theme": "避免与担心",
+              "canDo": "能正式地表达“以免”“唯恐”"
+            },
+            {
+              "id": "however-hard-it-is",
+              "kind": "core",
+              "theme": "全球化与文化",
+              "canDo": "能承认反面理由后推进自己的观点"
+            },
+            {
+              "id": "street-names",
+              "kind": "practice",
+              "practiceOf": [
+                "she-said-that",
+                "however-hard-it-is"
+              ],
+              "theme": "历史与公共记忆",
+              "canDo": "能讨论是否应更改有争议的街名或雕像"
+            },
+            {
+              "id": "disappearing-languages",
+              "kind": "practice",
+              "practiceOf": [
+                "how-it-is-made",
+                "however-hard-it-is"
+              ],
+              "theme": "语言消亡",
+              "canDo": "能说明语言消亡的原因与抢救办法"
+            },
+            {
+              "id": "authentic-food",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is"
+              ],
+              "theme": "饮食全球化",
+              "canDo": "能讨论外来饮食的改良与“正宗”之争"
+            },
+            {
+              "id": "whoever-whatever",
+              "kind": "core",
+              "theme": "-ever 从句",
+              "canDo": "能用 -ever 词引出泛指对象和让步"
+            },
+            {
+              "id": "as-a-consequence",
+              "kind": "core",
+              "theme": "能源与气候影响",
+              "canDo": "能清楚阐明多层因果关系"
+            },
+            {
+              "id": "carbon-tax",
+              "kind": "practice",
+              "practiceOf": [
+                "on-condition-that",
+                "as-a-consequence"
+              ],
+              "theme": "碳税",
+              "canDo": "能解释碳税的作用机制和争议"
+            },
+            {
+              "id": "nuclear-vote",
+              "kind": "practice",
+              "practiceOf": [
+                "as-a-consequence"
+              ],
+              "theme": "核能争论",
+              "canDo": "能权衡核能的风险与收益"
+            },
+            {
+              "id": "melting-ice",
+              "kind": "practice",
+              "practiceOf": [
+                "more-and-more",
+                "as-a-consequence"
+              ],
+              "theme": "冰川融化",
+              "canDo": "能说明冰川融化的连锁影响"
+            },
+            {
+              "id": "fast-delivery-cost",
+              "kind": "practice",
+              "practiceOf": [
+                "although-its-healthy",
+                "as-a-consequence"
+              ],
+              "theme": "物流与环境",
+              "canDo": "能分析便利背后的隐性成本"
+            }
+          ]
+        },
+        {
+          "id": "b2-4",
+          "title": "心理、艺术、太空与司法",
+          "goal": "能概括研究、突出重点，用富于变化的句式讨论公共议题",
+          "units": [
+            {
+              "id": "it-would-seem",
+              "kind": "core",
+              "theme": "心理与行为研究",
+              "canDo": "能用留有余地的语气概括研究发现"
+            },
+            {
+              "id": "first-impressions",
+              "kind": "practice",
+              "practiceOf": [
+                "as-if",
+                "it-would-seem"
+              ],
+              "theme": "第一印象",
+              "canDo": "能概括关于第一印象的研究并举例"
+            },
+            {
+              "id": "decision-fatigue",
+              "kind": "practice",
+              "practiceOf": [
+                "compare-advice",
+                "it-would-seem"
+              ],
+              "theme": "选择与决策疲劳",
+              "canDo": "能说明选择过多为何让人疲惫"
+            },
+            {
+              "id": "crowd-behaviour",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "it-would-seem"
+              ],
+              "theme": "群体行为",
+              "canDo": "能解释人在群体中行为为何改变"
+            },
+            {
+              "id": "breaking-habits",
+              "kind": "practice",
+              "practiceOf": [
+                "ever-tried",
+                "it-would-seem"
+              ],
+              "theme": "习惯养成的研究",
+              "canDo": "能评价关于习惯的流行说法"
+            },
+            {
+              "id": "what-really-matters",
+              "kind": "core",
+              "theme": "艺术与文化遗产",
+              "canDo": "能突出重点并为自己的评价辩护"
+            },
+            {
+              "id": "free-museums",
+              "kind": "practice",
+              "practiceOf": [
+                "what-really-matters"
+              ],
+              "theme": "文化经费",
+              "canDo": "能就公共文化是否免费展开论证"
+            },
+            {
+              "id": "saving-a-theatre",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "what-really-matters"
+              ],
+              "theme": "修复老剧院",
+              "canDo": "能为保留一座建筑陈述理由"
+            },
+            {
+              "id": "art-forgery",
+              "kind": "practice",
+              "practiceOf": [
+                "it-is-said-that",
+                "what-really-matters"
+              ],
+              "theme": "艺术赝品",
+              "canDo": "能讨论赝品的价值与欺骗的责任"
+            },
+            {
+              "id": "all-i-want",
+              "kind": "core",
+              "theme": "突出重点的句型",
+              "canDo": "能把听者注意力引向关键信息"
+            },
+            {
+              "id": "modern-architecture",
+              "kind": "practice",
+              "practiceOf": [
+                "gradable-adjectives",
+                "what-really-matters"
+              ],
+              "theme": "现代建筑评论",
+              "canDo": "能评价一座现代建筑并说明标准"
+            },
+            {
+              "id": "never-before",
+              "kind": "core",
+              "theme": "太空与探索",
+              "canDo": "能用强调句式讲述突破性时刻"
+            },
+            {
+              "id": "space-debris",
+              "kind": "practice",
+              "practiceOf": [
+                "by-2050",
+                "never-before"
+              ],
+              "theme": "轨道上的碎片",
+              "canDo": "能说明太空垃圾的危险和清理设想"
+            },
+            {
+              "id": "mars-settlement",
+              "kind": "practice",
+              "practiceOf": [
+                "who-i-would-be",
+                "never-before"
+              ],
+              "theme": "火星定居",
+              "canDo": "能评价火星定居计划的可行性与意义"
+            },
+            {
+              "id": "here-comes",
+              "kind": "core",
+              "theme": "地点与方向倒装",
+              "canDo": "能用倒装增强描写的画面感"
+            },
+            {
+              "id": "accused-of",
+              "kind": "core",
+              "theme": "犯罪与司法",
+              "canDo": "能讨论案件、动机与惩罚的公平性"
+            },
+            {
+              "id": "prison-education",
+              "kind": "practice",
+              "practiceOf": [
+                "accused-of"
+              ],
+              "theme": "监狱教育",
+              "canDo": "能讨论教育能否减少再犯"
+            },
+            {
+              "id": "cameras-everywhere",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "accused-of"
+              ],
+              "theme": "公共监控",
+              "canDo": "能权衡安全与隐私"
+            },
+            {
+              "id": "youth-court",
+              "kind": "practice",
+              "practiceOf": [
+                "the-young-and-old",
+                "accused-of"
+              ],
+              "theme": "青少年司法",
+              "canDo": "能讨论如何对待犯错的青少年"
+            },
+            {
+              "id": "odd-that-he-should",
+              "kind": "core",
+              "theme": "带情感的 should",
+              "canDo": "能表达惊讶、遗憾和评价"
+            }
+          ]
+        },
+        {
+          "id": "b2-5",
+          "title": "健康、劳动与幸福",
+          "goal": "能讨论公共卫生、劳动权益和人生价值，准确说明责任与评价",
+          "units": [
+            {
+              "id": "for-which",
+              "kind": "core",
+              "theme": "医学与公共卫生",
+              "canDo": "能用复杂从句解释医学问题"
+            },
+            {
+              "id": "antibiotic-resistance",
+              "kind": "practice",
+              "practiceOf": [
+                "as-a-consequence",
+                "for-which"
+              ],
+              "theme": "抗生素耐药",
+              "canDo": "能说明耐药性如何产生以及怎样延缓"
+            },
+            {
+              "id": "vaccine-doubts",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "for-which"
+              ],
+              "theme": "疫苗犹豫",
+              "canDo": "能理解并回应他人对疫苗的疑虑"
+            },
+            {
+              "id": "organ-donation",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "for-which"
+              ],
+              "theme": "器官捐献制度",
+              "canDo": "能比较自愿登记与默认同意两种制度"
+            },
+            {
+              "id": "seeing-doctors-online",
+              "kind": "practice",
+              "practiceOf": [
+                "on-condition-that",
+                "for-which"
+              ],
+              "theme": "远程医疗",
+              "canDo": "能评价远程看诊的便利与局限"
+            },
+            {
+              "id": "failure-to-act",
+              "kind": "core",
+              "theme": "危机应对与问责",
+              "canDo": "能用名词短语概括人们做了什么、没做什么"
+            },
+            {
+              "id": "city-in-quarantine",
+              "kind": "practice",
+              "practiceOf": [
+                "lest-we-forget",
+                "failure-to-act"
+              ],
+              "theme": "隔离与社会",
+              "canDo": "能描述隔离期间的生活并评价应对措施"
+            },
+            {
+              "id": "essential-that",
+              "kind": "core",
+              "theme": "劳动与人工智能治理",
+              "canDo": "能以正式语气提出要求与政策建议"
+            },
+            {
+              "id": "four-day-week",
+              "kind": "practice",
+              "practiceOf": [
+                "what-really-matters",
+                "essential-that"
+              ],
+              "theme": "四天工作制",
+              "canDo": "能提出并论证一项工作时间改革"
+            },
+            {
+              "id": "hired-by-software",
+              "kind": "practice",
+              "practiceOf": [
+                "it-would-seem",
+                "essential-that"
+              ],
+              "theme": "算法招聘",
+              "canDo": "能指出自动筛选的偏差并提出要求"
+            },
+            {
+              "id": "on-strike",
+              "kind": "practice",
+              "practiceOf": [
+                "on-condition-that",
+                "essential-that"
+              ],
+              "theme": "罢工",
+              "canDo": "能说明罢工双方的诉求与影响"
+            },
+            {
+              "id": "after-hours-messages",
+              "kind": "practice",
+              "practiceOf": [
+                "high-time-we-changed",
+                "essential-that"
+              ],
+              "theme": "离线权",
+              "canDo": "能就下班后是否应答制定合理约定"
+            },
+            {
+              "id": "who-made-my-shirt",
+              "kind": "practice",
+              "practiceOf": [
+                "for-which",
+                "essential-that"
+              ],
+              "theme": "供应链与劳工",
+              "canDo": "能追问商品背后的劳动条件并讨论各方责任"
+            },
+            {
+              "id": "regarded-as",
+              "kind": "core",
+              "theme": "评价与名声",
+              "canDo": "能用多种句型说明某人某事被怎样看待"
+            },
+            {
+              "id": "novel-by-a-machine",
+              "kind": "practice",
+              "practiceOf": [
+                "what-really-matters",
+                "regarded-as"
+              ],
+              "theme": "人工智能与创作",
+              "canDo": "能讨论机器生成的作品算不算创作"
+            },
+            {
+              "id": "what-makes-us-happy",
+              "kind": "core",
+              "theme": "幸福与哲学",
+              "canDo": "能以名词性从句展开抽象讨论"
+            },
+            {
+              "id": "lonely-cities",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "what-makes-us-happy"
+              ],
+              "theme": "都市孤独",
+              "canDo": "能分析大城市里的孤独并评价各种办法"
+            },
+            {
+              "id": "measuring-progress",
+              "kind": "practice",
+              "practiceOf": [
+                "the-rise-of",
+                "what-makes-us-happy"
+              ],
+              "theme": "国家幸福指数",
+              "canDo": "能说明为什么单靠经济数字不足以衡量发展"
+            },
+            {
+              "id": "giving-wisely",
+              "kind": "practice",
+              "practiceOf": [
+                "in-that-given-that",
+                "what-makes-us-happy"
+              ],
+              "theme": "有效捐助",
+              "canDo": "能比较不同捐助方式并说明选择标准"
+            },
+            {
+              "id": "by-no-means",
+              "kind": "core",
+              "theme": "澄清误解",
+              "canDo": "能加强或减弱否定，准确纠正误解"
+            },
+            {
+              "id": "brain-myths",
+              "kind": "practice",
+              "practiceOf": [
+                "it-would-seem",
+                "by-no-means"
+              ],
+              "theme": "大脑迷思",
+              "canDo": "能用证据反驳关于大脑的流行说法"
+            }
+          ]
+        },
+        {
+          "id": "b2-6",
+          "title": "数据、人口与竞技",
+          "goal": "能描述和质疑数据，讨论人口变化与体育公平，精确比较",
+          "units": [
+            {
+              "id": "far-from-average",
+              "kind": "core",
+              "theme": "数据与人口老龄化",
+              "canDo": "能准确描述数据特征、差异与变化"
+            },
+            {
+              "id": "who-will-care",
+              "kind": "practice",
+              "practiceOf": [
+                "essential-that",
+                "far-from-average"
+              ],
+              "theme": "老年照护",
+              "canDo": "能根据人口数据讨论照护责任的分担"
+            },
+            {
+              "id": "fewer-babies",
+              "kind": "practice",
+              "practiceOf": [
+                "as-a-consequence",
+                "far-from-average"
+              ],
+              "theme": "出生率下降",
+              "canDo": "能描述出生率变化并分析可能原因"
+            },
+            {
+              "id": "where-the-money-goes",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "far-from-average"
+              ],
+              "theme": "家庭开支数据",
+              "canDo": "能比较两国或两个年代的家庭开支图表"
+            },
+            {
+              "id": "charts-that-lie",
+              "kind": "practice",
+              "practiceOf": [
+                "by-no-means",
+                "far-from-average"
+              ],
+              "theme": "数据误导",
+              "canDo": "能指出图表怎样误导读者并加以改正"
+            },
+            {
+              "id": "census-day",
+              "kind": "practice",
+              "practiceOf": [
+                "lest-we-forget",
+                "far-from-average"
+              ],
+              "theme": "人口普查",
+              "canDo": "能说明普查的用途并讨论隐私顾虑"
+            },
+            {
+              "id": "as-many-as",
+              "kind": "core",
+              "theme": "数量的强调",
+              "canDo": "能用数量表达突出多、少和大约"
+            },
+            {
+              "id": "congestion-charge",
+              "kind": "practice",
+              "practiceOf": [
+                "as-a-consequence",
+                "as-many-as"
+              ],
+              "theme": "拥堵收费",
+              "canDo": "能用数据评估一项交通收费政策"
+            },
+            {
+              "id": "the-cholera-map",
+              "kind": "practice",
+              "practiceOf": [
+                "what-must-have-happened",
+                "as-many-as"
+              ],
+              "theme": "用数据追查疫情",
+              "canDo": "能讲述并解释数据如何揭示病因"
+            },
+            {
+              "id": "not-so-much-as",
+              "kind": "core",
+              "theme": "天赋与练习",
+              "canDo": "能用精细的比较说明“更像是什么”"
+            },
+            {
+              "id": "child-prodigies",
+              "kind": "practice",
+              "practiceOf": [
+                "who-i-would-be",
+                "not-so-much-as"
+              ],
+              "theme": "神童的成长",
+              "canDo": "能讨论早慧儿童的机会与压力"
+            },
+            {
+              "id": "having-been-chosen",
+              "kind": "core",
+              "theme": "体育与成就",
+              "canDo": "能用紧凑的非谓语结构讲述成败"
+            },
+            {
+              "id": "super-shoes",
+              "kind": "practice",
+              "practiceOf": [
+                "as-a-consequence",
+                "having-been-chosen"
+              ],
+              "theme": "运动科技与公平",
+              "canDo": "能讨论新装备是否破坏了比赛的公平"
+            },
+            {
+              "id": "womens-football",
+              "kind": "practice",
+              "practiceOf": [
+                "far-from-average",
+                "having-been-chosen"
+              ],
+              "theme": "女子足球",
+              "canDo": "能说明女子体育的发展与仍存的差距"
+            },
+            {
+              "id": "clean-sport",
+              "kind": "practice",
+              "practiceOf": [
+                "accused-of",
+                "having-been-chosen"
+              ],
+              "theme": "兴奋剂听证",
+              "canDo": "能陈述指控、辩解和裁决"
+            },
+            {
+              "id": "back-from-injury",
+              "kind": "practice",
+              "practiceOf": [
+                "years-of-research",
+                "having-been-chosen"
+              ],
+              "theme": "伤后复出",
+              "canDo": "能讲述伤病、康复和复出的过程"
+            },
+            {
+              "id": "is-gaming-a-sport",
+              "kind": "practice",
+              "practiceOf": [
+                "regarded-as",
+                "having-been-chosen"
+              ],
+              "theme": "电竞入奥之争",
+              "canDo": "能界定概念并据此论证"
+            },
+            {
+              "id": "wheelchair-basketball",
+              "kind": "practice",
+              "practiceOf": [
+                "not-so-much-as",
+                "having-been-chosen"
+              ],
+              "theme": "残障体育",
+              "canDo": "能介绍残障体育并讨论公众态度"
+            },
+            {
+              "id": "extreme-sports",
+              "kind": "practice",
+              "practiceOf": [
+                "his-leaving-early",
+                "it-would-seem"
+              ],
+              "theme": "极限运动",
+              "canDo": "能分析人们为什么主动冒险"
+            },
+            {
+              "id": "the-first-to",
+              "kind": "core",
+              "theme": "航空先驱",
+              "canDo": "能用不定式压缩定语，介绍开创者"
+            },
+            {
+              "id": "sailing-round-alone",
+              "kind": "practice",
+              "practiceOf": [
+                "walking-into-the-wild",
+                "the-first-to"
+              ],
+              "theme": "单人环球航行",
+              "canDo": "能连贯讲述一段漫长的独自挑战"
+            }
+          ]
+        },
+        {
+          "id": "b2-7",
+          "title": "对话、谈判与韧性",
+          "goal": "能读懂幽默与言外之意，得体地协商和批评，讲述如何渡过难关",
+          "units": [
+            {
+              "id": "if-so-why-not",
+              "kind": "core",
+              "theme": "对话、幽默与人际",
+              "canDo": "能自然省略、避免重复，听懂言外之意"
+            },
+            {
+              "id": "stand-up-night",
+              "kind": "practice",
+              "practiceOf": [
+                "generations-apart",
+                "if-so-why-not"
+              ],
+              "theme": "单口喜剧",
+              "canDo": "能讲述一个笑话并说明它为什么好笑"
+            },
+            {
+              "id": "lost-in-translation",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "if-so-why-not"
+              ],
+              "theme": "跨文化幽默",
+              "canDo": "能说明幽默为什么难以跨越文化"
+            },
+            {
+              "id": "dating-apps",
+              "kind": "practice",
+              "practiceOf": [
+                "more-and-more",
+                "if-so-why-not"
+              ],
+              "theme": "网络交友",
+              "canDo": "能讨论交友软件怎样改变人们认识彼此的方式"
+            },
+            {
+              "id": "sick-and-tired",
+              "kind": "core",
+              "theme": "长期关系与成对词",
+              "canDo": "能自然使用成对词描述关系与生活"
+            },
+            {
+              "id": "long-distance-love",
+              "kind": "practice",
+              "practiceOf": [
+                "high-time-we-changed",
+                "sick-and-tired"
+              ],
+              "theme": "异地恋",
+              "canDo": "能说明异地关系怎样维持、为何结束"
+            },
+            {
+              "id": "to-be-honest",
+              "kind": "core",
+              "theme": "谈判与外交",
+              "canDo": "能委婉提出异议，缓和气氛并达成一致"
+            },
+            {
+              "id": "asking-for-a-raise",
+              "kind": "practice",
+              "practiceOf": [
+                "on-condition-that",
+                "to-be-honest"
+              ],
+              "theme": "薪资谈判",
+              "canDo": "能礼貌而坚定地提出加薪并应对拒绝"
+            },
+            {
+              "id": "sharing-a-river",
+              "kind": "practice",
+              "practiceOf": [
+                "on-condition-that",
+                "to-be-honest"
+              ],
+              "theme": "跨国河流争端",
+              "canDo": "能陈述两国立场并提出折中方案"
+            },
+            {
+              "id": "the-interpreter",
+              "kind": "practice",
+              "practiceOf": [
+                "what-must-have-happened",
+                "to-be-honest"
+              ],
+              "theme": "会议口译",
+              "canDo": "能说明口译员的工作和压力"
+            },
+            {
+              "id": "public-apology",
+              "kind": "practice",
+              "practiceOf": [
+                "accused-of",
+                "to-be-honest"
+              ],
+              "theme": "公开道歉",
+              "canDo": "能分析一份道歉是否真诚并改写它"
+            },
+            {
+              "id": "might-as-well",
+              "kind": "core",
+              "theme": "顺势的决定",
+              "canDo": "能表达“不如”“只好”“忍不住”等微妙态度"
+            },
+            {
+              "id": "honest-feedback",
+              "kind": "practice",
+              "practiceOf": [
+                "by-no-means",
+                "to-be-honest"
+              ],
+              "theme": "批评的艺术",
+              "canDo": "能给出具体而不伤人的批评"
+            },
+            {
+              "id": "dividing-the-house",
+              "kind": "practice",
+              "practiceOf": [
+                "whoever-whatever",
+                "might-as-well"
+              ],
+              "theme": "遗产分配",
+              "canDo": "能在家庭协商中表达立场并寻找折中"
+            },
+            {
+              "id": "come-up-against",
+              "kind": "core",
+              "theme": "韧性与公益创业",
+              "canDo": "能自然使用短语动词谈论挑战与应对"
+            },
+            {
+              "id": "doctor-again",
+              "kind": "practice",
+              "practiceOf": [
+                "walking-into-the-wild",
+                "come-up-against"
+              ],
+              "theme": "难民医生",
+              "canDo": "能讲述专业人士在新国家重新起步的困难"
+            },
+            {
+              "id": "cafe-with-a-mission",
+              "kind": "practice",
+              "practiceOf": [
+                "make-it-work",
+                "come-up-against"
+              ],
+              "theme": "社会企业",
+              "canDo": "能介绍一家社会企业的模式和难处"
+            },
+            {
+              "id": "rebuilding-after-earthquake",
+              "kind": "practice",
+              "practiceOf": [
+                "by-2050",
+                "come-up-against"
+              ],
+              "theme": "灾后重建",
+              "canDo": "能说明重建的先后顺序与困难"
+            },
+            {
+              "id": "reading-at-sixty",
+              "kind": "practice",
+              "practiceOf": [
+                "if-i-had-known",
+                "come-up-against"
+              ],
+              "theme": "成人扫盲",
+              "canDo": "能讲述成年人重新学习的动机与障碍"
+            },
+            {
+              "id": "so-great-was",
+              "kind": "core",
+              "theme": "火山爆发",
+              "canDo": "能用程度倒装突出事件的强度"
+            },
+            {
+              "id": "living-under-a-volcano",
+              "kind": "practice",
+              "practiceOf": [
+                "however-hard-it-is",
+                "so-great-was"
+              ],
+              "theme": "与风险共处",
+              "canDo": "能解释人们为何留在危险的地方"
+            }
+          ]
+        },
+        {
+          "id": "b2-8",
+          "title": "语言、远行与明天",
+          "goal": "能分析措辞与作品，正式沟通，衔接长段论述并发表有说服力的演讲",
+          "units": [
+            {
+              "id": "the-power-of-words",
+              "kind": "core",
+              "theme": "语言与广告",
+              "canDo": "能分析语言如何影响人，并准确搭配词语"
+            },
+            {
+              "id": "naming-a-brand",
+              "kind": "practice",
+              "practiceOf": [
+                "regarded-as",
+                "the-power-of-words"
+              ],
+              "theme": "品牌命名",
+              "canDo": "能分析品牌名称的联想并提出命名方案"
+            },
+            {
+              "id": "plain-words-please",
+              "kind": "practice",
+              "practiceOf": [
+                "when-asked",
+                "the-power-of-words"
+              ],
+              "theme": "简明英语",
+              "canDo": "能把官样文字改成清楚易懂的表达"
+            },
+            {
+              "id": "on-the-contrary",
+              "kind": "core",
+              "theme": "衔接与转折",
+              "canDo": "能用衔接语准确标明对比、纠正和推进"
+            },
+            {
+              "id": "exams-or-coursework",
+              "kind": "practice",
+              "practiceOf": [
+                "essential-that",
+                "on-the-contrary"
+              ],
+              "theme": "考试制度改革",
+              "canDo": "能组织一篇有对比和让步的评估方式论述"
+            },
+            {
+              "id": "should-you-require",
+              "kind": "core",
+              "theme": "旅游业与正式沟通",
+              "canDo": "能读懂并写出正式书面表达"
+            },
+            {
+              "id": "island-visitor-limit",
+              "kind": "practice",
+              "practiceOf": [
+                "as-many-as",
+                "should-you-require"
+              ],
+              "theme": "过度旅游",
+              "canDo": "能就限制游客数量给出正式通知和理由"
+            },
+            {
+              "id": "visiting-dark-places",
+              "kind": "practice",
+              "practiceOf": [
+                "lest-we-forget",
+                "should-you-require"
+              ],
+              "theme": "黑暗旅游",
+              "canDo": "能讨论参观灾难和苦难遗址的分寸"
+            },
+            {
+              "id": "in-terms-of",
+              "kind": "core",
+              "theme": "角度与范围",
+              "canDo": "能用复合介词限定讨论的角度"
+            },
+            {
+              "id": "such-an-approach",
+              "kind": "core",
+              "theme": "农业与粮食安全",
+              "canDo": "能组织衔接紧密的长段说明"
+            },
+            {
+              "id": "meat-from-a-lab",
+              "kind": "practice",
+              "practiceOf": [
+                "in-terms-of",
+                "such-an-approach"
+              ],
+              "theme": "实验室培育肉",
+              "canDo": "能评估一种新食品并预测公众接受度"
+            },
+            {
+              "id": "seeds-in-the-ice",
+              "kind": "practice",
+              "practiceOf": [
+                "lest-we-forget",
+                "such-an-approach"
+              ],
+              "theme": "种子库",
+              "canDo": "能说明种子库为何重要并总结其作用"
+            },
+            {
+              "id": "the-story-opens",
+              "kind": "core",
+              "theme": "剧情概述",
+              "canDo": "能用现在时概述剧情并评论手法"
+            },
+            {
+              "id": "from-page-to-screen",
+              "kind": "practice",
+              "practiceOf": [
+                "on-the-contrary",
+                "the-story-opens"
+              ],
+              "theme": "小说改编",
+              "canDo": "能比较原著与改编作品并给出评价"
+            },
+            {
+              "id": "young-voters",
+              "kind": "practice",
+              "practiceOf": [
+                "on-the-contrary",
+                "such-an-approach"
+              ],
+              "theme": "投票年龄",
+              "canDo": "能就降低投票年龄作有衔接的论证"
+            },
+            {
+              "id": "citizens-assembly",
+              "kind": "practice",
+              "practiceOf": [
+                "whoever-whatever",
+                "such-an-approach"
+              ],
+              "theme": "公民议事会",
+              "canDo": "能概括分歧并形成共同建议"
+            },
+            {
+              "id": "letter-to-the-future",
+              "kind": "practice",
+              "practiceOf": [
+                "by-2050",
+                "never-before"
+              ],
+              "theme": "时间胶囊",
+              "canDo": "能对未来读者说明今天的生活与期望"
+            },
+            {
+              "id": "a-speech-for-tomorrow",
+              "kind": "core",
+              "theme": "社会愿景与总结",
+              "canDo": "能就复杂议题作一段有立场、有层次的完整发言"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "retired": []
+}

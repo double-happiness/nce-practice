@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "family-people.st1",
+  "unit": "family-people",
+  "title": "My Loud Neighbour",
+  "titleCn": "我的吵闹邻居",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "paul",
+      "name": "Paul"
+    },
+    {
+      "id": "rita",
+      "name": "Rita"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Paul and Rita are on the train. Paul is very tired.",
+      "cn": "保罗和丽塔在火车上。保罗累坏了。"
+    },
+    {
+      "speaker": "rita",
+      "en": "Are you OK, Paul? Your coffee is cold.",
+      "cn": "你没事吧，保罗？你的咖啡都凉了。"
+    },
+    {
+      "speaker": "paul",
+      "en": "No, I'm not. My neighbour is so loud!",
+      "cn": "不太好。我的邻居太吵了！"
+    },
+    {
+      "speaker": "rita",
+      "en": "Is it his music?",
+      "cn": "是他的音乐吵吗？"
+    },
+    {
+      "speaker": "paul",
+      "en": "Her music! She is seventy, and her music is loud all night.",
+      "cn": "是“她”的音乐！她七十岁了，音乐整晚都响个不停。"
+    },
+    {
+      "speaker": "rita",
+      "en": "Wow! My mother is seventy too.",
+      "cn": "哇！我妈妈也七十岁。"
+    },
+    {
+      "speaker": "paul",
+      "en": "And her dog is very loud. His name is Rocket.",
+      "cn": "还有她的狗，叫声特别大。它叫“火箭”。"
+    },
+    {
+      "speaker": "rita",
+      "en": "Rocket? Paul, where is your home?",
+      "cn": "火箭？保罗，你家在哪儿？"
+    },
+    {
+      "speaker": "paul",
+      "en": "It is on Park Street. Why?",
+      "cn": "在公园街。怎么了？"
+    },
+    {
+      "speaker": "rita",
+      "en": "Is your neighbour's door yellow?",
+      "cn": "你邻居家的门是黄色的吗？"
+    },
+    {
+      "speaker": "paul",
+      "en": "Yes, it's yellow! Is she your friend?",
+      "cn": "对，是黄色的！她是你的朋友吗？"
+    },
+    {
+      "speaker": "rita",
+      "en": "No, Paul. Your neighbour is my mother!",
+      "cn": "不是，保罗。你的邻居是我妈妈！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Paul's face is red.",
+      "cn": "保罗的脸红了。"
+    },
+    {
+      "speaker": "rita",
+      "en": "It's OK. Her party is on Friday. The music is loud, but her cake is great!",
+      "cn": "没关系。她星期五开派对。音乐是吵了点，不过她的蛋糕很棒！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "family-people.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "保罗为什么这么累？",
+      "options": [
+        "His neighbour is loud.",
+        "His coffee is hot.",
+        "His train is late."
+      ],
+      "answer": "His neighbour is loud.",
+      "explain": "他说 My neighbour is so loud。"
+    },
+    {
+      "id": "family-people.st1.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "Rocket 是谁？",
+      "options": [
+        "Rita's brother",
+        "Paul's cat",
+        "The neighbour's dog"
+      ],
+      "answer": "The neighbour's dog",
+      "explain": "保罗说的 her dog 就是邻居的狗，名字叫 Rocket。"
+    },
+    {
+      "id": "family-people.st1.c3",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "your",
+        "door",
+        "yellow?",
+        "Is",
+        "neighbour's"
+      ],
+      "answers": [
+        "Is your neighbour's door yellow?"
+      ],
+      "hideLine": 10,
+      "explain": "名词所有格 neighbour's 放在 door 前面，表示“邻居的门”。"
+    },
+    {
+      "id": "family-people.st1.c4",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不是，保罗。你的邻居是我妈妈！",
+        "不是，保罗。你的邻居是我姐姐！",
+        "不是，保罗。你的邻居是我老师！"
+      ],
+      "answer": "不是，保罗。你的邻居是我妈妈！",
+      "hideLine": 12,
+      "explain": "my mother 是“我妈妈”。"
+    },
+    {
+      "id": "family-people.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "保罗的脸为什么红了？",
+      "options": [
+        "The train is hot.",
+        "The neighbour is Rita's mother.",
+        "Rita is angry."
+      ],
+      "answer": "The neighbour is Rita's mother.",
+      "explain": "他抱怨了半天，才知道那位邻居就是丽塔的妈妈。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "neighbour",
+      "cn": "邻居"
+    },
+    {
+      "word": "loud",
+      "cn": "吵闹的"
+    },
+    {
+      "word": "seventy",
+      "cn": "七十"
+    },
+    {
+      "word": "rocket",
+      "cn": "火箭"
+    },
+    {
+      "word": "party",
+      "cn": "派对"
+    }
+  ]
+}

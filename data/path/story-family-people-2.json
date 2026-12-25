@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "family-people.st2",
+  "unit": "family-people",
+  "title": "Grandpa's Password",
+  "titleCn": "爷爷的密码",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa Joe"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma Rose"
+    },
+    {
+      "id": "emma",
+      "name": "Emma"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Grandpa Joe is sad. His phone is locked.",
+      "cn": "乔爷爷很难过，他的手机锁住了。"
+    },
+    {
+      "speaker": "emma",
+      "en": "What is your password, Grandpa?",
+      "cn": "爷爷，你的密码是什么？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "It is the name of my true love.",
+      "cn": "是我真爱的名字。"
+    },
+    {
+      "speaker": "emma",
+      "en": "Easy! Grandma's name is Rose.",
+      "cn": "简单！奶奶叫罗丝。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But \"Rose\" is wrong. The phone is still locked.",
+      "cn": "可是“Rose”不对，手机还是锁着。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Joe! Why is my name wrong?",
+      "cn": "乔！为什么我的名字不对？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "I'm sorry, Rose! My memory is bad.",
+      "cn": "对不起，罗丝！我记性不好。"
+    },
+    {
+      "speaker": "emma",
+      "en": "Is it my name, Grandpa?",
+      "cn": "是我的名字吗，爷爷？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "No, Emma. Her name is short, and her nose is cold.",
+      "cn": "不是，艾玛。她的名字很短，她的鼻子凉凉的。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Her nose is cold? Who is she?",
+      "cn": "她的鼻子凉凉的？她是谁？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grandpa's old cat is at the door. Her name is Mimi.",
+      "cn": "爷爷的老猫就在门口，她叫咪咪。"
+    },
+    {
+      "speaker": "emma",
+      "en": "\"Mimi\" is right! The phone is open!",
+      "cn": "“Mimi”对了！手机打开了！"
+    },
+    {
+      "speaker": "grandma",
+      "en": "So Mimi is your true love? Good. Your dinner is in her bowl!",
+      "cn": "原来咪咪才是你的真爱？很好，你的晚饭在她的碗里！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "family-people.st2.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "爷爷为什么难过？",
+      "options": [
+        "His dinner is cold.",
+        "His phone is locked.",
+        "His cat is sick."
+      ],
+      "answer": "His phone is locked.",
+      "explain": "第 1 行说 His phone is locked。"
+    },
+    {
+      "id": "family-people.st2.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "is",
+        "Rose.",
+        "name",
+        "Grandma's"
+      ],
+      "answers": [
+        "Grandma's name is Rose."
+      ],
+      "hideLine": 4,
+      "explain": "名词所有格 Grandma's 放在 name 前面。"
+    },
+    {
+      "id": "family-people.st2.c3",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对不起，罗丝！我的手机坏了。",
+        "对不起，罗丝！我的英语不好。",
+        "对不起，罗丝！我记性不好。"
+      ],
+      "answer": "对不起，罗丝！我记性不好。",
+      "hideLine": 7,
+      "explain": "memory 是“记忆力”。"
+    },
+    {
+      "id": "family-people.st2.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "根据爷爷的话，密码是怎样的名字？",
+      "options": [
+        "It is short.",
+        "It is Emma.",
+        "It is long."
+      ],
+      "answer": "It is short.",
+      "explain": "爷爷说 Her name is short，还说不是 Emma。"
+    },
+    {
+      "id": "family-people.st2.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "爷爷的“真爱”是谁？",
+      "options": [
+        "His granddaughter",
+        "His wife",
+        "His cat"
+      ],
+      "answer": "His cat",
+      "explain": "密码是真爱的名字，而正确的密码是猫的名字 Mimi。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "password",
+      "cn": "密码"
+    },
+    {
+      "word": "locked",
+      "cn": "锁住的"
+    },
+    {
+      "word": "memory",
+      "cn": "记忆力"
+    },
+    {
+      "word": "nose",
+      "cn": "鼻子"
+    },
+    {
+      "word": "bowl",
+      "cn": "碗"
+    }
+  ]
+}

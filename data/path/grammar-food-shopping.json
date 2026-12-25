@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "food-shopping",
+  "points": [
+    {
+      "id": "food-shopping.g1",
+      "title": "能数的和不能数的",
+      "explain": "苹果、鸡蛋能一个个数，用 a / an，也有复数。水、米饭、面包、钱在英语里当作一整团，不加 a，也不加 -s，动词用 is。想说数量就借容器：a cup of tea、two cups of tea，变复数的是杯子。中文“一个面包”最容易说错。",
+      "pattern": "a / 数字 + 可数名词；数字 + 容器或量词 + of + 不可数名词",
+      "examples": [
+        {
+          "en": "I want a bottle of water.",
+          "cn": "我要一瓶水。"
+        },
+        {
+          "en": "This bread is very good.",
+          "cn": "这面包很好吃。"
+        },
+        {
+          "en": "We eat rice every day.",
+          "cn": "我们每天吃米饭。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I want two breads.",
+          "right": "I want two pieces of bread.",
+          "why": "bread 不能直接数，要说“两片 / 两块”。"
+        },
+        {
+          "wrong": "The rice are hot.",
+          "right": "The rice is hot.",
+          "why": "不可数名词当单数看，用 is。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "food-shopping.g1.q1",
+          "stem": "I eat two ___ every morning.",
+          "cn": "",
+          "options": [
+            "egg",
+            "rice",
+            "eggs",
+            "bread"
+          ],
+          "answer": "eggs",
+          "explain": "two 后面接可数名词复数，rice 和 bread 不能直接数。"
+        },
+        {
+          "id": "food-shopping.g1.q2",
+          "stem": "The milk ___ cold.",
+          "cn": "",
+          "options": [
+            "is",
+            "are",
+            "am",
+            "be"
+          ],
+          "answer": "is",
+          "explain": "milk 不可数，动词用 is。"
+        },
+        {
+          "id": "food-shopping.g1.q3",
+          "stem": "She wants a ___ of water.",
+          "cn": "",
+          "options": [
+            "bottles",
+            "cups",
+            "waters",
+            "bottle"
+          ],
+          "answer": "bottle",
+          "explain": "a 后面用单数，a bottle of water 是“一瓶水”。"
+        }
+      ],
+      "related": [
+        "可数不可数",
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "food-shopping.g2",
+      "title": "some 和 any 都是“一些”",
+      "explain": "先记基本用法：肯定句用 some，否定句和一般疑问句用 any。any 在否定句里常常不用翻译：I don't have any milk 就是“我没有牛奶”。请人吃喝或向人要东西时，问句也用 some：Do you want some tea? 能数的名词跟在后面用复数。",
+      "pattern": "肯定句 + some；否定句 / 疑问句 + any；+ 复数名词或不可数名词",
+      "examples": [
+        {
+          "en": "I want some orange juice.",
+          "cn": "我想要一些橙汁。"
+        },
+        {
+          "en": "We don't have any eggs.",
+          "cn": "我们没有鸡蛋了。"
+        },
+        {
+          "en": "Do you have any small bags?",
+          "cn": "你们有小袋子吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I don't have some rice.",
+          "right": "I don't have any rice.",
+          "why": "否定句里把 some 换成 any。"
+        },
+        {
+          "wrong": "We need some potato.",
+          "right": "We need some potatoes.",
+          "why": "土豆能数，“一些土豆”用复数。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "food-shopping.g2.q1",
+          "stem": "I need ___ money.",
+          "cn": "",
+          "options": [
+            "any",
+            "some",
+            "a",
+            "many"
+          ],
+          "answer": "some",
+          "explain": "肯定句用 some；money 不可数，不能用 a 和 many。"
+        },
+        {
+          "id": "food-shopping.g2.q2",
+          "stem": "We don't have ___ oranges at home.",
+          "cn": "",
+          "options": [
+            "some",
+            "an",
+            "any",
+            "much"
+          ],
+          "answer": "any",
+          "explain": "don't 是否定，用 any；oranges 是复数，不能用 an 和 much。"
+        },
+        {
+          "id": "food-shopping.g2.q3",
+          "stem": "Do you have ___ tomatoes?",
+          "cn": "",
+          "options": [
+            "any",
+            "a",
+            "an",
+            "much"
+          ],
+          "answer": "any",
+          "explain": "疑问句用 any；tomatoes 是可数复数，不能用 a、an 和 much。"
+        }
+      ],
+      "related": [
+        "some/any"
+      ]
+    },
+    {
+      "id": "food-shopping.g3",
+      "title": "多少、多少钱：How many / How much",
+      "explain": "中文都是“多少”，英语要看能不能数：能数的用 How many，后面接复数；不能数的用 How much。问价钱一律用 How much，一样东西说 How much is it? 几样东西说 How much are they?",
+      "pattern": "How many + 复数名词 … ? / How much + 不可数名词 … ? / How much is / are … ?",
+      "examples": [
+        {
+          "en": "How many apples do you want?",
+          "cn": "你要几个苹果？"
+        },
+        {
+          "en": "How much rice do we need?",
+          "cn": "我们需要多少米？"
+        },
+        {
+          "en": "How much is this hat?",
+          "cn": "这顶帽子多少钱？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How much eggs do you want?",
+          "right": "How many eggs do you want?",
+          "why": "鸡蛋能一个个数，用 many。"
+        },
+        {
+          "wrong": "How many is this T-shirt?",
+          "right": "How much is this T-shirt?",
+          "why": "问的是价钱，不是个数，用 How much。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "food-shopping.g3.q1",
+          "stem": "How ___ bananas do you need?",
+          "cn": "",
+          "options": [
+            "much",
+            "any",
+            "some",
+            "many"
+          ],
+          "answer": "many",
+          "explain": "bananas 是可数复数，用 many。"
+        },
+        {
+          "id": "food-shopping.g3.q2",
+          "stem": "How ___ milk does she drink every day?",
+          "cn": "",
+          "options": [
+            "many",
+            "much",
+            "any",
+            "some"
+          ],
+          "answer": "much",
+          "explain": "milk 不可数，用 much。"
+        },
+        {
+          "id": "food-shopping.g3.q3",
+          "stem": "How much ___ these shoes?",
+          "cn": "",
+          "options": [
+            "is",
+            "do",
+            "are",
+            "does"
+          ],
+          "answer": "are",
+          "explain": "问价钱用 be 动词；these shoes 是复数，用 are。"
+        }
+      ],
+      "related": [
+        "可数不可数",
+        "疑问句"
+      ]
+    }
+  ]
+}

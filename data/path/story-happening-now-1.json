@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "happening-now.st1",
+  "unit": "happening-now",
+  "title": "Across the Street",
+  "titleCn": "街对面的怪事",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "toby",
+      "name": "Toby"
+    },
+    {
+      "id": "june",
+      "name": "June"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is raining, and Toby is looking out of the window.",
+      "cn": "外面在下雨，托比正望着窗外。"
+    },
+    {
+      "speaker": "toby",
+      "en": "June, come here! Something strange is happening across the street.",
+      "cn": "琼，快过来！街对面有怪事。"
+    },
+    {
+      "speaker": "june",
+      "en": "I'm doing my homework. What are you looking at?",
+      "cn": "我在写作业呢。你在看什么？"
+    },
+    {
+      "speaker": "toby",
+      "en": "A man in a black coat. He is carrying a sword!",
+      "cn": "一个穿黑大衣的男人。他拿着一把剑！"
+    },
+    {
+      "speaker": "june",
+      "en": "Stop it, Toby. People don't carry swords.",
+      "cn": "别闹了，托比。没有人会带着剑走来走去。"
+    },
+    {
+      "speaker": "toby",
+      "en": "Now a woman is hiding behind the sofa. She is crying!",
+      "cn": "现在有个女人躲在沙发后面。她在哭！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "June puts down her pen and runs to the window.",
+      "cn": "琼放下笔，跑到窗边。"
+    },
+    {
+      "speaker": "june",
+      "en": "You're right! Now the man is opening a big box.",
+      "cn": "真的！现在那个男人正在打开一个大箱子。"
+    },
+    {
+      "speaker": "toby",
+      "en": "He is putting a crown on his head! Is he a king?",
+      "cn": "他正往头上戴王冠！他是国王吗？"
+    },
+    {
+      "speaker": "june",
+      "en": "Look! The woman isn't crying now. She is laughing.",
+      "cn": "快看！那个女人现在不哭了，她在笑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man and the woman see the children. They are writing something on a big piece of paper.",
+      "cn": "那一男一女看见了孩子们。他们正在一张大纸上写字。"
+    },
+    {
+      "speaker": "june",
+      "en": "What does it say? Read it to me!",
+      "cn": "上面写的什么？念给我听！"
+    },
+    {
+      "speaker": "toby",
+      "en": "\"We are actors. This is our new play, and you are watching it for free!\"",
+      "cn": "“我们是演员。这是我们的新戏，你们正在免费看呢！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "June's face is turning red. But the man is writing again.",
+      "cn": "琼的脸红了起来。可那个男人又在写字了。"
+    },
+    {
+      "speaker": "toby",
+      "en": "\"We need two small trees for the play. Do you want to help?\"",
+      "cn": "“我们的戏里需要两棵小树。你们想来帮忙吗？”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It is Friday evening. Toby and June are standing on a stage.",
+      "cn": "星期五晚上，托比和琼站在舞台上。"
+    },
+    {
+      "speaker": "june",
+      "en": "Toby, you're smiling. Trees don't smile!",
+      "cn": "托比，你在笑。树可不会笑！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "happening-now.st1.c1",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我在写作业呢。你在写什么？",
+        "我在写作业呢。你在看什么？",
+        "我在看电视呢。你在找什么？"
+      ],
+      "answer": "我在写作业呢。你在看什么？",
+      "hideLine": 3,
+      "explain": "doing my homework 是“写作业”，look at 是“看”。"
+    },
+    {
+      "id": "happening-now.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "琼现在相信托比的话吗？",
+      "options": [
+        "Yes, she does.",
+        "Yes, and she is afraid.",
+        "No, she doesn't."
+      ],
+      "answer": "No, she doesn't.",
+      "explain": "她说 Stop it，还说人们不会带着剑，说明她不信。"
+    },
+    {
+      "id": "happening-now.st1.c3",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "isn't",
+        "crying",
+        "woman",
+        "now.",
+        "The"
+      ],
+      "answers": [
+        "The woman isn't crying now."
+      ],
+      "hideLine": 10,
+      "explain": "现在进行时的否定是 isn't + 动词 -ing：isn't crying。"
+    },
+    {
+      "id": "happening-now.st1.c4",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "对面的两个人在做什么？",
+      "options": [
+        "They are practising a play.",
+        "They are playing a computer game.",
+        "They are cleaning their home."
+      ],
+      "answer": "They are practising a play.",
+      "explain": "纸上写着他们是演员，这是他们的新戏。practise 是“排练、练习”。"
+    },
+    {
+      "id": "happening-now.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "托比和琼在台上演什么？",
+      "options": [
+        "Kings",
+        "Actors with swords",
+        "Trees"
+      ],
+      "answer": "Trees",
+      "explain": "演员需要两棵小树，琼又说 Trees don't smile，可见他们演的是树。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "strange",
+      "cn": "奇怪的"
+    },
+    {
+      "word": "sword",
+      "cn": "剑"
+    },
+    {
+      "word": "hide",
+      "cn": "躲藏"
+    },
+    {
+      "word": "crown",
+      "cn": "王冠"
+    },
+    {
+      "word": "actor",
+      "cn": "演员"
+    },
+    {
+      "word": "play",
+      "cn": "戏剧"
+    },
+    {
+      "word": "stage",
+      "cn": "舞台"
+    }
+  ]
+}

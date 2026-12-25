@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "happening-now.st2",
+  "unit": "happening-now",
+  "title": "I'm Studying!",
+  "titleCn": "我在学习呢！",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nate",
+      "name": "Nate"
+    },
+    {
+      "id": "cleo",
+      "name": "Cleo"
+    },
+    {
+      "id": "webb",
+      "name": "Mr Webb"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is seven o'clock on Thursday evening. Nate's phone is ringing.",
+      "cn": "星期四晚上七点，内特的手机响了。"
+    },
+    {
+      "speaker": "cleo",
+      "en": "Hi, Nate! What are you doing now?",
+      "cn": "嗨，内特！你现在在干什么？"
+    },
+    {
+      "speaker": "nate",
+      "en": "I'm studying in the library. What about you?",
+      "cn": "我在图书馆学习呢。你呢？"
+    },
+    {
+      "speaker": "cleo",
+      "en": "I'm at home. I'm sick, so I'm resting in bed.",
+      "cn": "我在家。我病了，正躺在床上休息。"
+    },
+    {
+      "speaker": "nate",
+      "en": "Poor Cleo! But why is it so noisy in your bedroom?",
+      "cn": "可怜的克利奥！可是你卧室里怎么这么吵？"
+    },
+    {
+      "speaker": "cleo",
+      "en": "My mum is watching TV. Why are people talking in your library?",
+      "cn": "我妈在看电视。你们图书馆里怎么有人说话？"
+    },
+    {
+      "speaker": "nate",
+      "en": "They... they are asking for books.",
+      "cn": "他们……他们在借书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then a man shouts, \"Free noodles! Free noodles tonight!\"",
+      "cn": "这时一个男人大喊：“免费面条！今晚面条免费！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nate hears the man in the street. He also hears him on the phone.",
+      "cn": "内特在街上听到了那个人的声音，在电话里也听到了。"
+    },
+    {
+      "speaker": "nate",
+      "en": "Cleo, is your mum selling noodles?",
+      "cn": "克利奥，你妈妈在卖面条吗？"
+    },
+    {
+      "speaker": "cleo",
+      "en": "Nate, do people eat noodles in the library?",
+      "cn": "内特，图书馆里有人吃面条吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nate turns around. Cleo is standing behind him in the queue.",
+      "cn": "内特转过身。克利奥就排在他后面。"
+    },
+    {
+      "speaker": "cleo",
+      "en": "OK, I'm not sick. But you aren't studying!",
+      "cn": "好吧，我没生病。可你也没在学习！"
+    },
+    {
+      "speaker": "nate",
+      "en": "Be quiet! Our teacher is coming.",
+      "cn": "别出声！我们老师过来了。"
+    },
+    {
+      "speaker": "webb",
+      "en": "Nate? Cleo? You have a big test tomorrow!",
+      "cn": "内特？克利奥？你们明天有重要的考试！"
+    },
+    {
+      "speaker": "cleo",
+      "en": "Yes, Mr Webb. And what are you doing here?",
+      "cn": "是的，韦布老师。那您在这儿做什么呢？"
+    },
+    {
+      "speaker": "webb",
+      "en": "Me? I'm... I'm working in my office. You don't see me!",
+      "cn": "我？我……我正在办公室工作。你们没看见我！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now three people are eating noodles, and nobody is talking.",
+      "cn": "现在，三个人都在吃面条，谁也不说话。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "happening-now.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "克利奥说她在哪里？",
+      "options": [
+        "At home",
+        "At the library",
+        "At school"
+      ],
+      "answer": "At home",
+      "explain": "她说 I'm at home，还说自己在床上休息。"
+    },
+    {
+      "id": "happening-now.st2.c2",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "selling",
+        "mum",
+        "Cleo,",
+        "noodles?",
+        "your",
+        "is"
+      ],
+      "answers": [
+        "Cleo, is your mum selling noodles?"
+      ],
+      "hideLine": 10,
+      "explain": "现在进行时的疑问句把 is 放到主语前：is your mum selling。"
+    },
+    {
+      "id": "happening-now.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "这时我们知道克利奥其实在哪里？",
+      "options": [
+        "In her bedroom",
+        "In the street",
+        "In the library"
+      ],
+      "answer": "In the street",
+      "explain": "内特在街上排队，一转身就看到克利奥在他后面。"
+    },
+    {
+      "id": "happening-now.st2.c4",
+      "afterLine": 14,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "别出声！我妈妈在睡觉。",
+        "别出声！我们老师过来了。",
+        "快点！我们老师在等。"
+      ],
+      "answer": "别出声！我们老师过来了。",
+      "hideLine": 14,
+      "explain": "quiet 是“安静的”，is coming 是“正在过来”。"
+    },
+    {
+      "id": "happening-now.st2.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "韦布老师的话有什么好笑？",
+      "options": [
+        "He isn't a teacher.",
+        "He doesn't know Nate.",
+        "He isn't in his office."
+      ],
+      "answer": "He isn't in his office.",
+      "explain": "他明明也在面条摊前，却说自己正在办公室工作。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ring",
+      "cn": "（电话）响"
+    },
+    {
+      "word": "rest",
+      "cn": "休息"
+    },
+    {
+      "word": "noisy",
+      "cn": "吵闹的"
+    },
+    {
+      "word": "shout",
+      "cn": "大喊"
+    },
+    {
+      "word": "noodles",
+      "cn": "面条"
+    },
+    {
+      "word": "queue",
+      "cn": "队伍"
+    }
+  ]
+}

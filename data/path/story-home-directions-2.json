@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "id": "home-directions.st2",
+  "unit": "home-directions",
+  "title": "Where Is the Blue Café?",
+  "titleCn": "蓝色咖啡馆在哪儿？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "tess",
+      "name": "Tess"
+    },
+    {
+      "id": "boy",
+      "name": "Boy"
+    },
+    {
+      "id": "officer",
+      "name": "Police Officer"
+    },
+    {
+      "id": "gus",
+      "name": "Gus"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Tess wants some tea at the Blue Café. Her map says it is next to the park.",
+      "cn": "苔丝想去蓝色咖啡馆喝茶。地图上说它在公园旁边。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Here is the park, but there isn't a café!",
+      "cn": "公园在这儿，可是没有咖啡馆啊！"
+    },
+    {
+      "speaker": "boy",
+      "en": "The Blue Café? Go straight, and then turn right. It is opposite the school.",
+      "cn": "蓝色咖啡馆？直走，然后右转，就在学校对面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tess walks to the school. There are a lot of children, but there is no café.",
+      "cn": "苔丝走到学校。那里有很多孩子，但没有咖啡馆。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Excuse me, officer. I need the Blue Café.",
+      "cn": "警官，打扰一下。我要找蓝色咖啡馆。"
+    },
+    {
+      "speaker": "officer",
+      "en": "Cross the bridge and walk past the bank. It is behind the library.",
+      "cn": "过桥，再走过银行，就在图书馆后面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tess crosses the bridge. Behind the library, there is only a bench.",
+      "cn": "苔丝过了桥。图书馆后面只有一张长椅。"
+    },
+    {
+      "speaker": "tess",
+      "en": "My feet hurt, and there isn't any tea in this town!",
+      "cn": "我脚好疼，这个镇上连一口茶都没有！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She sits down on the bench. Then a big blue bus stops in front of her.",
+      "cn": "她在长椅上坐下。这时，一辆蓝色的大巴士停在她面前。"
+    },
+    {
+      "speaker": "gus",
+      "en": "Good afternoon! Do you want some tea?",
+      "cn": "下午好！您想喝点茶吗？"
+    },
+    {
+      "speaker": "tess",
+      "en": "No, thank you. I only want the Blue Café.",
+      "cn": "不用了，谢谢。我只想去蓝色咖啡馆。"
+    },
+    {
+      "speaker": "gus",
+      "en": "Please read the words on my bus.",
+      "cn": "请看看我车上的字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There are big white words on the door: THE BLUE CAFÉ.",
+      "cn": "车门上有几个白色的大字：蓝色咖啡馆。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Your café is a bus? Where do you stop?",
+      "cn": "你的咖啡馆是一辆巴士？你都停在哪儿？"
+    },
+    {
+      "speaker": "gus",
+      "en": "Next to the park at ten, opposite the school at twelve, and here at two.",
+      "cn": "十点停在公园旁边，十二点停在学校对面，两点停在这儿。"
+    },
+    {
+      "speaker": "tess",
+      "en": "So the map is right, and the boy is right, too!",
+      "cn": "所以地图没错，那个男孩也没错！"
+    },
+    {
+      "speaker": "gus",
+      "en": "Yes! Next time, sit down and wait. The café comes to you!",
+      "cn": "对！下次您坐着等就好，咖啡馆会自己来找您！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "home-directions.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "苔丝在公园旁边发现了什么问题？",
+      "options": [
+        "There isn't a café.",
+        "There isn't a map.",
+        "There isn't a park."
+      ],
+      "answer": "There isn't a café.",
+      "explain": "她说 there isn't a café，和地图说的不一样。"
+    },
+    {
+      "id": "home-directions.st2.c2",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "男孩说咖啡馆在哪里？",
+      "options": [
+        "Behind the park",
+        "Next to the bank",
+        "Opposite the school"
+      ],
+      "answer": "Opposite the school",
+      "explain": "男孩说 It is opposite the school，opposite 是“在……对面”。"
+    },
+    {
+      "id": "home-directions.st2.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "library.",
+        "It",
+        "the",
+        "behind",
+        "is"
+      ],
+      "answers": [
+        "It is behind the library."
+      ],
+      "hideLine": 6,
+      "explain": "behind 是方位介词，放在地点名词 the library 前面。"
+    },
+    {
+      "id": "home-directions.st2.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "下午好！您想喝点茶吗？",
+        "早上好！您想喝点咖啡吗？",
+        "下午好！您想吃点蛋糕吗？"
+      ],
+      "answer": "下午好！您想喝点茶吗？",
+      "hideLine": 10,
+      "explain": "afternoon 是“下午”，tea 是“茶”。"
+    },
+    {
+      "id": "home-directions.st2.c5",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "为什么大家指的地方都不一样？",
+      "options": [
+        "There are three blue cafés.",
+        "The café moves every day.",
+        "The boy doesn't know the town."
+      ],
+      "answer": "The café moves every day.",
+      "explain": "咖啡馆是一辆巴士，每天在不同时间停在不同地方。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "straight",
+      "cn": "笔直地"
+    },
+    {
+      "word": "opposite",
+      "cn": "在……对面"
+    },
+    {
+      "word": "cross",
+      "cn": "穿过"
+    },
+    {
+      "word": "bridge",
+      "cn": "桥"
+    },
+    {
+      "word": "bench",
+      "cn": "长椅"
+    },
+    {
+      "word": "library",
+      "cn": "图书馆"
+    }
+  ]
+}

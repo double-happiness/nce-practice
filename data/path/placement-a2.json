@@ -1,0 +1,491 @@
+{
+  "format": 1,
+  "cefr": "A2",
+  "questions": [
+    {
+      "id": "pl.home-directions.1",
+      "unit": "home-directions",
+      "kind": "cloze",
+      "stem": "There ___ two chairs in the kitchen.",
+      "cn": "厨房里有两把椅子。",
+      "options": [
+        "is",
+        "have",
+        "are",
+        "has"
+      ],
+      "answer": "are",
+      "skill": "there is / are",
+      "explain": "two chairs 是复数，用 There are；“某处有某物”不用 have。"
+    },
+    {
+      "id": "pl.home-directions.2",
+      "unit": "home-directions",
+      "kind": "cloze",
+      "stem": "The bank is ___ the school and the park.",
+      "cn": "银行在学校和公园之间。",
+      "options": [
+        "next",
+        "between",
+        "under",
+        "on"
+      ],
+      "answer": "between",
+      "skill": "方位介词",
+      "explain": "between A and B 表示“在 A 和 B 之间”。"
+    },
+    {
+      "id": "pl.home-directions.3",
+      "unit": "home-directions",
+      "kind": "cloze",
+      "stem": "___ turn left here. You need to turn right.",
+      "cn": "别在这里左转，你得右转。",
+      "options": [
+        "Not",
+        "No",
+        "Doesn't",
+        "Don't"
+      ],
+      "answer": "Don't",
+      "skill": "否定祈使句",
+      "explain": "叫人不要做某事，用 Don't + 动词原形；祈使句不用 Doesn't。"
+    },
+    {
+      "id": "pl.home-directions.4",
+      "unit": "home-directions",
+      "kind": "listen",
+      "speak": "Is there a supermarket near your flat?",
+      "options": [
+        "你的公寓附近有一家超市。",
+        "你的公寓附近有车站吗？",
+        "你的公寓附近有超市吗？",
+        "你的公寓里有超市吗？"
+      ],
+      "answer": "你的公寓附近有超市吗？",
+      "skill": "there is 疑问句",
+      "explain": "Is there...? 问“有没有”；near 是“在……附近”。"
+    },
+    {
+      "id": "pl.home-directions.5",
+      "unit": "home-directions",
+      "kind": "listen",
+      "speak": "Turn right at the bank. The hotel is behind it.",
+      "options": [
+        "在银行右转，酒店在银行后面。",
+        "在银行左转，酒店在银行后面。",
+        "在银行右转，酒店在银行对面。",
+        "在酒店右转，银行在酒店后面。"
+      ],
+      "answer": "在银行右转，酒店在银行后面。",
+      "skill": "问路指令与方位介词",
+      "explain": "turn right 是“右转”，behind 是“在……后面”，it 指银行。"
+    },
+    {
+      "id": "pl.home-directions.6",
+      "unit": "home-directions",
+      "kind": "order",
+      "cn": "不要在草地上走。",
+      "tiles": [
+        "the",
+        "walk",
+        "do",
+        "grass",
+        "not",
+        "on"
+      ],
+      "answers": [
+        "Do not walk on the grass."
+      ],
+      "skill": "否定祈使句语序",
+      "explain": "语序是：Do not + 动词原形 + 介词短语。"
+    },
+    {
+      "id": "pl.happening-now.1",
+      "unit": "happening-now",
+      "kind": "cloze",
+      "stem": "Speak quietly. My little sister ___ in the next room now.",
+      "cn": "小声点，我妹妹正在隔壁房间睡觉。",
+      "options": [
+        "sleeps",
+        "sleep",
+        "are sleeping",
+        "is sleeping"
+      ],
+      "answer": "is sleeping",
+      "skill": "现在进行时构成",
+      "explain": "now 和“小声点”说明动作正在发生；主语是单数，用 is sleeping。"
+    },
+    {
+      "id": "pl.happening-now.2",
+      "unit": "happening-now",
+      "kind": "cloze",
+      "stem": "She ___ to school every day, but today she is taking the bus.",
+      "cn": "她每天走路上学，但今天坐公交车。",
+      "options": [
+        "is walking",
+        "walks",
+        "walk",
+        "walking"
+      ],
+      "answer": "walks",
+      "skill": "一般现在时与现在进行时对比",
+      "explain": "every day 表示习惯，用一般现在时；主语是 she，所以是 walks。"
+    },
+    {
+      "id": "pl.happening-now.3",
+      "unit": "happening-now",
+      "kind": "cloze",
+      "stem": "What ___ the children doing now?",
+      "cn": "孩子们现在在做什么？",
+      "options": [
+        "are",
+        "is",
+        "do",
+        "does"
+      ],
+      "answer": "are",
+      "skill": "现在进行时疑问句",
+      "explain": "后面有 doing，要用 be 动词；children 是复数，用 are。"
+    },
+    {
+      "id": "pl.happening-now.4",
+      "unit": "happening-now",
+      "kind": "listen",
+      "speak": "I'm not working today. I'm resting at home.",
+      "options": [
+        "我今天在上班，没在家休息。",
+        "我今天在家工作。",
+        "我今天不上班，在家休息。",
+        "我每天都在家休息。"
+      ],
+      "answer": "我今天不上班，在家休息。",
+      "skill": "现在进行时否定",
+      "explain": "I'm not working 表示现在这段时间不在上班，resting 是“在休息”。"
+    },
+    {
+      "id": "pl.happening-now.5",
+      "unit": "happening-now",
+      "kind": "listen",
+      "speak": "He plays the guitar, but he isn't playing now.",
+      "options": [
+        "他平时不弹吉他，但现在正在弹。",
+        "他平时弹吉他，但现在没在弹。",
+        "他平时弹吉他，现在也正在弹。",
+        "她平时弹吉他，但现在没在弹。"
+      ],
+      "answer": "他平时弹吉他，但现在没在弹。",
+      "skill": "两种现在时听辨",
+      "explain": "plays 说的是平时的习惯，isn't playing now 说的是此刻没在做。"
+    },
+    {
+      "id": "pl.happening-now.6",
+      "unit": "happening-now",
+      "kind": "order",
+      "cn": "你妹妹为什么在哭？",
+      "tiles": [
+        "sister",
+        "why",
+        "crying",
+        "is",
+        "your"
+      ],
+      "answers": [
+        "Why is your sister crying?"
+      ],
+      "skill": "现在进行时特殊疑问句语序",
+      "explain": "语序是：疑问词 + be 动词 + 主语 + 动词 ing。"
+    },
+    {
+      "id": "pl.past-experiences.1",
+      "unit": "past-experiences",
+      "kind": "cloze",
+      "stem": "We ___ a good film last night.",
+      "cn": "我们昨晚看了一部好电影。",
+      "options": [
+        "see",
+        "seen",
+        "seeing",
+        "saw"
+      ],
+      "answer": "saw",
+      "skill": "不规则动词过去式",
+      "explain": "last night 说明是过去，see 的过去式是 saw；seen 不能单独作谓语。"
+    },
+    {
+      "id": "pl.past-experiences.2",
+      "unit": "past-experiences",
+      "kind": "cloze",
+      "stem": "Did you ___ your grandparents last weekend?",
+      "cn": "你上周末去看望爷爷奶奶了吗？",
+      "options": [
+        "visited",
+        "visits",
+        "visit",
+        "visiting"
+      ],
+      "answer": "visit",
+      "skill": "一般过去时疑问句",
+      "explain": "Did 已经表示过去，后面的动词用原形 visit。"
+    },
+    {
+      "id": "pl.past-experiences.3",
+      "unit": "past-experiences",
+      "kind": "cloze",
+      "stem": "They ___ at school yesterday. It was a holiday.",
+      "cn": "他们昨天没在学校，昨天放假。",
+      "options": [
+        "weren't",
+        "wasn't",
+        "didn't",
+        "aren't"
+      ],
+      "answer": "weren't",
+      "skill": "was / were 否定",
+      "explain": "at school 前面缺的是 be 动词；主语是 They，时间是昨天，用 weren't。"
+    },
+    {
+      "id": "pl.past-experiences.4",
+      "unit": "past-experiences",
+      "kind": "listen",
+      "speak": "She bought a coat, but she didn't buy any shoes.",
+      "options": [
+        "她买了鞋，没有买外套。",
+        "外套和鞋她都买了。",
+        "外套和鞋她都没买。",
+        "她买了外套，没有买鞋。"
+      ],
+      "answer": "她买了外套，没有买鞋。",
+      "skill": "过去时肯定与否定听辨",
+      "explain": "bought 是 buy 的过去式；didn't buy 表示“没有买”。"
+    },
+    {
+      "id": "pl.past-experiences.5",
+      "unit": "past-experiences",
+      "kind": "listen",
+      "speak": "Did they arrive late last night?",
+      "options": [
+        "他们昨晚到得很晚。",
+        "他们昨晚到得很晚吗？",
+        "他们今晚会到得很晚吗？",
+        "他们昨晚走得很晚吗？"
+      ],
+      "answer": "他们昨晚到得很晚吗？",
+      "skill": "一般过去时疑问句听辨",
+      "explain": "Did 开头表示询问过去的事；arrive 是“到达”，last night 是“昨晚”。"
+    },
+    {
+      "id": "pl.past-experiences.6",
+      "unit": "past-experiences",
+      "kind": "order",
+      "cn": "你在哪里弄丢了手机？",
+      "tiles": [
+        "lose",
+        "you",
+        "phone",
+        "where",
+        "your",
+        "did"
+      ],
+      "answers": [
+        "Where did you lose your phone?"
+      ],
+      "skill": "一般过去时特殊疑问句语序",
+      "explain": "语序是：疑问词 + did + 主语 + 动词原形。"
+    },
+    {
+      "id": "pl.plans-weather.1",
+      "unit": "plans-weather",
+      "kind": "cloze",
+      "stem": "Look at those dark clouds! It ___ rain.",
+      "cn": "看那些乌云！要下雨了。",
+      "options": [
+        "is going to",
+        "is going",
+        "going to",
+        "goes to"
+      ],
+      "answer": "is going to",
+      "skill": "be going to 构成",
+      "explain": "有迹象表明将要发生，用 be going to + 动词原形，is 和 to 都不能少。"
+    },
+    {
+      "id": "pl.plans-weather.2",
+      "unit": "plans-weather",
+      "kind": "cloze",
+      "stem": "It will ___ cold and windy tomorrow.",
+      "cn": "明天会又冷又有风。",
+      "options": [
+        "is",
+        "to be",
+        "be",
+        "being"
+      ],
+      "answer": "be",
+      "skill": "will + 动词原形",
+      "explain": "will 后面直接接动词原形，is 的原形是 be，中间不加 to。"
+    },
+    {
+      "id": "pl.plans-weather.3",
+      "unit": "plans-weather",
+      "kind": "cloze",
+      "stem": "What ___ you going to do this weekend?",
+      "cn": "你这个周末打算做什么？",
+      "options": [
+        "do",
+        "are",
+        "will",
+        "is"
+      ],
+      "answer": "are",
+      "skill": "be going to 疑问句",
+      "explain": "后面有 going to，要用 be 动词；主语是 you，用 are。"
+    },
+    {
+      "id": "pl.plans-weather.4",
+      "unit": "plans-weather",
+      "kind": "listen",
+      "speak": "We aren't going to drive. We're going to take the train.",
+      "options": [
+        "我们打算开车，不打算坐火车。",
+        "我们当时没开车，坐了火车。",
+        "我们不打算坐火车，打算开车。",
+        "我们不打算开车，打算坐火车。"
+      ],
+      "answer": "我们不打算开车，打算坐火车。",
+      "skill": "be going to 否定听辨",
+      "explain": "aren't going to 是“不打算”，are going to 是“打算”，说的都是将来。"
+    },
+    {
+      "id": "pl.plans-weather.5",
+      "unit": "plans-weather",
+      "kind": "listen",
+      "speak": "Will it be sunny tomorrow afternoon?",
+      "options": [
+        "明天上午会是晴天吗？",
+        "明天下午会下雨吗？",
+        "明天下午会是晴天吗？",
+        "明天下午会是晴天。"
+      ],
+      "answer": "明天下午会是晴天吗？",
+      "skill": "will 疑问句与天气",
+      "explain": "Will 提前表示提问；sunny 是“晴朗的”，tomorrow afternoon 是“明天下午”。"
+    },
+    {
+      "id": "pl.plans-weather.6",
+      "unit": "plans-weather",
+      "kind": "order",
+      "cn": "你打算什么时候给他打电话？",
+      "tiles": [
+        "going",
+        "when",
+        "call",
+        "you",
+        "to",
+        "him",
+        "are"
+      ],
+      "answers": [
+        "When are you going to call him?"
+      ],
+      "skill": "be going to 特殊疑问句语序",
+      "explain": "语序是：疑问词 + are + 主语 + going to + 动词原形。"
+    },
+    {
+      "id": "pl.compare-advice.1",
+      "unit": "compare-advice",
+      "kind": "cloze",
+      "stem": "The red shoes are ___ than the black ones.",
+      "cn": "红色的鞋比黑色的便宜。",
+      "options": [
+        "cheaper",
+        "cheap",
+        "more cheap",
+        "cheapest"
+      ],
+      "answer": "cheaper",
+      "skill": "比较级",
+      "explain": "有 than 要用比较级；cheap 是短词，直接加 er，不用 more。"
+    },
+    {
+      "id": "pl.compare-advice.2",
+      "unit": "compare-advice",
+      "kind": "cloze",
+      "stem": "July is the ___ month of the year in my city.",
+      "cn": "在我的城市，七月是一年中最热的月份。",
+      "options": [
+        "hot",
+        "hotter",
+        "most hot",
+        "hottest"
+      ],
+      "answer": "hottest",
+      "skill": "最高级",
+      "explain": "the ... of the year 是在全年中比较，用最高级；hot 要双写 t 再加 est。"
+    },
+    {
+      "id": "pl.compare-advice.3",
+      "unit": "compare-advice",
+      "kind": "cloze",
+      "stem": "You look ill. You ___ see a doctor.",
+      "cn": "你看起来病了，应该去看医生。",
+      "options": [
+        "shouldn't",
+        "should",
+        "should to",
+        "are"
+      ],
+      "answer": "should",
+      "skill": "should 提建议",
+      "explain": "should 后面直接接动词原形，不加 to，表示“应该”。"
+    },
+    {
+      "id": "pl.compare-advice.4",
+      "unit": "compare-advice",
+      "kind": "listen",
+      "speak": "The train is faster than the bus, but it's more expensive.",
+      "options": [
+        "火车比大巴快，但更贵。",
+        "大巴比火车快，但更贵。",
+        "火车比大巴快，也更便宜。",
+        "火车比大巴慢，但更便宜。"
+      ],
+      "answer": "火车比大巴快，但更贵。",
+      "skill": "比较级听辨",
+      "explain": "faster than 是“比……快”，more expensive 是“更贵”，it 指火车。"
+    },
+    {
+      "id": "pl.compare-advice.5",
+      "unit": "compare-advice",
+      "kind": "listen",
+      "speak": "You can't park here, but you can park behind the hotel.",
+      "options": [
+        "这里可以停车，但酒店后面不行。",
+        "这里和酒店后面都可以停车。",
+        "这里不能停车，但酒店后面可以。",
+        "这里和酒店后面都不能停车。"
+      ],
+      "answer": "这里不能停车，但酒店后面可以。",
+      "skill": "can / can't 听辨",
+      "explain": "can't 表示“不可以”，can 表示“可以”；but 前后意思相反。"
+    },
+    {
+      "id": "pl.compare-advice.6",
+      "unit": "compare-advice",
+      "kind": "order",
+      "cn": "我该买便宜一点的那个吗？",
+      "tiles": [
+        "the",
+        "buy",
+        "one",
+        "I",
+        "should",
+        "cheaper"
+      ],
+      "answers": [
+        "Should I buy the cheaper one?"
+      ],
+      "skill": "should 疑问句与比较级语序",
+      "explain": "提问时 should 放在主语前；cheaper 放在 one 之前。"
+    }
+  ]
+}

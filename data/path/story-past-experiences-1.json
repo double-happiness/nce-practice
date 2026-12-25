@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "past-experiences.st1",
+  "unit": "past-experiences",
+  "title": "A Letter in a Bottle",
+  "titleCn": "瓶子里的信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "postman",
+      "name": "Postman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Last Sunday, Ada walked on the beach with her dog.",
+      "cn": "上个星期天，埃达带着狗在海滩上散步。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The dog found a green bottle in the sand. There was a letter in it.",
+      "cn": "狗在沙子里发现了一个绿瓶子，里面有一封信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada read it: \"My name is Luke. I am eight. Please write to me!\"",
+      "cn": "埃达读道：“我叫卢克，今年八岁。请给我写信！”"
+    },
+    {
+      "speaker": "ada",
+      "en": "This paper is very old. How old is Luke now?",
+      "cn": "这张纸很旧了。卢克现在多大了呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was an address on the letter, so Ada wrote back that evening.",
+      "cn": "信上有地址，于是埃达当晚就写了回信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She waited for a week, but she got no answer.",
+      "cn": "她等了一个星期，却没有收到回音。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, on Monday morning, the postman knocked on her door.",
+      "cn": "后来，星期一早上，邮递员敲响了她的门。"
+    },
+    {
+      "speaker": "postman",
+      "en": "Good morning! Did you write this letter?",
+      "cn": "早上好！这封信是您写的吗？"
+    },
+    {
+      "speaker": "ada",
+      "en": "Yes, I did. Was the address wrong?",
+      "cn": "是我写的。地址不对吗？"
+    },
+    {
+      "speaker": "postman",
+      "en": "No, it was right. It is my mother's address.",
+      "cn": "不，地址是对的。那是我妈妈家的地址。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Your mother's address? So who is Luke?",
+      "cn": "您妈妈家的地址？那卢克是谁？"
+    },
+    {
+      "speaker": "postman",
+      "en": "I am. I threw that bottle into the sea thirty years ago!",
+      "cn": "就是我。三十年前，我把那个瓶子扔进了海里！"
+    },
+    {
+      "speaker": "ada",
+      "en": "Thirty years! Did anyone write to you?",
+      "cn": "三十年！有人给您写过信吗？"
+    },
+    {
+      "speaker": "postman",
+      "en": "No. I waited for the postman every day, but he never had a letter for me.",
+      "cn": "没有。我每天都等邮递员，可他从来没有我的信。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Oh, Luke. Were you sad?",
+      "cn": "哦，卢克。您当时难过吗？"
+    },
+    {
+      "speaker": "postman",
+      "en": "Yes, I was. So I became a postman and looked for it!",
+      "cn": "难过。所以我当了邮递员，自己去找那封信！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They both laughed. Then Luke sat down and opened his letter.",
+      "cn": "两个人都笑了。然后卢克坐下来，拆开了他的信。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "past-experiences.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "瓶子是谁发现的？",
+      "options": [
+        "The dog",
+        "A boy",
+        "The postman"
+      ],
+      "answer": "The dog",
+      "explain": "第 2 行说 The dog found a green bottle。"
+    },
+    {
+      "id": "past-experiences.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "等了一个星期，结果怎样？",
+      "options": [
+        "Two letters came.",
+        "Luke came to the beach.",
+        "No letter came."
+      ],
+      "answer": "No letter came.",
+      "explain": "第 6 行说 she got no answer，没有收到回信。"
+    },
+    {
+      "id": "past-experiences.st1.c3",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "write",
+        "letter?",
+        "you",
+        "this",
+        "Did"
+      ],
+      "answers": [
+        "Did you write this letter?"
+      ],
+      "hideLine": 8,
+      "explain": "一般过去时的疑问句用 Did 开头，动词还原成 write。"
+    },
+    {
+      "id": "past-experiences.st1.c4",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "邮递员是谁？",
+      "options": [
+        "Luke",
+        "Luke's father",
+        "Ada's brother"
+      ],
+      "answer": "Luke",
+      "explain": "埃达问谁是卢克，他回答 I am。"
+    },
+    {
+      "id": "past-experiences.st1.c5",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "哦，卢克。您现在累吗？",
+        "哦，卢克。您当时难过吗？",
+        "哦，卢克。您当时生气吗？"
+      ],
+      "answer": "哦，卢克。您当时难过吗？",
+      "hideLine": 15,
+      "explain": "Were you 问的是过去，sad 是“难过的”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "beach",
+      "cn": "海滩"
+    },
+    {
+      "word": "bottle",
+      "cn": "瓶子"
+    },
+    {
+      "word": "sand",
+      "cn": "沙子"
+    },
+    {
+      "word": "address",
+      "cn": "地址"
+    },
+    {
+      "word": "postman",
+      "cn": "邮递员"
+    },
+    {
+      "word": "threw",
+      "cn": "扔（throw 的过去式）"
+    },
+    {
+      "word": "became",
+      "cn": "成为（become 的过去式）"
+    }
+  ]
+}

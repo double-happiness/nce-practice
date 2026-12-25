@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "home-directions.st1",
+  "unit": "home-directions",
+  "title": "The Note on the Fridge",
+  "titleCn": "冰箱上的字条",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dana",
+      "name": "Dana"
+    },
+    {
+      "id": "note",
+      "name": "Note"
+    },
+    {
+      "id": "park",
+      "name": "Mr Park"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dana is in her new flat. There are ten boxes on the floor, but there isn't any food.",
+      "cn": "达娜在她的新公寓里。地上有十个箱子，却没有一点吃的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There is a small note on the fridge.",
+      "cn": "冰箱上有一张小字条。"
+    },
+    {
+      "speaker": "note",
+      "en": "Are you hungry? Open the cupboard next to the window.",
+      "cn": "饿了吗？打开窗户旁边的橱柜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the cupboard, there are two blue bowls and two spoons.",
+      "cn": "橱柜里有两个蓝色的碗和两把勺子。"
+    },
+    {
+      "speaker": "dana",
+      "en": "Two bowls? But I live alone!",
+      "cn": "两个碗？可我一个人住啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There are more words on the back of the note.",
+      "cn": "字条背面还有字。"
+    },
+    {
+      "speaker": "note",
+      "en": "Take the bowls and go down the stairs.",
+      "cn": "拿上碗，走下楼梯。"
+    },
+    {
+      "speaker": "note",
+      "en": "Turn left and stop in front of the red door.",
+      "cn": "向左转，在红色的门前停下。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dana finds the red door. There is a wonderful smell in the air.",
+      "cn": "达娜找到了那扇红门。空气中飘着一股香味。"
+    },
+    {
+      "speaker": "note",
+      "en": "Now knock three times. Be polite!",
+      "cn": "现在敲三下门。要有礼貌！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An old man opens the door. He looks at the bowls and smiles.",
+      "cn": "一位老人打开了门。他看着那两个碗，笑了。"
+    },
+    {
+      "speaker": "park",
+      "en": "Come in and sit down. The soup is hot!",
+      "cn": "进来坐吧。汤还热着呢！"
+    },
+    {
+      "speaker": "dana",
+      "en": "But you don't know me!",
+      "cn": "可您并不认识我呀！"
+    },
+    {
+      "speaker": "park",
+      "en": "This is my building, and those are my bowls. The note is from me.",
+      "cn": "这栋楼是我的，那两个碗也是我的。字条是我写的。"
+    },
+    {
+      "speaker": "dana",
+      "en": "Do you do this for every new neighbour?",
+      "cn": "每个新邻居来，您都这样做吗？"
+    },
+    {
+      "speaker": "park",
+      "en": "Yes. New people are always hungry, and I always make too much soup.",
+      "cn": "对。新来的人总是饿着肚子，而我总是把汤煮多。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There are two chairs at his table. Tonight, there is a person on each chair.",
+      "cn": "他的桌边有两把椅子。今晚，每把椅子上都有人坐。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "home-directions.st1.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "达娜的新公寓里缺什么？",
+      "options": [
+        "Food",
+        "A floor",
+        "Boxes"
+      ],
+      "answer": "Food",
+      "explain": "第 1 行说 there isn't any food。"
+    },
+    {
+      "id": "home-directions.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "达娜为什么觉得奇怪？",
+      "options": [
+        "The bowls are very old.",
+        "She lives alone, but there are two bowls.",
+        "There isn't a window."
+      ],
+      "answer": "She lives alone, but there are two bowls.",
+      "explain": "她一个人住，橱柜里却有两个碗。"
+    },
+    {
+      "id": "home-directions.st1.c3",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "of",
+        "the",
+        "in",
+        "and",
+        "left",
+        "front",
+        "red",
+        "door.",
+        "Turn",
+        "stop"
+      ],
+      "answers": [
+        "Turn left and stop in front of the red door."
+      ],
+      "hideLine": 8,
+      "explain": "祈使句用动词原形开头；in front of 是“在……前面”。"
+    },
+    {
+      "id": "home-directions.st1.c4",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "出去等一下。汤还没好呢！",
+        "进来坐吧。汤还热着呢！",
+        "进来坐吧。汤已经凉了！"
+      ],
+      "answer": "进来坐吧。汤还热着呢！",
+      "hideLine": 12,
+      "explain": "Come in 是“进来”，hot 是“热的”。"
+    },
+    {
+      "id": "home-directions.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "字条是谁写的？",
+      "options": [
+        "Dana's mother",
+        "A boy next door",
+        "Mr Park"
+      ],
+      "answer": "Mr Park",
+      "explain": "帕克先生说 The note is from me。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "note",
+      "cn": "字条"
+    },
+    {
+      "word": "cupboard",
+      "cn": "橱柜"
+    },
+    {
+      "word": "spoon",
+      "cn": "勺子"
+    },
+    {
+      "word": "stairs",
+      "cn": "楼梯"
+    },
+    {
+      "word": "knock",
+      "cn": "敲门"
+    },
+    {
+      "word": "polite",
+      "cn": "有礼貌的"
+    },
+    {
+      "word": "smell",
+      "cn": "气味"
+    }
+  ]
+}

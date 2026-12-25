@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "daily-routine.st2",
+  "unit": "daily-routine",
+  "title": "The Woman on Bus 12",
+  "titleCn": "12 路车上的女人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "frank",
+      "name": "Frank"
+    },
+    {
+      "id": "nell",
+      "name": "Nell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Frank drives Bus 12. He starts work at six every morning.",
+      "cn": "弗兰克开 12 路公交车，每天早上六点上班。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At half past seven, a young woman gets on the bus.",
+      "cn": "七点半，一位年轻女士上了车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She comes every day, but she never gets off in the city.",
+      "cn": "她每天都来，却从来不在市里下车。"
+    },
+    {
+      "speaker": "frank",
+      "en": "Excuse me. Where do you work?",
+      "cn": "打扰一下，你在哪儿上班？"
+    },
+    {
+      "speaker": "nell",
+      "en": "I work here, on your bus.",
+      "cn": "我就在这儿上班，在你的车上。"
+    },
+    {
+      "speaker": "frank",
+      "en": "Here? But I don't see an office!",
+      "cn": "这儿？可我没看见办公室啊！"
+    },
+    {
+      "speaker": "nell",
+      "en": "My brother plays the drums at home, so I write on the bus.",
+      "cn": "我弟弟在家打鼓，所以我在公交车上写作。"
+    },
+    {
+      "speaker": "frank",
+      "en": "Do you write letters?",
+      "cn": "你写信吗？"
+    },
+    {
+      "speaker": "nell",
+      "en": "No, I write books. I love this bus. It has a lot of stories.",
+      "cn": "不，我写书。我喜欢这辆车，车上有很多故事。"
+    },
+    {
+      "speaker": "frank",
+      "en": "What is your new book about?",
+      "cn": "你的新书是写什么的？"
+    },
+    {
+      "speaker": "nell",
+      "en": "It is about a bus driver. He is kind, but he sings badly.",
+      "cn": "写一个公交车司机。他人很好，就是唱歌难听。"
+    },
+    {
+      "speaker": "frank",
+      "en": "That's funny. I don't sing!",
+      "cn": "真有意思。我可不唱歌！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone on the bus laughs. Frank sings every morning at eight.",
+      "cn": "全车人都笑了。弗兰克每天早上八点都唱歌。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "daily-routine.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "这位女士有什么奇怪的地方？",
+      "options": [
+        "She doesn't get off in the city.",
+        "She doesn't sit down.",
+        "She doesn't come on Mondays."
+      ],
+      "answer": "She doesn't get off in the city.",
+      "explain": "第 3 行说她每天都坐车，却 never gets off in the city。"
+    },
+    {
+      "id": "daily-routine.st2.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我在这儿等你的车。",
+        "我就在这儿上班，在你的车上。",
+        "我就住在这儿，在你的车旁边。"
+      ],
+      "answer": "我就在这儿上班，在你的车上。",
+      "hideLine": 5,
+      "explain": "work here 是“在这儿工作”。"
+    },
+    {
+      "id": "daily-routine.st2.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "内尔为什么不在家里写作？",
+      "options": [
+        "Her home is cold.",
+        "Her home is noisy.",
+        "Her home is very small."
+      ],
+      "answer": "Her home is noisy.",
+      "explain": "她的弟弟在家打鼓，所以家里很吵。noisy 是“吵闹的”。"
+    },
+    {
+      "id": "daily-routine.st2.c4",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "your",
+        "new",
+        "about?",
+        "What",
+        "is",
+        "book"
+      ],
+      "answers": [
+        "What is your new book about?"
+      ],
+      "hideLine": 10,
+      "explain": "疑问词 What 在最前，about 留在句尾。"
+    },
+    {
+      "id": "daily-routine.st2.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "大家为什么笑？",
+      "options": [
+        "Nell's story is sad.",
+        "Frank's bus is late.",
+        "Frank sings, but he doesn't know it."
+      ],
+      "answer": "Frank sings, but he doesn't know it.",
+      "explain": "弗兰克说自己不唱歌，其实他每天早上八点都唱。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "drum",
+      "cn": "鼓"
+    },
+    {
+      "word": "noisy",
+      "cn": "吵闹的"
+    },
+    {
+      "word": "driver",
+      "cn": "司机"
+    },
+    {
+      "word": "badly",
+      "cn": "糟糕地"
+    },
+    {
+      "word": "laugh",
+      "cn": "笑"
+    }
+  ]
+}

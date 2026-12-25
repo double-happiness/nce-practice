@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "id": "food-shopping.st1",
+  "unit": "food-shopping",
+  "title": "Forty Oranges",
+  "titleCn": "四十个橙子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rossi",
+      "name": "Mrs Rossi"
+    },
+    {
+      "id": "leon",
+      "name": "Leon"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mrs Rossi sells fruit. Today she doesn't have any customers.",
+      "cn": "罗西太太卖水果。今天她一个顾客也没有。"
+    },
+    {
+      "speaker": "leon",
+      "en": "Good morning. How much are the oranges?",
+      "cn": "早上好。橙子怎么卖？"
+    },
+    {
+      "speaker": "rossi",
+      "en": "They are fifty cents each. How many do you want?",
+      "cn": "五十美分一个。您要几个？"
+    },
+    {
+      "speaker": "leon",
+      "en": "How many oranges do you have?",
+      "cn": "您有多少个橙子？"
+    },
+    {
+      "speaker": "rossi",
+      "en": "I have forty.",
+      "cn": "我有四十个。"
+    },
+    {
+      "speaker": "leon",
+      "en": "Good. I want all of them, please.",
+      "cn": "好，我全要了。"
+    },
+    {
+      "speaker": "rossi",
+      "en": "Forty oranges! Do you sell orange juice?",
+      "cn": "四十个橙子！您是卖橙汁的吗？"
+    },
+    {
+      "speaker": "leon",
+      "en": "No, I don't. And I don't eat any fruit.",
+      "cn": "不是。而且我一点水果都不吃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He pays twenty dollars. The next morning, he comes back with two big bags.",
+      "cn": "他付了二十美元。第二天早上，他提着两个大袋子回来了。"
+    },
+    {
+      "speaker": "leon",
+      "en": "Do you want some oranges? I don't need them now.",
+      "cn": "您要橙子吗？我现在不需要了。"
+    },
+    {
+      "speaker": "rossi",
+      "en": "These are my oranges! But why?",
+      "cn": "这是我的橙子！可是为什么呢？"
+    },
+    {
+      "speaker": "leon",
+      "en": "I'm a painter. This picture is for you.",
+      "cn": "我是画家。这幅画送给您。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the picture, Mrs Rossi has forty oranges and a big smile.",
+      "cn": "画里的罗西太太面前有四十个橙子，脸上笑容灿烂。"
+    },
+    {
+      "speaker": "rossi",
+      "en": "I love it! I have some bananas, too. Do you need any?",
+      "cn": "我太喜欢了！我还有些香蕉，您需要吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "food-shopping.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "一个橙子多少钱？",
+      "options": [
+        "Fifty cents",
+        "Five dollars",
+        "Fifteen cents"
+      ],
+      "answer": "Fifty cents",
+      "explain": "罗西太太说 fifty cents each，each 是“每个”。"
+    },
+    {
+      "id": "food-shopping.st1.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "have?",
+        "How",
+        "do",
+        "many",
+        "oranges",
+        "you"
+      ],
+      "answers": [
+        "How many oranges do you have?"
+      ],
+      "hideLine": 4,
+      "explain": "oranges 是可数名词复数，用 How many 提问。"
+    },
+    {
+      "id": "food-shopping.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "关于莱昂，哪一句是对的？",
+      "options": [
+        "He wants ten oranges.",
+        "He sells juice.",
+        "He doesn't eat fruit."
+      ],
+      "answer": "He doesn't eat fruit.",
+      "explain": "他说 I don't eat any fruit，也不卖橙汁，而且四十个全要。"
+    },
+    {
+      "id": "food-shopping.st1.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "您要橙子吗？我现在不需要了。",
+        "您要苹果吗？我家里有很多。",
+        "您要橙子吗？今天很便宜。"
+      ],
+      "answer": "您要橙子吗？我现在不需要了。",
+      "hideLine": 10,
+      "explain": "some oranges 是“一些橙子”，don't need 是“不需要”。"
+    },
+    {
+      "id": "food-shopping.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "莱昂为什么要买橙子？",
+      "options": [
+        "He needs them for a party.",
+        "He needs them for a picture.",
+        "He needs them for a cake."
+      ],
+      "answer": "He needs them for a picture.",
+      "explain": "他是画家，买橙子是为了画画。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "customer",
+      "cn": "顾客"
+    },
+    {
+      "word": "cent",
+      "cn": "美分"
+    },
+    {
+      "word": "painter",
+      "cn": "画家"
+    },
+    {
+      "word": "juice",
+      "cn": "果汁"
+    },
+    {
+      "word": "smile",
+      "cn": "笑容"
+    }
+  ]
+}

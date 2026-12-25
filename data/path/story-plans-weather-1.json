@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "plans-weather.st1",
+  "unit": "plans-weather",
+  "title": "Fifty Umbrellas",
+  "titleCn": "五十把雨伞",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    },
+    {
+      "id": "bill",
+      "name": "Bill"
+    },
+    {
+      "id": "radio",
+      "name": "Radio"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It was the day before the town fair. Rosa and Bill listened to the radio.",
+      "cn": "镇上集市的前一天，罗莎和比尔在听收音机。"
+    },
+    {
+      "speaker": "radio",
+      "en": "Tomorrow will be sunny and very hot. It won't rain.",
+      "cn": "明天天气晴朗，非常炎热，不会下雨。"
+    },
+    {
+      "speaker": "bill",
+      "en": "Great! I'm going to sell chocolate cakes. And you, Rosa?",
+      "cn": "太好了！我打算卖巧克力蛋糕。罗莎，你呢？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I'm going to sell umbrellas. I have fifty.",
+      "cn": "我打算卖雨伞。我有五十把。"
+    },
+    {
+      "speaker": "bill",
+      "en": "Umbrellas? But it isn't going to rain!",
+      "cn": "雨伞？可是又不会下雨！"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I know. Don't worry about me.",
+      "cn": "我知道。不用担心我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, there were no clouds in the sky.",
+      "cn": "第二天，天上一朵云也没有。"
+    },
+    {
+      "speaker": "bill",
+      "en": "Look at that sun! Nobody will buy your umbrellas.",
+      "cn": "看这大太阳！没人会买你的伞。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Wait until noon. You'll see.",
+      "cn": "等到中午，你就知道了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At noon, it was very hot, and there were no trees at the fair.",
+      "cn": "到了中午，天热极了，集市上一棵树也没有。"
+    },
+    {
+      "speaker": "woman",
+      "en": "My children are so hot! How much is that umbrella?",
+      "cn": "我的孩子们热坏了！那把伞多少钱？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Five dollars. It will keep the sun off your children.",
+      "cn": "五美元。它能给孩子们挡太阳。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Soon, there was a long queue in front of Rosa's table.",
+      "cn": "很快，罗莎的摊位前排起了长队。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bill looked at his cakes. They were soft, and nobody wanted them.",
+      "cn": "比尔看了看自己的蛋糕。蛋糕都软了，没有人要。"
+    },
+    {
+      "speaker": "bill",
+      "en": "Rosa, help! My cakes are going to be chocolate soup!",
+      "cn": "罗莎，帮帮我！我的蛋糕要变成巧克力汤了！"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Here, take my last umbrella. It is free.",
+      "cn": "给，拿着我最后一把伞，不要钱。"
+    },
+    {
+      "speaker": "bill",
+      "en": "Thank you! I'll give you a big cake.",
+      "cn": "谢谢你！我送你一个大蛋糕。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Thanks, Bill. I'm going to need a spoon!",
+      "cn": "谢谢，比尔。看来我得用勺子吃了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "plans-weather.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "明天天气会怎样？",
+      "options": [
+        "It will be hot.",
+        "It will be cold.",
+        "It will rain."
+      ],
+      "answer": "It will be hot.",
+      "explain": "收音机说 sunny and very hot，而且 won't rain。"
+    },
+    {
+      "id": "plans-weather.st1.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "to",
+        "it",
+        "But",
+        "isn't",
+        "rain!",
+        "going"
+      ],
+      "answers": [
+        "But it isn't going to rain!"
+      ],
+      "hideLine": 5,
+      "explain": "be going to 的否定是在 be 后加 not：isn't going to rain。"
+    },
+    {
+      "id": "plans-weather.st1.c3",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "看这大太阳！没人会买我的蛋糕。",
+        "看这大太阳！没人会买你的伞。",
+        "看这些云！大家都会买你的伞。"
+      ],
+      "answer": "看这大太阳！没人会买你的伞。",
+      "hideLine": 8,
+      "explain": "nobody 是“没有人”，your umbrellas 是“你的伞”。"
+    },
+    {
+      "id": "plans-weather.st1.c4",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "那位女士为什么想要雨伞？",
+      "options": [
+        "Her old umbrella is broken.",
+        "Her children need shade.",
+        "Her children are wet."
+      ],
+      "answer": "Her children need shade.",
+      "explain": "天太热，孩子们需要遮阳。shade 是“阴凉处”。"
+    },
+    {
+      "id": "plans-weather.st1.c5",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "比尔的蛋糕怎么了？",
+      "options": [
+        "They are very hard.",
+        "Rosa ate them.",
+        "They are very soft."
+      ],
+      "answer": "They are very soft.",
+      "explain": "天热，蛋糕软了，他怕它们变成“巧克力汤”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fair",
+      "cn": "集市"
+    },
+    {
+      "word": "umbrella",
+      "cn": "雨伞"
+    },
+    {
+      "word": "cloud",
+      "cn": "云"
+    },
+    {
+      "word": "noon",
+      "cn": "中午"
+    },
+    {
+      "word": "soft",
+      "cn": "软的"
+    },
+    {
+      "word": "shade",
+      "cn": "阴凉处"
+    },
+    {
+      "word": "spoon",
+      "cn": "勺子"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "home-directions",
+  "points": [
+    {
+      "id": "home-directions.g1",
+      "title": "某个地方有什么：There is / There are",
+      "explain": "“附近有个公园”说的是某处存在某物，用 There is，不用 have。have 是“某人拥有”：I have a car。一个或不可数用 There is，多个用 There are，看紧跟在后面的名词。提问把 is / are 提前：Is there … ?",
+      "pattern": "There is + 单数或不可数 + 地点；There are + 复数 + 地点",
+      "examples": [
+        {
+          "en": "There is a park near my home.",
+          "cn": "我家附近有个公园。"
+        },
+        {
+          "en": "There are two beds in this room.",
+          "cn": "这个房间里有两张床。"
+        },
+        {
+          "en": "Is there a bank near here?",
+          "cn": "这附近有银行吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Here has a supermarket.",
+          "right": "There is a supermarket here.",
+          "why": "“这里有”不能逐字翻译，here 不能当主语。"
+        },
+        {
+          "wrong": "There have many shops here.",
+          "right": "There are many shops here.",
+          "why": "there 后面用 is / are，不用 have。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "home-directions.g1.q1",
+          "stem": "There ___ a lift in this building.",
+          "cn": "",
+          "options": [
+            "is",
+            "are",
+            "has",
+            "have"
+          ],
+          "answer": "is",
+          "explain": "后面是 a lift，一部电梯，用 is。"
+        },
+        {
+          "id": "home-directions.g1.q2",
+          "stem": "There ___ three bedrooms upstairs.",
+          "cn": "",
+          "options": [
+            "is",
+            "have",
+            "has",
+            "are"
+          ],
+          "answer": "are",
+          "explain": "three bedrooms 是复数，用 are。"
+        },
+        {
+          "id": "home-directions.g1.q3",
+          "stem": "___ there any water in the bottle?",
+          "cn": "",
+          "options": [
+            "Are",
+            "Is",
+            "Has",
+            "Do"
+          ],
+          "answer": "Is",
+          "explain": "water 不可数，用 Is 提问。"
+        }
+      ],
+      "related": [
+        "there be句型"
+      ]
+    },
+    {
+      "id": "home-directions.g2",
+      "title": "在哪儿：位置词放在地点前面",
+      "explain": "中文说“桌子上”，位置词在后；英语说 on the table，位置词在前。常用：in 里面，on 上面，under 下面，behind 后面，opposite 对面，next to 旁边，between A and B 两者中间。next to 的 to 不能丢。",
+      "pattern": "人或物 + be + 位置词 + 地点",
+      "examples": [
+        {
+          "en": "Your phone is under the chair.",
+          "cn": "你的手机在椅子下面。"
+        },
+        {
+          "en": "The café is next to the bank.",
+          "cn": "咖啡馆在银行旁边。"
+        },
+        {
+          "en": "The bus stop is opposite the school.",
+          "cn": "公交站在学校对面。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The keys are the table on.",
+          "right": "The keys are on the table.",
+          "why": "先说 on，再说 the table，和中文“桌子上”相反。"
+        },
+        {
+          "wrong": "The hotel is next the park.",
+          "right": "The hotel is next to the park.",
+          "why": "“在……旁边”是 next to，两个词一起记。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "home-directions.g2.q1",
+          "stem": "The café is ___ the school and the hotel.",
+          "cn": "咖啡馆在学校和酒店中间。",
+          "options": [
+            "behind",
+            "next to",
+            "between",
+            "under"
+          ],
+          "answer": "between",
+          "explain": "“在 A 和 B 中间”用 between A and B。"
+        },
+        {
+          "id": "home-directions.g2.q2",
+          "stem": "The eggs are ___ the fridge.",
+          "cn": "鸡蛋在冰箱里。",
+          "options": [
+            "in",
+            "on",
+            "under",
+            "behind"
+          ],
+          "answer": "in",
+          "explain": "“在里面”用 in。"
+        },
+        {
+          "id": "home-directions.g2.q3",
+          "stem": "The toilet is next ___ the lift.",
+          "cn": "",
+          "options": [
+            "of",
+            "at",
+            "from",
+            "to"
+          ],
+          "answer": "to",
+          "explain": "next to 是固定搭配，意思是“在……旁边”。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "home-directions.g3",
+      "title": "指路和请求：动词直接开头",
+      "explain": "叫别人做事，不用说 you，动词原形直接开头：Turn left。想客气一点，加 please。叫别人别做，前面加 Don't，不能只用 No 或 Not。不管对一个人还是几个人说，动词都不变。",
+      "pattern": "（Please）+ 动词原形 … ；Don't + 动词原形 …",
+      "examples": [
+        {
+          "en": "Turn left at the corner.",
+          "cn": "在拐角处左转。"
+        },
+        {
+          "en": "Please wait here.",
+          "cn": "请在这里等。"
+        },
+        {
+          "en": "Don't open that window.",
+          "cn": "别开那扇窗。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "No run here.",
+          "right": "Don't run here.",
+          "why": "“别跑”用 Don't 加动词，不能用 No 加动词原形。"
+        },
+        {
+          "wrong": "Please to close the door.",
+          "right": "Please close the door.",
+          "why": "please 后面直接用动词原形，不加 to。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "home-directions.g3.q1",
+          "stem": "___ past the bank and turn left.",
+          "cn": "",
+          "options": [
+            "Goes",
+            "Go",
+            "Going",
+            "To go"
+          ],
+          "answer": "Go",
+          "explain": "指路用动词原形开头，和后面的 turn 一致。"
+        },
+        {
+          "id": "home-directions.g3.q2",
+          "stem": "___ cross the street here. It is not safe.",
+          "cn": "",
+          "options": [
+            "Not",
+            "No",
+            "Don't",
+            "Doesn't"
+          ],
+          "answer": "Don't",
+          "explain": "叫别人别做，一律用 Don't 加动词原形。"
+        },
+        {
+          "id": "home-directions.g3.q3",
+          "stem": "Please ___ me the way to the station.",
+          "cn": "",
+          "options": [
+            "tell",
+            "tells",
+            "telling",
+            "to tell"
+          ],
+          "answer": "tell",
+          "explain": "please 后面用动词原形 tell。"
+        }
+      ],
+      "related": [
+        "祈使句"
+      ]
+    }
+  ]
+}

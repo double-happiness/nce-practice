@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "plans-weather.st2",
+  "unit": "plans-weather",
+  "title": "Milo Leaves Home",
+  "titleCn": "米洛离家记",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "milo",
+      "name": "Milo"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Milo was angry. His baby sister cried every night, and he didn't sleep.",
+      "cn": "米洛很生气。小妹妹每天晚上都哭，他根本没睡好。"
+    },
+    {
+      "speaker": "milo",
+      "en": "I'm going to leave home. I'm going to live in the garden!",
+      "cn": "我要离开家。我要住到花园里去！"
+    },
+    {
+      "speaker": "mum",
+      "en": "Really? What are you going to eat?",
+      "cn": "真的吗？那你打算吃什么？"
+    },
+    {
+      "speaker": "milo",
+      "en": "I'll eat apples from our tree. I won't need anything.",
+      "cn": "我会吃我们家树上的苹果。我什么都不需要。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He put his tent under the apple tree and took his pillow.",
+      "cn": "他把帐篷搭在苹果树下，还带上了枕头。"
+    },
+    {
+      "speaker": "mum",
+      "en": "It will be cold tonight. Will you be OK?",
+      "cn": "今晚会很冷。你没问题吗？"
+    },
+    {
+      "speaker": "milo",
+      "en": "Yes, I will. And I'm never going to come back!",
+      "cn": "没问题。而且我再也不回来了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At nine, it was very dark. Milo heard something near the tent.",
+      "cn": "九点钟，天已经很黑了。米洛听见帐篷附近有动静。"
+    },
+    {
+      "speaker": "milo",
+      "en": "Who is it? Go away!",
+      "cn": "谁呀？走开！"
+    },
+    {
+      "speaker": "dad",
+      "en": "It's only me. I have my pillow, too.",
+      "cn": "是我啦。我也带了枕头。"
+    },
+    {
+      "speaker": "milo",
+      "en": "Dad! Are you going to take me home?",
+      "cn": "爸爸！你是要带我回家吗？"
+    },
+    {
+      "speaker": "dad",
+      "en": "No, I'm going to sleep here. The baby is crying again!",
+      "cn": "不是，我要睡在这儿。宝宝又哭了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ten minutes later, Mum came to the tent with the baby.",
+      "cn": "十分钟后，妈妈抱着宝宝来到了帐篷。"
+    },
+    {
+      "speaker": "mum",
+      "en": "The house is so empty! We're going to stay with you.",
+      "cn": "房子里空荡荡的！我们要跟你们一起住。"
+    },
+    {
+      "speaker": "milo",
+      "en": "Oh no! She'll cry all night!",
+      "cn": "不要啊！她会哭一整夜的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the baby looked up at the leaves and closed her eyes.",
+      "cn": "可是宝宝抬头看了看树叶，闭上了眼睛。"
+    },
+    {
+      "speaker": "dad",
+      "en": "She is asleep! Are we going to go back now?",
+      "cn": "她睡着了！我们现在要回去吗？"
+    },
+    {
+      "speaker": "milo",
+      "en": "No! Nobody is going to move. We'll all live here now!",
+      "cn": "不行！谁也不许动。以后我们都住这儿了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "plans-weather.st2.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "米洛为什么生气？",
+      "options": [
+        "The baby cries every night.",
+        "His mum took his tent.",
+        "He lost his pillow."
+      ],
+      "answer": "The baby cries every night.",
+      "explain": "妹妹每晚都哭，害他睡不着。"
+    },
+    {
+      "id": "plans-weather.st2.c2",
+      "afterLine": 3,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "going",
+        "you",
+        "eat?",
+        "are",
+        "to",
+        "What"
+      ],
+      "answers": [
+        "What are you going to eat?"
+      ],
+      "hideLine": 3,
+      "explain": "疑问词 What 开头，后面是 are you going to + 动词原形。"
+    },
+    {
+      "id": "plans-weather.st2.c3",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "明天会很冷。你会回家吗？",
+        "今晚会下雨。你会害怕吗？",
+        "今晚会很冷。你没问题吗？"
+      ],
+      "answer": "今晚会很冷。你没问题吗？",
+      "hideLine": 6,
+      "explain": "cold 是“冷的”，tonight 是“今晚”。"
+    },
+    {
+      "id": "plans-weather.st2.c4",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "爸爸为什么来帐篷？",
+      "options": [
+        "He wants to sleep.",
+        "He wants an apple.",
+        "He wants to take Milo home."
+      ],
+      "answer": "He wants to sleep.",
+      "explain": "宝宝又哭了，爸爸也想找个安静的地方睡觉。"
+    },
+    {
+      "id": "plans-weather.st2.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "宝宝到了帐篷里怎么样了？",
+      "options": [
+        "She cried all night.",
+        "She went to sleep.",
+        "She ate a leaf."
+      ],
+      "answer": "She went to sleep.",
+      "explain": "爸爸说 She is asleep，宝宝睡着了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "tent",
+      "cn": "帐篷"
+    },
+    {
+      "word": "pillow",
+      "cn": "枕头"
+    },
+    {
+      "word": "dark",
+      "cn": "黑暗的"
+    },
+    {
+      "word": "empty",
+      "cn": "空荡荡的"
+    },
+    {
+      "word": "leaves",
+      "cn": "树叶（leaf 的复数）"
+    },
+    {
+      "word": "asleep",
+      "cn": "睡着的"
+    }
+  ]
+}

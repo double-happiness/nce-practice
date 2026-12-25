@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "everyday-objects.st1",
+  "unit": "everyday-objects",
+  "title": "The Box Under Mum's Bed",
+  "titleCn": "妈妈床下的箱子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ruby",
+      "name": "Ruby"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is Sunday morning. An old box is under Mum's bed.",
+      "cn": "星期天早上，妈妈的床底下有一只旧箱子。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "Dad, what is this?",
+      "cn": "爸爸，这是什么？"
+    },
+    {
+      "speaker": "dad",
+      "en": "It's a box, but it isn't my box.",
+      "cn": "是个箱子，但不是我的。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "Wow! These are very big shoes!",
+      "cn": "哇！这双鞋好大啊！"
+    },
+    {
+      "speaker": "dad",
+      "en": "And this is an orange hat with a flower.",
+      "cn": "还有这个，一顶带花的橙色帽子。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "And what are those? Are they tomatoes?",
+      "cn": "那些又是什么？是西红柿吗？"
+    },
+    {
+      "speaker": "dad",
+      "en": "No, they aren't. They are red noses!",
+      "cn": "不是。是红鼻子！"
+    },
+    {
+      "speaker": "ruby",
+      "en": "Red noses? But Mum is a doctor!",
+      "cn": "红鼻子？可妈妈是医生啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Mum is at the door, and she is very surprised.",
+      "cn": "这时妈妈出现在门口，她非常吃惊。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Oh! Those are my things. On Sundays, I am a clown!",
+      "cn": "哎呀！那些是我的东西。一到星期天，我就是小丑！"
+    },
+    {
+      "speaker": "ruby",
+      "en": "A clown? Where?",
+      "cn": "小丑？在哪儿当小丑？"
+    },
+    {
+      "speaker": "mum",
+      "en": "At the children's hospital. My jokes are good medicine.",
+      "cn": "在儿童医院。我的笑话就是良药。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "This nose is very small. Is it for me?",
+      "cn": "这个鼻子好小。是给我的吗？"
+    },
+    {
+      "speaker": "mum",
+      "en": "Yes, it is. You are a clown today, too!",
+      "cn": "是的。今天你也是小丑！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "everyday-objects.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "关于箱子，爸爸说了什么？",
+      "options": [
+        "It isn't his box.",
+        "It is a new box.",
+        "It is Ruby's box."
+      ],
+      "answer": "It isn't his box.",
+      "explain": "爸爸说 it isn't my box。"
+    },
+    {
+      "id": "everyday-objects.st1.c2",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "哇！这双鞋好旧啊！",
+        "哇！这双鞋好大啊！",
+        "哇！这些帽子好大啊！"
+      ],
+      "answer": "哇！这双鞋好大啊！",
+      "hideLine": 4,
+      "explain": "big 是“大”，shoes 是“鞋”。"
+    },
+    {
+      "id": "everyday-objects.st1.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "那些红色的小东西是什么？",
+      "options": [
+        "Tomatoes",
+        "Noses",
+        "Flowers"
+      ],
+      "answer": "Noses",
+      "explain": "露比猜是西红柿，爸爸说 They are red noses。"
+    },
+    {
+      "id": "everyday-objects.st1.c4",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "are",
+        "things.",
+        "Those",
+        "my"
+      ],
+      "answers": [
+        "Those are my things."
+      ],
+      "hideLine": 10,
+      "explain": "those 是复数，后面用 are，名词也用复数 things。"
+    },
+    {
+      "id": "everyday-objects.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "星期天妈妈在哪里当小丑？",
+      "options": [
+        "At a school",
+        "At a big park",
+        "At a children's hospital"
+      ],
+      "answer": "At a children's hospital",
+      "explain": "妈妈说 At the children's hospital。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "nose",
+      "cn": "鼻子"
+    },
+    {
+      "word": "surprised",
+      "cn": "吃惊的"
+    },
+    {
+      "word": "clown",
+      "cn": "小丑"
+    },
+    {
+      "word": "joke",
+      "cn": "笑话"
+    },
+    {
+      "word": "medicine",
+      "cn": "药"
+    }
+  ]
+}

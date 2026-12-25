@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "family-people",
+  "points": [
+    {
+      "id": "family-people.g1",
+      "title": "my / your / his / her 后面接人或物",
+      "explain": "说“我的、你的、他的、她的”，后面必须跟名词。中文“我妈妈”可以省掉“的”，英语不能说 I mum，要说 my mum。his 还是 her 看主人的性别，不看后面那个人：她的哥哥是 her brother。",
+      "pattern": "my / your / his / her + 名词",
+      "examples": [
+        {
+          "en": "My name is Anna.",
+          "cn": "我叫安娜。"
+        },
+        {
+          "en": "Her brother is very tall.",
+          "cn": "她哥哥很高。"
+        },
+        {
+          "en": "Is he your dad?",
+          "cn": "他是你爸爸吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I mum is at home.",
+          "right": "My mum is at home.",
+          "why": "“我妈妈”其实是“我的妈妈”，用 my。"
+        },
+        {
+          "wrong": "He name is Jack.",
+          "right": "His name is Jack.",
+          "why": "he 是“他”，his 才是“他的”。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "family-people.g1.q1",
+          "stem": "She is my sister. ___ name is Lily.",
+          "cn": "",
+          "options": [
+            "Her",
+            "She",
+            "His",
+            "He"
+          ],
+          "answer": "Her",
+          "explain": "“她的名字”，主人是女性，用 Her。"
+        },
+        {
+          "id": "family-people.g1.q2",
+          "stem": "Is Mr Lee ___ teacher?",
+          "cn": "李先生是你的老师吗？",
+          "options": [
+            "you",
+            "you're",
+            "yours",
+            "your"
+          ],
+          "answer": "your",
+          "explain": "名词 teacher 前用 your；you're 是 you are 的缩写。"
+        },
+        {
+          "id": "family-people.g1.q3",
+          "stem": "Jack is ten. ___ sister is six.",
+          "cn": "",
+          "options": [
+            "He",
+            "His",
+            "Him",
+            "He's"
+          ],
+          "answer": "His",
+          "explain": "“他的妹妹”用 His；He's 是 He is 的缩写。"
+        }
+      ],
+      "related": [
+        "物主代词"
+      ]
+    },
+    {
+      "id": "family-people.g2",
+      "title": "人名 + 's：谁的",
+      "explain": "“汤姆的妈妈”是 Tom's mother：先说主人，加上 's，再说人或物，顺序和中文一样。中文可以说“汤姆妈妈”，英语的 's 不能丢。另外 Tom's tired 里的 's 是 is，看后面有没有跟着“他的人或物”就能分清。",
+      "pattern": "主人 + 's + 名词",
+      "examples": [
+        {
+          "en": "Tom's mother is very friendly.",
+          "cn": "汤姆的妈妈很友好。"
+        },
+        {
+          "en": "My sister's name is Amy.",
+          "cn": "我妹妹叫艾米。"
+        },
+        {
+          "en": "Mr Lee is Jack's uncle.",
+          "cn": "李先生是杰克的叔叔。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Lucy dad is tall.",
+          "right": "Lucy's dad is tall.",
+          "why": "“露西爸爸”在英语里要补上 's。"
+        },
+        {
+          "wrong": "Ben is Lucy brother's.",
+          "right": "Ben is Lucy's brother.",
+          "why": "'s 加在主人 Lucy 后面，不是加在 brother 后面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "family-people.g2.q1",
+          "stem": "___ dad is a little busy.",
+          "cn": "艾米的爸爸有点忙。",
+          "options": [
+            "Amy",
+            "Amys",
+            "Amy's",
+            "Amy is"
+          ],
+          "answer": "Amy's",
+          "explain": "表示“艾米的”，在人名后加 's，撇号不能少。"
+        },
+        {
+          "id": "family-people.g2.q2",
+          "stem": "Mr Lee is ___ teacher.",
+          "cn": "李先生是我哥哥的老师。",
+          "options": [
+            "my brother's",
+            "my brother",
+            "my's brother",
+            "brother my's"
+          ],
+          "answer": "my brother's",
+          "explain": "主人是 my brother，'s 加在它的末尾。"
+        },
+        {
+          "id": "family-people.g2.q3",
+          "stem": "Amy's brother ___ ten.",
+          "cn": "",
+          "options": [
+            "am",
+            "are",
+            "be",
+            "is"
+          ],
+          "answer": "is",
+          "explain": "这里的 's 是“的”，句子还缺 be 动词；主语是一个人，用 is。"
+        }
+      ],
+      "related": [
+        "名词所有格"
+      ]
+    },
+    {
+      "id": "family-people.g3",
+      "title": "our / their / its：我们的、他们的、它的",
+      "explain": "一个主语配一个“的”：we 配 our，they 配 their，it 配 its。最容易写错的是 its：表示“它的”没有撇号；it's 是 it is。同样，their 是“他们的”，they're 是 they are，两个词读音一样，写的时候要分清。",
+      "pattern": "our / their / its + 名词",
+      "examples": [
+        {
+          "en": "Our family is big.",
+          "cn": "我们家人很多。"
+        },
+        {
+          "en": "Their son is five.",
+          "cn": "他们的儿子五岁。"
+        },
+        {
+          "en": "The cat is cute. Its name is Coco.",
+          "cn": "这只猫很可爱，它叫可可。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The dog is small. It's name is Lucky.",
+          "right": "The dog is small. Its name is Lucky.",
+          "why": "It's name 等于 It is name，意思不通。"
+        },
+        {
+          "wrong": "They mother is kind.",
+          "right": "Their mother is kind.",
+          "why": "they 是“他们”，名词前要用 their。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "family-people.g3.q1",
+          "stem": "The cat is white. ___ name is Snow.",
+          "cn": "",
+          "options": [
+            "It's",
+            "Its",
+            "It",
+            "Is"
+          ],
+          "answer": "Its",
+          "explain": "“它的名字”用 Its，没有撇号。"
+        },
+        {
+          "id": "family-people.g3.q2",
+          "stem": "We are sisters. ___ mum is from Beijing.",
+          "cn": "",
+          "options": [
+            "We",
+            "Us",
+            "Our",
+            "We're"
+          ],
+          "answer": "Our",
+          "explain": "“我们的妈妈”用 Our。"
+        },
+        {
+          "id": "family-people.g3.q3",
+          "stem": "Mr and Mrs Wang are at home. ___ son is at school.",
+          "cn": "",
+          "options": [
+            "Their",
+            "They",
+            "They're",
+            "Them"
+          ],
+          "answer": "Their",
+          "explain": "“他们的儿子”用 Their；They're 是 They are。"
+        }
+      ],
+      "related": [
+        "物主代词"
+      ]
+    }
+  ]
+}

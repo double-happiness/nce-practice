@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "id": "past-experiences.st2",
+  "unit": "past-experiences",
+  "title": "The Old Grey Coat",
+  "titleCn": "灰色旧大衣",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "gabe",
+      "name": "Gabe"
+    },
+    {
+      "id": "hana",
+      "name": "Hana"
+    },
+    {
+      "id": "clerk",
+      "name": "Shop Assistant"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Friday, Gabe took some old clothes to a second-hand shop.",
+      "cn": "星期五，盖布把一些旧衣服拿到了二手店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The shop gave him ten dollars for his old grey coat.",
+      "cn": "店里花十美元收了他那件灰色旧大衣。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night, he suddenly sat up in bed.",
+      "cn": "那天夜里，他突然从床上坐了起来。"
+    },
+    {
+      "speaker": "gabe",
+      "en": "Oh no! I left Hana's ring in that coat!",
+      "cn": "糟了！我把给哈娜的戒指落在那件大衣里了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, he ran back to the shop.",
+      "cn": "第二天早上，他跑回了那家店。"
+    },
+    {
+      "speaker": "gabe",
+      "en": "Where is my grey coat? Did you sell it?",
+      "cn": "我的灰大衣呢？你们卖掉了吗？"
+    },
+    {
+      "speaker": "clerk",
+      "en": "Yes, a young woman bought it an hour ago.",
+      "cn": "卖了，一小时前一位年轻女士买走了。"
+    },
+    {
+      "speaker": "gabe",
+      "en": "Did she leave her name?",
+      "cn": "她留下名字了吗？"
+    },
+    {
+      "speaker": "clerk",
+      "en": "No, she didn't. But she looked very happy.",
+      "cn": "没有。不过她看上去很高兴。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gabe went home slowly. He had no coat and no ring.",
+      "cn": "盖布慢慢走回家。大衣没了，戒指也没了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His girlfriend, Hana, was at his door with a big bag.",
+      "cn": "他的女朋友哈娜站在他家门口，拿着一个大袋子。"
+    },
+    {
+      "speaker": "hana",
+      "en": "I know your birthday is tomorrow, but open it now!",
+      "cn": "我知道你明天才过生日，不过现在就打开吧！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gabe opened the bag. There was an old grey coat in it.",
+      "cn": "盖布打开袋子，里面是一件灰色旧大衣。"
+    },
+    {
+      "speaker": "hana",
+      "en": "You loved your old coat, so I found the same one for you.",
+      "cn": "你那么喜欢你的旧大衣，所以我给你找了件一样的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gabe put his hand in the pocket, but it was empty.",
+      "cn": "盖布把手伸进口袋，可口袋是空的。"
+    },
+    {
+      "speaker": "gabe",
+      "en": "Hana... was there a small box in here?",
+      "cn": "哈娜……这里面是不是有个小盒子？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hana smiled and showed him her hand. The ring was on her finger!",
+      "cn": "哈娜笑着把手伸给他看。戒指就戴在她的手指上！"
+    },
+    {
+      "speaker": "hana",
+      "en": "Yes, there was. And my answer is yes, too!",
+      "cn": "有啊。我的答案也是“我愿意”！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "past-experiences.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "盖布为什么突然坐起来？",
+      "options": [
+        "He heard a noise.",
+        "He remembered the ring.",
+        "He was cold."
+      ],
+      "answer": "He remembered the ring.",
+      "explain": "他想起戒指还在卖掉的大衣里。remember 是“想起、记得”。"
+    },
+    {
+      "id": "past-experiences.st2.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "大衣现在在哪里？",
+      "options": [
+        "It is under his bed.",
+        "It is still in the shop.",
+        "A young woman has it."
+      ],
+      "answer": "A young woman has it.",
+      "explain": "店员说一位年轻女士一小时前买走了它。"
+    },
+    {
+      "id": "past-experiences.st2.c3",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "her",
+        "Did",
+        "leave",
+        "she",
+        "name?"
+      ],
+      "answers": [
+        "Did she leave her name?"
+      ],
+      "hideLine": 8,
+      "explain": "疑问句用 Did 开头，leave 用原形。"
+    },
+    {
+      "id": "past-experiences.st2.c4",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "没有。不过她看上去很高兴。",
+        "没有。不过她看上去很累。",
+        "留了。她看上去很难过。"
+      ],
+      "answer": "没有。不过她看上去很高兴。",
+      "hideLine": 9,
+      "explain": "didn't 表示“没有”，happy 是“高兴的”。"
+    },
+    {
+      "id": "past-experiences.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "买走大衣的年轻女士是谁？",
+      "options": [
+        "Gabe's sister",
+        "The shop assistant",
+        "Hana"
+      ],
+      "answer": "Hana",
+      "explain": "袋子里是一件灰色旧大衣，是哈娜买来给盖布的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "second-hand",
+      "cn": "二手的"
+    },
+    {
+      "word": "suddenly",
+      "cn": "突然"
+    },
+    {
+      "word": "ring",
+      "cn": "戒指"
+    },
+    {
+      "word": "pocket",
+      "cn": "口袋"
+    },
+    {
+      "word": "empty",
+      "cn": "空的"
+    },
+    {
+      "word": "finger",
+      "cn": "手指"
+    }
+  ]
+}

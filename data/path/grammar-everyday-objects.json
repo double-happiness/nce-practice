@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "everyday-objects",
+  "points": [
+    {
+      "id": "everyday-objects.g1",
+      "title": "a 还是 an：听声音，不看字母",
+      "explain": "说一个人、一样东西，单数名词前通常要有 a 或 an，中文不说“一个”时也别漏，尤其是说职业。后面的词读音以元音开头，用 an；否则用 a。看的是紧挨着的那个词：an apple，但 a red apple。已经有 my、this，就不再加 a。",
+      "pattern": "a + 辅音开头的词 / an + 元音开头的词",
+      "examples": [
+        {
+          "en": "It is an old photo.",
+          "cn": "这是一张老照片。"
+        },
+        {
+          "en": "Her brother is a doctor.",
+          "cn": "她哥哥是医生。"
+        },
+        {
+          "en": "Is it a big box?",
+          "cn": "这是个大箱子吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She is teacher.",
+          "right": "She is a teacher.",
+          "why": "中文说“她是老师”，英语说职业要加 a / an。"
+        },
+        {
+          "wrong": "It is a my bag.",
+          "right": "It is my bag.",
+          "why": "a 和 my 只能留一个。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "everyday-objects.g1.q1",
+          "stem": "It is ___ apple.",
+          "cn": "",
+          "options": [
+            "a",
+            "two",
+            "am",
+            "an"
+          ],
+          "answer": "an",
+          "explain": "apple 以元音开头，用 an；two 后面要用复数。"
+        },
+        {
+          "id": "everyday-objects.g1.q2",
+          "stem": "My dad is ___ bus driver.",
+          "cn": "",
+          "options": [
+            "an",
+            "a",
+            "two",
+            "is"
+          ],
+          "answer": "a",
+          "explain": "说职业要加冠词，bus 以辅音开头，用 a。"
+        },
+        {
+          "id": "everyday-objects.g1.q3",
+          "stem": "It is ___ uniform.",
+          "cn": "这是一件校服。",
+          "options": [
+            "an",
+            "two",
+            "a",
+            "am"
+          ],
+          "answer": "a",
+          "explain": "uniform 虽然以字母 u 开头，但开头读 /j/，和 you 一样，是辅音，用 a。"
+        }
+      ],
+      "related": [
+        "冠词a/an"
+      ]
+    },
+    {
+      "id": "everyday-objects.g2",
+      "title": "这个、那个、这些、那些",
+      "explain": "先看远近，再看数量。近处：一个用 this，多个用 these。远处：一个用 that，多个用 those。中文“这是我的书”不管几本都说“这是”，英语几本书就要换成 These are。this、that 配 is，these、those 配 are。",
+      "pattern": "This / That is + 单数；These / Those are + 复数",
+      "examples": [
+        {
+          "en": "That is my new bike.",
+          "cn": "那是我的新自行车。"
+        },
+        {
+          "en": "These are your keys.",
+          "cn": "这些是你的钥匙。"
+        },
+        {
+          "en": "Those shoes are very nice.",
+          "cn": "那双鞋很好看。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This are my books.",
+          "right": "These are my books.",
+          "why": "书不止一本，“这”要换成 these。"
+        },
+        {
+          "wrong": "These book is new.",
+          "right": "These books are new.",
+          "why": "these 后面的名词用复数，动词用 are，三处要一致。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "everyday-objects.g2.q1",
+          "stem": "___ are my glasses.",
+          "cn": "",
+          "options": [
+            "These",
+            "This",
+            "That",
+            "It"
+          ],
+          "answer": "These",
+          "explain": "看到 are 就知道是复数，只有 These 是复数。"
+        },
+        {
+          "id": "everyday-objects.g2.q2",
+          "stem": "___ bag over there is my sister's.",
+          "cn": "",
+          "options": [
+            "These",
+            "Those",
+            "They",
+            "That"
+          ],
+          "answer": "That",
+          "explain": "over there 是“那边”，bag 是一个，用 That。"
+        },
+        {
+          "id": "everyday-objects.g2.q3",
+          "stem": "___ photos are very old.",
+          "cn": "",
+          "options": [
+            "That",
+            "Those",
+            "This",
+            "It"
+          ],
+          "answer": "Those",
+          "explain": "photos 是复数，只有 Those 能搭配。"
+        }
+      ],
+      "related": [
+        "this/that/these/those"
+      ]
+    },
+    {
+      "id": "everyday-objects.g3",
+      "title": "两个以上，名词要变",
+      "explain": "中文“一本书、三本书”，书不变；英语三本就是 three books。大多数加 -s；以 s、x、ch、sh 结尾加 -es：boxes；辅音字母加 y 结尾，把 y 变成 -ies：baby 变 babies。少数要单独记：man 变 men，child 变 children。",
+      "pattern": "数字（二以上）/ these / those + 名词复数",
+      "examples": [
+        {
+          "en": "The two pens are red.",
+          "cn": "这两支笔是红色的。"
+        },
+        {
+          "en": "These boxes are empty.",
+          "cn": "这些箱子是空的。"
+        },
+        {
+          "en": "Her children are at school.",
+          "cn": "她的孩子们在学校。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "These are three cup.",
+          "right": "These are three cups.",
+          "why": "有了数字 three，cup 还是要加 -s。"
+        },
+        {
+          "wrong": "The childs are happy.",
+          "right": "The children are happy.",
+          "why": "child 的复数是 children，不加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "everyday-objects.g3.q1",
+          "stem": "The three ___ are new.",
+          "cn": "这三块表是新的。",
+          "options": [
+            "watch",
+            "watchs",
+            "watches",
+            "watchies"
+          ],
+          "answer": "watches",
+          "explain": "watch 以 ch 结尾，加 -es。"
+        },
+        {
+          "id": "everyday-objects.g3.q2",
+          "stem": "The two ___ are at home.",
+          "cn": "两个孩子在家。",
+          "options": [
+            "children",
+            "child",
+            "childs",
+            "childrens"
+          ],
+          "answer": "children",
+          "explain": "children 本身就是复数，不再加 s。"
+        },
+        {
+          "id": "everyday-objects.g3.q3",
+          "stem": "The two ___ are very cute.",
+          "cn": "两个宝宝很可爱。",
+          "options": [
+            "baby",
+            "babys",
+            "babyes",
+            "babies"
+          ],
+          "answer": "babies",
+          "explain": "baby 是辅音字母加 y 结尾，变成 babies。"
+        }
+      ],
+      "related": [
+        "名词单复数"
+      ]
+    }
+  ]
+}
