@@ -1588,6 +1588,7 @@ window.NCE = {
   speak,
   speakPlain,
   canSpeak,
+  refreshStats: updateStatsMini,
   speakSequence,
   setSpeakContext: function (ctx) { state.speakContext = ctx || null; },
   hasOfficialSegment: function (text) { return !!lookupOfficialSegment(text); },
@@ -1880,7 +1881,7 @@ async function renderHome() {
     // 累计概况 + 快捷入口
     `<div class="home-card">
       <div class="hc-title">📈 累计学习</div>
-      <div class="hc-big hc-small">${prog.totalAttempts} 题 · 正确率 ${prog.accuracy}%</div>
+      <div class="hc-big hc-small">${practiceTotals(prog).total} 题 · 正确率 ${practiceTotals(prog).accuracy}%</div>
       <div class="hc-sub">错题本 ${prog.wrongCount} 题 · 累计学习 ${plan.totalDays} 天</div>
       <div class="hc-links">
         <a data-goto="dialogue">💬 情景对话</a>
@@ -3480,6 +3481,13 @@ async function updatePoolHint() {
   if (data) $('poolHint').textContent = `当前条件下题库共有 ${data.count} 道题可供练习。`;
 }
 
+// 刷题和闯关合计。旧版服务没有 path 字段时只算刷题
+function practiceTotals(prog) {
+  const path = prog.path || { total: 0, correct: 0 };
+  const total = prog.totalAttempts + path.total;
+  return { total, path: path.total, accuracy: total ? Math.round(((prog.correct + path.correct) / total) * 100) : 0 };
+}
+
 // 顶栏统计小条是后台刷新、不是用户操作：离线或本机服务连不上时保留上次显示，不弹 toast，
 // 也不把 reject 抛给调用方（各处都是不 await 直接调用，抛出去会变成未处理的 Promise 错误）
 async function updateStatsMini() {
@@ -3488,7 +3496,10 @@ async function updateStatsMini() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const s = await r.json();
     const el = $('statsMini');
-    if (el) el.textContent = `累计 ${s.totalAttempts} 题 · 正确率 ${s.accuracy}% · 错题本 ${s.wrongCount}`;
+    if (!el) return;
+    const all = practiceTotals(s);
+    el.textContent = `累计 ${all.total} 题 · 正确率 ${all.accuracy}% · 错题本 ${s.wrongCount}`;
+    el.title = `刷题 ${s.totalAttempts} 题，闯关 ${all.path} 题`;
   } catch (e) {
     console.warn('[stats] 刷新统计失败（离线或本机服务未运行），保留上次显示', e);
   }

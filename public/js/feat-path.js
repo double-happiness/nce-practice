@@ -595,6 +595,7 @@
     closeChild();
     mapEl.hidden = false;
     window.scrollTo(0, 0);
+    if (NCE.refreshStats) NCE.refreshStats(); // 刚做完的关计入顶栏累计
     refresh();
   }
 

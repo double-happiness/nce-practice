@@ -101,7 +101,7 @@ function buildCases() {
   const gradeError = { status: 400, body: { error: 'answers 必须是数组' } };
   const zeroProgress = {
     status: 200,
-    body: { totalAttempts: 0, correct: 0, accuracy: 0, wrongCount: 0, masteredCount: 0 },
+    body: { totalAttempts: 0, correct: 0, accuracy: 0, wrongCount: 0, masteredCount: 0, path: { total: 0, correct: 0 } },
   };
   return [
     // 元数据 / 课程

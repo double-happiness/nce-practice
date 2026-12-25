@@ -5,6 +5,7 @@
 const express = require('express');
 const data = require('../lib/data');
 const progress = require('../lib/progress');
+const learningPath = require('../lib/learning-path-progress');
 const { isCorrect } = require('../lib/grade');
 const { tallyQuestion } = require('../lib/study-rules');
 
@@ -139,12 +140,15 @@ router.get('/progress', (req, res) => {
   const p = progress.load();
   const total = p.attempts.length;
   const correct = p.attempts.filter((a) => a.correct).length;
+  const pathAttempts = learningPath.collectAttempts();
   res.json({
     totalAttempts: total,
     correct,
     accuracy: total ? Math.round((correct / total) * 100) : 0,
     wrongCount: Object.keys(p.wrong).length,
     masteredCount: Object.values(p.perQuestion).filter((x) => x.correct > 0).length,
+    // 闯关单独给，上面几项仍只算刷题；顶栏的「累计」把两者加起来
+    path: { total: pathAttempts.length, correct: pathAttempts.filter((a) => a.correct).length },
   });
 });
 
