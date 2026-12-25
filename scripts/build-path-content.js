@@ -89,9 +89,12 @@ function buildIndex(syllabus, retired) {
         id,
         title,
         goal,
-        units: units.filter((unit) => unit.section === id).map((unit) => (
-          unit.kind === 'practice' ? { id: unit.id, kind: unit.kind, practiceOf: unit.practiceOf } : { id: unit.id, kind: unit.kind }
-        )),
+        units: units.filter((unit) => unit.section === id).map((unit) => ({
+          id: unit.id,
+          kind: unit.kind,
+          ...(unit.kind === 'practice' ? { practiceOf: unit.practiceOf } : {}),
+          ...derive.sceneOf(unit),
+        })),
       })).filter((section) => section.units.length),
     })).filter((level) => level.sections.length),
     retired: arr(retired),
