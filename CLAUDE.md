@@ -12,7 +12,7 @@ server.js        核心 API + 静态托管 + 自动挂载 routes/*.js 到 /api
 lib/             业务逻辑（data 加载、grade 判分、store 读写、profile 档案、srs 等）
 routes/          功能路由，一功能一文件，导出 Express Router，启动时自动挂载
 public/          前端；public/js/feat-*.js 通过 NCE.registerFeature 自注册标签页
-data/            题库/课程/对话/句型转换等内容分片（questions/、lessons/、dialogues/、transforms/ 下 *.json 自动合并）
+data/            题库/课程/对话/句型转换等内容分片（questions/、lessons/、dialogues/、transforms/ 下 *.json 自动合并）；data/path/ 为闯关内容（一单元一组文件，index.json、catalog.json 由脚本生成）
 scripts/         数据校验、导入、词库构建、测试脚本
 docs/            用户指南、原声说明；docs/changes/ 为按日期的变更记录
 ios/             iPhone 离线 App：Swift 壳（ios/project.yml 由 xcodegen 生成工程）、注入运行时 ios/runtime/*.js；构建说明见 ios/README.md，使用指南见 docs/ios-app-guide.md
@@ -25,6 +25,10 @@ git lfs install && git lfs pull   # 首次 clone 后拉原声 MP3
 npm start                   # 启动，默认 http://localhost:3737；PORT=8080 npm start 换端口
 npm run start:env           # 读取 .env（ANTHROPIC_API_KEY 等，模板见 .env.example）后启动
 npm run validate            # 数据校验（启动时也会自动跑）
+npm run build:path          # 闯关：重算干扰项排除和 catalog.json（改过 data/path/ 后必跑）；加 --drafts <目录> 导入草稿
+npm run audit:path          # 闯关：查重、录音哈希和体积
+npm run test:path           # 闯关：接口、进度、内容转换与校验测试
+npm run test:match-sentence # 闯关整句判分测试
 npm run test:equiv          # 判分等价引擎测试
 npm run test:wordlookup     # 查词检索测试
 npm run test:dialogue-script   # 情景对话「朗读整段」完整台本接口与离线取台本测试
@@ -60,6 +64,8 @@ npm run ios:test:sim        # iOS：模拟器一键自测
 ## 禁止改动
 - `data/profiles/`、`data/backups/`：用户运行时学习数据（已 gitignore）
 - `public/audio/nce/*.mp3`：LFS 原声，只能通过 `npm run import:official` 更新
+- `public/audio/path/`：第三方授权录音，一个字节都不能改（不裁剪、不转码），音量只在播放时调；授权依据在 `docs/licenses/`，NC / NC-ND 录音不可商用
+- `data/path/` 里已上线的单元、关卡、语法、故事 id 不能改名、复用或删除，学习记录靠它们对应
 - 不要引入构建工具或原生依赖（项目原则：零构建）
 
 ## 当前阶段
