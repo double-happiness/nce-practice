@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "id": "appearance-have-got.st2",
+  "unit": "appearance-have-got",
+  "title": "The Cat at the Door",
+  "titleCn": "门口的猫",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rob",
+      "name": "Rob"
+    },
+    {
+      "id": "ray",
+      "name": "Ray"
+    },
+    {
+      "id": "manager",
+      "name": "Manager"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Rob and Ray are twins. They have got the same face and the same smile.",
+      "cn": "罗布和雷是双胞胎，长着一样的脸，笑起来也一样。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rob works in a hotel, and Ray works in a bookshop.",
+      "cn": "罗布在酒店上班，雷在书店上班。"
+    },
+    {
+      "speaker": "rob",
+      "en": "Ray, I'm so bored! You go to the hotel, and I go to the bookshop. OK?",
+      "cn": "雷，我太无聊了！你去酒店，我去书店，行吗？"
+    },
+    {
+      "speaker": "ray",
+      "en": "For one day? Great! We look the same!",
+      "cn": "就一天？太好了！我们长得一样嘛！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The hotel has got a cat, Penny. She always sits on Rob's feet.",
+      "cn": "酒店有一只猫叫佩妮，它总是坐在罗布的脚上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today, Penny looks at Ray, and she walks away.",
+      "cn": "今天，佩妮看了看雷，走开了。"
+    },
+    {
+      "speaker": "manager",
+      "en": "Good morning, Rob. Is Penny angry with you?",
+      "cn": "早上好，罗布。佩妮生你的气了吗？"
+    },
+    {
+      "speaker": "ray",
+      "en": "No, no! She's only sleepy.",
+      "cn": "没有没有！它只是困了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ray works very hard. In the evening, the twins chat at home.",
+      "cn": "雷干活非常卖力。晚上，双胞胎在家聊天。"
+    },
+    {
+      "speaker": "ray",
+      "en": "Everyone says \"Hello, Rob\"! Only the cat knows!",
+      "cn": "大家都说“你好，罗布”！只有猫知道！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, Rob is back. Penny sits on his feet again.",
+      "cn": "第二天，罗布回来了，佩妮又坐到他的脚上。"
+    },
+    {
+      "speaker": "manager",
+      "en": "Penny is happy, Rob. But you are very slow again today!",
+      "cn": "佩妮高兴了，罗布。可你今天又变得很慢了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "appearance-have-got.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "雷在哪里工作？",
+      "options": [
+        "In a bookshop",
+        "In a hotel",
+        "In a bank"
+      ],
+      "answer": "In a bookshop",
+      "explain": "第 2 行说 Ray works in a bookshop。"
+    },
+    {
+      "id": "appearance-have-got.st2.c2",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "就一周？太好了！我们长得不一样！",
+        "就一天？太好了！我们长得一样嘛！",
+        "就一天？不行！我们长得不一样！"
+      ],
+      "answer": "就一天？太好了！我们长得一样嘛！",
+      "hideLine": 4,
+      "explain": "For one day 是“就一天”，look the same 是“长得一样”。"
+    },
+    {
+      "id": "appearance-have-got.st2.c3",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "佩妮为什么走开？",
+      "options": [
+        "She is hungry.",
+        "The hotel is closed.",
+        "The man is not Rob."
+      ],
+      "answer": "The man is not Rob.",
+      "explain": "佩妮总是坐在罗布脚上，今天来的是雷。"
+    },
+    {
+      "id": "appearance-have-got.st2.c4",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "cat",
+        "knows!",
+        "Only"
+      ],
+      "answers": [
+        "Only the cat knows!"
+      ],
+      "hideLine": 10,
+      "explain": "主语 the cat 是单数，动词用 knows，only 放在最前面。"
+    },
+    {
+      "id": "appearance-have-got.st2.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "经理的话说明了什么？",
+      "options": [
+        "Rob is ill today.",
+        "Ray works hard, and Rob is slow.",
+        "Penny likes the manager."
+      ],
+      "answer": "Ray works hard, and Rob is slow.",
+      "explain": "前一天来的是干活卖力的雷，罗布一回来又慢了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hotel",
+      "cn": "酒店"
+    },
+    {
+      "word": "bookshop",
+      "cn": "书店"
+    },
+    {
+      "word": "bored",
+      "cn": "无聊的"
+    },
+    {
+      "word": "only",
+      "cn": "只有"
+    },
+    {
+      "word": "slow",
+      "cn": "慢的"
+    }
+  ]
+}

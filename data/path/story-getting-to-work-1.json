@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "getting-to-work.st1",
+  "unit": "getting-to-work",
+  "title": "Bus Forty",
+  "titleCn": "四十路公交车",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "driver",
+      "name": "Driver"
+    },
+    {
+      "id": "lucy",
+      "name": "Lucy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Hugo works in a shoe shop. He goes to work by bus.",
+      "cn": "雨果在鞋店工作。他坐公交车上班。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It takes an hour, and the bus is always full.",
+      "cn": "路上要一个小时，车上总是很挤。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "I hate this long journey. I need a new flat.",
+      "cn": "我讨厌这么长的路。我需要换个住处。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In May, he finds a flat near a small bridge.",
+      "cn": "五月，他在一座小桥旁边找到一套公寓。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, he looks for the same bus and gets on.",
+      "cn": "星期一，他找到同一路公交车，上了车。"
+    },
+    {
+      "speaker": "driver",
+      "en": "Good morning! You have a new bus stop!",
+      "cn": "早上好！你换车站啦！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Yes, but the journey is still an hour. Why?",
+      "cn": "对，可路上还是要一个小时。为什么？"
+    },
+    {
+      "speaker": "driver",
+      "en": "This bus goes all around the city.",
+      "cn": "这趟车要绕整个城市一圈。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, he misses the bus. He walks over the bridge, very sad.",
+      "cn": "星期五，他没赶上车，难过地走过那座桥。"
+    },
+    {
+      "speaker": "lucy",
+      "en": "Hugo! Why are you so early?",
+      "cn": "雨果！你怎么来得这么早？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Lucy? Is this our shop? But it's only ten minutes on foot!",
+      "cn": "露西？这是我们的店？可走路只要十分钟啊！"
+    },
+    {
+      "speaker": "lucy",
+      "en": "Of course! Don't you have a map?",
+      "cn": "当然啦！你没有地图吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Hugo walks every day. The driver waves to him from bus forty.",
+      "cn": "现在雨果每天走路。四十路的司机会在车上向他挥手。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "getting-to-work.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "雨果坐公交车上班要多久？",
+      "options": [
+        "Half an hour",
+        "Ten minutes",
+        "An hour"
+      ],
+      "answer": "An hour",
+      "explain": "第 2 行说 It takes an hour。"
+    },
+    {
+      "id": "getting-to-work.st1.c2",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我讨厌这么长的路。我需要换个住处。",
+        "我讨厌这家老店。我需要一份新工作。",
+        "我喜欢这么长的路。我需要一辆新车。"
+      ],
+      "answer": "我讨厌这么长的路。我需要换个住处。",
+      "hideLine": 3,
+      "explain": "hate 是“讨厌”，journey 是“路程”，flat 是“公寓”。"
+    },
+    {
+      "id": "getting-to-work.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "搬家以后，为什么坐车还是很久？",
+      "options": [
+        "The bus is very old.",
+        "The bus goes around the city.",
+        "The driver stops for lunch."
+      ],
+      "answer": "The bus goes around the city.",
+      "explain": "司机说这趟车绕着整个城市开。"
+    },
+    {
+      "id": "getting-to-work.st1.c4",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "this",
+        "Is",
+        "our",
+        "shop?"
+      ],
+      "answers": [
+        "Is this our shop?"
+      ],
+      "hideLine": 11,
+      "explain": "疑问句把 Is 放在主语 this 前面。"
+    },
+    {
+      "id": "getting-to-work.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "雨果现在怎么上班？",
+      "options": [
+        "By bus",
+        "By taxi",
+        "On foot"
+      ],
+      "answer": "On foot",
+      "explain": "他发现走路只要十分钟，现在每天走路。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "journey",
+      "cn": "路程"
+    },
+    {
+      "word": "flat",
+      "cn": "公寓"
+    },
+    {
+      "word": "miss the bus",
+      "cn": "没赶上公交车"
+    },
+    {
+      "word": "on foot",
+      "cn": "走路"
+    },
+    {
+      "word": "wave",
+      "cn": "挥手"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "school-questions",
+  "points": [
+    {
+      "id": "school-questions.g1",
+      "title": "用疑问词提问：what / where / when / how",
+      "explain": "先把疑问词放在最前面，再接 do / does、主语、动词原形。中文说“你在哪儿学习”，“哪儿”在中间；英语的 where 一定要提到句首。问东西用 what，问地点用 where，问时间用 when，问方式用 how。",
+      "pattern": "疑问词 + do / does + 主语 + 动词原形?",
+      "examples": [
+        {
+          "en": "Where does your brother study?",
+          "cn": "你弟弟在哪儿学习？"
+        },
+        {
+          "en": "When do you have art?",
+          "cn": "你们什么时候上美术课？"
+        },
+        {
+          "en": "What do they read in class?",
+          "cn": "他们上课读什么？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Where you study?",
+          "right": "Where do you study?",
+          "why": "疑问词后面少了 do。"
+        },
+        {
+          "wrong": "When does he starts work?",
+          "right": "When does he start work?",
+          "why": "有了 does，动词用原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "school-questions.g1.q1",
+          "stem": "___ do you have lunch? At noon.",
+          "cn": "你什么时候吃午饭？中午。",
+          "options": [
+            "Where",
+            "Who",
+            "When",
+            "What"
+          ],
+          "answer": "When",
+          "explain": "回答是时间，用 When。"
+        },
+        {
+          "id": "school-questions.g1.q2",
+          "stem": "What ___ she learn on Fridays?",
+          "cn": "她星期五学什么？",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "are"
+          ],
+          "answer": "does",
+          "explain": "she 用 does 提问。"
+        },
+        {
+          "id": "school-questions.g1.q3",
+          "stem": "Where does he ___ his homework?",
+          "cn": "他在哪儿做作业？",
+          "options": [
+            "do",
+            "does",
+            "doing",
+            "is"
+          ],
+          "answer": "do",
+          "explain": "前面有 does，后面的动词用原形 do。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "school-questions.g2",
+      "title": "问“谁”：Who 后面常常直接接动词",
+      "explain": "问“谁做这件事”时，who 自己就是主语，后面直接接动词，不用 do / does，而且动词按单数加 -s：Who teaches maths? 问“你帮谁”时，who 不是主语，才要用 do：Who do you help?",
+      "pattern": "Who + 动词（加 -s）... ? / Who + do / does + 主语 + 动词原形?",
+      "examples": [
+        {
+          "en": "Who knows the answer?",
+          "cn": "谁知道答案？"
+        },
+        {
+          "en": "Who cooks at your house?",
+          "cn": "你们家谁做饭？"
+        },
+        {
+          "en": "Who do you sit with?",
+          "cn": "你和谁坐在一起？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Who does teach you?",
+          "right": "Who teaches you?",
+          "why": "who 是主语，直接接动词。"
+        },
+        {
+          "wrong": "Who help you?",
+          "right": "Who helps you?",
+          "why": "who 作主语，动词按单数加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "school-questions.g2.q1",
+          "stem": "Who ___ this dictionary?",
+          "cn": "谁想要这本词典？",
+          "options": [
+            "want",
+            "does want",
+            "wants",
+            "is want"
+          ],
+          "answer": "wants",
+          "explain": "who 是主语，动词加 -s。"
+        },
+        {
+          "id": "school-questions.g2.q2",
+          "stem": "Who ___ you play tennis with?",
+          "cn": "你和谁打网球？",
+          "options": [
+            "does",
+            "do",
+            "are",
+            "is"
+          ],
+          "answer": "do",
+          "explain": "主语是 you，用 do 提问。"
+        },
+        {
+          "id": "school-questions.g2.q3",
+          "stem": "Who ___ late today?",
+          "cn": "今天谁迟到了？",
+          "options": [
+            "is",
+            "are",
+            "does",
+            "do"
+          ],
+          "answer": "is",
+          "explain": "late 是形容词，要用 be 动词；who 按单数用 is。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    },
+    {
+      "id": "school-questions.g3",
+      "title": "为什么和因为：why / because",
+      "explain": "用 why 问原因，语序和别的问句一样。回答用 because，后面要跟一个完整的句子，有主语也有动词。中文习惯说“因为……所以……”，英语说了 because 就够了，不要再加 so。",
+      "pattern": "Why + do / does + 主语 + 动词原形? / 句子 + because + 句子",
+      "examples": [
+        {
+          "en": "Why does she like history?",
+          "cn": "她为什么喜欢历史？"
+        },
+        {
+          "en": "I like this school because the teachers are kind.",
+          "cn": "我喜欢这所学校，因为老师们很和气。"
+        },
+        {
+          "en": "He is sad because his exam is tomorrow.",
+          "cn": "他不开心，因为明天要考试。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Because it is hot, so I am thirsty.",
+          "right": "I am thirsty because it is hot.",
+          "why": "because 和 so 只用一个。"
+        },
+        {
+          "wrong": "I like art because is fun.",
+          "right": "I like art because it is fun.",
+          "why": "because 后面要有主语 it。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "school-questions.g3.q1",
+          "stem": "___ do you learn French? Because my wife is French.",
+          "cn": "你为什么学法语？因为我妻子是法国人。",
+          "options": [
+            "What",
+            "Why",
+            "Who",
+            "Where"
+          ],
+          "answer": "Why",
+          "explain": "回答用了 because，问的是原因。"
+        },
+        {
+          "id": "school-questions.g3.q2",
+          "stem": "She is tired ___ she works at night.",
+          "cn": "她很累，因为她夜里上班。",
+          "options": [
+            "why",
+            "or",
+            "because",
+            "who"
+          ],
+          "answer": "because",
+          "explain": "后半句说的是原因，用 because。"
+        },
+        {
+          "id": "school-questions.g3.q3",
+          "stem": "Why ___ they like this lesson?",
+          "cn": "他们为什么喜欢这节课？",
+          "options": [
+            "do",
+            "does",
+            "are",
+            "is"
+          ],
+          "answer": "do",
+          "explain": "they 用 do 提问。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "原因状语从句"
+      ]
+    }
+  ]
+}

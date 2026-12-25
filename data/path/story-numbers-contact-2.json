@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "numbers-contact.st2",
+  "unit": "numbers-contact",
+  "title": "Seven and One",
+  "titleCn": "七和一",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rosie",
+      "name": "Rosie"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is Grandpa's birthday, and the cake is ready.",
+      "cn": "今天是爷爷的生日，蛋糕准备好了。"
+    },
+    {
+      "speaker": "rosie",
+      "en": "Here are our candles, a seven and a one.",
+      "cn": "这是我们的蜡烛，一个 7，一个 1。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Seventy-one? No, Rosie. Your grandpa is seventy.",
+      "cn": "七十一？不对，罗茜。你爷爷七十岁。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Seventy? No! My husband is seventy-two.",
+      "cn": "七十？不对！我丈夫七十二岁。"
+    },
+    {
+      "speaker": "rosie",
+      "en": "How old are you, Grandpa?",
+      "cn": "您多大了，爷爷？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "I'm not sure. My passport is in my old bag.",
+      "cn": "我不确定。我的护照在旧包里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The bag is old and heavy, but the passport is there.",
+      "cn": "包又旧又重，不过护照在里面。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Oh! We are all wrong. Dad, you are sixty-nine!",
+      "cn": "啊！我们全错了。爸，您六十九岁！"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Sixty-nine? So my husband is a young man!",
+      "cn": "六十九？那我丈夫还是个年轻人呢！"
+    },
+    {
+      "speaker": "rosie",
+      "en": "But our candles are only seven and one.",
+      "cn": "可是我们的蜡烛只有 7 和 1。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "No problem. First the one, and then the seven.",
+      "cn": "没关系。先放 1，再放 7。"
+    },
+    {
+      "speaker": "rosie",
+      "en": "Seventeen? You are not seventeen, Grandpa!",
+      "cn": "十七？您不是十七岁呀，爷爷！"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "I am today! Where is my cake?",
+      "cn": "今天我就是！我的蛋糕呢？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "numbers-contact.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "爸爸认为爷爷多少岁？",
+      "options": [
+        "Seventy",
+        "Seventy-one",
+        "Seventeen"
+      ],
+      "answer": "Seventy",
+      "explain": "爸爸说 Your grandpa is seventy。"
+    },
+    {
+      "id": "numbers-contact.st2.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "old",
+        "you,",
+        "How",
+        "are",
+        "Grandpa?"
+      ],
+      "answers": [
+        "How old are you, Grandpa?"
+      ],
+      "hideLine": 5,
+      "explain": "问年龄用 How old，再接 are you。"
+    },
+    {
+      "id": "numbers-contact.st2.c3",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我很确定。我的护照在新包里。",
+        "我不确定。我的护照在旧包里。",
+        "我不确定。我的蜡烛在旧包里。"
+      ],
+      "answer": "我不确定。我的护照在旧包里。",
+      "hideLine": 6,
+      "explain": "passport 是“护照”，old bag 是“旧包”。"
+    },
+    {
+      "id": "numbers-contact.st2.c4",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "护照上写着爷爷多少岁？",
+      "options": [
+        "Seventy-two",
+        "Seventy-one",
+        "Sixty-nine"
+      ],
+      "answer": "Sixty-nine",
+      "explain": "爸爸看了护照，说 you are sixty-nine。"
+    },
+    {
+      "id": "numbers-contact.st2.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "爷爷把蜡烛摆成了什么数字？",
+      "options": [
+        "Seventeen",
+        "Seventy-one",
+        "Seventy"
+      ],
+      "answer": "Seventeen",
+      "explain": "1 在前，7 在后，是十七。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "candle",
+      "cn": "蜡烛"
+    },
+    {
+      "word": "birthday",
+      "cn": "生日"
+    },
+    {
+      "word": "passport",
+      "cn": "护照"
+    },
+    {
+      "word": "wrong",
+      "cn": "错的"
+    },
+    {
+      "word": "first",
+      "cn": "第一；在前"
+    }
+  ]
+}

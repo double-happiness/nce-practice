@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "dates-birthdays",
+  "points": [
+    {
+      "id": "dates-birthdays.g1",
+      "title": "in、on、at：时间越具体，词越小",
+      "explain": "大块时间用 in：月份、季节，还有 in the morning。具体哪一天用 on：星期几、几月几号、Friday morning。一个点用 at：几点、at noon、at night。中文常省掉“在”，英语不能省。但有 this、next、every 时，前面什么都不加。",
+      "pattern": "in + 月份 / 季节；on + 某一天；at + 钟点 / noon / night",
+      "examples": [
+        {
+          "en": "The lake is cold in March.",
+          "cn": "三月的湖水很冷。"
+        },
+        {
+          "en": "I see my dentist on the tenth of June.",
+          "cn": "我六月十日去看牙医。"
+        },
+        {
+          "en": "We have a meeting at two.",
+          "cn": "我们两点开会。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "My birthday is on July.",
+          "right": "My birthday is in July.",
+          "why": "只说月份用 in，说到几号才用 on。"
+        },
+        {
+          "wrong": "I work on every Monday.",
+          "right": "I work every Monday.",
+          "why": "every 前面不加 on。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dates-birthdays.g1.q1",
+          "stem": "We get up late ___ winter.",
+          "cn": "",
+          "options": [
+            "on",
+            "at",
+            "of",
+            "in"
+          ],
+          "answer": "in",
+          "explain": "季节用 in。"
+        },
+        {
+          "id": "dates-birthdays.g1.q2",
+          "stem": "The concert is ___ the third of August.",
+          "cn": "",
+          "options": [
+            "on",
+            "in",
+            "at",
+            "of"
+          ],
+          "answer": "on",
+          "explain": "有具体的几号，用 on。"
+        },
+        {
+          "id": "dates-birthdays.g1.q3",
+          "stem": "The baby often wakes up ___ night.",
+          "cn": "",
+          "options": [
+            "in",
+            "at",
+            "on",
+            "to"
+          ],
+          "answer": "at",
+          "explain": "“在夜里”固定说 at night。"
+        }
+      ],
+      "related": [
+        "介词",
+        "介词短语"
+      ]
+    },
+    {
+      "id": "dates-birthdays.g2",
+      "title": "几月几号：the second of June",
+      "explain": "英语的“几号”用“第几”来说：1 日 first，2 日 second，3 日 third，后面多数加 -th，如 fourth、tenth。先说日再说月：the second of June。月份第一个字母要大写。",
+      "pattern": "the + 序数词 + of + 月份",
+      "examples": [
+        {
+          "en": "Today is the fifth of October.",
+          "cn": "今天是十月五日。"
+        },
+        {
+          "en": "The shop opens on the first of July.",
+          "cn": "商店七月一日开业。"
+        },
+        {
+          "en": "It is the thirtieth of April.",
+          "cn": "今天是四月三十日。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It is the three of May.",
+          "right": "It is the third of May.",
+          "why": "几号用序数词 third，不用 three。"
+        },
+        {
+          "wrong": "My birthday is on second june.",
+          "right": "My birthday is on the second of June.",
+          "why": "读和说时加 the 和 of，月份要大写。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dates-birthdays.g2.q1",
+          "stem": "Today is the ___ of March.",
+          "cn": "今天是三月一日。",
+          "options": [
+            "one",
+            "once",
+            "first",
+            "firsts"
+          ],
+          "answer": "first",
+          "explain": "1 日用 first。"
+        },
+        {
+          "id": "dates-birthdays.g2.q2",
+          "stem": "Our wedding is on the twentieth ___ May.",
+          "cn": "",
+          "options": [
+            "in",
+            "at",
+            "on",
+            "of"
+          ],
+          "answer": "of",
+          "explain": "日和月之间用 of。"
+        },
+        {
+          "id": "dates-birthdays.g2.q3",
+          "stem": "It is the ___ of September.",
+          "cn": "今天是九月十二日。",
+          "options": [
+            "twelfth",
+            "twelve",
+            "twelves",
+            "twenty"
+          ],
+          "answer": "twelfth",
+          "explain": "12 日是 twelfth，注意 ve 变 f。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "dates-birthdays.g3",
+      "title": "When is ...?：什么时候",
+      "explain": "问生日、节日、活动在哪天，用 When is 加名词：When is your birthday? 回答可以说月份，也可以说具体日期：It is in May. 或 It is on the first of May. 问今天几号用 What date，问星期几用 What day。",
+      "pattern": "When is + 名词 ?；What date / day is it today ?",
+      "examples": [
+        {
+          "en": "When is your English exam?",
+          "cn": "你的英语考试是哪天？"
+        },
+        {
+          "en": "When is your sister's wedding?",
+          "cn": "你姐姐的婚礼是哪天？"
+        },
+        {
+          "en": "What day is the concert?",
+          "cn": "音乐会是星期几？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "When your birthday is?",
+          "right": "When is your birthday?",
+          "why": "提问时 is 放在 your birthday 前面。"
+        },
+        {
+          "wrong": "What day is it? It is the sixth of May.",
+          "right": "What date is it? It is the sixth of May.",
+          "why": "问几号用 date，day 问的是星期几。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dates-birthdays.g3.q1",
+          "stem": "___ is Grandma's birthday? It is in June.",
+          "cn": "",
+          "options": [
+            "Who",
+            "When",
+            "What",
+            "How"
+          ],
+          "answer": "When",
+          "explain": "回答是时间，用 When。"
+        },
+        {
+          "id": "dates-birthdays.g3.q2",
+          "stem": "What ___ is it today? It is the ninth of July.",
+          "cn": "",
+          "options": [
+            "day",
+            "time",
+            "date",
+            "month"
+          ],
+          "answer": "date",
+          "explain": "回答是几月几号，用 date。"
+        },
+        {
+          "id": "dates-birthdays.g3.q3",
+          "stem": "When ___ the holidays start?",
+          "cn": "",
+          "options": [
+            "is",
+            "are",
+            "does",
+            "do"
+          ],
+          "answer": "do",
+          "explain": "start 是普通动词，the holidays 是复数，用 do。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    }
+  ]
+}

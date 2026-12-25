@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "polite-requests.st1",
+  "unit": "polite-requests",
+  "title": "Ten Small Things",
+  "titleCn": "十样小东西",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "teacher",
+      "name": "Mr Hill"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ivy is new in the class. On Monday, she asks everyone for something.",
+      "cn": "艾薇是班上的新同学。星期一，她向每个人借一样东西。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Ben, could you lend me your ruler?",
+      "cn": "本，能把你的尺子借我吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "Of course. Here you are.",
+      "cn": "当然。给你。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Can I use this old paper, Mr Hill?",
+      "cn": "希尔老师，我可以用这些旧纸吗？"
+    },
+    {
+      "speaker": "teacher",
+      "en": "No problem. What is it for?",
+      "cn": "没问题。用来做什么呢？"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Sorry, I can't tell you.",
+      "cn": "对不起，我不能告诉您。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She takes a pencil, scissors, tape and more. Now she has ten things.",
+      "cn": "她借走了铅笔、剪刀、胶带等等。现在她有十样东西了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Wednesday, Ben is angry. He can't do his maths homework.",
+      "cn": "星期三，本生气了。他没法做数学作业。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Where is my ruler, Ivy? Please bring it back!",
+      "cn": "艾薇，我的尺子呢？请还给我！"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Could you wait a moment? And could you turn off the lights?",
+      "cn": "你能等一下吗？还有，能把灯关掉吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The room is dark. Ivy opens a big box.",
+      "cn": "教室里黑了下来。艾薇打开一个大箱子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A beautiful paper lantern is in the box. It has ten names on it.",
+      "cn": "箱子里是一盏漂亮的纸灯，上面有十个名字。"
+    },
+    {
+      "speaker": "ben",
+      "en": "My name is on it! And is that my ruler in the middle?",
+      "cn": "上面有我的名字！中间那个是我的尺子吗？"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Yes. It holds the light. Can I be your friend now?",
+      "cn": "对，它撑着灯。现在我可以做你的朋友了吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "polite-requests.st1.c1",
+      "afterLine": 2,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "could",
+        "lend",
+        "you",
+        "Ben,",
+        "ruler?",
+        "your",
+        "me"
+      ],
+      "answers": [
+        "Ben, could you lend me your ruler?"
+      ],
+      "hideLine": 2,
+      "explain": "lend 后面先说人 me，再说物 your ruler。"
+    },
+    {
+      "id": "polite-requests.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "老师问纸用来做什么，艾薇怎么回答？",
+      "options": [
+        "She doesn't understand.",
+        "It's for her homework.",
+        "She can't tell him."
+      ],
+      "answer": "She can't tell him.",
+      "explain": "她说 Sorry, I can't tell you。"
+    },
+    {
+      "id": "polite-requests.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "本为什么生气？",
+      "options": [
+        "He needs his ruler for homework.",
+        "He can't find his box.",
+        "He doesn't like Ivy's name."
+      ],
+      "answer": "He needs his ruler for homework.",
+      "explain": "尺子不在，他没法做数学作业。"
+    },
+    {
+      "id": "polite-requests.st1.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你能帮帮我吗？还有，能把门关上吗？",
+        "你能等一下吗？还有，能把灯关掉吗？",
+        "你能等一下吗？还有，能把窗打开吗？"
+      ],
+      "answer": "你能等一下吗？还有，能把灯关掉吗？",
+      "hideLine": 10,
+      "explain": "wait a moment 是“等一下”，turn off the lights 是“关灯”。"
+    },
+    {
+      "id": "polite-requests.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "本的尺子在哪里？",
+      "options": [
+        "In the lantern",
+        "In Ivy's bag",
+        "On the teacher's desk"
+      ],
+      "answer": "In the lantern",
+      "explain": "尺子在纸灯中间，撑着灯。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "lantern",
+      "cn": "灯笼；提灯"
+    },
+    {
+      "word": "lend",
+      "cn": "借给"
+    },
+    {
+      "word": "ruler",
+      "cn": "尺子"
+    },
+    {
+      "word": "turn off",
+      "cn": "关掉"
+    },
+    {
+      "word": "middle",
+      "cn": "中间"
+    }
+  ]
+}

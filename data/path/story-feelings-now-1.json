@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "id": "feelings-now.st1",
+  "unit": "feelings-now",
+  "title": "Is Toby Sad?",
+  "titleCn": "托比难过吗？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ellie",
+      "name": "Ellie"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "toby",
+      "name": "Toby"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Little Toby is on the sofa. He is very quiet.",
+      "cn": "小托比坐在沙发上，一声不吭。"
+    },
+    {
+      "speaker": "ellie",
+      "en": "Mum, Toby is sad. He is really upset!",
+      "cn": "妈妈，托比很难过。他心情真的很糟！"
+    },
+    {
+      "speaker": "mum",
+      "en": "Oh, Toby! Are you angry with Ellie?",
+      "cn": "哎呀，托比！你在生埃莉的气吗？"
+    },
+    {
+      "speaker": "toby",
+      "en": "No, I'm not angry.",
+      "cn": "没有，我没生气。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Are you nervous about school?",
+      "cn": "你是因为上学紧张吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Toby is not nervous. Now the family is worried.",
+      "cn": "托比不紧张。这下全家人都担心起来。"
+    },
+    {
+      "speaker": "ellie",
+      "en": "Are you bored? My new game is great!",
+      "cn": "你无聊吗？我的新游戏可好玩了！"
+    },
+    {
+      "speaker": "toby",
+      "en": "No, thank you. I'm not bored.",
+      "cn": "不用了，谢谢。我不无聊。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Is he ill? Oh, I'm so worried!",
+      "cn": "他是不是病了？唉，我好担心！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dinner is ready now. It is a big, hot pizza.",
+      "cn": "晚饭好了，是一张热腾腾的大披萨。"
+    },
+    {
+      "speaker": "toby",
+      "en": "Pizza! I'm so hungry!",
+      "cn": "披萨！我好饿！"
+    },
+    {
+      "speaker": "dad",
+      "en": "Hungry? So you are not sad?",
+      "cn": "饿？所以你不是难过？"
+    },
+    {
+      "speaker": "toby",
+      "en": "No, Dad. I'm hungry, and I'm really sleepy, too.",
+      "cn": "不是呀，爸爸。我饿了，而且也真的很困。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One minute later, Toby is asleep in the pizza.",
+      "cn": "一分钟后，托比趴在披萨上睡着了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "feelings-now.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "没有，我没生气。",
+        "没有，我不害怕。",
+        "对，我很生气。"
+      ],
+      "answer": "没有，我没生气。",
+      "hideLine": 4,
+      "explain": "not angry 是“没生气”。"
+    },
+    {
+      "id": "feelings-now.st1.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "nervous",
+        "Are",
+        "school?",
+        "you",
+        "about"
+      ],
+      "answers": [
+        "Are you nervous about school?"
+      ],
+      "hideLine": 5,
+      "explain": "疑问句把 are 放到 you 前面，about 后面接担心的事。"
+    },
+    {
+      "id": "feelings-now.st1.c3",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "现在谁在担心？",
+      "options": [
+        "The family",
+        "Only Toby",
+        "The teacher"
+      ],
+      "answer": "The family",
+      "explain": "第 6 行说 the family is worried。"
+    },
+    {
+      "id": "feelings-now.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "托比到底怎么了？",
+      "options": [
+        "He is angry.",
+        "He is hungry.",
+        "He is bored."
+      ],
+      "answer": "He is hungry.",
+      "explain": "他看到披萨，说 I'm so hungry。"
+    },
+    {
+      "id": "feelings-now.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "最后托比在哪里睡着了？",
+      "options": [
+        "On the sofa",
+        "At school",
+        "In the pizza"
+      ],
+      "answer": "In the pizza",
+      "explain": "最后一行说 asleep in the pizza。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sofa",
+      "cn": "沙发"
+    },
+    {
+      "word": "ill",
+      "cn": "生病的"
+    },
+    {
+      "word": "dinner",
+      "cn": "晚饭"
+    },
+    {
+      "word": "minute",
+      "cn": "分钟"
+    },
+    {
+      "word": "asleep",
+      "cn": "睡着的"
+    }
+  ]
+}

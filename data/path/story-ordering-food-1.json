@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "id": "ordering-food.st1",
+  "unit": "ordering-food",
+  "title": "The Red House",
+  "titleCn": "红房子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "waiter",
+      "name": "Waiter"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Hugo is in a new city. He is very hungry.",
+      "cn": "雨果在一座陌生的城市里，他饿极了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He finds a restaurant, but the menu isn't in English.",
+      "cn": "他找到一家餐馆，可菜单不是英文的。"
+    },
+    {
+      "speaker": "waiter",
+      "en": "Good evening, sir. What would you like?",
+      "cn": "晚上好，先生。您想要点什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hugo doesn't know the words. He points at the big red words.",
+      "cn": "雨果看不懂。他指了指又大又红的那几个字。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "I'd like this, please.",
+      "cn": "我要这个，谢谢。"
+    },
+    {
+      "speaker": "waiter",
+      "en": "This? Are you sure?",
+      "cn": "这个？您确定吗？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Yes. And a glass of water, please.",
+      "cn": "确定。请再来一杯水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The waiter comes back. A little red house is on the plate!",
+      "cn": "服务员回来了。盘子上是一座红色的小房子！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "What is this? Is it a cake?",
+      "cn": "这是什么？是蛋糕吗？"
+    },
+    {
+      "speaker": "waiter",
+      "en": "No, sir. \"The Red House\" is our name. This is a toy.",
+      "cn": "不是，先生。“红房子”是我们的店名，这是个玩具。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone in the restaurant laughs, and Hugo laughs too.",
+      "cn": "餐馆里的人都笑了，雨果也笑了。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "OK. I'd like the toy and a big bowl of soup!",
+      "cn": "好吧。玩具我要了，再来一大碗汤！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now the little house is on his desk at home. It is his favourite thing.",
+      "cn": "现在，小房子放在他家里的书桌上。这是他最喜欢的东西。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ordering-food.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "雨果遇到了什么麻烦？",
+      "options": [
+        "He has got no money.",
+        "The restaurant is closed.",
+        "The menu is not in English."
+      ],
+      "answer": "The menu is not in English.",
+      "explain": "第 2 行说菜单不是英文的。"
+    },
+    {
+      "id": "ordering-food.st1.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我要这个，谢谢。",
+        "我不要这个，谢谢。",
+        "我要两个，谢谢。"
+      ],
+      "answer": "我要这个，谢谢。",
+      "hideLine": 5,
+      "explain": "I'd like this 是“我想要这个”。"
+    },
+    {
+      "id": "ordering-food.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "服务员端来了什么？",
+      "options": [
+        "A bowl of soup",
+        "A little red house",
+        "A chocolate cake"
+      ],
+      "answer": "A little red house",
+      "explain": "盘子上是一座红色的小房子。"
+    },
+    {
+      "id": "ordering-food.st1.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "雨果指的那几个字其实是什么？",
+      "options": [
+        "The name of the restaurant",
+        "The name of a cake",
+        "The name of the waiter"
+      ],
+      "answer": "The name of the restaurant",
+      "explain": "服务员说 \"The Red House\" is our name，是店名。"
+    },
+    {
+      "id": "ordering-food.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "最后雨果点了什么？",
+      "options": [
+        "Just the toy",
+        "The toy and some soup",
+        "A cake and some water"
+      ],
+      "answer": "The toy and some soup",
+      "explain": "他说 I'd like the toy and a big bowl of soup。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "restaurant",
+      "cn": "餐馆"
+    },
+    {
+      "word": "point",
+      "cn": "指"
+    },
+    {
+      "word": "toy",
+      "cn": "玩具"
+    },
+    {
+      "word": "laugh",
+      "cn": "笑"
+    }
+  ]
+}

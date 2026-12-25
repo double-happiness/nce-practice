@@ -1,0 +1,1899 @@
+{
+  "format": 1,
+  "id": "is-it-open",
+  "title": "开门了吗",
+  "cefr": "A1",
+  "grammar": [
+    "it 指代前面说过的东西或地方，如 The gym is new. It's nice.",
+    "the + 名词表示双方都知道的那一个，如 the library。",
+    "问用 Is it open?，回答用 Yes, it is. / No, it isn't."
+  ],
+  "words": [
+    {
+      "word": "café",
+      "pos": "n.",
+      "cn": "咖啡馆",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "library",
+      "pos": "n.",
+      "cn": "图书馆",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "gym",
+      "pos": "n.",
+      "cn": "健身房",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bakery",
+      "pos": "n.",
+      "cn": "面包店",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "zoo",
+      "pos": "n.",
+      "cn": "动物园",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "nice",
+      "pos": "adj.",
+      "cn": "不错的；好的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bookshop",
+      "pos": "n.",
+      "cn": "书店",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "cafeteria",
+      "pos": "n.",
+      "cn": "食堂；自助餐厅",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "closed",
+      "pos": "adj.",
+      "cn": "关门的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "full",
+      "pos": "adj.",
+      "cn": "满的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "hot",
+      "pos": "adj.",
+      "cn": "热的；烫的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "cold",
+      "pos": "adj.",
+      "cn": "冷的；凉的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "cool",
+      "pos": "adj.",
+      "cn": "凉快的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "perfect",
+      "pos": "adj.",
+      "cn": "完美的；正合适的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "ideal",
+      "pos": "adj.",
+      "cn": "理想的",
+      "level": 4,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Is it open?",
+      "cn": "开门了吗？",
+      "level": 3
+    },
+    {
+      "en": "It's closed today.",
+      "cn": "今天关门。",
+      "level": 2
+    },
+    {
+      "en": "The café is full.",
+      "cn": "咖啡馆满座了。",
+      "level": 2
+    },
+    {
+      "en": "It's not far.",
+      "cn": "不远。",
+      "level": 3
+    },
+    {
+      "en": "It's very clean.",
+      "cn": "很干净。",
+      "level": 1
+    },
+    {
+      "en": "Is the gym near here?",
+      "cn": "健身房在这附近吗？",
+      "level": 3
+    },
+    {
+      "en": "the new bakery",
+      "cn": "那家新面包店",
+      "level": 1
+    },
+    {
+      "en": "a nice place",
+      "cn": "一个好地方",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "is-it-open.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The café is open.",
+      "cn": "咖啡馆开着门。",
+      "altEn": [
+        "The café's open.",
+        "The coffee shop is open."
+      ],
+      "avoid": [],
+      "target": [
+        "café"
+      ],
+      "reviewWords": [
+        "café"
+      ],
+      "tiles": [
+        "the",
+        "café",
+        "is",
+        "open"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "The café is ___.",
+        "answer": "open",
+        "distractors": [
+          "gym",
+          "name",
+          "student"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Where is the library?",
+      "cn": "图书馆在哪里？",
+      "altEn": [
+        "Where's the library?"
+      ],
+      "avoid": [],
+      "target": [
+        "library"
+      ],
+      "reviewWords": [
+        "library"
+      ],
+      "tiles": [
+        "where",
+        "is",
+        "the",
+        "library"
+      ],
+      "extraTiles": [
+        "are",
+        "who"
+      ],
+      "cloze": {
+        "stem": "Where is the ___?",
+        "answer": "library",
+        "distractors": [
+          "late",
+          "open",
+          "noisy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The gym is new.",
+      "cn": "健身房是新的。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "gym"
+      ],
+      "reviewWords": [
+        "gym"
+      ],
+      "tiles": [
+        "the",
+        "gym",
+        "is",
+        "new"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "___ gym is new.",
+        "answer": "The",
+        "distractors": [
+          "They",
+          "He",
+          "Where"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The bakery is here.",
+      "cn": "面包店在这里。",
+      "altEn": [
+        "Here is the bakery.",
+        "The bakery is right here.",
+        "Here's the bakery."
+      ],
+      "avoid": [],
+      "target": [
+        "bakery"
+      ],
+      "reviewWords": [
+        "bakery"
+      ],
+      "tiles": [
+        "the",
+        "bakery",
+        "is",
+        "here"
+      ],
+      "extraTiles": [
+        "are",
+        "who"
+      ],
+      "cloze": {
+        "stem": "The bakery is ___.",
+        "answer": "here",
+        "distractors": [
+          "who",
+          "from",
+          "name"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is the zoo far?",
+      "cn": "动物园远吗？",
+      "altEn": [
+        "Is the zoo far away?",
+        "Is the zoo far from here?"
+      ],
+      "avoid": [],
+      "target": [
+        "zoo"
+      ],
+      "reviewWords": [
+        "zoo"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "zoo",
+        "far"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "Is the ___ far?",
+        "answer": "zoo",
+        "distractors": [
+          "late",
+          "cold",
+          "closed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "It's a nice bookshop.",
+      "cn": "这是一家不错的书店。",
+      "altEn": [
+        "This is a nice bookshop.",
+        "It's a good bookshop.",
+        "It's a nice bookstore.",
+        "It is a nice bookshop.",
+        "It is a good bookshop.",
+        "It is a nice bookstore."
+      ],
+      "avoid": [],
+      "target": [
+        "bookshop",
+        "nice"
+      ],
+      "reviewWords": [
+        "bookshop",
+        "nice"
+      ],
+      "tiles": [
+        "it's",
+        "a",
+        "nice",
+        "bookshop"
+      ],
+      "extraTiles": [
+        "are",
+        "they"
+      ],
+      "cloze": {
+        "stem": "___ a nice bookshop.",
+        "answer": "It's",
+        "distractors": [
+          "I'm",
+          "They're",
+          "You're"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Ken is at the gym.",
+      "cn": "肯在健身房。",
+      "altEn": [
+        "Ken is in the gym."
+      ],
+      "avoid": [],
+      "target": [
+        "gym"
+      ],
+      "reviewWords": [
+        "gym"
+      ],
+      "tiles": [
+        "Ken",
+        "is",
+        "at",
+        "the",
+        "gym"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "Ken is ___ the gym.",
+        "answer": "at",
+        "distractors": [
+          "from",
+          "is",
+          "and"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The cafeteria is busy today.",
+      "cn": "食堂今天人很多。",
+      "altEn": [
+        "The canteen is busy today.",
+        "Today the cafeteria is busy.",
+        "Today the canteen is busy."
+      ],
+      "avoid": [],
+      "target": [
+        "cafeteria"
+      ],
+      "reviewWords": [
+        "cafeteria"
+      ],
+      "tiles": [
+        "the",
+        "cafeteria",
+        "is",
+        "busy",
+        "today"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "The ___ is busy today.",
+        "answer": "cafeteria",
+        "distractors": [
+          "late",
+          "noisy",
+          "here"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is Mia at the bookshop?",
+      "cn": "米娅在书店吗？",
+      "altEn": [
+        "Is Mia in the bookshop?",
+        "Is Mia at the bookstore?"
+      ],
+      "avoid": [],
+      "target": [
+        "bookshop"
+      ],
+      "reviewWords": [
+        "bookshop"
+      ],
+      "tiles": [
+        "is",
+        "Mia",
+        "at",
+        "the",
+        "bookshop"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "Is Mia at the ___?",
+        "answer": "bookshop",
+        "distractors": [
+          "zoo",
+          "gym",
+          "library"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "We're at the new bakery.",
+      "cn": "我们在新开的面包店。",
+      "altEn": [
+        "We're in the new bakery.",
+        "We are at the new bakery.",
+        "We are in the new bakery."
+      ],
+      "avoid": [],
+      "target": [
+        "the new bakery",
+        "bakery"
+      ],
+      "reviewWords": [
+        "bakery"
+      ],
+      "tiles": [
+        "we're",
+        "at",
+        "the",
+        "new",
+        "bakery"
+      ],
+      "extraTiles": [
+        "is",
+        "from"
+      ],
+      "cloze": {
+        "stem": "___ at the new bakery.",
+        "answer": "We're",
+        "distractors": [
+          "I'm",
+          "He's",
+          "They're"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The zoo is closed today.",
+      "cn": "动物园今天关门。",
+      "altEn": [
+        "The zoo is shut today.",
+        "The zoo isn't open today.",
+        "The zoo is not open today.",
+        "Today the zoo is closed.",
+        "Today the zoo is shut.",
+        "Today the zoo isn't open.",
+        "Today the zoo is not open."
+      ],
+      "avoid": [],
+      "target": [
+        "closed",
+        "It's closed today."
+      ],
+      "reviewWords": [
+        "closed"
+      ],
+      "tiles": [
+        "the",
+        "zoo",
+        "is",
+        "closed",
+        "today"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "The zoo is ___ today.",
+        "answer": "closed",
+        "distractors": [
+          "open",
+          "full",
+          "hot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The café is full now.",
+      "cn": "咖啡馆现在满座了。",
+      "altEn": [
+        "The coffee shop is full now.",
+        "Now the café is full.",
+        "Now the coffee shop is full."
+      ],
+      "avoid": [],
+      "target": [
+        "full",
+        "The café is full."
+      ],
+      "reviewWords": [
+        "full"
+      ],
+      "tiles": [
+        "the",
+        "café",
+        "is",
+        "full",
+        "now"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "The café is ___ now.",
+        "answer": "full",
+        "distractors": [
+          "closed",
+          "cold",
+          "quiet"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "The coffee is very hot.",
+      "cn": "咖啡很烫。",
+      "altEn": [
+        "The coffee is really hot.",
+        "The coffee is so hot."
+      ],
+      "avoid": [],
+      "target": [
+        "hot"
+      ],
+      "reviewWords": [
+        "hot"
+      ],
+      "tiles": [
+        "the",
+        "coffee",
+        "is",
+        "very",
+        "hot"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "The coffee is very ___.",
+        "answer": "hot",
+        "distractors": [
+          "cold",
+          "full",
+          "late"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "The gym is cold in the morning.",
+      "cn": "健身房早上很冷。",
+      "altEn": [
+        "In the morning, the gym is cold.",
+        "The gym is cold in the mornings."
+      ],
+      "avoid": [],
+      "target": [
+        "cold"
+      ],
+      "reviewWords": [
+        "cold"
+      ],
+      "tiles": [
+        "the",
+        "gym",
+        "is",
+        "cold",
+        "in",
+        "the",
+        "morning"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "The gym is ___ in the morning.",
+        "answer": "cold",
+        "distractors": [
+          "hot",
+          "full",
+          "closed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "The library is quiet and cool.",
+      "cn": "图书馆又安静又凉快。",
+      "altEn": [
+        "The library is cool and quiet."
+      ],
+      "avoid": [],
+      "target": [
+        "cool"
+      ],
+      "reviewWords": [
+        "cool"
+      ],
+      "tiles": [
+        "the",
+        "library",
+        "is",
+        "quiet",
+        "and",
+        "cool"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "The library is quiet and ___.",
+        "answer": "cool",
+        "distractors": [
+          "hot",
+          "noisy",
+          "late"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is the bakery closed?",
+      "cn": "面包店关门了吗？",
+      "altEn": [
+        "Is the bakery shut?"
+      ],
+      "avoid": [],
+      "target": [
+        "closed"
+      ],
+      "reviewWords": [
+        "closed"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "bakery",
+        "closed"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "Is the bakery ___?",
+        "answer": "closed",
+        "distractors": [
+          "open",
+          "hot",
+          "full"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The soup isn't hot.",
+      "cn": "汤不热。",
+      "altEn": [
+        "The soup is not hot.",
+        "The soup isn't very hot.",
+        "The soup is not very hot."
+      ],
+      "avoid": [],
+      "target": [
+        "hot"
+      ],
+      "reviewWords": [
+        "hot"
+      ],
+      "tiles": [
+        "the",
+        "soup",
+        "isn't",
+        "hot"
+      ],
+      "extraTiles": [
+        "aren't",
+        "no"
+      ],
+      "cloze": {
+        "stem": "The ___ isn't hot.",
+        "answer": "soup",
+        "distractors": [
+          "cold",
+          "late",
+          "closed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The old bookshop isn't open.",
+      "cn": "那家老书店没开门。",
+      "altEn": [
+        "The old bookshop is closed.",
+        "The old bookstore isn't open.",
+        "The old bookshop is not open.",
+        "The old bookstore is not open."
+      ],
+      "avoid": [],
+      "target": [
+        "bookshop"
+      ],
+      "reviewWords": [
+        "bookshop"
+      ],
+      "tiles": [
+        "the",
+        "old",
+        "bookshop",
+        "isn't",
+        "open"
+      ],
+      "extraTiles": [
+        "aren't",
+        "no"
+      ],
+      "cloze": {
+        "stem": "The old bookshop isn't ___.",
+        "answer": "open",
+        "distractors": [
+          "closed",
+          "cold",
+          "hot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "The cafeteria is clean, but it's full.",
+      "cn": "食堂很干净，但坐满了。",
+      "altEn": [
+        "The cafeteria is clean but full.",
+        "The canteen is clean, but it's full.",
+        "The cafeteria is clean, but it is full.",
+        "The canteen is clean, but it is full."
+      ],
+      "avoid": [],
+      "target": [
+        "full",
+        "cafeteria"
+      ],
+      "reviewWords": [
+        "full",
+        "cafeteria"
+      ],
+      "tiles": [
+        "the",
+        "cafeteria",
+        "is",
+        "clean",
+        "but",
+        "it's",
+        "full"
+      ],
+      "extraTiles": [
+        "are",
+        "they're"
+      ],
+      "cloze": {
+        "stem": "The cafeteria is clean, ___ it's full.",
+        "answer": "but",
+        "distractors": [
+          "from",
+          "at",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "Is the café hot in the afternoon?",
+      "cn": "咖啡馆下午热吗？",
+      "altEn": [
+        "Is the café hot in the afternoons?"
+      ],
+      "avoid": [],
+      "target": [
+        "hot"
+      ],
+      "reviewWords": [
+        "hot"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "café",
+        "hot",
+        "in",
+        "the",
+        "afternoon"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Is the café hot ___ the afternoon?",
+        "answer": "in",
+        "distractors": [
+          "is",
+          "from",
+          "and"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Yes, it's open now.",
+      "cn": "对，现在开着。",
+      "altEn": [
+        "Yes, it is open now."
+      ],
+      "avoid": [],
+      "target": [
+        "Is it open?"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "yes",
+        "it's",
+        "open",
+        "now"
+      ],
+      "extraTiles": [
+        "they're",
+        "no"
+      ],
+      "cloze": {
+        "stem": "Yes, ___ open now.",
+        "answer": "it's",
+        "distractors": [
+          "I'm",
+          "they're",
+          "you're"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "It's not far from here.",
+      "cn": "离这里不远。",
+      "altEn": [
+        "It isn't far from here.",
+        "It is not far from here."
+      ],
+      "avoid": [],
+      "target": [
+        "It's not far."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it's",
+        "not",
+        "far",
+        "from",
+        "here"
+      ],
+      "extraTiles": [
+        "no",
+        "are"
+      ],
+      "cloze": {
+        "stem": "It's not far ___ here.",
+        "answer": "from",
+        "distractors": [
+          "is",
+          "and",
+          "who"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Is it full?",
+      "cn": "里面坐满了吗？",
+      "altEn": [
+        "Is it full up?"
+      ],
+      "avoid": [],
+      "target": [
+        "full"
+      ],
+      "reviewWords": [
+        "full"
+      ],
+      "tiles": [
+        "is",
+        "it",
+        "full"
+      ],
+      "extraTiles": [
+        "are",
+        "they"
+      ],
+      "cloze": {
+        "stem": "Is ___ full?",
+        "answer": "it",
+        "distractors": [
+          "they",
+          "you",
+          "we"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "It's cool in the library.",
+      "cn": "图书馆里很凉快。",
+      "altEn": [
+        "The library is cool.",
+        "In the library, it's cool.",
+        "It is cool in the library.",
+        "In the library, it is cool."
+      ],
+      "avoid": [],
+      "target": [
+        "cool",
+        "library"
+      ],
+      "reviewWords": [
+        "cool",
+        "library"
+      ],
+      "tiles": [
+        "it's",
+        "cool",
+        "in",
+        "the",
+        "library"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "It's ___ in the library.",
+        "answer": "cool",
+        "distractors": [
+          "hot",
+          "noisy",
+          "late"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "No, it isn't near the gym.",
+      "cn": "不，它不在健身房附近。",
+      "altEn": [
+        "No, it's not near the gym.",
+        "No, it is not near the gym."
+      ],
+      "avoid": [],
+      "target": [
+        "gym"
+      ],
+      "reviewWords": [
+        "gym"
+      ],
+      "tiles": [
+        "no",
+        "it",
+        "isn't",
+        "near",
+        "the",
+        "gym"
+      ],
+      "extraTiles": [
+        "aren't",
+        "far"
+      ],
+      "cloze": {
+        "stem": "No, it ___ near the gym.",
+        "answer": "isn't",
+        "distractors": [
+          "aren't",
+          "am",
+          "no"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Where is it? Is it near here?",
+      "cn": "它在哪儿？在这附近吗？",
+      "altEn": [
+        "Where is it? Is it nearby?"
+      ],
+      "avoid": [],
+      "target": [
+        "Is the gym near here?"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "where",
+        "is",
+        "it",
+        "is",
+        "it",
+        "near",
+        "here"
+      ],
+      "extraTiles": [
+        "are",
+        "who"
+      ],
+      "cloze": {
+        "stem": "___ is it? Is it near here?",
+        "answer": "Where",
+        "distractors": [
+          "They",
+          "You",
+          "Not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "The gym is small, but it's perfect.",
+      "cn": "健身房很小，但正合适。",
+      "altEn": [
+        "The gym is small but perfect.",
+        "The gym is small, but it is perfect."
+      ],
+      "avoid": [],
+      "target": [
+        "perfect"
+      ],
+      "reviewWords": [
+        "perfect"
+      ],
+      "tiles": [
+        "the",
+        "gym",
+        "is",
+        "small",
+        "but",
+        "it's",
+        "perfect"
+      ],
+      "extraTiles": [
+        "are",
+        "they're"
+      ],
+      "cloze": {
+        "stem": "The gym is small, but it's ___.",
+        "answer": "perfect",
+        "distractors": [
+          "full",
+          "closed",
+          "cold"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "It's perfect for a cold day.",
+      "cn": "天冷的时候来这里再合适不过了。",
+      "altEn": [
+        "It's ideal for a cold day.",
+        "It's just right for a cold day.",
+        "It is perfect for a cold day.",
+        "It is ideal for a cold day.",
+        "It is just right for a cold day."
+      ],
+      "avoid": [],
+      "target": [
+        "perfect",
+        "cold"
+      ],
+      "reviewWords": [
+        "perfect",
+        "cold"
+      ],
+      "tiles": [
+        "it's",
+        "perfect",
+        "for",
+        "a",
+        "cold",
+        "day"
+      ],
+      "extraTiles": [
+        "from",
+        "are"
+      ],
+      "cloze": {
+        "stem": "It's perfect ___ a cold day.",
+        "answer": "for",
+        "distractors": [
+          "from",
+          "is",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Is it always so hot here?",
+      "cn": "这里总是这么热吗？",
+      "altEn": [
+        "Is it always this hot here?",
+        "Is it always so hot in here?"
+      ],
+      "avoid": [],
+      "target": [
+        "hot"
+      ],
+      "reviewWords": [
+        "hot"
+      ],
+      "tiles": [
+        "is",
+        "it",
+        "always",
+        "so",
+        "hot",
+        "here"
+      ],
+      "extraTiles": [
+        "are",
+        "cold"
+      ],
+      "cloze": {
+        "stem": "Is it ___ so hot here?",
+        "answer": "always",
+        "distractors": [
+          "from",
+          "very",
+          "no"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "It's Monday, and the zoo is closed.",
+      "cn": "今天是星期一，动物园关门。",
+      "altEn": [
+        "It's Monday, and the zoo isn't open.",
+        "Today is Monday, and the zoo is closed.",
+        "It is Monday, and the zoo is closed.",
+        "It's Monday, and the zoo is not open.",
+        "It is Monday, and the zoo is not open."
+      ],
+      "avoid": [],
+      "target": [
+        "closed",
+        "zoo"
+      ],
+      "reviewWords": [
+        "closed",
+        "zoo"
+      ],
+      "tiles": [
+        "it's",
+        "Monday",
+        "and",
+        "the",
+        "zoo",
+        "is",
+        "closed"
+      ],
+      "extraTiles": [
+        "are",
+        "they're"
+      ],
+      "cloze": {
+        "stem": "It's Monday, and the ___ is closed.",
+        "answer": "zoo",
+        "distractors": [
+          "late",
+          "hot",
+          "cool"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Is the library open on Sunday?",
+      "cn": "图书馆星期天开门吗？",
+      "altEn": [
+        "Is the library open on Sundays?"
+      ],
+      "avoid": [],
+      "target": [
+        "library"
+      ],
+      "reviewWords": [
+        "library"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "library",
+        "open",
+        "on",
+        "Sunday"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Is the library open ___ Sunday?",
+        "answer": "on",
+        "distractors": [
+          "from",
+          "is",
+          "and"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Sorry, we're closed now.",
+      "cn": "抱歉，我们现在打烊了。",
+      "altEn": [
+        "Sorry, we're shut now.",
+        "Sorry, we are closed now.",
+        "Sorry, we are shut now."
+      ],
+      "avoid": [],
+      "target": [
+        "closed"
+      ],
+      "reviewWords": [
+        "closed"
+      ],
+      "tiles": [
+        "sorry",
+        "we're",
+        "closed",
+        "now"
+      ],
+      "extraTiles": [
+        "is",
+        "I'm"
+      ],
+      "cloze": {
+        "stem": "Sorry, we're ___ now.",
+        "answer": "closed",
+        "distractors": [
+          "library",
+          "name",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "The café is ideal for work.",
+      "cn": "这家咖啡馆很适合工作。",
+      "altEn": [
+        "The café is perfect for work.",
+        "The café is an ideal place for work."
+      ],
+      "avoid": [],
+      "target": [
+        "ideal"
+      ],
+      "reviewWords": [
+        "ideal"
+      ],
+      "tiles": [
+        "the",
+        "café",
+        "is",
+        "ideal",
+        "for",
+        "work"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "The café is ___ for work.",
+        "answer": "ideal",
+        "distractors": [
+          "closed",
+          "late",
+          "full"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Excuse me, is the gym near here?",
+      "cn": "请问，健身房在这附近吗？",
+      "altEn": [
+        "Excuse me, is the gym nearby?"
+      ],
+      "avoid": [],
+      "target": [
+        "Is the gym near here?",
+        "gym"
+      ],
+      "reviewWords": [
+        "gym"
+      ],
+      "tiles": [
+        "excuse",
+        "me",
+        "is",
+        "the",
+        "gym",
+        "near",
+        "here"
+      ],
+      "extraTiles": [
+        "are",
+        "I"
+      ],
+      "cloze": {
+        "stem": "Excuse me, is the gym ___ here?",
+        "answer": "near",
+        "distractors": [
+          "from",
+          "and",
+          "who"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Is it open at night?",
+      "cn": "那里晚上开门吗？",
+      "altEn": [
+        "Is it open in the evening?"
+      ],
+      "avoid": [],
+      "target": [
+        "Is it open?"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "is",
+        "it",
+        "open",
+        "at",
+        "night"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "Is it open ___ night?",
+        "answer": "at",
+        "distractors": [
+          "from",
+          "is",
+          "and"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The bakery is full, but the café isn't.",
+      "cn": "面包店人满了，但咖啡馆没有。",
+      "altEn": [
+        "The bakery is full, but the coffee shop isn't.",
+        "The bakery is full, but the café is not.",
+        "The bakery is full, but the coffee shop is not."
+      ],
+      "avoid": [],
+      "target": [
+        "bakery",
+        "café",
+        "full"
+      ],
+      "reviewWords": [
+        "bakery",
+        "café",
+        "full"
+      ],
+      "tiles": [
+        "the",
+        "bakery",
+        "is",
+        "full",
+        "but",
+        "the",
+        "café",
+        "isn't"
+      ],
+      "extraTiles": [
+        "aren't",
+        "no"
+      ],
+      "cloze": {
+        "stem": "The bakery is ___, but the café isn't.",
+        "answer": "full",
+        "distractors": [
+          "name",
+          "student",
+          "gym"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "It's late. Is the bookshop still open?",
+      "cn": "很晚了，书店还开着吗？",
+      "altEn": [
+        "It's late. Is the bookstore still open?",
+        "It is late. Is the bookshop still open?",
+        "It is late. Is the bookstore still open?"
+      ],
+      "avoid": [],
+      "target": [
+        "bookshop"
+      ],
+      "reviewWords": [
+        "bookshop"
+      ],
+      "tiles": [
+        "it's",
+        "late",
+        "is",
+        "the",
+        "bookshop",
+        "still",
+        "open"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "It's late. Is the bookshop still ___?",
+        "answer": "open",
+        "distractors": [
+          "hot",
+          "cool",
+          "late"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "It's a nice place, but it isn't open.",
+      "cn": "那是个好地方，但没开门。",
+      "altEn": [
+        "It's a nice place, but it's closed.",
+        "It's a good place, but it isn't open.",
+        "It's a nice place, but it's not open.",
+        "It is a nice place, but it is not open.",
+        "It is a nice place, but it is closed.",
+        "It's a good place, but it's not open.",
+        "It is a good place, but it is not open."
+      ],
+      "avoid": [],
+      "target": [
+        "a nice place",
+        "nice"
+      ],
+      "reviewWords": [
+        "nice"
+      ],
+      "tiles": [
+        "it's",
+        "a",
+        "nice",
+        "place",
+        "but",
+        "it",
+        "isn't",
+        "open"
+      ],
+      "extraTiles": [
+        "are",
+        "they"
+      ],
+      "cloze": {
+        "stem": "It's a nice ___, but it isn't open.",
+        "answer": "place",
+        "distractors": [
+          "full",
+          "late",
+          "open"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Are you at the zoo? Is it cold?",
+      "cn": "你在动物园吗？那儿冷吗？",
+      "altEn": [
+        "Are you at the zoo? Is it cold there?"
+      ],
+      "avoid": [],
+      "target": [
+        "zoo",
+        "cold"
+      ],
+      "reviewWords": [
+        "zoo",
+        "cold"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "at",
+        "the",
+        "zoo",
+        "is",
+        "it",
+        "cold"
+      ],
+      "extraTiles": [
+        "from",
+        "they"
+      ],
+      "cloze": {
+        "stem": "Are you at the zoo? Is it ___?",
+        "answer": "cold",
+        "distractors": [
+          "name",
+          "gym",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "is-it-open.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "The new gym is perfect for you, Leo.",
+      "cn": "利奥，那家新健身房很适合你。",
+      "altEn": [
+        "The new gym is ideal for you, Leo.",
+        "Leo, the new gym is perfect for you.",
+        "Leo, the new gym is ideal for you."
+      ],
+      "avoid": [],
+      "target": [
+        "perfect",
+        "gym"
+      ],
+      "reviewWords": [
+        "perfect",
+        "gym"
+      ],
+      "tiles": [
+        "the",
+        "new",
+        "gym",
+        "is",
+        "perfect",
+        "for",
+        "you",
+        "Leo"
+      ],
+      "extraTiles": [
+        "are",
+        "from"
+      ],
+      "cloze": {
+        "stem": "The new gym is ___ for you, Leo.",
+        "answer": "perfect",
+        "distractors": [
+          "closed",
+          "full",
+          "late"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

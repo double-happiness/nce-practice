@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "id": "in-my-bag.st1",
+  "unit": "in-my-bag",
+  "title": "Two Black Bags",
+  "titleCn": "两个黑色的包",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "jake",
+      "name": "Jake"
+    },
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Jake is on the train with his black bag.",
+      "cn": "杰克带着黑色的包坐在火车上。"
+    },
+    {
+      "speaker": "jake",
+      "en": "Where are my keys? What's this? A lipstick?",
+      "cn": "我的钥匙呢？这是什么？口红？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "These things are not Jake's. He is very surprised.",
+      "cn": "这些东西不是杰克的，他非常惊讶。"
+    },
+    {
+      "speaker": "jake",
+      "en": "Sunglasses, sweets and a diary! This isn't my bag!",
+      "cn": "太阳镜、糖果，还有日记本！这不是我的包！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy is at a café. She is surprised, too.",
+      "cn": "艾薇在咖啡馆里，她也很惊讶。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Oh no! These are a man's old socks!",
+      "cn": "天哪！这是一个男人的旧袜子！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now they are at the station with two black bags.",
+      "cn": "现在，他们带着两个黑色的包来到车站。"
+    },
+    {
+      "speaker": "jake",
+      "en": "Excuse me, are these your things?",
+      "cn": "请问，这些是你的东西吗？"
+    },
+    {
+      "speaker": "ivy",
+      "en": "I'm not sure. The two bags are the same.",
+      "cn": "我不确定。这两个包一模一样。"
+    },
+    {
+      "speaker": "jake",
+      "en": "Look, a small sticker! It's a frog.",
+      "cn": "看，有一张小贴纸！是只青蛙。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "That's my frog! And this sticker is a cat.",
+      "cn": "那是我的青蛙！而这张贴纸是一只猫。"
+    },
+    {
+      "speaker": "jake",
+      "en": "The cat is my sticker! So that's my bag.",
+      "cn": "猫是我的贴纸！所以那个是我的包。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Here you are. But where are my sweets?",
+      "cn": "给你。可是我的糖呢？"
+    },
+    {
+      "speaker": "jake",
+      "en": "I'm so sorry. They're very good sweets!",
+      "cn": "真对不起，你的糖太好吃了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "in-my-bag.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "杰克为什么惊讶？",
+      "options": [
+        "The bag is not his.",
+        "The bag is empty.",
+        "The train is late."
+      ],
+      "answer": "The bag is not his.",
+      "explain": "他说 This isn't my bag。"
+    },
+    {
+      "id": "in-my-bag.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "your",
+        "Excuse",
+        "things?",
+        "are",
+        "me,",
+        "these"
+      ],
+      "answers": [
+        "Excuse me, are these your things?"
+      ],
+      "hideLine": 8,
+      "explain": "先说 Excuse me，再把 are 放到 these 前面提问。"
+    },
+    {
+      "id": "in-my-bag.st1.c3",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我很确定。这两个包不一样。",
+        "我不确定。这两个包很重。",
+        "我不确定。这两个包一模一样。"
+      ],
+      "answer": "我不确定。这两个包一模一样。",
+      "hideLine": 9,
+      "explain": "the same 是“一样的”。"
+    },
+    {
+      "id": "in-my-bag.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "艾薇的贴纸是什么图案？",
+      "options": [
+        "A cat",
+        "A frog",
+        "A dog"
+      ],
+      "answer": "A frog",
+      "explain": "她说 That's my frog。"
+    },
+    {
+      "id": "in-my-bag.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "艾薇的糖去哪儿了？",
+      "options": [
+        "掉在火车上了",
+        "被杰克吃了",
+        "还在咖啡馆里"
+      ],
+      "answer": "被杰克吃了",
+      "explain": "杰克一边道歉一边说糖很好吃，说明他吃了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "train",
+      "cn": "火车"
+    },
+    {
+      "word": "sock",
+      "cn": "袜子"
+    },
+    {
+      "word": "station",
+      "cn": "车站"
+    },
+    {
+      "word": "same",
+      "cn": "一样的"
+    },
+    {
+      "word": "frog",
+      "cn": "青蛙"
+    }
+  ]
+}

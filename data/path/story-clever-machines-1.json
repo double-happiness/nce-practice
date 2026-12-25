@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "clever-machines.st1",
+  "unit": "clever-machines",
+  "title": "Thank You, Bip!",
+  "titleCn": "谢谢你，比普！",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "theo",
+      "name": "Theo"
+    },
+    {
+      "id": "bip",
+      "name": "Bip"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The Lee family has got a smart robot. Its name is Bip.",
+      "cn": "李家有一个智能机器人，名字叫比普。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Bip, can you clean the floor?",
+      "cn": "比普，你能擦一下地板吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bip doesn't move. Theo presses the red button, but Bip only beeps.",
+      "cn": "比普一动不动。西奥按了红色按钮，可它只是哔哔响。"
+    },
+    {
+      "speaker": "theo",
+      "en": "It can't hear us, Mum. Is it broken?",
+      "cn": "妈妈，它听不见我们说话。它坏了吗？"
+    },
+    {
+      "speaker": "mum",
+      "en": "I don't know. Thank you for your help, Theo.",
+      "cn": "不知道。谢谢你帮忙，西奥。"
+    },
+    {
+      "speaker": "bip",
+      "en": "You're welcome!",
+      "cn": "不客气！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bip's eyes are blue now. It cleans the floor and all the windows!",
+      "cn": "比普的眼睛变蓝了。它擦了地板，还擦了所有的窗户！"
+    },
+    {
+      "speaker": "theo",
+      "en": "It only understands \"thank you\"!",
+      "cn": "它只听得懂“谢谢”！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now everyone says \"thank you\" twenty times a day.",
+      "cn": "现在全家人每天要说二十遍“谢谢”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They say it to Bip and to the cat!",
+      "cn": "他们对比普说，也对猫说！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Theo reads Bip's back: \"This robot knows ten thousand words.\"",
+      "cn": "后来，西奥看到比普背上写着：“本机器人认识一万个单词。”"
+    },
+    {
+      "speaker": "theo",
+      "en": "Ten thousand! Bip, why do you only listen to \"thank you\"?",
+      "cn": "一万个！比普，你为什么只听“谢谢”？"
+    },
+    {
+      "speaker": "bip",
+      "en": "Because it's my favourite!",
+      "cn": "因为这是我最喜欢的话！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "clever-machines.st1.c1",
+      "afterLine": 2,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "you",
+        "the floor?",
+        "Bip,",
+        "clean",
+        "can"
+      ],
+      "answers": [
+        "Bip, can you clean the floor?"
+      ],
+      "hideLine": 2,
+      "explain": "can 放到主语 you 前面提问，后面用动词原形。"
+    },
+    {
+      "id": "clever-machines.st1.c2",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "西奥按了按钮以后，比普怎么样？",
+      "options": [
+        "It beeps.",
+        "It cleans the floor.",
+        "It says hello."
+      ],
+      "answer": "It beeps.",
+      "explain": "第 3 行说 Bip only beeps，它只会哔哔响。"
+    },
+    {
+      "id": "clever-machines.st1.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "妈妈说了什么以后，比普开始干活？",
+      "options": [
+        "Clean the floor",
+        "Good morning",
+        "Thank you"
+      ],
+      "answer": "Thank you",
+      "explain": "妈妈对西奥说了 Thank you，比普就回答并动了起来。"
+    },
+    {
+      "id": "clever-machines.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "比普其实认识多少个单词？",
+      "options": [
+        "Two",
+        "Twenty",
+        "Ten thousand"
+      ],
+      "answer": "Ten thousand",
+      "explain": "它背上写着 This robot knows ten thousand words。"
+    },
+    {
+      "id": "clever-machines.st1.c5",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "因为这是我最喜欢的话！",
+        "因为这是我的新名字！",
+        "因为我只认识这个词！"
+      ],
+      "answer": "因为这是我最喜欢的话！",
+      "hideLine": 13,
+      "explain": "my favourite 是“我最喜欢的”。它听得懂别的话，只是最爱听“谢谢”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "robot",
+      "cn": "机器人"
+    },
+    {
+      "word": "floor",
+      "cn": "地板"
+    },
+    {
+      "word": "window",
+      "cn": "窗户"
+    },
+    {
+      "word": "twenty times a day",
+      "cn": "一天二十次"
+    }
+  ]
+}

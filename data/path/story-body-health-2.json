@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "body-health.st2",
+  "unit": "body-health",
+  "title": "No Voice Today",
+  "titleCn": "今天没有声音",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "max",
+      "name": "Max"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "teacher",
+      "name": "Ms Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The school show is today. Max is the king, and he is very nervous.",
+      "cn": "今天有学校演出。马克斯演国王，他非常紧张。"
+    },
+    {
+      "speaker": "max",
+      "en": "Mum, I have a sore throat. I can't speak.",
+      "cn": "妈妈，我嗓子疼，说不了话。"
+    },
+    {
+      "speaker": "mum",
+      "en": "But you can speak now, Max!",
+      "cn": "可是你现在就在说话呀，马克斯！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Max coughs again and again. It is very noisy.",
+      "cn": "马克斯咳了又咳，声音很大。"
+    },
+    {
+      "speaker": "mum",
+      "en": "OK. You need to go to bed. No television, no games.",
+      "cn": "好吧，你得上床休息。不能看电视，也不能玩游戏。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It's boring in bed. At noon, his friends come to his window.",
+      "cn": "躺在床上很无聊。中午，朋友们来到他的窗边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They say, \"We need our king!\" Max feels terrible.",
+      "cn": "他们说：“我们需要国王！”马克斯心里很难受。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He runs to the school and looks for his teacher.",
+      "cn": "他跑到学校去找老师。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Max! Are you well now? Can you be the king?",
+      "cn": "马克斯！你好了吗？你能演国王吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opens his mouth, but he can't speak! Now his throat really hurts.",
+      "cn": "他张开嘴，却说不出话！现在他的嗓子真的疼了。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "No problem. Ben can read the words. You can use your arms.",
+      "cn": "没问题。本可以念台词，你来比画动作。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone laughs at the funny king. It is a great show.",
+      "cn": "大家都被这个滑稽的国王逗笑了。演出非常棒。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Do you want some hot tea, my quiet king?",
+      "cn": "要喝点热茶吗，我安静的国王？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "body-health.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "马克斯为什么说嗓子疼？",
+      "options": [
+        "He wants some hot tea.",
+        "He is tired after a game.",
+        "He is nervous about the show."
+      ],
+      "answer": "He is nervous about the show.",
+      "explain": "第 1 行说他要演国王，非常紧张。"
+    },
+    {
+      "id": "body-health.st2.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "好吧，你得上床休息。不能看电视，也不能玩游戏。",
+        "好吧，你可以躺在床上，看看电视，玩玩游戏。",
+        "好吧，你得去学校。不能带电话，也不能带玩具。"
+      ],
+      "answer": "好吧，你得上床休息。不能看电视，也不能玩游戏。",
+      "hideLine": 5,
+      "explain": "need to go to bed 是“需要上床休息”，no television 是“不能看电视”。"
+    },
+    {
+      "id": "body-health.st2.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "you",
+        "king?",
+        "the",
+        "Can",
+        "be"
+      ],
+      "answers": [
+        "Can you be the king?"
+      ],
+      "hideLine": 9,
+      "explain": "疑问句把 Can 放在主语 you 前面，后面用原形 be。"
+    },
+    {
+      "id": "body-health.st2.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "马克斯在老师面前怎么了？",
+      "options": [
+        "He can't speak.",
+        "He can't hear.",
+        "He can't walk."
+      ],
+      "answer": "He can't speak.",
+      "explain": "他张开嘴，却没有声音。"
+    },
+    {
+      "id": "body-health.st2.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "马克斯最后怎么演出？",
+      "options": [
+        "He sings, and Ben uses his arms.",
+        "He uses his arms, and Ben speaks.",
+        "He stays in bed."
+      ],
+      "answer": "He uses his arms, and Ben speaks.",
+      "explain": "老师让本念台词，马克斯做动作。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "throat",
+      "cn": "喉咙；嗓子"
+    },
+    {
+      "word": "king",
+      "cn": "国王"
+    },
+    {
+      "word": "show",
+      "cn": "演出"
+    },
+    {
+      "word": "cough",
+      "cn": "咳嗽"
+    }
+  ]
+}

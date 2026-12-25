@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "colours-shapes",
+  "points": [
+    {
+      "id": "colours-shapes.g1",
+      "title": "颜色、大小放在名词前面",
+      "explain": "说“绿色的伞”，英语也是先说颜色再说东西：a green umbrella，中间没有“的”。有几个形容词时，一般先说大小，再说形状，最后说颜色：a small round blue box。中文常说“黄色的大伞”，英语却要说 a big yellow umbrella，顺序正好相反。",
+      "pattern": "a / an + 大小 + 形状 + 颜色 + 名词",
+      "examples": [
+        {
+          "en": "She is in a long black coat.",
+          "cn": "她穿着一件黑色长外套。"
+        },
+        {
+          "en": "These are small square photos.",
+          "cn": "这些是方形的小照片。"
+        },
+        {
+          "en": "That big white dog is so cute.",
+          "cn": "那只大白狗真可爱。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It is a red big car.",
+          "right": "It is a big red car.",
+          "why": "大小放在颜色前面。"
+        },
+        {
+          "wrong": "These are blues bags.",
+          "right": "These are blue bags.",
+          "why": "形容词没有复数，只有名词加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "colours-shapes.g1.q1",
+          "stem": "My aunt is in a ___ hat.",
+          "cn": "我阿姨戴着一顶黄色大帽子。",
+          "options": [
+            "yellow big",
+            "big and",
+            "yellows big",
+            "big yellow"
+          ],
+          "answer": "big yellow",
+          "explain": "先说大小 big，再说颜色 yellow。"
+        },
+        {
+          "id": "colours-shapes.g1.q2",
+          "stem": "The three ___ are empty.",
+          "cn": "那三个绿盒子是空的。",
+          "options": [
+            "green boxes",
+            "greens boxes",
+            "boxes green",
+            "green box"
+          ],
+          "answer": "green boxes",
+          "explain": "颜色不变，名词 box 用复数 boxes，颜色在前。"
+        },
+        {
+          "id": "colours-shapes.g1.q3",
+          "stem": "It is a ___ clock.",
+          "cn": "这是一个小圆钟。",
+          "options": [
+            "round small",
+            "small round",
+            "small rounds",
+            "clock small"
+          ],
+          "answer": "small round",
+          "explain": "大小 small 在形状 round 前面。"
+        }
+      ],
+      "related": [
+        "形容词"
+      ]
+    },
+    {
+      "id": "colours-shapes.g2",
+      "title": "问颜色、大小、形状：What colour / size / shape",
+      "explain": "What 后面直接跟 colour、size 或 shape，再接 is 或 are：What colour is it? 中间不用加别的词。问一样东西用 is，问几样东西用 are，看后面的名词就知道。回答时直接说 It is blue. 或 They are blue.，不用再说 colour。",
+      "pattern": "What colour / size / shape + is / are + 主语 ?",
+      "examples": [
+        {
+          "en": "What colour is your front door?",
+          "cn": "你家大门是什么颜色的？"
+        },
+        {
+          "en": "What size are these boots?",
+          "cn": "这双靴子是多大码的？"
+        },
+        {
+          "en": "What shape is the swimming pool?",
+          "cn": "游泳池是什么形状的？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What colour your car is?",
+          "right": "What colour is your car?",
+          "why": "提问时 is 要放到主语 your car 前面。"
+        },
+        {
+          "wrong": "What colour is your shoes?",
+          "right": "What colour are your shoes?",
+          "why": "shoes 是复数，用 are。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "colours-shapes.g2.q1",
+          "stem": "What colour ___ those flowers?",
+          "cn": "",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explain": "those flowers 是复数，用 are。"
+        },
+        {
+          "id": "colours-shapes.g2.q2",
+          "stem": "What ___ is this hat? It is very large.",
+          "cn": "这顶帽子多大？很大。",
+          "options": [
+            "colour",
+            "name",
+            "old",
+            "size"
+          ],
+          "answer": "size",
+          "explain": "回答说的是大小，所以问 size。"
+        },
+        {
+          "id": "colours-shapes.g2.q3",
+          "stem": "What colour are his gloves? ___ are black.",
+          "cn": "",
+          "options": [
+            "They",
+            "It",
+            "He",
+            "This"
+          ],
+          "answer": "They",
+          "explain": "gloves 是复数，用 They 来回答。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    },
+    {
+      "id": "colours-shapes.g3",
+      "title": "“是红的还是蓝的？”用 or",
+      "explain": "给别人两个选择，把 or 放在两个选择中间：Is it red or blue? 前面还是普通的 be 动词疑问句。中文的“还是”在这里就是 or，不能用 and。回答时直接选一个：It is red.，不要说 Yes 或 No。读的时候，第一个选择读升调，第二个读降调。",
+      "pattern": "Is / Are + 主语 + A or B ?",
+      "examples": [
+        {
+          "en": "Is the café open or closed?",
+          "cn": "咖啡馆是开着还是关着？"
+        },
+        {
+          "en": "Are your eyes brown or black?",
+          "cn": "你的眼睛是棕色的还是黑色的？"
+        },
+        {
+          "en": "Is his house big or small?",
+          "cn": "他家的房子是大还是小？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Is it long and short?",
+          "right": "Is it long or short?",
+          "why": "二选一用 or，and 表示“又……又……”。"
+        },
+        {
+          "wrong": "Is it pink or white? Yes, it is.",
+          "right": "Is it pink or white? It is pink.",
+          "why": "选择疑问句要直接说出选哪一个。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "colours-shapes.g3.q1",
+          "stem": "Is your bag old ___ new?",
+          "cn": "你的包是旧的还是新的？",
+          "options": [
+            "and",
+            "or",
+            "but",
+            "not"
+          ],
+          "answer": "or",
+          "explain": "二选一，用 or。"
+        },
+        {
+          "id": "colours-shapes.g3.q2",
+          "stem": "Is the box round or square? ___",
+          "cn": "",
+          "options": [
+            "Yes, it is.",
+            "No, it is.",
+            "It is square.",
+            "Yes, square."
+          ],
+          "answer": "It is square.",
+          "explain": "or 问句不用 Yes / No 回答，直接说答案。"
+        },
+        {
+          "id": "colours-shapes.g3.q3",
+          "stem": "___ the walls white or grey?",
+          "cn": "",
+          "options": [
+            "Is",
+            "Am",
+            "Be",
+            "Are"
+          ],
+          "answer": "Are",
+          "explain": "walls 是复数，用 Are 开头。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "连词"
+      ]
+    }
+  ]
+}

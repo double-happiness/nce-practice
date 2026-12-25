@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "id": "can-do-skills.st1",
+  "unit": "can-do-skills",
+  "title": "Three Days, One Song",
+  "titleCn": "三天学一首歌",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    },
+    {
+      "id": "bloom",
+      "name": "Ms Bloom"
+    },
+    {
+      "id": "vicky",
+      "name": "Vicky"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The school show is on Friday. A list of names is on the wall.",
+      "cn": "学校的演出在星期五。墙上贴着一张名单。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Oscar reads it: \"Oscar – violin\". But Oscar can't play the violin!",
+      "cn": "奥斯卡看到上面写着：“奥斯卡——小提琴”。可是奥斯卡不会拉小提琴！"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Ms Bloom, this is wrong. I can only play football!",
+      "cn": "布鲁姆老师，这个写错了。我只会踢足球！"
+    },
+    {
+      "speaker": "bloom",
+      "en": "Oh dear. But we really need a violin player!",
+      "cn": "哎呀。可是我们真的需要一个拉小提琴的人！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Oscar is kind, and he can't say no.",
+      "cn": "奥斯卡心地好，不会拒绝人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His friend Vicky has got a violin. She can play very well.",
+      "cn": "他的朋友薇姬有一把小提琴，她拉得很好。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Can I learn one song in three days?",
+      "cn": "我能在三天里学会一首歌吗？"
+    },
+    {
+      "speaker": "vicky",
+      "en": "Yes, you can. It's a very short song!",
+      "cn": "能，这首歌很短！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, Oscar plays slowly and badly. A dog outside starts singing!",
+      "cn": "星期五，奥斯卡拉得又慢又难听。外面的一只狗跟着唱了起来！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone laughs. They love it!",
+      "cn": "大家都笑了。他们太喜欢了！"
+    },
+    {
+      "speaker": "bloom",
+      "en": "Well done, Oscar! And now... \"Vicky – dance\"!",
+      "cn": "真棒，奥斯卡！接下来是……“薇姬——跳舞”！"
+    },
+    {
+      "speaker": "vicky",
+      "en": "What? The violin is mine! I can't dance!",
+      "cn": "什么？小提琴才是我的节目！我不会跳舞！"
+    },
+    {
+      "speaker": "oscar",
+      "en": "It's OK, Vicky. You've got three minutes!",
+      "cn": "没关系，薇姬。你还有三分钟！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "can-do-skills.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "名单上哪里不对？",
+      "options": [
+        "Oscar can't play the violin.",
+        "Oscar's name isn't there.",
+        "The show isn't on Friday."
+      ],
+      "answer": "Oscar can't play the violin.",
+      "explain": "名单上写他拉小提琴，可他不会。"
+    },
+    {
+      "id": "can-do-skills.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "奥斯卡为什么没有拒绝？",
+      "options": [
+        "He loves the violin.",
+        "He is kind.",
+        "He is a good player."
+      ],
+      "answer": "He is kind.",
+      "explain": "第 5 行说他心地好，不会说“不”。"
+    },
+    {
+      "id": "can-do-skills.st1.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "learn",
+        "in",
+        "Can",
+        "days?",
+        "one song",
+        "I",
+        "three"
+      ],
+      "answers": [
+        "Can I learn one song in three days?"
+      ],
+      "hideLine": 7,
+      "explain": "can 提问时放在主语前，后面用动词原形 learn。"
+    },
+    {
+      "id": "can-do-skills.st1.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "奥斯卡在演出上拉得怎么样？",
+      "options": [
+        "Fast and well",
+        "Slowly and badly",
+        "Very well"
+      ],
+      "answer": "Slowly and badly",
+      "explain": "第 9 行说 plays slowly and badly。"
+    },
+    {
+      "id": "can-do-skills.st1.c5",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "什么？小提琴才是我的节目！我不会跳舞！",
+        "什么？这首歌是我的！我不会唱歌！",
+        "什么？小提琴是他的！我会跳舞！"
+      ],
+      "answer": "什么？小提琴才是我的节目！我不会跳舞！",
+      "hideLine": 12,
+      "explain": "mine 是“我的”，can't dance 是“不会跳舞”。原来是名单写错了行。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "show",
+      "cn": "演出"
+    },
+    {
+      "word": "list",
+      "cn": "名单"
+    },
+    {
+      "word": "wrong",
+      "cn": "错误的"
+    },
+    {
+      "word": "outside",
+      "cn": "在外面"
+    }
+  ]
+}

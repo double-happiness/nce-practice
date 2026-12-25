@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "animals-nature.st2",
+  "unit": "animals-nature",
+  "title": "The Pig and the Moon",
+  "titleCn": "猪和月亮",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "farmer",
+      "name": "Mr Oakley"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Oakley has eleven pigs. Every night, one pig runs away.",
+      "cn": "奥克利先生有十一头猪。每天晚上，都有一头猪跑出去。"
+    },
+    {
+      "speaker": "farmer",
+      "en": "Pearl! Where are you? It's midnight!",
+      "cn": "珍珠！你在哪儿？都半夜了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He puts a new lock on the door. The next night, Pearl is out again.",
+      "cn": "他给门装上新锁。第二天晚上，珍珠又跑出去了。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "Is she hungry, Grandpa? Does she want more food?",
+      "cn": "她是饿了吗，爷爷？她想多吃点吗？"
+    },
+    {
+      "speaker": "farmer",
+      "en": "No. Pigs love food, but Pearl never eats at night.",
+      "cn": "不是。猪都爱吃，可珍珠晚上从来不吃东西。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, Ruby waits near the door in her pyjamas.",
+      "cn": "星期五，鲁比穿着睡衣在门边等着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pearl opens the lock with her nose! She walks to the river and sits down.",
+      "cn": "珍珠用鼻子打开了锁！她走到河边坐了下来。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "She doesn't want to run away. Look at her eyes!",
+      "cn": "她不是想逃跑。看她的眼睛！"
+    },
+    {
+      "speaker": "farmer",
+      "en": "The moon! She comes here for the moon!",
+      "cn": "是月亮！她是来看月亮的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The two of them sit on the grass with the pig. The sky is full of stars.",
+      "cn": "爷孙俩和猪一起坐在草地上。满天都是星星。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "Her room has no window, Grandpa.",
+      "cn": "她的屋子没有窗户，爷爷。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, the farmer takes his saw and his toolbox.",
+      "cn": "星期六，农夫拿来了锯子和工具箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Pearl has a big round window. She never goes out at night.",
+      "cn": "现在珍珠有了一扇大圆窗，晚上再也不出去了。"
+    },
+    {
+      "speaker": "farmer",
+      "en": "Oh no! The other pigs want a window, too!",
+      "cn": "哎呀！别的猪也想要窗户了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "animals-nature.st2.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "每天晚上发生什么事？",
+      "options": [
+        "A pig runs away.",
+        "A window opens.",
+        "A farmer goes fishing."
+      ],
+      "answer": "A pig runs away.",
+      "explain": "第 1 行说 one pig runs away。"
+    },
+    {
+      "id": "animals-nature.st2.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "珍珠晚上吃东西吗？",
+      "options": [
+        "No, never.",
+        "Yes, sometimes.",
+        "Yes, always."
+      ],
+      "answer": "No, never.",
+      "explain": "爷爷说 Pearl never eats at night。"
+    },
+    {
+      "id": "animals-nature.st2.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "珍珠跑出去做什么？",
+      "options": [
+        "She looks for food.",
+        "She swims in the river.",
+        "She looks at the moon."
+      ],
+      "answer": "She looks at the moon.",
+      "explain": "第 9 行说她是来看月亮的。"
+    },
+    {
+      "id": "animals-nature.st2.c4",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她的窗户太小了，爷爷。",
+        "她的屋子没有窗户，爷爷。",
+        "她的屋子没有门，爷爷。"
+      ],
+      "answer": "她的屋子没有窗户，爷爷。",
+      "hideLine": 11,
+      "explain": "has no window 是“没有窗户”。"
+    },
+    {
+      "id": "animals-nature.st2.c5",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "pigs",
+        "a",
+        "The",
+        "window,",
+        "want",
+        "other",
+        "too!"
+      ],
+      "answers": [
+        "The other pigs want a window, too!"
+      ],
+      "hideLine": 14,
+      "explain": "主语是 The other pigs，后面接 want a window，too 放在句末。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "moon",
+      "cn": "月亮"
+    },
+    {
+      "word": "midnight",
+      "cn": "半夜"
+    },
+    {
+      "word": "lock",
+      "cn": "锁"
+    },
+    {
+      "word": "run away",
+      "cn": "逃跑"
+    },
+    {
+      "word": "window",
+      "cn": "窗户"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "jobs-workplaces.st1",
+  "unit": "jobs-workplaces",
+  "title": "The Man Who Sleeps All Day",
+  "titleCn": "睡一整天的爸爸",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "teacher",
+      "name": "Ms Hill"
+    },
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is Monday morning. The children talk about jobs.",
+      "cn": "星期一早上，孩子们在聊工作。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Mia, what does your father do?",
+      "cn": "米娅，你爸爸是做什么工作的？"
+    },
+    {
+      "speaker": "mia",
+      "en": "He sleeps all day.",
+      "cn": "他整天睡觉。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Is that his job? Does he work in an office?",
+      "cn": "那是他的工作吗？他在办公室上班吗？"
+    },
+    {
+      "speaker": "mia",
+      "en": "No, he doesn't. He goes to bed at seven in the morning.",
+      "cn": "不是。他早上七点上床睡觉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The children laugh. Mia is a little sad.",
+      "cn": "孩子们都笑了。米娅有点难过。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At noon, a tired man comes in. He has a big box.",
+      "cn": "中午，一个疲惫的男人走了进来，手里有个大箱子。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Dad! Why aren't you in bed?",
+      "cn": "爸爸！你怎么没在睡觉？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Because today is your birthday. This bread is for your class.",
+      "cn": "因为今天是你的生日。这些面包是给你们班的。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "It's still warm! Are you a baker?",
+      "cn": "还是热的！您是面包师？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Yes, I am. I start work at eleven at night.",
+      "cn": "对。我晚上十一点开始上班。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Now I understand. We eat your bread every morning!",
+      "cn": "我明白了。我们每天早上吃的就是您做的面包！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The children eat, and Mia smiles. Her father is asleep on a small chair.",
+      "cn": "孩子们吃着面包，米娅笑了。她爸爸在一把小椅子上睡着了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "jobs-workplaces.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "米娅说爸爸整天做什么？",
+      "options": [
+        "He cooks.",
+        "He sleeps.",
+        "He reads."
+      ],
+      "answer": "He sleeps.",
+      "explain": "她说 He sleeps all day。"
+    },
+    {
+      "id": "jobs-workplaces.st1.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "he",
+        "in",
+        "work",
+        "Does",
+        "an",
+        "office?"
+      ],
+      "answers": [
+        "Does he work in an office?"
+      ],
+      "hideLine": 4,
+      "explain": "疑问句把 Does 放在句首，work 用原形。"
+    },
+    {
+      "id": "jobs-workplaces.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "米娅看到爸爸，为什么吃惊？",
+      "options": [
+        "He is usually at the office at noon.",
+        "He is usually in bed at noon.",
+        "He doesn't know her school."
+      ],
+      "answer": "He is usually in bed at noon.",
+      "explain": "爸爸早上七点才睡，中午本该在床上。"
+    },
+    {
+      "id": "jobs-workplaces.st1.c4",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对。我晚上十一点开始上班。",
+        "对。我早上七点开始上班。",
+        "不是。我晚上十一点下班。"
+      ],
+      "answer": "对。我晚上十一点开始上班。",
+      "hideLine": 11,
+      "explain": "start work 是“开始上班”，at eleven at night 是“晚上十一点”。"
+    },
+    {
+      "id": "jobs-workplaces.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "爸爸是做什么工作的？",
+      "options": [
+        "He is a teacher.",
+        "He is a night guard.",
+        "He is a baker."
+      ],
+      "answer": "He is a baker.",
+      "explain": "面包是他做的，他承认自己是面包师。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "baker",
+      "cn": "面包师"
+    },
+    {
+      "word": "job",
+      "cn": "工作"
+    },
+    {
+      "word": "asleep",
+      "cn": "睡着的"
+    },
+    {
+      "word": "noon",
+      "cn": "中午"
+    }
+  ]
+}

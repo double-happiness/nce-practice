@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "id": "polite-requests.st2",
+  "unit": "polite-requests",
+  "title": "Just One Minute",
+  "titleCn": "只要一分钟",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "joe",
+      "name": "Joe"
+    },
+    {
+      "id": "tess",
+      "name": "Tess"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Tess is on the pavement with a very heavy box.",
+      "cn": "苔丝站在人行道上，抱着一个很重的箱子。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Excuse me, could you hold this for one minute?",
+      "cn": "打扰一下，您能帮我拿一分钟吗？"
+    },
+    {
+      "speaker": "joe",
+      "en": "No problem. Is it full of books?",
+      "cn": "没问题。里面装满了书吗？"
+    },
+    {
+      "speaker": "tess",
+      "en": "Yes. My arms are really tired. Thank you.",
+      "cn": "对。我的胳膊累坏了，谢谢您。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After one minute, Tess puts out her hands. Joe doesn't give her the box.",
+      "cn": "一分钟后，苔丝伸出双手。乔没有把箱子给她。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Where do you live?",
+      "cn": "你住哪儿？"
+    },
+    {
+      "speaker": "tess",
+      "en": "In Park Road. But it's twenty minutes on foot!",
+      "cn": "公园路。可是走路要二十分钟呢！"
+    },
+    {
+      "speaker": "joe",
+      "en": "That's fine. I like walking.",
+      "cn": "没关系，我喜欢走路。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They walk and talk. At her door, she takes out her purse.",
+      "cn": "他们边走边聊。到了门口，她拿出钱包。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Can I give you some money?",
+      "cn": "我可以给您一点钱吗？"
+    },
+    {
+      "speaker": "joe",
+      "en": "No, thank you. But could you do me a favour?",
+      "cn": "不用，谢谢。不过您能帮我个忙吗？"
+    },
+    {
+      "speaker": "tess",
+      "en": "Of course. What is it?",
+      "cn": "当然。什么忙？"
+    },
+    {
+      "speaker": "joe",
+      "en": "I'm new here, and I'm lost. Where is the station?",
+      "cn": "我刚来这里，我迷路了。车站在哪儿？"
+    },
+    {
+      "speaker": "tess",
+      "en": "The station? Oh no! It's near the bakery. We can walk back together!",
+      "cn": "车站？哎呀！就在面包店附近。我们可以一起走回去！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "polite-requests.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "苔丝请乔做什么？",
+      "options": [
+        "Buy a book",
+        "Hold a box",
+        "Open a door"
+      ],
+      "answer": "Hold a box",
+      "explain": "她说 could you hold this，指那个重箱子。"
+    },
+    {
+      "id": "polite-requests.st2.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "一分钟后，乔怎么做？",
+      "options": [
+        "He gives her the box.",
+        "He keeps the box.",
+        "He opens the box."
+      ],
+      "answer": "He keeps the box.",
+      "explain": "第 5 行说他没有把箱子给她。"
+    },
+    {
+      "id": "polite-requests.st2.c3",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对不起，我不喜欢走路。",
+        "没关系，我喜欢看书。",
+        "没关系，我喜欢走路。"
+      ],
+      "answer": "没关系，我喜欢走路。",
+      "hideLine": 8,
+      "explain": "like walking 是“喜欢走路”。"
+    },
+    {
+      "id": "polite-requests.st2.c4",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Can",
+        "I",
+        "you",
+        "money?",
+        "give",
+        "some"
+      ],
+      "answers": [
+        "Can I give you some money?"
+      ],
+      "hideLine": 10,
+      "explain": "give 后面先说人 you，再说物 some money。"
+    },
+    {
+      "id": "polite-requests.st2.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "乔遇到了什么麻烦？",
+      "options": [
+        "He can't find the station.",
+        "His arms hurt.",
+        "He has no money."
+      ],
+      "answer": "He can't find the station.",
+      "explain": "他说自己迷路了，问车站在哪儿。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hold",
+      "cn": "拿着"
+    },
+    {
+      "word": "favour",
+      "cn": "帮忙"
+    },
+    {
+      "word": "lost",
+      "cn": "迷路的"
+    },
+    {
+      "word": "purse",
+      "cn": "钱包"
+    },
+    {
+      "word": "pavement",
+      "cn": "人行道"
+    }
+  ]
+}

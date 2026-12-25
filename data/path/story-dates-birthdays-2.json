@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "dates-birthdays.st2",
+  "unit": "dates-birthdays",
+  "title": "The Twentieth of November",
+  "titleCn": "十一月二十日",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hana",
+      "name": "Hana"
+    },
+    {
+      "id": "cole",
+      "name": "Mr Cole"
+    },
+    {
+      "id": "pete",
+      "name": "Pete"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is January. A new calendar is on the office wall.",
+      "cn": "现在是一月，办公室墙上挂了一本新日历。"
+    },
+    {
+      "speaker": "hana",
+      "en": "It is so cute! Every month has a photo of a cat!",
+      "cn": "太可爱了！每个月都有一张猫的照片！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Only Pete looks at November again and again.",
+      "cn": "只有皮特把十一月看了一遍又一遍。"
+    },
+    {
+      "speaker": "pete",
+      "en": "The eighteenth, the nineteenth, the twenty-first... Where is the twentieth?",
+      "cn": "十八号、十九号、二十一号……二十号在哪儿？"
+    },
+    {
+      "speaker": "cole",
+      "en": "It is only one day, Pete. The year has a lot of days!",
+      "cn": "只少一天而已，皮特。一年有很多天呢！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pete goes back to his desk. He is very quiet.",
+      "cn": "皮特回到座位上，一声不吭。"
+    },
+    {
+      "speaker": "hana",
+      "en": "Pete, why are you sad?",
+      "cn": "皮特，你怎么不高兴了？"
+    },
+    {
+      "speaker": "pete",
+      "en": "The twentieth of November is my birthday.",
+      "cn": "十一月二十日是我的生日。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now it is the twentieth of November. Pete opens the office door.",
+      "cn": "转眼到了十一月二十日，皮特打开办公室的门。"
+    },
+    {
+      "speaker": "pete",
+      "en": "Hello? Why is it so dark? Is it a holiday?",
+      "cn": "有人吗？怎么这么黑？今天放假吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the lights come on. A huge cake is on his desk!",
+      "cn": "这时灯亮了，他的桌上放着一个大蛋糕！"
+    },
+    {
+      "speaker": "cole",
+      "en": "Happy birthday, Pete! This is from the office.",
+      "cn": "生日快乐，皮特！这是大家送你的。"
+    },
+    {
+      "speaker": "hana",
+      "en": "And this is the new page for November!",
+      "cn": "还有，这是十一月的新一页！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The page has only one day, and a photo of Pete's cat!",
+      "cn": "那一页上只有一天，还有一张皮特家猫咪的照片！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "dates-birthdays.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "日历少了哪一天？",
+      "options": [
+        "The twenty-first of November",
+        "The nineteenth of January",
+        "The twentieth of November"
+      ],
+      "answer": "The twentieth of November",
+      "explain": "皮特数到十九号，后面直接是二十一号。"
+    },
+    {
+      "id": "dates-birthdays.st2.c2",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "why",
+        "you",
+        "are",
+        "Pete,",
+        "sad?"
+      ],
+      "answers": [
+        "Pete, why are you sad?"
+      ],
+      "hideLine": 7,
+      "explain": "why 开头提问，are 放在 you 前面。"
+    },
+    {
+      "id": "dates-birthdays.st2.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "皮特为什么难过？",
+      "options": [
+        "His cat is not on the calendar.",
+        "His birthday is not on the calendar.",
+        "He works on his birthday."
+      ],
+      "answer": "His birthday is not on the calendar.",
+      "explain": "少的那一天正好是他的生日。"
+    },
+    {
+      "id": "dates-birthdays.st2.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "有人吗？怎么这么冷？今天放假吗？",
+        "有人吗？怎么这么黑？今天星期天吗？",
+        "有人吗？怎么这么黑？今天放假吗？"
+      ],
+      "answer": "有人吗？怎么这么黑？今天放假吗？",
+      "hideLine": 10,
+      "explain": "dark 是“黑”，holiday 是“假期”。"
+    },
+    {
+      "id": "dates-birthdays.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "新的一页上有什么？",
+      "options": [
+        "One day and a photo of Pete's cat",
+        "Two days and a photo of Pete",
+        "A photo of a huge cake"
+      ],
+      "answer": "One day and a photo of Pete's cat",
+      "explain": "最后一行说 only one day，还有 a photo of Pete's cat。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "office",
+      "cn": "办公室"
+    },
+    {
+      "word": "only",
+      "cn": "只；只有"
+    },
+    {
+      "word": "light",
+      "cn": "灯"
+    },
+    {
+      "word": "cake",
+      "cn": "蛋糕"
+    },
+    {
+      "word": "page",
+      "cn": "页"
+    }
+  ]
+}

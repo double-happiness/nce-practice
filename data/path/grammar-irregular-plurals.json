@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "irregular-plurals",
+  "points": [
+    {
+      "id": "irregular-plurals.g1",
+      "title": "整个变样的复数：child → children",
+      "explain": "有些常用词的复数不加 -s，要变形：man → men，woman → women，child → children，foot → feet，tooth → teeth，mouse → mice。women 读作 /ˈwɪmɪn/。people 表示“人们”，不加 -s 也是复数，后面用 are。",
+      "pattern": "one child → two children",
+      "examples": [
+        {
+          "en": "The men are at work.",
+          "cn": "那些男人在上班。"
+        },
+        {
+          "en": "My teeth are clean.",
+          "cn": "我的牙齿很干净。"
+        },
+        {
+          "en": "These people are very busy.",
+          "cn": "这些人很忙。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "two childs",
+          "right": "two children",
+          "why": "child 的复数是 children，不加 -s。"
+        },
+        {
+          "wrong": "The people is kind.",
+          "right": "The people are kind.",
+          "why": "people 是复数，用 are。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "irregular-plurals.g1.q1",
+          "stem": "One child, three ___.",
+          "cn": "",
+          "options": [
+            "childs",
+            "children",
+            "childrens",
+            "child"
+          ],
+          "answer": "children",
+          "explain": "child 的复数是 children。"
+        },
+        {
+          "id": "irregular-plurals.g1.q2",
+          "stem": "The baby's ___ are cold.",
+          "cn": "宝宝的脚很凉。",
+          "options": [
+            "foot",
+            "foots",
+            "feet",
+            "feets"
+          ],
+          "answer": "feet",
+          "explain": "are 说明是复数，foot 的复数是 feet。"
+        },
+        {
+          "id": "irregular-plurals.g1.q3",
+          "stem": "The people in this café ___ friendly.",
+          "cn": "",
+          "options": [
+            "are",
+            "is",
+            "am",
+            "be"
+          ],
+          "answer": "are",
+          "explain": "主语是 the people，复数，用 are。"
+        }
+      ],
+      "related": [
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "irregular-plurals.g2",
+      "title": "以 -y 结尾：lady → ladies",
+      "explain": "-y 前面是辅音字母时，把 y 改成 i，再加 -es：lady → ladies，baby → babies，city → cities，family → families。-y 前面是元音字母时，直接加 -s：key → keys，boy → boys。",
+      "pattern": "辅音字母 + y → -ies；元音字母 + y → -ys",
+      "examples": [
+        {
+          "en": "These cities are beautiful.",
+          "cn": "这些城市很美。"
+        },
+        {
+          "en": "The babies are hungry.",
+          "cn": "宝宝们饿了。"
+        },
+        {
+          "en": "Those boys are my cousins.",
+          "cn": "那些男孩是我的表弟。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "two babys",
+          "right": "two babies",
+          "why": "b 是辅音字母，y 要变成 i 再加 -es。"
+        },
+        {
+          "wrong": "my keies",
+          "right": "my keys",
+          "why": "e 是元音字母，直接加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "irregular-plurals.g2.q1",
+          "stem": "One lady, two ___.",
+          "cn": "",
+          "options": [
+            "ladys",
+            "ladies",
+            "ladyes",
+            "lady"
+          ],
+          "answer": "ladies",
+          "explain": "d 是辅音字母，y 变 i 加 -es。"
+        },
+        {
+          "id": "irregular-plurals.g2.q2",
+          "stem": "Those ___ are Emma's.",
+          "cn": "那些钥匙是埃玛的。",
+          "options": [
+            "keys",
+            "keies",
+            "key",
+            "keyes"
+          ],
+          "answer": "keys",
+          "explain": "e 是元音字母，直接加 -s。"
+        },
+        {
+          "id": "irregular-plurals.g2.q3",
+          "stem": "Paris and Rome are big ___.",
+          "cn": "",
+          "options": [
+            "citys",
+            "city",
+            "cities",
+            "cityes"
+          ],
+          "answer": "cities",
+          "explain": "两个城市用复数，t 是辅音字母，y 变 i 加 -es。"
+        }
+      ],
+      "related": [
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "irregular-plurals.g3",
+      "title": "以 -f / -fe 结尾：wolf → wolves",
+      "explain": "有些以 -f 或 -fe 结尾的词，复数把 f 或 fe 变成 -ves：wolf → wolves，knife → knives，leaf → leaves，wife → wives。不是所有的词都这样，roof 的复数就是 roofs，所以遇到一个记一个。",
+      "pattern": "-f / -fe → -ves",
+      "examples": [
+        {
+          "en": "The wolves are asleep.",
+          "cn": "狼群睡着了。"
+        },
+        {
+          "en": "Those knives are dangerous.",
+          "cn": "那些刀很危险。"
+        },
+        {
+          "en": "The leaves are green.",
+          "cn": "叶子是绿色的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "two knifes",
+          "right": "two knives",
+          "why": "knife 的复数把 fe 变成 -ves。"
+        },
+        {
+          "wrong": "This wolves is big.",
+          "right": "This wolf is big.",
+          "why": "this 后面用单数 wolf；说几只时用 These wolves are big."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "irregular-plurals.g3.q1",
+          "stem": "One wolf, five ___.",
+          "cn": "",
+          "options": [
+            "wolfs",
+            "wolves",
+            "wolf",
+            "wolfes"
+          ],
+          "answer": "wolves",
+          "explain": "wolf 的复数是 wolves。"
+        },
+        {
+          "id": "irregular-plurals.g3.q2",
+          "stem": "These ___ are for the kitchen.",
+          "cn": "这些刀是厨房用的。",
+          "options": [
+            "knives",
+            "knife",
+            "knifes",
+            "knive"
+          ],
+          "answer": "knives",
+          "explain": "these 后面用复数 knives。"
+        },
+        {
+          "id": "irregular-plurals.g3.q3",
+          "stem": "This ___ is yellow.",
+          "cn": "这片叶子是黄色的。",
+          "options": [
+            "leaves",
+            "leafs",
+            "leave",
+            "leaf"
+          ],
+          "answer": "leaf",
+          "explain": "this 后面用单数 leaf。"
+        }
+      ],
+      "related": [
+        "名词单复数"
+      ]
+    }
+  ]
+}

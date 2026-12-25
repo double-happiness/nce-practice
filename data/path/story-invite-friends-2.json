@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "invite-friends.st2",
+  "unit": "invite-friends",
+  "title": "Two Surprises",
+  "titleCn": "两个惊喜",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "theo",
+      "name": "Theo"
+    },
+    {
+      "id": "marta",
+      "name": "Marta"
+    },
+    {
+      "id": "nora",
+      "name": "Nora"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Tomorrow is Marta's birthday. Her neighbour Theo has a plan.",
+      "cn": "明天是玛尔塔的生日。她的邻居西奥有个计划。"
+    },
+    {
+      "speaker": "theo",
+      "en": "How about a party for Marta? It's a surprise! Do you want to help, Nora?",
+      "cn": "给玛尔塔办个派对怎么样？是个惊喜！诺拉，你想帮忙吗？"
+    },
+    {
+      "speaker": "nora",
+      "en": "I'd love to! How about chocolate cake?",
+      "cn": "我很乐意！巧克力蛋糕怎么样？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next evening, the guests are quiet, and the lights are off.",
+      "cn": "第二天晚上，客人们静悄悄的，灯也关了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Eight o'clock. Nine o'clock. Marta isn't at home.",
+      "cn": "八点了，九点了，玛尔塔不在家。"
+    },
+    {
+      "speaker": "theo",
+      "en": "Where is she? The candles are ready!",
+      "cn": "她在哪儿？蜡烛都准备好了！"
+    },
+    {
+      "speaker": "nora",
+      "en": "Listen! I can hear music next door, in your flat!",
+      "cn": "听！我听到隔壁有音乐，在你家！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They open Theo's door. The room is full of balloons.",
+      "cn": "他们打开西奥家的门，屋里满是气球。"
+    },
+    {
+      "speaker": "marta",
+      "en": "Surprise! Happy birthday, Theo!",
+      "cn": "惊喜！西奥，生日快乐！"
+    },
+    {
+      "speaker": "theo",
+      "en": "But my birthday isn't today! It's in June!",
+      "cn": "可今天不是我的生日！我的生日在六月！"
+    },
+    {
+      "speaker": "marta",
+      "en": "I know. But you never have a party, and you always help everyone.",
+      "cn": "我知道。可你从来不办派对，还总是帮助大家。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Marta, your party is in your flat. The guests are in the dark!",
+      "cn": "玛尔塔，你的派对在你自己家呢。客人们还在黑屋子里！"
+    },
+    {
+      "speaker": "marta",
+      "en": "Two parties, two cakes and one wall. Let's open both doors!",
+      "cn": "两个派对，两个蛋糕，隔着一堵墙。我们把两边的门都打开吧！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "invite-friends.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "西奥想做什么？",
+      "options": [
+        "Buy a flat for Marta",
+        "Go to a concert with Nora",
+        "Have a party for Marta"
+      ],
+      "answer": "Have a party for Marta",
+      "explain": "他说 How about a party for Marta。"
+    },
+    {
+      "id": "invite-friends.st2.c2",
+      "afterLine": 3,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "chocolate",
+        "about",
+        "How",
+        "cake?"
+      ],
+      "answers": [
+        "How about chocolate cake?"
+      ],
+      "hideLine": 3,
+      "explain": "How about 后面直接接名词。"
+    },
+    {
+      "id": "invite-friends.st2.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "音乐从哪里来？",
+      "options": [
+        "The street",
+        "Theo's flat",
+        "Marta's phone"
+      ],
+      "answer": "Theo's flat",
+      "explain": "诺拉说 next door, in your flat，指西奥家。"
+    },
+    {
+      "id": "invite-friends.st2.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "可明天才是我的生日！现在是七月！",
+        "可今天不是我的生日！我的生日在六月！",
+        "今天就是我的生日！谢谢大家！"
+      ],
+      "answer": "可今天不是我的生日！我的生日在六月！",
+      "hideLine": 10,
+      "explain": "isn't today 是“不是今天”，in June 是“在六月”。"
+    },
+    {
+      "id": "invite-friends.st2.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "玛尔塔为什么给西奥办派对？",
+      "options": [
+        "He is new in the building.",
+        "He always helps everyone.",
+        "He likes loud music."
+      ],
+      "answer": "He always helps everyone.",
+      "explain": "她说 you always help everyone。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "surprise",
+      "cn": "惊喜"
+    },
+    {
+      "word": "neighbour",
+      "cn": "邻居"
+    },
+    {
+      "word": "next door",
+      "cn": "隔壁"
+    },
+    {
+      "word": "guest",
+      "cn": "客人"
+    },
+    {
+      "word": "both",
+      "cn": "两个都"
+    }
+  ]
+}

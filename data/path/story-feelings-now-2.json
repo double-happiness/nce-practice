@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "feelings-now.st2",
+  "unit": "feelings-now",
+  "title": "I'm Not Nervous!",
+  "titleCn": "我才不紧张！",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "grace",
+      "name": "Grace"
+    },
+    {
+      "id": "owen",
+      "name": "Owen"
+    },
+    {
+      "id": "girl",
+      "name": "Little Girl"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is a big night for Grace. The theatre is full.",
+      "cn": "今晚对格蕾丝很重要，剧院里坐满了人。"
+    },
+    {
+      "speaker": "owen",
+      "en": "Are you OK, Grace? Are you nervous?",
+      "cn": "你没事吧，格蕾丝？你紧张吗？"
+    },
+    {
+      "speaker": "grace",
+      "en": "Nervous? No! I'm really excited.",
+      "cn": "紧张？没有！我是真的很兴奋。"
+    },
+    {
+      "speaker": "owen",
+      "en": "Are you sure? Your face is very red.",
+      "cn": "你确定吗？你的脸很红。"
+    },
+    {
+      "speaker": "grace",
+      "en": "I'm fine! I'm just hot.",
+      "cn": "我没事！我只是热。"
+    },
+    {
+      "speaker": "owen",
+      "en": "OK. One minute, Grace. Good luck!",
+      "cn": "好吧。还有一分钟，格蕾丝。祝你好运！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grace is on the stage now. She is alone.",
+      "cn": "格蕾丝现在站在台上，只有她一个人。"
+    },
+    {
+      "speaker": "grace",
+      "en": "Good evening! I'm Grace, and I'm not nervous.",
+      "cn": "晚上好！我是格蕾丝，我不紧张。"
+    },
+    {
+      "speaker": "girl",
+      "en": "Mum, one shoe is red, and one shoe is blue!",
+      "cn": "妈妈，一只鞋是红的，一只鞋是蓝的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone is surprised. Grace is very surprised, too!",
+      "cn": "大家都很惊讶，格蕾丝自己也很惊讶！"
+    },
+    {
+      "speaker": "grace",
+      "en": "Oh no! OK, I'm sorry. I'm really nervous!",
+      "cn": "糟糕！好吧，对不起，我真的很紧张！"
+    },
+    {
+      "speaker": "girl",
+      "en": "You are so funny! You are great!",
+      "cn": "你太有趣了！你真棒！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone is happy, and Grace is not scared now.",
+      "cn": "大家都很开心，格蕾丝现在也不害怕了。"
+    },
+    {
+      "speaker": "owen",
+      "en": "Well done, Grace! Now, where is my blue shoe?",
+      "cn": "演得真好，格蕾丝！那么，我的蓝鞋在哪儿？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "feelings-now.st2.c1",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "紧张？对！我真的很害怕。",
+        "紧张？没有！我是真的很兴奋。",
+        "兴奋？没有！我是真的很紧张。"
+      ],
+      "answer": "紧张？没有！我是真的很兴奋。",
+      "hideLine": 3,
+      "explain": "excited 是“兴奋的”。"
+    },
+    {
+      "id": "feelings-now.st2.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "格蕾丝说自己为什么脸红？",
+      "options": [
+        "She is hot.",
+        "She is angry.",
+        "She is late."
+      ],
+      "answer": "She is hot.",
+      "explain": "她说 I'm just hot。"
+    },
+    {
+      "id": "feelings-now.st2.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "格蕾丝的鞋子有什么问题？",
+      "options": [
+        "They are too old.",
+        "They are very small.",
+        "They are not the same colour."
+      ],
+      "answer": "They are not the same colour.",
+      "explain": "一只是红的，一只是蓝的。"
+    },
+    {
+      "id": "feelings-now.st2.c4",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "so",
+        "You",
+        "funny!",
+        "are"
+      ],
+      "answers": [
+        "You are so funny!"
+      ],
+      "hideLine": 12,
+      "explain": "so 放在形容词 funny 前面。"
+    },
+    {
+      "id": "feelings-now.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "那只蓝鞋是谁的？",
+      "options": [
+        "Grace's",
+        "Owen's",
+        "The little girl's"
+      ],
+      "answer": "Owen's",
+      "explain": "欧文说 my blue shoe，格蕾丝穿错了他的鞋。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "theatre",
+      "cn": "剧院"
+    },
+    {
+      "word": "face",
+      "cn": "脸"
+    },
+    {
+      "word": "stage",
+      "cn": "舞台"
+    },
+    {
+      "word": "shoe",
+      "cn": "鞋"
+    },
+    {
+      "word": "luck",
+      "cn": "运气"
+    }
+  ]
+}

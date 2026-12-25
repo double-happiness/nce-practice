@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "colours-shapes.st1",
+  "unit": "colours-shapes",
+  "title": "Round and Yellow",
+  "titleCn": "又圆又黄",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "leo",
+      "name": "Leo"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is a hot afternoon. Mia is in the garden with her dog, Rocky.",
+      "cn": "这是个炎热的下午。米娅和她的狗洛奇在花园里。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Leo! It is round and yellow, and it is in my room!",
+      "cn": "利奥！那个东西又圆又黄，在我房间里！"
+    },
+    {
+      "speaker": "leo",
+      "en": "OK, Mia! One minute!",
+      "cn": "好的，米娅！等一下！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Leo is in his sister's room. It is very dark.",
+      "cn": "利奥来到妹妹的房间，里面很暗。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Mia! Is it big or small?",
+      "cn": "米娅！它是大的还是小的？"
+    },
+    {
+      "speaker": "mia",
+      "en": "It is small, and it is not heavy!",
+      "cn": "小小的，也不重！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo is back now. A small thing is in his hand.",
+      "cn": "利奥回来了，手里拿着一个小东西。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Here you are. It is small, round and yellow!",
+      "cn": "给你。小小的、圆圆的、黄色的！"
+    },
+    {
+      "speaker": "mia",
+      "en": "Leo, this is a lemon!",
+      "cn": "利奥，这是一个柠檬！"
+    },
+    {
+      "speaker": "leo",
+      "en": "But the shape is right, and the colour is right!",
+      "cn": "可是形状对，颜色也对呀！"
+    },
+    {
+      "speaker": "mia",
+      "en": "It is a yellow ball, Leo! It is for Rocky.",
+      "cn": "是一个黄色的球，利奥！是给洛奇的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the lemon is in Rocky's mouth now!",
+      "cn": "可是柠檬这会儿已经在洛奇嘴里了！"
+    },
+    {
+      "speaker": "mia",
+      "en": "Oh no! Rocky, it is not a ball!",
+      "cn": "糟了！洛奇，那不是球！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rocky's face is so funny. Lemons are not his friends.",
+      "cn": "洛奇的表情太好笑了。柠檬可不是它的朋友。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "colours-shapes.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "米娅的房间怎么样？",
+      "options": [
+        "It is bright.",
+        "It is large.",
+        "It is dark."
+      ],
+      "answer": "It is dark.",
+      "explain": "第 4 行说 It is very dark。"
+    },
+    {
+      "id": "colours-shapes.st1.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "big",
+        "it",
+        "small?",
+        "Is",
+        "or"
+      ],
+      "answers": [
+        "Is it big or small?"
+      ],
+      "hideLine": 5,
+      "explain": "二选一的问句：Is it 开头，两个选择用 or 连接。"
+    },
+    {
+      "id": "colours-shapes.st1.c3",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "大大的，也很重！",
+        "小小的，也不重！",
+        "小小的，但是很重！"
+      ],
+      "answer": "小小的，也不重！",
+      "hideLine": 6,
+      "explain": "small 是“小的”，not heavy 是“不重”。"
+    },
+    {
+      "id": "colours-shapes.st1.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "利奥拿来的是什么？",
+      "options": [
+        "A ball",
+        "A yellow hat",
+        "A lemon"
+      ],
+      "answer": "A lemon",
+      "explain": "第 9 行米娅说 this is a lemon。"
+    },
+    {
+      "id": "colours-shapes.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "米娅本来要的东西是给谁的？",
+      "options": [
+        "Rocky",
+        "Leo",
+        "Her mother"
+      ],
+      "answer": "Rocky",
+      "explain": "第 11 行说 It is for Rocky，洛奇是她的狗。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "garden",
+      "cn": "花园"
+    },
+    {
+      "word": "thing",
+      "cn": "东西"
+    },
+    {
+      "word": "lemon",
+      "cn": "柠檬"
+    },
+    {
+      "word": "ball",
+      "cn": "球"
+    },
+    {
+      "word": "mouth",
+      "cn": "嘴"
+    }
+  ]
+}

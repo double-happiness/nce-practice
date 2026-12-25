@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "getting-to-work.st2",
+  "unit": "getting-to-work",
+  "title": "One Passenger",
+  "titleCn": "唯一的乘客",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "otis",
+      "name": "Otis"
+    },
+    {
+      "id": "man",
+      "name": "Man"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Otis has a small blue boat. Every morning, he has only one passenger.",
+      "cn": "奥蒂斯有一条蓝色小船。每天早上，他只有一位乘客。"
+    },
+    {
+      "speaker": "man",
+      "en": "One passenger? That's not much money.",
+      "cn": "只有一位乘客？那挣不了多少钱。"
+    },
+    {
+      "speaker": "otis",
+      "en": "I know. But I never miss a day.",
+      "cn": "我知道。但我一天也不缺。"
+    },
+    {
+      "speaker": "man",
+      "en": "Is it a long journey?",
+      "cn": "路程很长吗？"
+    },
+    {
+      "speaker": "otis",
+      "en": "Yes. It takes forty minutes to the island, and forty minutes back.",
+      "cn": "对。去岛上要四十分钟，回来也要四十分钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A young woman gets on the boat. She has a big bag of books.",
+      "cn": "一位年轻女士上了船。她带着一大袋书。"
+    },
+    {
+      "speaker": "man",
+      "en": "Is she your daughter?",
+      "cn": "她是你女儿吗？"
+    },
+    {
+      "speaker": "otis",
+      "en": "No. This is Rosa. She is the only teacher on the island.",
+      "cn": "不是。这是罗莎，她是岛上唯一的老师。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I have twelve children in my class. They wait for this boat.",
+      "cn": "我班上有十二个孩子。他们都在等这条船。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man looks at the cold sea. Then he takes out his money.",
+      "cn": "那个男人看着冰冷的大海，然后掏出了钱。"
+    },
+    {
+      "speaker": "otis",
+      "en": "No, thank you. Rosa pays me in a different way.",
+      "cn": "不用，谢谢。罗莎用另一种方式付我船费。"
+    },
+    {
+      "speaker": "man",
+      "en": "How?",
+      "cn": "怎么付？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa opens a book, and Otis reads the first page. He reads slowly, but he reads well.",
+      "cn": "罗莎打开一本书，奥蒂斯念起第一页。他念得慢，但念得很好。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Otis is my student number thirteen!",
+      "cn": "奥蒂斯是我的第十三个学生！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "getting-to-work.st2.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "奥蒂斯每天早上有几位乘客？",
+      "options": [
+        "Forty",
+        "One",
+        "Twelve"
+      ],
+      "answer": "One",
+      "explain": "第 1 行说 he has only one passenger。"
+    },
+    {
+      "id": "getting-to-work.st2.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Is",
+        "journey?",
+        "a",
+        "it",
+        "long"
+      ],
+      "answers": [
+        "Is it a long journey?"
+      ],
+      "hideLine": 4,
+      "explain": "疑问句把 Is 放在主语 it 前面，long 放在 journey 前面。"
+    },
+    {
+      "id": "getting-to-work.st2.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "罗莎是谁？",
+      "options": [
+        "A teacher",
+        "A boat driver",
+        "The daughter of Otis"
+      ],
+      "answer": "A teacher",
+      "explain": "奥蒂斯说她是岛上唯一的老师。"
+    },
+    {
+      "id": "getting-to-work.st2.c4",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我班上有二十个孩子。他们都有一条船。",
+        "我班上有十二个孩子。他们都在等这条船。",
+        "我家里有两个孩子。他们都在等公交车。"
+      ],
+      "answer": "我班上有十二个孩子。他们都在等这条船。",
+      "hideLine": 9,
+      "explain": "twelve 是“十二”，wait for 是“等”。"
+    },
+    {
+      "id": "getting-to-work.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "罗莎怎样付船费？",
+      "options": [
+        "She cleans the boat.",
+        "She cooks for Otis.",
+        "She teaches Otis."
+      ],
+      "answer": "She teaches Otis.",
+      "explain": "奥蒂斯跟她学认字，是她的第十三个学生。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "passenger",
+      "cn": "乘客"
+    },
+    {
+      "word": "island",
+      "cn": "岛"
+    },
+    {
+      "word": "only",
+      "cn": "唯一的；只"
+    },
+    {
+      "word": "pay",
+      "cn": "付钱"
+    },
+    {
+      "word": "sea",
+      "cn": "大海"
+    }
+  ]
+}

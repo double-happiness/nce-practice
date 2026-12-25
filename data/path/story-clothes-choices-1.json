@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "id": "clothes-choices.st1",
+  "unit": "clothes-choices",
+  "title": "The Same Red Shoes",
+  "titleCn": "一样的红鞋",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "maya",
+      "name": "Maya"
+    },
+    {
+      "id": "kim",
+      "name": "Kim"
+    },
+    {
+      "id": "jo",
+      "name": "Jo"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    },
+    {
+      "id": "man",
+      "name": "Man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Maya has got a job interview today. Her clothes are all old.",
+      "cn": "玛雅今天有个工作面试，可她的衣服都旧了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She visits her friends Kim and Jo.",
+      "cn": "她去找朋友金和乔。"
+    },
+    {
+      "speaker": "kim",
+      "en": "You need a white shirt. This one is perfect for you.",
+      "cn": "你需要一件白衬衫。这件很适合你。"
+    },
+    {
+      "speaker": "jo",
+      "en": "And here is my black skirt. It's too small for me.",
+      "cn": "这是我的黑裙子，我穿太小了。"
+    },
+    {
+      "speaker": "kim",
+      "en": "Would you like to try these red shoes?",
+      "cn": "你想试试这双红鞋吗？"
+    },
+    {
+      "speaker": "maya",
+      "en": "They're too big, but I love them. Thank you!",
+      "cn": "有点太大了，但我很喜欢。谢谢你们！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At ten o'clock, Maya is at the office. She is nervous.",
+      "cn": "十点钟，玛雅到了办公室。她很紧张。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The woman at the desk has got the same clothes!",
+      "cn": "前台的女士穿着一模一样的衣服！"
+    },
+    {
+      "speaker": "woman",
+      "en": "Oh no! We're twins!",
+      "cn": "哎呀！我们成双胞胎了！"
+    },
+    {
+      "speaker": "maya",
+      "en": "I'm so sorry. These clothes aren't mine.",
+      "cn": "真不好意思。这些衣服不是我的。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Really? These aren't mine, either. They're my sister's!",
+      "cn": "真的吗？我这身也不是我的，是我姐姐的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They laugh, and Maya isn't nervous now.",
+      "cn": "两个人都笑了，玛雅也不紧张了。"
+    },
+    {
+      "speaker": "man",
+      "en": "Which one is Maya?",
+      "cn": "哪位是玛雅？"
+    },
+    {
+      "speaker": "maya",
+      "en": "The one with the big shoes!",
+      "cn": "鞋子大的那个！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "clothes-choices.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "玛雅今天为什么需要好看的衣服？",
+      "options": [
+        "She has got a party.",
+        "She has got a job interview.",
+        "She has got an exam."
+      ],
+      "answer": "She has got a job interview.",
+      "explain": "第 1 行说她今天有工作面试。"
+    },
+    {
+      "id": "clothes-choices.st1.c2",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "乔的黑裙子怎么了？",
+      "options": [
+        "It is too small for Jo.",
+        "It is too long for Maya.",
+        "It is very old."
+      ],
+      "answer": "It is too small for Jo.",
+      "explain": "乔说 It's too small for me，这里的 me 是乔自己。"
+    },
+    {
+      "id": "clothes-choices.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "前台的女士有什么特别？",
+      "options": [
+        "Her clothes are very old.",
+        "She knows Kim and Jo.",
+        "Her clothes and Maya's are the same."
+      ],
+      "answer": "Her clothes and Maya's are the same.",
+      "explain": "the same clothes 是“一样的衣服”，她和玛雅穿得一模一样。"
+    },
+    {
+      "id": "clothes-choices.st1.c4",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "真的吗？我这身也不是我的，是我姐姐的！",
+        "真的吗？这双鞋是我的，不是我姐姐的！",
+        "真的吗？我这身是新的，是我妈妈买的！"
+      ],
+      "answer": "真的吗？我这身也不是我的，是我姐姐的！",
+      "hideLine": 11,
+      "explain": "aren't mine, either 是“也不是我的”，my sister's 是“我姐姐的”。"
+    },
+    {
+      "id": "clothes-choices.st1.c5",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "one",
+        "Which",
+        "Maya?",
+        "is"
+      ],
+      "answers": [
+        "Which one is Maya?"
+      ],
+      "hideLine": 13,
+      "explain": "问“哪一位”用 Which one，后面接 is。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "interview",
+      "cn": "面试"
+    },
+    {
+      "word": "office",
+      "cn": "办公室"
+    },
+    {
+      "word": "nervous",
+      "cn": "紧张的"
+    },
+    {
+      "word": "either",
+      "cn": "也（用于否定句）"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "likes-hobbies",
+  "points": [
+    {
+      "id": "likes-hobbies.g1",
+      "title": "喜欢什么、讨厌什么：like / love / hate",
+      "explain": "程度由浅到深：like 是“喜欢”，love 是“很喜欢、热爱”，hate 是“讨厌”。后面直接跟东西就行，不用加介词。主语是 he / she / it 或一个人时，动词加 -s：likes、loves、hates。否定用 don't / doesn't，后面的动词还原成原形。",
+      "pattern": "主语 + like / love / hate + 名词",
+      "examples": [
+        {
+          "en": "My uncle loves old guitars.",
+          "cn": "我叔叔特别喜欢旧吉他。"
+        },
+        {
+          "en": "We hate this noisy game.",
+          "cn": "我们讨厌这个吵闹的游戏。"
+        },
+        {
+          "en": "She doesn't like football.",
+          "cn": "她不喜欢足球。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He is like football.",
+          "right": "He likes football.",
+          "why": "like 本身就是动词，前面不用再加 is。"
+        },
+        {
+          "wrong": "She doesn't likes this song.",
+          "right": "She doesn't like this song.",
+          "why": "有了 doesn't，后面的动词用原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "likes-hobbies.g1.q1",
+          "stem": "My sister ___ this game.",
+          "cn": "我姐姐讨厌这个游戏。",
+          "options": [
+            "hate",
+            "hates",
+            "hating",
+            "is hate"
+          ],
+          "answer": "hates",
+          "explain": "my sister 是第三人称单数，hate 加 -s。"
+        },
+        {
+          "id": "likes-hobbies.g1.q2",
+          "stem": "I ___ like fishing.",
+          "cn": "我不喜欢钓鱼。",
+          "options": [
+            "am not",
+            "doesn't",
+            "not",
+            "don't"
+          ],
+          "answer": "don't",
+          "explain": "I 的否定用 don't，后面接动词原形 like。"
+        },
+        {
+          "id": "likes-hobbies.g1.q3",
+          "stem": "___ your parents like music?",
+          "cn": "你父母喜欢音乐吗？",
+          "options": [
+            "Do",
+            "Does",
+            "Are",
+            "Is"
+          ],
+          "answer": "Do",
+          "explain": "your parents 是复数，提问用 Do。"
+        }
+      ],
+      "related": [
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "likes-hobbies.g2",
+      "title": "喜欢做某事：动词加 -ing",
+      "explain": "说“喜欢吃苹果”“喜欢看书”，中文把两个动词连着说；英语里 like、love、hate 后面的动词通常加 -ing：like reading。以不发音的 e 结尾，去 e 再加：dance → dancing。swim、shop 这类短词要双写最后一个字母：swimming、shopping。",
+      "pattern": "like / love / hate + 动词 -ing",
+      "examples": [
+        {
+          "en": "I love dancing with my friends.",
+          "cn": "我很喜欢和朋友跳舞。"
+        },
+        {
+          "en": "He hates getting up early.",
+          "cn": "他讨厌早起。"
+        },
+        {
+          "en": "Do you like cooking at home?",
+          "cn": "你喜欢在家做饭吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like read at night.",
+          "right": "I like reading at night.",
+          "why": "两个动词不能直接连用，read 要变成 reading。"
+        },
+        {
+          "wrong": "She likes swiming.",
+          "right": "She likes swimming.",
+          "why": "swim 加 -ing 时要双写 m。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "likes-hobbies.g2.q1",
+          "stem": "They love ___ in autumn.",
+          "cn": "他们喜欢秋天去露营。",
+          "options": [
+            "camp",
+            "camps",
+            "camping",
+            "are camping"
+          ],
+          "answer": "camping",
+          "explain": "love 后面的动词加 -ing。"
+        },
+        {
+          "id": "likes-hobbies.g2.q2",
+          "stem": "Does he like ___ the guitar?",
+          "cn": "他喜欢弹吉他吗？",
+          "options": [
+            "playing",
+            "plays",
+            "play",
+            "is playing"
+          ],
+          "answer": "playing",
+          "explain": "like 后面用 playing；前面已经有 does 了，但第二个动词仍要加 -ing。"
+        },
+        {
+          "id": "likes-hobbies.g2.q3",
+          "stem": "My mother hates ___ in big shops.",
+          "cn": "我妈妈讨厌在大商店买东西。",
+          "options": [
+            "shop",
+            "shops",
+            "shoping",
+            "shopping"
+          ],
+          "answer": "shopping",
+          "explain": "shop 要双写 p 再加 -ing。"
+        }
+      ],
+      "related": [
+        "动名词"
+      ]
+    },
+    {
+      "id": "likes-hobbies.g3",
+      "title": "“我、他、我们”放在动词后面要变形",
+      "explain": "中文的“他”放哪儿都一样，英语要看位置。做动作的人放在动词前，用 I / he / she / we / they；动作落到谁身上，放在动词或 for、with 这类词后面，用 me / him / her / us / them。you 和 it 两个位置都不变。东西是复数，也用 them。",
+      "pattern": "动词 / 介词 + me / you / him / her / it / us / them",
+      "examples": [
+        {
+          "en": "Anna is my friend. I like her.",
+          "cn": "安娜是我的朋友，我喜欢她。"
+        },
+        {
+          "en": "Our teacher sings with us.",
+          "cn": "我们的老师和我们一起唱歌。"
+        },
+        {
+          "en": "These games are old. He loves them.",
+          "cn": "这些游戏很旧，他很喜欢。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like he.",
+          "right": "I like him.",
+          "why": "放在动词 like 后面，用 him。"
+        },
+        {
+          "wrong": "She plays with I.",
+          "right": "She plays with me.",
+          "why": "介词 with 后面用 me。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "likes-hobbies.g3.q1",
+          "stem": "That is Mr Brown. Do you know ___?",
+          "cn": "那是布朗先生，你认识他吗？",
+          "options": [
+            "he",
+            "his",
+            "him",
+            "he's"
+          ],
+          "answer": "him",
+          "explain": "放在动词 know 后面，用 him。"
+        },
+        {
+          "id": "likes-hobbies.g3.q2",
+          "stem": "I love these songs. My son hates ___.",
+          "cn": "我爱这些歌，我儿子讨厌它们。",
+          "options": [
+            "them",
+            "it",
+            "they",
+            "their"
+          ],
+          "answer": "them",
+          "explain": "these songs 是复数，放在动词后面用 them。"
+        },
+        {
+          "id": "likes-hobbies.g3.q3",
+          "stem": "___ often cook for us.",
+          "cn": "他们常给我们做饭。",
+          "options": [
+            "Them",
+            "They",
+            "Their",
+            "Us"
+          ],
+          "answer": "They",
+          "explain": "这里是做动作的人，放在动词前，用 They。"
+        }
+      ],
+      "related": [
+        "人称代词"
+      ]
+    }
+  ]
+}

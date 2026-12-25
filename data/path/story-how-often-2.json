@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "how-often.st2",
+  "unit": "how-often",
+  "title": "The Empty Bench",
+  "titleCn": "空长椅",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    },
+    {
+      "id": "walter",
+      "name": "Old man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Every Saturday at ten, Rosa walks in the park.",
+      "cn": "每个星期六十点，罗莎都会在公园散步。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An old man always sits on the same bench with his bread.",
+      "cn": "一位老人总是带着面包，坐在同一张长椅上。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Good morning! The ducks are hungry again!",
+      "cn": "早上好！鸭子们又饿了！"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Good morning! They are always hungry!",
+      "cn": "早上好！它们总是很饿！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They chat once a week, but she doesn't know his name.",
+      "cn": "他们每周聊一次天，可她不知道他叫什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This Saturday, the bench is empty.",
+      "cn": "这个星期六，长椅空着。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Where is he? He is never late.",
+      "cn": "他在哪儿？他从不迟到的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A note is on the bench. It says, \"For the woman in the red hat.\"",
+      "cn": "长椅上有一张纸条，写着：“给戴红帽子的女士。”"
+    },
+    {
+      "speaker": "rosa",
+      "en": "A red hat? That's me!",
+      "cn": "红帽子？那就是我！"
+    },
+    {
+      "speaker": "walter",
+      "en": "\"Hello, my friend. My leg is bad, so I am at home this week.\"",
+      "cn": "“你好，我的朋友。我的腿不舒服，所以这周待在家里。”"
+    },
+    {
+      "speaker": "walter",
+      "en": "\"The bread is in the blue box. The ducks eat at ten!\"",
+      "cn": "“面包在蓝盒子里。鸭子们十点开饭！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa gives the bread to the ducks. Then she reads the last line.",
+      "cn": "罗莎把面包喂给鸭子，然后读了最后一行。"
+    },
+    {
+      "speaker": "walter",
+      "en": "\"My flat is over there. My window is the yellow one.\"",
+      "cn": "“我家就在那边，黄色的那扇窗户就是。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa looks at the yellow window. The old man is there with a big smile!",
+      "cn": "罗莎朝黄色的窗户看去，老人正在那里，笑容满面！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "how-often.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "他们多久聊一次天？",
+      "options": [
+        "Every day",
+        "Twice a week",
+        "Once a week"
+      ],
+      "answer": "Once a week",
+      "explain": "第 5 行说 They chat once a week。"
+    },
+    {
+      "id": "how-often.st2.c2",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "is",
+        "never",
+        "late.",
+        "He"
+      ],
+      "answers": [
+        "He is never late."
+      ],
+      "hideLine": 7,
+      "explain": "never 放在 is 后面，late 放在最后。"
+    },
+    {
+      "id": "how-often.st2.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "纸条是写给谁的？",
+      "options": [
+        "The old man",
+        "Rosa",
+        "The ducks"
+      ],
+      "answer": "Rosa",
+      "explain": "罗莎戴着红帽子，她说 That's me!"
+    },
+    {
+      "id": "how-often.st2.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“你好，我的朋友。我的狗不舒服，所以这周待在家里。”",
+        "“你好，我的朋友。我的腿不舒服，所以今天在公园。”",
+        "“你好，我的朋友。我的腿不舒服，所以这周待在家里。”"
+      ],
+      "answer": "“你好，我的朋友。我的腿不舒服，所以这周待在家里。”",
+      "hideLine": 10,
+      "explain": "leg 是腿，at home this week 是“这周在家”。"
+    },
+    {
+      "id": "how-often.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "老人在哪里？",
+      "options": [
+        "At his window",
+        "On the bench",
+        "At the shop"
+      ],
+      "answer": "At his window",
+      "explain": "罗莎看向黄色的窗户，老人就在那里。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "park",
+      "cn": "公园"
+    },
+    {
+      "word": "bench",
+      "cn": "长椅"
+    },
+    {
+      "word": "duck",
+      "cn": "鸭子"
+    },
+    {
+      "word": "note",
+      "cn": "纸条"
+    },
+    {
+      "word": "leg",
+      "cn": "腿"
+    }
+  ]
+}

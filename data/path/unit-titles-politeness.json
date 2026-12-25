@@ -1,0 +1,2007 @@
+{
+  "format": 1,
+  "id": "titles-politeness",
+  "title": "先生还是女士",
+  "cefr": "A1",
+  "grammar": [
+    "复习 be 动词的肯定句、否定句和疑问句。",
+    "称呼别人用 Mr / Mrs / Ms + 姓，如 Mr Brown；不知道姓时，对男士用 sir，对女士用 madam。"
+  ],
+  "words": [
+    {
+      "word": "Mr",
+      "pos": "n.",
+      "cn": "先生（用在姓前）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "Mrs",
+      "pos": "n.",
+      "cn": "太太（用在已婚女士的姓前）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "Ms",
+      "pos": "n.",
+      "cn": "女士（用在姓前）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "sir",
+      "pos": "n.",
+      "cn": "先生（不带姓，单独称呼）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "madam",
+      "pos": "n.",
+      "cn": "女士（不带姓，单独称呼）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "afternoon",
+      "pos": "n.",
+      "cn": "下午",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bye",
+      "pos": "int.",
+      "cn": "拜拜",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "pardon",
+      "pos": "int.",
+      "cn": "请再说一遍",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "thanks",
+      "pos": "int.",
+      "cn": "多谢",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "hello",
+      "pos": "int.",
+      "cn": "你好",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "student",
+      "pos": "n.",
+      "cn": "学生",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "goodbye",
+      "pos": "int.",
+      "cn": "再见",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "engineer",
+      "pos": "n.",
+      "cn": "工程师",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "China",
+      "pos": "n.",
+      "cn": "中国",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "Japan",
+      "pos": "n.",
+      "cn": "日本",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "Chinese",
+      "pos": "adj.",
+      "cn": "中国的；中国人的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "Canada",
+      "pos": "n.",
+      "cn": "加拿大",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "English",
+      "pos": "adj.",
+      "cn": "英国的；英语的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "Brazil",
+      "pos": "n.",
+      "cn": "巴西",
+      "level": 4,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Good afternoon, sir.",
+      "cn": "先生，下午好。",
+      "level": 1
+    },
+    {
+      "en": "I'm so sorry.",
+      "cn": "真对不起。",
+      "level": 2
+    },
+    {
+      "en": "Pardon?",
+      "cn": "您说什么？",
+      "level": 2
+    },
+    {
+      "en": "That's all right.",
+      "cn": "没关系。",
+      "level": 2
+    },
+    {
+      "en": "Thanks a lot.",
+      "cn": "非常感谢。",
+      "level": 3
+    },
+    {
+      "en": "Goodbye, Mrs Lee.",
+      "cn": "李太太，再见。",
+      "level": 4
+    },
+    {
+      "en": "No problem at all.",
+      "cn": "一点问题都没有。",
+      "level": 2
+    },
+    {
+      "en": "Have a nice day.",
+      "cn": "祝你今天愉快。",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "titles-politeness.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Good afternoon, sir.",
+      "cn": "先生，下午好。",
+      "altEn": [
+        "Sir, good afternoon."
+      ],
+      "avoid": [],
+      "target": [
+        "Good afternoon, sir.",
+        "afternoon"
+      ],
+      "reviewWords": [
+        "afternoon"
+      ],
+      "tiles": [
+        "good",
+        "afternoon",
+        "sir"
+      ],
+      "extraTiles": [
+        "madam",
+        "bye"
+      ],
+      "cloze": {
+        "stem": "Good ___, sir.",
+        "answer": "afternoon",
+        "distractors": [
+          "thanks",
+          "goodbye",
+          "hello"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Hello, Mrs Lee.",
+      "cn": "李太太，您好。",
+      "altEn": [
+        "Hi, Mrs Lee.",
+        "Hello there, Mrs Lee.",
+        "Mrs Lee, hello.",
+        "Mrs Lee, hi.",
+        "Mrs Lee, hello there."
+      ],
+      "avoid": [],
+      "target": [
+        "Mrs",
+        "hello"
+      ],
+      "reviewWords": [
+        "Mrs",
+        "hello"
+      ],
+      "tiles": [
+        "hello",
+        "Mrs",
+        "Lee"
+      ],
+      "extraTiles": [
+        "Mr",
+        "sir"
+      ],
+      "cloze": {
+        "stem": "Hello, ___ Lee.",
+        "answer": "Mrs",
+        "distractors": [
+          "Mr",
+          "Sir",
+          "Madam"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "He is Mr Brown.",
+      "cn": "他是布朗先生。",
+      "altEn": [
+        "He's Mr Brown."
+      ],
+      "avoid": [],
+      "target": [
+        "Mr"
+      ],
+      "reviewWords": [
+        "Mr"
+      ],
+      "tiles": [
+        "he",
+        "is",
+        "Mr",
+        "Brown"
+      ],
+      "extraTiles": [
+        "Mrs",
+        "are"
+      ],
+      "cloze": {
+        "stem": "He is ___ Brown.",
+        "answer": "Mr",
+        "distractors": [
+          "Mrs",
+          "Ms",
+          "Madam"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Are you Ms Chen?",
+      "cn": "您是陈女士吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "Ms"
+      ],
+      "reviewWords": [
+        "Ms"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "Ms",
+        "Chen"
+      ],
+      "extraTiles": [
+        "Mr",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Are you ___ Chen?",
+        "answer": "Ms",
+        "distractors": [
+          "Mr",
+          "Sir",
+          "Student"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Good morning, madam.",
+      "cn": "女士，早上好。",
+      "altEn": [
+        "Morning, madam.",
+        "Madam, good morning.",
+        "Madam, morning."
+      ],
+      "avoid": [],
+      "target": [
+        "madam"
+      ],
+      "reviewWords": [
+        "madam"
+      ],
+      "tiles": [
+        "good",
+        "morning",
+        "madam"
+      ],
+      "extraTiles": [
+        "sir",
+        "hello"
+      ],
+      "cloze": {
+        "stem": "Good morning, ___.",
+        "answer": "madam",
+        "distractors": [
+          "sir",
+          "Mr",
+          "Mrs"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Mr Sato is from Japan.",
+      "cn": "佐藤先生来自日本。",
+      "altEn": [
+        "Mr Sato comes from Japan.",
+        "Mr Sato is Japanese."
+      ],
+      "avoid": [],
+      "target": [
+        "Mr",
+        "Japan"
+      ],
+      "reviewWords": [
+        "Mr",
+        "Japan"
+      ],
+      "tiles": [
+        "Mr",
+        "Sato",
+        "is",
+        "from",
+        "Japan"
+      ],
+      "extraTiles": [
+        "sir",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ Sato is from Japan.",
+        "answer": "Mr",
+        "distractors": [
+          "Sir",
+          "Madam",
+          "Mrs"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is Mrs Hill here today?",
+      "cn": "希尔太太今天在这里吗？",
+      "altEn": [
+        "Is Mrs Hill in today?"
+      ],
+      "avoid": [],
+      "target": [
+        "Mrs"
+      ],
+      "reviewWords": [
+        "Mrs"
+      ],
+      "tiles": [
+        "is",
+        "Mrs",
+        "Hill",
+        "here",
+        "today"
+      ],
+      "extraTiles": [
+        "are",
+        "madam"
+      ],
+      "cloze": {
+        "stem": "Is Mrs Hill ___ today?",
+        "answer": "here",
+        "distractors": [
+          "where",
+          "from",
+          "who"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Where is Ms Silva from?",
+      "cn": "席尔瓦女士是哪里人？",
+      "altEn": [
+        "Where's Ms Silva from?",
+        "Where does Ms Silva come from?"
+      ],
+      "avoid": [],
+      "target": [
+        "Ms"
+      ],
+      "reviewWords": [
+        "Ms"
+      ],
+      "tiles": [
+        "where",
+        "is",
+        "Ms",
+        "Silva",
+        "from"
+      ],
+      "extraTiles": [
+        "are",
+        "Mr"
+      ],
+      "cloze": {
+        "stem": "Where is Ms Silva ___?",
+        "answer": "from",
+        "distractors": [
+          "here",
+          "not",
+          "who"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Good afternoon, Mrs Green. I'm Kate.",
+      "cn": "格林太太，下午好，我是凯特。",
+      "altEn": [
+        "Good afternoon, Mrs Green. My name is Kate.",
+        "Good afternoon, Mrs Green. I am Kate.",
+        "Mrs Green, good afternoon. I'm Kate.",
+        "Mrs Green, good afternoon. My name is Kate.",
+        "Mrs Green, good afternoon. I am Kate."
+      ],
+      "avoid": [],
+      "target": [
+        "afternoon",
+        "Mrs"
+      ],
+      "reviewWords": [
+        "afternoon",
+        "Mrs"
+      ],
+      "tiles": [
+        "good",
+        "afternoon",
+        "Mrs",
+        "Green",
+        "I'm",
+        "Kate"
+      ],
+      "extraTiles": [
+        "sir",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Good afternoon, Mrs Green. ___ Kate.",
+        "answer": "I'm",
+        "distractors": [
+          "He's",
+          "They're",
+          "We're"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Mr and Mrs King are from Canada.",
+      "cn": "金先生和金太太来自加拿大。",
+      "altEn": [
+        "Mr and Mrs King come from Canada.",
+        "Mr and Mrs King are Canadian."
+      ],
+      "avoid": [],
+      "target": [
+        "Mr",
+        "Mrs",
+        "Canada"
+      ],
+      "reviewWords": [
+        "Mr",
+        "Mrs",
+        "Canada"
+      ],
+      "tiles": [
+        "Mr",
+        "and",
+        "Mrs",
+        "King",
+        "are",
+        "from",
+        "Canada"
+      ],
+      "extraTiles": [
+        "is",
+        "madam"
+      ],
+      "cloze": {
+        "stem": "Mr and Mrs King ___ from Canada.",
+        "answer": "are",
+        "distractors": [
+          "is",
+          "am",
+          "be"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I'm so sorry.",
+      "cn": "真对不起。",
+      "altEn": [
+        "I'm really sorry.",
+        "I'm very sorry.",
+        "I am so sorry.",
+        "I am really sorry.",
+        "I am very sorry."
+      ],
+      "avoid": [],
+      "target": [
+        "I'm so sorry."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I'm",
+        "so",
+        "sorry"
+      ],
+      "extraTiles": [
+        "is",
+        "late"
+      ],
+      "cloze": {
+        "stem": "I'm so ___.",
+        "answer": "sorry",
+        "distractors": [
+          "afternoon",
+          "madam",
+          "thanks"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "Pardon? What's your name, sir?",
+      "cn": "您说什么？先生，您叫什么名字？",
+      "altEn": [
+        "Sorry? What's your name, sir?",
+        "Pardon? What is your name, sir?",
+        "Sorry? What is your name, sir?",
+        "Pardon? Sir, what's your name?",
+        "Sorry? Sir, what's your name?",
+        "Pardon? Sir, what is your name?",
+        "Sorry? Sir, what is your name?"
+      ],
+      "avoid": [],
+      "target": [
+        "Pardon?",
+        "sir"
+      ],
+      "reviewWords": [
+        "pardon",
+        "sir"
+      ],
+      "tiles": [
+        "pardon",
+        "what's",
+        "your",
+        "name",
+        "sir"
+      ],
+      "extraTiles": [
+        "you",
+        "madam"
+      ],
+      "cloze": {
+        "stem": "Pardon? What's your ___, sir?",
+        "answer": "name",
+        "distractors": [
+          "late",
+          "ready",
+          "here"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "That's all right.",
+      "cn": "没关系。",
+      "altEn": [
+        "That's OK.",
+        "It's all right.",
+        "That's fine.",
+        "That is all right.",
+        "That is OK.",
+        "It is all right.",
+        "That is fine.",
+        "It doesn't matter."
+      ],
+      "avoid": [],
+      "target": [
+        "That's all right."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "that's",
+        "all",
+        "right"
+      ],
+      "extraTiles": [
+        "are",
+        "not"
+      ],
+      "cloze": {
+        "stem": "That's all ___.",
+        "answer": "right",
+        "distractors": [
+          "late",
+          "sorry",
+          "name"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Sorry I'm late, Mrs Lee.",
+      "cn": "李太太，对不起，我迟到了。",
+      "altEn": [
+        "I'm sorry I'm late, Mrs Lee.",
+        "Sorry I am late, Mrs Lee.",
+        "I am sorry I am late, Mrs Lee.",
+        "Mrs Lee, sorry I'm late.",
+        "Mrs Lee, I'm sorry I'm late.",
+        "Mrs Lee, sorry I am late.",
+        "Mrs Lee, I am sorry I am late."
+      ],
+      "avoid": [],
+      "target": [
+        "I'm so sorry.",
+        "Mrs"
+      ],
+      "reviewWords": [
+        "Mrs"
+      ],
+      "tiles": [
+        "sorry",
+        "I'm",
+        "late",
+        "Mrs",
+        "Lee"
+      ],
+      "extraTiles": [
+        "is",
+        "Mr"
+      ],
+      "cloze": {
+        "stem": "Sorry I'm ___, Mrs Lee.",
+        "answer": "late",
+        "distractors": [
+          "afternoon",
+          "thanks",
+          "where"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "No problem at all, sir.",
+      "cn": "先生，一点问题都没有。",
+      "altEn": [
+        "It's no problem at all, sir.",
+        "It is no problem at all, sir.",
+        "Sir, no problem at all.",
+        "Sir, it's no problem at all.",
+        "Sir, it is no problem at all."
+      ],
+      "avoid": [],
+      "target": [
+        "No problem at all.",
+        "sir"
+      ],
+      "reviewWords": [
+        "sir"
+      ],
+      "tiles": [
+        "no",
+        "problem",
+        "at",
+        "all",
+        "sir"
+      ],
+      "extraTiles": [
+        "not",
+        "madam"
+      ],
+      "cloze": {
+        "stem": "No problem ___ all, sir.",
+        "answer": "at",
+        "distractors": [
+          "from",
+          "is",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "I'm sorry, madam. I'm not ready.",
+      "cn": "女士，对不起，我还没准备好。",
+      "altEn": [
+        "Sorry, madam. I'm not ready.",
+        "I am sorry, madam. I am not ready.",
+        "Sorry, madam. I am not ready.",
+        "Madam, I'm sorry. I'm not ready.",
+        "Madam, sorry. I'm not ready.",
+        "Madam, I am sorry. I am not ready.",
+        "Madam, sorry. I am not ready."
+      ],
+      "avoid": [],
+      "target": [
+        "madam"
+      ],
+      "reviewWords": [
+        "madam"
+      ],
+      "tiles": [
+        "I'm",
+        "sorry",
+        "madam",
+        "I'm",
+        "not",
+        "ready"
+      ],
+      "extraTiles": [
+        "no",
+        "sir"
+      ],
+      "cloze": {
+        "stem": "I'm sorry, madam. I'm not ___.",
+        "answer": "ready",
+        "distractors": [
+          "afternoon",
+          "where",
+          "goodbye"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Sorry, are you Mr Lee?",
+      "cn": "抱歉，请问您是李先生吗？",
+      "altEn": [
+        "Excuse me, are you Mr Lee?"
+      ],
+      "avoid": [],
+      "target": [
+        "Mr"
+      ],
+      "reviewWords": [
+        "Mr"
+      ],
+      "tiles": [
+        "sorry",
+        "are",
+        "you",
+        "Mr",
+        "Lee"
+      ],
+      "extraTiles": [
+        "is",
+        "Mrs"
+      ],
+      "cloze": {
+        "stem": "Sorry, are ___ Mr Lee?",
+        "answer": "you",
+        "distractors": [
+          "he",
+          "she",
+          "I"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "That's all right, Tom. You're not late.",
+      "cn": "没关系，汤姆，你没迟到。",
+      "altEn": [
+        "That's OK, Tom. You're not late.",
+        "That's all right, Tom. You aren't late.",
+        "That is all right, Tom. You are not late.",
+        "That's OK, Tom. You aren't late.",
+        "That is OK, Tom. You are not late.",
+        "Tom, that's all right. You're not late.",
+        "Tom, that's OK. You're not late.",
+        "Tom, that's all right. You aren't late.",
+        "Tom, that is all right. You are not late.",
+        "Tom, that's OK. You aren't late.",
+        "Tom, that is OK. You are not late."
+      ],
+      "avoid": [],
+      "target": [
+        "That's all right."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "that's",
+        "all",
+        "right",
+        "Tom",
+        "you're",
+        "not",
+        "late"
+      ],
+      "extraTiles": [
+        "no",
+        "he's"
+      ],
+      "cloze": {
+        "stem": "That's all right, Tom. You're ___ late.",
+        "answer": "not",
+        "distractors": [
+          "no",
+          "is",
+          "am"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I'm so sorry, Ms Chen. Are you OK?",
+      "cn": "真对不起，陈女士，您没事吧？",
+      "altEn": [
+        "I'm really sorry, Ms Chen. Are you OK?",
+        "I'm so sorry, Ms Chen. Are you all right?",
+        "I am so sorry, Ms Chen. Are you OK?",
+        "I am really sorry, Ms Chen. Are you OK?",
+        "I am so sorry, Ms Chen. Are you all right?",
+        "Ms Chen, I'm so sorry. Are you OK?",
+        "Ms Chen, I'm really sorry. Are you OK?",
+        "Ms Chen, I'm so sorry. Are you all right?",
+        "Ms Chen, I am so sorry. Are you OK?",
+        "Ms Chen, I am really sorry. Are you OK?",
+        "Ms Chen, I am so sorry. Are you all right?"
+      ],
+      "avoid": [],
+      "target": [
+        "I'm so sorry.",
+        "Ms"
+      ],
+      "reviewWords": [
+        "Ms"
+      ],
+      "tiles": [
+        "I'm",
+        "so",
+        "sorry",
+        "Ms",
+        "Chen",
+        "are",
+        "you",
+        "OK"
+      ],
+      "extraTiles": [
+        "is",
+        "Mr"
+      ],
+      "cloze": {
+        "stem": "I'm so sorry, Ms Chen. ___ you OK?",
+        "answer": "Are",
+        "distractors": [
+          "Is",
+          "Am",
+          "Be"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "Sorry, sir, he's not here today.",
+      "cn": "抱歉，先生，他今天不在。",
+      "altEn": [
+        "I'm sorry, sir, he's not here today.",
+        "Sorry, sir, he's not in today.",
+        "Sorry, sir, he isn't here today.",
+        "Sorry, sir, he is not here today.",
+        "I'm sorry, sir, he isn't here today.",
+        "I am sorry, sir, he is not here today.",
+        "Sorry, sir, he isn't in today.",
+        "Sorry, sir, he is not in today."
+      ],
+      "avoid": [],
+      "target": [
+        "sir"
+      ],
+      "reviewWords": [
+        "sir"
+      ],
+      "tiles": [
+        "sorry",
+        "sir",
+        "he's",
+        "not",
+        "here",
+        "today"
+      ],
+      "extraTiles": [
+        "no",
+        "she's"
+      ],
+      "cloze": {
+        "stem": "Sorry, sir, ___ not here today.",
+        "answer": "he's",
+        "distractors": [
+          "I'm",
+          "you're",
+          "they're"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Thanks a lot.",
+      "cn": "非常感谢。",
+      "altEn": [
+        "Thank you very much.",
+        "Many thanks.",
+        "Thanks very much.",
+        "Thank you so much.",
+        "Thanks so much."
+      ],
+      "avoid": [],
+      "target": [
+        "Thanks a lot.",
+        "thanks"
+      ],
+      "reviewWords": [
+        "thanks"
+      ],
+      "tiles": [
+        "thanks",
+        "a",
+        "lot"
+      ],
+      "extraTiles": [
+        "an",
+        "sorry"
+      ],
+      "cloze": {
+        "stem": "Thanks a ___.",
+        "answer": "lot",
+        "distractors": [
+          "name",
+          "sorry",
+          "late"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s02",
+      "level": 3,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Thanks for the help, Ms Silva.",
+      "cn": "席尔瓦女士，谢谢您的帮助。",
+      "altEn": [
+        "Thanks for your help, Ms Silva.",
+        "Thank you for your help, Ms Silva.",
+        "Thank you for the help, Ms Silva.",
+        "Ms Silva, thanks for the help.",
+        "Ms Silva, thanks for your help.",
+        "Ms Silva, thank you for your help.",
+        "Ms Silva, thank you for the help."
+      ],
+      "avoid": [],
+      "target": [
+        "thanks",
+        "Ms"
+      ],
+      "reviewWords": [
+        "thanks",
+        "Ms"
+      ],
+      "tiles": [
+        "thanks",
+        "for",
+        "the",
+        "help",
+        "Ms",
+        "Silva"
+      ],
+      "extraTiles": [
+        "from",
+        "Mr"
+      ],
+      "cloze": {
+        "stem": "Thanks ___ the help, Ms Silva.",
+        "answer": "for",
+        "distractors": [
+          "from",
+          "is",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s03",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Thank you, sir. I'm fine.",
+      "cn": "谢谢您，先生，我没事。",
+      "altEn": [
+        "Thanks, sir. I'm fine.",
+        "Thank you, sir. I'm OK.",
+        "Thank you, sir. I am fine.",
+        "Thanks, sir. I am fine.",
+        "Thank you, sir. I am OK.",
+        "Sir, thank you. I'm fine.",
+        "Sir, thanks. I'm fine.",
+        "Sir, thank you. I'm OK.",
+        "Sir, thank you. I am fine.",
+        "Sir, thanks. I am fine.",
+        "Sir, thank you. I am OK."
+      ],
+      "avoid": [],
+      "target": [
+        "sir"
+      ],
+      "reviewWords": [
+        "sir"
+      ],
+      "tiles": [
+        "thank",
+        "you",
+        "sir",
+        "I'm",
+        "fine"
+      ],
+      "extraTiles": [
+        "madam",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Thank ___, sir. I'm fine.",
+        "answer": "you",
+        "distractors": [
+          "I",
+          "he",
+          "she"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s04",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "No, thank you, madam.",
+      "cn": "不用了，谢谢您，女士。",
+      "altEn": [
+        "No, thanks, madam.",
+        "Madam, no, thank you.",
+        "Madam, no, thanks."
+      ],
+      "avoid": [],
+      "target": [
+        "madam"
+      ],
+      "reviewWords": [
+        "madam"
+      ],
+      "tiles": [
+        "no",
+        "thank",
+        "you",
+        "madam"
+      ],
+      "extraTiles": [
+        "not",
+        "sir"
+      ],
+      "cloze": {
+        "stem": "No, ___ you, madam.",
+        "answer": "thank",
+        "distractors": [
+          "sorry",
+          "bye",
+          "name"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s05",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Thank you, everyone. I'm so happy today.",
+      "cn": "谢谢大家，我今天太开心了。",
+      "altEn": [
+        "Thanks, everyone. I'm so happy today.",
+        "Thank you, everyone. I'm really happy today.",
+        "Thank you, everyone. I am so happy today.",
+        "Thanks, everyone. I am so happy today.",
+        "Thank you, everyone. I am really happy today.",
+        "Everyone, thank you. I'm so happy today.",
+        "Everyone, thanks. I'm so happy today.",
+        "Everyone, thank you. I'm really happy today.",
+        "Everyone, thank you. I am so happy today.",
+        "Everyone, thanks. I am so happy today.",
+        "Everyone, thank you. I am really happy today."
+      ],
+      "avoid": [],
+      "target": [
+        "thanks"
+      ],
+      "reviewWords": [
+        "thanks"
+      ],
+      "tiles": [
+        "thank",
+        "you",
+        "everyone",
+        "I'm",
+        "so",
+        "happy",
+        "today"
+      ],
+      "extraTiles": [
+        "sorry",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Thank you, everyone. I'm so ___ today.",
+        "answer": "happy",
+        "distractors": [
+          "goodbye",
+          "name",
+          "thanks"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Thanks, Leo. You're a good student.",
+      "cn": "谢谢你，利奥，你是个好学生。",
+      "altEn": [
+        "Thank you, Leo. You're a good student.",
+        "Thanks, Leo. You are a good student.",
+        "Thank you, Leo. You are a good student.",
+        "Leo, thanks. You're a good student.",
+        "Leo, thank you. You're a good student.",
+        "Leo, thanks. You are a good student.",
+        "Leo, thank you. You are a good student."
+      ],
+      "avoid": [],
+      "target": [
+        "thanks",
+        "student"
+      ],
+      "reviewWords": [
+        "thanks",
+        "student"
+      ],
+      "tiles": [
+        "thanks",
+        "Leo",
+        "you're",
+        "a",
+        "good",
+        "student"
+      ],
+      "extraTiles": [
+        "an",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Thanks, Leo. You're a good ___.",
+        "answer": "student",
+        "distractors": [
+          "happy",
+          "busy",
+          "late"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s07",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Mrs Lee, thank you for the book.",
+      "cn": "李太太，谢谢您送的书。",
+      "altEn": [
+        "Mrs Lee, thanks for the book.",
+        "Thank you for the book, Mrs Lee."
+      ],
+      "avoid": [],
+      "target": [
+        "Mrs"
+      ],
+      "reviewWords": [
+        "Mrs"
+      ],
+      "tiles": [
+        "Mrs",
+        "Lee",
+        "thank",
+        "you",
+        "for",
+        "the",
+        "book"
+      ],
+      "extraTiles": [
+        "sir",
+        "from"
+      ],
+      "cloze": {
+        "stem": "___ Lee, thank you for the book.",
+        "answer": "Mrs",
+        "distractors": [
+          "Mr",
+          "Sir",
+          "Student"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s08",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Are you ready, madam?",
+      "cn": "女士，您准备好了吗？",
+      "altEn": [
+        "Madam, are you ready?"
+      ],
+      "avoid": [],
+      "target": [
+        "madam"
+      ],
+      "reviewWords": [
+        "madam"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "ready",
+        "madam"
+      ],
+      "extraTiles": [
+        "is",
+        "sir"
+      ],
+      "cloze": {
+        "stem": "Are you ___, madam?",
+        "answer": "ready",
+        "distractors": [
+          "goodbye",
+          "thanks",
+          "name"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Thanks a lot for the tea, madam.",
+      "cn": "女士，多谢您的茶。",
+      "altEn": [
+        "Thank you very much for the tea, madam.",
+        "Madam, thanks a lot for the tea.",
+        "Madam, thank you very much for the tea."
+      ],
+      "avoid": [],
+      "target": [
+        "Thanks a lot.",
+        "madam"
+      ],
+      "reviewWords": [
+        "madam"
+      ],
+      "tiles": [
+        "thanks",
+        "a",
+        "lot",
+        "for",
+        "the",
+        "tea",
+        "madam"
+      ],
+      "extraTiles": [
+        "from",
+        "sir"
+      ],
+      "cloze": {
+        "stem": "Thanks a lot for the ___, madam.",
+        "answer": "tea",
+        "distractors": [
+          "late",
+          "happy",
+          "ready"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Are you the engineer, Mr Sato?",
+      "cn": "佐藤先生，您就是那位工程师吗？",
+      "altEn": [
+        "Mr Sato, are you the engineer?"
+      ],
+      "avoid": [],
+      "target": [
+        "Mr",
+        "engineer"
+      ],
+      "reviewWords": [
+        "Mr",
+        "engineer"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "the",
+        "engineer",
+        "Mr",
+        "Sato"
+      ],
+      "extraTiles": [
+        "is",
+        "Mrs"
+      ],
+      "cloze": {
+        "stem": "Are you the ___, Mr Sato?",
+        "answer": "engineer",
+        "distractors": [
+          "ready",
+          "late",
+          "busy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s01",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Goodbye, Mrs Lee.",
+      "cn": "李太太，再见。",
+      "altEn": [
+        "Bye, Mrs Lee.",
+        "Mrs Lee, goodbye.",
+        "Mrs Lee, bye."
+      ],
+      "avoid": [],
+      "target": [
+        "Goodbye, Mrs Lee.",
+        "goodbye"
+      ],
+      "reviewWords": [
+        "goodbye"
+      ],
+      "tiles": [
+        "goodbye",
+        "Mrs",
+        "Lee"
+      ],
+      "extraTiles": [
+        "hello",
+        "Mr"
+      ],
+      "cloze": {
+        "stem": "___, Mrs Lee.",
+        "answer": "Goodbye",
+        "distractors": [
+          "Late",
+          "Ready",
+          "Where"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Have a nice day, madam.",
+      "cn": "女士，祝您今天愉快。",
+      "altEn": [
+        "Have a good day, madam.",
+        "Have a lovely day, madam.",
+        "Madam, have a nice day.",
+        "Madam, have a good day.",
+        "Madam, have a lovely day."
+      ],
+      "avoid": [],
+      "target": [
+        "Have a nice day.",
+        "madam"
+      ],
+      "reviewWords": [
+        "madam"
+      ],
+      "tiles": [
+        "have",
+        "a",
+        "nice",
+        "day",
+        "madam"
+      ],
+      "extraTiles": [
+        "sir",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Have a nice ___, madam.",
+        "answer": "day",
+        "distractors": [
+          "late",
+          "thanks",
+          "tired"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s03",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Bye, Kate. See you this afternoon.",
+      "cn": "再见，凯特，下午见。",
+      "altEn": [
+        "Goodbye, Kate. See you this afternoon.",
+        "Kate, bye. See you this afternoon.",
+        "Kate, goodbye. See you this afternoon."
+      ],
+      "avoid": [],
+      "target": [
+        "bye",
+        "afternoon"
+      ],
+      "reviewWords": [
+        "bye",
+        "afternoon"
+      ],
+      "tiles": [
+        "bye",
+        "Kate",
+        "see",
+        "you",
+        "this",
+        "afternoon"
+      ],
+      "extraTiles": [
+        "hello",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Bye, Kate. ___ you this afternoon.",
+        "answer": "See",
+        "distractors": [
+          "Is",
+          "Are",
+          "Thanks"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Bye for now, Tom.",
+      "cn": "汤姆，回头见。",
+      "altEn": [
+        "See you later, Tom.",
+        "Tom, bye for now.",
+        "Tom, see you later."
+      ],
+      "avoid": [],
+      "target": [
+        "bye"
+      ],
+      "reviewWords": [
+        "bye"
+      ],
+      "tiles": [
+        "bye",
+        "for",
+        "now",
+        "Tom"
+      ],
+      "extraTiles": [
+        "from",
+        "hello"
+      ],
+      "cloze": {
+        "stem": "Bye ___ now, Tom.",
+        "answer": "for",
+        "distractors": [
+          "from",
+          "is",
+          "are"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Thank you for today, sir. Goodbye.",
+      "cn": "先生，今天谢谢您，再见。",
+      "altEn": [
+        "Thanks for today, sir. Goodbye.",
+        "Thank you for today, sir. Bye.",
+        "Sir, thank you for today. Goodbye.",
+        "Sir, thanks for today. Goodbye.",
+        "Sir, thank you for today. Bye."
+      ],
+      "avoid": [],
+      "target": [
+        "sir",
+        "goodbye"
+      ],
+      "reviewWords": [
+        "sir",
+        "goodbye"
+      ],
+      "tiles": [
+        "thank",
+        "you",
+        "for",
+        "today",
+        "sir",
+        "goodbye"
+      ],
+      "extraTiles": [
+        "madam",
+        "hello"
+      ],
+      "cloze": {
+        "stem": "___ you for today, sir. Goodbye.",
+        "answer": "Thank",
+        "distractors": [
+          "Pardon",
+          "Sorry",
+          "Hello"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s06",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Sorry, I'm late for work. Bye!",
+      "cn": "对不起，我上班要迟到了，拜拜！",
+      "altEn": [
+        "Sorry, I'm late for work. Goodbye!",
+        "Sorry, I am late for work. Bye!",
+        "Sorry, I am late for work. Goodbye!"
+      ],
+      "avoid": [],
+      "target": [
+        "bye"
+      ],
+      "reviewWords": [
+        "bye"
+      ],
+      "tiles": [
+        "sorry",
+        "I'm",
+        "late",
+        "for",
+        "work",
+        "bye"
+      ],
+      "extraTiles": [
+        "is",
+        "hello"
+      ],
+      "cloze": {
+        "stem": "Sorry, I'm ___ for work. Bye!",
+        "answer": "late",
+        "distractors": [
+          "thanks",
+          "goodbye",
+          "afternoon"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s07",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Goodbye, sir. Have a nice day.",
+      "cn": "先生，再见，祝您今天愉快。",
+      "altEn": [
+        "Bye, sir. Have a nice day.",
+        "Goodbye, sir. Have a good day.",
+        "Sir, goodbye. Have a nice day.",
+        "Sir, bye. Have a nice day.",
+        "Sir, goodbye. Have a good day."
+      ],
+      "avoid": [],
+      "target": [
+        "goodbye",
+        "Have a nice day."
+      ],
+      "reviewWords": [
+        "goodbye"
+      ],
+      "tiles": [
+        "goodbye",
+        "sir",
+        "have",
+        "a",
+        "nice",
+        "day"
+      ],
+      "extraTiles": [
+        "madam",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Goodbye, ___. Have a nice day.",
+        "answer": "sir",
+        "distractors": [
+          "madam",
+          "Mrs",
+          "Mr"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s08",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "See you at school tomorrow, Ms Chen.",
+      "cn": "陈女士，明天学校见。",
+      "altEn": [
+        "See you tomorrow at school, Ms Chen.",
+        "Ms Chen, see you at school tomorrow.",
+        "Ms Chen, see you tomorrow at school."
+      ],
+      "avoid": [],
+      "target": [
+        "Ms"
+      ],
+      "reviewWords": [
+        "Ms"
+      ],
+      "tiles": [
+        "see",
+        "you",
+        "at",
+        "school",
+        "tomorrow",
+        "Ms",
+        "Chen"
+      ],
+      "extraTiles": [
+        "today",
+        "Mr"
+      ],
+      "cloze": {
+        "stem": "See you ___ school tomorrow, Ms Chen.",
+        "answer": "at",
+        "distractors": [
+          "from",
+          "is",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s09",
+      "level": 4,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Goodbye, Brazil. Hello, China!",
+      "cn": "再见，巴西。你好，中国！",
+      "altEn": [
+        "Bye, Brazil. Hello, China!"
+      ],
+      "avoid": [],
+      "target": [
+        "goodbye",
+        "Brazil",
+        "hello",
+        "China"
+      ],
+      "reviewWords": [
+        "goodbye",
+        "Brazil",
+        "hello",
+        "China"
+      ],
+      "tiles": [
+        "goodbye",
+        "Brazil",
+        "hello",
+        "China"
+      ],
+      "extraTiles": [
+        "Chinese",
+        "sorry"
+      ],
+      "cloze": {
+        "stem": "Goodbye, ___. Hello, China!",
+        "answer": "Brazil",
+        "distractors": [
+          "Brazilian",
+          "sir",
+          "student"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "titles-politeness.l4.s10",
+      "level": 4,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Thanks for the nice afternoon, Mrs Green.",
+      "cn": "格林太太，谢谢您，今天下午很愉快。",
+      "altEn": [
+        "Thank you for the nice afternoon, Mrs Green.",
+        "Thanks for a nice afternoon, Mrs Green.",
+        "Mrs Green, thanks for the nice afternoon.",
+        "Mrs Green, thank you for the nice afternoon.",
+        "Mrs Green, thanks for a nice afternoon."
+      ],
+      "avoid": [],
+      "target": [
+        "thanks",
+        "afternoon"
+      ],
+      "reviewWords": [
+        "thanks",
+        "afternoon"
+      ],
+      "tiles": [
+        "thanks",
+        "for",
+        "the",
+        "nice",
+        "afternoon",
+        "Mrs",
+        "Green"
+      ],
+      "extraTiles": [
+        "from",
+        "Mr"
+      ],
+      "cloze": {
+        "stem": "Thanks for the ___ afternoon, Mrs Green.",
+        "answer": "nice",
+        "distractors": [
+          "here",
+          "sorry",
+          "thanks"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

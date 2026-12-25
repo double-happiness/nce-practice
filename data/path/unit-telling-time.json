@@ -1,0 +1,1901 @@
+{
+  "format": 1,
+  "id": "telling-time",
+  "title": "几点几分",
+  "cefr": "A1",
+  "grammar": [
+    "整点说 five o'clock，半点说 half past nine（九点半）。",
+    "30 分以内用 past：ten past two；超过 30 分用 to，表示“差几分到下一点”：a quarter to six（五点四十五）。",
+    "问具体时间用 What time ...?，回答用 at + 钟点。"
+  ],
+  "words": [
+    {
+      "word": "quarter",
+      "pos": "n.",
+      "cn": "一刻钟；四分之一",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "o'clock",
+      "pos": "adv.",
+      "cn": "……点整",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "noon",
+      "pos": "n.",
+      "cn": "中午十二点",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "forty",
+      "pos": "num.",
+      "cn": "四十",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "sixty",
+      "pos": "num.",
+      "cn": "六十",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "ninety",
+      "pos": "num.",
+      "cn": "九十",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "wake",
+      "pos": "v.",
+      "cn": "醒来",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "ring",
+      "pos": "v.",
+      "cn": "（铃、电话）响",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "exact",
+      "pos": "adj.",
+      "cn": "准确的；精确的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "sunrise",
+      "pos": "n.",
+      "cn": "日出",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "sunset",
+      "pos": "n.",
+      "cn": "日落",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "timetable",
+      "pos": "n.",
+      "cn": "时间表；课程表",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "midday",
+      "pos": "n.",
+      "cn": "正午前后",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bedtime",
+      "pos": "n.",
+      "cn": "就寝时间",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "seventeen",
+      "pos": "num.",
+      "cn": "十七",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "nineteen",
+      "pos": "num.",
+      "cn": "十九",
+      "level": 2,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "half past nine",
+      "cn": "九点半",
+      "level": 1
+    },
+    {
+      "en": "a quarter to six",
+      "cn": "五点四十五分",
+      "level": 2
+    },
+    {
+      "en": "ten past two",
+      "cn": "两点十分",
+      "level": 2
+    },
+    {
+      "en": "What time is it?",
+      "cn": "几点了？",
+      "level": 3
+    },
+    {
+      "en": "at noon",
+      "cn": "在中午",
+      "level": 1
+    },
+    {
+      "en": "wake up at six",
+      "cn": "六点醒来",
+      "level": 1
+    },
+    {
+      "en": "It's five o'clock.",
+      "cn": "五点了。",
+      "level": 1
+    },
+    {
+      "en": "at sunset",
+      "cn": "在日落时分",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "telling-time.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "It's five o'clock.",
+      "cn": "五点了。",
+      "altEn": [
+        "It's five.",
+        "It is five o'clock."
+      ],
+      "avoid": [],
+      "target": [
+        "o'clock",
+        "It's five o'clock."
+      ],
+      "reviewWords": [
+        "o'clock"
+      ],
+      "tiles": [
+        "it's",
+        "five",
+        "o'clock"
+      ],
+      "extraTiles": [
+        "are",
+        "clock"
+      ],
+      "cloze": {
+        "stem": "It's five ___.",
+        "answer": "o'clock",
+        "distractors": [
+          "clock",
+          "clocks",
+          "times"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "It's half past nine now.",
+      "cn": "现在九点半。",
+      "altEn": [
+        "It's nine thirty now.",
+        "Now it's half past nine.",
+        "It is half past nine now."
+      ],
+      "avoid": [],
+      "target": [
+        "half past nine"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it's",
+        "half",
+        "past",
+        "nine",
+        "now"
+      ],
+      "extraTiles": [
+        "are",
+        "to"
+      ],
+      "cloze": {
+        "stem": "It's half ___ nine now.",
+        "answer": "past",
+        "distractors": [
+          "to",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I wake up at six every day.",
+      "cn": "我每天六点醒。",
+      "altEn": [
+        "Every day I wake up at six.",
+        "I wake up at six o'clock every day.",
+        "At six every day, I wake up."
+      ],
+      "avoid": [],
+      "target": [
+        "wake",
+        "wake up at six"
+      ],
+      "reviewWords": [
+        "wake"
+      ],
+      "tiles": [
+        "I",
+        "wake",
+        "up",
+        "at",
+        "six",
+        "every",
+        "day"
+      ],
+      "extraTiles": [
+        "wakes",
+        "on"
+      ],
+      "cloze": {
+        "stem": "I ___ up at six every day.",
+        "answer": "wake",
+        "distractors": [
+          "wakes",
+          "waking",
+          "am wake"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "We have lunch at noon.",
+      "cn": "我们中午十二点吃午饭。",
+      "altEn": [
+        "We eat lunch at noon.",
+        "At noon, we have lunch."
+      ],
+      "avoid": [],
+      "target": [
+        "noon",
+        "at noon"
+      ],
+      "reviewWords": [
+        "noon"
+      ],
+      "tiles": [
+        "we",
+        "have",
+        "lunch",
+        "at",
+        "noon"
+      ],
+      "extraTiles": [
+        "has",
+        "on"
+      ],
+      "cloze": {
+        "stem": "We have lunch ___ noon.",
+        "answer": "at",
+        "distractors": [
+          "on",
+          "of",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The café opens at eight o'clock.",
+      "cn": "咖啡馆八点开门。",
+      "altEn": [
+        "The café opens at eight.",
+        "At eight o'clock, the café opens."
+      ],
+      "avoid": [],
+      "target": [
+        "o'clock"
+      ],
+      "reviewWords": [
+        "o'clock"
+      ],
+      "tiles": [
+        "the",
+        "café",
+        "opens",
+        "at",
+        "eight",
+        "o'clock"
+      ],
+      "extraTiles": [
+        "open",
+        "on"
+      ],
+      "cloze": {
+        "stem": "The café ___ at eight o'clock.",
+        "answer": "opens",
+        "distractors": [
+          "open",
+          "opening",
+          "is open"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "My brother wakes up at half past seven.",
+      "cn": "我弟弟七点半醒。",
+      "altEn": [
+        "My brother wakes up at seven thirty.",
+        "My little brother wakes up at half past seven.",
+        "At half past seven, my brother wakes up."
+      ],
+      "avoid": [],
+      "target": [
+        "wake"
+      ],
+      "reviewWords": [
+        "wake"
+      ],
+      "tiles": [
+        "my",
+        "brother",
+        "wakes",
+        "up",
+        "at",
+        "half",
+        "past",
+        "seven"
+      ],
+      "extraTiles": [
+        "wake",
+        "on"
+      ],
+      "cloze": {
+        "stem": "My brother ___ up at half past seven.",
+        "answer": "wakes",
+        "distractors": [
+          "wake",
+          "waking",
+          "is wake"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The library closes at half past five.",
+      "cn": "图书馆五点半关门。",
+      "altEn": [
+        "The library closes at five thirty.",
+        "At half past five, the library closes."
+      ],
+      "avoid": [],
+      "target": [
+        "half past"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "library",
+        "closes",
+        "at",
+        "half",
+        "past",
+        "five"
+      ],
+      "extraTiles": [
+        "close",
+        "in"
+      ],
+      "cloze": {
+        "stem": "The library ___ at half past five.",
+        "answer": "closes",
+        "distractors": [
+          "close",
+          "closing",
+          "is close"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "It's midday, and I'm very hungry.",
+      "cn": "到正午了，我很饿。",
+      "altEn": [
+        "It's midday, and I'm so hungry.",
+        "It is midday, and I am very hungry."
+      ],
+      "avoid": [],
+      "target": [
+        "midday"
+      ],
+      "reviewWords": [
+        "midday"
+      ],
+      "tiles": [
+        "it's",
+        "midday",
+        "and",
+        "I'm",
+        "very",
+        "hungry"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "It's ___, and I'm very hungry.",
+        "answer": "midday",
+        "distractors": [
+          "evening",
+          "bedtime",
+          "sunrise"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "She goes home at four o'clock.",
+      "cn": "她四点回家。",
+      "altEn": [
+        "She goes home at four.",
+        "At four o'clock, she goes home."
+      ],
+      "avoid": [],
+      "target": [
+        "o'clock"
+      ],
+      "reviewWords": [
+        "o'clock"
+      ],
+      "tiles": [
+        "she",
+        "goes",
+        "home",
+        "at",
+        "four",
+        "o'clock"
+      ],
+      "extraTiles": [
+        "go",
+        "on"
+      ],
+      "cloze": {
+        "stem": "She ___ home at four o'clock.",
+        "answer": "goes",
+        "distractors": [
+          "go",
+          "going",
+          "is go"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is the bank open at midday?",
+      "cn": "银行中午营业吗？",
+      "altEn": [
+        "Is the bank open at noon?",
+        "Does the bank open at midday?"
+      ],
+      "avoid": [],
+      "target": [
+        "midday"
+      ],
+      "reviewWords": [
+        "midday"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "bank",
+        "open",
+        "at",
+        "midday"
+      ],
+      "extraTiles": [
+        "do",
+        "on"
+      ],
+      "cloze": {
+        "stem": "___ the bank open at midday?",
+        "answer": "Is",
+        "distractors": [
+          "Has",
+          "Are",
+          "Do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "It's a quarter to six.",
+      "cn": "现在五点四十五分。",
+      "altEn": [
+        "It's quarter to six.",
+        "It's five forty-five.",
+        "It is a quarter to six."
+      ],
+      "avoid": [],
+      "target": [
+        "quarter",
+        "a quarter to six"
+      ],
+      "reviewWords": [
+        "quarter"
+      ],
+      "tiles": [
+        "it's",
+        "a",
+        "quarter",
+        "to",
+        "six"
+      ],
+      "extraTiles": [
+        "past",
+        "are"
+      ],
+      "cloze": {
+        "stem": "It's a quarter ___ six.",
+        "answer": "to",
+        "distractors": [
+          "past",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "It's ten past two.",
+      "cn": "现在两点十分。",
+      "altEn": [
+        "It's two ten.",
+        "It's ten past two now.",
+        "It is ten past two."
+      ],
+      "avoid": [],
+      "target": [
+        "ten past two"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it's",
+        "ten",
+        "past",
+        "two"
+      ],
+      "extraTiles": [
+        "to",
+        "are"
+      ],
+      "cloze": {
+        "stem": "It's ten ___ two.",
+        "answer": "past",
+        "distractors": [
+          "to",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "School starts at a quarter past eight.",
+      "cn": "学校八点一刻上课。",
+      "altEn": [
+        "School starts at quarter past eight.",
+        "School starts at eight fifteen.",
+        "At a quarter past eight, school starts.",
+        "School begins at a quarter past eight.",
+        "The school starts at a quarter past eight."
+      ],
+      "avoid": [],
+      "target": [
+        "quarter"
+      ],
+      "reviewWords": [
+        "quarter"
+      ],
+      "tiles": [
+        "school",
+        "starts",
+        "at",
+        "a",
+        "quarter",
+        "past",
+        "eight"
+      ],
+      "extraTiles": [
+        "start",
+        "to"
+      ],
+      "cloze": {
+        "stem": "School starts at a quarter ___ eight.",
+        "answer": "past",
+        "distractors": [
+          "to",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "My train is at ten seventeen.",
+      "cn": "我的火车是十点十七分的。",
+      "altEn": [
+        "My train leaves at ten seventeen."
+      ],
+      "avoid": [],
+      "target": [
+        "seventeen"
+      ],
+      "reviewWords": [
+        "seventeen"
+      ],
+      "tiles": [
+        "my",
+        "train",
+        "is",
+        "at",
+        "ten",
+        "seventeen"
+      ],
+      "extraTiles": [
+        "seventy",
+        "on"
+      ],
+      "cloze": {
+        "stem": "My train is ___ ten seventeen.",
+        "answer": "at",
+        "distractors": [
+          "in",
+          "on",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "It's seven forty, and he isn't here.",
+      "cn": "七点四十了，他还没到。",
+      "altEn": [
+        "It's seven forty, and he isn't here yet.",
+        "It's twenty to eight, and he isn't here.",
+        "It is seven forty, and he is not here."
+      ],
+      "avoid": [],
+      "target": [
+        "forty"
+      ],
+      "reviewWords": [
+        "forty"
+      ],
+      "tiles": [
+        "it's",
+        "seven",
+        "forty",
+        "and",
+        "he",
+        "isn't",
+        "here"
+      ],
+      "extraTiles": [
+        "fourteen",
+        "are"
+      ],
+      "cloze": {
+        "stem": "It's seven ___, and he isn't here.",
+        "answer": "forty",
+        "distractors": [
+          "four",
+          "fourteen",
+          "fourth"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The first bus comes at six nineteen.",
+      "cn": "第一班公交车六点十九分来。",
+      "altEn": [
+        "The first bus comes at nineteen minutes past six.",
+        "At six nineteen, the first bus comes."
+      ],
+      "avoid": [],
+      "target": [
+        "nineteen"
+      ],
+      "reviewWords": [
+        "nineteen"
+      ],
+      "tiles": [
+        "the",
+        "first",
+        "bus",
+        "comes",
+        "at",
+        "six",
+        "nineteen"
+      ],
+      "extraTiles": [
+        "come",
+        "ninety"
+      ],
+      "cloze": {
+        "stem": "The first bus ___ at six nineteen.",
+        "answer": "comes",
+        "distractors": [
+          "come",
+          "coming",
+          "is come"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "English class finishes at twenty to four.",
+      "cn": "英语课三点四十下课。",
+      "altEn": [
+        "English class finishes at three forty.",
+        "The English class finishes at twenty to four.",
+        "At twenty to four, English class finishes."
+      ],
+      "avoid": [],
+      "target": [
+        "finish"
+      ],
+      "reviewWords": [
+        "finish"
+      ],
+      "tiles": [
+        "English",
+        "class",
+        "finishes",
+        "at",
+        "twenty",
+        "to",
+        "four"
+      ],
+      "extraTiles": [
+        "past",
+        "finish"
+      ],
+      "cloze": {
+        "stem": "English class finishes at twenty ___ four.",
+        "answer": "to",
+        "distractors": [
+          "past",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Dad gets home at a quarter past six.",
+      "cn": "爸爸六点一刻到家。",
+      "altEn": [
+        "Dad gets home at quarter past six.",
+        "Dad gets home at six fifteen.",
+        "At a quarter past six, Dad gets home."
+      ],
+      "avoid": [],
+      "target": [
+        "quarter"
+      ],
+      "reviewWords": [
+        "quarter"
+      ],
+      "tiles": [
+        "dad",
+        "gets",
+        "home",
+        "at",
+        "a",
+        "quarter",
+        "past",
+        "six"
+      ],
+      "extraTiles": [
+        "get",
+        "to"
+      ],
+      "cloze": {
+        "stem": "Dad gets home at a ___ past six.",
+        "answer": "quarter",
+        "distractors": [
+          "half",
+          "forty",
+          "o'clock"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "It's five to nine, and you're late.",
+      "cn": "八点五十五了，你迟到了。",
+      "altEn": [
+        "It's eight fifty-five, and you're late.",
+        "It is five to nine, and you are late."
+      ],
+      "avoid": [],
+      "target": [
+        "five to nine"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it's",
+        "five",
+        "to",
+        "nine",
+        "and",
+        "you're",
+        "late"
+      ],
+      "extraTiles": [
+        "past",
+        "your"
+      ],
+      "cloze": {
+        "stem": "It's five to nine, and ___ late.",
+        "answer": "you're",
+        "distractors": [
+          "your",
+          "you",
+          "yours"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I leave home at ten to eight.",
+      "cn": "我七点五十出门。",
+      "altEn": [
+        "I leave home at seven fifty.",
+        "I leave the house at ten to eight.",
+        "At ten to eight, I leave home."
+      ],
+      "avoid": [],
+      "target": [
+        "ten to eight"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "leave",
+        "home",
+        "at",
+        "ten",
+        "to",
+        "eight"
+      ],
+      "extraTiles": [
+        "past",
+        "leaves"
+      ],
+      "cloze": {
+        "stem": "I ___ home at ten to eight.",
+        "answer": "leave",
+        "distractors": [
+          "leaves",
+          "leaving",
+          "am leave"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "What time is it?",
+      "cn": "几点了？",
+      "altEn": [
+        "What's the time?",
+        "What time is it now?"
+      ],
+      "avoid": [],
+      "target": [
+        "What time is it?"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "what",
+        "time",
+        "is",
+        "it"
+      ],
+      "extraTiles": [
+        "are",
+        "clock"
+      ],
+      "cloze": {
+        "stem": "What ___ is it?",
+        "answer": "time",
+        "distractors": [
+          "clock",
+          "noon",
+          "o'clock"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "What time does your alarm ring?",
+      "cn": "你的闹钟几点响？",
+      "altEn": [
+        "When does your alarm ring?",
+        "What time does your alarm go off?"
+      ],
+      "avoid": [],
+      "target": [
+        "ring"
+      ],
+      "reviewWords": [
+        "ring"
+      ],
+      "tiles": [
+        "what",
+        "time",
+        "does",
+        "your",
+        "alarm",
+        "ring"
+      ],
+      "extraTiles": [
+        "rings",
+        "is"
+      ],
+      "cloze": {
+        "stem": "What time does your alarm ___?",
+        "answer": "ring",
+        "distractors": [
+          "rings",
+          "ringing",
+          "to ring"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "What's the exact time now?",
+      "cn": "现在的准确时间是几点？",
+      "altEn": [
+        "What is the exact time right now?",
+        "What is the exact time now?"
+      ],
+      "avoid": [],
+      "target": [
+        "exact"
+      ],
+      "reviewWords": [
+        "exact"
+      ],
+      "tiles": [
+        "what's",
+        "the",
+        "exact",
+        "time",
+        "now"
+      ],
+      "extraTiles": [
+        "exactly",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What's the ___ time now?",
+        "answer": "exact",
+        "distractors": [
+          "exactly",
+          "time",
+          "forty"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "When do the children have breakfast?",
+      "cn": "孩子们什么时候吃早饭？",
+      "altEn": [
+        "When do the children eat breakfast?",
+        "What time do the children have breakfast?"
+      ],
+      "avoid": [],
+      "target": [
+        "breakfast"
+      ],
+      "reviewWords": [
+        "breakfast"
+      ],
+      "tiles": [
+        "when",
+        "do",
+        "the",
+        "children",
+        "have",
+        "breakfast"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "When ___ the children have breakfast?",
+        "answer": "do",
+        "distractors": [
+          "does",
+          "are",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Is nine o'clock your bedtime?",
+      "cn": "九点是你的睡觉时间吗？",
+      "altEn": [
+        "Is your bedtime nine o'clock?"
+      ],
+      "avoid": [],
+      "target": [
+        "bedtime"
+      ],
+      "reviewWords": [
+        "bedtime"
+      ],
+      "tiles": [
+        "is",
+        "nine",
+        "o'clock",
+        "your",
+        "bedtime"
+      ],
+      "extraTiles": [
+        "does",
+        "bed"
+      ],
+      "cloze": {
+        "stem": "Is nine o'clock your ___?",
+        "answer": "bedtime",
+        "distractors": [
+          "bed",
+          "sleep",
+          "sleeps"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is the new timetable on the wall?",
+      "cn": "新的时间表在墙上吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "timetable"
+      ],
+      "reviewWords": [
+        "timetable"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "new",
+        "timetable",
+        "on",
+        "the",
+        "wall"
+      ],
+      "extraTiles": [
+        "does",
+        "in"
+      ],
+      "cloze": {
+        "stem": "Is the new ___ on the wall?",
+        "answer": "timetable",
+        "distractors": [
+          "o'clock",
+          "time",
+          "midday"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "When does the bank close?",
+      "cn": "银行什么时候关门？",
+      "altEn": [
+        "What time does the bank close?"
+      ],
+      "avoid": [],
+      "target": [
+        "What time"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "when",
+        "does",
+        "the",
+        "bank",
+        "close"
+      ],
+      "extraTiles": [
+        "closes",
+        "is"
+      ],
+      "cloze": {
+        "stem": "When does the bank ___?",
+        "answer": "close",
+        "distractors": [
+          "closes",
+          "closing",
+          "closed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Do you wake up early at the weekend?",
+      "cn": "你周末醒得早吗？",
+      "altEn": [
+        "Do you wake up early on the weekend?",
+        "Do you wake up early at weekends?"
+      ],
+      "avoid": [],
+      "target": [
+        "wake"
+      ],
+      "reviewWords": [
+        "wake"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "wake",
+        "up",
+        "early",
+        "at",
+        "the",
+        "weekend"
+      ],
+      "extraTiles": [
+        "does",
+        "wakes"
+      ],
+      "cloze": {
+        "stem": "Do you ___ up early at the weekend?",
+        "answer": "wake",
+        "distractors": [
+          "wakes",
+          "waking",
+          "woke"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "My phone rings at six every morning.",
+      "cn": "我的手机每天早上六点响。",
+      "altEn": [
+        "Every morning my phone rings at six.",
+        "My phone rings every morning at six.",
+        "At six every morning, my phone rings.",
+        "My phone rings at six o'clock every morning."
+      ],
+      "avoid": [],
+      "target": [
+        "ring"
+      ],
+      "reviewWords": [
+        "ring"
+      ],
+      "tiles": [
+        "my",
+        "phone",
+        "rings",
+        "at",
+        "six",
+        "every",
+        "morning"
+      ],
+      "extraTiles": [
+        "ring",
+        "on"
+      ],
+      "cloze": {
+        "stem": "My phone ___ at six every morning.",
+        "answer": "rings",
+        "distractors": [
+          "ring",
+          "ringing",
+          "is ring"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "What time is your English lesson?",
+      "cn": "你的英语课是几点？",
+      "altEn": [
+        "When is your English lesson?",
+        "What time is your English class?"
+      ],
+      "avoid": [],
+      "target": [
+        "What time"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "what",
+        "time",
+        "is",
+        "your",
+        "English",
+        "lesson"
+      ],
+      "extraTiles": [
+        "does",
+        "at"
+      ],
+      "cloze": {
+        "stem": "What time ___ your English lesson?",
+        "answer": "is",
+        "distractors": [
+          "does",
+          "are",
+          "do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "We get up at sunrise.",
+      "cn": "我们日出时起床。",
+      "altEn": [
+        "At sunrise, we get up."
+      ],
+      "avoid": [],
+      "target": [
+        "sunrise"
+      ],
+      "reviewWords": [
+        "sunrise"
+      ],
+      "tiles": [
+        "we",
+        "get",
+        "up",
+        "at",
+        "sunrise"
+      ],
+      "extraTiles": [
+        "gets",
+        "sunset"
+      ],
+      "cloze": {
+        "stem": "We get up at ___.",
+        "answer": "sunrise",
+        "distractors": [
+          "sunset",
+          "noon",
+          "midday"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "They go home at sunset.",
+      "cn": "他们日落时回家。",
+      "altEn": [
+        "At sunset, they go home."
+      ],
+      "avoid": [],
+      "target": [
+        "sunset",
+        "at sunset"
+      ],
+      "reviewWords": [
+        "sunset"
+      ],
+      "tiles": [
+        "they",
+        "go",
+        "home",
+        "at",
+        "sunset"
+      ],
+      "extraTiles": [
+        "goes",
+        "sunrise"
+      ],
+      "cloze": {
+        "stem": "They go home ___ sunset.",
+        "answer": "at",
+        "distractors": [
+          "on",
+          "of",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "An hour is sixty minutes.",
+      "cn": "一小时是六十分钟。",
+      "altEn": [
+        "One hour is sixty minutes.",
+        "An hour has sixty minutes.",
+        "There are sixty minutes in an hour."
+      ],
+      "avoid": [],
+      "target": [
+        "sixty"
+      ],
+      "reviewWords": [
+        "sixty"
+      ],
+      "tiles": [
+        "an",
+        "hour",
+        "is",
+        "sixty",
+        "minutes"
+      ],
+      "extraTiles": [
+        "are",
+        "sixteen"
+      ],
+      "cloze": {
+        "stem": "An hour is ___ minutes.",
+        "answer": "sixty",
+        "distractors": [
+          "six",
+          "sixteen",
+          "sixth"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Our English class is ninety minutes long.",
+      "cn": "我们的英语课长九十分钟。",
+      "altEn": [
+        "Our English lesson is ninety minutes long.",
+        "Our English class is an hour and a half long."
+      ],
+      "avoid": [],
+      "target": [
+        "ninety"
+      ],
+      "reviewWords": [
+        "ninety"
+      ],
+      "tiles": [
+        "our",
+        "English",
+        "class",
+        "is",
+        "ninety",
+        "minutes",
+        "long"
+      ],
+      "extraTiles": [
+        "nineteen",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Our English class is ___ minutes long.",
+        "answer": "ninety",
+        "distractors": [
+          "nine",
+          "nineteen",
+          "ninth"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "I have breakfast at a quarter to seven.",
+      "cn": "我六点四十五吃早饭。",
+      "altEn": [
+        "I have breakfast at quarter to seven.",
+        "I eat breakfast at a quarter to seven.",
+        "I have breakfast at six forty-five.",
+        "At a quarter to seven, I have breakfast."
+      ],
+      "avoid": [],
+      "target": [
+        "quarter"
+      ],
+      "reviewWords": [
+        "quarter"
+      ],
+      "tiles": [
+        "I",
+        "have",
+        "breakfast",
+        "at",
+        "a",
+        "quarter",
+        "to",
+        "seven"
+      ],
+      "extraTiles": [
+        "has",
+        "past"
+      ],
+      "cloze": {
+        "stem": "I have breakfast at a ___ to seven.",
+        "answer": "quarter",
+        "distractors": [
+          "half",
+          "forty",
+          "clock"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "What time is sunset today?",
+      "cn": "今天几点日落？",
+      "altEn": [
+        "When is sunset today?",
+        "What time is sunset?"
+      ],
+      "avoid": [],
+      "target": [
+        "sunset"
+      ],
+      "reviewWords": [
+        "sunset"
+      ],
+      "tiles": [
+        "what",
+        "time",
+        "is",
+        "sunset",
+        "today"
+      ],
+      "extraTiles": [
+        "sunrise",
+        "does"
+      ],
+      "cloze": {
+        "stem": "___ time is sunset today?",
+        "answer": "What",
+        "distractors": [
+          "Who",
+          "How",
+          "Where"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "At noon, my father has lunch with friends.",
+      "cn": "中午，我爸爸和朋友们一起吃午饭。",
+      "altEn": [
+        "My father has lunch with friends at noon.",
+        "At noon, my dad has lunch with friends."
+      ],
+      "avoid": [],
+      "target": [
+        "noon"
+      ],
+      "reviewWords": [
+        "noon"
+      ],
+      "tiles": [
+        "at",
+        "noon",
+        "my",
+        "father",
+        "has",
+        "lunch",
+        "with",
+        "friends"
+      ],
+      "extraTiles": [
+        "have",
+        "on"
+      ],
+      "cloze": {
+        "stem": "At noon, my father ___ lunch with friends.",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "having",
+          "is have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "He starts at nine and finishes at half past five.",
+      "cn": "他九点上班，五点半下班。",
+      "altEn": [
+        "He starts work at nine and finishes at half past five.",
+        "He starts at nine and finishes at five thirty."
+      ],
+      "avoid": [],
+      "target": [
+        "half past",
+        "start",
+        "finish"
+      ],
+      "reviewWords": [
+        "start",
+        "finish"
+      ],
+      "tiles": [
+        "he",
+        "starts",
+        "at",
+        "nine",
+        "and",
+        "finishes",
+        "at",
+        "half",
+        "past",
+        "five"
+      ],
+      "extraTiles": [
+        "finish",
+        "to"
+      ],
+      "cloze": {
+        "stem": "He starts at nine and ___ at half past five.",
+        "answer": "finishes",
+        "distractors": [
+          "finish",
+          "finishing",
+          "is finish"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "I read at bedtime, not at noon.",
+      "cn": "我睡前看书，不是中午看。",
+      "altEn": [
+        "At bedtime I read, not at noon."
+      ],
+      "avoid": [],
+      "target": [
+        "bedtime",
+        "noon"
+      ],
+      "reviewWords": [
+        "bedtime",
+        "noon"
+      ],
+      "tiles": [
+        "I",
+        "read",
+        "at",
+        "bedtime",
+        "not",
+        "at",
+        "noon"
+      ],
+      "extraTiles": [
+        "reads",
+        "no"
+      ],
+      "cloze": {
+        "stem": "I ___ at bedtime, not at noon.",
+        "answer": "read",
+        "distractors": [
+          "reads",
+          "reading",
+          "am read"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "telling-time.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "Our train is at five to six, not five past.",
+      "cn": "我们的火车是五点五十五，不是六点零五。",
+      "altEn": [
+        "Our train is at five to six, not five past six."
+      ],
+      "avoid": [],
+      "target": [
+        "five to six"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "our",
+        "train",
+        "is",
+        "at",
+        "five",
+        "to",
+        "six",
+        "not",
+        "five",
+        "past"
+      ],
+      "extraTiles": [
+        "no",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Our train is at five to six, ___ five past.",
+        "answer": "not",
+        "distractors": [
+          "no",
+          "don't",
+          "isn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

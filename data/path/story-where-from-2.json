@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "id": "where-from.st2",
+  "unit": "where-from",
+  "title": "Jambo!",
+  "titleCn": "一句家乡话",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "marco",
+      "name": "Marco"
+    },
+    {
+      "id": "zuri",
+      "name": "Zuri"
+    },
+    {
+      "id": "jane",
+      "name": "Jane"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Three students are online. Zuri is new today.",
+      "cn": "三个学生在线上，祖莉今天是新来的。"
+    },
+    {
+      "speaker": "marco",
+      "en": "Hi, Zuri! I'm Marco, and I'm Italian. Are you French?",
+      "cn": "嗨，祖莉！我是马可，意大利人。你是法国人吗？"
+    },
+    {
+      "speaker": "zuri",
+      "en": "No, I'm not French.",
+      "cn": "不，我不是法国人。"
+    },
+    {
+      "speaker": "jane",
+      "en": "I'm Jane, from Canada. Are you Brazilian?",
+      "cn": "我是简，来自加拿大。你是巴西人吗？"
+    },
+    {
+      "speaker": "zuri",
+      "en": "No, sorry! But Brazil is a great country.",
+      "cn": "抱歉，不是！不过巴西是个很棒的国家。"
+    },
+    {
+      "speaker": "marco",
+      "en": "Are you from Mexico, then?",
+      "cn": "那你来自墨西哥吗？"
+    },
+    {
+      "speaker": "zuri",
+      "en": "No! Mexico is very far from here.",
+      "cn": "不！墨西哥离我这儿可远了。"
+    },
+    {
+      "speaker": "jane",
+      "en": "I'm sure now! You are Egyptian!",
+      "cn": "这下我确定了！你是埃及人！"
+    },
+    {
+      "speaker": "zuri",
+      "en": "Not Egypt! OK, here is a word from home. Jambo!",
+      "cn": "不是埃及！好吧，说一句我的家乡话：Jambo！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marco and Jane are quiet. An old man is at Marco's door.",
+      "cn": "马可和简都不说话了。马可的门口站着一位老人。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Jambo, Zuri! You are from Kenya!",
+      "cn": "Jambo，祖莉！你来自肯尼亚！"
+    },
+    {
+      "speaker": "zuri",
+      "en": "Yes, I am! Are you from Kenya, too?",
+      "cn": "对，没错！您也是肯尼亚人吗？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "No, I'm Italian, but my old school is in Kenya!",
+      "cn": "不，我是意大利人，不过我的母校在肯尼亚！"
+    },
+    {
+      "speaker": "marco",
+      "en": "Grandpa! You are full of surprises!",
+      "cn": "爷爷！您可真让人意外！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "where-from.st2.c1",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，我不是法国人。",
+        "是的，我是法国人。",
+        "不，她不是法国人。"
+      ],
+      "answer": "不，我不是法国人。",
+      "hideLine": 3,
+      "explain": "I'm not French 是“我不是法国人”。"
+    },
+    {
+      "id": "where-from.st2.c2",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "简来自哪里？",
+      "options": [
+        "Italy",
+        "Canada",
+        "Brazil"
+      ],
+      "answer": "Canada",
+      "explain": "她说 I'm Jane, from Canada。"
+    },
+    {
+      "id": "where-from.st2.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Mexico,",
+        "you",
+        "then?",
+        "Are",
+        "from"
+      ],
+      "answers": [
+        "Are you from Mexico, then?"
+      ],
+      "hideLine": 6,
+      "explain": "疑问句把 are 放到 you 前面。"
+    },
+    {
+      "id": "where-from.st2.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "祖莉来自哪个国家？",
+      "options": [
+        "Egypt",
+        "Mexico",
+        "Kenya"
+      ],
+      "answer": "Kenya",
+      "explain": "爷爷听懂了 Jambo，说 You are from Kenya。"
+    },
+    {
+      "id": "where-from.st2.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "关于爷爷，哪一句是对的？",
+      "options": [
+        "He is Italian.",
+        "He is Kenyan.",
+        "He is a new student."
+      ],
+      "answer": "He is Italian.",
+      "explain": "他说 I'm Italian，只是在肯尼亚上过学。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "online",
+      "cn": "在线的"
+    },
+    {
+      "word": "word",
+      "cn": "词；话"
+    },
+    {
+      "word": "home",
+      "cn": "家；家乡"
+    },
+    {
+      "word": "far",
+      "cn": "远的"
+    },
+    {
+      "word": "surprise",
+      "cn": "意外；惊喜"
+    }
+  ]
+}

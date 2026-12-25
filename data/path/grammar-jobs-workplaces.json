@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "jobs-workplaces",
+  "points": [
+    {
+      "id": "jobs-workplaces.g1",
+      "title": "问职业：What does he / she do?",
+      "explain": "字面是“他做什么”，实际是问“他是做什么工作的”。第一个 does 帮助提问，最后的 do 才是“做”，两个都不能少。回答直接说职业：She is a nurse. 问对方就用 What do you do?",
+      "pattern": "What does + he / she / 某人 + do? — He / She is a / an + 职业.",
+      "examples": [
+        {
+          "en": "What does your wife do?",
+          "cn": "你妻子是做什么工作的？"
+        },
+        {
+          "en": "What does Leo's sister do?",
+          "cn": "利奥的姐姐是做什么的？"
+        },
+        {
+          "en": "She is a scientist at a big company.",
+          "cn": "她是一家大公司的科学家。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What does he?",
+          "right": "What does he do?",
+          "why": "少了表示“做”的 do，句子不完整。"
+        },
+        {
+          "wrong": "What is she do?",
+          "right": "What does she do?",
+          "why": "句中有动词 do，提问要用 does，不用 is。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "jobs-workplaces.g1.q1",
+          "stem": "What ___ your brother do?",
+          "cn": "你哥哥是做什么工作的？",
+          "options": [
+            "are",
+            "do",
+            "does",
+            "is"
+          ],
+          "answer": "does",
+          "explain": "your brother 是一个人，用 does 提问。"
+        },
+        {
+          "id": "jobs-workplaces.g1.q2",
+          "stem": "What does Ms Green ___?",
+          "cn": "格林女士是做什么工作的？",
+          "options": [
+            "do",
+            "doing",
+            "is",
+            "does"
+          ],
+          "answer": "do",
+          "explain": "前面已有 does，后面的动词用原形 do。"
+        },
+        {
+          "id": "jobs-workplaces.g1.q3",
+          "stem": "What does he do? — He ___ a farmer.",
+          "cn": "他是做什么的？他是农民。",
+          "options": [
+            "is",
+            "do",
+            "has",
+            "does"
+          ],
+          "answer": "is",
+          "explain": "说某人是什么职业，用 be 动词 is。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "jobs-workplaces.g2",
+      "title": "他不……、他……吗：doesn't 和 Does",
+      "explain": "主语是 he、she 或一个人时，否定用 doesn't，疑问把 Does 放句首。-s 已经加在 do 上变成 does，后面的动词就要还原：works → doesn't work，has → doesn't have。",
+      "pattern": "主语 + doesn't + 动词原形；Does + 主语 + 动词原形 …?",
+      "examples": [
+        {
+          "en": "Our boss doesn't work at the weekend.",
+          "cn": "我们老板周末不上班。"
+        },
+        {
+          "en": "Does the cleaner have a key?",
+          "cn": "清洁工有钥匙吗？"
+        },
+        {
+          "en": "Where does your cousin work?",
+          "cn": "你表哥在哪里上班？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She doesn't works here.",
+          "right": "She doesn't work here.",
+          "why": "doesn't 后面的动词不加 -s。"
+        },
+        {
+          "wrong": "Do he wear a uniform?",
+          "right": "Does he wear a uniform?",
+          "why": "he 是第三人称单数，用 Does。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "jobs-workplaces.g2.q1",
+          "stem": "The singer ___ drink cold water.",
+          "cn": "这位歌手不喝冷水。",
+          "options": [
+            "isn't",
+            "aren't",
+            "don't",
+            "doesn't"
+          ],
+          "answer": "doesn't",
+          "explain": "主语是一个人，后面有动词 drink，用 doesn't。"
+        },
+        {
+          "id": "jobs-workplaces.g2.q2",
+          "stem": "Does your aunt ___ in a factory?",
+          "cn": "你姑姑在工厂上班吗？",
+          "options": [
+            "worker",
+            "works",
+            "work",
+            "working"
+          ],
+          "answer": "work",
+          "explain": "Does 后面用动词原形。"
+        },
+        {
+          "id": "jobs-workplaces.g2.q3",
+          "stem": "___ the driver know the way?",
+          "cn": "司机认识路吗？",
+          "options": [
+            "Does",
+            "Is",
+            "Are",
+            "Do"
+          ],
+          "answer": "Does",
+          "explain": "the driver 是一个人，know 是动词，用 Does。"
+        }
+      ],
+      "related": [
+        "一般现在时",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "jobs-workplaces.g3",
+      "title": "职业前面别忘了 a / an",
+      "explain": "中文说“他是护士”，英语要说 He is a nurse. 单数职业前要有 a 或 an，读音以元音开头的用 an：an actor、an engineer。几个人时不加 a，职业变复数：They are nurses.",
+      "pattern": "一个人 + is + a / an + 职业；几个人 + are + 职业复数",
+      "examples": [
+        {
+          "en": "My niece is an actor.",
+          "cn": "我侄女是演员。"
+        },
+        {
+          "en": "Those men are farmers.",
+          "cn": "那些男人是农民。"
+        },
+        {
+          "en": "Is Mr Lee a hairdresser?",
+          "cn": "李先生是理发师吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He is dentist.",
+          "right": "He is a dentist.",
+          "why": "单数职业前要加 a。"
+        },
+        {
+          "wrong": "They are a drivers.",
+          "right": "They are drivers.",
+          "why": "复数名词前不用 a。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "jobs-workplaces.g3.q1",
+          "stem": "My cousin is ___ artist.",
+          "cn": "我表妹是艺术家。",
+          "options": [
+            "an",
+            "some",
+            "two",
+            "a"
+          ],
+          "answer": "an",
+          "explain": "artist 读音以元音开头，用 an。"
+        },
+        {
+          "id": "jobs-workplaces.g3.q2",
+          "stem": "His parents are ___.",
+          "cn": "他的父母是科学家。",
+          "options": [
+            "an scientist",
+            "scientist",
+            "scientists",
+            "a scientist"
+          ],
+          "answer": "scientists",
+          "explain": "父母是两个人，用复数 scientists。"
+        },
+        {
+          "id": "jobs-workplaces.g3.q3",
+          "stem": "Is she ___ chef?",
+          "cn": "她是厨师吗？",
+          "options": [
+            "a",
+            "are",
+            "any",
+            "an"
+          ],
+          "answer": "a",
+          "explain": "chef 读音以辅音开头，用 a。"
+        }
+      ],
+      "related": [
+        "冠词a/an",
+        "名词单复数"
+      ]
+    }
+  ]
+}

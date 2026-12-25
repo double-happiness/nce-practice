@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "how-often",
+  "points": [
+    {
+      "id": "how-often.g1",
+      "title": "always、rarely 放哪里",
+      "explain": "从多到少排：always、usually、often、sometimes、rarely、never。位置只记一条：在普通动词前，在 am / is / are 后。所以是 I often walk，但 I am often tired。never 本身就是否定，不再加 don't。",
+      "pattern": "主语 + 频率副词 + 动词；主语 + am / is / are + 频率副词",
+      "examples": [
+        {
+          "en": "She usually goes home by bus.",
+          "cn": "她通常坐公交车回家。"
+        },
+        {
+          "en": "The gym is never empty.",
+          "cn": "健身房从来没有空的时候。"
+        },
+        {
+          "en": "I rarely eat lunch at home.",
+          "cn": "我很少在家吃午饭。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He walks always to school.",
+          "right": "He always walks to school.",
+          "why": "频率副词放在动词 walks 前面。"
+        },
+        {
+          "wrong": "I don't never drink coffee.",
+          "right": "I never drink coffee.",
+          "why": "never 已经是“从不”，不再加 don't。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "how-often.g1.q1",
+          "stem": "The bus ___ late.",
+          "cn": "公交车经常晚点。",
+          "options": [
+            "often is",
+            "does often",
+            "is often",
+            "often"
+          ],
+          "answer": "is often",
+          "explain": "be 动词在前，often 在后。"
+        },
+        {
+          "id": "how-often.g1.q2",
+          "stem": "My sister ___ TV.",
+          "cn": "我姐姐很少看电视。",
+          "options": [
+            "watches rarely",
+            "is rarely watch",
+            "doesn't rarely watch",
+            "rarely watches"
+          ],
+          "answer": "rarely watches",
+          "explain": "rarely 放在动词 watches 前面。"
+        },
+        {
+          "id": "how-often.g1.q3",
+          "stem": "They are ___ busy on Monday.",
+          "cn": "他们星期一总是很忙。",
+          "options": [
+            "always",
+            "every",
+            "much",
+            "once"
+          ],
+          "answer": "always",
+          "explain": "“总是”用 always，放在 are 后面。"
+        }
+      ],
+      "related": [
+        "频率副词",
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "how-often.g2",
+      "title": "How often：多久一次",
+      "explain": "中文的“多久”有两个意思。问“隔多久做一次”用 How often，后面接 do 或 does，再接主语和动词原形。回答可以说次数，如 Once a week.，也可以说 Every day. 或 Never.。注意 How often 不能拆开，不说 How do you often ...?",
+      "pattern": "How often + do / does + 主语 + 动词原形 ?",
+      "examples": [
+        {
+          "en": "How often do you cook?",
+          "cn": "你多久做一次饭？"
+        },
+        {
+          "en": "How often does the bus come?",
+          "cn": "公交车多久来一趟？"
+        },
+        {
+          "en": "How often do they clean the pool?",
+          "cn": "他们多久清洗一次泳池？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How often you read?",
+          "right": "How often do you read?",
+          "why": "有普通动词 read，要加 do。"
+        },
+        {
+          "wrong": "How often does he plays tennis?",
+          "right": "How often does he play tennis?",
+          "why": "有了 does，动词用原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "how-often.g2.q1",
+          "stem": "How often ___ your dad cook?",
+          "cn": "",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "are"
+          ],
+          "answer": "does",
+          "explain": "your dad 是一个人，用 does。"
+        },
+        {
+          "id": "how-often.g2.q2",
+          "stem": "How ___ do you see your cousin? Once a month.",
+          "cn": "",
+          "options": [
+            "many",
+            "much",
+            "often",
+            "old"
+          ],
+          "answer": "often",
+          "explain": "回答是“每月一次”，问的是频率。"
+        },
+        {
+          "id": "how-often.g2.q3",
+          "stem": "How often does she ___ her car?",
+          "cn": "",
+          "options": [
+            "washes",
+            "washing",
+            "is wash",
+            "wash"
+          ],
+          "answer": "wash",
+          "explain": "does 后面用动词原形。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "频率副词"
+      ]
+    },
+    {
+      "id": "how-often.g3",
+      "title": "once、twice、three times",
+      "explain": "“一次”是 once，“两次”是 twice，三次开始才用数字加 times：three times、four times。后面直接加 a week、a month，表示“每周、每月”，中间不用 in 或 every。整个短语一般放在句末：I walk twice a day.",
+      "pattern": "once / twice / 数字 + times + a day / week / month / year",
+      "examples": [
+        {
+          "en": "The baby wakes up twice a night.",
+          "cn": "宝宝一晚上醒两次。"
+        },
+        {
+          "en": "We see the doctor once a year.",
+          "cn": "我们一年看一次医生。"
+        },
+        {
+          "en": "She practises five times a week.",
+          "cn": "她每周练习五次。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I go there two times in a week.",
+          "right": "I go there twice a week.",
+          "why": "“两次”用 twice，“每周”直接说 a week。"
+        },
+        {
+          "wrong": "He calls me three time a day.",
+          "right": "He calls me three times a day.",
+          "why": "三次以上用复数 times。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "how-often.g3.q1",
+          "stem": "I have a piano lesson ___ a week.",
+          "cn": "我每周上两次钢琴课。",
+          "options": [
+            "twice",
+            "two",
+            "second",
+            "two time"
+          ],
+          "answer": "twice",
+          "explain": "“两次”是 twice。"
+        },
+        {
+          "id": "how-often.g3.q2",
+          "stem": "They eat together four ___ a month.",
+          "cn": "",
+          "options": [
+            "time",
+            "times",
+            "twice",
+            "once"
+          ],
+          "answer": "times",
+          "explain": "数字 four 后面用复数 times。"
+        },
+        {
+          "id": "how-often.g3.q3",
+          "stem": "He goes to the dentist once ___ year.",
+          "cn": "",
+          "options": [
+            "in",
+            "the",
+            "a",
+            "every a"
+          ],
+          "answer": "a",
+          "explain": "“每年一次”是 once a year。"
+        }
+      ],
+      "related": [
+        "频率副词"
+      ]
+    }
+  ]
+}

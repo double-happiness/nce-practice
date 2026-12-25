@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "clothes-choices",
+  "points": [
+    {
+      "id": "clothes-choices.g1",
+      "title": "不想重复名词：one 和 ones",
+      "explain": "前面说过衬衫，后面用 one 代替就行，相当于“蓝色的那件”里的“那件”。代替一个用 one，代替几个或成双的东西用 ones。前面可以加 the、this、these 和颜色：the blue one、these black ones。不可数的东西不能用 one 代替。",
+      "pattern": "the / this / a + 形容词 + one；the / these + 形容词 + ones",
+      "examples": [
+        {
+          "en": "This bag is old. I need a new one.",
+          "cn": "这个包旧了，我需要一个新的。"
+        },
+        {
+          "en": "I like the red shoes, not the brown ones.",
+          "cn": "我喜欢红鞋，不喜欢棕色的那双。"
+        },
+        {
+          "en": "That hat is nice, but this one is cheap.",
+          "cn": "那顶帽子好看，但这顶便宜。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like the blue.（指蓝色那件）",
+          "right": "I like the blue one.",
+          "why": "英语里形容词后面不能空着，要补上 one。"
+        },
+        {
+          "wrong": "These jeans are small. I need big one.",
+          "right": "These jeans are small. I need big ones.",
+          "why": "jeans 是复数，用 ones 代替。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "clothes-choices.g1.q1",
+          "stem": "My coat is black, and the white ___ is hers.",
+          "cn": "我的外套是黑的，白色那件是她的。",
+          "options": [
+            "ones",
+            "one",
+            "it",
+            "coats"
+          ],
+          "answer": "one",
+          "explain": "代替单数 coat，用 one。"
+        },
+        {
+          "id": "clothes-choices.g1.q2",
+          "stem": "These gloves are too big. Have you got small ___?",
+          "cn": "这副手套太大了，有小的吗？",
+          "options": [
+            "one",
+            "it",
+            "ones",
+            "them"
+          ],
+          "answer": "ones",
+          "explain": "代替复数 gloves，用 ones。"
+        },
+        {
+          "id": "clothes-choices.g1.q3",
+          "stem": "Which ___ do you like, the red skirt or the green one?",
+          "cn": "你喜欢哪条，红的还是绿的？",
+          "options": [
+            "one",
+            "ones",
+            "it",
+            "them"
+          ],
+          "answer": "one",
+          "explain": "在两条裙子里选一条，用 Which one。"
+        }
+      ],
+      "related": [
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "clothes-choices.g2",
+      "title": "another 和 the other",
+      "explain": "another 是“再来一个、换一个”，没说是哪一个，后面跟单数：another colour。the other 是“剩下的那一个”，一共两个，说完一个，另一个就是 the other。中文都可以说“另一个”，先想想一共有几个就不会错。",
+      "pattern": "another + 单数名词；one ... the other ...",
+      "examples": [
+        {
+          "en": "This cup is dirty. I need another cup.",
+          "cn": "这个杯子脏了，我需要另外拿一个。"
+        },
+        {
+          "en": "One sock is here. Where is the other one?",
+          "cn": "一只袜子在这儿，另一只呢？"
+        },
+        {
+          "en": "Have you got another belt?",
+          "cn": "你们还有别的腰带吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I need another shoes.",
+          "right": "I need another pair of shoes.",
+          "why": "another 后面用单数，成双的东西说 another pair of。"
+        },
+        {
+          "wrong": "I have two hats. One is red, and another is blue.",
+          "right": "I have two hats. One is red, and the other is blue.",
+          "why": "一共两顶，剩下的那顶用 the other。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "clothes-choices.g2.q1",
+          "stem": "This skirt is too long. I'd like ___ one.",
+          "cn": "这条裙子太长了，我想换一条。",
+          "options": [
+            "other",
+            "another",
+            "others",
+            "the others"
+          ],
+          "answer": "another",
+          "explain": "没说是哪一条，“另换一条”用 another。"
+        },
+        {
+          "id": "clothes-choices.g2.q2",
+          "stem": "She has two sons. One is ten, and ___ is six.",
+          "cn": "她有两个儿子，一个十岁，另一个六岁。",
+          "options": [
+            "another",
+            "other",
+            "the other",
+            "others"
+          ],
+          "answer": "the other",
+          "explain": "一共两个，剩下的那个用 the other。"
+        },
+        {
+          "id": "clothes-choices.g2.q3",
+          "stem": "Would you like another ___?",
+          "cn": "您想要换一个尺码吗？",
+          "options": [
+            "sizes",
+            "colours",
+            "shoes",
+            "size"
+          ],
+          "answer": "size",
+          "explain": "another 后面用单数名词。"
+        }
+      ],
+      "related": [
+        "词汇辨析"
+      ]
+    },
+    {
+      "id": "clothes-choices.g3",
+      "title": "too 是“太……了”，成对的衣物用复数",
+      "explain": "very small 只是“很小”，too small 是“太小了，不合适”。对谁来说不合适，后面加 for me、for her。trousers、jeans 有两条裤腿，当复数看，动词用 are；要数的话说 a pair of jeans、two pairs of jeans。",
+      "pattern": "主语 + be + too + 形容词 + for + 人；a pair of + 复数名词",
+      "examples": [
+        {
+          "en": "These boots are too heavy for her.",
+          "cn": "这双靴子对她来说太重了。"
+        },
+        {
+          "en": "My trousers are too short.",
+          "cn": "我的裤子太短了。"
+        },
+        {
+          "en": "I'd like two pairs of socks.",
+          "cn": "我想要两双袜子。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This jeans is new.",
+          "right": "These jeans are new.",
+          "why": "jeans 是复数，用 these 和 are。"
+        },
+        {
+          "wrong": "The dress is too much small.",
+          "right": "The dress is too small.",
+          "why": "too 直接放在形容词前，不加 much。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "clothes-choices.g3.q1",
+          "stem": "The trousers ___ in the cupboard.",
+          "cn": "裤子在柜子里。",
+          "options": [
+            "is",
+            "are",
+            "am",
+            "has"
+          ],
+          "answer": "are",
+          "explain": "trousers 是复数，用 are。"
+        },
+        {
+          "id": "clothes-choices.g3.q2",
+          "stem": "This jumper is ___ big for my son.",
+          "cn": "这件毛衣我儿子穿太大了。",
+          "options": [
+            "much",
+            "many",
+            "too",
+            "lot"
+          ],
+          "answer": "too",
+          "explain": "too + 形容词表示“太……”。"
+        },
+        {
+          "id": "clothes-choices.g3.q3",
+          "stem": "He needs a new ___ of shoes.",
+          "cn": "他需要一双新鞋。",
+          "options": [
+            "pairs",
+            "two",
+            "pocket",
+            "pair"
+          ],
+          "answer": "pair",
+          "explain": "a 后面用单数，a pair of shoes 是“一双鞋”。"
+        }
+      ],
+      "related": [
+        "名词单复数",
+        "形容词"
+      ]
+    }
+  ]
+}

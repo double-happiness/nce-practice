@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "id": "animals-nature.st1",
+  "unit": "animals-nature",
+  "title": "The Duck at Nine",
+  "titleCn": "九点钟的鸭子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "gus",
+      "name": "Gus"
+    },
+    {
+      "id": "nina",
+      "name": "Nina"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Gus has a small bread shop in a dry, brown town.",
+      "cn": "古斯在一座干燥的黄土小镇上开了家小面包店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every morning at nine, a duck walks into the shop.",
+      "cn": "每天早上九点，一只鸭子会走进店里。"
+    },
+    {
+      "speaker": "gus",
+      "en": "Good morning, madam. The same again?",
+      "cn": "早上好，女士。还是老样子？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The duck eats a little bread and goes out. She is never late.",
+      "cn": "鸭子吃一点面包就出去了。她从不迟到。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Gus, ducks need water. Where does she live?",
+      "cn": "古斯，鸭子需要水。她住在哪儿？"
+    },
+    {
+      "speaker": "gus",
+      "en": "I have no idea. We don't have a river here.",
+      "cn": "我也不清楚。我们这儿没有河。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Tuesday, Gus shuts the shop. He walks after the duck.",
+      "cn": "星期二，古斯关了店门，跟在鸭子后面走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She goes over a wall and under a gate, into the trees.",
+      "cn": "她翻过一道墙，钻过一道大门，走进树林。"
+    },
+    {
+      "speaker": "gus",
+      "en": "What's that sound? Is it water?",
+      "cn": "那是什么声音？是水吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind the trees is a small river. The grass is green, and the flowers are red.",
+      "cn": "树林后面是一条小河。青草碧绿，花儿鲜红。"
+    },
+    {
+      "speaker": "nina",
+      "en": "A river! It isn't on any map!",
+      "cn": "一条河！哪张地图上都没有！"
+    },
+    {
+      "speaker": "gus",
+      "en": "And look! Six baby ducks!",
+      "cn": "快看！六只小鸭子！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now the town has a river. On the new map, its name is Duck River.",
+      "cn": "现在镇上有河了。新地图上，它的名字叫鸭子河。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "animals-nature.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "鸭子每天什么时候来？",
+      "options": [
+        "At noon",
+        "At nine in the morning",
+        "At nine in the evening"
+      ],
+      "answer": "At nine in the morning",
+      "explain": "第 2 行说 Every morning at nine。"
+    },
+    {
+      "id": "animals-nature.st1.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "live?",
+        "she",
+        "Where",
+        "does"
+      ],
+      "answers": [
+        "Where does she live?"
+      ],
+      "hideLine": 5,
+      "explain": "问“住在哪里”用 Where does … live。"
+    },
+    {
+      "id": "animals-nature.st1.c3",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我也不清楚。我们这儿没有河。",
+        "我也不清楚。我们这儿没有鸭子。",
+        "我很清楚。河就在店后面。"
+      ],
+      "answer": "我也不清楚。我们这儿没有河。",
+      "hideLine": 6,
+      "explain": "have no idea 是“不知道”，don't have a river 是“没有河”。"
+    },
+    {
+      "id": "animals-nature.st1.c4",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "星期二古斯怎么做？",
+      "options": [
+        "He buys a new map.",
+        "He gives the duck a name.",
+        "He walks after the duck."
+      ],
+      "answer": "He walks after the duck.",
+      "explain": "他关了店，跟着鸭子走。"
+    },
+    {
+      "id": "animals-nature.st1.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "妮娜为什么吃惊？",
+      "options": [
+        "The river isn't on any map.",
+        "The duck can speak.",
+        "The shop is closed."
+      ],
+      "answer": "The river isn't on any map.",
+      "explain": "她说 It isn't on any map。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "duck",
+      "cn": "鸭子"
+    },
+    {
+      "word": "river",
+      "cn": "河"
+    },
+    {
+      "word": "town",
+      "cn": "小镇"
+    },
+    {
+      "word": "gate",
+      "cn": "大门"
+    },
+    {
+      "word": "map",
+      "cn": "地图"
+    }
+  ]
+}

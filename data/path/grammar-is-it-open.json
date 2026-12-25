@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "is-it-open",
+  "points": [
+    {
+      "id": "is-it-open.g1",
+      "title": "it：代替东西和地方",
+      "explain": "前面说过的东西、店铺、地方，再提到时用 it，不用 he 或 she，也不用重复名字。中文常常省掉“它”，英语不能省：“关门了”要说 It's closed. 说星期和天气时，也用 it 开头。",
+      "pattern": "It is (It's) + ……",
+      "examples": [
+        {
+          "en": "The museum is old, and it's free.",
+          "cn": "这座博物馆很老，而且免费。"
+        },
+        {
+          "en": "It's a small café.",
+          "cn": "那是一家小咖啡馆。"
+        },
+        {
+          "en": "It's cold and dark here.",
+          "cn": "这里又冷又暗。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The gym is new. Is very big.",
+          "right": "The gym is new. It is very big.",
+          "why": "英语句子要有主语，这里用 it 代替 the gym。"
+        },
+        {
+          "wrong": "The zoo is old. He is big.",
+          "right": "The zoo is old. It is big.",
+          "why": "动物园是地方，不是人，要用 it，不能用 he。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "is-it-open.g1.q1",
+          "stem": "The bakery is near here. ___ is very good.",
+          "cn": "",
+          "options": [
+            "He",
+            "It",
+            "They",
+            "She"
+          ],
+          "answer": "It",
+          "explain": "bakery 是地方，用 It。"
+        },
+        {
+          "id": "is-it-open.g1.q2",
+          "stem": "The café is noisy, but ___ nice.",
+          "cn": "",
+          "options": [
+            "it's",
+            "its",
+            "he's",
+            "they're"
+          ],
+          "answer": "it's",
+          "explain": "it's 是 it is 的缩写；its 是“它的”。"
+        },
+        {
+          "id": "is-it-open.g1.q3",
+          "stem": "___ Friday today.",
+          "cn": "今天星期五。",
+          "options": [
+            "It's",
+            "He's",
+            "They're",
+            "I'm"
+          ],
+          "answer": "It's",
+          "explain": "说星期用 It's 开头。"
+        }
+      ],
+      "related": [
+        "人称代词",
+        "be动词"
+      ]
+    },
+    {
+      "id": "is-it-open.g2",
+      "title": "the：双方都知道的那一个",
+      "explain": "the 放在名词前，表示说话双方都知道是哪一个，比如附近的那家图书馆、你们常去的健身房。中文常常什么都不加：“图书馆关门了”，英语要说 The library is closed. the 不随单数复数变化，也不和 my、your 连用。",
+      "pattern": "the + 名词",
+      "examples": [
+        {
+          "en": "The door is open.",
+          "cn": "门开着。"
+        },
+        {
+          "en": "Where is the new café?",
+          "cn": "那家新咖啡馆在哪里？"
+        },
+        {
+          "en": "Is the bank near the library?",
+          "cn": "银行在图书馆附近吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Library is closed.",
+          "right": "The library is closed.",
+          "why": "library 是双方都知道的那一座，前面要加 the。"
+        },
+        {
+          "wrong": "The my gym is full.",
+          "right": "My gym is full.",
+          "why": "my 和 the 不能连用。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "is-it-open.g2.q1",
+          "stem": "___ zoo is closed today.",
+          "cn": "动物园今天关门。",
+          "options": [
+            "The",
+            "It",
+            "Is",
+            "He"
+          ],
+          "answer": "The",
+          "explain": "说双方都知道的动物园，用 the。"
+        },
+        {
+          "id": "is-it-open.g2.q2",
+          "stem": "Where is ___ library?",
+          "cn": "图书馆在哪里？",
+          "options": [
+            "it",
+            "the",
+            "here",
+            "is"
+          ],
+          "answer": "the",
+          "explain": "名词 library 前面用 the。"
+        },
+        {
+          "id": "is-it-open.g2.q3",
+          "stem": "___ is small.",
+          "cn": "我的面包店很小。",
+          "options": [
+            "The my bakery",
+            "My the bakery",
+            "My bakery",
+            "The bakery my"
+          ],
+          "answer": "My bakery",
+          "explain": "有了 my 就不再加 the。"
+        }
+      ],
+      "related": [
+        "冠词"
+      ]
+    },
+    {
+      "id": "is-it-open.g3",
+      "title": "Is it open? 问和答",
+      "explain": "把 is 放到 it 前面就是提问：Is it open? 回答用 Yes, it is. 或 No, it isn't.。肯定回答不缩写，不说 Yes, it's. 想问具体的店，把 it 换成店名：Is the bakery open?",
+      "pattern": "Is it + 形容词? — Yes, it is. / No, it isn't.",
+      "examples": [
+        {
+          "en": "Is it far from the station?",
+          "cn": "那里离车站远吗？"
+        },
+        {
+          "en": "Is it free? Yes, it is.",
+          "cn": "那里免费吗？是的。"
+        },
+        {
+          "en": "Is the gym full? No, it isn't.",
+          "cn": "健身房人满了吗？没有。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Is open the gym?",
+          "right": "Is the gym open?",
+          "why": "先说 is，再说主语 the gym，最后说 open。"
+        },
+        {
+          "wrong": "Yes, it's.",
+          "right": "Yes, it is.",
+          "why": "肯定的简短回答不缩写。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "is-it-open.g3.q1",
+          "stem": "___ it closed today?",
+          "cn": "",
+          "options": [
+            "Is",
+            "Are",
+            "Am",
+            "Be"
+          ],
+          "answer": "Is",
+          "explain": "it 配 is。"
+        },
+        {
+          "id": "is-it-open.g3.q2",
+          "stem": "Is the café open? Yes, ___.",
+          "cn": "",
+          "options": [
+            "it is",
+            "it's",
+            "is it",
+            "he is"
+          ],
+          "answer": "it is",
+          "explain": "肯定的简短回答不缩写，用 it is。"
+        },
+        {
+          "id": "is-it-open.g3.q3",
+          "stem": "Is the zoo far? No, it ___.",
+          "cn": "",
+          "options": [
+            "aren't",
+            "isn't",
+            "not",
+            "am not"
+          ],
+          "answer": "isn't",
+          "explain": "it 的否定用 isn't。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "be动词"
+      ]
+    }
+  ]
+}

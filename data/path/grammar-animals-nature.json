@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "animals-nature",
+  "points": [
+    {
+      "id": "animals-nature.g1",
+      "title": "说一类：用复数，不加 the",
+      "explain": "想说“猫都怎么样”，指的是所有的猫，不是哪一只。英语用复数，前面什么都不加：Cats like fish. 加了 the 就变成“那几只猫”。中文没有单复数，这里最容易漏掉 -s。",
+      "pattern": "复数名词 + 动词原形 / are / can …",
+      "examples": [
+        {
+          "en": "Dogs need a lot of love.",
+          "cn": "狗需要很多关爱。"
+        },
+        {
+          "en": "Rabbits are quiet animals.",
+          "cn": "兔子是安静的动物。"
+        },
+        {
+          "en": "Do cows eat fruit?",
+          "cn": "牛吃水果吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Bird can fly.",
+          "right": "Birds can fly.",
+          "why": "说一类动物要用复数。"
+        },
+        {
+          "wrong": "The elephants are big animals.",
+          "right": "Elephants are big animals.",
+          "why": "说所有大象都是大型动物，是泛指，不加 the。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "animals-nature.g1.q1",
+          "stem": "___ love bananas.",
+          "cn": "猴子喜欢香蕉。",
+          "options": [
+            "Monkey",
+            "Monkeys",
+            "A monkey",
+            "The monkey"
+          ],
+          "answer": "Monkeys",
+          "explain": "love 没有 -s，主语要用复数 Monkeys。"
+        },
+        {
+          "id": "animals-nature.g1.q2",
+          "stem": "Ducks ___ good swimmers.",
+          "cn": "鸭子很会游泳。",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "has"
+          ],
+          "answer": "are",
+          "explain": "Ducks 是复数，用 are。"
+        },
+        {
+          "id": "animals-nature.g1.q3",
+          "stem": "Do ___ eat grass?",
+          "cn": "马吃草吗？",
+          "options": [
+            "horses",
+            "a horse",
+            "the horse",
+            "horse"
+          ],
+          "answer": "horses",
+          "explain": "用 Do 提问，主语是复数 horses。"
+        }
+      ],
+      "related": [
+        "名词单复数",
+        "冠词"
+      ]
+    },
+    {
+      "id": "animals-nature.g2",
+      "title": "先 a，后 the",
+      "explain": "第一次提到一样东西，对方还不知道是哪一个，用 a / an。再说到它，双方都知道了，用 the：I have a dog. The dog is old. 中文后一句常说“这只”“那只”，英语用 the 就够了。",
+      "pattern": "第一次：a / an + 名词；再次：the + 同一个名词",
+      "examples": [
+        {
+          "en": "A man has a horse. The horse is white.",
+          "cn": "一个男人有一匹马。那匹马是白色的。"
+        },
+        {
+          "en": "I can see a bird. The bird has a red tail.",
+          "cn": "我看到一只鸟。那只鸟有红色的尾巴。"
+        },
+        {
+          "en": "She has an apple and an egg. The apple is for me.",
+          "cn": "她有一个苹果和一个鸡蛋。苹果是给我的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have a cat. A cat is black.",
+          "right": "I have a cat. The cat is black.",
+          "why": "第二次说的是同一只猫，用 the。"
+        },
+        {
+          "wrong": "Look! It's the elephant!",
+          "right": "Look! It's an elephant!",
+          "why": "第一次看到、第一次提到，用 an。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "animals-nature.g2.q1",
+          "stem": "Tom has a rabbit. ___ rabbit is very small.",
+          "cn": "汤姆有一只兔子。那只兔子很小。",
+          "options": [
+            "The",
+            "An",
+            "A",
+            "Some"
+          ],
+          "answer": "The",
+          "explain": "第二次提到同一只兔子，用 The。"
+        },
+        {
+          "id": "animals-nature.g2.q2",
+          "stem": "We have ___ old donkey at home.",
+          "cn": "我们家有一头老驴。",
+          "options": [
+            "a",
+            "an",
+            "many",
+            "two"
+          ],
+          "answer": "an",
+          "explain": "第一次提到，用 a / an；old 读音以元音开头，用 an。"
+        },
+        {
+          "id": "animals-nature.g2.q3",
+          "stem": "I have a bag and a box. ___ box is heavy.",
+          "cn": "我有一个包和一个箱子。箱子很重。",
+          "options": [
+            "These",
+            "A",
+            "The",
+            "An"
+          ],
+          "answer": "The",
+          "explain": "箱子前面提过了，用 The。"
+        }
+      ],
+      "related": [
+        "冠词",
+        "冠词a/an"
+      ]
+    },
+    {
+      "id": "animals-nature.g3",
+      "title": "只有一个：the moon，the sky",
+      "explain": "月亮、太阳、天空、大海，大家都知道说的是哪一个，前面用 the：the moon、the sun、the sky、the sea。中文直接说“月亮”，不加任何词，所以这个 the 容易漏掉。星星有很多颗，“一颗星”说 a star。",
+      "pattern": "the + moon / sun / sky / sea",
+      "examples": [
+        {
+          "en": "I love the sea in autumn.",
+          "cn": "我喜欢秋天的大海。"
+        },
+        {
+          "en": "The sun is so hot today.",
+          "cn": "今天太阳真晒。"
+        },
+        {
+          "en": "The sky is dark, but I'm not afraid.",
+          "cn": "天很黑，但我不害怕。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Look at moon!",
+          "right": "Look at the moon!",
+          "why": "月亮只有一个，前面要加 the。"
+        },
+        {
+          "wrong": "A sky is blue.",
+          "right": "The sky is blue.",
+          "why": "天空用 the，不用 a。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "animals-nature.g3.q1",
+          "stem": "___ sun is yellow in this picture.",
+          "cn": "这幅画里太阳是黄色的。",
+          "options": [
+            "Two",
+            "The",
+            "A",
+            "An"
+          ],
+          "answer": "The",
+          "explain": "太阳只有一个，用 The。"
+        },
+        {
+          "id": "animals-nature.g3.q2",
+          "stem": "We can see fish in ___ sea.",
+          "cn": "我们能看到海里的鱼。",
+          "options": [
+            "an",
+            "many",
+            "the",
+            "two"
+          ],
+          "answer": "the",
+          "explain": "说大海用 the sea。"
+        },
+        {
+          "id": "animals-nature.g3.q3",
+          "stem": "I can see ___ star over that house.",
+          "cn": "我能看到那座房子上方有一颗星。",
+          "options": [
+            "many",
+            "a",
+            "an",
+            "two"
+          ],
+          "answer": "a",
+          "explain": "星星很多，“一颗星”用 a star。"
+        }
+      ],
+      "related": [
+        "冠词"
+      ]
+    }
+  ]
+}

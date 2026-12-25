@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "how-often.st1",
+  "unit": "how-often",
+  "title": "Never Late",
+  "titleCn": "从不迟到",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    },
+    {
+      "id": "jin",
+      "name": "Jin"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Oscar and Jin work in the same office. Oscar always comes first.",
+      "cn": "奥斯卡和小金在同一间办公室工作，奥斯卡总是第一个到。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "I'm never late, Jin. It's a good habit!",
+      "cn": "我从不迟到，小金。这是个好习惯！"
+    },
+    {
+      "speaker": "jin",
+      "en": "I'm late twice a week. What time do you leave home?",
+      "cn": "我一周迟到两次。你几点出门？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "At eight o'clock every day. It's easy!",
+      "cn": "每天八点。很简单！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, Jin visits Oscar's flat. A big clock is on the wall.",
+      "cn": "星期六，小金去奥斯卡家做客。墙上挂着一个大钟。"
+    },
+    {
+      "speaker": "jin",
+      "en": "Half past three? But my phone says ten past three.",
+      "cn": "三点半？可我手机上是三点十分。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Your phone is wrong. My clock is always right.",
+      "cn": "你的手机不准。我的钟一直很准。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Jin looks at the television. The time there is ten past three, too.",
+      "cn": "小金看了看电视，上面的时间也是三点十分。"
+    },
+    {
+      "speaker": "jin",
+      "en": "Oscar, your clock is twenty minutes fast!",
+      "cn": "奥斯卡，你的钟快了二十分钟！"
+    },
+    {
+      "speaker": "oscar",
+      "en": "So every day, I leave home at twenty to eight?",
+      "cn": "所以我每天其实是七点四十出门的？"
+    },
+    {
+      "speaker": "jin",
+      "en": "Yes! It's not a good habit. It's a bad clock!",
+      "cn": "对！不是习惯好，是钟不准！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, Oscar comes to work. Jin is already at his desk.",
+      "cn": "星期一，奥斯卡来上班，小金已经坐在办公桌前了。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Jin! You are early today! How?",
+      "cn": "小金！你今天来得真早！怎么做到的？"
+    },
+    {
+      "speaker": "jin",
+      "en": "I have a new clock. It's thirty minutes fast!",
+      "cn": "我有了一个新钟，它快三十分钟！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "how-often.st1.c1",
+      "afterLine": 2,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我从不早到，小金。这是个坏习惯！",
+        "我从不迟到，小金。这是个好习惯！",
+        "我很少迟到，小金。这是个新习惯！"
+      ],
+      "answer": "我从不迟到，小金。这是个好习惯！",
+      "hideLine": 2,
+      "explain": "never late 是“从不迟到”，good habit 是“好习惯”。"
+    },
+    {
+      "id": "how-often.st1.c2",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "小金多久迟到一次？",
+      "options": [
+        "Once a week",
+        "Twice a month",
+        "Twice a week"
+      ],
+      "answer": "Twice a week",
+      "explain": "第 3 行说 I'm late twice a week。"
+    },
+    {
+      "id": "how-often.st1.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "clock",
+        "always",
+        "right.",
+        "My",
+        "is"
+      ],
+      "answers": [
+        "My clock is always right."
+      ],
+      "hideLine": 7,
+      "explain": "频率副词 always 放在 is 后面。"
+    },
+    {
+      "id": "how-often.st1.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "奥斯卡为什么从不迟到？",
+      "options": [
+        "His flat is near the office.",
+        "His clock is fast.",
+        "He wakes up at six."
+      ],
+      "answer": "His clock is fast.",
+      "explain": "他家的钟快二十分钟，他出门比自己以为的早。"
+    },
+    {
+      "id": "how-often.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "小金的新钟怎么样？",
+      "options": [
+        "It is always right.",
+        "It is Oscar's old clock.",
+        "It is thirty minutes fast."
+      ],
+      "answer": "It is thirty minutes fast.",
+      "explain": "最后一行说 It's thirty minutes fast。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "office",
+      "cn": "办公室"
+    },
+    {
+      "word": "leave",
+      "cn": "离开"
+    },
+    {
+      "word": "wrong",
+      "cn": "错的；不准的"
+    },
+    {
+      "word": "right",
+      "cn": "对的；准的"
+    },
+    {
+      "word": "fast",
+      "cn": "快的"
+    }
+  ]
+}

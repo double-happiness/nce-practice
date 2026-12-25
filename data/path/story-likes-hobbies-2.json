@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "id": "likes-hobbies.st2",
+  "unit": "likes-hobbies",
+  "title": "The Song Upstairs",
+  "titleCn": "楼上的歌",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hall",
+      "name": "Mr Hall"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Hall is old, and he loves quiet evenings.",
+      "cn": "霍尔先生年纪大了，很喜欢安静的晚上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the woman upstairs plays the guitar every night.",
+      "cn": "可是楼上的女士每天晚上都弹吉他。"
+    },
+    {
+      "speaker": "hall",
+      "en": "I hate that guitar!",
+      "cn": "我讨厌那把吉他！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening he goes upstairs. He is very angry.",
+      "cn": "一天晚上，他上楼去了。他非常生气。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Excuse me! It is ten o'clock!",
+      "cn": "打扰一下！现在十点了！"
+    },
+    {
+      "speaker": "zoe",
+      "en": "I am so sorry. Is my song very noisy?",
+      "cn": "真对不起。我的歌很吵吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Zoe plays it again, and Mr Hall listens to her.",
+      "cn": "佐伊又弹了一遍，霍尔先生听着。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Oh! I know this song. It is my mother's song.",
+      "cn": "哦！我知道这首歌，这是我妈妈的歌。"
+    },
+    {
+      "speaker": "hall",
+      "en": "She always sings it in my dreams.",
+      "cn": "在我的梦里，她总是唱这首歌。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "My grandmother loves it too. Do you like singing?",
+      "cn": "我奶奶也很爱这首歌。您喜欢唱歌吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Zoe plays the guitar at seven, not at ten.",
+      "cn": "现在佐伊七点弹吉他，不是十点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "And Mr Hall is always there. He sings with her!",
+      "cn": "霍尔先生每次都在，还跟她一起唱！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "likes-hobbies.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "霍尔先生为什么不高兴？",
+      "options": [
+        "The guitar is old.",
+        "The woman plays every night.",
+        "He has got no guitar."
+      ],
+      "answer": "The woman plays every night.",
+      "explain": "他喜欢安静，可楼上每天晚上都有人弹吉他。"
+    },
+    {
+      "id": "likes-hobbies.st2.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "霍尔先生上楼的时候是几点？",
+      "options": [
+        "At seven",
+        "At nine",
+        "At ten"
+      ],
+      "answer": "At ten",
+      "explain": "他说 It is ten o'clock。"
+    },
+    {
+      "id": "likes-hobbies.st2.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "霍尔先生听完以后发现了什么？",
+      "options": [
+        "He knows the song.",
+        "The song is new.",
+        "Zoe is his sister."
+      ],
+      "answer": "He knows the song.",
+      "explain": "他说 I know this song，这是他妈妈的歌。"
+    },
+    {
+      "id": "likes-hobbies.st2.c4",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "at seven,",
+        "the guitar",
+        "at ten.",
+        "Now Zoe",
+        "not",
+        "plays"
+      ],
+      "answers": [
+        "Now Zoe plays the guitar at seven, not at ten."
+      ],
+      "hideLine": 11,
+      "explain": "时间放在句尾，not at ten 补充说明不是十点。"
+    },
+    {
+      "id": "likes-hobbies.st2.c5",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "霍尔先生每次都在，还跟她一起唱！",
+        "霍尔先生从不来，他讨厌唱歌！",
+        "霍尔先生每次都在，还跟她一起弹！"
+      ],
+      "answer": "霍尔先生每次都在，还跟她一起唱！",
+      "hideLine": 12,
+      "explain": "always there 是“总在那儿”，sings with her 是“跟她一起唱”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "upstairs",
+      "cn": "楼上；上楼"
+    },
+    {
+      "word": "angry",
+      "cn": "生气的"
+    },
+    {
+      "word": "listen",
+      "cn": "听"
+    },
+    {
+      "word": "dream",
+      "cn": "梦"
+    }
+  ]
+}

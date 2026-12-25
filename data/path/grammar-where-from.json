@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "where-from",
+  "points": [
+    {
+      "id": "where-from.g1",
+      "title": "说名字、说身份：两个整句",
+      "explain": "说名字用 My name is ...，也可以直接说 I'm ...，两种不能混成 My name am。说身份时，中文可以说“我是学生”，英语要在前面加 a 或 an：a student，an engineer。这里先当整句记住，a 和 an 的区别后面会专门讲。",
+      "pattern": "My name is + 名字 / I'm a (an) + 身份",
+      "examples": [
+        {
+          "en": "Hi, my name is Hana.",
+          "cn": "嗨，我叫花奈。"
+        },
+        {
+          "en": "I'm a new student here.",
+          "cn": "我是这里的新学生。"
+        },
+        {
+          "en": "Is Marta an engineer?",
+          "cn": "玛尔塔是工程师吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "My name Leo.",
+          "right": "My name is Leo.",
+          "why": "中文说“我叫利奥”没有“是”，英语不能少了 is。"
+        },
+        {
+          "wrong": "I'm student.",
+          "right": "I'm a student.",
+          "why": "说一个人的身份，前面要有 a 或 an。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "where-from.g1.q1",
+          "stem": "My name ___ Hana.",
+          "cn": "我叫花奈。",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "is",
+          "explain": "主语是 my name，不是 I，所以用 is。"
+        },
+        {
+          "id": "where-from.g1.q2",
+          "stem": "I'm ___ student.",
+          "cn": "我是学生。",
+          "options": [
+            "a",
+            "am",
+            "is",
+            "from"
+          ],
+          "answer": "a",
+          "explain": "说身份时，student 前面要加 a。"
+        },
+        {
+          "id": "where-from.g1.q3",
+          "stem": "What's ___ name?",
+          "cn": "你叫什么名字？",
+          "options": [
+            "you",
+            "your",
+            "are",
+            "he"
+          ],
+          "answer": "your",
+          "explain": "“你的名字”是 your name；you 只表示“你”。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "冠词a/an"
+      ]
+    },
+    {
+      "id": "where-from.g2",
+      "title": "来自哪里：国家名和“……人”是两个词",
+      "explain": "说来自哪里用 be from + 国家或城市。说“是哪国人”时，be 后面直接用表示国籍的词，不加 from：I'm from Canada. = I'm Canadian. 两种词要成对记，如 Japan / Japanese，France / French，首字母都大写。",
+      "pattern": "be from + 国家；be + 国籍",
+      "examples": [
+        {
+          "en": "Hana is from Japan.",
+          "cn": "花奈来自日本。"
+        },
+        {
+          "en": "Marta is Brazilian.",
+          "cn": "玛尔塔是巴西人。"
+        },
+        {
+          "en": "Where are they from?",
+          "cn": "他们来自哪里？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm from Canadian.",
+          "right": "I'm from Canada.",
+          "why": "from 后面要接国家名，不接国籍词。"
+        },
+        {
+          "wrong": "She from Egypt.",
+          "right": "She is from Egypt.",
+          "why": "from 不是动词，前面要有 be 动词。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "where-from.g2.q1",
+          "stem": "Hana is from ___.",
+          "cn": "花奈来自日本。",
+          "options": [
+            "Japan",
+            "Japanese",
+            "Chinese",
+            "Indian"
+          ],
+          "answer": "Japan",
+          "explain": "from 后面接国家名。"
+        },
+        {
+          "id": "where-from.g2.q2",
+          "stem": "Pierre is ___. He is from Paris.",
+          "cn": "皮埃尔是法国人，他来自巴黎。",
+          "options": [
+            "France",
+            "French",
+            "Italy",
+            "Canada"
+          ],
+          "answer": "French",
+          "explain": "is 后面直接说国籍，用 French。"
+        },
+        {
+          "id": "where-from.g2.q3",
+          "stem": "Where ___ he from?",
+          "cn": "他是哪里人？",
+          "options": [
+            "is",
+            "are",
+            "am",
+            "be"
+          ],
+          "answer": "is",
+          "explain": "he 配 is。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "where-from.g3",
+      "title": "简短回答：Yes, I am. / No, she isn't.",
+      "explain": "用 be 动词提问，回答时不必重复整句，说 Yes 或 No，再加“人称代词 + be 动词”。肯定的简短回答不能缩写，要说 Yes, I am.，不说 Yes, I'm.；否定的可以缩写：No, she isn't.，但 I 只能说 No, I'm not.",
+      "pattern": "Yes, 主语 + be. / No, 主语 + be not.",
+      "examples": [
+        {
+          "en": "Are you Indian? Yes, I am.",
+          "cn": "你是印度人吗？是的，我是。"
+        },
+        {
+          "en": "Is he Mexican? No, he isn't.",
+          "cn": "他是墨西哥人吗？不，他不是。"
+        },
+        {
+          "en": "Are they students? Yes, they are.",
+          "cn": "他们是学生吗？是的，他们是。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Yes, I'm.",
+          "right": "Yes, I am.",
+          "why": "肯定的简短回答不缩写。"
+        },
+        {
+          "wrong": "No, I amn't.",
+          "right": "No, I'm not.",
+          "why": "am not 没有 amn't 这种缩写。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "where-from.g3.q1",
+          "stem": "Are you French? Yes, I ___.",
+          "cn": "",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "'m"
+          ],
+          "answer": "am",
+          "explain": "主语是 I，肯定的简短回答不能缩写。"
+        },
+        {
+          "id": "where-from.g3.q2",
+          "stem": "Is Marta from India? No, she ___.",
+          "cn": "",
+          "options": [
+            "aren't",
+            "isn't",
+            "not",
+            "am not"
+          ],
+          "answer": "isn't",
+          "explain": "she 的否定用 isn't。"
+        },
+        {
+          "id": "where-from.g3.q3",
+          "stem": "___ you from Italy? No, I'm not.",
+          "cn": "",
+          "options": [
+            "Is",
+            "Am",
+            "Are",
+            "Be"
+          ],
+          "answer": "Are",
+          "explain": "主语是 you，提问用 Are。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "疑问句"
+      ]
+    }
+  ]
+}

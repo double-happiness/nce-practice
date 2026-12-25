@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "telling-time",
+  "points": [
+    {
+      "id": "telling-time.g1",
+      "title": "整点和半点：o'clock 与 half past",
+      "explain": "正好几点，说数字加 o'clock：It's three o'clock.，口语里可以只说 It's three.。几点半说 half past 加那个钟点：half past three 就是三点半。只有整点才能用 o'clock，有“几分”时不加。说时间的主语总是 it。",
+      "pattern": "It's + 数字 + o'clock；It's half past + 数字",
+      "examples": [
+        {
+          "en": "It's two o'clock.",
+          "cn": "两点了。"
+        },
+        {
+          "en": "The gym opens at half past six.",
+          "cn": "健身房六点半开门。"
+        },
+        {
+          "en": "I'm hungry at eleven o'clock.",
+          "cn": "我十一点就饿了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It's half past four o'clock.",
+          "right": "It's half past four.",
+          "why": "有 half past 就不再加 o'clock。"
+        },
+        {
+          "wrong": "Is ten o'clock.",
+          "right": "It's ten o'clock.",
+          "why": "说时间要有主语 it。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "telling-time.g1.q1",
+          "stem": "It's eight ___.",
+          "cn": "八点整。",
+          "options": [
+            "o'clock",
+            "clock",
+            "clocks",
+            "of clock"
+          ],
+          "answer": "o'clock",
+          "explain": "整点用 o'clock。"
+        },
+        {
+          "id": "telling-time.g1.q2",
+          "stem": "It's half ___ one.",
+          "cn": "一点半。",
+          "options": [
+            "to",
+            "past",
+            "at",
+            "of"
+          ],
+          "answer": "past",
+          "explain": "几点半用 half past。"
+        },
+        {
+          "id": "telling-time.g1.q3",
+          "stem": "___ seven o'clock. Are you ready?",
+          "cn": "七点了，你准备好了吗？",
+          "options": [
+            "Is",
+            "They are",
+            "It's",
+            "Its"
+          ],
+          "answer": "It's",
+          "explain": "说时间用 It's，等于 It is。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "telling-time.g2",
+      "title": "几点几分：past 和 to",
+      "explain": "分针在前半圈（1～30 分）用 past，意思是“过了”：ten past two 是两点十分。在后半圈用 to，意思是“差几分到下一点”：ten to three 是两点五十。一刻钟说 a quarter。拿不准时，直接按顺序报数字也对：two fifty。",
+      "pattern": "分钟 + past + 这个钟点；分钟 + to + 下一个钟点",
+      "examples": [
+        {
+          "en": "The meeting is at a quarter past ten.",
+          "cn": "会议在十点一刻。"
+        },
+        {
+          "en": "It's twenty to five.",
+          "cn": "四点四十了。"
+        },
+        {
+          "en": "The boat leaves at five past eight.",
+          "cn": "船八点零五分开。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It's two past ten.",
+          "right": "It's ten past two.",
+          "why": "要说两点十分，先说分钟，再说钟点，和中文相反。"
+        },
+        {
+          "wrong": "It's a quarter to five.",
+          "right": "It's a quarter to six.",
+          "why": "要说五点四十五，to 后面用下一个钟点 six。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "telling-time.g2.q1",
+          "stem": "It's ten ___ seven.",
+          "cn": "六点五十。",
+          "options": [
+            "past",
+            "at",
+            "on",
+            "to"
+          ],
+          "answer": "to",
+          "explain": "六点五十是差十分七点，用 to。"
+        },
+        {
+          "id": "telling-time.g2.q2",
+          "stem": "It's a ___ past three.",
+          "cn": "三点十五分。",
+          "options": [
+            "quarter",
+            "half",
+            "fifteen",
+            "forty"
+          ],
+          "answer": "quarter",
+          "explain": "十五分是一刻钟，a quarter。"
+        },
+        {
+          "id": "telling-time.g2.q3",
+          "stem": "It's twenty ___ eleven.",
+          "cn": "十一点二十。",
+          "options": [
+            "to",
+            "past",
+            "at",
+            "of"
+          ],
+          "answer": "past",
+          "explain": "过了十一点二十分，用 past。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "telling-time.g3",
+      "title": "What time ...?：问几点",
+      "explain": "问现在几点：What time is it? 问某件事几点发生，看后面的词：后面是名词，用 is，如 What time is the party?；后面有普通动词，用 do 或 does，动词用原形，如 What time does the party start? 回答时在钟点前加 at。",
+      "pattern": "What time is + 名词 ?；What time do / does + 主语 + 动词原形 ?",
+      "examples": [
+        {
+          "en": "What time is the first train?",
+          "cn": "第一班火车是几点？"
+        },
+        {
+          "en": "What time does the shop open?",
+          "cn": "商店几点开门？"
+        },
+        {
+          "en": "What time do your parents get up?",
+          "cn": "你爸妈几点起床？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What time you get up?",
+          "right": "What time do you get up?",
+          "why": "有普通动词 get up，要用 do 帮忙提问。"
+        },
+        {
+          "wrong": "What time does he starts work?",
+          "right": "What time does he start work?",
+          "why": "有了 does，动词用原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "telling-time.g3.q1",
+          "stem": "What time ___ the baby wake up?",
+          "cn": "",
+          "options": [
+            "is",
+            "do",
+            "does",
+            "are"
+          ],
+          "answer": "does",
+          "explain": "the baby 是一个人，wake 是普通动词，用 does。"
+        },
+        {
+          "id": "telling-time.g3.q2",
+          "stem": "What time ___ your lunch break?",
+          "cn": "你的午休是几点？",
+          "options": [
+            "does",
+            "do",
+            "are",
+            "is"
+          ],
+          "answer": "is",
+          "explain": "后面是名词，没有别的动词，用 is。"
+        },
+        {
+          "id": "telling-time.g3.q3",
+          "stem": "What time does the class finish? ___ half past three.",
+          "cn": "",
+          "options": [
+            "At",
+            "On",
+            "In",
+            "To"
+          ],
+          "answer": "At",
+          "explain": "钟点前用 at。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "一般现在时"
+      ]
+    }
+  ]
+}

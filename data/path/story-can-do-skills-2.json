@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "id": "can-do-skills.st2",
+  "unit": "can-do-skills",
+  "title": "The Slow Blue Boat",
+  "titleCn": "慢吞吞的蓝船",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "reporter",
+      "name": "Reporter"
+    },
+    {
+      "id": "joan",
+      "name": "Joan"
+    },
+    {
+      "id": "pete",
+      "name": "Pete"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Joan, Pete and their friends have got an old boat.",
+      "cn": "琼、皮特和朋友们有一条旧船。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today is the big boat race on the river.",
+      "cn": "今天河上有一场划船大赛。"
+    },
+    {
+      "speaker": "reporter",
+      "en": "Can your team go fast?",
+      "cn": "你们队能划得很快吗？"
+    },
+    {
+      "speaker": "joan",
+      "en": "No, we can't. And we can't swim!",
+      "cn": "不能。而且我们都不会游泳！"
+    },
+    {
+      "speaker": "reporter",
+      "en": "Nobody can swim? Really?",
+      "cn": "没有一个人会游泳？真的吗？"
+    },
+    {
+      "speaker": "pete",
+      "en": "Nobody! We hate cold water.",
+      "cn": "一个也没有！我们讨厌冷水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The race starts, and the blue team is last.",
+      "cn": "比赛开始了，蓝队排在最后。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The red team sees some friends and stands up. Splash! They are in the water!",
+      "cn": "红队看见了几个朋友，站了起来。扑通！他们全掉进了水里！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The green team laughs and jumps up. Splash! Now they are in the water too!",
+      "cn": "绿队哈哈大笑，跳了起来。扑通！他们也掉进了水里！"
+    },
+    {
+      "speaker": "joan",
+      "en": "Slowly, everyone! Nobody stands up!",
+      "cn": "大家慢慢来！谁也不许站起来！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Slowly and quietly, the blue boat goes past them.",
+      "cn": "蓝色的小船慢慢地、静静地从他们旁边划过。"
+    },
+    {
+      "speaker": "reporter",
+      "en": "You are the winners! Why is your team so good?",
+      "cn": "你们赢了！你们队为什么这么厉害？"
+    },
+    {
+      "speaker": "pete",
+      "en": "Because we are afraid of the water!",
+      "cn": "因为我们怕水！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "can-do-skills.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "关于琼的队伍，哪一句是对的？",
+      "options": [
+        "They can go fast.",
+        "They can't swim.",
+        "They have got a new boat."
+      ],
+      "answer": "They can't swim.",
+      "explain": "琼说 we can't swim，他们也划不快，船也是旧的。"
+    },
+    {
+      "id": "can-do-skills.st2.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "比赛开始时，蓝队是第几？",
+      "options": [
+        "First",
+        "Second",
+        "Last"
+      ],
+      "answer": "Last",
+      "explain": "第 7 行说 the blue team is last。"
+    },
+    {
+      "id": "can-do-skills.st2.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "绿队为什么也掉进了水里？",
+      "options": [
+        "They jump up in the boat.",
+        "Their boat is too old.",
+        "The red team kicks them."
+      ],
+      "answer": "They jump up in the boat.",
+      "explain": "他们笑着跳起来，结果掉进了水里。"
+    },
+    {
+      "id": "can-do-skills.st2.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "大家慢慢来！谁也不许站起来！",
+        "大家快一点！都站起来！",
+        "大家慢慢来！谁也不许说话！"
+      ],
+      "answer": "大家慢慢来！谁也不许站起来！",
+      "hideLine": 10,
+      "explain": "slowly 是“慢慢地”，nobody stands up 是“谁也不站起来”。"
+    },
+    {
+      "id": "can-do-skills.st2.c5",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "of",
+        "Because",
+        "afraid",
+        "the",
+        "we",
+        "water!",
+        "are"
+      ],
+      "answers": [
+        "Because we are afraid of the water!"
+      ],
+      "hideLine": 13,
+      "explain": "because 后面是完整的句子，afraid of 是“害怕”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "boat",
+      "cn": "船"
+    },
+    {
+      "word": "river",
+      "cn": "河"
+    },
+    {
+      "word": "stand up",
+      "cn": "站起来"
+    },
+    {
+      "word": "splash",
+      "cn": "扑通（落水声）"
+    },
+    {
+      "word": "afraid of",
+      "cn": "害怕"
+    }
+  ]
+}

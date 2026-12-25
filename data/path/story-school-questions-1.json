@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "school-questions.st1",
+  "unit": "school-questions",
+  "title": "How Old Is the Shopkeeper?",
+  "titleCn": "店主几岁了？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "shaw",
+      "name": "Mr Shaw"
+    },
+    {
+      "id": "luke",
+      "name": "Luke"
+    },
+    {
+      "id": "nora",
+      "name": "Nora"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora is very quiet. She never asks questions in class.",
+      "cn": "诺拉很安静，上课从来不提问。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today Mr Shaw writes a maths question on the blackboard.",
+      "cn": "今天，肖老师在黑板上写了一道数学题。"
+    },
+    {
+      "speaker": "shaw",
+      "en": "A shop has ten red apples and five green ones. How old is the shopkeeper?",
+      "cn": "一家店有十个红苹果和五个绿苹果。店主几岁了？"
+    },
+    {
+      "speaker": "luke",
+      "en": "I know! The answer is fifteen!",
+      "cn": "我知道！答案是十五！"
+    },
+    {
+      "speaker": "shaw",
+      "en": "Fifteen? Why, Luke?",
+      "cn": "十五？为什么，卢克？"
+    },
+    {
+      "speaker": "luke",
+      "en": "Because ten and five is fifteen.",
+      "cn": "因为十加五等于十五。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone writes \"fifteen\", but Nora doesn't write anything.",
+      "cn": "大家都写了“十五”，可诺拉什么也没写。"
+    },
+    {
+      "speaker": "shaw",
+      "en": "Nora, what is your answer?",
+      "cn": "诺拉，你的答案是什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora is nervous. Her face is red.",
+      "cn": "诺拉很紧张，脸都红了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I haven't got an answer, because the question is wrong.",
+      "cn": "我没有答案，因为这道题错了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "The question is about apples, not about the shopkeeper.",
+      "cn": "题目说的是苹果，不是店主。"
+    },
+    {
+      "speaker": "shaw",
+      "en": "Very good, Nora! That is the right answer!",
+      "cn": "太好了，诺拉！这就是正确答案！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Nora asks ten questions every day, and Mr Shaw is always tired!",
+      "cn": "现在诺拉每天提十个问题，肖老师总是很累！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "school-questions.st1.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "诺拉上课时怎么样？",
+      "options": [
+        "She is noisy.",
+        "She is quiet.",
+        "She is late."
+      ],
+      "answer": "She is quiet.",
+      "explain": "第 1 行说 Nora is very quiet。"
+    },
+    {
+      "id": "school-questions.st1.c2",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "卢克的答案是多少？",
+      "options": [
+        "Five",
+        "Ten",
+        "Fifteen"
+      ],
+      "answer": "Fifteen",
+      "explain": "他说 The answer is fifteen。"
+    },
+    {
+      "id": "school-questions.st1.c3",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "your",
+        "Nora,",
+        "is",
+        "answer?",
+        "what"
+      ],
+      "answers": [
+        "Nora, what is your answer?"
+      ],
+      "hideLine": 8,
+      "explain": "疑问词 what 在前，后面是 is + 主语。"
+    },
+    {
+      "id": "school-questions.st1.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我没有答案，因为这道题错了。",
+        "我没有答案，因为这道题很难。",
+        "我有答案，但是我很紧张。"
+      ],
+      "answer": "我没有答案，因为这道题错了。",
+      "hideLine": 10,
+      "explain": "the question is wrong 是“这道题错了”。"
+    },
+    {
+      "id": "school-questions.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "后来诺拉有什么变化？",
+      "options": [
+        "She asks a lot of questions.",
+        "She doesn't like maths.",
+        "She is always tired."
+      ],
+      "answer": "She asks a lot of questions.",
+      "explain": "她现在每天提十个问题，累的是肖老师。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "shopkeeper",
+      "cn": "店主"
+    },
+    {
+      "word": "blackboard",
+      "cn": "黑板"
+    },
+    {
+      "word": "wrong",
+      "cn": "错误的"
+    },
+    {
+      "word": "right",
+      "cn": "正确的"
+    }
+  ]
+}

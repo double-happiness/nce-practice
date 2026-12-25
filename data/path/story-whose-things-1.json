@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "whose-things.st1",
+  "unit": "whose-things",
+  "title": "The Fourth Toothbrush",
+  "titleCn": "第四把牙刷",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "kim",
+      "name": "Kim"
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    },
+    {
+      "id": "bell",
+      "name": "Mr Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Kim, Ravi and Zoe are good friends. Their flat is small and old.",
+      "cn": "金、拉维和佐伊是好朋友。他们合租的房子又小又旧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This morning, four toothbrushes are in the bathroom.",
+      "cn": "今天早上，浴室里有四把牙刷。"
+    },
+    {
+      "speaker": "kim",
+      "en": "Four? Whose is the purple toothbrush?",
+      "cn": "四把？那把紫色的牙刷是谁的？"
+    },
+    {
+      "speaker": "ravi",
+      "en": "It's not mine. Mine is green.",
+      "cn": "不是我的，我的是绿色的。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Mine is white. Is it yours, Kim?",
+      "cn": "我的是白色的。是你的吗，金？"
+    },
+    {
+      "speaker": "kim",
+      "en": "No, mine is blue. And whose is this wet towel?",
+      "cn": "不是，我的是蓝色的。还有，这条湿毛巾是谁的？"
+    },
+    {
+      "speaker": "zoe",
+      "en": "A wet towel? Who is in our flat?",
+      "cn": "湿毛巾？谁在我们家里？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then an old man is at the door. A cup of tea is in his hand.",
+      "cn": "这时，门口出现一位老人，手里端着一杯茶。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "Mr Bell! You are our landlord! Why are you here?",
+      "cn": "贝尔先生！您是我们的房东啊！您怎么在这里？"
+    },
+    {
+      "speaker": "bell",
+      "en": "My bathroom is so cold, and yours is so warm!",
+      "cn": "我家的浴室太冷了，你们的真暖和！"
+    },
+    {
+      "speaker": "kim",
+      "en": "So the purple toothbrush is yours?",
+      "cn": "所以那把紫色的牙刷是您的？"
+    },
+    {
+      "speaker": "bell",
+      "en": "Of course! The towel is mine, and the soap is mine, too.",
+      "cn": "当然啦！毛巾是我的，香皂也是我的。"
+    },
+    {
+      "speaker": "bell",
+      "en": "And whose is this cake? It is very good!",
+      "cn": "对了，这蛋糕是谁的？真好吃！"
+    },
+    {
+      "speaker": "zoe",
+      "en": "The flat is yours, Mr Bell, but the cake is ours!",
+      "cn": "房子是您的，贝尔先生，可蛋糕是我们的！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "whose-things.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "拉维的牙刷是什么颜色的？",
+      "options": [
+        "Purple",
+        "Green",
+        "White"
+      ],
+      "answer": "Green",
+      "explain": "第 4 行说 Mine is green。"
+    },
+    {
+      "id": "whose-things.st1.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我的是蓝色的。是她的吗，金？",
+        "你的是白色的。是我的吗，金？",
+        "我的是白色的。是你的吗，金？"
+      ],
+      "answer": "我的是白色的。是你的吗，金？",
+      "hideLine": 5,
+      "explain": "Mine 是“我的”，yours 是“你的”。"
+    },
+    {
+      "id": "whose-things.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "towel?",
+        "whose",
+        "this",
+        "wet",
+        "And",
+        "is"
+      ],
+      "answers": [
+        "And whose is this wet towel?"
+      ],
+      "hideLine": 6,
+      "explain": "先说 whose is，再说东西 this wet towel。"
+    },
+    {
+      "id": "whose-things.st1.c4",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "佐伊为什么担心？",
+      "options": [
+        "Her towel is lost.",
+        "A new person is in the flat.",
+        "The bathroom is cold."
+      ],
+      "answer": "A new person is in the flat.",
+      "explain": "多出来的牙刷和湿毛巾都不是他们的，说明家里有别人。"
+    },
+    {
+      "id": "whose-things.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "哪样东西不是贝尔先生的？",
+      "options": [
+        "The soap",
+        "The towel",
+        "The cake"
+      ],
+      "answer": "The cake",
+      "explain": "佐伊说 the cake is ours。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bathroom",
+      "cn": "浴室"
+    },
+    {
+      "word": "wet",
+      "cn": "湿的"
+    },
+    {
+      "word": "landlord",
+      "cn": "房东"
+    },
+    {
+      "word": "warm",
+      "cn": "暖和的"
+    },
+    {
+      "word": "cake",
+      "cn": "蛋糕"
+    }
+  ]
+}

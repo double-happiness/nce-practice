@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "reasons-and-results",
+  "points": [
+    {
+      "id": "reasons-and-results.g1",
+      "title": "because：后面说原因",
+      "explain": "because 相当于“因为”，后面接一个完整的小句子，有主语也有动词。最常见的顺序是先说结果、再说原因，中间不用逗号。回答 Why 的问题也用 because 开头。",
+      "pattern": "结果 + because + 原因（主语 + 动词）",
+      "examples": [
+        {
+          "en": "I like Fridays because we have an art lesson.",
+          "cn": "我喜欢星期五，因为我们有美术课。"
+        },
+        {
+          "en": "Why are you angry? Because my bike is broken.",
+          "cn": "你为什么生气？因为我的自行车坏了。"
+        },
+        {
+          "en": "He walks to work because the bus is always full.",
+          "cn": "他走路上班，因为公交车总是很挤。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm happy because is my birthday.",
+          "right": "I'm happy because it's my birthday.",
+          "why": "because 后面要有主语 it。"
+        },
+        {
+          "wrong": "Why you are sad?",
+          "right": "Why are you sad?",
+          "why": "Why 后面要用疑问语序，把 are 放到 you 前面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "reasons-and-results.g1.q1",
+          "stem": "I can't sleep ___ the street is noisy.",
+          "cn": "我睡不着，因为街上很吵。",
+          "options": [
+            "why",
+            "so",
+            "or",
+            "because"
+          ],
+          "answer": "because",
+          "explain": "后面“街上很吵”是原因，用 because。"
+        },
+        {
+          "id": "reasons-and-results.g1.q2",
+          "stem": "She wears a scarf because ___ cold.",
+          "cn": "她戴围巾，因为天冷。",
+          "options": [
+            "it",
+            "its",
+            "is",
+            "it's"
+          ],
+          "answer": "it's",
+          "explain": "because 后面要有主语和动词，it's = it is。"
+        },
+        {
+          "id": "reasons-and-results.g1.q3",
+          "stem": "___ is Ben absent? — Because he has a cough.",
+          "cn": "本为什么缺席？因为他咳嗽。",
+          "options": [
+            "Why",
+            "What",
+            "Where",
+            "Who"
+          ],
+          "answer": "Why",
+          "explain": "用 Because 回答的问题，用 Why 提问。"
+        }
+      ],
+      "related": [
+        "连词",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "reasons-and-results.g2",
+      "title": "so：后面说结果",
+      "explain": "so 相当于“所以”，后面说结果，前面通常有逗号。把 because 的句子两头对调，就能换成 so：I'm late because the bus is slow. → The bus is slow, so I'm late.",
+      "pattern": "原因, + so + 结果（主语 + 动词）",
+      "examples": [
+        {
+          "en": "It's my birthday, so I have a cake.",
+          "cn": "今天是我生日，所以我有蛋糕。"
+        },
+        {
+          "en": "The shop is closed, so we can't buy milk.",
+          "cn": "商店关门了，所以我们买不到牛奶。"
+        },
+        {
+          "en": "He is new here, so he needs a map.",
+          "cn": "他刚来这里，所以需要一张地图。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I need an umbrella, so it's rainy.",
+          "right": "It's rainy, so I need an umbrella.",
+          "why": "so 后面放结果：先有下雨，才需要伞。"
+        },
+        {
+          "wrong": "The box is heavy, so can't lift it.",
+          "right": "The box is heavy, so I can't lift it.",
+          "why": "so 后面也要有主语 I。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "reasons-and-results.g2.q1",
+          "stem": "This shirt is too small, ___ I need another one.",
+          "cn": "这件衬衫太小，所以我需要换一件。",
+          "options": [
+            "because",
+            "or",
+            "but",
+            "so"
+          ],
+          "answer": "so",
+          "explain": "“需要换一件”是结果，用 so。"
+        },
+        {
+          "id": "reasons-and-results.g2.q2",
+          "stem": "My phone is broken, so ___ can't call you.",
+          "cn": "我手机坏了，所以没法给你打电话。",
+          "options": [
+            "my",
+            "me",
+            "am",
+            "I"
+          ],
+          "answer": "I",
+          "explain": "so 后面的小句子要有主语 I。"
+        },
+        {
+          "id": "reasons-and-results.g2.q3",
+          "stem": "I can't hear you, so please ___ again.",
+          "cn": "我听不见，所以请再说一遍。",
+          "options": [
+            "speaks",
+            "speak",
+            "speaking",
+            "to speak"
+          ],
+          "answer": "speak",
+          "explain": "请人做事，直接用动词原形。"
+        }
+      ],
+      "related": [
+        "连词",
+        "连接词"
+      ]
+    },
+    {
+      "id": "reasons-and-results.g3",
+      "title": "because 和 so 只用一个",
+      "explain": "中文常说“因为……所以……”，两个词成对出现。英语一句话只能用一个：说了 because 就不说 so，说了 so 就不说 because。That's why. 单独用，意思是“这就是原因”。",
+      "pattern": "Because + 原因, 结果. 或 原因, so 结果.",
+      "examples": [
+        {
+          "en": "Because I have a cold, I can't swim.",
+          "cn": "因为我感冒了，我不能游泳。"
+        },
+        {
+          "en": "The soup is cold, so nobody wants it.",
+          "cn": "汤凉了，所以没人想喝。"
+        },
+        {
+          "en": "He loves animals. That's why he has six cats.",
+          "cn": "他很喜欢动物，所以才养了六只猫。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Because I'm tired, so I want to sleep.",
+          "right": "I'm tired, so I want to sleep.",
+          "why": "because 和 so 不能一起用，去掉一个。"
+        },
+        {
+          "wrong": "The train is slow. That's because I'm late.",
+          "right": "The train is slow. That's why I'm late.",
+          "why": "“我迟到”是结果，用 That's why；because 后面接原因。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "reasons-and-results.g3.q1",
+          "stem": "Because it's late, ___ need to go.",
+          "cn": "因为很晚了，我们得走了。",
+          "options": [
+            "us",
+            "so we",
+            "we",
+            "so"
+          ],
+          "answer": "we",
+          "explain": "前面有 because，后面不再说 so，直接接主语 we。"
+        },
+        {
+          "id": "reasons-and-results.g3.q2",
+          "stem": "He gets up at four. That's ___ he is sleepy.",
+          "cn": "他四点起床，所以才困。",
+          "options": [
+            "what",
+            "why",
+            "because",
+            "so"
+          ],
+          "answer": "why",
+          "explain": "“他困”是结果，用 That's why。"
+        },
+        {
+          "id": "reasons-and-results.g3.q3",
+          "stem": "I'm hungry, ___ I want a sandwich.",
+          "cn": "我饿了，所以想吃个三明治。",
+          "options": [
+            "because",
+            "so",
+            "why",
+            "because so"
+          ],
+          "answer": "so",
+          "explain": "后面是结果，只用一个 so。"
+        }
+      ],
+      "related": [
+        "连词",
+        "原因状语从句"
+      ]
+    }
+  ]
+}

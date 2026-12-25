@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "dates-birthdays.st1",
+  "unit": "dates-birthdays",
+  "title": "Two Parties",
+  "titleCn": "两场派对",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "max",
+      "name": "Max"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Lily's birthday is on the twenty-ninth of February.",
+      "cn": "莉莉的生日是二月二十九日。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But this year, February has only twenty-eight days.",
+      "cn": "可是今年二月只有二十八天。"
+    },
+    {
+      "speaker": "mum",
+      "en": "The party is on the twenty-eighth. It is the same month!",
+      "cn": "派对在二十八号办，还是同一个月嘛！"
+    },
+    {
+      "speaker": "dad",
+      "en": "No, the first of March is right. It is the next day!",
+      "cn": "不对，三月一日才对，正好是下一天！"
+    },
+    {
+      "speaker": "max",
+      "en": "Mum, Dad, you say the same thing every year!",
+      "cn": "爸爸妈妈，你们每年都说一样的话！"
+    },
+    {
+      "speaker": "mum",
+      "en": "Here is the calendar. The twenty-eighth is a Friday. Fridays are great!",
+      "cn": "日历在这儿，二十八号是星期五。星期五多好！"
+    },
+    {
+      "speaker": "dad",
+      "en": "And the first is a Saturday. Saturdays are perfect!",
+      "cn": "一号是星期六。星期六才完美！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Lily comes in with a pink pen. She is very calm.",
+      "cn": "这时莉莉拿着一支粉色的笔走进来，她很淡定。"
+    },
+    {
+      "speaker": "lily",
+      "en": "My party is on Friday, and my party is on Saturday, too!",
+      "cn": "我的派对星期五办，星期六也办！"
+    },
+    {
+      "speaker": "max",
+      "en": "Two parties? But my birthday is only one day!",
+      "cn": "两场派对？可我的生日只有一天！"
+    },
+    {
+      "speaker": "lily",
+      "en": "I am nine this year. But I have only two real birthdays, Max!",
+      "cn": "我今年九岁。可我只过过两次真正的生日，马克斯！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Max looks at the calendar again. He is quiet for a minute.",
+      "cn": "马克斯又看了看日历，安静了一会儿。"
+    },
+    {
+      "speaker": "max",
+      "en": "OK, Lily. But I want cake on Friday and cake on Saturday!",
+      "cn": "好吧，莉莉。不过星期五和星期六我都要吃蛋糕！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "dates-birthdays.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "今年莉莉的生日有什么问题？",
+      "options": [
+        "Her birthday is in March.",
+        "Her birthday is not on the calendar.",
+        "Her birthday is on a Monday."
+      ],
+      "answer": "Her birthday is not on the calendar.",
+      "explain": "今年二月只有二十八天，没有二十九号。"
+    },
+    {
+      "id": "dates-birthdays.st1.c2",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "爸爸想在哪天办派对？",
+      "options": [
+        "On the twenty-eighth of February",
+        "On the second of March",
+        "On the first of March"
+      ],
+      "answer": "On the first of March",
+      "explain": "第 4 行说 the first of March is right。"
+    },
+    {
+      "id": "dates-birthdays.st1.c3",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "爸爸妈妈，你们每年都说一样的话！",
+        "爸爸妈妈，你们每天都说一样的话！",
+        "爸爸妈妈，你们每年都去一样的地方！"
+      ],
+      "answer": "爸爸妈妈，你们每年都说一样的话！",
+      "hideLine": 5,
+      "explain": "the same thing 是“一样的话”，every year 是“每年”。"
+    },
+    {
+      "id": "dates-birthdays.st1.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "莉莉怎么决定？",
+      "options": [
+        "No party",
+        "Two parties",
+        "One party in March"
+      ],
+      "answer": "Two parties",
+      "explain": "她说星期五和星期六都办。"
+    },
+    {
+      "id": "dates-birthdays.st1.c5",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "am",
+        "year.",
+        "this",
+        "nine",
+        "I"
+      ],
+      "answers": [
+        "I am nine this year."
+      ],
+      "hideLine": 11,
+      "explain": "说年龄用 be 动词 am，时间 this year 放在句末。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "party",
+      "cn": "派对"
+    },
+    {
+      "word": "only",
+      "cn": "只有"
+    },
+    {
+      "word": "next",
+      "cn": "下一个"
+    },
+    {
+      "word": "calm",
+      "cn": "平静的"
+    },
+    {
+      "word": "real",
+      "cn": "真正的"
+    }
+  ]
+}

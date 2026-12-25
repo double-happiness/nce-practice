@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "numbers-contact.st1",
+  "unit": "numbers-contact",
+  "title": "One Wrong Number",
+  "titleCn": "拨错一位号码",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "page",
+      "name": "Mrs Page"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora is new in the city. She is alone at home.",
+      "cn": "诺拉刚来这座城市，她一个人在家。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Lily's number is here. Zero, five, eight, three, two.",
+      "cn": "莉莉的号码在这儿。零、五、八、三、二。"
+    },
+    {
+      "speaker": "page",
+      "en": "Hello! Is that you, my dear son?",
+      "cn": "喂！是你吗，我亲爱的儿子？"
+    },
+    {
+      "speaker": "nora",
+      "en": "Hello? I'm not your son. Is Lily there?",
+      "cn": "喂？我不是您儿子。莉莉在吗？"
+    },
+    {
+      "speaker": "page",
+      "en": "Lily? No, I'm Mrs Page, and I'm eighty!",
+      "cn": "莉莉？不，我是佩奇太太，我都八十岁了！"
+    },
+    {
+      "speaker": "nora",
+      "en": "Oh no! Is the last number two?",
+      "cn": "哎呀！最后一位数字是二吗？"
+    },
+    {
+      "speaker": "page",
+      "en": "No, dear. Our last number is three.",
+      "cn": "不是，亲爱的。我们的最后一位是三。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I'm so sorry, Mrs Page. Goodbye!",
+      "cn": "真对不起，佩奇太太。再见！"
+    },
+    {
+      "speaker": "page",
+      "en": "Wait! Are you free? My house is so quiet today.",
+      "cn": "等等！你有空吗？我家今天太安静了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Yes, I'm free. I'm alone, too.",
+      "cn": "有，我有空。我也是一个人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One hour later, Nora and Mrs Page are good friends.",
+      "cn": "一个小时后，诺拉和佩奇太太成了好朋友。"
+    },
+    {
+      "speaker": "page",
+      "en": "What's your address, dear? My cake is ready.",
+      "cn": "你的地址是什么，亲爱的？我的蛋糕好了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "It's twelve Park Road.",
+      "cn": "是公园路十二号。"
+    },
+    {
+      "speaker": "page",
+      "en": "Twelve? Our house is number thirteen!",
+      "cn": "十二号？我们家就是十三号！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "numbers-contact.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "佩奇太太多大年纪？",
+      "options": [
+        "Eighteen",
+        "Eighty",
+        "Fifty"
+      ],
+      "answer": "Eighty",
+      "explain": "她说 I'm eighty；eighteen 是十八。"
+    },
+    {
+      "id": "numbers-contact.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不是，亲爱的。我们的最后一位是三。",
+        "不是，亲爱的。他们的最后一位是二。",
+        "对，亲爱的。我们的第一位是三。"
+      ],
+      "answer": "不是，亲爱的。我们的最后一位是三。",
+      "hideLine": 7,
+      "explain": "our 是“我们的”，last 是“最后的”。"
+    },
+    {
+      "id": "numbers-contact.st1.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "佩奇太太为什么不想挂电话？",
+      "options": [
+        "Her cake is ready.",
+        "Her son is at home.",
+        "Her house is very quiet."
+      ],
+      "answer": "Her house is very quiet.",
+      "explain": "她说 My house is so quiet today，想找人说说话。"
+    },
+    {
+      "id": "numbers-contact.st1.c4",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "address,",
+        "dear?",
+        "What's",
+        "your"
+      ],
+      "answers": [
+        "What's your address, dear?"
+      ],
+      "hideLine": 12,
+      "explain": "问信息用 What's your ...?"
+    },
+    {
+      "id": "numbers-contact.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "诺拉和佩奇太太住得怎么样？",
+      "options": [
+        "They are neighbours.",
+        "They are in two cities.",
+        "They are in one house."
+      ],
+      "answer": "They are neighbours.",
+      "explain": "一个住十二号，一个住十三号，是邻居。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "wrong",
+      "cn": "错的"
+    },
+    {
+      "word": "last",
+      "cn": "最后的"
+    },
+    {
+      "word": "dear",
+      "cn": "亲爱的"
+    },
+    {
+      "word": "hour",
+      "cn": "小时"
+    },
+    {
+      "word": "neighbour",
+      "cn": "邻居"
+    }
+  ]
+}

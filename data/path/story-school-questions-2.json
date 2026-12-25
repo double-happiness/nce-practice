@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "id": "school-questions.st2",
+  "unit": "school-questions",
+  "title": "Grandma's Tuesdays",
+  "titleCn": "奶奶的星期二",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "danny",
+      "name": "Danny"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Danny lives with his grandma. He does his homework in the kitchen.",
+      "cn": "丹尼和奶奶住在一起。他在厨房做作业。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening, Grandma sees some English words in his notebook.",
+      "cn": "一天晚上，奶奶看见他的本子上有几个英语单词。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "What does this mean, Danny? I don't understand it.",
+      "cn": "这是什么意思，丹尼？我看不懂。"
+    },
+    {
+      "speaker": "danny",
+      "en": "Oh, it's just homework, Grandma!",
+      "cn": "哦，就是作业而已，奶奶！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But his face is red. Why?",
+      "cn": "可是他的脸红了。为什么呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Grandma goes out every Tuesday evening.",
+      "cn": "从那以后，奶奶每个星期二晚上都出门。"
+    },
+    {
+      "speaker": "danny",
+      "en": "Where do you go on Tuesdays, Grandma?",
+      "cn": "奶奶，你每个星期二都去哪儿？"
+    },
+    {
+      "speaker": "grandma",
+      "en": "I visit a friend, because she is very clever.",
+      "cn": "我去看一个朋友，因为她特别聪明。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her \"friend\" is an English teacher! Grandma learns ten new words every week.",
+      "cn": "她的“朋友”是一位英语老师！奶奶每星期学十个新单词。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In June, she opens the notebook again. Now she understands it.",
+      "cn": "六月，她又翻开那个本子。现在她看懂了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Grandma is my best friend because she listens to me.\"",
+      "cn": "“奶奶是我最好的朋友，因为她会听我说话。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Danny finds a new line in his notebook.",
+      "cn": "后来，丹尼在本子上发现了一行新的字。"
+    },
+    {
+      "speaker": "danny",
+      "en": "\"You are my best friend, too.\" Grandma! It's in English!",
+      "cn": "“你也是我最好的朋友。”奶奶！这是英语！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "school-questions.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "奶奶为什么问丹尼？",
+      "options": [
+        "She doesn't understand the words.",
+        "She wants a new notebook.",
+        "She hates homework."
+      ],
+      "answer": "She doesn't understand the words.",
+      "explain": "她说 I don't understand it。"
+    },
+    {
+      "id": "school-questions.st2.c2",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "do",
+        "on Tuesdays,",
+        "Where",
+        "Grandma?",
+        "go",
+        "you"
+      ],
+      "answers": [
+        "Where do you go on Tuesdays, Grandma?"
+      ],
+      "hideLine": 7,
+      "explain": "疑问词 where 放最前，后面是 do + 主语 + 动词原形。"
+    },
+    {
+      "id": "school-questions.st2.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "奶奶每个星期二其实去做什么？",
+      "options": [
+        "She goes shopping.",
+        "She learns English.",
+        "She cooks for a friend."
+      ],
+      "answer": "She learns English.",
+      "explain": "她的“朋友”其实是英语老师。"
+    },
+    {
+      "id": "school-questions.st2.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "丹尼为什么说奶奶是他最好的朋友？",
+      "options": [
+        "Because she cooks well",
+        "Because she knows English",
+        "Because she listens to him"
+      ],
+      "answer": "Because she listens to him",
+      "explain": "本子上写着 because she listens to me。"
+    },
+    {
+      "id": "school-questions.st2.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "最后丹尼为什么很吃惊？",
+      "options": [
+        "Grandma's words are in English.",
+        "His notebook is empty.",
+        "Grandma is angry with him."
+      ],
+      "answer": "Grandma's words are in English.",
+      "explain": "奶奶用英语写了一句话，他没想到奶奶会英语。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "notebook",
+      "cn": "笔记本"
+    },
+    {
+      "word": "mean",
+      "cn": "意思是"
+    },
+    {
+      "word": "clever",
+      "cn": "聪明的"
+    },
+    {
+      "word": "visit",
+      "cn": "拜访；看望"
+    }
+  ]
+}

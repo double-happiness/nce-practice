@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "id": "whose-things.st2",
+  "unit": "whose-things",
+  "title": "Coco's Basket",
+  "titleCn": "可可的篮子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    },
+    {
+      "id": "hill",
+      "name": "Mrs Hill"
+    },
+    {
+      "id": "ward",
+      "name": "Mr Ward"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ella and Sam are sister and brother. Coco is their dog.",
+      "cn": "埃拉和萨姆是姐弟俩，可可是他们的狗。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every day, a new thing is in Coco's basket.",
+      "cn": "每天，可可的篮子里都会多出一样东西。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Sam, whose shoe is this? It is so small!",
+      "cn": "萨姆，这是谁的鞋？这么小！"
+    },
+    {
+      "speaker": "sam",
+      "en": "It's not mine! And whose is the red ball?",
+      "cn": "不是我的！还有，那个红球是谁的？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now they are at Mrs Hill's door.",
+      "cn": "他们来到希尔太太家门口。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Excuse me, Mrs Hill. Are these yours?",
+      "cn": "打扰一下，希尔太太。这些是您家的吗？"
+    },
+    {
+      "speaker": "hill",
+      "en": "The shoe is my baby's, but the ball isn't ours.",
+      "cn": "鞋是我家宝宝的，但球不是我们家的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Ward is at home with his big cat, Duke.",
+      "cn": "沃德先生在家，他的大猫杜克也在。"
+    },
+    {
+      "speaker": "sam",
+      "en": "Hello, Mr Ward. Is this ball yours?",
+      "cn": "您好，沃德先生。这个球是您家的吗？"
+    },
+    {
+      "speaker": "ward",
+      "en": "Yes, it's my cat's ball! Your dog is so naughty.",
+      "cn": "对，是我家猫的球！你们的狗可真淘气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The cat's basket is by the door. A yellow blanket is in it.",
+      "cn": "猫的篮子就在门边，里面有一条黄色的毯子。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Sam! That blanket is ours!",
+      "cn": "萨姆！那条毯子是我们家的！"
+    },
+    {
+      "speaker": "sam",
+      "en": "And those are Dad's socks!",
+      "cn": "还有，那是爸爸的袜子！"
+    },
+    {
+      "speaker": "ward",
+      "en": "Oh dear. My cat and your dog are the same!",
+      "cn": "哎呀，我的猫和你们的狗一个样！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "whose-things.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "可可的篮子里有什么？",
+      "options": [
+        "A shoe and a blanket",
+        "Two red balls",
+        "A shoe and a ball"
+      ],
+      "answer": "A shoe and a ball",
+      "explain": "第 3、4 行说到一只鞋和一个红球。"
+    },
+    {
+      "id": "whose-things.st2.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "小鞋子是谁的？",
+      "options": [
+        "Mrs Hill's baby's",
+        "Sam's",
+        "Mr Ward's"
+      ],
+      "answer": "Mrs Hill's baby's",
+      "explain": "第 7 行说 The shoe is my baby's。"
+    },
+    {
+      "id": "whose-things.st2.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Is",
+        "yours?",
+        "this",
+        "ball"
+      ],
+      "answers": [
+        "Is this ball yours?"
+      ],
+      "hideLine": 9,
+      "explain": "疑问句把 Is 放在句首，yours 放在句末。"
+    },
+    {
+      "id": "whose-things.st2.c4",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "萨姆！那条毯子是他们家的！",
+        "萨姆！那条毛巾是我们家的！",
+        "萨姆！那条毯子是我们家的！"
+      ],
+      "answer": "萨姆！那条毯子是我们家的！",
+      "hideLine": 12,
+      "explain": "blanket 是毯子，ours 是“我们的”。"
+    },
+    {
+      "id": "whose-things.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "为什么说猫和狗一个样？",
+      "options": [
+        "Other people's things are in their baskets.",
+        "They are the same colour.",
+        "They are in the same house."
+      ],
+      "answer": "Other people's things are in their baskets.",
+      "explain": "狗的篮子里是别人家的东西，猫的篮子里也是。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "thing",
+      "cn": "东西"
+    },
+    {
+      "word": "shoe",
+      "cn": "鞋"
+    },
+    {
+      "word": "naughty",
+      "cn": "淘气的"
+    },
+    {
+      "word": "socks",
+      "cn": "袜子"
+    },
+    {
+      "word": "other",
+      "cn": "其他的"
+    }
+  ]
+}

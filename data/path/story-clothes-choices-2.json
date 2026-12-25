@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "clothes-choices.st2",
+  "unit": "clothes-choices",
+  "title": "The Green Jumper",
+  "titleCn": "绿毛衣",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "reed",
+      "name": "Ms Reed"
+    },
+    {
+      "id": "boss",
+      "name": "Boss"
+    },
+    {
+      "id": "finn",
+      "name": "Finn"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is six in the morning. The bedroom is dark, and Mum is asleep.",
+      "cn": "早上六点，卧室里很暗，妈妈还在睡觉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad takes a jumper from the chair and leaves.",
+      "cn": "爸爸从椅子上拿了一件毛衣就出门了。"
+    },
+    {
+      "speaker": "reed",
+      "en": "Good morning, Mr Cole. Wow! I love your jumper!",
+      "cn": "早上好，科尔先生。哇！我好喜欢你的毛衣！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad looks at it. It is bright green, with a yellow fish.",
+      "cn": "爸爸看了看，毛衣是亮绿色的，上面有一条黄色的鱼。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Oh no! This one isn't mine. It's my son's!",
+      "cn": "糟糕！这件不是我的，是我儿子的！"
+    },
+    {
+      "speaker": "reed",
+      "en": "Well, I'd like the same one, please!",
+      "cn": "那我也想要一件一样的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At lunch, five people ask Dad about the shop.",
+      "cn": "午饭时，有五个人问爸爸是哪家店买的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the boss comes in. He never smiles.",
+      "cn": "然后老板进来了，他从来不笑。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Mr Cole, have they got a red one? In my size?",
+      "cn": "科尔先生，他们有红色的吗？有我的尺码吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad goes home at six. Finn is at the door, and he is angry.",
+      "cn": "爸爸六点回到家。芬恩站在门口，很生气。"
+    },
+    {
+      "speaker": "finn",
+      "en": "Where is my fish jumper?",
+      "cn": "我的小鱼毛衣呢？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Here it is. My boss loves it! He would like a red one.",
+      "cn": "在这儿呢。我老板很喜欢！他想要一件红色的。"
+    },
+    {
+      "speaker": "finn",
+      "en": "Your boss? Oh no. It's yours now, Dad!",
+      "cn": "你老板？天哪。那这件归你了，爸爸！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "clothes-choices.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "爸爸拿毛衣的时候，房间里怎么样？",
+      "options": [
+        "It is cold.",
+        "It is noisy.",
+        "It is dark."
+      ],
+      "answer": "It is dark.",
+      "explain": "第 1 行说 The bedroom is dark，所以他没看清。"
+    },
+    {
+      "id": "clothes-choices.st2.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "这件毛衣是谁的？",
+      "options": [
+        "His son's",
+        "Mum's",
+        "Ms Reed's"
+      ],
+      "answer": "His son's",
+      "explain": "爸爸说 It's my son's，是他儿子的。"
+    },
+    {
+      "id": "clothes-choices.st2.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "同事们觉得这件毛衣怎么样？",
+      "options": [
+        "It is ugly.",
+        "They like it.",
+        "It is too small."
+      ],
+      "answer": "They like it.",
+      "explain": "里德女士想要一件，还有五个人来问是哪家店的。"
+    },
+    {
+      "id": "clothes-choices.st2.c4",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Where",
+        "jumper?",
+        "my",
+        "is",
+        "fish"
+      ],
+      "answers": [
+        "Where is my fish jumper?"
+      ],
+      "hideLine": 11,
+      "explain": "疑问词 where 放在最前，后面是 is + 主语。"
+    },
+    {
+      "id": "clothes-choices.st2.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "芬恩最后为什么不要毛衣了？",
+      "options": [
+        "It is dirty now.",
+        "It is too big for him.",
+        "Dad's boss likes it."
+      ],
+      "answer": "Dad's boss likes it.",
+      "explain": "一听说爸爸的老板也喜欢，他就觉得不酷了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bedroom",
+      "cn": "卧室"
+    },
+    {
+      "word": "bright",
+      "cn": "鲜亮的"
+    },
+    {
+      "word": "boss",
+      "cn": "老板"
+    },
+    {
+      "word": "smile",
+      "cn": "微笑"
+    }
+  ]
+}

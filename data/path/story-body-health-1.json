@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "body-health.st1",
+  "unit": "body-health",
+  "title": "The Green Armchair",
+  "titleCn": "绿色扶手椅",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Monday, Dad gets up slowly. His face is grey.",
+      "cn": "星期一，爸爸慢慢地起床，脸色发灰。"
+    },
+    {
+      "speaker": "dad",
+      "en": "My back hurts. I can't go to work.",
+      "cn": "我背疼，不能去上班了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Tuesday, Mum has the same pain. She needs to lie down.",
+      "cn": "星期二，妈妈也同样地疼。她需要躺下。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Is it a fever? Is it the food?",
+      "cn": "是发烧吗？是吃的东西有问题吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Wednesday, it's Grandma's turn.",
+      "cn": "星期三，轮到奶奶了。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "My back! I want to see a doctor.",
+      "cn": "我的背啊！我想看医生。"
+    },
+    {
+      "speaker": "leo",
+      "en": "I feel fine. Why am I different?",
+      "cn": "我没事呀。为什么我不一样？"
+    },
+    {
+      "speaker": "mum",
+      "en": "You never sit down, Leo! You run all day.",
+      "cn": "你从来不坐，利奥！你整天跑来跑去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo looks at the old green armchair near the television.",
+      "cn": "利奥看着电视机旁边那把绿色旧扶手椅。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Do you all sit in this chair?",
+      "cn": "你们都坐这把椅子吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He puts his hand under the seat. One leg is broken, and a thick book is under it.",
+      "cn": "他把手伸到座位下面。一条椅子腿断了，下面垫着一本厚书。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Look at the name of the book!",
+      "cn": "看看这本书的名字！"
+    },
+    {
+      "speaker": "grandma",
+      "en": "\"A Good Back at Any Age.\" That's my book!",
+      "cn": "《什么年纪都有好腰背》。这是我的书！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "body-health.st1.c1",
+      "afterLine": 2,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "to",
+        "I",
+        "can't",
+        "go",
+        "work."
+      ],
+      "answers": [
+        "I can't go to work."
+      ],
+      "hideLine": 2,
+      "explain": "can't 后面用动词原形 go，再说去哪里 to work。"
+    },
+    {
+      "id": "body-health.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "星期三谁背疼？",
+      "options": [
+        "Grandma",
+        "Mum",
+        "Leo"
+      ],
+      "answer": "Grandma",
+      "explain": "星期三轮到奶奶，她说 My back!"
+    },
+    {
+      "id": "body-health.st1.c3",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你从来不坐，利奥！你整天跑来跑去。",
+        "你从来不跑，利奥！你整天睡觉。",
+        "你总是坐着，利奥！你整天看书。"
+      ],
+      "answer": "你从来不坐，利奥！你整天跑来跑去。",
+      "hideLine": 8,
+      "explain": "never sit down 是“从来不坐”，run all day 是“整天跑”。"
+    },
+    {
+      "id": "body-health.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "大家为什么背疼？",
+      "options": [
+        "The chair is broken.",
+        "They run all day.",
+        "The food is bad."
+      ],
+      "answer": "The chair is broken.",
+      "explain": "椅子的一条腿断了，大家都坐过。"
+    },
+    {
+      "id": "body-health.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "椅子下面的书是谁的？",
+      "options": [
+        "The doctor's",
+        "Dad's",
+        "Grandma's"
+      ],
+      "answer": "Grandma's",
+      "explain": "奶奶说 That's my book!"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hurt",
+      "cn": "疼"
+    },
+    {
+      "word": "pain",
+      "cn": "疼痛"
+    },
+    {
+      "word": "lie down",
+      "cn": "躺下"
+    },
+    {
+      "word": "thick",
+      "cn": "厚的"
+    },
+    {
+      "word": "armchair",
+      "cn": "扶手椅"
+    }
+  ]
+}

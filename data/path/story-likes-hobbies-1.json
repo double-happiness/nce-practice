@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "likes-hobbies.st1",
+  "unit": "likes-hobbies",
+  "title": "We Both Love Football!",
+  "titleCn": "我们都爱足球！",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "max",
+      "name": "Max"
+    },
+    {
+      "id": "nina",
+      "name": "Nina"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Max and Nina are new friends. Today they are at a football match.",
+      "cn": "麦克斯和妮娜是新朋友。今天他们来看足球比赛。"
+    },
+    {
+      "speaker": "max",
+      "en": "I love football! Do you like it?",
+      "cn": "我特别喜欢足球！你喜欢吗？"
+    },
+    {
+      "speaker": "nina",
+      "en": "Oh yes! It is my favourite sport.",
+      "cn": "当然啦！这是我最喜欢的运动。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It is cold, and the match is very long.",
+      "cn": "天很冷，比赛又很长。"
+    },
+    {
+      "speaker": "max",
+      "en": "This is fun!",
+      "cn": "真有意思！"
+    },
+    {
+      "speaker": "nina",
+      "en": "Yes! Great fun!",
+      "cn": "是啊！太有意思了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But Nina is sleepy, and Max looks at his watch.",
+      "cn": "可是妮娜困了，麦克斯在看表。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At nine o'clock, the match finishes.",
+      "cn": "九点钟，比赛结束了。"
+    },
+    {
+      "speaker": "max",
+      "en": "Nina, do you really like football?",
+      "cn": "妮娜，你真的喜欢足球吗？"
+    },
+    {
+      "speaker": "nina",
+      "en": "No! I hate it! But you love it.",
+      "cn": "不！我讨厌足球！可是你喜欢呀。"
+    },
+    {
+      "speaker": "max",
+      "en": "Me? It is so boring! I like reading.",
+      "cn": "我？足球太无聊了！我喜欢看书。"
+    },
+    {
+      "speaker": "nina",
+      "en": "I love reading too!",
+      "cn": "我也特别爱看书！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now they go to the library together every Saturday.",
+      "cn": "现在他们每个星期六都一起去图书馆。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "likes-hobbies.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "麦克斯和妮娜都说自己怎么样？",
+      "options": [
+        "They like football.",
+        "They hate football.",
+        "They like reading."
+      ],
+      "answer": "They like football.",
+      "explain": "两个人都说喜欢足球，妮娜还说这是她最喜欢的运动。"
+    },
+    {
+      "id": "likes-hobbies.st1.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "看比赛的时候，妮娜其实怎么样？",
+      "options": [
+        "She is angry.",
+        "She is sleepy.",
+        "She is hungry."
+      ],
+      "answer": "She is sleepy.",
+      "explain": "第 7 行说 Nina is sleepy，她困了。"
+    },
+    {
+      "id": "likes-hobbies.st1.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "like",
+        "Nina,",
+        "football?",
+        "you",
+        "do",
+        "really"
+      ],
+      "answers": [
+        "Nina, do you really like football?"
+      ],
+      "hideLine": 9,
+      "explain": "一般疑问句是 do + 主语 + 动词原形，really 放在 like 前面。"
+    },
+    {
+      "id": "likes-hobbies.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "关于麦克斯，哪一句是对的？",
+      "options": [
+        "He loves football.",
+        "He hates reading.",
+        "Football is boring for him."
+      ],
+      "answer": "Football is boring for him.",
+      "explain": "他说足球 so boring，他喜欢的是看书。"
+    },
+    {
+      "id": "likes-hobbies.st1.c5",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我也特别爱看书！",
+        "我也特别爱唱歌！",
+        "我一点也不爱看书！"
+      ],
+      "answer": "我也特别爱看书！",
+      "hideLine": 12,
+      "explain": "love reading 是“很爱看书”，too 是“也”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sport",
+      "cn": "运动"
+    },
+    {
+      "word": "library",
+      "cn": "图书馆"
+    },
+    {
+      "word": "sleepy",
+      "cn": "困的"
+    },
+    {
+      "word": "watch",
+      "cn": "手表"
+    },
+    {
+      "word": "match",
+      "cn": "（球类）比赛"
+    }
+  ]
+}

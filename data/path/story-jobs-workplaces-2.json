@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "jobs-workplaces.st2",
+  "unit": "jobs-workplaces",
+  "title": "The Quiet Cleaner",
+  "titleCn": "不爱说话的清洁工",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "rita",
+      "name": "Rita"
+    },
+    {
+      "id": "boss",
+      "name": "Mr Dean"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Omar is the new cleaner at a toy factory. He doesn't talk much.",
+      "cn": "奥马尔是玩具厂新来的清洁工。他话不多。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today the big machine stops. Rita and the workers are worried.",
+      "cn": "今天那台大机器停了。丽塔和工人们很着急。"
+    },
+    {
+      "speaker": "rita",
+      "en": "It's very old, and nobody here understands it.",
+      "cn": "它太旧了，这里没人懂它。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Excuse me. Can I look at it?",
+      "cn": "打扰一下，我可以看看吗？"
+    },
+    {
+      "speaker": "boss",
+      "en": "You? But you clean the floor!",
+      "cn": "你？可你是扫地的呀！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar opens a small door in the machine. He presses a red button twice.",
+      "cn": "奥马尔打开机器上的一扇小门，按了两下红色按钮。"
+    },
+    {
+      "speaker": "rita",
+      "en": "Listen! It works again!",
+      "cn": "听！它又动了！"
+    },
+    {
+      "speaker": "boss",
+      "en": "How do you know about that button? It isn't in the book.",
+      "cn": "你怎么知道那个按钮？书里没写呀。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Look under the door. Can you see a name?",
+      "cn": "看看门的下面。你能看到一个名字吗？"
+    },
+    {
+      "speaker": "rita",
+      "en": "Yes. It's \"Omar Aziz\". That's your name!",
+      "cn": "能。写着“奥马尔·阿齐兹”。这是你的名字！"
+    },
+    {
+      "speaker": "omar",
+      "en": "This machine is my work. I'm an old engineer.",
+      "cn": "这台机器是我设计的。我是个老工程师。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Then why do you clean our floors?",
+      "cn": "那你为什么来给我们扫地？"
+    },
+    {
+      "speaker": "omar",
+      "en": "I don't like quiet days at home. And I love this sound.",
+      "cn": "我不喜欢在家过安静的日子，而且我爱听这个声音。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Please, take my chair. Can you teach us?",
+      "cn": "请坐我的椅子。你能教教我们吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "jobs-workplaces.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "大家为什么着急？",
+      "options": [
+        "The cleaner is late.",
+        "The factory is dirty.",
+        "The big machine doesn't work."
+      ],
+      "answer": "The big machine doesn't work.",
+      "explain": "第 2 行说大机器停了。"
+    },
+    {
+      "id": "jobs-workplaces.st2.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "it?",
+        "Can",
+        "look",
+        "at",
+        "I"
+      ],
+      "answers": [
+        "Can I look at it?"
+      ],
+      "hideLine": 4,
+      "explain": "Can 放在句首，look at 后面接 it。"
+    },
+    {
+      "id": "jobs-workplaces.st2.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "奥马尔怎样让机器重新工作？",
+      "options": [
+        "He cleans the floor.",
+        "He reads a book.",
+        "He presses a button."
+      ],
+      "answer": "He presses a button.",
+      "explain": "他打开小门，按了两下红色按钮。"
+    },
+    {
+      "id": "jobs-workplaces.st2.c4",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "看看门的下面。你能看到一个名字吗？",
+        "看看门的后面。你能看到一个数字吗？",
+        "看看桌子下面。你能看到一把钥匙吗？"
+      ],
+      "answer": "看看门的下面。你能看到一个名字吗？",
+      "hideLine": 9,
+      "explain": "under the door 是“门的下面”，a name 是“一个名字”。"
+    },
+    {
+      "id": "jobs-workplaces.st2.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "奥马尔为什么来做清洁工？",
+      "options": [
+        "He doesn't have a home.",
+        "He doesn't like engineers.",
+        "He doesn't like quiet days at home."
+      ],
+      "answer": "He doesn't like quiet days at home.",
+      "explain": "他说不喜欢在家过安静的日子。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "machine",
+      "cn": "机器"
+    },
+    {
+      "word": "button",
+      "cn": "按钮"
+    },
+    {
+      "word": "press",
+      "cn": "按"
+    },
+    {
+      "word": "engineer",
+      "cn": "工程师"
+    },
+    {
+      "word": "nobody",
+      "cn": "没有人"
+    }
+  ]
+}

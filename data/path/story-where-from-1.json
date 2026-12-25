@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "where-from.st1",
+  "unit": "where-from",
+  "title": "The Wrong Flags",
+  "titleCn": "贴错的国旗",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "yuki",
+      "name": "Yuki"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "pip",
+      "name": "Pip"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is a party for new students. The flag stickers are ready.",
+      "cn": "这是新生聚会，国旗贴纸准备好了。"
+    },
+    {
+      "speaker": "yuki",
+      "en": "Hello, I'm Yuki. Are you Brazilian?",
+      "cn": "你好，我是由纪。你是巴西人吗？"
+    },
+    {
+      "speaker": "omar",
+      "en": "No, I'm not. I'm Omar, from Egypt.",
+      "cn": "不，我不是。我是奥马尔，来自埃及。"
+    },
+    {
+      "speaker": "yuki",
+      "en": "Egypt? But your flag is Brazilian!",
+      "cn": "埃及？可你贴的是巴西国旗！"
+    },
+    {
+      "speaker": "omar",
+      "en": "Oh! And are you from France?",
+      "cn": "咦！那你来自法国吗？"
+    },
+    {
+      "speaker": "yuki",
+      "en": "France? No, I'm Japanese!",
+      "cn": "法国？不，我是日本人！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A tall man is here, too. He is not happy.",
+      "cn": "一个高个子男人也来了，他不太高兴。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Excuse me. I'm French, but my flag is Egyptian!",
+      "cn": "打扰一下，我是法国人，可我的国旗是埃及的！"
+    },
+    {
+      "speaker": "yuki",
+      "en": "Oh no! All the flags are wrong!",
+      "cn": "糟了！所有的国旗都贴错了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A little boy is under the table. He is very quiet.",
+      "cn": "一个小男孩躲在桌子底下，一声不吭。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Hello there! What's your name?",
+      "cn": "你好呀！你叫什么名字？"
+    },
+    {
+      "speaker": "pip",
+      "en": "I'm Pip. The flags are my new game!",
+      "cn": "我是皮普。换国旗是我的新游戏！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "And where are you from, Pip?",
+      "cn": "那你来自哪里呀，皮普？"
+    },
+    {
+      "speaker": "pip",
+      "en": "I'm from the kitchen! My flag is a pizza!",
+      "cn": "我来自厨房！我的国旗是一张披萨！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "where-from.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "奥马尔来自哪个国家？",
+      "options": [
+        "Brazil",
+        "Egypt",
+        "France"
+      ],
+      "answer": "Egypt",
+      "explain": "他说 I'm Omar, from Egypt。"
+    },
+    {
+      "id": "where-from.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "法国？对，我是法国人！",
+        "日本？不，我是法国人！",
+        "法国？不，我是日本人！"
+      ],
+      "answer": "法国？不，我是日本人！",
+      "hideLine": 6,
+      "explain": "I'm Japanese 是“我是日本人”。"
+    },
+    {
+      "id": "where-from.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "高个子男人身上贴的是哪国国旗？",
+      "options": [
+        "The Egyptian flag",
+        "The French flag",
+        "The Japanese flag"
+      ],
+      "answer": "The Egyptian flag",
+      "explain": "他说 my flag is Egyptian。"
+    },
+    {
+      "id": "where-from.st1.c4",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "是谁把国旗贴纸换了？",
+      "options": [
+        "Omar",
+        "Pip",
+        "Yuki"
+      ],
+      "answer": "Pip",
+      "explain": "皮普说 The flags are my new game，是他换的。"
+    },
+    {
+      "id": "where-from.st1.c5",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "are",
+        "from,",
+        "And",
+        "you",
+        "Pip?",
+        "where"
+      ],
+      "answers": [
+        "And where are you from, Pip?"
+      ],
+      "hideLine": 13,
+      "explain": "疑问词 where 在前，再说 are you。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "flag",
+      "cn": "国旗"
+    },
+    {
+      "word": "sticker",
+      "cn": "贴纸"
+    },
+    {
+      "word": "party",
+      "cn": "聚会"
+    },
+    {
+      "word": "wrong",
+      "cn": "错的"
+    },
+    {
+      "word": "kitchen",
+      "cn": "厨房"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "prices-and-money",
+  "points": [
+    {
+      "id": "prices-and-money.g1",
+      "title": "大数字：hundred / thousand / million",
+      "explain": "前面有具体数字时，这三个词都不加 -s：two hundred、five thousand、three million。英式英语在百位后面加 and：three hundred and twenty。英语没有“万”，一万说成十个千：ten thousand。",
+      "pattern": "数字 + hundred / thousand / million + 复数名词",
+      "examples": [
+        {
+          "en": "The school has six hundred students.",
+          "cn": "这所学校有六百名学生。"
+        },
+        {
+          "en": "This car costs ten thousand pounds.",
+          "cn": "这辆车要一万英镑。"
+        },
+        {
+          "en": "Three million people live here.",
+          "cn": "这里住着三百万人。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "five hundreds dollars",
+          "right": "five hundred dollars",
+          "why": "前面有数字，hundred 不加 -s。"
+        },
+        {
+          "wrong": "one ten-thousand euros（一万欧元）",
+          "right": "ten thousand euros",
+          "why": "英语没有“万”，一万说成“十个千”。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "prices-and-money.g1.q1",
+          "stem": "The coat is two ___ euros.",
+          "cn": "这件外套两百欧元。",
+          "options": [
+            "hundred",
+            "hundreds",
+            "hundred of",
+            "a hundred"
+          ],
+          "answer": "hundred",
+          "explain": "two 后面直接用 hundred，不加 -s。"
+        },
+        {
+          "id": "prices-and-money.g1.q2",
+          "stem": "We need twenty ___ pounds.",
+          "cn": "我们需要两万英镑。",
+          "options": [
+            "million",
+            "thousands",
+            "hundred",
+            "thousand"
+          ],
+          "answer": "thousand",
+          "explain": "两万是二十个千：twenty thousand。"
+        },
+        {
+          "id": "prices-and-money.g1.q3",
+          "stem": "It's a hundred ___ ten pounds.",
+          "cn": "一百一十英镑。",
+          "options": [
+            "or",
+            "and",
+            "of",
+            "but"
+          ],
+          "answer": "and",
+          "explain": "英式英语在百位和后面的数之间加 and。"
+        }
+      ],
+      "related": [
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "prices-and-money.g2",
+      "title": "问价钱：How much is / are / does ... cost?",
+      "explain": "一样东西用 How much is it?，几样用 How much are they? 也可以用动词 cost：How much does it cost? 这时用 do / does 提问，cost 用原形。回答说 It's ten pounds 或 It costs ten pounds。",
+      "pattern": "How much is / are + 东西? / How much do / does + 东西 + cost?",
+      "examples": [
+        {
+          "en": "How much is the green bag?",
+          "cn": "那个绿色的包多少钱？"
+        },
+        {
+          "en": "How much are the black boots?",
+          "cn": "那双黑靴子多少钱？"
+        },
+        {
+          "en": "How much do two tickets cost?",
+          "cn": "两张票多少钱？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How much is these socks?",
+          "right": "How much are these socks?",
+          "why": "these socks 是复数，用 are。"
+        },
+        {
+          "wrong": "It is cost five euros.",
+          "right": "It costs five euros.",
+          "why": "cost 自己就是动词，前面不加 is。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "prices-and-money.g2.q1",
+          "stem": "How much ___ the trousers?",
+          "cn": "这条裤子多少钱？",
+          "options": [
+            "is",
+            "does",
+            "are",
+            "do"
+          ],
+          "answer": "are",
+          "explain": "trousers 是复数，用 are。"
+        },
+        {
+          "id": "prices-and-money.g2.q2",
+          "stem": "How much does the guitar ___?",
+          "cn": "这把吉他多少钱？",
+          "options": [
+            "cost",
+            "costs",
+            "costing",
+            "is"
+          ],
+          "answer": "cost",
+          "explain": "前面有 does，后面用原形 cost。"
+        },
+        {
+          "id": "prices-and-money.g2.q3",
+          "stem": "The two hats ___ thirty dollars.",
+          "cn": "两顶帽子三十美元。",
+          "options": [
+            "costs",
+            "cost",
+            "is",
+            "costing"
+          ],
+          "answer": "cost",
+          "explain": "two hats 是复数，动词不加 -s。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    },
+    {
+      "id": "prices-and-money.g3",
+      "title": "货币的说法",
+      "explain": "pound、dollar、euro、cent 大于一就加 -s：five euros。一便士是 a penny，几便士是 pence。“五镑五十便士”说 five pounds fifty，pence 常省掉。放在 note 前面说面值时不加 -s：a five-pound note。",
+      "pattern": "数字 + pounds / dollars / euros / cents / pence",
+      "examples": [
+        {
+          "en": "The pen is one pound twenty.",
+          "cn": "这支笔一镑二十便士。"
+        },
+        {
+          "en": "I have only got sixty pence.",
+          "cn": "我只有六十便士。"
+        },
+        {
+          "en": "Have you got a ten-dollar note?",
+          "cn": "你有十美元的纸币吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It is twenty euro.",
+          "right": "It is twenty euros.",
+          "why": "大于一，euro 加 -s。"
+        },
+        {
+          "wrong": "a five-pounds note",
+          "right": "a five-pound note",
+          "why": "数字和单位合起来修饰 note，单位用单数。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "prices-and-money.g3.q1",
+          "stem": "An apple is forty ___.",
+          "cn": "一个苹果四十便士。",
+          "options": [
+            "penny",
+            "pence",
+            "pound",
+            "a penny"
+          ],
+          "answer": "pence",
+          "explain": "大于一便士，用复数 pence。"
+        },
+        {
+          "id": "prices-and-money.g3.q2",
+          "stem": "Here is a twenty-___ note.",
+          "cn": "这是一张二十欧元的纸币。",
+          "options": [
+            "euros",
+            "cents",
+            "euro",
+            "pence"
+          ],
+          "answer": "euro",
+          "explain": "放在 note 前面，单位用单数 euro。"
+        },
+        {
+          "id": "prices-and-money.g3.q3",
+          "stem": "That's one ___, please.",
+          "cn": "一共一美元，谢谢。",
+          "options": [
+            "dollars",
+            "dollar",
+            "cents",
+            "pounds"
+          ],
+          "answer": "dollar",
+          "explain": "one 后面用单数。"
+        }
+      ],
+      "related": [
+        "名词单复数",
+        "数量词"
+      ]
+    }
+  ]
+}

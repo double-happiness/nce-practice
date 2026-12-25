@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "invite-friends.st1",
+  "unit": "invite-friends",
+  "title": "Follow the Balloons",
+  "titleCn": "跟着气球走",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is Ella's birthday. She has a cake, candles and forty balloons.",
+      "cn": "今天是埃拉的生日。她有蛋糕、蜡烛和四十个气球。"
+    },
+    {
+      "speaker": "ella",
+      "en": "It's three o'clock, Mum. Where is everyone?",
+      "cn": "三点了，妈妈。大家都在哪儿呢？"
+    },
+    {
+      "speaker": "mum",
+      "en": "Can I see your card? Let's read it again.",
+      "cn": "我能看看你的请柬吗？我们再读一遍吧。"
+    },
+    {
+      "speaker": "mum",
+      "en": "\"Come to my party on Saturday at three.\" Ella! Where is the address?",
+      "cn": "“星期六三点来参加我的聚会。”埃拉！地址呢？"
+    },
+    {
+      "speaker": "ella",
+      "en": "Oh no! The address isn't on the card!",
+      "cn": "哎呀！请柬上没有写地址！"
+    },
+    {
+      "speaker": "mum",
+      "en": "Let's call your friends.",
+      "cn": "我们给你的朋友们打电话吧。"
+    },
+    {
+      "speaker": "ella",
+      "en": "I can't. I only know their email addresses. But I have an idea!",
+      "cn": "打不了。我只知道他们的邮箱。不过我有个主意！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She runs out with the balloons. She ties one to a tree near the school.",
+      "cn": "她拿着气球跑出去，在学校附近的一棵树上系了一个。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She ties one on every corner, from the school to her door.",
+      "cn": "从学校到自己家门口，她在每个街角都系上一个。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Look, a balloon! And another one! Let's follow them!",
+      "cn": "看，一个气球！又一个！我们跟着走吧！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At four, the doorbell rings. All her friends are there.",
+      "cn": "四点，门铃响了。朋友们全来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind them are two neighbours, a postman and a small dog.",
+      "cn": "他们身后还有两位邻居、一位邮递员和一只小狗。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Welcome, everyone! Is one cake enough?",
+      "cn": "欢迎大家！一个蛋糕够吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "invite-friends.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "三点了，埃拉为什么担心？",
+      "options": [
+        "Her mum is ill.",
+        "Her friends aren't there.",
+        "Her cake isn't ready."
+      ],
+      "answer": "Her friends aren't there.",
+      "explain": "她问 Where is everyone，说明没人来。"
+    },
+    {
+      "id": "invite-friends.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "请柬有什么问题？",
+      "options": [
+        "It has no address.",
+        "It has the wrong name.",
+        "It has no time."
+      ],
+      "answer": "It has no address.",
+      "explain": "埃拉说 The address isn't on the card。"
+    },
+    {
+      "id": "invite-friends.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "friends.",
+        "Let's",
+        "call",
+        "your"
+      ],
+      "answers": [
+        "Let's call your friends."
+      ],
+      "hideLine": 6,
+      "explain": "Let's 后面接动词原形 call。"
+    },
+    {
+      "id": "invite-friends.st1.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "看，一只小狗！又一只！我们回家吧！",
+        "看，一个气球！又一个！我们跟着走吧！",
+        "看，一个蛋糕！又一个！我们吃吧！"
+      ],
+      "answer": "看，一个气球！又一个！我们跟着走吧！",
+      "hideLine": 10,
+      "explain": "another one 是“又一个”，follow them 是“跟着它们”。"
+    },
+    {
+      "id": "invite-friends.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "除了朋友，还有谁来了？",
+      "options": [
+        "Her aunt and uncle",
+        "Neighbours, a postman and a dog",
+        "Teachers and a policeman"
+      ],
+      "answer": "Neighbours, a postman and a dog",
+      "explain": "第 12 行说有两位邻居、一位邮递员和一只小狗。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "balloon",
+      "cn": "气球"
+    },
+    {
+      "word": "tie",
+      "cn": "系"
+    },
+    {
+      "word": "follow",
+      "cn": "跟随"
+    },
+    {
+      "word": "corner",
+      "cn": "街角"
+    },
+    {
+      "word": "postman",
+      "cn": "邮递员"
+    }
+  ]
+}

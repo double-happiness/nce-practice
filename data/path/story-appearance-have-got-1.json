@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "appearance-have-got.st1",
+  "unit": "appearance-have-got",
+  "title": "Curly Hair and Glasses",
+  "titleCn": "卷发和眼镜",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "boss",
+      "name": "Boss"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    },
+    {
+      "id": "stone",
+      "name": "Mr Stone"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ben is at the station. His boss is on the phone.",
+      "cn": "本在车站，正和老板通电话。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Mr Stone is on the ten o'clock train. He is very important!",
+      "cn": "斯通先生坐十点的火车，他非常重要！"
+    },
+    {
+      "speaker": "ben",
+      "en": "What does he look like?",
+      "cn": "他长什么样？"
+    },
+    {
+      "speaker": "boss",
+      "en": "He's got curly hair, and he wears glasses.",
+      "cn": "他是卷发，戴眼镜。"
+    },
+    {
+      "speaker": "ben",
+      "en": "That is easy!",
+      "cn": "那简单！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The train comes. Five people with curly hair and glasses get off!",
+      "cn": "火车来了，下来了五个卷发戴眼镜的人！"
+    },
+    {
+      "speaker": "ben",
+      "en": "Oh no! Excuse me, is one of you Mr Stone?",
+      "cn": "糟了！打扰一下，你们哪位是斯通先生？"
+    },
+    {
+      "speaker": "woman",
+      "en": "No, we are The Curly Five. We sing at parties!",
+      "cn": "都不是，我们是“卷毛五人组”，在派对上唱歌的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the five friends go. Only one man is there. He is bald.",
+      "cn": "五个朋友走了，只剩下一个男人，他是光头。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Excuse me. Are you Mr Stone? But you haven't got curly hair!",
+      "cn": "打扰一下，您是斯通先生吗？可您没有卷发呀！"
+    },
+    {
+      "speaker": "stone",
+      "en": "I have! It's in my bag. It's a very hot day!",
+      "cn": "我有！在包里呢，今天太热了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opens his bag. The curly hair is next to his glasses!",
+      "cn": "他打开包，卷发就放在眼镜旁边！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "appearance-have-got.st1.c1",
+      "afterLine": 3,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "like?",
+        "he",
+        "look",
+        "What",
+        "does"
+      ],
+      "answers": [
+        "What does he look like?"
+      ],
+      "hideLine": 3,
+      "explain": "问长相的固定问法，does 后面用动词原形 look。"
+    },
+    {
+      "id": "appearance-have-got.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "本为什么不知道谁是斯通先生？",
+      "options": [
+        "Five people have got curly hair and glasses.",
+        "Five people have got the same name.",
+        "The train is empty."
+      ],
+      "answer": "Five people have got curly hair and glasses.",
+      "explain": "下车的五个人都是卷发戴眼镜。"
+    },
+    {
+      "id": "appearance-have-got.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "这五个人做什么？",
+      "options": [
+        "They drive trains.",
+        "They sing.",
+        "They sell glasses."
+      ],
+      "answer": "They sing.",
+      "explain": "第 8 行说 We sing at parties。"
+    },
+    {
+      "id": "appearance-have-got.st1.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "打扰一下，您是斯通先生吗？可您没有戴眼镜呀！",
+        "打扰一下，您是斯通先生吗？可您没有带包呀！",
+        "打扰一下，您是斯通先生吗？可您没有卷发呀！"
+      ],
+      "answer": "打扰一下，您是斯通先生吗？可您没有卷发呀！",
+      "hideLine": 10,
+      "explain": "haven't got curly hair 是“没有卷发”。"
+    },
+    {
+      "id": "appearance-have-got.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "斯通先生的卷发在哪里？",
+      "options": [
+        "In his bag",
+        "On his head",
+        "On the train"
+      ],
+      "answer": "In his bag",
+      "explain": "他说 It's in my bag，原来是假发。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "station",
+      "cn": "车站"
+    },
+    {
+      "word": "boss",
+      "cn": "老板"
+    },
+    {
+      "word": "important",
+      "cn": "重要的"
+    },
+    {
+      "word": "bald",
+      "cn": "秃头的；光头的"
+    },
+    {
+      "word": "next to",
+      "cn": "在……旁边"
+    }
+  ]
+}

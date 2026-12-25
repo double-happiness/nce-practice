@@ -1,0 +1,1921 @@
+{
+  "format": 1,
+  "id": "ordering-food",
+  "title": "我想来一份",
+  "cefr": "A1",
+  "grammar": [
+    "点餐用 I'd like（= I would like）+ 名词：I'd like some soup. 比 I want 更客气。",
+    "would like to + 动词原形表示“想要做”：I'd like to order.",
+    "问别人想要什么：What would you like? / Would you like a snack?",
+    "and 表示“和”，but 表示“但是”，or 用来二选一。"
+  ],
+  "words": [
+    {
+      "word": "menu",
+      "pos": "n.",
+      "cn": "菜单",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "order",
+      "pos": "v.",
+      "cn": "点餐",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "sandwich",
+      "pos": "n.",
+      "cn": "三明治",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "salad",
+      "pos": "n.",
+      "cn": "沙拉",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "soup",
+      "pos": "n.",
+      "cn": "汤",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "noodles",
+      "pos": "n. pl.",
+      "cn": "面条",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "burger",
+      "pos": "n.",
+      "cn": "汉堡",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "juice",
+      "pos": "n.",
+      "cn": "果汁",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "ice",
+      "pos": "n.",
+      "cn": "冰；冰块",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "salt",
+      "pos": "n.",
+      "cn": "盐",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "pepper",
+      "pos": "n.",
+      "cn": "胡椒粉",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "spoon",
+      "pos": "n.",
+      "cn": "勺子",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "fork",
+      "pos": "n.",
+      "cn": "叉子",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "knife",
+      "pos": "n.",
+      "cn": "刀",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "plate",
+      "pos": "n.",
+      "cn": "盘子",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "bowl",
+      "pos": "n.",
+      "cn": "碗",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "glass",
+      "pos": "n.",
+      "cn": "玻璃杯",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "waiter",
+      "pos": "n.",
+      "cn": "服务员（男）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bill",
+      "pos": "n.",
+      "cn": "账单",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "snack",
+      "pos": "n.",
+      "cn": "小吃；点心",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "dessert",
+      "pos": "n.",
+      "cn": "甜点",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "else",
+      "pos": "adv.",
+      "cn": "其他；另外",
+      "level": 4,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "I'd like some soup.",
+      "cn": "我想来点汤。",
+      "level": 2
+    },
+    {
+      "en": "Would you like a snack?",
+      "cn": "你想吃点小吃吗？",
+      "level": 2
+    },
+    {
+      "en": "Anything else?",
+      "cn": "还要别的吗？",
+      "level": 4
+    },
+    {
+      "en": "no ice",
+      "cn": "不加冰",
+      "level": 3
+    },
+    {
+      "en": "with salt and pepper",
+      "cn": "加盐和胡椒粉",
+      "level": 3
+    },
+    {
+      "en": "a glass of juice",
+      "cn": "一杯果汁",
+      "level": 1
+    },
+    {
+      "en": "a bowl of noodles",
+      "cn": "一碗面",
+      "level": 2
+    },
+    {
+      "en": "the bill, please",
+      "cn": "请结账",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ordering-food.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "This menu is in Chinese.",
+      "cn": "这份菜单是中文的。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "menu"
+      ],
+      "reviewWords": [
+        "menu"
+      ],
+      "tiles": [
+        "this",
+        "menu",
+        "is",
+        "in",
+        "Chinese"
+      ],
+      "extraTiles": [
+        "are",
+        "on"
+      ],
+      "cloze": {
+        "stem": "This menu is ___ Chinese.",
+        "answer": "in",
+        "distractors": [
+          "at",
+          "on",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The soup is very hot.",
+      "cn": "汤很烫。",
+      "altEn": [
+        "The soup is really hot."
+      ],
+      "avoid": [],
+      "target": [
+        "soup"
+      ],
+      "reviewWords": [
+        "soup"
+      ],
+      "tiles": [
+        "the",
+        "soup",
+        "is",
+        "very",
+        "hot"
+      ],
+      "extraTiles": [
+        "are",
+        "a"
+      ],
+      "cloze": {
+        "stem": "The soup ___ very hot.",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "do",
+          "have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "He wants a burger and a salad.",
+      "cn": "他要一个汉堡和一份沙拉。",
+      "altEn": [
+        "He wants a salad and a burger."
+      ],
+      "avoid": [],
+      "target": [
+        "salad",
+        "burger"
+      ],
+      "reviewWords": [
+        "salad",
+        "burger"
+      ],
+      "tiles": [
+        "he",
+        "wants",
+        "a",
+        "burger",
+        "and",
+        "a",
+        "salad"
+      ],
+      "extraTiles": [
+        "burgers",
+        "an"
+      ],
+      "cloze": {
+        "stem": "He wants a ___ and a salad.",
+        "answer": "burger",
+        "distractors": [
+          "burgers",
+          "noodles",
+          "soups"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Where is the waiter?",
+      "cn": "服务员在哪儿？",
+      "altEn": [
+        "Where's the waiter?"
+      ],
+      "avoid": [],
+      "target": [
+        "waiter"
+      ],
+      "reviewWords": [
+        "waiter"
+      ],
+      "tiles": [
+        "where",
+        "is",
+        "the",
+        "waiter"
+      ],
+      "extraTiles": [
+        "are",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Where ___ the waiter?",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "do",
+          "does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "These sandwiches are for the children.",
+      "cn": "这些三明治是给孩子们的。",
+      "altEn": [
+        "These sandwiches are for the kids."
+      ],
+      "avoid": [],
+      "target": [
+        "sandwich"
+      ],
+      "reviewWords": [
+        "sandwich"
+      ],
+      "tiles": [
+        "these",
+        "sandwiches",
+        "are",
+        "for",
+        "the",
+        "children"
+      ],
+      "extraTiles": [
+        "sandwich",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ sandwiches are for the children.",
+        "answer": "These",
+        "distractors": [
+          "This",
+          "That",
+          "It"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "A glass of juice, please.",
+      "cn": "请来一杯果汁。",
+      "altEn": [
+        "One glass of juice, please."
+      ],
+      "avoid": [],
+      "target": [
+        "a glass of juice",
+        "juice",
+        "glass"
+      ],
+      "reviewWords": [
+        "juice",
+        "glass"
+      ],
+      "tiles": [
+        "a",
+        "glass",
+        "of",
+        "juice",
+        "please"
+      ],
+      "extraTiles": [
+        "glasses",
+        "an"
+      ],
+      "cloze": {
+        "stem": "A ___ of juice, please.",
+        "answer": "glass",
+        "distractors": [
+          "glasses",
+          "juices",
+          "much"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "My soup is cold again.",
+      "cn": "我的汤又凉了。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "soup"
+      ],
+      "reviewWords": [
+        "soup"
+      ],
+      "tiles": [
+        "my",
+        "soup",
+        "is",
+        "cold",
+        "again"
+      ],
+      "extraTiles": [
+        "me",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ soup is cold again.",
+        "answer": "My",
+        "distractors": [
+          "Me",
+          "I",
+          "Mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "How much is the chicken salad?",
+      "cn": "鸡肉沙拉多少钱？",
+      "altEn": [
+        "How much does the chicken salad cost?"
+      ],
+      "avoid": [],
+      "target": [
+        "salad"
+      ],
+      "reviewWords": [
+        "salad"
+      ],
+      "tiles": [
+        "how",
+        "much",
+        "is",
+        "the",
+        "chicken",
+        "salad"
+      ],
+      "extraTiles": [
+        "many",
+        "are"
+      ],
+      "cloze": {
+        "stem": "How ___ is the chicken salad?",
+        "answer": "much",
+        "distractors": [
+          "many",
+          "any",
+          "lot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The burger is good, but the bread is cold.",
+      "cn": "汉堡不错，但面包是凉的。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "burger"
+      ],
+      "reviewWords": [
+        "burger"
+      ],
+      "tiles": [
+        "the",
+        "burger",
+        "is",
+        "good",
+        "but",
+        "the",
+        "bread",
+        "is",
+        "cold"
+      ],
+      "extraTiles": [
+        "or",
+        "are"
+      ],
+      "cloze": {
+        "stem": "The burger is good, ___ the bread is cold.",
+        "answer": "but",
+        "distractors": [
+          "or",
+          "too",
+          "also"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I like this café, but the waiter is slow.",
+      "cn": "我喜欢这家咖啡馆，但服务员动作慢。",
+      "altEn": [
+        "I like this café, but the waiter's slow."
+      ],
+      "avoid": [],
+      "target": [
+        "waiter"
+      ],
+      "reviewWords": [
+        "waiter"
+      ],
+      "tiles": [
+        "I",
+        "like",
+        "this",
+        "café",
+        "but",
+        "the",
+        "waiter",
+        "is",
+        "slow"
+      ],
+      "extraTiles": [
+        "waits",
+        "are"
+      ],
+      "cloze": {
+        "stem": "I like this café, but the ___ is slow.",
+        "answer": "waiter",
+        "distractors": [
+          "waiters",
+          "wait",
+          "waits"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I'd like some soup.",
+      "cn": "我想来点汤。",
+      "altEn": [
+        "I would like some soup."
+      ],
+      "avoid": [],
+      "target": [
+        "I'd like some soup.",
+        "soup"
+      ],
+      "reviewWords": [
+        "soup"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "some",
+        "soup"
+      ],
+      "extraTiles": [
+        "an",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I'd like ___ soup.",
+        "answer": "some",
+        "distractors": [
+          "any",
+          "many",
+          "an"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Would you like a snack?",
+      "cn": "你想吃点小吃吗？",
+      "altEn": [
+        "Do you want a snack?",
+        "Would you like some snacks?"
+      ],
+      "avoid": [],
+      "target": [
+        "Would you like a snack?",
+        "snack"
+      ],
+      "reviewWords": [
+        "snack"
+      ],
+      "tiles": [
+        "would",
+        "you",
+        "like",
+        "a",
+        "snack"
+      ],
+      "extraTiles": [
+        "are",
+        "an"
+      ],
+      "cloze": {
+        "stem": "___ you like a snack?",
+        "answer": "Would",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "We would like to order now.",
+      "cn": "我们现在想点餐。",
+      "altEn": [
+        "We'd like to order now.",
+        "Now we would like to order."
+      ],
+      "avoid": [],
+      "target": [
+        "order"
+      ],
+      "reviewWords": [
+        "order"
+      ],
+      "tiles": [
+        "we",
+        "would",
+        "like",
+        "to",
+        "order",
+        "now"
+      ],
+      "extraTiles": [
+        "orders",
+        "for"
+      ],
+      "cloze": {
+        "stem": "We would like to ___ now.",
+        "answer": "order",
+        "distractors": [
+          "orders",
+          "ordering",
+          "ordered"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "What would you like to drink?",
+      "cn": "您想喝点什么？",
+      "altEn": [
+        "What do you want to drink?"
+      ],
+      "avoid": [],
+      "target": [
+        "would like",
+        "drink"
+      ],
+      "reviewWords": [
+        "drink"
+      ],
+      "tiles": [
+        "what",
+        "would",
+        "you",
+        "like",
+        "to",
+        "drink"
+      ],
+      "extraTiles": [
+        "drinks",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What would you like to ___?",
+        "answer": "drink",
+        "distractors": [
+          "drinks",
+          "drinking",
+          "drank"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "She'd like a bowl of noodles.",
+      "cn": "她想要一碗面。",
+      "altEn": [
+        "She would like a bowl of noodles."
+      ],
+      "avoid": [],
+      "target": [
+        "a bowl of noodles",
+        "noodles",
+        "bowl"
+      ],
+      "reviewWords": [
+        "noodles",
+        "bowl"
+      ],
+      "tiles": [
+        "she'd",
+        "like",
+        "a",
+        "bowl",
+        "of",
+        "noodles"
+      ],
+      "extraTiles": [
+        "bowls",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "She'd like a ___ of noodles.",
+        "answer": "bowl",
+        "distractors": [
+          "bowls",
+          "much",
+          "noodle"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "I'd like to see the menu, please.",
+      "cn": "我想看一下菜单，谢谢。",
+      "altEn": [
+        "I would like to see the menu, please."
+      ],
+      "avoid": [],
+      "target": [
+        "menu"
+      ],
+      "reviewWords": [
+        "menu"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "to",
+        "see",
+        "the",
+        "menu",
+        "please"
+      ],
+      "extraTiles": [
+        "sees",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I'd like to ___ the menu, please.",
+        "answer": "see",
+        "distractors": [
+          "sees",
+          "seeing",
+          "saw"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Would your friend like a fork?",
+      "cn": "你朋友需要叉子吗？",
+      "altEn": [
+        "Does your friend want a fork?"
+      ],
+      "avoid": [],
+      "target": [
+        "fork"
+      ],
+      "reviewWords": [
+        "fork"
+      ],
+      "tiles": [
+        "would",
+        "your",
+        "friend",
+        "like",
+        "a",
+        "fork"
+      ],
+      "extraTiles": [
+        "likes",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Would your friend ___ a fork?",
+        "answer": "like",
+        "distractors": [
+          "likes",
+          "liking",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "They'd like a table for four.",
+      "cn": "他们想要一张四人桌。",
+      "altEn": [
+        "They would like a table for four."
+      ],
+      "avoid": [],
+      "target": [
+        "would like",
+        "table"
+      ],
+      "reviewWords": [
+        "table"
+      ],
+      "tiles": [
+        "they'd",
+        "like",
+        "a",
+        "table",
+        "for",
+        "four"
+      ],
+      "extraTiles": [
+        "likes",
+        "to"
+      ],
+      "cloze": {
+        "stem": "They'd like a ___ for four.",
+        "answer": "table",
+        "distractors": [
+          "tables",
+          "sit",
+          "bread"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "He'd like an egg sandwich.",
+      "cn": "他想要一个鸡蛋三明治。",
+      "altEn": [
+        "He would like an egg sandwich."
+      ],
+      "avoid": [],
+      "target": [
+        "sandwich"
+      ],
+      "reviewWords": [
+        "sandwich"
+      ],
+      "tiles": [
+        "he'd",
+        "like",
+        "an",
+        "egg",
+        "sandwich"
+      ],
+      "extraTiles": [
+        "a",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "He'd like ___ egg sandwich.",
+        "answer": "an",
+        "distractors": [
+          "a",
+          "two",
+          "many"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "How many plates would you like?",
+      "cn": "您需要几个盘子？",
+      "altEn": [
+        "How many plates do you want?"
+      ],
+      "avoid": [],
+      "target": [
+        "plate"
+      ],
+      "reviewWords": [
+        "plate"
+      ],
+      "tiles": [
+        "how",
+        "many",
+        "plates",
+        "would",
+        "you",
+        "like"
+      ],
+      "extraTiles": [
+        "plate",
+        "much"
+      ],
+      "cloze": {
+        "stem": "How many ___ would you like?",
+        "answer": "plates",
+        "distractors": [
+          "plate",
+          "salt",
+          "bread"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Chicken with salt and pepper, please.",
+      "cn": "请来份鸡肉，加盐和胡椒粉。",
+      "altEn": [
+        "Chicken with pepper and salt, please."
+      ],
+      "avoid": [],
+      "target": [
+        "with salt and pepper",
+        "salt",
+        "pepper"
+      ],
+      "reviewWords": [
+        "salt",
+        "pepper"
+      ],
+      "tiles": [
+        "chicken",
+        "with",
+        "salt",
+        "and",
+        "pepper",
+        "please"
+      ],
+      "extraTiles": [
+        "at",
+        "or"
+      ],
+      "cloze": {
+        "stem": "Chicken ___ salt and pepper, please.",
+        "answer": "with",
+        "distractors": [
+          "at",
+          "on",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "I'd like orange juice, but no ice.",
+      "cn": "我想要橙汁，但不加冰。",
+      "altEn": [
+        "I would like orange juice, but no ice.",
+        "I'd like orange juice with no ice.",
+        "I'd like orange juice without ice."
+      ],
+      "avoid": [],
+      "target": [
+        "no ice",
+        "juice",
+        "ice"
+      ],
+      "reviewWords": [
+        "juice",
+        "ice"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "orange",
+        "juice",
+        "but",
+        "no",
+        "ice"
+      ],
+      "extraTiles": [
+        "any",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "I'd like orange juice, ___ no ice.",
+        "answer": "but",
+        "distractors": [
+          "or",
+          "too",
+          "also"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Would you like rice or noodles?",
+      "cn": "您要米饭还是面条？",
+      "altEn": [
+        "Would you like noodles or rice?",
+        "Do you want rice or noodles?"
+      ],
+      "avoid": [],
+      "target": [
+        "noodles"
+      ],
+      "reviewWords": [
+        "noodles"
+      ],
+      "tiles": [
+        "would",
+        "you",
+        "like",
+        "rice",
+        "or",
+        "noodles"
+      ],
+      "extraTiles": [
+        "but",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Would you like rice ___ noodles?",
+        "answer": "or",
+        "distractors": [
+          "but",
+          "too",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Do you eat salad with a spoon?",
+      "cn": "你用勺子吃沙拉吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "salad",
+        "spoon"
+      ],
+      "reviewWords": [
+        "salad",
+        "spoon"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "eat",
+        "salad",
+        "with",
+        "a",
+        "spoon"
+      ],
+      "extraTiles": [
+        "spoons",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Do you eat salad ___ a spoon?",
+        "answer": "with",
+        "distractors": [
+          "at",
+          "on",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "I don't want pepper or salt on my egg.",
+      "cn": "我的鸡蛋不要胡椒粉也不要盐。",
+      "altEn": [
+        "I don't want salt or pepper on my egg."
+      ],
+      "avoid": [],
+      "target": [
+        "salt",
+        "pepper"
+      ],
+      "reviewWords": [
+        "salt",
+        "pepper"
+      ],
+      "tiles": [
+        "I",
+        "don't",
+        "want",
+        "pepper",
+        "or",
+        "salt",
+        "on",
+        "my",
+        "egg"
+      ],
+      "extraTiles": [
+        "but",
+        "doesn't"
+      ],
+      "cloze": {
+        "stem": "I don't want pepper ___ salt on my egg.",
+        "answer": "or",
+        "distractors": [
+          "but",
+          "too",
+          "also"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "We have got spoons, but no knives.",
+      "cn": "我们有勺子，但没有刀。",
+      "altEn": [
+        "We have spoons, but no knives.",
+        "We've got spoons, but no knives."
+      ],
+      "avoid": [],
+      "target": [
+        "spoon",
+        "knife"
+      ],
+      "reviewWords": [
+        "spoon",
+        "knife"
+      ],
+      "tiles": [
+        "we",
+        "have",
+        "got",
+        "spoons",
+        "but",
+        "no",
+        "knives"
+      ],
+      "extraTiles": [
+        "a",
+        "has"
+      ],
+      "cloze": {
+        "stem": "We have got spoons, but no ___.",
+        "answer": "knives",
+        "distractors": [
+          "cuts",
+          "eats",
+          "an"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Tea or coffee, sir?",
+      "cn": "先生，您要茶还是咖啡？",
+      "altEn": [
+        "Coffee or tea, sir?"
+      ],
+      "avoid": [],
+      "target": [
+        "or",
+        "sir"
+      ],
+      "reviewWords": [
+        "sir"
+      ],
+      "tiles": [
+        "tea",
+        "or",
+        "coffee",
+        "sir"
+      ],
+      "extraTiles": [
+        "but",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Tea ___ coffee, sir?",
+        "answer": "or",
+        "distractors": [
+          "but",
+          "too",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "He orders a dessert and eats it all.",
+      "cn": "他点了一份甜点，全吃光了。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "order",
+        "dessert"
+      ],
+      "reviewWords": [
+        "order",
+        "dessert"
+      ],
+      "tiles": [
+        "he",
+        "orders",
+        "a",
+        "dessert",
+        "and",
+        "eats",
+        "it",
+        "all"
+      ],
+      "extraTiles": [
+        "eat",
+        "them"
+      ],
+      "cloze": {
+        "stem": "He orders a dessert and ___ it all.",
+        "answer": "eats",
+        "distractors": [
+          "eat",
+          "eating",
+          "to eat"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The snacks here are small but expensive.",
+      "cn": "这里的小吃量少但很贵。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "snack"
+      ],
+      "reviewWords": [
+        "snack"
+      ],
+      "tiles": [
+        "the",
+        "snacks",
+        "here",
+        "are",
+        "small",
+        "but",
+        "expensive"
+      ],
+      "extraTiles": [
+        "is",
+        "a"
+      ],
+      "cloze": {
+        "stem": "The snacks here ___ small but expensive.",
+        "answer": "are",
+        "distractors": [
+          "is",
+          "do",
+          "has"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "My daughter doesn't like ice in her water.",
+      "cn": "我女儿不喜欢水里加冰。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "ice"
+      ],
+      "reviewWords": [
+        "ice"
+      ],
+      "tiles": [
+        "my",
+        "daughter",
+        "doesn't",
+        "like",
+        "ice",
+        "in",
+        "her",
+        "water"
+      ],
+      "extraTiles": [
+        "she",
+        "don't"
+      ],
+      "cloze": {
+        "stem": "My daughter doesn't like ice in ___ water.",
+        "answer": "her",
+        "distractors": [
+          "she",
+          "hers",
+          "him"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Anything else, madam?",
+      "cn": "女士，还要别的吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "Anything else?",
+        "else"
+      ],
+      "reviewWords": [
+        "else"
+      ],
+      "tiles": [
+        "anything",
+        "else",
+        "madam"
+      ],
+      "extraTiles": [
+        "other",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Anything ___, madam?",
+        "answer": "else",
+        "distractors": [
+          "other",
+          "too",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Excuse me, I'd like the bill, please.",
+      "cn": "打扰一下，我想结账。",
+      "altEn": [
+        "Excuse me, I would like the bill, please.",
+        "Excuse me, can I have the bill, please?",
+        "Excuse me, I'd like to pay, please."
+      ],
+      "avoid": [],
+      "target": [
+        "the bill, please",
+        "bill"
+      ],
+      "reviewWords": [
+        "bill"
+      ],
+      "tiles": [
+        "excuse",
+        "me",
+        "I'd",
+        "like",
+        "the",
+        "bill",
+        "please"
+      ],
+      "extraTiles": [
+        "pay",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "Excuse me, I'd like the ___, please.",
+        "answer": "bill",
+        "distractors": [
+          "pay",
+          "pays",
+          "paying"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "We'd like the same soup again, please.",
+      "cn": "我们想再来一份同样的汤。",
+      "altEn": [
+        "We would like the same soup again, please."
+      ],
+      "avoid": [],
+      "target": [
+        "soup"
+      ],
+      "reviewWords": [
+        "soup"
+      ],
+      "tiles": [
+        "we'd",
+        "like",
+        "the",
+        "same",
+        "soup",
+        "again",
+        "please"
+      ],
+      "extraTiles": [
+        "likes",
+        "an"
+      ],
+      "cloze": {
+        "stem": "We'd like the ___ soup again, please.",
+        "answer": "same",
+        "distractors": [
+          "sames",
+          "much",
+          "too"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "What would your children like for dessert?",
+      "cn": "你的孩子们甜点想吃什么？",
+      "altEn": [
+        "What dessert would your children like?",
+        "What would your kids like for dessert?"
+      ],
+      "avoid": [],
+      "target": [
+        "dessert"
+      ],
+      "reviewWords": [
+        "dessert"
+      ],
+      "tiles": [
+        "what",
+        "would",
+        "your",
+        "children",
+        "like",
+        "for",
+        "dessert"
+      ],
+      "extraTiles": [
+        "likes",
+        "does"
+      ],
+      "cloze": {
+        "stem": "What would your children like ___ dessert?",
+        "answer": "for",
+        "distractors": [
+          "at",
+          "on",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "No soup for me, thank you.",
+      "cn": "我不要汤，谢谢。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "soup"
+      ],
+      "reviewWords": [
+        "soup"
+      ],
+      "tiles": [
+        "no",
+        "soup",
+        "for",
+        "me",
+        "thank",
+        "you"
+      ],
+      "extraTiles": [
+        "I",
+        "my"
+      ],
+      "cloze": {
+        "stem": "No soup for ___, thank you.",
+        "answer": "me",
+        "distractors": [
+          "I",
+          "my",
+          "we"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "My wife would like to try the fish.",
+      "cn": "我妻子想尝尝鱼。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "would like",
+        "try",
+        "fish"
+      ],
+      "reviewWords": [
+        "try",
+        "fish"
+      ],
+      "tiles": [
+        "my",
+        "wife",
+        "would",
+        "like",
+        "to",
+        "try",
+        "the",
+        "fish"
+      ],
+      "extraTiles": [
+        "tries",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "My wife would like to ___ the fish.",
+        "answer": "try",
+        "distractors": [
+          "tries",
+          "trying",
+          "tried"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Is dessert free with this lunch?",
+      "cn": "这份午餐送甜点吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "dessert"
+      ],
+      "reviewWords": [
+        "dessert"
+      ],
+      "tiles": [
+        "is",
+        "dessert",
+        "free",
+        "with",
+        "this",
+        "lunch"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ dessert free with this lunch?",
+        "answer": "Is",
+        "distractors": [
+          "Are",
+          "Do",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "You have the burger, and I'd like noodles.",
+      "cn": "你吃汉堡，我想吃面。",
+      "altEn": [
+        "You have the burger, and I would like noodles."
+      ],
+      "avoid": [],
+      "target": [
+        "noodles",
+        "burger"
+      ],
+      "reviewWords": [
+        "noodles",
+        "burger"
+      ],
+      "tiles": [
+        "you",
+        "have",
+        "the",
+        "burger",
+        "and",
+        "I'd",
+        "like",
+        "noodles"
+      ],
+      "extraTiles": [
+        "has",
+        "am"
+      ],
+      "cloze": {
+        "stem": "You ___ the burger, and I'd like noodles.",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "to have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "She always eats noodles for lunch.",
+      "cn": "她午饭总是吃面。",
+      "altEn": [
+        "She always has noodles for lunch."
+      ],
+      "avoid": [],
+      "target": [
+        "noodles"
+      ],
+      "reviewWords": [
+        "noodles"
+      ],
+      "tiles": [
+        "she",
+        "always",
+        "eats",
+        "noodles",
+        "for",
+        "lunch"
+      ],
+      "extraTiles": [
+        "noodle",
+        "eat"
+      ],
+      "cloze": {
+        "stem": "She always eats ___ for lunch.",
+        "answer": "noodles",
+        "distractors": [
+          "noodle",
+          "a",
+          "an"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "ordering-food.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "The big bowl is mine.",
+      "cn": "那个大碗是我的。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "bowl"
+      ],
+      "reviewWords": [
+        "bowl"
+      ],
+      "tiles": [
+        "the",
+        "big",
+        "bowl",
+        "is",
+        "mine"
+      ],
+      "extraTiles": [
+        "my",
+        "are"
+      ],
+      "cloze": {
+        "stem": "The big bowl is ___.",
+        "answer": "mine",
+        "distractors": [
+          "my",
+          "me",
+          "I"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

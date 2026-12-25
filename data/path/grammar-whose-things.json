@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "whose-things",
+  "points": [
+    {
+      "id": "whose-things.g1",
+      "title": "mine、yours：一个词顶“我的东西”",
+      "explain": "my 后面必须跟名词，mine 后面不能跟名词，因为 mine 已经等于“我的那个”。中文都是“我的”，英语要看后面有没有东西。对应着记：my–mine，your–yours，her–hers，our–ours，their–theirs，多数是加 -s；his 两种用法形式一样。",
+      "pattern": "my / your / her / our / their + 名词；… is / are + mine / yours / hers / ours / theirs",
+      "examples": [
+        {
+          "en": "This seat is mine.",
+          "cn": "这个座位是我的。"
+        },
+        {
+          "en": "Her hat is red, and his is black.",
+          "cn": "她的帽子是红色的，他的是黑色的。"
+        },
+        {
+          "en": "Those bikes are theirs.",
+          "cn": "那些自行车是他们的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This pen is my.",
+          "right": "This pen is mine.",
+          "why": "后面没有名词，用 mine。"
+        },
+        {
+          "wrong": "It is hers bag.",
+          "right": "It is her bag.",
+          "why": "后面有名词 bag，用 her。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "whose-things.g1.q1",
+          "stem": "This is your cup, and that is ___.",
+          "cn": "这是你的杯子，那是我的。",
+          "options": [
+            "my",
+            "mine",
+            "me",
+            "I"
+          ],
+          "answer": "mine",
+          "explain": "后面没有名词，用 mine。"
+        },
+        {
+          "id": "whose-things.g1.q2",
+          "stem": "Is Miss Lin ___ new teacher?",
+          "cn": "林小姐是你们的新老师吗？",
+          "options": [
+            "yours",
+            "you",
+            "your",
+            "ours"
+          ],
+          "answer": "your",
+          "explain": "后面有名词 new teacher，用 your。"
+        },
+        {
+          "id": "whose-things.g1.q3",
+          "stem": "Our house is old. ___ is new.",
+          "cn": "我们家的房子旧，他们的新。",
+          "options": [
+            "Their",
+            "They",
+            "There",
+            "Theirs"
+          ],
+          "answer": "Theirs",
+          "explain": "Theirs 等于 their house，后面不再跟名词。"
+        }
+      ],
+      "related": [
+        "物主代词",
+        "所属关系表达"
+      ]
+    },
+    {
+      "id": "whose-things.g2",
+      "title": "Whose：谁的",
+      "explain": "不知道东西是谁的，用 Whose 开头。可以说 Whose is this?（这是谁的？），也可以把东西放在 Whose 后面：Whose bag is this?（这是谁的包？）。Whose 和 Who's 读音一样，但 Who's 是 Who is（谁是），写的时候要分清。",
+      "pattern": "Whose + is / are + 主语 ?；Whose + 名词 + is / are + this / these ?",
+      "examples": [
+        {
+          "en": "Whose is the green hat?",
+          "cn": "那顶绿帽子是谁的？"
+        },
+        {
+          "en": "Whose photos are these?",
+          "cn": "这些是谁的照片？"
+        },
+        {
+          "en": "Whose tea is this? It is cold.",
+          "cn": "这是谁的茶？都凉了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Who's bag is this?",
+          "right": "Whose bag is this?",
+          "why": "Who's 是 who is，“谁的”要写 Whose。"
+        },
+        {
+          "wrong": "Whose this pen is?",
+          "right": "Whose is this pen?",
+          "why": "提问时 is 放在 this pen 前面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "whose-things.g2.q1",
+          "stem": "___ scarf is this? It is Lucy's.",
+          "cn": "",
+          "options": [
+            "Whose",
+            "Who's",
+            "Who",
+            "What"
+          ],
+          "answer": "Whose",
+          "explain": "回答说是露西的，问的是“谁的”。"
+        },
+        {
+          "id": "whose-things.g2.q2",
+          "stem": "Whose boots ___ those?",
+          "cn": "",
+          "options": [
+            "is",
+            "are",
+            "am",
+            "be"
+          ],
+          "answer": "are",
+          "explain": "boots 和 those 都是复数，用 are。"
+        },
+        {
+          "id": "whose-things.g2.q3",
+          "stem": "___ that man? He is my uncle.",
+          "cn": "那个人是谁？",
+          "options": [
+            "Whose",
+            "Who",
+            "Who's",
+            "Whose is"
+          ],
+          "answer": "Who's",
+          "explain": "这里问“是谁”，Who's 等于 Who is。"
+        }
+      ],
+      "related": [
+        "所属关系表达",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "whose-things.g3",
+      "title": "its，以及 parents'、children's",
+      "explain": "动物和东西的“它的”是 its，没有撇号；it's 是 it is。说“父母的、孩子们的”，先看复数怎么结尾：以 s 结尾，只在后面加一个 '，如 my parents' car；不以 s 结尾，照样加 's，如 the children's room。",
+      "pattern": "its + 名词；复数-s + ' + 名词；children / men / women + 's + 名词",
+      "examples": [
+        {
+          "en": "The hotel is nice, but its rooms are small.",
+          "cn": "这家酒店不错，但是房间小。"
+        },
+        {
+          "en": "The boys' bikes are new.",
+          "cn": "男孩们的自行车是新的。"
+        },
+        {
+          "en": "The men's coats are here.",
+          "cn": "男士外套在这里。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The dog is in it's bed.",
+          "right": "The dog is in its bed.",
+          "why": "it's 是 it is；“它的”是 its。"
+        },
+        {
+          "wrong": "the childrens' books",
+          "right": "the children's books",
+          "why": "children 本身就是复数，直接加 's。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "whose-things.g3.q1",
+          "stem": "The parrot is green, and ___ tail is red.",
+          "cn": "鹦鹉是绿色的，它的尾巴是红色的。",
+          "options": [
+            "it's",
+            "it",
+            "it is",
+            "its"
+          ],
+          "answer": "its",
+          "explain": "“它的”是 its，没有撇号。"
+        },
+        {
+          "id": "whose-things.g3.q2",
+          "stem": "My ___ house is in the south.",
+          "cn": "我爷爷奶奶的房子在南方。",
+          "options": [
+            "grandparents'",
+            "grandparents",
+            "grandparent",
+            "grandparents is"
+          ],
+          "answer": "grandparents'",
+          "explain": "grandparents 以 s 结尾，只加一个 '。"
+        },
+        {
+          "id": "whose-things.g3.q3",
+          "stem": "The ___ names are on the wall.",
+          "cn": "女士们的名字在墙上。",
+          "options": [
+            "women",
+            "women's",
+            "womens",
+            "woman"
+          ],
+          "answer": "women's",
+          "explain": "women 不以 s 结尾，加 's。"
+        }
+      ],
+      "related": [
+        "名词所有格",
+        "物主代词"
+      ]
+    }
+  ]
+}

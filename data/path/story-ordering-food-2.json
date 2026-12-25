@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "ordering-food.st2",
+  "unit": "ordering-food",
+  "title": "One Table",
+  "titleCn": "只有一张桌子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lim",
+      "name": "Mrs Lim"
+    },
+    {
+      "id": "adam",
+      "name": "Adam"
+    },
+    {
+      "id": "man",
+      "name": "Old Man"
+    },
+    {
+      "id": "girl",
+      "name": "Girl"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mrs Lim has a noodle shop. It has got only one table.",
+      "cn": "林太太开了一家面馆，店里只有一张桌子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Adam is hungry, but an old man is still there.",
+      "cn": "亚当饿了，可是桌边还坐着一位老人。"
+    },
+    {
+      "speaker": "adam",
+      "en": "Hello. I'd like a bowl of noodles, please.",
+      "cn": "您好，我想要一碗面。"
+    },
+    {
+      "speaker": "lim",
+      "en": "OK, but first you order a dessert for him. It's the rule here.",
+      "cn": "好的，不过您要先替他点一份甜点。这是这里的规矩。"
+    },
+    {
+      "speaker": "adam",
+      "en": "For him? But I don't know him!",
+      "cn": "替他点？可我不认识他呀！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Adam looks at the man. His coat is thin, and his hands are cold.",
+      "cn": "亚当看了看老人。他的外套很薄，手冰凉。"
+    },
+    {
+      "speaker": "adam",
+      "en": "Would you like some hot apple pie, sir?",
+      "cn": "先生，您想来点热苹果派吗？"
+    },
+    {
+      "speaker": "man",
+      "en": "Yes, please! It's my favourite.",
+      "cn": "好的，谢谢！这是我最喜欢的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The old man eats it all and says goodbye. Now the table is free.",
+      "cn": "老人把派全吃完，道了别。现在桌子空出来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Adam eats his noodles. Then a little girl comes in.",
+      "cn": "亚当吃着面。这时，一个小女孩走了进来。"
+    },
+    {
+      "speaker": "girl",
+      "en": "I'd like ice cream for this man. Three bowls!",
+      "cn": "我要给这位先生点冰淇淋，三碗！"
+    },
+    {
+      "speaker": "adam",
+      "en": "Three? But I'm only one man!",
+      "cn": "三碗？可我只有一个人呀！"
+    },
+    {
+      "speaker": "lim",
+      "en": "It's the rule, sir. And here are three spoons.",
+      "cn": "这是规矩，先生。给，三把勺子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Adam, Mrs Lim and the girl eat it together.",
+      "cn": "亚当、林太太和小女孩一起把冰淇淋吃了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ordering-food.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "亚当想要什么？",
+      "options": [
+        "A bowl of noodles",
+        "A bowl of rice",
+        "Some apple pie"
+      ],
+      "answer": "A bowl of noodles",
+      "explain": "他说 I'd like a bowl of noodles。"
+    },
+    {
+      "id": "ordering-food.st2.c2",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "这家店有什么规矩？",
+      "options": [
+        "You pay first.",
+        "You order a dessert for the person before you.",
+        "You don't talk at the table."
+      ],
+      "answer": "You order a dessert for the person before you.",
+      "explain": "客人要先替桌边的上一位客人点甜点。"
+    },
+    {
+      "id": "ordering-food.st2.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "hot",
+        "Would",
+        "sir?",
+        "some",
+        "you",
+        "apple pie,",
+        "like"
+      ],
+      "answers": [
+        "Would you like some hot apple pie, sir?"
+      ],
+      "hideLine": 7,
+      "explain": "客气地问对方要不要，用 Would you like。"
+    },
+    {
+      "id": "ordering-food.st2.c4",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "老人喜欢亚当点的甜点吗？",
+      "options": [
+        "Yes, it is his favourite.",
+        "No, it is very hot.",
+        "No, he likes ice cream."
+      ],
+      "answer": "Yes, it is his favourite.",
+      "explain": "他说 It's my favourite。"
+    },
+    {
+      "id": "ordering-food.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "林太太为什么拿来三把勺子？",
+      "options": [
+        "Adam is very hungry.",
+        "One spoon is dirty.",
+        "The three of them share the ice cream."
+      ],
+      "answer": "The three of them share the ice cream.",
+      "explain": "一人一把勺子，最后三个人一起把冰淇淋吃了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "rule",
+      "cn": "规矩"
+    },
+    {
+      "word": "thin",
+      "cn": "薄的"
+    },
+    {
+      "word": "pie",
+      "cn": "馅饼；派"
+    },
+    {
+      "word": "ice cream",
+      "cn": "冰淇淋"
+    }
+  ]
+}

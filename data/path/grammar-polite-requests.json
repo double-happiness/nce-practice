@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "polite-requests",
+  "points": [
+    {
+      "id": "polite-requests.g1",
+      "title": "Can I ...? 我可以……吗",
+      "explain": "想做一件事，先征求同意，用 Can I 开头，后面直接接动词原形，不加 to，也不变形。答应说 Of course. 或 Sure. 不行就说 Sorry, you can't. 最好补一个理由。",
+      "pattern": "Can + I / we + 动词原形 …?",
+      "examples": [
+        {
+          "en": "Can I try your new bike?",
+          "cn": "我可以试试你的新自行车吗？"
+        },
+        {
+          "en": "Can we have the menu, please?",
+          "cn": "请给我们菜单，好吗？"
+        },
+        {
+          "en": "Can I take a photo of your cat?",
+          "cn": "我可以给你的猫拍张照吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Can I to use your pen?",
+          "right": "Can I use your pen?",
+          "why": "can 后面直接接动词，不加 to。"
+        },
+        {
+          "wrong": "I can sit here?",
+          "right": "Can I sit here?",
+          "why": "问句要把 can 放到 I 前面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "polite-requests.g1.q1",
+          "stem": "Can I ___ this chair?",
+          "cn": "我可以用这把椅子吗？",
+          "options": [
+            "using",
+            "to use",
+            "use",
+            "uses"
+          ],
+          "answer": "use",
+          "explain": "can 后面用动词原形。"
+        },
+        {
+          "id": "polite-requests.g1.q2",
+          "stem": "___ we open the box now?",
+          "cn": "我们现在可以打开盒子吗？",
+          "options": [
+            "Is",
+            "Have",
+            "Are",
+            "Can"
+          ],
+          "answer": "Can",
+          "explain": "open 是动词原形，征求同意用 Can。"
+        },
+        {
+          "id": "polite-requests.g1.q3",
+          "stem": "Can I have an apple? — Of course you ___.",
+          "cn": "我可以吃个苹果吗？当然可以。",
+          "options": [
+            "can",
+            "do",
+            "are",
+            "have"
+          ],
+          "answer": "can",
+          "explain": "用 Can 问，就用 can 答。"
+        }
+      ],
+      "related": [
+        "情态动词can",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "polite-requests.g2",
+      "title": "Could you ...? 请你帮个忙",
+      "explain": "请别人做事，用 Could you 开头比直接说动词客气得多。这里的 could 不表示过去，只表示礼貌。后面接动词原形，句末可加 please。对熟人用 Can you 也行。",
+      "pattern": "Could you + 动词原形 …(, please)?",
+      "examples": [
+        {
+          "en": "Could you close the window, please?",
+          "cn": "请你关一下窗好吗？"
+        },
+        {
+          "en": "Could you wait for me at the bus stop?",
+          "cn": "你能在公交车站等我吗？"
+        },
+        {
+          "en": "Could you speak slowly, please?",
+          "cn": "请你说慢一点好吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Could you to help me?",
+          "right": "Could you help me?",
+          "why": "could 后面直接接动词原形。"
+        },
+        {
+          "wrong": "Could you opening the door?",
+          "right": "Could you open the door?",
+          "why": "could 后面不用 -ing。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "polite-requests.g2.q1",
+          "stem": "Could you ___ my umbrella?",
+          "cn": "你能帮我拿一下雨伞吗？",
+          "options": [
+            "hold",
+            "holding",
+            "holds",
+            "to hold"
+          ],
+          "answer": "hold",
+          "explain": "could 后面用动词原形。"
+        },
+        {
+          "id": "polite-requests.g2.q2",
+          "stem": "___ you spell your name, please?",
+          "cn": "请拼一下你的名字好吗？",
+          "options": [
+            "Could",
+            "Is",
+            "Have",
+            "Are"
+          ],
+          "answer": "Could",
+          "explain": "请人做事用 Could you。"
+        },
+        {
+          "id": "polite-requests.g2.q3",
+          "stem": "Could you be ___, please?",
+          "cn": "请安静一点好吗？",
+          "options": [
+            "quiet",
+            "quietly",
+            "noise",
+            "silence"
+          ],
+          "answer": "quiet",
+          "explain": "be 后面用形容词 quiet。"
+        }
+      ],
+      "related": [
+        "情态动词",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "polite-requests.g3",
+      "title": "lend me a pencil：先说人，再说物",
+      "explain": "“借我一支笔”英语也是先说人、再说物，中间不加 to。人要用宾格：me、him、her、us、them。如果先说物，人前面才加 to：lend a pencil to me。lend 是借出，borrow 是借入。",
+      "pattern": "lend / give / pass / bring + 人（宾格）+ 物",
+      "examples": [
+        {
+          "en": "Can you give him my number?",
+          "cn": "你能把我的号码给他吗？"
+        },
+        {
+          "en": "Please pass her the salt.",
+          "cn": "请把盐递给她。"
+        },
+        {
+          "en": "My aunt sends us a card every New Year.",
+          "cn": "我姑姑每年新年都给我们寄贺卡。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Could you lend I a ruler?",
+          "right": "Could you lend me a ruler?",
+          "why": "动词后面的人用宾格 me。"
+        },
+        {
+          "wrong": "Can you borrow me a pen?",
+          "right": "Can you lend me a pen?",
+          "why": "把东西借给别人用 lend。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "polite-requests.g3.q1",
+          "stem": "Could you bring ___ some water?",
+          "cn": "你能给我们拿点水吗？",
+          "options": [
+            "we",
+            "ours",
+            "our",
+            "us"
+          ],
+          "answer": "us",
+          "explain": "bring 后面的人用宾格 us。"
+        },
+        {
+          "id": "polite-requests.g3.q2",
+          "stem": "Can you ___ me five pounds?",
+          "cn": "你能借我五英镑吗？",
+          "options": [
+            "borrow",
+            "borrows",
+            "lends",
+            "lend"
+          ],
+          "answer": "lend",
+          "explain": "“借给我”用 lend，can 后面用原形。"
+        },
+        {
+          "id": "polite-requests.g3.q3",
+          "stem": "He passes the ball ___ her.",
+          "cn": "他把球传给她。",
+          "options": [
+            "of",
+            "in",
+            "to",
+            "at"
+          ],
+          "answer": "to",
+          "explain": "先说物 the ball，人前面要加 to。"
+        }
+      ],
+      "related": [
+        "人称代词",
+        "动词搭配"
+      ]
+    }
+  ]
+}

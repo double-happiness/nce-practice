@@ -1,0 +1,1914 @@
+{
+  "format": 1,
+  "id": "body-health",
+  "title": "哪里不舒服",
+  "cefr": "A1",
+  "grammar": [
+    "说得了什么病用 have a + 病痛：have a headache，have a fever，have a cough。he / she 用 has。",
+    "说哪里疼用 身体部位 + hurt：My back hurts. 部位是复数时不加 -s：My feet hurt.",
+    "说想做、需要做什么用 want to / need to + 动词原形：I need to rest.",
+    "不规则复数：foot → feet，tooth → teeth。其他部位一般加 -s，如 arms、knees。"
+  ],
+  "words": [
+    {
+      "word": "head",
+      "pos": "n.",
+      "cn": "头",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "hand",
+      "pos": "n.",
+      "cn": "手",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "arm",
+      "pos": "n.",
+      "cn": "胳膊",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "leg",
+      "pos": "n.",
+      "cn": "腿",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "foot",
+      "pos": "n.",
+      "cn": "脚",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "finger",
+      "pos": "n.",
+      "cn": "手指",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "stomach",
+      "pos": "n.",
+      "cn": "胃；肚子",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "back",
+      "pos": "n.",
+      "cn": "背",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "throat",
+      "pos": "n.",
+      "cn": "喉咙；嗓子",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "tooth",
+      "pos": "n.",
+      "cn": "牙齿",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "knee",
+      "pos": "n.",
+      "cn": "膝盖",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "shoulder",
+      "pos": "n.",
+      "cn": "肩膀",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "headache",
+      "pos": "n.",
+      "cn": "头疼",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "fever",
+      "pos": "n.",
+      "cn": "发烧",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "cough",
+      "pos": "n.",
+      "cn": "咳嗽",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "pain",
+      "pos": "n.",
+      "cn": "疼痛",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "medicine",
+      "pos": "n.",
+      "cn": "药",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "pill",
+      "pos": "n.",
+      "cn": "药片",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "hurt",
+      "pos": "v.",
+      "cn": "疼；弄伤",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "body",
+      "pos": "n.",
+      "cn": "身体",
+      "level": 3,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "have a headache",
+      "cn": "头疼",
+      "level": 2
+    },
+    {
+      "en": "My back hurts.",
+      "cn": "我背疼。",
+      "level": 3
+    },
+    {
+      "en": "need to rest",
+      "cn": "需要休息",
+      "level": 3
+    },
+    {
+      "en": "want to sleep",
+      "cn": "想睡觉",
+      "level": 3
+    },
+    {
+      "en": "take medicine",
+      "cn": "吃药",
+      "level": 3
+    },
+    {
+      "en": "a sore throat",
+      "cn": "嗓子疼",
+      "level": 2
+    },
+    {
+      "en": "What's the matter?",
+      "cn": "怎么了？",
+      "level": 2
+    },
+    {
+      "en": "feel unwell",
+      "cn": "感觉不舒服",
+      "level": 2
+    }
+  ],
+  "sentences": [
+    {
+      "id": "body-health.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My head is very hot.",
+      "cn": "我的头很烫。",
+      "altEn": [
+        "My head feels very hot.",
+        "My head is really hot."
+      ],
+      "avoid": [],
+      "target": [
+        "head"
+      ],
+      "reviewWords": [
+        "head"
+      ],
+      "tiles": [
+        "my",
+        "head",
+        "is",
+        "very",
+        "hot"
+      ],
+      "extraTiles": [
+        "are",
+        "heads"
+      ],
+      "cloze": {
+        "stem": "My head ___ very hot.",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "has",
+          "does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Please wash your hands.",
+      "cn": "请洗手。",
+      "altEn": [
+        "Wash your hands, please."
+      ],
+      "avoid": [],
+      "target": [
+        "hand"
+      ],
+      "reviewWords": [
+        "hand"
+      ],
+      "tiles": [
+        "please",
+        "wash",
+        "your",
+        "hands"
+      ],
+      "extraTiles": [
+        "you",
+        "washes"
+      ],
+      "cloze": {
+        "stem": "Please wash ___ hands.",
+        "answer": "your",
+        "distractors": [
+          "you",
+          "yours",
+          "he"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "He has long arms.",
+      "cn": "他的胳膊很长。",
+      "altEn": [
+        "He's got long arms.",
+        "His arms are long."
+      ],
+      "avoid": [],
+      "target": [
+        "arm"
+      ],
+      "reviewWords": [
+        "arm"
+      ],
+      "tiles": [
+        "he",
+        "has",
+        "long",
+        "arms"
+      ],
+      "extraTiles": [
+        "have",
+        "him"
+      ],
+      "cloze": {
+        "stem": "He ___ long arms.",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "is",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The baby has tiny fingers.",
+      "cn": "宝宝的手指很小。",
+      "altEn": [
+        "The baby has got tiny fingers.",
+        "The baby's fingers are tiny."
+      ],
+      "avoid": [],
+      "target": [
+        "finger"
+      ],
+      "reviewWords": [
+        "finger"
+      ],
+      "tiles": [
+        "the",
+        "baby",
+        "has",
+        "tiny",
+        "fingers"
+      ],
+      "extraTiles": [
+        "finger",
+        "have"
+      ],
+      "cloze": {
+        "stem": "The baby has tiny ___.",
+        "answer": "fingers",
+        "distractors": [
+          "finger",
+          "hand",
+          "foot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Her feet are cold in winter.",
+      "cn": "冬天她的脚很冷。",
+      "altEn": [
+        "In winter, her feet are cold."
+      ],
+      "avoid": [],
+      "target": [
+        "foot"
+      ],
+      "reviewWords": [
+        "foot"
+      ],
+      "tiles": [
+        "her",
+        "feet",
+        "are",
+        "cold",
+        "in",
+        "winter"
+      ],
+      "extraTiles": [
+        "foot",
+        "am"
+      ],
+      "cloze": {
+        "stem": "Her ___ are cold in winter.",
+        "answer": "feet",
+        "distractors": [
+          "foot",
+          "leg",
+          "head"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "This chair has only three legs.",
+      "cn": "这把椅子只有三条腿。",
+      "altEn": [
+        "This chair only has three legs.",
+        "This chair has only got three legs."
+      ],
+      "avoid": [],
+      "target": [
+        "leg"
+      ],
+      "reviewWords": [
+        "leg"
+      ],
+      "tiles": [
+        "this",
+        "chair",
+        "has",
+        "only",
+        "three",
+        "legs"
+      ],
+      "extraTiles": [
+        "leg",
+        "have"
+      ],
+      "cloze": {
+        "stem": "This chair has only three ___.",
+        "answer": "legs",
+        "distractors": [
+          "leg",
+          "arm",
+          "foot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "His knees are always dirty.",
+      "cn": "他的膝盖总是脏的。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "knee"
+      ],
+      "reviewWords": [
+        "knee"
+      ],
+      "tiles": [
+        "his",
+        "knees",
+        "are",
+        "always",
+        "dirty"
+      ],
+      "extraTiles": [
+        "is",
+        "knee"
+      ],
+      "cloze": {
+        "stem": "His knees ___ always dirty.",
+        "answer": "are",
+        "distractors": [
+          "is",
+          "has",
+          "do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The cat sits on my shoulder.",
+      "cn": "猫坐在我的肩膀上。",
+      "altEn": [
+        "The cat is on my shoulder.",
+        "The cat is sitting on my shoulder."
+      ],
+      "avoid": [],
+      "target": [
+        "shoulder"
+      ],
+      "reviewWords": [
+        "shoulder"
+      ],
+      "tiles": [
+        "the",
+        "cat",
+        "sits",
+        "on",
+        "my",
+        "shoulder"
+      ],
+      "extraTiles": [
+        "sit",
+        "me"
+      ],
+      "cloze": {
+        "stem": "The cat sits ___ my shoulder.",
+        "answer": "on",
+        "distractors": [
+          "of",
+          "with",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I write with my left hand.",
+      "cn": "我用左手写字。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "hand"
+      ],
+      "reviewWords": [
+        "hand"
+      ],
+      "tiles": [
+        "I",
+        "write",
+        "with",
+        "my",
+        "left",
+        "hand"
+      ],
+      "extraTiles": [
+        "writes",
+        "by"
+      ],
+      "cloze": {
+        "stem": "I write ___ my left hand.",
+        "answer": "with",
+        "distractors": [
+          "of",
+          "at",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "He has a phone in each hand.",
+      "cn": "他两只手里各拿着一部手机。",
+      "altEn": [
+        "He has got a phone in each hand.",
+        "He's got a phone in each hand."
+      ],
+      "avoid": [],
+      "target": [
+        "hand"
+      ],
+      "reviewWords": [
+        "hand"
+      ],
+      "tiles": [
+        "he",
+        "has",
+        "a",
+        "phone",
+        "in",
+        "each",
+        "hand"
+      ],
+      "extraTiles": [
+        "hands",
+        "have"
+      ],
+      "cloze": {
+        "stem": "He has a phone in each ___.",
+        "answer": "hand",
+        "distractors": [
+          "hands",
+          "arms",
+          "fingers"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I have a headache today.",
+      "cn": "我今天头疼。",
+      "altEn": [
+        "I've got a headache today.",
+        "Today I have a headache."
+      ],
+      "avoid": [],
+      "target": [
+        "headache",
+        "have a headache"
+      ],
+      "reviewWords": [
+        "headache"
+      ],
+      "tiles": [
+        "I",
+        "have",
+        "a",
+        "headache",
+        "today"
+      ],
+      "extraTiles": [
+        "an",
+        "has"
+      ],
+      "cloze": {
+        "stem": "I have ___ headache today.",
+        "answer": "a",
+        "distractors": [
+          "an",
+          "two",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "She has a bad cough.",
+      "cn": "她咳嗽得很厉害。",
+      "altEn": [
+        "She has got a bad cough.",
+        "She has a terrible cough.",
+        "She's got a bad cough."
+      ],
+      "avoid": [],
+      "target": [
+        "cough"
+      ],
+      "reviewWords": [
+        "cough"
+      ],
+      "tiles": [
+        "she",
+        "has",
+        "a",
+        "bad",
+        "cough"
+      ],
+      "extraTiles": [
+        "have",
+        "badly"
+      ],
+      "cloze": {
+        "stem": "She ___ a bad cough.",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "is",
+          "does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "Does he have a fever?",
+      "cn": "他发烧了吗？",
+      "altEn": [
+        "Has he got a fever?",
+        "Does he have a temperature?"
+      ],
+      "avoid": [],
+      "target": [
+        "fever"
+      ],
+      "reviewWords": [
+        "fever"
+      ],
+      "tiles": [
+        "does",
+        "he",
+        "have",
+        "a",
+        "fever"
+      ],
+      "extraTiles": [
+        "has",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Does he ___ a fever?",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "My son has a stomach ache.",
+      "cn": "我儿子肚子疼。",
+      "altEn": [
+        "My son's stomach hurts.",
+        "My son has got a stomach ache.",
+        "My son has stomach ache.",
+        "My son has a stomachache."
+      ],
+      "avoid": [],
+      "target": [
+        "stomach"
+      ],
+      "reviewWords": [
+        "stomach"
+      ],
+      "tiles": [
+        "my",
+        "son",
+        "has",
+        "a",
+        "stomach",
+        "ache"
+      ],
+      "extraTiles": [
+        "have",
+        "hurts"
+      ],
+      "cloze": {
+        "stem": "My son ___ a stomach ache.",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "is",
+          "hurts"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "She has a sore throat and can't sing.",
+      "cn": "她嗓子疼，唱不了歌。",
+      "altEn": [
+        "She has got a sore throat and can't sing.",
+        "She has a sore throat, so she can't sing.",
+        "She's got a sore throat and can't sing."
+      ],
+      "avoid": [],
+      "target": [
+        "throat",
+        "a sore throat"
+      ],
+      "reviewWords": [
+        "throat"
+      ],
+      "tiles": [
+        "she",
+        "has",
+        "a",
+        "sore",
+        "throat",
+        "and",
+        "can't",
+        "sing"
+      ],
+      "extraTiles": [
+        "sorry",
+        "sings"
+      ],
+      "cloze": {
+        "stem": "She has a ___ throat and can't sing.",
+        "answer": "sore",
+        "distractors": [
+          "sorry",
+          "hurts",
+          "pain"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "What's the matter with your tooth?",
+      "cn": "你的牙怎么了？",
+      "altEn": [
+        "What's wrong with your tooth?"
+      ],
+      "avoid": [],
+      "target": [
+        "tooth",
+        "What's the matter?"
+      ],
+      "reviewWords": [
+        "tooth"
+      ],
+      "tiles": [
+        "what's",
+        "the",
+        "matter",
+        "with",
+        "your",
+        "tooth"
+      ],
+      "extraTiles": [
+        "of",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What's the matter ___ your tooth?",
+        "answer": "with",
+        "distractors": [
+          "of",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Grandpa has a pain in his back.",
+      "cn": "爷爷背疼。",
+      "altEn": [
+        "Grandpa's back hurts.",
+        "Grandpa has got a pain in his back."
+      ],
+      "avoid": [],
+      "target": [
+        "pain",
+        "back"
+      ],
+      "reviewWords": [
+        "pain",
+        "back"
+      ],
+      "tiles": [
+        "grandpa",
+        "has",
+        "a",
+        "pain",
+        "in",
+        "his",
+        "back"
+      ],
+      "extraTiles": [
+        "hurts",
+        "him"
+      ],
+      "cloze": {
+        "stem": "Grandpa has a ___ in his back.",
+        "answer": "pain",
+        "distractors": [
+          "painful",
+          "hurts",
+          "pains"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The children have bad coughs again.",
+      "cn": "孩子们又咳嗽得厉害了。",
+      "altEn": [
+        "The children have got bad coughs again."
+      ],
+      "avoid": [],
+      "target": [
+        "cough"
+      ],
+      "reviewWords": [
+        "cough"
+      ],
+      "tiles": [
+        "the",
+        "children",
+        "have",
+        "bad",
+        "coughs",
+        "again"
+      ],
+      "extraTiles": [
+        "has",
+        "cough"
+      ],
+      "cloze": {
+        "stem": "The children ___ bad coughs again.",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "are"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "How often do you have headaches?",
+      "cn": "你多久头疼一次？",
+      "altEn": [
+        "How often do you get headaches?"
+      ],
+      "avoid": [],
+      "target": [
+        "headache"
+      ],
+      "reviewWords": [
+        "headache"
+      ],
+      "tiles": [
+        "how",
+        "often",
+        "do",
+        "you",
+        "have",
+        "headaches"
+      ],
+      "extraTiles": [
+        "much",
+        "does"
+      ],
+      "cloze": {
+        "stem": "How ___ do you have headaches?",
+        "answer": "often",
+        "distractors": [
+          "much",
+          "many",
+          "far"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I feel unwell this morning.",
+      "cn": "我今天早上不舒服。",
+      "altEn": [
+        "I don't feel well this morning.",
+        "This morning, I feel unwell."
+      ],
+      "avoid": [],
+      "target": [
+        "feel unwell"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "feel",
+        "unwell",
+        "this",
+        "morning"
+      ],
+      "extraTiles": [
+        "feels",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I ___ unwell this morning.",
+        "answer": "feel",
+        "distractors": [
+          "feels",
+          "feeling",
+          "have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "You need to rest today.",
+      "cn": "你今天需要休息。",
+      "altEn": [
+        "You need to get some rest today.",
+        "You need some rest today."
+      ],
+      "avoid": [],
+      "target": [
+        "need to rest"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "you",
+        "need",
+        "to",
+        "rest",
+        "today"
+      ],
+      "extraTiles": [
+        "needs",
+        "resting"
+      ],
+      "cloze": {
+        "stem": "You need to ___ today.",
+        "answer": "rest",
+        "distractors": [
+          "rests",
+          "resting",
+          "tired"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "I want to sleep now.",
+      "cn": "我现在想睡觉。",
+      "altEn": [
+        "I want to go to sleep now.",
+        "Now I want to sleep.",
+        "I'd like to sleep now."
+      ],
+      "avoid": [],
+      "target": [
+        "want to sleep"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "want",
+        "to",
+        "sleep",
+        "now"
+      ],
+      "extraTiles": [
+        "for",
+        "sleeps"
+      ],
+      "cloze": {
+        "stem": "I want ___ sleep now.",
+        "answer": "to",
+        "distractors": [
+          "for",
+          "of",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "He needs to take this medicine.",
+      "cn": "他需要吃这种药。",
+      "altEn": [
+        "He needs this medicine.",
+        "He needs to have this medicine.",
+        "He has to take this medicine."
+      ],
+      "avoid": [],
+      "target": [
+        "medicine",
+        "take medicine"
+      ],
+      "reviewWords": [
+        "medicine"
+      ],
+      "tiles": [
+        "he",
+        "needs",
+        "to",
+        "take",
+        "this",
+        "medicine"
+      ],
+      "extraTiles": [
+        "takes",
+        "him"
+      ],
+      "cloze": {
+        "stem": "He needs to ___ this medicine.",
+        "answer": "take",
+        "distractors": [
+          "takes",
+          "taking",
+          "took"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Do you want to see a doctor?",
+      "cn": "你想看医生吗？",
+      "altEn": [
+        "Do you want to see the doctor?",
+        "Do you want to go to the doctor?",
+        "Would you like to see a doctor?"
+      ],
+      "avoid": [],
+      "target": [
+        "want to"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "do",
+        "you",
+        "want",
+        "to",
+        "see",
+        "a",
+        "doctor"
+      ],
+      "extraTiles": [
+        "sees",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Do you want to ___ a doctor?",
+        "answer": "see",
+        "distractors": [
+          "sees",
+          "seeing",
+          "look"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Take one pill after dinner.",
+      "cn": "晚饭后吃一片药。",
+      "altEn": [
+        "After dinner, take one pill.",
+        "Take one tablet after dinner."
+      ],
+      "avoid": [],
+      "target": [
+        "pill"
+      ],
+      "reviewWords": [
+        "pill"
+      ],
+      "tiles": [
+        "take",
+        "one",
+        "pill",
+        "after",
+        "dinner"
+      ],
+      "extraTiles": [
+        "pills",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Take one ___ after dinner.",
+        "answer": "pill",
+        "distractors": [
+          "pills",
+          "waters",
+          "teeth"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "She doesn't want to take pills.",
+      "cn": "她不想吃药片。",
+      "altEn": [
+        "She doesn't want to take any pills."
+      ],
+      "avoid": [],
+      "target": [
+        "pill",
+        "want to"
+      ],
+      "reviewWords": [
+        "pill"
+      ],
+      "tiles": [
+        "she",
+        "doesn't",
+        "want",
+        "to",
+        "take",
+        "pills"
+      ],
+      "extraTiles": [
+        "don't",
+        "wants"
+      ],
+      "cloze": {
+        "stem": "She doesn't ___ to take pills.",
+        "answer": "want",
+        "distractors": [
+          "wants",
+          "wanting",
+          "can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "My arm hurts. I need some ice.",
+      "cn": "我胳膊疼。我需要一些冰块。",
+      "altEn": [
+        "My arm hurts, and I need some ice.",
+        "My arm hurts, so I need some ice."
+      ],
+      "avoid": [],
+      "target": [
+        "arm",
+        "hurt"
+      ],
+      "reviewWords": [
+        "arm",
+        "hurt"
+      ],
+      "tiles": [
+        "my",
+        "arm",
+        "hurts",
+        "I",
+        "need",
+        "some",
+        "ice"
+      ],
+      "extraTiles": [
+        "needs",
+        "am"
+      ],
+      "cloze": {
+        "stem": "My arm hurts. I ___ some ice.",
+        "answer": "need",
+        "distractors": [
+          "needs",
+          "needing",
+          "am"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Why does your back hurt?",
+      "cn": "你的背为什么疼？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "back",
+        "hurt",
+        "My back hurts."
+      ],
+      "reviewWords": [
+        "back",
+        "hurt"
+      ],
+      "tiles": [
+        "why",
+        "does",
+        "your",
+        "back",
+        "hurt"
+      ],
+      "extraTiles": [
+        "hurts",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Why does your back ___?",
+        "answer": "hurt",
+        "distractors": [
+          "hurts",
+          "painful",
+          "headache"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Your body needs water and sleep.",
+      "cn": "你的身体需要水和睡眠。",
+      "altEn": [
+        "Your body needs sleep and water."
+      ],
+      "avoid": [],
+      "target": [
+        "body"
+      ],
+      "reviewWords": [
+        "body"
+      ],
+      "tiles": [
+        "your",
+        "body",
+        "needs",
+        "water",
+        "and",
+        "sleep"
+      ],
+      "extraTiles": [
+        "need",
+        "sleepy"
+      ],
+      "cloze": {
+        "stem": "Your body ___ water and sleep.",
+        "answer": "needs",
+        "distractors": [
+          "need",
+          "needing",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "I need to sit down for a minute.",
+      "cn": "我需要坐一会儿。",
+      "altEn": [
+        "I need to sit down for a moment."
+      ],
+      "avoid": [],
+      "target": [
+        "need to"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "need",
+        "to",
+        "sit",
+        "down",
+        "for",
+        "a",
+        "minute"
+      ],
+      "extraTiles": [
+        "sits",
+        "seat"
+      ],
+      "cloze": {
+        "stem": "I need to ___ down for a minute.",
+        "answer": "sit",
+        "distractors": [
+          "sits",
+          "sitting",
+          "seat"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s01",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "My feet hurt, and I want to go home.",
+      "cn": "我脚疼，想回家。",
+      "altEn": [
+        "My feet hurt, so I want to go home.",
+        "I want to go home. My feet hurt."
+      ],
+      "avoid": [],
+      "target": [
+        "foot",
+        "hurt",
+        "want to"
+      ],
+      "reviewWords": [
+        "foot",
+        "hurt"
+      ],
+      "tiles": [
+        "my",
+        "feet",
+        "hurt",
+        "and",
+        "I",
+        "want",
+        "to",
+        "go",
+        "home"
+      ],
+      "extraTiles": [
+        "hurts",
+        "hurting"
+      ],
+      "cloze": {
+        "stem": "My feet ___, and I want to go home.",
+        "answer": "hurt",
+        "distractors": [
+          "hurts",
+          "pain",
+          "hurting"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "I can't eat because my tooth hurts.",
+      "cn": "我吃不了东西，因为我牙疼。",
+      "altEn": [
+        "I can't eat because I have toothache.",
+        "My tooth hurts, so I can't eat.",
+        "Because my tooth hurts, I can't eat.",
+        "I can't eat because I have a toothache."
+      ],
+      "avoid": [],
+      "target": [
+        "tooth",
+        "hurt"
+      ],
+      "reviewWords": [
+        "tooth",
+        "hurt"
+      ],
+      "tiles": [
+        "I",
+        "can't",
+        "eat",
+        "because",
+        "my",
+        "tooth",
+        "hurts"
+      ],
+      "extraTiles": [
+        "eats",
+        "teeth"
+      ],
+      "cloze": {
+        "stem": "I ___ eat because my tooth hurts.",
+        "answer": "can't",
+        "distractors": [
+          "isn't",
+          "aren't",
+          "haven't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Where do you keep the medicine?",
+      "cn": "你把药放在哪儿？",
+      "altEn": [
+        "Where do you put the medicine?"
+      ],
+      "avoid": [],
+      "target": [
+        "medicine"
+      ],
+      "reviewWords": [
+        "medicine"
+      ],
+      "tiles": [
+        "where",
+        "do",
+        "you",
+        "keep",
+        "the",
+        "medicine"
+      ],
+      "extraTiles": [
+        "keeps",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Where do you ___ the medicine?",
+        "answer": "keep",
+        "distractors": [
+          "keeps",
+          "keeping",
+          "to keep"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s04",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "This medicine makes me sleepy.",
+      "cn": "这药让我犯困。",
+      "altEn": [
+        "This medicine makes me feel sleepy."
+      ],
+      "avoid": [],
+      "target": [
+        "medicine"
+      ],
+      "reviewWords": [
+        "medicine"
+      ],
+      "tiles": [
+        "this",
+        "medicine",
+        "makes",
+        "me",
+        "sleepy"
+      ],
+      "extraTiles": [
+        "make",
+        "sleeps"
+      ],
+      "cloze": {
+        "stem": "This medicine ___ me sleepy.",
+        "answer": "makes",
+        "distractors": [
+          "make",
+          "making",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "He needs to stay in bed today.",
+      "cn": "他今天需要卧床休息。",
+      "altEn": [
+        "Today he needs to stay in bed.",
+        "He has to stay in bed today."
+      ],
+      "avoid": [],
+      "target": [
+        "need to"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "he",
+        "needs",
+        "to",
+        "stay",
+        "in",
+        "bed",
+        "today"
+      ],
+      "extraTiles": [
+        "need",
+        "on"
+      ],
+      "cloze": {
+        "stem": "He needs to stay ___ bed today.",
+        "answer": "in",
+        "distractors": [
+          "of",
+          "with",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "My shoulder hurts after tennis.",
+      "cn": "打完网球我肩膀疼。",
+      "altEn": [
+        "After tennis, my shoulder hurts."
+      ],
+      "avoid": [],
+      "target": [
+        "shoulder",
+        "hurt"
+      ],
+      "reviewWords": [
+        "shoulder",
+        "hurt"
+      ],
+      "tiles": [
+        "my",
+        "shoulder",
+        "hurts",
+        "after",
+        "tennis"
+      ],
+      "extraTiles": [
+        "shoulders",
+        "of"
+      ],
+      "cloze": {
+        "stem": "My shoulder hurts ___ tennis.",
+        "answer": "after",
+        "distractors": [
+          "of",
+          "to",
+          "than"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Can I have something for a headache?",
+      "cn": "有治头疼的药吗？",
+      "altEn": [
+        "Could I have something for a headache?",
+        "Have you got anything for a headache?",
+        "Can I have something for my headache?"
+      ],
+      "avoid": [],
+      "target": [
+        "headache"
+      ],
+      "reviewWords": [
+        "headache"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "have",
+        "something",
+        "for",
+        "a",
+        "headache"
+      ],
+      "extraTiles": [
+        "to",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Can I have something ___ a headache?",
+        "answer": "for",
+        "distractors": [
+          "of",
+          "at",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Take two pills twice a day.",
+      "cn": "一天吃两次，每次两片。",
+      "altEn": [
+        "Take two pills, two times a day."
+      ],
+      "avoid": [],
+      "target": [
+        "pill"
+      ],
+      "reviewWords": [
+        "pill"
+      ],
+      "tiles": [
+        "take",
+        "two",
+        "pills",
+        "twice",
+        "a",
+        "day"
+      ],
+      "extraTiles": [
+        "pill",
+        "second"
+      ],
+      "cloze": {
+        "stem": "Take two pills ___ a day.",
+        "answer": "twice",
+        "distractors": [
+          "two",
+          "second",
+          "double"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "What's the matter? You look unwell.",
+      "cn": "怎么了？你看起来不舒服。",
+      "altEn": [
+        "What's wrong? You look unwell.",
+        "What's the matter? You don't look well."
+      ],
+      "avoid": [],
+      "target": [
+        "What's the matter?"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "what's",
+        "the",
+        "matter",
+        "you",
+        "look",
+        "unwell"
+      ],
+      "extraTiles": [
+        "looks",
+        "is"
+      ],
+      "cloze": {
+        "stem": "What's the matter? You ___ unwell.",
+        "answer": "look",
+        "distractors": [
+          "looks",
+          "looking",
+          "see"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "body-health.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "She has a fever and needs to see a doctor.",
+      "cn": "她发烧了，需要看医生。",
+      "altEn": [
+        "She has a fever, so she needs to see a doctor.",
+        "She has a fever, and she needs to see a doctor."
+      ],
+      "avoid": [],
+      "target": [
+        "fever",
+        "need to"
+      ],
+      "reviewWords": [
+        "fever"
+      ],
+      "tiles": [
+        "she",
+        "has",
+        "a",
+        "fever",
+        "and",
+        "needs",
+        "to",
+        "see",
+        "a",
+        "doctor"
+      ],
+      "extraTiles": [
+        "need",
+        "sees"
+      ],
+      "cloze": {
+        "stem": "She has a fever and ___ to see a doctor.",
+        "answer": "needs",
+        "distractors": [
+          "need",
+          "needing",
+          "can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "stats": {
-    "units": 10,
-    "core": 10,
-    "practice": 0,
-    "words": 226,
-    "phrases": 96,
-    "sentences": 400
+    "units": 65,
+    "core": 36,
+    "practice": 29,
+    "words": 981,
+    "phrases": 538,
+    "sentences": 2600
   },
   "sections": [
     {
@@ -56,6 +56,168 @@
           "external": 17
         },
         {
+          "id": "where-from",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "你来自哪里",
+          "theme": "国家与国籍",
+          "canDo": "能说 My name is...、I am a...，问答来自哪个国家和城市",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "where-from.g1",
+              "title": "说名字、说身份：两个整句"
+            },
+            {
+              "id": "where-from.g2",
+              "title": "来自哪里：国家名和“……人”是两个词"
+            },
+            {
+              "id": "where-from.g3",
+              "title": "简短回答：Yes, I am. / No, she isn't."
+            }
+          ],
+          "stories": [
+            {
+              "id": "where-from.st1",
+              "title": "The Wrong Flags",
+              "titleCn": "贴错的国旗"
+            },
+            {
+              "id": "where-from.st2",
+              "title": "Jambo!",
+              "titleCn": "一句家乡话"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "titles-politeness",
+          "kind": "practice",
+          "practiceOf": [
+            "greetings-intro"
+          ],
+          "title": "先生还是女士",
+          "theme": "礼貌称呼与道歉",
+          "canDo": "能用得体的称呼打招呼、道歉和告别",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "hello",
+            "student",
+            "goodbye",
+            "engineer",
+            "China",
+            "Japan",
+            "Chinese",
+            "Canada",
+            "English",
+            "Brazil"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "feelings-now",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "今天感觉怎么样",
+          "theme": "情绪与状态",
+          "canDo": "能说出自己和别人此刻的感受，并简单回应",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "feelings-now.g1",
+              "title": "说感受：be + 形容词"
+            },
+            {
+              "id": "feelings-now.g2",
+              "title": "加强语气：very / really / so"
+            },
+            {
+              "id": "feelings-now.g3",
+              "title": "也：too 放在句尾"
+            }
+          ],
+          "stories": [
+            {
+              "id": "feelings-now.st1",
+              "title": "Is Toby Sad?",
+              "titleCn": "托比难过吗？"
+            },
+            {
+              "id": "feelings-now.st2",
+              "title": "I'm Not Nervous!",
+              "titleCn": "我才不紧张！"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "what-are-they-like",
+          "kind": "practice",
+          "practiceOf": [
+            "feelings-now"
+          ],
+          "title": "他人怎么样",
+          "theme": "性格初印象",
+          "canDo": "能用简单形容词说出对一个人的第一印象",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "happy",
+            "sleepy",
+            "tired",
+            "angry",
+            "busy",
+            "late",
+            "thirsty",
+            "sad",
+            "worried",
+            "ready"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "is-it-open",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "开门了吗",
+          "theme": "店铺与场所的状态",
+          "canDo": "能问答某个地方开没开门、现在怎么样",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "is-it-open.g1",
+              "title": "it：代替东西和地方"
+            },
+            {
+              "id": "is-it-open.g2",
+              "title": "the：双方都知道的那一个"
+            },
+            {
+              "id": "is-it-open.g3",
+              "title": "Is it open? 问和答"
+            }
+          ],
+          "stories": [],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
           "id": "family-people",
           "kind": "core",
           "practiceOf": [],
@@ -95,6 +257,102 @@
           "external": 16
         },
         {
+          "id": "big-family-tree",
+          "kind": "practice",
+          "practiceOf": [
+            "family-people"
+          ],
+          "title": "一大家子",
+          "theme": "亲戚与家谱",
+          "canDo": "能看着家谱说清亲戚之间的关系",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "family",
+            "father",
+            "mother",
+            "parents",
+            "brother",
+            "sister",
+            "son",
+            "daughter",
+            "husband",
+            "wife"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "numbers-contact",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "年龄与联系方式",
+          "theme": "数字与个人信息",
+          "canDo": "能说出我们、他们的号码和地址，听懂年龄等个人信息",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "numbers-contact.g1",
+              "title": "our / their：我们的、他们的"
+            },
+            {
+              "id": "numbers-contact.g2",
+              "title": "数字 0～100：-teen 和 -ty"
+            },
+            {
+              "id": "numbers-contact.g3",
+              "title": "问号码和年龄：What's ...? / How old ...?"
+            }
+          ],
+          "stories": [
+            {
+              "id": "numbers-contact.st1",
+              "title": "One Wrong Number",
+              "titleCn": "拨错一位号码"
+            },
+            {
+              "id": "numbers-contact.st2",
+              "title": "Seven and One",
+              "titleCn": "七和一"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "pets-and-names",
+          "kind": "practice",
+          "practiceOf": [
+            "family-people",
+            "numbers-contact"
+          ],
+          "title": "它叫什么",
+          "theme": "宠物",
+          "canDo": "能说出宠物的名字、年龄和特点",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "friendly",
+            "funny",
+            "clever",
+            "lazy",
+            "rude",
+            "zero",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fifteen"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
           "id": "everyday-objects",
           "kind": "core",
           "practiceOf": [],
@@ -132,6 +390,125 @@
           "reviewWords": [],
           "reviewPhrases": [],
           "external": 13
+        },
+        {
+          "id": "job-titles",
+          "kind": "practice",
+          "practiceOf": [
+            "greetings-intro",
+            "everyday-objects"
+          ],
+          "title": "我是一名……",
+          "theme": "职业名称",
+          "canDo": "能用 a/an 说出自己和别人的职业",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "book",
+            "bag",
+            "key",
+            "pen",
+            "phone",
+            "Egypt",
+            "India",
+            "France",
+            "Italy",
+            "Mexico"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "in-my-bag",
+          "kind": "practice",
+          "practiceOf": [
+            "everyday-objects"
+          ],
+          "title": "包里有什么",
+          "theme": "随身小物",
+          "canDo": "能说出随身带的东西及其特点",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [
+            {
+              "id": "in-my-bag.st1",
+              "title": "Two Black Bags",
+              "titleCn": "两个黑色的包"
+            }
+          ],
+          "reviewWords": [
+            "umbrella",
+            "watch",
+            "box",
+            "cup",
+            "computer",
+            "puppy",
+            "kitten",
+            "parrot",
+            "hamster",
+            "goldfish"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "irregular-plurals",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "一个和许多",
+          "theme": "不规则复数",
+          "canDo": "能正确说出不按 -s 变化的复数",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "irregular-plurals.g1",
+              "title": "整个变样的复数：child → children"
+            },
+            {
+              "id": "irregular-plurals.g2",
+              "title": "以 -y 结尾：lady → ladies"
+            },
+            {
+              "id": "irregular-plurals.g3",
+              "title": "以 -f / -fe 结尾：wolf → wolves"
+            }
+          ],
+          "stories": [],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "around-the-classroom",
+          "kind": "practice",
+          "practiceOf": [
+            "everyday-objects"
+          ],
+          "title": "教室一圈",
+          "theme": "教室里的东西",
+          "canDo": "能指出教室里远近不同的物品",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "child",
+            "children",
+            "men",
+            "women",
+            "people",
+            "photo",
+            "desk",
+            "chair",
+            "wallet",
+            "red"
+          ],
+          "reviewPhrases": [],
+          "external": 0
         }
       ]
     },
@@ -142,6 +519,140 @@
       "title": "日常节奏",
       "goal": "能描述物品和人的样子，说清日程、频率和日期",
       "units": [
+        {
+          "id": "colours-shapes",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "颜色与形状",
+          "theme": "物品外观",
+          "canDo": "能用颜色、形状和大小描述一件东西，帮别人认出它",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "colours-shapes.g1",
+              "title": "颜色、大小放在名词前面"
+            },
+            {
+              "id": "colours-shapes.g2",
+              "title": "问颜色、大小、形状：What colour / size / shape"
+            },
+            {
+              "id": "colours-shapes.g3",
+              "title": "“是红的还是蓝的？”用 or"
+            }
+          ],
+          "stories": [
+            {
+              "id": "colours-shapes.st1",
+              "title": "Round and Yellow",
+              "titleCn": "又圆又黄"
+            },
+            {
+              "id": "colours-shapes.st2",
+              "title": "The Pink Star",
+              "titleCn": "粉色星星"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "patterns-materials",
+          "kind": "practice",
+          "practiceOf": [
+            "colours-shapes"
+          ],
+          "title": "条纹还是圆点",
+          "theme": "图案与质地",
+          "canDo": "能说出一件东西的图案和手感",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "blue",
+            "green",
+            "white",
+            "yellow",
+            "brown",
+            "pink",
+            "grey",
+            "orange",
+            "purple",
+            "round"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "whose-things",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "这是谁的",
+          "theme": "物品归属",
+          "canDo": "能问清东西是谁的，并说明归属",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "whose-things.g1",
+              "title": "mine、yours：一个词顶“我的东西”"
+            },
+            {
+              "id": "whose-things.g2",
+              "title": "Whose：谁的"
+            },
+            {
+              "id": "whose-things.g3",
+              "title": "its，以及 parents'、children's"
+            }
+          ],
+          "stories": [
+            {
+              "id": "whose-things.st1",
+              "title": "The Fourth Toothbrush",
+              "titleCn": "第四把牙刷"
+            },
+            {
+              "id": "whose-things.st2",
+              "title": "Coco's Basket",
+              "titleCn": "可可的篮子"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "old-and-new-things",
+          "kind": "practice",
+          "practiceOf": [
+            "whose-things"
+          ],
+          "title": "旧货与新货",
+          "theme": "反义形容词",
+          "canDo": "能用成对的反义形容词比较两件物品的状态",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "mine",
+            "yours",
+            "hers",
+            "ours",
+            "theirs",
+            "square",
+            "large",
+            "long",
+            "short",
+            "light"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
         {
           "id": "daily-routine",
           "kind": "core",
@@ -183,6 +694,320 @@
           ],
           "reviewPhrases": [],
           "external": 17
+        },
+        {
+          "id": "telling-time",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "几点几分",
+          "theme": "钟点表达",
+          "canDo": "能准确说出和听懂几点几分",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "telling-time.g1",
+              "title": "整点和半点：o'clock 与 half past"
+            },
+            {
+              "id": "telling-time.g2",
+              "title": "几点几分：past 和 to"
+            },
+            {
+              "id": "telling-time.g3",
+              "title": "What time ...?：问几点"
+            }
+          ],
+          "stories": [],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "morning-rush",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine"
+          ],
+          "title": "出门之前",
+          "theme": "早晨的准备",
+          "canDo": "能说出早上出门前要做的事",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "quarter",
+            "o'clock",
+            "noon",
+            "forty",
+            "sixty",
+            "morning",
+            "evening",
+            "night",
+            "weekend",
+            "breakfast"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "night-shift",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine"
+          ],
+          "title": "别人睡觉时",
+          "theme": "夜间工作者",
+          "canDo": "能介绍上夜班的人一天怎么过",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "ninety",
+            "wake",
+            "ring",
+            "exact",
+            "sunrise",
+            "lunch",
+            "dinner",
+            "work",
+            "school",
+            "bus"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "how-often",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "多久一次",
+          "theme": "习惯与周末",
+          "canDo": "能说明自己做事的频率和周末习惯",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "how-often.g1",
+              "title": "always、rarely 放哪里"
+            },
+            {
+              "id": "how-often.g2",
+              "title": "How often：多久一次"
+            },
+            {
+              "id": "how-often.g3",
+              "title": "once、twice、three times"
+            }
+          ],
+          "stories": [
+            {
+              "id": "how-often.st1",
+              "title": "Never Late",
+              "titleCn": "从不迟到"
+            },
+            {
+              "id": "how-often.st2",
+              "title": "The Empty Bench",
+              "titleCn": "空长椅"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "weekly-timetable",
+          "kind": "practice",
+          "practiceOf": [
+            "how-often"
+          ],
+          "title": "一周课表",
+          "theme": "课程与社团安排",
+          "canDo": "能看表说出一周里哪天做什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "rarely",
+            "relax",
+            "laundry",
+            "Saturday",
+            "Sunday",
+            "sunset",
+            "midday",
+            "timetable",
+            "bedtime",
+            "seventeen"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "dates-birthdays",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "日期与生日",
+          "theme": "月份、季节与节日",
+          "canDo": "能说出日期、生日和节日所在的月份",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "dates-birthdays.g1",
+              "title": "in、on、at：时间越具体，词越小"
+            },
+            {
+              "id": "dates-birthdays.g2",
+              "title": "几月几号：the second of June"
+            },
+            {
+              "id": "dates-birthdays.g3",
+              "title": "When is ...?：什么时候"
+            }
+          ],
+          "stories": [
+            {
+              "id": "dates-birthdays.st1",
+              "title": "Two Parties",
+              "titleCn": "两场派对"
+            },
+            {
+              "id": "dates-birthdays.st2",
+              "title": "The Twentieth of November",
+              "titleCn": "十一月二十日"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "public-holidays",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine",
+            "dates-birthdays"
+          ],
+          "title": "放假那几天",
+          "theme": "世界各地的节日日期",
+          "canDo": "能说出几个节日在什么时候、人们做什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "choir",
+            "karate",
+            "ballet",
+            "every",
+            "midweek"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "appearance-have-got",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "他长什么样",
+          "theme": "外貌",
+          "canDo": "能描述人的长相，让别人认出来",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "appearance-have-got.g1",
+              "title": "have got / has got：有、长着"
+            },
+            {
+              "id": "appearance-have-got.g2",
+              "title": "没有和有没有：haven't got、Have you got ...?"
+            },
+            {
+              "id": "appearance-have-got.g3",
+              "title": "问长相：What does she look like?"
+            }
+          ],
+          "stories": [
+            {
+              "id": "appearance-have-got.st1",
+              "title": "Curly Hair and Glasses",
+              "titleCn": "卷发和眼镜"
+            },
+            {
+              "id": "appearance-have-got.st2",
+              "title": "The Cat at the Door",
+              "titleCn": "门口的猫"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "family-resemblance",
+          "kind": "practice",
+          "practiceOf": [
+            "appearance-have-got"
+          ],
+          "title": "长得像谁",
+          "theme": "家人之间的相似",
+          "canDo": "能说出家人在长相上的相同和不同",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "hair",
+            "eye",
+            "face",
+            "nose",
+            "ear",
+            "cousin",
+            "nephew",
+            "niece",
+            "grandson",
+            "granddaughter"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "things-we-have",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "家里有没有",
+          "theme": "拥有的物品",
+          "canDo": "能问答家里有没有某样东西",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "things-we-have.g1",
+              "title": "have 和 have got：都是“有”"
+            },
+            {
+              "id": "things-we-have.g2",
+              "title": "Do you have ...? 还是 Have you got ...?"
+            },
+            {
+              "id": "things-we-have.g3",
+              "title": "“没有”的三种说法"
+            }
+          ],
+          "stories": [],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
         }
       ]
     },
@@ -193,6 +1018,102 @@
       "title": "喜好与选择",
       "goal": "能谈喜好、点餐、买衣服、聊学习，说出自己会做什么",
       "units": [
+        {
+          "id": "likes-hobbies",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "喜欢做什么",
+          "theme": "爱好",
+          "canDo": "能说出自己和别人的喜好，并问对方的看法",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "likes-hobbies.g1",
+              "title": "喜欢什么、讨厌什么：like / love / hate"
+            },
+            {
+              "id": "likes-hobbies.g2",
+              "title": "喜欢做某事：动词加 -ing"
+            },
+            {
+              "id": "likes-hobbies.g3",
+              "title": "“我、他、我们”放在动词后面要变形"
+            }
+          ],
+          "stories": [
+            {
+              "id": "likes-hobbies.st1",
+              "title": "We Both Love Football!",
+              "titleCn": "我们都爱足球！"
+            },
+            {
+              "id": "likes-hobbies.st2",
+              "title": "The Song Upstairs",
+              "titleCn": "楼上的歌"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "music-tastes",
+          "kind": "practice",
+          "practiceOf": [
+            "likes-hobbies"
+          ],
+          "title": "你听什么歌",
+          "theme": "音乐喜好",
+          "canDo": "能谈喜欢哪类音乐并说明程度",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "hobby",
+            "rest",
+            "song",
+            "walk",
+            "drawing",
+            "chat",
+            "swimming",
+            "online",
+            "reading",
+            "together"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "board-game-night",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine",
+            "likes-hobbies"
+          ],
+          "title": "轮到你了",
+          "theme": "桌游与休闲",
+          "canDo": "能说明一个简单游戏怎么玩、是否喜欢",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "painting",
+            "drama",
+            "football",
+            "tennis",
+            "game",
+            "basketball",
+            "guitar",
+            "choir",
+            "like",
+            "karate"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
         {
           "id": "food-shopping",
           "kind": "core",
@@ -231,6 +1152,853 @@
           "reviewWords": [],
           "reviewPhrases": [],
           "external": 16
+        },
+        {
+          "id": "fridge-check",
+          "kind": "practice",
+          "practiceOf": [
+            "appearance-have-got",
+            "food-shopping"
+          ],
+          "title": "冰箱里还剩什么",
+          "theme": "家中存货",
+          "canDo": "能说出家里还有什么、还缺什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "water",
+            "fridge",
+            "milk",
+            "freezer",
+            "tea",
+            "microwave",
+            "bread",
+            "printer",
+            "rice",
+            "balcony"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "breakfasts-of-the-world",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine",
+            "food-shopping"
+          ],
+          "title": "世界早餐",
+          "theme": "不同国家的早餐",
+          "canDo": "能说出不同地方的人早上吃什么喝什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "egg",
+            "Kenya",
+            "apple",
+            "Japanese",
+            "banana",
+            "Canadian",
+            "meat",
+            "Brazilian",
+            "chicken",
+            "Egyptian"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "ordering-food",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "我想来一份",
+          "theme": "小店点单",
+          "canDo": "能看菜单礼貌地点餐，说明要什么、不要什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "ordering-food.g1",
+              "title": "客气地说“我想要”：I'd like"
+            },
+            {
+              "id": "ordering-food.g2",
+              "title": "想做什么：would like to + 动词原形"
+            },
+            {
+              "id": "ordering-food.g3",
+              "title": "提问和选择：Would you like ...? 和 or"
+            }
+          ],
+          "stories": [
+            {
+              "id": "ordering-food.st1",
+              "title": "The Red House",
+              "titleCn": "红房子"
+            },
+            {
+              "id": "ordering-food.st2",
+              "title": "One Table",
+              "titleCn": "只有一张桌子"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "what-i-dont-eat",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine",
+            "appearance-have-got"
+          ],
+          "title": "我不吃这个",
+          "theme": "饮食禁忌",
+          "canDo": "能说明自己不吃什么并询问食物里有什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "menu",
+            "yoghurt",
+            "order",
+            "ham",
+            "sandwich",
+            "cucumber",
+            "salad",
+            "carrot",
+            "soup",
+            "lettuce"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "clothes-choices",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "穿哪一件",
+          "theme": "衣服与尺码",
+          "canDo": "能挑衣服，说明想要哪一件、合不合适",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "clothes-choices.g1",
+              "title": "不想重复名词：one 和 ones"
+            },
+            {
+              "id": "clothes-choices.g2",
+              "title": "another 和 the other"
+            },
+            {
+              "id": "clothes-choices.g3",
+              "title": "too 是“太……了”，成对的衣物用复数"
+            }
+          ],
+          "stories": [
+            {
+              "id": "clothes-choices.st1",
+              "title": "The Same Red Shoes",
+              "titleCn": "一样的红鞋"
+            },
+            {
+              "id": "clothes-choices.st2",
+              "title": "The Green Jumper",
+              "titleCn": "绿毛衣"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "dressing-for-the-day",
+          "kind": "practice",
+          "practiceOf": [
+            "clothes-choices"
+          ],
+          "title": "今天该穿什么去",
+          "theme": "场合与着装",
+          "canDo": "能说出不同场合穿什么合适",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "shirt",
+            "stripe",
+            "T-shirt",
+            "striped",
+            "trousers",
+            "spotted",
+            "jeans",
+            "soft",
+            "skirt",
+            "smooth"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "prices-and-money",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "多少钱来着",
+          "theme": "金额与大数字",
+          "canDo": "能听懂和说出价格与较大的数字",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "prices-and-money.g1",
+              "title": "大数字：hundred / thousand / million"
+            },
+            {
+              "id": "prices-and-money.g2",
+              "title": "问价钱：How much is / are / does ... cost?"
+            },
+            {
+              "id": "prices-and-money.g3",
+              "title": "货币的说法"
+            }
+          ],
+          "stories": [],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "school-questions",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "课堂与提问",
+          "theme": "学习与学科",
+          "canDo": "能用完整问句了解别人的学习情况，并说明原因",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "school-questions.g1",
+              "title": "用疑问词提问：what / where / when / how"
+            },
+            {
+              "id": "school-questions.g2",
+              "title": "问“谁”：Who 后面常常直接接动词"
+            },
+            {
+              "id": "school-questions.g3",
+              "title": "为什么和因为：why / because"
+            }
+          ],
+          "stories": [
+            {
+              "id": "school-questions.st1",
+              "title": "How Old Is the Shopkeeper?",
+              "titleCn": "店主几岁了？"
+            },
+            {
+              "id": "school-questions.st2",
+              "title": "Grandma's Tuesdays",
+              "titleCn": "奶奶的星期二"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "study-habits",
+          "kind": "practice",
+          "practiceOf": [
+            "school-questions"
+          ],
+          "title": "你怎么学",
+          "theme": "学习方式",
+          "canDo": "能问答彼此怎么学习、在哪学习",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "subject",
+            "nineteen",
+            "maths",
+            "quarter",
+            "science",
+            "o'clock",
+            "history",
+            "noon",
+            "geography",
+            "forty"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "can-do-skills",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "我会做这个",
+          "theme": "能力与特长",
+          "canDo": "能说明自己会做什么、做得怎么样",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "can-do-skills.g1",
+              "title": "会做什么：can + 动词原形"
+            },
+            {
+              "id": "can-do-skills.g2",
+              "title": "不会和会不会：can't / Can you ...?"
+            },
+            {
+              "id": "can-do-skills.g3",
+              "title": "做得怎么样：well / badly / fast"
+            }
+          ],
+          "stories": [
+            {
+              "id": "can-do-skills.st1",
+              "title": "Three Days, One Song",
+              "titleCn": "三天学一首歌"
+            },
+            {
+              "id": "can-do-skills.st2",
+              "title": "The Slow Blue Boat",
+              "titleCn": "慢吞吞的蓝船"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "clever-machines",
+          "kind": "practice",
+          "practiceOf": [
+            "can-do-skills"
+          ],
+          "title": "机器会做什么",
+          "theme": "家用机器与机器人",
+          "canDo": "能说出一台机器会做和不会做的事",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [
+            {
+              "id": "clever-machines.st1",
+              "title": "Thank You, Bip!",
+              "titleCn": "谢谢你，比普！"
+            }
+          ],
+          "reviewWords": [
+            "drive",
+            "heater",
+            "ride",
+            "fan",
+            "jump",
+            "cupboard",
+            "climb",
+            "toaster",
+            "skate",
+            "dishwasher"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        }
+      ]
+    },
+    {
+      "id": "a1-4",
+      "cefr": "A1",
+      "levelTitle": "入门",
+      "title": "走进社区",
+      "goal": "能聊工作和出行，礼貌请求帮助，说明身体不适并邀请朋友",
+      "units": [
+        {
+          "id": "jobs-workplaces",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "他们做什么工作",
+          "theme": "职业",
+          "canDo": "能介绍一个人的工作内容和工作地点",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "jobs-workplaces.g1",
+              "title": "问职业：What does he / she do?"
+            },
+            {
+              "id": "jobs-workplaces.g2",
+              "title": "他不……、他……吗：doesn't 和 Does"
+            },
+            {
+              "id": "jobs-workplaces.g3",
+              "title": "职业前面别忘了 a / an"
+            }
+          ],
+          "stories": [
+            {
+              "id": "jobs-workplaces.st1",
+              "title": "The Man Who Sleeps All Day",
+              "titleCn": "睡一整天的爸爸"
+            },
+            {
+              "id": "jobs-workplaces.st2",
+              "title": "The Quiet Cleaner",
+              "titleCn": "不爱说话的清洁工"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "tools-of-the-trade",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine",
+            "jobs-workplaces"
+          ],
+          "title": "他用什么干活",
+          "theme": "工作用具",
+          "canDo": "能说出不同职业的人用什么、做什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "nurse",
+            "pilot",
+            "farmer",
+            "lawyer",
+            "driver",
+            "writer",
+            "chef",
+            "builder",
+            "police",
+            "soldier"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "getting-to-work",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "怎么去上班",
+          "theme": "交通与通勤",
+          "canDo": "能说明出行方式、所需时间和远近",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "getting-to-work.g1",
+              "title": "坐什么去：by bus 和 take the bus"
+            },
+            {
+              "id": "getting-to-work.g2",
+              "title": "怎么去：How do you get to ...?"
+            },
+            {
+              "id": "getting-to-work.g3",
+              "title": "多久和多远：How long / How far"
+            }
+          ],
+          "stories": [
+            {
+              "id": "getting-to-work.st1",
+              "title": "Bus Forty",
+              "titleCn": "四十路公交车"
+            },
+            {
+              "id": "getting-to-work.st2",
+              "title": "One Passenger",
+              "titleCn": "唯一的乘客"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "on-the-road",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine",
+            "getting-to-work"
+          ],
+          "title": "路上看到的",
+          "theme": "街上的交通",
+          "canDo": "能描述每天上学路上看到的交通",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "train",
+            "sixty",
+            "taxi",
+            "ninety",
+            "bicycle",
+            "wake",
+            "underground",
+            "ring",
+            "plane",
+            "exact"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "polite-requests",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "可以帮个忙吗",
+          "theme": "请求与许可",
+          "canDo": "能礼貌地请人帮忙、征求同意并回应",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "polite-requests.g1",
+              "title": "Can I ...? 我可以……吗"
+            },
+            {
+              "id": "polite-requests.g2",
+              "title": "Could you ...? 请你帮个忙"
+            },
+            {
+              "id": "polite-requests.g3",
+              "title": "lend me a pencil：先说人，再说物"
+            }
+          ],
+          "stories": [
+            {
+              "id": "polite-requests.st1",
+              "title": "Ten Small Things",
+              "titleCn": "十样小东西"
+            },
+            {
+              "id": "polite-requests.st2",
+              "title": "Just One Minute",
+              "titleCn": "只要一分钟"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "shared-flat-favours",
+          "kind": "practice",
+          "practiceOf": [
+            "polite-requests"
+          ],
+          "title": "合租的小请求",
+          "theme": "室友之间帮忙",
+          "canDo": "能向室友提出和回应小请求",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "lend",
+            "sink",
+            "open",
+            "iron",
+            "charger",
+            "bookcase",
+            "pencil",
+            "armchair",
+            "paper",
+            "stereo"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "phone-and-text",
+          "kind": "practice",
+          "practiceOf": [
+            "polite-requests"
+          ],
+          "title": "发个消息吧",
+          "theme": "电话与短信",
+          "canDo": "能接打简单电话、留下口信",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "problem",
+            "thirty",
+            "quiet",
+            "fifty",
+            "please",
+            "hundred"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "body-health",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "哪里不舒服",
+          "theme": "身体与小病",
+          "canDo": "能说明哪里疼、需要什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "body-health.g1",
+              "title": "生病了：have a + 病痛"
+            },
+            {
+              "id": "body-health.g2",
+              "title": "哪里疼：My back hurts."
+            },
+            {
+              "id": "body-health.g3",
+              "title": "想做和需要做：want to / need to"
+            }
+          ],
+          "stories": [
+            {
+              "id": "body-health.st1",
+              "title": "The Green Armchair",
+              "titleCn": "绿色扶手椅"
+            },
+            {
+              "id": "body-health.st2",
+              "title": "No Voice Today",
+              "titleCn": "今天没有声音"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "a-healthy-day",
+          "kind": "practice",
+          "practiceOf": [
+            "how-often",
+            "body-health"
+          ],
+          "title": "健康的一天",
+          "theme": "健康习惯",
+          "canDo": "能说出每天需要做什么来保持健康",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "head",
+            "once",
+            "hand",
+            "twice",
+            "again",
+            "leg",
+            "cinema",
+            "foot",
+            "habit"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "reasons-and-results",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "因为所以",
+          "theme": "原因与结果",
+          "canDo": "能把原因和结果连成一句话",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "reasons-and-results.g1",
+              "title": "because：后面说原因"
+            },
+            {
+              "id": "reasons-and-results.g2",
+              "title": "so：后面说结果"
+            },
+            {
+              "id": "reasons-and-results.g3",
+              "title": "because 和 so 只用一个"
+            }
+          ],
+          "stories": [],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "animals-nature",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "动物与自然",
+          "theme": "动物与自然环境",
+          "canDo": "能谈论动物的特点和生活的地方",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "animals-nature.g1",
+              "title": "说一类：用复数，不加 the"
+            },
+            {
+              "id": "animals-nature.g2",
+              "title": "先 a，后 the"
+            },
+            {
+              "id": "animals-nature.g3",
+              "title": "只有一个：the moon，the sky"
+            }
+          ],
+          "stories": [
+            {
+              "id": "animals-nature.st1",
+              "title": "The Duck at Nine",
+              "titleCn": "九点钟的鸭子"
+            },
+            {
+              "id": "animals-nature.st2",
+              "title": "The Pig and the Moon",
+              "titleCn": "猪和月亮"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "farm-day",
+          "kind": "practice",
+          "practiceOf": [
+            "daily-routine",
+            "animals-nature"
+          ],
+          "title": "农场一天",
+          "theme": "农场的动物与产出",
+          "canDo": "能说出农场动物提供什么、农夫做什么",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "animal",
+            "dog",
+            "cat",
+            "tractor",
+            "spade",
+            "toolbox"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "under-the-sea",
+          "kind": "practice",
+          "practiceOf": [
+            "appearance-have-got",
+            "can-do-skills",
+            "animals-nature"
+          ],
+          "title": "海里有什么",
+          "theme": "海洋动物",
+          "canDo": "能说出海洋动物的样子和本领",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [],
+          "stories": [],
+          "reviewWords": [
+            "horse",
+            "piano",
+            "violin",
+            "team"
+          ],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "invite-friends",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "来参加吧",
+          "theme": "邀请与聚会",
+          "canDo": "能邀请朋友、提出建议并接受或婉拒",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "invite-friends.g1",
+              "title": "Let's：我们一起……吧"
+            },
+            {
+              "id": "invite-friends.g2",
+              "title": "How about ...? ……怎么样"
+            },
+            {
+              "id": "invite-friends.g3",
+              "title": "邀请、接受和婉拒"
+            }
+          ],
+          "stories": [
+            {
+              "id": "invite-friends.st1",
+              "title": "Follow the Balloons",
+              "titleCn": "跟着气球走"
+            },
+            {
+              "id": "invite-friends.st2",
+              "title": "Two Surprises",
+              "titleCn": "两个惊喜"
+            }
+          ],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
+        },
+        {
+          "id": "visiting-a-home",
+          "kind": "core",
+          "practiceOf": [],
+          "title": "请进请坐",
+          "theme": "做客与待客",
+          "canDo": "能在做客时寒暄、接受招待并道别",
+          "lessons": 4,
+          "challenge": true,
+          "grammar": [
+            {
+              "id": "visiting-a-home.g1",
+              "title": "Let me ...：让我来"
+            },
+            {
+              "id": "visiting-a-home.g2",
+              "title": "Would you like to ...? 您想……吗"
+            },
+            {
+              "id": "visiting-a-home.g3",
+              "title": "真漂亮！What a ...! 和 How ...!"
+            }
+          ],
+          "stories": [],
+          "reviewWords": [],
+          "reviewPhrases": [],
+          "external": 0
         }
       ]
     },
@@ -491,7 +2259,7 @@
   "sources": [
     {
       "from": "original",
-      "items": 259,
+      "items": 2499,
       "licenses": []
     },
     {

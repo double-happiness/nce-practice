@@ -1,0 +1,1884 @@
+{
+  "format": 1,
+  "id": "phone-and-text",
+  "title": "发个消息吧",
+  "cefr": "A1",
+  "grammar": [
+    "打电话介绍自己用 This is + 名字，不说 I am。问对方是谁用 Who's calling? 或 Who is this?",
+    "找人用 Can I speak to + 名字？请对方稍等用 Hold on, please.",
+    "复习：请对方做事用 Could you + 动词原形，如 Could you call me back?"
+  ],
+  "words": [
+    {
+      "word": "call",
+      "pos": "v.",
+      "cn": "打电话",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "text",
+      "pos": "n./v.",
+      "cn": "短信；发短信",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "voicemail",
+      "pos": "n.",
+      "cn": "语音留言；语音信箱",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "caller",
+      "pos": "n.",
+      "cn": "打电话的人",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "mobile",
+      "pos": "n.",
+      "cn": "手机",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "emoji",
+      "pos": "n.",
+      "cn": "表情符号",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "contact",
+      "pos": "n.",
+      "cn": "联系人",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "dial",
+      "pos": "v.",
+      "cn": "拨号",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "problem",
+      "pos": "n.",
+      "cn": "问题；难题",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "thirty",
+      "pos": "num.",
+      "cn": "三十",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "quiet",
+      "pos": "adj.",
+      "cn": "安静的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "fifty",
+      "pos": "num.",
+      "cn": "五十",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "please",
+      "pos": "adv.",
+      "cn": "请",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "hundred",
+      "pos": "num.",
+      "cn": "百",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Can I speak to Anna?",
+      "cn": "我可以和安娜通话吗？",
+      "level": 2
+    },
+    {
+      "en": "This is Ben.",
+      "cn": "（电话里）我是本。",
+      "level": 1
+    },
+    {
+      "en": "Hold on, please.",
+      "cn": "请稍等，别挂断。",
+      "level": 2
+    },
+    {
+      "en": "call me back",
+      "cn": "给我回电话",
+      "level": 3
+    },
+    {
+      "en": "send a text",
+      "cn": "发短信",
+      "level": 4
+    },
+    {
+      "en": "no signal",
+      "cn": "没有信号",
+      "level": 1
+    },
+    {
+      "en": "leave a voicemail",
+      "cn": "留一条语音留言",
+      "level": 3
+    },
+    {
+      "en": "Who's calling?",
+      "cn": "您是哪位？",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "id": "phone-and-text.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Hello, this is Clara from the bakery.",
+      "cn": "你好，我是面包店的克拉拉。",
+      "altEn": [
+        "Hi, this is Clara from the bakery.",
+        "Hello, it's Clara from the bakery."
+      ],
+      "avoid": [],
+      "target": [
+        "This is Ben."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "hello",
+        "this",
+        "is",
+        "Clara",
+        "from",
+        "the",
+        "bakery"
+      ],
+      "extraTiles": [
+        "these",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Hello, ___ is Clara from the bakery.",
+        "answer": "this",
+        "distractors": [
+          "these",
+          "I",
+          "am"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Who's calling, please?",
+      "cn": "请问您是哪位？",
+      "altEn": [
+        "Who is this, please?",
+        "Who's speaking, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "Who's calling?",
+        "please"
+      ],
+      "reviewWords": [
+        "please"
+      ],
+      "tiles": [
+        "who's",
+        "calling",
+        "please"
+      ],
+      "extraTiles": [
+        "call",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Who's ___, please?",
+        "answer": "calling",
+        "distractors": [
+          "call",
+          "calls",
+          "to call"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Is now a good time for you?",
+      "cn": "你现在方便吗？",
+      "altEn": [
+        "Is this a good time for you?",
+        "Are you free now?"
+      ],
+      "avoid": [],
+      "target": [
+        "now"
+      ],
+      "reviewWords": [
+        "now"
+      ],
+      "tiles": [
+        "is",
+        "now",
+        "a",
+        "good",
+        "time",
+        "for",
+        "you"
+      ],
+      "extraTiles": [
+        "are",
+        "well"
+      ],
+      "cloze": {
+        "stem": "Is now a ___ time for you?",
+        "answer": "good",
+        "distractors": [
+          "well",
+          "nicely",
+          "goods"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "What is your mobile number, please?",
+      "cn": "请问你的手机号是多少？",
+      "altEn": [
+        "What's your mobile phone number, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "mobile",
+        "please"
+      ],
+      "reviewWords": [
+        "mobile",
+        "please"
+      ],
+      "tiles": [
+        "what",
+        "is",
+        "your",
+        "mobile",
+        "number",
+        "please"
+      ],
+      "extraTiles": [
+        "are",
+        "how"
+      ],
+      "cloze": {
+        "stem": "What ___ your mobile number, please?",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "does",
+          "has"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "I call my grandma every Sunday.",
+      "cn": "我每个星期天给奶奶打电话。",
+      "altEn": [
+        "I phone my grandma every Sunday.",
+        "Every Sunday, I call my grandma."
+      ],
+      "avoid": [],
+      "target": [
+        "call"
+      ],
+      "reviewWords": [
+        "call"
+      ],
+      "tiles": [
+        "I",
+        "call",
+        "my",
+        "grandma",
+        "every",
+        "Sunday"
+      ],
+      "extraTiles": [
+        "calls",
+        "to"
+      ],
+      "cloze": {
+        "stem": "I ___ my grandma every Sunday.",
+        "answer": "call",
+        "distractors": [
+          "calls",
+          "calling",
+          "speak"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Dial one hundred for help.",
+      "cn": "求助请拨一百。",
+      "altEn": [
+        "For help, dial one hundred.",
+        "Call one hundred for help."
+      ],
+      "avoid": [],
+      "target": [
+        "dial",
+        "hundred"
+      ],
+      "reviewWords": [
+        "dial",
+        "hundred"
+      ],
+      "tiles": [
+        "Dial",
+        "one",
+        "hundred",
+        "for",
+        "help"
+      ],
+      "extraTiles": [
+        "dials",
+        "hundreds"
+      ],
+      "cloze": {
+        "stem": "Dial one hundred ___ help.",
+        "answer": "for",
+        "distractors": [
+          "of",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "My phone has no signal here.",
+      "cn": "我的手机在这儿没有信号。",
+      "altEn": [
+        "My phone hasn't got any signal here.",
+        "I've got no signal here.",
+        "I have no signal here."
+      ],
+      "avoid": [],
+      "target": [
+        "no signal"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "my",
+        "phone",
+        "has",
+        "no",
+        "signal",
+        "here"
+      ],
+      "extraTiles": [
+        "have",
+        "not"
+      ],
+      "cloze": {
+        "stem": "My phone ___ no signal here.",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "is",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is this Mr Lee's mobile?",
+      "cn": "这是李先生的手机吗？",
+      "altEn": [
+        "Is this Mr Lee's mobile phone?"
+      ],
+      "avoid": [],
+      "target": [
+        "mobile"
+      ],
+      "reviewWords": [
+        "mobile"
+      ],
+      "tiles": [
+        "is",
+        "this",
+        "Mr",
+        "Lee's",
+        "mobile"
+      ],
+      "extraTiles": [
+        "he",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Is this Mr ___ mobile?",
+        "answer": "Lee's",
+        "distractors": [
+          "Lee",
+          "his",
+          "he"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "This caller never says his name.",
+      "cn": "这个打电话的人从来不说自己的名字。",
+      "altEn": [
+        "The caller never says his name.",
+        "This caller never gives his name."
+      ],
+      "avoid": [],
+      "target": [
+        "caller"
+      ],
+      "reviewWords": [
+        "caller"
+      ],
+      "tiles": [
+        "this",
+        "caller",
+        "never",
+        "says",
+        "his",
+        "name"
+      ],
+      "extraTiles": [
+        "say",
+        "him"
+      ],
+      "cloze": {
+        "stem": "This caller never ___ his name.",
+        "answer": "says",
+        "distractors": [
+          "say",
+          "saying",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "He calls me at eleven at night!",
+      "cn": "他晚上十一点给我打电话！",
+      "altEn": [
+        "He phones me at eleven at night!",
+        "He rings me at eleven at night!"
+      ],
+      "avoid": [],
+      "target": [
+        "call"
+      ],
+      "reviewWords": [
+        "call"
+      ],
+      "tiles": [
+        "he",
+        "calls",
+        "me",
+        "at",
+        "eleven",
+        "at",
+        "night"
+      ],
+      "extraTiles": [
+        "call",
+        "my"
+      ],
+      "cloze": {
+        "stem": "He calls ___ at eleven at night!",
+        "answer": "me",
+        "distractors": [
+          "I",
+          "my",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Can I speak to Anna, please?",
+      "cn": "请问安娜在吗？",
+      "altEn": [
+        "Could I speak to Anna, please?",
+        "Can I talk to Anna, please?",
+        "May I speak to Anna, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "Can I speak to Anna?",
+        "please"
+      ],
+      "reviewWords": [
+        "please"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "speak",
+        "to",
+        "Anna",
+        "please"
+      ],
+      "extraTiles": [
+        "say",
+        "speaks"
+      ],
+      "cloze": {
+        "stem": "Can I ___ to Anna, please?",
+        "answer": "speak",
+        "distractors": [
+          "speaks",
+          "speaking",
+          "say"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Is your mum at home this evening?",
+      "cn": "你妈妈今晚在家吗？",
+      "altEn": [
+        "Is your mum home this evening?",
+        "Is your mother at home this evening?"
+      ],
+      "avoid": [],
+      "target": [
+        "home"
+      ],
+      "reviewWords": [
+        "home"
+      ],
+      "tiles": [
+        "is",
+        "your",
+        "mum",
+        "at",
+        "home",
+        "this",
+        "evening"
+      ],
+      "extraTiles": [
+        "are",
+        "on"
+      ],
+      "cloze": {
+        "stem": "Is your mum ___ home this evening?",
+        "answer": "at",
+        "distractors": [
+          "on",
+          "to",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Hold on, please.",
+      "cn": "请稍等，别挂断。",
+      "altEn": [
+        "Please hold on.",
+        "Hold the line, please."
+      ],
+      "avoid": [],
+      "target": [
+        "Hold on",
+        "please.",
+        "please"
+      ],
+      "reviewWords": [
+        "please"
+      ],
+      "tiles": [
+        "hold",
+        "on",
+        "please"
+      ],
+      "extraTiles": [
+        "holds",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Hold ___, please.",
+        "answer": "on",
+        "distractors": [
+          "at",
+          "of",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "He's not at his desk right now.",
+      "cn": "他现在不在座位上。",
+      "altEn": [
+        "He isn't at his desk at the moment.",
+        "He's not at his desk at the moment.",
+        "He isn't at his desk now."
+      ],
+      "avoid": [],
+      "target": [
+        "now"
+      ],
+      "reviewWords": [
+        "now"
+      ],
+      "tiles": [
+        "he's",
+        "not",
+        "at",
+        "his",
+        "desk",
+        "right",
+        "now"
+      ],
+      "extraTiles": [
+        "him",
+        "isn't"
+      ],
+      "cloze": {
+        "stem": "He's not at ___ desk right now.",
+        "answer": "his",
+        "distractors": [
+          "he",
+          "him",
+          "he's"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Can you call again at three?",
+      "cn": "你三点能再打来吗？",
+      "altEn": [
+        "Could you call again at three?",
+        "Can you call back at three?"
+      ],
+      "avoid": [],
+      "target": [
+        "call"
+      ],
+      "reviewWords": [
+        "call"
+      ],
+      "tiles": [
+        "can",
+        "you",
+        "call",
+        "again",
+        "at",
+        "three"
+      ],
+      "extraTiles": [
+        "calls",
+        "on"
+      ],
+      "cloze": {
+        "stem": "Can you call again ___ three?",
+        "answer": "at",
+        "distractors": [
+          "of",
+          "on",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Sorry, you have the wrong number.",
+      "cn": "抱歉，您打错了。",
+      "altEn": [
+        "Sorry, you've got the wrong number.",
+        "Sorry, wrong number."
+      ],
+      "avoid": [],
+      "target": [
+        "number"
+      ],
+      "reviewWords": [
+        "number"
+      ],
+      "tiles": [
+        "sorry",
+        "you",
+        "have",
+        "the",
+        "wrong",
+        "number"
+      ],
+      "extraTiles": [
+        "has",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Sorry, you ___ the wrong number.",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Does Mr Hill have a new number?",
+      "cn": "希尔先生换新号码了吗？",
+      "altEn": [
+        "Has Mr Hill got a new number?"
+      ],
+      "avoid": [],
+      "target": [
+        "number"
+      ],
+      "reviewWords": [
+        "number"
+      ],
+      "tiles": [
+        "does",
+        "Mr",
+        "Hill",
+        "have",
+        "a",
+        "new",
+        "number"
+      ],
+      "extraTiles": [
+        "has",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Does Mr Hill ___ a new number?",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "She can't come to the phone now.",
+      "cn": "她现在不能接电话。",
+      "altEn": [
+        "She can't come to the phone right now.",
+        "She can't answer the phone now."
+      ],
+      "avoid": [],
+      "target": [
+        "phone"
+      ],
+      "reviewWords": [
+        "phone"
+      ],
+      "tiles": [
+        "she",
+        "can't",
+        "come",
+        "to",
+        "the",
+        "phone",
+        "now"
+      ],
+      "extraTiles": [
+        "isn't",
+        "comes"
+      ],
+      "cloze": {
+        "stem": "She ___ come to the phone now.",
+        "answer": "can't",
+        "distractors": [
+          "isn't",
+          "hasn't",
+          "don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Could I speak to the manager?",
+      "cn": "我可以和经理谈谈吗？",
+      "altEn": [
+        "Can I speak to the manager?",
+        "Could I talk to the manager?",
+        "May I speak to the manager?"
+      ],
+      "avoid": [],
+      "target": [
+        "Can I speak to Anna?"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "could",
+        "I",
+        "speak",
+        "to",
+        "the",
+        "manager"
+      ],
+      "extraTiles": [
+        "say",
+        "of"
+      ],
+      "cloze": {
+        "stem": "Could I speak ___ the manager?",
+        "answer": "to",
+        "distractors": [
+          "at",
+          "on",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Please be quiet. Dad is on the phone.",
+      "cn": "请安静。爸爸在打电话。",
+      "altEn": [
+        "Be quiet, please. Dad is on the phone.",
+        "Please be quiet. Dad's on the phone."
+      ],
+      "avoid": [],
+      "target": [
+        "quiet",
+        "please"
+      ],
+      "reviewWords": [
+        "quiet",
+        "please"
+      ],
+      "tiles": [
+        "please",
+        "be",
+        "quiet",
+        "dad",
+        "is",
+        "on",
+        "the",
+        "phone"
+      ],
+      "extraTiles": [
+        "quietly",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Please be ___. Dad is on the phone.",
+        "answer": "quiet",
+        "distractors": [
+          "quietly",
+          "noise",
+          "silence"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Please leave a voicemail after the beep.",
+      "cn": "请在提示音后留言。",
+      "altEn": [
+        "Please leave a message after the beep.",
+        "After the beep, please leave a voicemail."
+      ],
+      "avoid": [],
+      "target": [
+        "voicemail",
+        "leave a voicemail"
+      ],
+      "reviewWords": [
+        "voicemail"
+      ],
+      "tiles": [
+        "please",
+        "leave",
+        "a",
+        "voicemail",
+        "after",
+        "the",
+        "beep"
+      ],
+      "extraTiles": [
+        "live",
+        "leaves"
+      ],
+      "cloze": {
+        "stem": "Please ___ a voicemail after the beep.",
+        "answer": "leave",
+        "distractors": [
+          "leaves",
+          "leaving",
+          "live"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Could you call me back tonight?",
+      "cn": "你今晚能给我回电话吗？",
+      "altEn": [
+        "Can you call me back tonight?",
+        "Could you ring me back tonight?"
+      ],
+      "avoid": [],
+      "target": [
+        "call",
+        "call me back"
+      ],
+      "reviewWords": [
+        "call"
+      ],
+      "tiles": [
+        "could",
+        "you",
+        "call",
+        "me",
+        "back",
+        "tonight"
+      ],
+      "extraTiles": [
+        "my",
+        "calls"
+      ],
+      "cloze": {
+        "stem": "Could you call me ___ tonight?",
+        "answer": "back",
+        "distractors": [
+          "front",
+          "black",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "She has three new voicemails.",
+      "cn": "她有三条新的语音留言。",
+      "altEn": [
+        "She has got three new voicemails.",
+        "She's got three new voicemails."
+      ],
+      "avoid": [],
+      "target": [
+        "voicemail"
+      ],
+      "reviewWords": [
+        "voicemail"
+      ],
+      "tiles": [
+        "she",
+        "has",
+        "three",
+        "new",
+        "voicemails"
+      ],
+      "extraTiles": [
+        "have",
+        "voicemail"
+      ],
+      "cloze": {
+        "stem": "She has three new ___.",
+        "answer": "voicemails",
+        "distractors": [
+          "voicemail",
+          "voice",
+          "message"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "His voicemail is always full.",
+      "cn": "他的语音信箱总是满的。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "voicemail"
+      ],
+      "reviewWords": [
+        "voicemail"
+      ],
+      "tiles": [
+        "his",
+        "voicemail",
+        "is",
+        "always",
+        "full"
+      ],
+      "extraTiles": [
+        "fill",
+        "he"
+      ],
+      "cloze": {
+        "stem": "His voicemail is always ___.",
+        "answer": "full",
+        "distractors": [
+          "fill",
+          "fully",
+          "fills"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "You can call me on this number.",
+      "cn": "你可以打这个号码找我。",
+      "altEn": [
+        "You can reach me on this number.",
+        "You can call me at this number."
+      ],
+      "avoid": [],
+      "target": [
+        "call"
+      ],
+      "reviewWords": [
+        "call"
+      ],
+      "tiles": [
+        "you",
+        "can",
+        "call",
+        "me",
+        "on",
+        "this",
+        "number"
+      ],
+      "extraTiles": [
+        "my",
+        "calls"
+      ],
+      "cloze": {
+        "stem": "You can call ___ on this number.",
+        "answer": "me",
+        "distractors": [
+          "I",
+          "my",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "This is a message for Dr Green.",
+      "cn": "这是给格林医生的留言。",
+      "altEn": [
+        "This message is for Dr Green."
+      ],
+      "avoid": [],
+      "target": [
+        "message"
+      ],
+      "reviewWords": [
+        "message"
+      ],
+      "tiles": [
+        "this",
+        "is",
+        "a",
+        "message",
+        "for",
+        "Dr",
+        "Green"
+      ],
+      "extraTiles": [
+        "these",
+        "an"
+      ],
+      "cloze": {
+        "stem": "This is a message ___ Dr Green.",
+        "answer": "for",
+        "distractors": [
+          "at",
+          "on",
+          "him"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "I'm free after eight thirty.",
+      "cn": "我八点三十分以后有空。",
+      "altEn": [
+        "I'm free after half past eight.",
+        "After eight thirty, I'm free."
+      ],
+      "avoid": [],
+      "target": [
+        "thirty"
+      ],
+      "reviewWords": [
+        "thirty"
+      ],
+      "tiles": [
+        "I'm",
+        "free",
+        "after",
+        "eight",
+        "thirty"
+      ],
+      "extraTiles": [
+        "are",
+        "of"
+      ],
+      "cloze": {
+        "stem": "I'm free ___ eight thirty.",
+        "answer": "after",
+        "distractors": [
+          "of",
+          "to",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Can I take a message for her?",
+      "cn": "需要我替她记个口信吗？",
+      "altEn": [
+        "Can I give her a message?",
+        "Could I take a message for her?",
+        "Would you like to leave her a message?"
+      ],
+      "avoid": [],
+      "target": [
+        "message"
+      ],
+      "reviewWords": [
+        "message"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "take",
+        "a",
+        "message",
+        "for",
+        "her"
+      ],
+      "extraTiles": [
+        "takes",
+        "she"
+      ],
+      "cloze": {
+        "stem": "Can I ___ a message for her?",
+        "answer": "take",
+        "distractors": [
+          "takes",
+          "taking",
+          "to take"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "It's about your lost wallet.",
+      "cn": "是关于您丢的钱包的事。",
+      "altEn": [
+        "I'm calling about your lost wallet."
+      ],
+      "avoid": [],
+      "target": [
+        "about"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it's",
+        "about",
+        "your",
+        "lost",
+        "wallet"
+      ],
+      "extraTiles": [
+        "you",
+        "at"
+      ],
+      "cloze": {
+        "stem": "It's ___ your lost wallet.",
+        "answer": "about",
+        "distractors": [
+          "at",
+          "of",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The meeting is at two, not three.",
+      "cn": "会议是两点，不是三点。",
+      "altEn": [
+        "The meeting is at two, not at three.",
+        "The meeting's at two o'clock, not three."
+      ],
+      "avoid": [],
+      "target": [
+        "not"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "meeting",
+        "is",
+        "at",
+        "two",
+        "not",
+        "three"
+      ],
+      "extraTiles": [
+        "no",
+        "in"
+      ],
+      "cloze": {
+        "stem": "The meeting is at two, ___ three.",
+        "answer": "not",
+        "distractors": [
+          "no",
+          "don't",
+          "isn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "I send about fifty texts a day.",
+      "cn": "我每天大约发五十条短信。",
+      "altEn": [
+        "I send around fifty texts a day.",
+        "I send about fifty texts every day."
+      ],
+      "avoid": [],
+      "target": [
+        "text",
+        "fifty",
+        "send a text"
+      ],
+      "reviewWords": [
+        "text",
+        "fifty"
+      ],
+      "tiles": [
+        "I",
+        "send",
+        "about",
+        "fifty",
+        "texts",
+        "a",
+        "day"
+      ],
+      "extraTiles": [
+        "text",
+        "sends"
+      ],
+      "cloze": {
+        "stem": "I send about fifty ___ a day.",
+        "answer": "texts",
+        "distractors": [
+          "text",
+          "textbook",
+          "message"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "What does this emoji mean?",
+      "cn": "这个表情是什么意思？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "emoji"
+      ],
+      "reviewWords": [
+        "emoji"
+      ],
+      "tiles": [
+        "what",
+        "does",
+        "this",
+        "emoji",
+        "mean"
+      ],
+      "extraTiles": [
+        "is",
+        "means"
+      ],
+      "cloze": {
+        "stem": "What ___ this emoji mean?",
+        "answer": "does",
+        "distractors": [
+          "is",
+          "do",
+          "has"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "My mum uses too many emojis.",
+      "cn": "我妈妈用的表情太多了。",
+      "altEn": [
+        "My mum uses too many emoji.",
+        "My mother uses too many emojis."
+      ],
+      "avoid": [],
+      "target": [
+        "emoji"
+      ],
+      "reviewWords": [
+        "emoji"
+      ],
+      "tiles": [
+        "my",
+        "mum",
+        "uses",
+        "too",
+        "many",
+        "emojis"
+      ],
+      "extraTiles": [
+        "much",
+        "use"
+      ],
+      "cloze": {
+        "stem": "My mum uses too ___ emojis.",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "very",
+          "lot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Please don't text me at work.",
+      "cn": "上班时请别给我发短信。",
+      "altEn": [
+        "Don't text me at work, please."
+      ],
+      "avoid": [],
+      "target": [
+        "text",
+        "please"
+      ],
+      "reviewWords": [
+        "text",
+        "please"
+      ],
+      "tiles": [
+        "please",
+        "don't",
+        "text",
+        "me",
+        "at",
+        "work"
+      ],
+      "extraTiles": [
+        "doesn't",
+        "my"
+      ],
+      "cloze": {
+        "stem": "Please don't ___ me at work.",
+        "answer": "text",
+        "distractors": [
+          "texts",
+          "texting",
+          "to text"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "I have two hundred contacts on my phone.",
+      "cn": "我手机里有两百个联系人。",
+      "altEn": [
+        "I've got two hundred contacts on my phone.",
+        "I have two hundred contacts in my phone."
+      ],
+      "avoid": [],
+      "target": [
+        "contact",
+        "hundred"
+      ],
+      "reviewWords": [
+        "contact",
+        "hundred"
+      ],
+      "tiles": [
+        "I",
+        "have",
+        "two",
+        "hundred",
+        "contacts",
+        "on",
+        "my",
+        "phone"
+      ],
+      "extraTiles": [
+        "hundreds",
+        "contact"
+      ],
+      "cloze": {
+        "stem": "I have two hundred ___ on my phone.",
+        "answer": "contacts",
+        "distractors": [
+          "contact",
+          "call",
+          "person"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "No problem, see you at six!",
+      "cn": "没问题，六点见！",
+      "altEn": [
+        "No problem, see you at six o'clock!"
+      ],
+      "avoid": [],
+      "target": [
+        "problem"
+      ],
+      "reviewWords": [
+        "problem"
+      ],
+      "tiles": [
+        "no",
+        "problem",
+        "see",
+        "you",
+        "at",
+        "six"
+      ],
+      "extraTiles": [
+        "on",
+        "your"
+      ],
+      "cloze": {
+        "stem": "No problem, see you ___ six!",
+        "answer": "at",
+        "distractors": [
+          "on",
+          "of",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "I can't talk now because I'm on the bus.",
+      "cn": "我现在不能说话，因为我在公交车上。",
+      "altEn": [
+        "I can't talk right now because I'm on the bus.",
+        "I can't talk now. I'm on the bus.",
+        "Because I'm on the bus, I can't talk now.",
+        "I'm on the bus, so I can't talk now."
+      ],
+      "avoid": [],
+      "target": [
+        "now"
+      ],
+      "reviewWords": [
+        "now"
+      ],
+      "tiles": [
+        "I",
+        "can't",
+        "talk",
+        "now",
+        "because",
+        "I'm",
+        "on",
+        "the",
+        "bus"
+      ],
+      "extraTiles": [
+        "talks",
+        "at"
+      ],
+      "cloze": {
+        "stem": "I can't talk now because I'm ___ the bus.",
+        "answer": "on",
+        "distractors": [
+          "at",
+          "of",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can you text me your address?",
+      "cn": "你能把地址发短信给我吗？",
+      "altEn": [
+        "Could you text me your address?",
+        "Can you text your address to me?"
+      ],
+      "avoid": [],
+      "target": [
+        "text"
+      ],
+      "reviewWords": [
+        "text"
+      ],
+      "tiles": [
+        "can",
+        "you",
+        "text",
+        "me",
+        "your",
+        "address"
+      ],
+      "extraTiles": [
+        "my",
+        "texts"
+      ],
+      "cloze": {
+        "stem": "Can you text ___ your address?",
+        "answer": "me",
+        "distractors": [
+          "my",
+          "I",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "He always answers with one word.",
+      "cn": "他总是只回一个词。",
+      "altEn": [
+        "He always replies with one word."
+      ],
+      "avoid": [],
+      "target": [
+        "answer"
+      ],
+      "reviewWords": [
+        "answer"
+      ],
+      "tiles": [
+        "he",
+        "always",
+        "answers",
+        "with",
+        "one",
+        "word"
+      ],
+      "extraTiles": [
+        "answer",
+        "words"
+      ],
+      "cloze": {
+        "stem": "He always ___ with one word.",
+        "answer": "answers",
+        "distractors": [
+          "answer",
+          "answering",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "phone-and-text.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "Her texts are short but very funny.",
+      "cn": "她的短信很短，但很有趣。",
+      "altEn": [
+        "Her texts are short, but they're very funny."
+      ],
+      "avoid": [],
+      "target": [
+        "text"
+      ],
+      "reviewWords": [
+        "text"
+      ],
+      "tiles": [
+        "her",
+        "texts",
+        "are",
+        "short",
+        "but",
+        "very",
+        "funny"
+      ],
+      "extraTiles": [
+        "is",
+        "text"
+      ],
+      "cloze": {
+        "stem": "Her texts ___ short but very funny.",
+        "answer": "are",
+        "distractors": [
+          "is",
+          "has",
+          "do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

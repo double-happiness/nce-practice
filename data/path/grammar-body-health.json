@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "body-health",
+  "points": [
+    {
+      "id": "body-health.g1",
+      "title": "生病了：have a + 病痛",
+      "explain": "中文说“我头疼”“他发烧”，英语说“有一个头疼、一个发烧”：I have a headache. He has a fever. 病痛前要有 a。也可以用 have got：I've got a cough. 问对方怎么了，说 What's the matter?",
+      "pattern": "主语 + have / has + a + headache / fever / cough / sore throat",
+      "examples": [
+        {
+          "en": "My boss has a headache every Monday.",
+          "cn": "我老板每个星期一都头疼。"
+        },
+        {
+          "en": "Do you have a sore throat?",
+          "cn": "你嗓子疼吗？"
+        },
+        {
+          "en": "Lucy hasn't got a fever.",
+          "cn": "露西没有发烧。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have headache.",
+          "right": "I have a headache.",
+          "why": "headache 前面要有 a。"
+        },
+        {
+          "wrong": "She is a cough.",
+          "right": "She has a cough.",
+          "why": "说有什么病痛用 have / has，不用 be。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "body-health.g1.q1",
+          "stem": "Tom ___ a bad cough.",
+          "cn": "汤姆咳嗽得厉害。",
+          "options": [
+            "is",
+            "have",
+            "does",
+            "has"
+          ],
+          "answer": "has",
+          "explain": "Tom 是一个人，用 has。"
+        },
+        {
+          "id": "body-health.g1.q2",
+          "stem": "I have ___ headache.",
+          "cn": "我头疼。",
+          "options": [
+            "some",
+            "an",
+            "two",
+            "a"
+          ],
+          "answer": "a",
+          "explain": "headache 读音以辅音开头，前面用 a。"
+        },
+        {
+          "id": "body-health.g1.q3",
+          "stem": "Do you ___ a fever?",
+          "cn": "你发烧了吗？",
+          "options": [
+            "has",
+            "are",
+            "having",
+            "have"
+          ],
+          "answer": "have",
+          "explain": "前面已有 Do，用原形 have。"
+        }
+      ],
+      "related": [
+        "冠词a/an",
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "body-health.g2",
+      "title": "哪里疼：My back hurts.",
+      "explain": "先说身体部位，再说 hurt。一个部位用 hurts，两个以上用 hurt：My foot hurts. My feet hurt. 部位前通常要说是谁的：my、his、her，不说 the。注意复数：foot → feet，tooth → teeth。",
+      "pattern": "my / his / her + 身体部位 + hurt(s)",
+      "examples": [
+        {
+          "en": "Her knee hurts at night.",
+          "cn": "她的膝盖晚上疼。"
+        },
+        {
+          "en": "Do your eyes hurt?",
+          "cn": "你的眼睛疼吗？"
+        },
+        {
+          "en": "My teeth hurt after ice cream.",
+          "cn": "吃完冰淇淋我的牙疼。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "My leg hurt now.",
+          "right": "My leg hurts now.",
+          "why": "一条腿是单数，现在疼用 hurts。"
+        },
+        {
+          "wrong": "The my head hurts.",
+          "right": "My head hurts.",
+          "why": "有了 my 就不再加 the。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "body-health.g2.q1",
+          "stem": "My finger ___.",
+          "cn": "我手指疼。",
+          "options": [
+            "to hurt",
+            "hurts",
+            "pain",
+            "hurting"
+          ],
+          "answer": "hurts",
+          "explain": "一根手指是单数，用 hurts。"
+        },
+        {
+          "id": "body-health.g2.q2",
+          "stem": "Both his ___ hurt.",
+          "cn": "他两只脚都疼。",
+          "options": [
+            "foot",
+            "foots",
+            "leg",
+            "feet"
+          ],
+          "answer": "feet",
+          "explain": "foot 的复数是 feet。"
+        },
+        {
+          "id": "body-health.g2.q3",
+          "stem": "Does ___ stomach hurt?",
+          "cn": "你肚子疼吗？",
+          "options": [
+            "you",
+            "your",
+            "yours",
+            "he"
+          ],
+          "answer": "your",
+          "explain": "身体部位前用 your，表示“你的”。"
+        }
+      ],
+      "related": [
+        "物主代词",
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "body-health.g3",
+      "title": "想做和需要做：want to / need to",
+      "explain": "want 和 need 后面接东西，直接说：I need some water. 后面接动作，要先加 to，再用动词原形：I need to rest. 主语是 he / she 时，-s 加在 want、need 上，to 后面不变。",
+      "pattern": "主语 + want(s) / need(s) + to + 动词原形",
+      "examples": [
+        {
+          "en": "I need to buy some medicine.",
+          "cn": "我需要买点药。"
+        },
+        {
+          "en": "He wants to go home early.",
+          "cn": "他想早点回家。"
+        },
+        {
+          "en": "We don't need to wait.",
+          "cn": "我们不需要等。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I want sleep.",
+          "right": "I want to sleep.",
+          "why": "后面接动作要加 to。"
+        },
+        {
+          "wrong": "She needs to rests.",
+          "right": "She needs to rest.",
+          "why": "to 后面用动词原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "body-health.g3.q1",
+          "stem": "You need ___ drink water.",
+          "cn": "你需要喝水。",
+          "options": [
+            "for",
+            "of",
+            "to",
+            "at"
+          ],
+          "answer": "to",
+          "explain": "need 后面接动作，用 to + 动词原形。"
+        },
+        {
+          "id": "body-health.g3.q2",
+          "stem": "She wants to ___ the dentist.",
+          "cn": "她想去看牙医。",
+          "options": [
+            "seeing",
+            "sees",
+            "look",
+            "see"
+          ],
+          "answer": "see",
+          "explain": "to 后面用原形；看医生用 see。"
+        },
+        {
+          "id": "body-health.g3.q3",
+          "stem": "He ___ to take a pill.",
+          "cn": "他需要吃一片药。",
+          "options": [
+            "need",
+            "needing",
+            "needs",
+            "is need"
+          ],
+          "answer": "needs",
+          "explain": "主语是 he，need 加 -s。"
+        }
+      ],
+      "related": [
+        "动词不定式"
+      ]
+    }
+  ]
+}

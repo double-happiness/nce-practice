@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "colours-shapes.st2",
+  "unit": "colours-shapes",
+  "title": "The Pink Star",
+  "titleCn": "粉色星星",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "man",
+      "name": "Man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nina is at the airport. Her bag is large and dark blue.",
+      "cn": "妮娜在机场。她的包很大，是深蓝色的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But two dark blue bags are here. They are the same size!",
+      "cn": "可是这里有两个深蓝色的包，大小还一样！"
+    },
+    {
+      "speaker": "man",
+      "en": "Excuse me. Is this your bag or my bag?",
+      "cn": "打扰一下，这是您的包还是我的包？"
+    },
+    {
+      "speaker": "nina",
+      "en": "I am not sure. A small pink star is on my bag.",
+      "cn": "我不确定。我的包上有一颗粉色的小星星。"
+    },
+    {
+      "speaker": "man",
+      "en": "A pink star? Here it is! This is your bag.",
+      "cn": "粉色星星？在这儿！这个是您的包。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Oh, great! Thank you so much. Goodbye!",
+      "cn": "啊，太好了！非常感谢，再见！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Nina is at home. The bag is open on her bed.",
+      "cn": "妮娜到家了。包打开放在她的床上。"
+    },
+    {
+      "speaker": "nina",
+      "en": "What are these? Big black shoes? And a long grey tie?",
+      "cn": "这些是什么？黑色的大鞋子？还有一条长长的灰领带？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now the man from the airport is on the phone.",
+      "cn": "这时，机场的那位男士打来了电话。"
+    },
+    {
+      "speaker": "man",
+      "en": "Hello, Nina. Your name and number are on this bag.",
+      "cn": "您好，妮娜。这个包上有您的名字和电话。"
+    },
+    {
+      "speaker": "nina",
+      "en": "I am so sorry! But why is the pink star on your bag?",
+      "cn": "太抱歉了！可是您的包上为什么有粉色星星？"
+    },
+    {
+      "speaker": "man",
+      "en": "It is from my daughter. She is four, and she is very funny.",
+      "cn": "是我女儿贴的。她四岁，特别逗。"
+    },
+    {
+      "speaker": "nina",
+      "en": "OK, but where is my star?",
+      "cn": "好吧，那我的星星在哪儿？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nina's star is small and pink, and it is on her shoe!",
+      "cn": "妮娜的星星小小的、粉粉的，就粘在她的鞋上！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "colours-shapes.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "两个包有什么相同？",
+      "options": [
+        "The colour and the size",
+        "The colour and the name",
+        "The size and the star"
+      ],
+      "answer": "The colour and the size",
+      "explain": "两个包都是深蓝色，大小也一样。"
+    },
+    {
+      "id": "colours-shapes.st2.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "star",
+        "small",
+        "is",
+        "on",
+        "pink",
+        "bag.",
+        "my",
+        "A"
+      ],
+      "answers": [
+        "A small pink star is on my bag."
+      ],
+      "hideLine": 4,
+      "explain": "大小 small 在颜色 pink 前面，地点 on my bag 放在句末。"
+    },
+    {
+      "id": "colours-shapes.st2.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "为什么床上的包里有黑色的大鞋子？",
+      "options": [
+        "It is Nina's new bag.",
+        "It is a bag for shoes.",
+        "It is the man's bag."
+      ],
+      "answer": "It is the man's bag.",
+      "explain": "包里的东西不是妮娜的，说明她拿错了那位男士的包。"
+    },
+    {
+      "id": "colours-shapes.st2.c4",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "您好，妮娜。这个包上有您的名字和电话。",
+        "您好，妮娜。您的手机和钥匙在这个包里。",
+        "您好，妮娜。我的名字和电话在您的包上。"
+      ],
+      "answer": "您好，妮娜。这个包上有您的名字和电话。",
+      "hideLine": 10,
+      "explain": "Your name and number 是“您的名字和电话”，on this bag 是“在这个包上”。"
+    },
+    {
+      "id": "colours-shapes.st2.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "妮娜的星星在哪里？",
+      "options": [
+        "On her bed",
+        "On her shoe",
+        "On her phone"
+      ],
+      "answer": "On her shoe",
+      "explain": "最后一行说 it is on her shoe。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "airport",
+      "cn": "机场"
+    },
+    {
+      "word": "star",
+      "cn": "星星"
+    },
+    {
+      "word": "tie",
+      "cn": "领带"
+    },
+    {
+      "word": "number",
+      "cn": "号码"
+    },
+    {
+      "word": "daughter",
+      "cn": "女儿"
+    }
+  ]
+}
