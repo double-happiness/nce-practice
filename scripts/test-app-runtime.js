@@ -1325,7 +1325,7 @@ test('boot：document start 同步建好 __NCE_APP__、固定 onLine、提供 nc
   await waitFor(() => app.version.app === '1.0 (7)', 1000, 'env.info');
   // 全部路由挂上，按文件名排序
   const routes = rt.localApi().routes();
-  assert.strictEqual(routes.length, 133, `路由数 ${routes.length}`);
+  assert.strictEqual(routes.length, 134, `路由数 ${routes.length}`);
   const files = rt.localApi().status().mounted;
   assert.deepStrictEqual(files, files.slice().sort());
   assert.strictEqual(files.length, 32);
@@ -2106,6 +2106,7 @@ function addPathCorpus(add) {
   });
   get('语法', '/api/path/grammar/greetings-intro', (j, c) => (c.pathPoint = j.points[0]));
   getFail('语法不存在', '/api/path/grammar/no-such-unit', 404);
+  get('语法索引', '/api/path/grammar-index', (j) => assert.ok(j.answered && j.groups.length > 10));
   post('提交语法小题', '/api/path/submit', (c) => run(c, c.pathPoint.id, 'path-run-0006', answersFor(c.pathPoint.quiz)), (j) => {
     assert.deepStrictEqual([j.correct === j.total, j.next], [true, null]);
   });

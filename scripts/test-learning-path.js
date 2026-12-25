@@ -997,6 +997,34 @@ test('语法：小题带 kind，提交后标为完成，不给星', async () => 
   assert.strictEqual((await get(`/path/unit/${U1}`)).grammarPoints[0].done, true);
 });
 
+test('语法索引：没有记录时列出全部要点、没有薄弱点；小题成绩取最近一次', async () => {
+  const empty = await get('/path/grammar-index');
+  const points = empty.groups.flatMap((group) => group.points);
+  assert.ok(points.some((point) => point.id === `${U1}.g1` && point.result === null));
+  assert.strictEqual(new Set(points.map((point) => point.id)).size, points.length);
+  assert.deepStrictEqual([empty.weak, empty.answered], [[], false]);
+  seedRuns([{ ref: `${U1}.g1`, correct: 0, total: 2 }, { ref: `${U1}.g1`, correct: 2, total: 2 }]);
+  const after = (await get('/path/grammar-index')).groups.flatMap((group) => group.points);
+  assert.deepStrictEqual(after.find((point) => point.id === `${U1}.g1`).result, { correct: 2, total: 2 });
+});
+
+test('薄弱点：低于 85% 才列出，按正确率从低到高；旧句复习题不算在本单元；重做对了就消失', async () => {
+  const weak = async (runs) => {
+    seedRuns(runs);
+    return (await get('/path/grammar-index')).weak;
+  };
+  const rows = await weak([
+    { ref: `${U1}.l1`, correct: 8, total: 10 }, { ref: `${U2}.l1`, correct: 9, total: 10 }, { ref: `${U2}.l2`, correct: 5, total: 10 },
+  ]);
+  assert.deepStrictEqual(rows.map((row) => [row.unitId, row.accuracy, row.wrong, row.redo.ref]), [[U2, 70, 6, `${U2}.l2`], [U1, 80, 2, `${U1}.l1`]]);
+  assert.strictEqual(rows[1].grammarRef, `${U1}.g1`);
+  assert.deepStrictEqual(await weak([{ ref: `${U1}.l1`, correct: 85, total: 100 }]), []);
+  assert.deepStrictEqual(await weak([{ ref: `${U1}.l1`, correct: 0, total: 7 }]), []); // 题太少不下结论
+  const old = [`${U1}.l1.s01:build`, `${U1}.l1.s02:build`];
+  assert.deepStrictEqual(await weak([{ ref: `${U2}.l1`, correct: 10, total: 12, wrong: old, review: old }]), []);
+  assert.deepStrictEqual(await weak([{ ref: `${U1}.l1`, correct: 2, total: 10 }, { ref: `${U1}.l1`, correct: 10, total: 10 }]), []);
+});
+
 test('故事：词块逐字不变，听力题带 speak，不带来源；三种题都能判', async () => {
   const story = await get(`/path/story/${U1}.st1`);
   assert.ok(!('source' in story) && !('format' in story));

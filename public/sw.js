@@ -82,6 +82,7 @@ var PRECACHE_URLS = [
   '/js/global-search.js',
   '/js/path-player.js',
   '/js/path-story.js',
+  '/js/path-index.js',
   '/js/feat-path.js',
   '/audio/pronunc-index.json',
   '/audio/official-segments.json',

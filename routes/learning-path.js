@@ -3,6 +3,7 @@
 const express = require('express');
 const content = require('../lib/learning-path');
 const progress = require('../lib/learning-path-progress');
+const insight = require('../lib/learning-path-insight');
 
 const router = express.Router();
 
@@ -31,6 +32,9 @@ router.get('/path/unit/:id', handle(({ params }) => found(progress.unitDetail(pa
 router.get('/path/lesson/:id', handle(({ params }) => found(progress.lessonDetail(params.id), `关卡不存在：${shown(params.id)}`)));
 
 router.get('/path/grammar/:unitId', handle(({ params }) => found(content.buildGrammar(params.unitId), '这个单元还没有语法讲解')));
+
+// 全部语法要点按主题分组，附最近一次小题成绩和薄弱单元
+router.get('/path/grammar-index', handle(() => found(insight.grammarIndex())));
 
 router.get('/path/story/:id', handle(({ params }) => found(content.buildStory(params.id), `故事不存在：${shown(params.id)}`)));
 

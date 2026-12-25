@@ -133,6 +133,7 @@
     focus: null, // 地图画好后要聚焦的位置：{ unitId, ref?, grammar?, jump? }
   };
   let lastOpened = null; // 最近打开的子页面，返回地图时焦点回到它
+  let fromIndex = false; // 当前子页面是从语法索引点开的，退出时回到索引
   let loadSeq = 0; // 重新取过数据后，之前发出的请求作废
   const offlineDone = new Set(); // 断网做完、还没补传的 ref：先在页面上当作已完成
 
@@ -311,6 +312,7 @@
     const placement = view.overview.placement || {};
     return '<div class="path-map-head"><h2>闯关</h2><details class="path-map-menu"><summary>菜单</summary><div class="path-map-menu-list">' +
       (placement.available ? `<button type="button" data-act="placement">${placement.taken ? '重新定级' : '定级测试'}</button>` : '') +
+      '<button type="button" data-act="index">语法索引</button>' +
       '<button type="button" data-act="sources">内容来源</button></div></details></div>';
   }
 
@@ -384,6 +386,7 @@
     }
     mapEl.innerHTML = headHtml() + statsHtml() + nextCardHtml() + levelsOf(ov.sections).map(levelHtml).join('') +
       '<div class="path-map-more"><div class="path-map-more-title">更多练习</div><div class="path-map-btns">' +
+      '<button type="button" class="btn small" data-act="index">📚 语法索引和薄弱点</button>' +
       MORE_LINKS.map(([id, label]) => `<button type="button" class="btn small" data-act="tab" data-key="${id}">${label}</button>`).join('') +
       '</div></div>';
     Promise.all([...view.openSections].map(showSection)).then(applyFocus);
@@ -566,7 +569,8 @@
       onExit() {
         if (!current()) return;
         noteOffline();
-        showMap(lastOpened);
+        if (fromIndex && module !== NCE.pathIndex) openIndex();
+        else showMap(lastOpened);
       },
       go(next) {
         if (!current()) return;
@@ -597,12 +601,25 @@
     openChild(NCE.pathStory, null, (el, ctx) => NCE.pathStory.openGrammar(el, unitId, ctx, pointId));
   }
 
+  function openIndex() {
+    lastOpened = null;
+    openChild(NCE.pathIndex, null, (el, ctx) => NCE.pathIndex.open(el, {
+      onExit: ctx.onExit,
+      // 单元 id 在地图上展开，其余直接打开，退出后回到索引
+      go(ref) {
+        fromIndex = ref.includes('.');
+        openPending(ref);
+      },
+    }));
+  }
+
   function openPlacement() {
     lastOpened = null;
     openChild(NCE.pathPlayer, null, (el, ctx) => NCE.pathPlayer.openPlacement(el, ctx));
   }
 
   function showMap(focus) {
+    fromIndex = false;
     view.focus = focus || null;
     closeChild();
     mapEl.hidden = false;
@@ -617,6 +634,7 @@
     back: refresh,
     placement: openPlacement,
     sources: showSources,
+    index: openIndex,
     open: (id) => openRef(id),
     grammar(unitId) {
       lastOpened = { unitId, grammar: true };
@@ -670,6 +688,7 @@
     // 从别处跳进来的请求（首页、搜索）：{ ref } 打开对应位置，没有 ref 打开地图
     const pending = NCE.pendingPath;
     NCE.pendingPath = null;
+    if (pending) fromIndex = false;
     // 点标签回来：接着看原来的页面。跳转进来：只有还没保存的内容才保留，免得停在旧页面
     if (child && child.isActive() && (!pending || child.hasUnsaved())) return;
     if (child) closeChild();
