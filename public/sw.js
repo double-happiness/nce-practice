@@ -8,7 +8,7 @@
  *   带请求头 X-NCE-Offline: 1 的(页面「离线下载」发出)另存到不随发版清空的 CACHE_OFFLINE。
  * - 静态资源(html/js/css/svg 等同源 GET):stale-while-revalidate。
  * - 页面导航请求离线时回退到预缓存的 /index.html(App Shell)。
- * - /audio/nce/、/audio/pronunc/ 的 MP3:整文件缓存,按 Range 切片返回(见 handleAudio)。
+ * - /audio/nce/、/audio/pronunc/、/audio/path/ 的 MP3:整文件缓存,按 Range 切片返回(见 handleAudio)。
  *
  * 升级方式:改动任何静态资源后把 SW_VERSION +1,
  * 新 SW activate 时会清掉旧版本的静态 / API 缓存;音频缓存单独定版本,发版不清空。
@@ -79,6 +79,9 @@ var PRECACHE_URLS = [
   '/js/ielts-knowledge-ui.js',
   '/js/ielts-mock-ui.js',
   '/js/feat-level.js',
+  '/js/path-player.js',
+  '/js/path-story.js',
+  '/js/feat-path.js',
   '/audio/pronunc-index.json',
   '/audio/official-segments.json',
   '/data/word-bundle.json',
@@ -216,7 +219,9 @@ var LFS_POINTER_PREFIX = 'version https://git-lfs';
 var audioInflight = {}; // 路径 → 进行中的整文件下载 Promise
 
 function isAudioPath(pathname) {
-  return pathname.indexOf('/audio/pronunc/') === 0 || pathname.indexOf('/audio/nce/') === 0;
+  return ['/audio/pronunc/', '/audio/nce/', '/audio/path/'].some(function (dir) {
+    return pathname.indexOf(dir) === 0;
+  });
 }
 
 // 类型要求 audio/*;application/octet-stream 也放行(部分静态托管对 mp3 不给具体类型),
