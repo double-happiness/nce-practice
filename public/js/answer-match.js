@@ -326,6 +326,11 @@
       US_TO_UK_SPELLING[parts[0]] = parts[1];
     });
 
+  // 过去式两种写法在英式英语里都对，判分算相同；不放进上面的表，免得内容校验把 learned 当成美式拼写
+  var SAME_PAST_FORMS = {
+    learnt: 'learned', spelt: 'spelled', burnt: 'burned', dreamt: 'dreamed', spilt: 'spilled', spoilt: 'spoiled', leant: 'leaned', leapt: 'leaped',
+  };
+
   // 's 只在这些词后面当缩写；Tom's 这类所有格不展开
   var S_CONTRACTION = /\b(it|that|he|she|what|where|there|here|who|how)'s\b/g;
   var D_CONTRACTION = /\b(i|you|he|she|it|we|they)'d\b/g;
@@ -381,7 +386,8 @@
       .split(' ')
       .map(function (word) {
         var w = word.replace(/^'+|'+$/g, ''); // 当引号用的撇号
-        return Object.prototype.hasOwnProperty.call(US_TO_UK_SPELLING, w) ? US_TO_UK_SPELLING[w] : w;
+        if (Object.prototype.hasOwnProperty.call(US_TO_UK_SPELLING, w)) return US_TO_UK_SPELLING[w];
+        return Object.prototype.hasOwnProperty.call(SAME_PAST_FORMS, w) ? SAME_PAST_FORMS[w] : w;
       })
       .filter(Boolean)
       .join(' '));

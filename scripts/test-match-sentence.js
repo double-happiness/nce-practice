@@ -25,6 +25,7 @@ same('a well known man', 'A well-known man.');
 same("She said 'hello'", 'She said "hello".');
 // 英美拼写
 same('My favorite color is gray', 'My favourite colour is grey.');
+same('I learned a lot and spilled the tea', 'I learnt a lot and spilt the tea.');
 diff('My apartment is big', 'My flat is big.');
 // 听写不展开缩写，整句输入展开
 diff('I am here', "I'm here.");
