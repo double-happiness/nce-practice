@@ -524,7 +524,9 @@
   // 手机上标签栏占掉大半屏，打开的内容和「开始」按钮都在屏幕外：标签栏太高时滚到内容处
   function showStage() {
     const panel = stageEl.parentElement;
-    if (panel.getBoundingClientRect().top > window.innerHeight * 0.4) panel.scrollIntoView({ block: 'start' });
+    // 按文档里的位置判断：页面开了平滑滚动，当前滚动位置在连续两次滚动之间不可靠
+    if (panel.getBoundingClientRect().top + window.scrollY > window.innerHeight * 0.4) panel.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
   }
 
   // ref 为空表示定级。module 是渲染它的模块，open(el, ctx) 负责调用
@@ -539,7 +541,6 @@
     stageEl.appendChild(el);
     stageEl.hidden = false;
     mapEl.hidden = true;
-    window.scrollTo(0, 0);
     showStage();
     child = module;
     childEl = el;
