@@ -3,12 +3,29 @@
 // 数据校验：题库与课程内容的完整性检查
 // 用法： npm run validate   （命令行）
 // 服务启动时也会自动调用一次，把问题数量打印出来
+// 闯关内容（data/path/）分两档：validate() 只做轻量检查，命令行和 iOS 打包用 validate({ fullPath: true }) 读全部文件
 const data = require('../lib/data');
+const fs = require('fs');
 const path = require('path');
 const { readJSON } = require('../lib/store');
 const { normKey, buildDict } = require('../lib/dict');
+const learningPath = require('../lib/learning-path-validate');
 
-function validate() {
+// NCE_PATH_DIR：测试用的内容目录
+const PATH_DIR = process.env.NCE_PATH_DIR || path.join(data.DATA_DIR, 'path');
+const PATH_AUDIO_DIR = path.join(__dirname, '..', 'public', 'audio', 'path');
+
+/** 闯关内容校验。录音文件是否存在在这里查：lib/ 会打进 App，那边没有录音目录的文件接口 */
+function validatePath({ full = false, dir = PATH_DIR, audioDir = PATH_AUDIO_DIR } = {}) {
+  if (!full) return learningPath.validateLight(dir);
+  const { errors, warnings, audioFiles } = learningPath.validateFull(dir);
+  for (const audio of audioFiles) {
+    if (!audio.disabled && !fs.existsSync(path.join(audioDir, audio.file))) errors.push(`${audio.where} 的录音文件不存在（${audio.file}）；要停用整组录音，请写进 sources.json 的 disabledAudio`);
+  }
+  return { errors, warnings };
+}
+
+function validate({ fullPath = false } = {}) {
   const errors = [];
   const warnings = [];
 
@@ -310,6 +327,11 @@ function validate() {
   const knowledgeResult = knowledge.validateKnowledgeContent(knowledgeContent.items);
   errors.push(...knowledgeResult.errors);
   warnings.push(...knowledgeResult.warnings);
+
+  // 闯关内容（data/path/）
+  const pathResult = validatePath({ full: fullPath });
+  errors.push(...pathResult.errors);
+  warnings.push(...pathResult.warnings);
 
   return { errors, warnings };
 }
@@ -717,11 +739,11 @@ function validateIeltsPlan(plan, errors, warnings) {
 
 if (require.main === module) {
   data.reload();
-  const { errors, warnings } = validate();
+  const { errors, warnings } = validate({ fullPath: true });
   warnings.forEach((w) => console.warn('⚠️  ' + w));
   errors.forEach((e) => console.error('❌ ' + e));
   console.log(`\n校验完成：${errors.length} 个错误，${warnings.length} 个警告`);
   process.exit(errors.length ? 1 : 0);
 }
 
-module.exports = { validate, validateIelts };
+module.exports = { validate, validateIelts, validatePath };
