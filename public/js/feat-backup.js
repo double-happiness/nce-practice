@@ -92,6 +92,7 @@
       cell(info['global-vocab'], info['global-vocab'] && info['global-vocab'].tests, '总词汇量测次') +
       cell(info.dialogues, info.dialogues && info.dialogues.attempts, '情景对话练习轮次') +
       cell(info.exams, info.exams && info.exams.count, '测验次数') +
+      cell(info.path, info.path && info.path.runs, '闯关记录数') +
       '</ul>';
   }
 
@@ -137,6 +138,7 @@
     dialogues: '情景对话',
     ielts: '雅思备考',
     exams: '测验成绩',
+    path: '闯关',
   };
   const keyLabel = (k) => (KEY_LABELS[k] ? `${KEY_LABELS[k]}（${k}）` : String(k));
   const keyList = (keys) => (keys && keys.length ? keys.map(keyLabel).join('、') : '无');
@@ -260,6 +262,7 @@
   const PREVIEW_ROWS = [
     ['刷题', { progress: { attempts: ['', '条'] } }],
     ['测验', { exams: { exams: ['', '次'] } }],
+    ['闯关', { path: { runs: ['', '条'], placements: ['定级', '次'] } }],
     ['错题复习', { srs: { items: ['', '道'] } }],
     ['生词', { vocab: { stars: ['', '个'] } }],
     ['背单词', { words: { states: ['', '个'] } }],
