@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "bad-day.st1",
+  "unit": "bad-day",
+  "title": "A Bad Morning for Ryan Bell",
+  "titleCn": "瑞安·贝尔的倒霉上午",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ryan",
+      "name": "Ryan"
+    },
+    {
+      "id": "secretary",
+      "name": "Secretary"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ryan had a job interview at ten, but his alarm did not ring.",
+      "cn": "瑞安十点有个求职面试，可是他的闹钟没响。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He jumped out of bed, slipped on the wet floor and hurt his knee.",
+      "cn": "他从床上跳起来，在湿地板上滑倒，伤了膝盖。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Before he left, he spilt coffee on his only white shirt.",
+      "cn": "出门前，他把咖啡洒在了唯一一件白衬衫上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then his bus had a small accident. Luckily, everyone was fine.",
+      "cn": "接着，他坐的公交车出了个小事故。幸好大家都没事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When he got to the office, it was half past eleven.",
+      "cn": "他到办公室的时候，已经十一点半了。"
+    },
+    {
+      "speaker": "secretary",
+      "en": "I'm sorry. The manager waited for an hour, and then she went out.",
+      "cn": "很抱歉，经理等了一个小时，后来就出去了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ryan was hungry, so he went to the café next door.",
+      "cn": "瑞安饿了，就去了隔壁的咖啡馆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was only one free chair, next to a woman in a blue jacket.",
+      "cn": "只剩一个空位，旁边坐着一位穿蓝色外套的女士。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Oh dear! Is that coffee on your shirt?",
+      "cn": "哎呀！您衬衫上那是咖啡吗？"
+    },
+    {
+      "speaker": "ryan",
+      "en": "Yes. I overslept, I fell, and then my bus crashed into a gate.",
+      "cn": "是啊。我睡过头，摔了一跤，后来公交车又撞上了大门。"
+    },
+    {
+      "speaker": "woman",
+      "en": "My morning was bad too. I waited for a man, but he didn't come.",
+      "cn": "我上午也不顺。我等一个人，可他没来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Suddenly, Ryan put down his sandwich.",
+      "cn": "瑞安突然放下了手里的三明治。"
+    },
+    {
+      "speaker": "ryan",
+      "en": "Was his name Ryan Bell?",
+      "cn": "他是不是叫瑞安·贝尔？"
+    },
+    {
+      "speaker": "woman",
+      "en": "Yes, it was. Do you know him?",
+      "cn": "对，是这个名字。您认识他？"
+    },
+    {
+      "speaker": "ryan",
+      "en": "I am Ryan Bell. I'm so sorry!",
+      "cn": "我就是瑞安·贝尔。真对不起！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The woman looked at his shirt again, and she laughed.",
+      "cn": "女士又看了看他的衬衫，笑了起来。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Well, Mr Bell, we are both here now. Tell me about your last job.",
+      "cn": "好吧，贝尔先生，现在我们都到了。说说您上一份工作吧。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "bad-day.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "瑞安出门前发生了什么？",
+      "options": [
+        "He broke a cup.",
+        "He lost his shirt.",
+        "He spilt coffee on his shirt."
+      ],
+      "answer": "He spilt coffee on his shirt.",
+      "explain": "第 3 行说 he spilt coffee on his only white shirt。"
+    },
+    {
+      "id": "bad-day.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "很抱歉，经理等了一个小时，后来就出去了。",
+        "很抱歉，经理没有等你，她十点就出去了。",
+        "很抱歉，经理等了一个小时，她现在来了。"
+      ],
+      "answer": "很抱歉，经理等了一个小时，后来就出去了。",
+      "hideLine": 6,
+      "explain": "waited for an hour 是“等了一个小时”，went out 是“出去了”。"
+    },
+    {
+      "id": "bad-day.st1.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Bell?",
+        "name",
+        "his",
+        "Was",
+        "Ryan"
+      ],
+      "answers": [
+        "Was his name Ryan Bell?"
+      ],
+      "hideLine": 13,
+      "explain": "疑问句把 Was 放在 his name 前面。"
+    },
+    {
+      "id": "bad-day.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "这位女士是谁？",
+      "options": [
+        "Ryan's neighbour",
+        "The manager",
+        "The bus driver"
+      ],
+      "answer": "The manager",
+      "explain": "经理等了一个小时，这位女士也在等瑞安·贝尔，所以她就是经理。"
+    },
+    {
+      "id": "bad-day.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "故事最后，瑞安得到了什么？",
+      "options": [
+        "A second chance",
+        "A free lunch",
+        "A new shirt"
+      ],
+      "answer": "A second chance",
+      "explain": "经理请他谈上一份工作，面试就在咖啡馆里开始了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "interview",
+      "cn": "面试"
+    },
+    {
+      "word": "alarm",
+      "cn": "闹钟"
+    },
+    {
+      "word": "slip",
+      "cn": "滑倒"
+    },
+    {
+      "word": "spilt",
+      "cn": "弄洒（spill 的过去式）"
+    },
+    {
+      "word": "accident",
+      "cn": "事故"
+    },
+    {
+      "word": "overslept",
+      "cn": "睡过头（oversleep 的过去式）"
+    }
+  ]
+}

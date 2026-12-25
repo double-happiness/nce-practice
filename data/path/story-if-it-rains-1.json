@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "if-it-rains.st1",
+  "unit": "if-it-rains",
+  "title": "Ready for Bad Weather",
+  "titleCn": "只防坏天气",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "grace",
+      "name": "Grace"
+    },
+    {
+      "id": "dan",
+      "name": "Dan"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "girl",
+      "name": "Girl"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Grace, Dan and Omar were going to walk in the mountains for a day.",
+      "cn": "格蕾丝、丹和奥马尔要去山里走一天。"
+    },
+    {
+      "speaker": "grace",
+      "en": "If it rains, we'll need these raincoats.",
+      "cn": "如果下雨，我们会需要这些雨衣。"
+    },
+    {
+      "speaker": "dan",
+      "en": "And if the temperature falls, we'll need three jumpers each.",
+      "cn": "要是气温下降，我们每人得有三件毛衣。"
+    },
+    {
+      "speaker": "omar",
+      "en": "If there's a storm, we'll sleep in the tent. I have ropes, too.",
+      "cn": "如果有暴风雨，我们就睡帐篷。我还带了绳子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Their bags were so heavy! Dan took out two bottles of water.",
+      "cn": "他们的包重极了！丹拿出了两瓶水。"
+    },
+    {
+      "speaker": "dan",
+      "en": "We won't need all this water. There'll be a lot of rain!",
+      "cn": "用不着这么多水，雨会下得很大！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They started to walk at eight. There were no clouds in the sky.",
+      "cn": "他们八点出发，天上一朵云也没有。"
+    },
+    {
+      "speaker": "grace",
+      "en": "Don't worry. The rain will come soon.",
+      "cn": "别担心，雨很快就会来的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At noon, it was thirty degrees. Everyone was hot and thirsty.",
+      "cn": "到了中午，气温三十度。大家又热又渴。"
+    },
+    {
+      "speaker": "omar",
+      "en": "We have one small bottle for three people.",
+      "cn": "我们三个人只有一小瓶水。"
+    },
+    {
+      "speaker": "dan",
+      "en": "I have three jumpers. Does anyone want to buy one?",
+      "cn": "我有三件毛衣，有谁要买一件吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They followed the trail for an hour. Then they heard some music.",
+      "cn": "他们沿着小路走了一个小时，然后听到了音乐声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A girl was sitting beside a stream with a big box of lemonade.",
+      "cn": "一个女孩坐在小溪旁边，身边有一大箱柠檬水。"
+    },
+    {
+      "speaker": "girl",
+      "en": "It's two pounds a bottle. I sold fifty yesterday.",
+      "cn": "两英镑一瓶，我昨天卖了五十瓶。"
+    },
+    {
+      "speaker": "grace",
+      "en": "We left our money at home, too! What will we do?",
+      "cn": "我们连钱也没带！怎么办？"
+    },
+    {
+      "speaker": "girl",
+      "en": "Is that a tent? If you put it up here, I can sit in the shade.",
+      "cn": "那是帐篷吗？要是你们把它搭在这儿，我就能坐在阴凉处了。"
+    },
+    {
+      "speaker": "omar",
+      "en": "A tent for a day, and three lemonades for us?",
+      "cn": "帐篷借你一天，给我们三瓶柠檬水？"
+    },
+    {
+      "speaker": "girl",
+      "en": "It's a deal! And next time, listen to the forecast.",
+      "cn": "成交！下次记得听天气预报。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They drank under the blue sky. It didn't rain for two weeks.",
+      "cn": "他们在蓝天下喝着柠檬水。之后两个星期都没有下雨。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-it-rains.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "丹为什么把水拿出来？",
+      "options": [
+        "He thinks it will rain.",
+        "The bottles are broken.",
+        "He isn't thirsty now."
+      ],
+      "answer": "He thinks it will rain.",
+      "explain": "他说 There'll be a lot of rain，觉得不缺水。"
+    },
+    {
+      "id": "if-it-rains.st1.c2",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "want",
+        "buy",
+        "anyone",
+        "one?",
+        "to",
+        "Does"
+      ],
+      "answers": [
+        "Does anyone want to buy one?"
+      ],
+      "hideLine": 11,
+      "explain": "疑问句把 Does 放在主语 anyone 前面，动词 want 用原形。"
+    },
+    {
+      "id": "if-it-rains.st1.c3",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我们连钱也没带！怎么办？",
+        "我们没带雨衣！你有吗？",
+        "我们把水也忘在家里了！谁去拿？"
+      ],
+      "answer": "我们连钱也没带！怎么办？",
+      "hideLine": 15,
+      "explain": "left our money at home 是“把钱落在家里了”。"
+    },
+    {
+      "id": "if-it-rains.st1.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "他们最后是怎么喝到柠檬水的？",
+      "options": [
+        "They lent the girl their tent.",
+        "They sold a jumper.",
+        "They bought three bottles."
+      ],
+      "answer": "They lent the girl their tent.",
+      "explain": "帐篷借给女孩一天，换来三瓶柠檬水。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "raincoat",
+      "cn": "雨衣"
+    },
+    {
+      "word": "temperature",
+      "cn": "气温"
+    },
+    {
+      "word": "degree",
+      "cn": "度"
+    },
+    {
+      "word": "shade",
+      "cn": "阴凉处"
+    },
+    {
+      "word": "lemonade",
+      "cn": "柠檬水"
+    },
+    {
+      "word": "forecast",
+      "cn": "天气预报"
+    }
+  ]
+}

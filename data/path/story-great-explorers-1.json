@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "id": "great-explorers.st1",
+  "unit": "great-explorers",
+  "title": "All Is Well",
+  "titleCn": "一切正常",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "captain",
+      "name": "Captain Hart"
+    },
+    {
+      "id": "tom",
+      "name": "Tom"
+    },
+    {
+      "id": "jack",
+      "name": "Jack"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "In May 1890, Captain Hart and nine sailors set sail for the north.",
+      "cn": "1890 年 5 月，哈特船长和九名水手起航前往北方。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every night, the captain wrote in his big black book.",
+      "cn": "每天晚上，船长都在他那本黑色大本子上写字。"
+    },
+    {
+      "speaker": "tom",
+      "en": "What do you write in there, Captain?",
+      "cn": "船长，您在里面写些什么？"
+    },
+    {
+      "speaker": "captain",
+      "en": "Everything, Tom. A good captain always writes everything.",
+      "cn": "什么都写，汤姆。好船长总是什么都记下来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the first night, the cook lost all the salt.",
+      "cn": "第一天夜里，厨师把盐全弄丢了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the second week, a storm broke the sail.",
+      "cn": "第二周，暴风雨弄坏了船帆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They made a new sail from their blankets, and everyone slept in coats.",
+      "cn": "他们用毯子做了一面新帆，大家只好穿着大衣睡觉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In July, the anchor fell into the sea.",
+      "cn": "七月，船锚掉进了海里。"
+    },
+    {
+      "speaker": "jack",
+      "en": "Captain, how can we stop the ship now?",
+      "cn": "船长，现在我们怎么停船呢？"
+    },
+    {
+      "speaker": "captain",
+      "en": "Slowly, Jack. Very slowly.",
+      "cn": "慢慢停，杰克，要很慢很慢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In August, a white bear climbed onto the ship and ate their dinner.",
+      "cn": "八月，一头白熊爬上船，吃掉了他们的晚餐。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The sailors sat on the cabin roof all night and sang songs to the bear.",
+      "cn": "水手们在船舱顶上坐了一整夜，还给熊唱歌。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In December, all ten men came home alive.",
+      "cn": "十二月，十个人全都活着回了家。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a big party, and Tom opened the captain's book.",
+      "cn": "大家开了一场盛大的聚会，汤姆打开了船长的本子。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Listen, everyone! \"The second week. All is well.\"",
+      "cn": "大家听着！“第二周。一切正常。”"
+    },
+    {
+      "speaker": "jack",
+      "en": "What about the bear? Read the page about the bear!",
+      "cn": "那头熊呢？念念写熊的那一页！"
+    },
+    {
+      "speaker": "tom",
+      "en": "\"A visitor came to dinner. All is well.\"",
+      "cn": "“有位客人来吃晚饭。一切正常。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The sailors laughed and laughed. The captain drank his tea.",
+      "cn": "水手们笑个不停。船长喝着他的茶。"
+    },
+    {
+      "speaker": "captain",
+      "en": "You all came home. So all was well.",
+      "cn": "你们都回来了，所以一切正常。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "great-explorers.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "船长说他在本子里写什么？",
+      "options": [
+        "Only the weather",
+        "Letters to his wife",
+        "Everything"
+      ],
+      "answer": "Everything",
+      "explain": "船长说 A good captain always writes everything。"
+    },
+    {
+      "id": "great-explorers.st1.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "水手们为什么穿着大衣睡觉？",
+      "options": [
+        "They lost their beds.",
+        "Their blankets became a sail.",
+        "The captain liked coats."
+      ],
+      "answer": "Their blankets became a sail.",
+      "explain": "他们用毯子做了新帆，所以没有毯子盖了。"
+    },
+    {
+      "id": "great-explorers.st1.c3",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "八月，一头白熊爬上船，吃掉了他们的晚餐。",
+        "八月，一头白熊跳进海里，丢掉了它的晚餐。",
+        "十月，一头白熊爬上船，睡在了他们床上。"
+      ],
+      "answer": "八月，一头白熊爬上船，吃掉了他们的晚餐。",
+      "hideLine": 11,
+      "explain": "August 是八月，climbed onto the ship 是爬上船，ate their dinner 是吃掉晚餐。"
+    },
+    {
+      "id": "great-explorers.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "bear!",
+        "page",
+        "Read",
+        "about",
+        "the",
+        "the"
+      ],
+      "answers": [
+        "Read the page about the bear!"
+      ],
+      "hideLine": 16,
+      "explain": "祈使句用动词 Read 开头，about the bear 说明是哪一页。"
+    },
+    {
+      "id": "great-explorers.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "船长为什么觉得“一切正常”？",
+      "options": [
+        "The ship was new.",
+        "Nobody was lost.",
+        "He didn't see the bear."
+      ],
+      "answer": "Nobody was lost.",
+      "explain": "他说 You all came home：人都平安回来了，这最重要。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "set sail",
+      "cn": "起航"
+    },
+    {
+      "word": "sail",
+      "cn": "船帆"
+    },
+    {
+      "word": "blanket",
+      "cn": "毯子"
+    },
+    {
+      "word": "anchor",
+      "cn": "锚"
+    },
+    {
+      "word": "bear",
+      "cn": "熊"
+    },
+    {
+      "word": "alive",
+      "cn": "活着的"
+    },
+    {
+      "word": "all is well",
+      "cn": "一切正常"
+    }
+  ]
+}

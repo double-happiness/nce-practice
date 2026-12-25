@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "recipe-steps",
+  "points": [
+    {
+      "id": "recipe-steps.g1",
+      "title": "说做法：动词直接开头",
+      "explain": "菜谱里的每一步都用动词原形开头，不说 you：Cut the bread。提醒别做，用 Don't 加动词原形。代替前面说过的东西，用 it 或 them，放在动词后面：Peel them。中文常省掉“它”，英语不能省。",
+      "pattern": "动词原形 + 食材；Don't + 动词原形 + 食材",
+      "examples": [
+        {
+          "en": "Wash the rice twice.",
+          "cn": "把米洗两遍。"
+        },
+        {
+          "en": "Don't cut the meat now.",
+          "cn": "现在别切肉。"
+        },
+        {
+          "en": "Peel the carrots and slice them.",
+          "cn": "把胡萝卜削皮，再切成片。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Take the eggs and boil.",
+          "right": "Take the eggs and boil them.",
+          "why": "中文说“拿鸡蛋煮”就够了，英语要说清煮什么，加 them。"
+        },
+        {
+          "wrong": "You are add some sugar.",
+          "right": "Add some sugar.",
+          "why": "说步骤直接用动词开头，不加 you are。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "recipe-steps.g1.q1",
+          "stem": "___ the butter in a small pan.",
+          "cn": "用小锅加热黄油。",
+          "options": [
+            "To heat",
+            "Heat",
+            "Heating",
+            "Heats"
+          ],
+          "answer": "Heat",
+          "explain": "说步骤用动词原形开头。"
+        },
+        {
+          "id": "recipe-steps.g1.q2",
+          "stem": "___ put the glass in the oven. It isn't safe.",
+          "cn": "",
+          "options": [
+            "Don't",
+            "Not",
+            "Doesn't",
+            "No"
+          ],
+          "answer": "Don't",
+          "explain": "叫人别做，用 Don't 加动词原形。"
+        },
+        {
+          "id": "recipe-steps.g1.q3",
+          "stem": "These onions are clean. Now cut ___ into slices.",
+          "cn": "",
+          "options": [
+            "it",
+            "they",
+            "them",
+            "their"
+          ],
+          "answer": "them",
+          "explain": "onions 是复数，放在动词后面用 them。"
+        }
+      ],
+      "related": [
+        "祈使句",
+        "人称代词"
+      ]
+    },
+    {
+      "id": "recipe-steps.g2",
+      "title": "排顺序：first, then, next, finally",
+      "explain": "第一步用 first，中间用 then 或 next，最后一步用 finally。它们放在句首最清楚。first、next、finally 后面常加逗号，then 后面一般不加。then 不能直接连接两句话，前面要加 and，或者另起一句。",
+      "pattern": "First, … Then … Next, … Finally, …",
+      "examples": [
+        {
+          "en": "First, find a big bowl.",
+          "cn": "首先，找一个大碗。"
+        },
+        {
+          "en": "Then add two cups of milk.",
+          "cn": "然后加两杯牛奶。"
+        },
+        {
+          "en": "Finally, put the cake in the fridge.",
+          "cn": "最后，把蛋糕放进冰箱。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Wash the pan, then you dry it, then put it away, finally.",
+          "right": "First, wash the pan. Then dry it. Finally, put it away.",
+          "why": "一步说一句，顺序词放在句首，听的人才跟得上。"
+        },
+        {
+          "wrong": "At first, peel the garlic.",
+          "right": "First, peel the garlic.",
+          "why": "at first 说的是“起初（后来变了）”，讲步骤用 first。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "recipe-steps.g2.q1",
+          "stem": "___, wash the vegetables. Then cut them.",
+          "cn": "",
+          "options": [
+            "Finally",
+            "Until",
+            "First",
+            "Because"
+          ],
+          "answer": "First",
+          "explain": "后一句是 Then，所以这是第一步。"
+        },
+        {
+          "id": "recipe-steps.g2.q2",
+          "stem": "Boil the noodles, and ___ add the sauce.",
+          "cn": "",
+          "options": [
+            "until",
+            "then",
+            "because",
+            "of"
+          ],
+          "answer": "then",
+          "explain": "先煮，再加酱，用 and then。"
+        },
+        {
+          "id": "recipe-steps.g2.q3",
+          "stem": "Mix it. Bake it. ___, eat it with your friends.",
+          "cn": "",
+          "options": [
+            "Finally",
+            "First",
+            "First of all",
+            "Until"
+          ],
+          "answer": "Finally",
+          "explain": "做好以后吃，是最后一步。"
+        }
+      ],
+      "related": [
+        "祈使句",
+        "连接词"
+      ]
+    },
+    {
+      "id": "recipe-steps.g3",
+      "title": "到……为止：until",
+      "explain": "until 说一件事一直做到什么时候。后面可以接时间：until six；也可以接一句话：until it is brown。for 说的是多长时间：for ten minutes。Don't … until 是“到……才能做”：Don't eat until seven，七点才能吃。",
+      "pattern": "动作 + until + 时间点或一句话；动作 + for + 一段时间",
+      "examples": [
+        {
+          "en": "Leave it in the fridge until lunchtime.",
+          "cn": "把它放在冰箱里，直到午饭时间。"
+        },
+        {
+          "en": "Stir the sauce until it is smooth.",
+          "cn": "搅拌酱汁，直到它变得顺滑。"
+        },
+        {
+          "en": "Don't add the milk until the end.",
+          "cn": "到最后再加牛奶。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Boil the eggs until ten minutes.",
+          "right": "Boil the eggs for ten minutes.",
+          "why": "十分钟是一段时间，用 for；until 后面接时间点。"
+        },
+        {
+          "wrong": "Fry it until brown colour.",
+          "right": "Fry it until it is brown.",
+          "why": "until 后面接一句话时，要有主语和动词。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "recipe-steps.g3.q1",
+          "stem": "Cook the beans ___ they are soft.",
+          "cn": "",
+          "options": [
+            "at",
+            "until",
+            "for",
+            "to"
+          ],
+          "answer": "until",
+          "explain": "后面是一句话，说做到什么程度，用 until。"
+        },
+        {
+          "id": "recipe-steps.g3.q2",
+          "stem": "Boil the potatoes ___ twenty minutes.",
+          "cn": "",
+          "options": [
+            "at",
+            "on",
+            "until",
+            "for"
+          ],
+          "answer": "for",
+          "explain": "twenty minutes 是一段时间，用 for。"
+        },
+        {
+          "id": "recipe-steps.g3.q3",
+          "stem": "Don't open the door ___ nine o'clock. The shop is closed now.",
+          "cn": "九点才能开门。",
+          "options": [
+            "because",
+            "of",
+            "for",
+            "until"
+          ],
+          "answer": "until",
+          "explain": "Don't … until 表示到那时才可以做。"
+        }
+      ],
+      "related": [
+        "时间状语从句",
+        "介词"
+      ]
+    }
+  ]
+}

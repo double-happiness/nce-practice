@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "since-then.st2",
+  "unit": "since-then",
+  "title": "Table Seven",
+  "titleCn": "七号桌",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rita",
+      "name": "Rita"
+    },
+    {
+      "id": "joe",
+      "name": "Joe"
+    },
+    {
+      "id": "man",
+      "name": "Old man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "There was always a small card on table seven at Rita's restaurant.",
+      "cn": "丽塔餐馆的七号桌上，总放着一张小卡片。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Why does it say \"Reserved\"? Nobody ever sits there.",
+      "cn": "为什么写着“已预订”？那儿从来没人坐。"
+    },
+    {
+      "speaker": "rita",
+      "en": "Somebody booked it, and I've kept it for thirty years.",
+      "cn": "有人订了这张桌子，我留了三十年了。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Thirty years? I haven't been alive for thirty years!",
+      "cn": "三十年？我都还没活到三十岁呢！"
+    },
+    {
+      "speaker": "rita",
+      "en": "He was my first customer. I had no money and no other guests.",
+      "cn": "他是我的第一位客人。那时我没有钱，也没有别的客人。"
+    },
+    {
+      "speaker": "rita",
+      "en": "He paid me fifty pounds for a bowl of soup.",
+      "cn": "一碗汤，他付了我五十英镑。"
+    },
+    {
+      "speaker": "rita",
+      "en": "Then he said, \"Keep this table for me. I'll come back.\"",
+      "cn": "然后他说：“把这张桌子给我留着，我会回来的。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, it was raining, and the restaurant was full.",
+      "cn": "那天晚上下着雨，餐馆坐满了人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An old man came in with a wet hat and a walking stick.",
+      "cn": "一位老人走进来，帽子湿了，手里拄着拐杖。"
+    },
+    {
+      "speaker": "joe",
+      "en": "I'm sorry, sir. We haven't got a free table.",
+      "cn": "对不起，先生。我们没有空桌了。"
+    },
+    {
+      "speaker": "man",
+      "en": "That's all right. I booked one, but it was a long time ago.",
+      "cn": "没关系。我订过一张，不过是很久以前了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Joe ran to the kitchen, and Rita dropped a plate.",
+      "cn": "乔跑进厨房，丽塔惊得掉了一个盘子。"
+    },
+    {
+      "speaker": "rita",
+      "en": "You're late, sir. Your soup is cold!",
+      "cn": "先生，您来晚了。您的汤都凉了！"
+    },
+    {
+      "speaker": "man",
+      "en": "I've lived abroad since that night. Have you really kept my table?",
+      "cn": "那晚以后我一直住在国外。您真的一直留着我的桌子？"
+    },
+    {
+      "speaker": "rita",
+      "en": "Of course. Your fifty pounds bought my first oven.",
+      "cn": "当然。您那五十英镑买了我的第一台烤箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The old man sat down, and Joe took the card away.",
+      "cn": "老人坐了下来，乔把卡片拿走了。"
+    },
+    {
+      "speaker": "man",
+      "en": "Please put it back. I'm coming again tomorrow.",
+      "cn": "请放回去吧，我明天还来。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "since-then.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "七号桌有什么特别？",
+      "options": [
+        "It is broken.",
+        "It has been empty for thirty years.",
+        "It is near the kitchen."
+      ],
+      "answer": "It has been empty for thirty years.",
+      "explain": "丽塔说这张桌子她留了三十年，从来没人坐。"
+    },
+    {
+      "id": "since-then.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "然后他说：“把这张桌子给我留着，我会回来的。”",
+        "然后他说：“把这张桌子卖给我，我要搬走。”",
+        "然后他说：“别把桌子留给我，我不会回来了。”"
+      ],
+      "answer": "然后他说：“把这张桌子给我留着，我会回来的。”",
+      "hideLine": 7,
+      "explain": "keep 是“留着”，come back 是“回来”。"
+    },
+    {
+      "id": "since-then.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "丽塔为什么掉了盘子？",
+      "options": [
+        "The plate was too hot.",
+        "Joe pushed her.",
+        "The first customer was back."
+      ],
+      "answer": "The first customer was back.",
+      "explain": "老人说很久以前订过桌子，他就是第一位客人。"
+    },
+    {
+      "id": "since-then.st2.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "my",
+        "you",
+        "kept",
+        "Have",
+        "table?",
+        "really"
+      ],
+      "answers": [
+        "Have you really kept my table?"
+      ],
+      "hideLine": 14,
+      "explain": "疑问句把 have 放到主语前，really 放在过去分词前。"
+    },
+    {
+      "id": "since-then.st2.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "老人为什么要把卡片放回去？",
+      "options": [
+        "He doesn't like the table.",
+        "He wants to eat there again.",
+        "He wants to take the card home."
+      ],
+      "answer": "He wants to eat there again.",
+      "explain": "他说明天还来，所以要继续留着桌子。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "reserved",
+      "cn": "已预订的"
+    },
+    {
+      "word": "customer",
+      "cn": "顾客"
+    },
+    {
+      "word": "guest",
+      "cn": "客人"
+    },
+    {
+      "word": "walking stick",
+      "cn": "拐杖"
+    },
+    {
+      "word": "oven",
+      "cn": "烤箱"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "id": "someone-somewhere.st2",
+  "unit": "someone-somewhere",
+  "title": "The Books Are Talking",
+  "titleCn": "会说话的书",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lane",
+      "name": "Ms Lane"
+    },
+    {
+      "id": "ava",
+      "name": "Ava"
+    },
+    {
+      "id": "finn",
+      "name": "Finn"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "There is a small book corner in Ms Lane's classroom.",
+      "cn": "莱恩老师的教室里有一个小小的图书角。"
+    },
+    {
+      "speaker": "lane",
+      "en": "Every evening, I put everything in the right place. Every morning, it's all different!",
+      "cn": "每天傍晚我都把书全部放好，可每天早上全都变了样！"
+    },
+    {
+      "speaker": "lane",
+      "en": "Is someone playing with the books?",
+      "cn": "是不是有人在玩这些书？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody says anything.",
+      "cn": "没有人说话。"
+    },
+    {
+      "speaker": "ava",
+      "en": "Ms Lane, look! Three books are standing on the top shelf.",
+      "cn": "莱恩老师，看！最上面的架子上立着三本书。"
+    },
+    {
+      "speaker": "ava",
+      "en": "The first book is \"Hello\". Then there is \"I Am New\" and \"Around Here\".",
+      "cn": "第一本叫《你好》，然后是《我是新来的》和《在这附近》。"
+    },
+    {
+      "speaker": "lane",
+      "en": "\"Hello. I am new around here.\" It's a message!",
+      "cn": "“你好，我是新来的。”这是一条留言！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, there are two different books: \"I Know\" and \"Nobody\".",
+      "cn": "第二天，架子上换成了两本书：《我认识》和《没有人》。"
+    },
+    {
+      "speaker": "ava",
+      "en": "That's so sad. I have an idea, but don't tell anyone!",
+      "cn": "太让人难过了。我有个主意，不过别告诉任何人！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After school, Ava puts four books on the top shelf.",
+      "cn": "放学后，艾娃在最上面的架子上放了四本书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, a shy boy is standing there. He is reading the names of the books.",
+      "cn": "第二天早上，一个害羞的男孩站在那里，正读着那些书名。"
+    },
+    {
+      "speaker": "finn",
+      "en": "\"Come and Sit\", \"Next to Me\", \"At Lunch\", \"My Friend\".",
+      "cn": "《过来坐》《在我旁边》《午饭时》《我的朋友》。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He turns around. Ava is waving at him.",
+      "cn": "他转过身，艾娃正朝他挥手。"
+    },
+    {
+      "speaker": "finn",
+      "en": "How do you know my secret?",
+      "cn": "你怎么知道我的秘密？"
+    },
+    {
+      "speaker": "ava",
+      "en": "That's easy, Finn. Your name is inside the first book!",
+      "cn": "很简单，芬恩。你的名字就写在第一本书里！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now there is a new message every day. Nobody wants the books in the right place.",
+      "cn": "现在每天都有新的留言，谁也不想把书放回原位了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "someone-somewhere.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "莱恩老师遇到了什么怪事？",
+      "options": [
+        "The books are in different places every morning.",
+        "Someone is taking her books home.",
+        "Nobody wants to read her books."
+      ],
+      "answer": "The books are in different places every morning.",
+      "explain": "她说每天晚上放好，早上全都变了。"
+    },
+    {
+      "id": "someone-somewhere.st2.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "第二天的两本书合起来是什么意思？",
+      "options": [
+        "Someone hasn't got any friends here.",
+        "Someone knows a secret.",
+        "Someone doesn't like books."
+      ],
+      "answer": "Someone hasn't got any friends here.",
+      "explain": "I know nobody 就是“我谁也不认识”。"
+    },
+    {
+      "id": "someone-somewhere.st2.c3",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "puts",
+        "After",
+        "top",
+        "school,",
+        "on",
+        "books",
+        "four",
+        "the",
+        "shelf.",
+        "Ava"
+      ],
+      "answers": [
+        "After school, Ava puts four books on the top shelf."
+      ],
+      "hideLine": 10,
+      "explain": "时间 After school 放在句首；“放在最上面的架子上”是 on the top shelf。"
+    },
+    {
+      "id": "someone-somewhere.st2.c4",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "《出去玩》《在我后面》《放学后》《我的老师》。",
+        "《别坐下》《在我旁边》《早饭时》《我的弟弟》。",
+        "《过来坐》《在我旁边》《午饭时》《我的朋友》。"
+      ],
+      "answer": "《过来坐》《在我旁边》《午饭时》《我的朋友》。",
+      "hideLine": 12,
+      "explain": "Next to Me 是“在我旁边”，At Lunch 是“午饭时”。"
+    },
+    {
+      "id": "someone-somewhere.st2.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "艾娃怎么知道是芬恩？",
+      "options": [
+        "His name is in one of the books.",
+        "She sees him in the evening.",
+        "Ms Lane tells her his name."
+      ],
+      "answer": "His name is in one of the books.",
+      "explain": "她说 Your name is inside the first book。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "message",
+      "cn": "留言"
+    },
+    {
+      "word": "top",
+      "cn": "最上面的"
+    },
+    {
+      "word": "shy",
+      "cn": "害羞的"
+    },
+    {
+      "word": "around here",
+      "cn": "在这附近"
+    },
+    {
+      "word": "idea",
+      "cn": "主意"
+    }
+  ]
+}

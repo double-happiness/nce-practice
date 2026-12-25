@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "id": "house-rules.st1",
+  "unit": "house-rules",
+  "title": "A Very Strange Rule",
+  "titleCn": "一条很奇怪的规则",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "olga",
+      "name": "Olga"
+    },
+    {
+      "id": "reed",
+      "name": "Mr Reed"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Olga is staying at a small guest house by the sea. There is a list of rules on her door.",
+      "cn": "奥尔加住在海边的一家小民宿里。她的房门上贴着一张规则表。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rule one: You must take off your shoes. Rule two: You mustn't smoke.",
+      "cn": "第一条：必须脱鞋。第二条：不准抽烟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The rules are all normal. Then Olga reads rule nine.",
+      "cn": "这些规则都很普通。接着，奥尔加读到了第九条。"
+    },
+    {
+      "speaker": "olga",
+      "en": "\"You mustn't feed the clock.\" Feed the clock?",
+      "cn": "“不准喂钟。”喂钟？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She goes down to reception. Mr Reed is standing behind the desk.",
+      "cn": "她下楼来到前台，里德先生正站在桌子后面。"
+    },
+    {
+      "speaker": "olga",
+      "en": "Do I have to obey all the rules, sir?",
+      "cn": "先生，所有的规则我都得遵守吗？"
+    },
+    {
+      "speaker": "reed",
+      "en": "Yes, and rule nine is very important.",
+      "cn": "是的，而且第九条非常重要。"
+    },
+    {
+      "speaker": "olga",
+      "en": "But clocks don't eat!",
+      "cn": "可是钟不吃东西呀！"
+    },
+    {
+      "speaker": "reed",
+      "en": "This one does.",
+      "cn": "这个钟吃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There is a tall old clock next to him. It has a little door near the top.",
+      "cn": "他旁边有一座高高的旧钟，靠近顶部有一扇小门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six o'clock, the door opens. A round grey mouse comes out and looks at Olga.",
+      "cn": "六点钟，小门打开了，一只圆滚滚的灰老鼠走出来，看着奥尔加。"
+    },
+    {
+      "speaker": "reed",
+      "en": "This is Captain. He lives in the clock, and he comes out every hour.",
+      "cn": "这是“船长”。它住在钟里，每个整点出来一次。"
+    },
+    {
+      "speaker": "olga",
+      "en": "He's lovely! Can I give him a piece of my biscuit?",
+      "cn": "它真可爱！我可以把我的饼干分它一点吗？"
+    },
+    {
+      "speaker": "reed",
+      "en": "No, you mustn't! Everyone gives him biscuits, and now he is too big for the door.",
+      "cn": "不行，不可以！人人都给它饼干，现在它胖得快过不了那扇门了。"
+    },
+    {
+      "speaker": "reed",
+      "en": "Some days he can't get out, and then nobody knows the time!",
+      "cn": "有时候它出不来，就没有人知道几点了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Olga puts the biscuit back in her pocket. The mouse looks very sad.",
+      "cn": "奥尔加把饼干放回口袋里，老鼠看起来很伤心。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night, she writes something under rule nine.",
+      "cn": "那天晚上，她在第九条下面写了几个字。"
+    },
+    {
+      "speaker": "olga",
+      "en": "\"But you can say good morning to the clock.\"",
+      "cn": "“但是你可以跟钟说早上好。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "house-rules.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "哪一条规则让奥尔加觉得奇怪？",
+      "options": [
+        "Rule two",
+        "Rule one",
+        "Rule nine"
+      ],
+      "answer": "Rule nine",
+      "explain": "第九条说不准喂钟，她很不解。"
+    },
+    {
+      "id": "house-rules.st1.c2",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "have",
+        "Do",
+        "obey",
+        "I",
+        "all",
+        "to",
+        "sir?",
+        "rules,"
+      ],
+      "answers": [
+        "Do I have to obey all the rules, sir?"
+      ],
+      "hideLine": 6,
+      "explain": "提问用 Do 开头，have to 后面接动词原形 obey。"
+    },
+    {
+      "id": "house-rules.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "钟里面有什么？",
+      "options": [
+        "A wooden bird",
+        "A biscuit",
+        "A mouse"
+      ],
+      "answer": "A mouse",
+      "explain": "小门打开，出来的是一只灰老鼠。"
+    },
+    {
+      "id": "house-rules.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "为什么不准喂钟？",
+      "options": [
+        "The clock is too old.",
+        "The mouse is getting too big for the door.",
+        "Biscuits are expensive."
+      ],
+      "answer": "The mouse is getting too big for the door.",
+      "explain": "大家都喂饼干，老鼠太胖，出不了门。"
+    },
+    {
+      "id": "house-rules.st1.c5",
+      "afterLine": 18,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“但是你不准跟钟说早上好。”",
+        "“但是你可以跟钟说早上好。”",
+        "“但是你必须给钟吃早饭。”"
+      ],
+      "answer": "“但是你可以跟钟说早上好。”",
+      "hideLine": 18,
+      "explain": "can say 是“可以说”，good morning 是“早上好”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "guest house",
+      "cn": "民宿"
+    },
+    {
+      "word": "normal",
+      "cn": "普通的"
+    },
+    {
+      "word": "feed",
+      "cn": "喂"
+    },
+    {
+      "word": "round",
+      "cn": "圆的"
+    },
+    {
+      "word": "hour",
+      "cn": "小时"
+    }
+  ]
+}

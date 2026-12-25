@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "used-to-childhood.st2",
+  "unit": "used-to-childhood",
+  "title": "The King of the Tree House",
+  "titleCn": "树屋之王",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    },
+    {
+      "id": "grant",
+      "name": "Mr Grant"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Everyone on our street was afraid of old Mr Grant.",
+      "cn": "我们街上人人都怕老格兰特先生。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was very strict, and he hated noise.",
+      "cn": "他非常严厉，还讨厌吵闹。"
+    },
+    {
+      "speaker": "grant",
+      "en": "No football here! No shouting! Be polite, children!",
+      "cn": "这里不许踢球！不许大喊大叫！孩子们，要有礼貌！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One day, Mia and Sam found an old tree house behind the park.",
+      "cn": "一天，米娅和萨姆在公园后面发现了一座旧树屋。"
+    },
+    {
+      "speaker": "sam",
+      "en": "Look, there are some words on the wall.",
+      "cn": "看，墙上有些字。"
+    },
+    {
+      "speaker": "mia",
+      "en": "\"King Billy's house. Strict people must stay outside!\"",
+      "cn": "“比利国王的家。严厉的人不准进来！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Under the words, there was a list of rules.",
+      "cn": "那些字下面还有一张规则清单。"
+    },
+    {
+      "speaker": "sam",
+      "en": "\"Rule one: shout every day. Rule two: never wash your hands.\"",
+      "cn": "“规则一：每天都要大喊。规则二：永远不洗手。”"
+    },
+    {
+      "speaker": "mia",
+      "en": "King Billy was a very naughty boy!",
+      "cn": "比利国王可真是个淘气包！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then they heard a voice under the tree. It was Mr Grant.",
+      "cn": "这时，他们听到树下有人说话。是格兰特先生。"
+    },
+    {
+      "speaker": "grant",
+      "en": "Who is in my house?",
+      "cn": "谁在我的房子里？"
+    },
+    {
+      "speaker": "sam",
+      "en": "Your house? But it says \"King Billy\".",
+      "cn": "您的房子？可上面写的是“比利国王”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Grant's face went red.",
+      "cn": "格兰特先生的脸红了。"
+    },
+    {
+      "speaker": "grant",
+      "en": "My name is Bill. All the children used to call me the king.",
+      "cn": "我叫比尔。以前孩子们都叫我国王。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Did you use to shout every day?",
+      "cn": "您以前每天都大喊大叫吗？"
+    },
+    {
+      "speaker": "grant",
+      "en": "Yes, and my strict old neighbour was always angry with me.",
+      "cn": "是啊，我那位严厉的老邻居总生我的气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He stopped for a moment. Then he laughed.",
+      "cn": "他停了一下，然后笑了。"
+    },
+    {
+      "speaker": "grant",
+      "en": "Oh dear. Now I am the strict old neighbour!",
+      "cn": "天哪，现在我成了那个严厉的老邻居！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, there was a new rule on the wall.",
+      "cn": "第二天，墙上多了一条新规则。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Rule three: football is on Saturdays. The king is in goal.\"",
+      "cn": "“规则三：星期六踢足球，国王当守门员。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "used-to-childhood.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "格兰特先生不喜欢什么？",
+      "options": [
+        "Noise",
+        "Books",
+        "Dogs"
+      ],
+      "answer": "Noise",
+      "explain": "第 2 行说 he hated noise。"
+    },
+    {
+      "id": "used-to-childhood.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“规则一：每天都要跑步。规则二：永远不洗脸。”",
+        "“规则一：每天都要大喊。规则二：永远不洗手。”",
+        "“规则一：不许大喊。规则二：每天都要洗手。”"
+      ],
+      "answer": "“规则一：每天都要大喊。规则二：永远不洗手。”",
+      "hideLine": 8,
+      "explain": "shout every day 是每天大喊，never wash your hands 是永远不洗手。"
+    },
+    {
+      "id": "used-to-childhood.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "“比利国王”其实是谁？",
+      "options": [
+        "Sam's father",
+        "A boy from their school",
+        "Mr Grant"
+      ],
+      "answer": "Mr Grant",
+      "explain": "他问 Who is in my house?，说明树屋是他的。"
+    },
+    {
+      "id": "used-to-childhood.st2.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "shout",
+        "use",
+        "you",
+        "day?",
+        "Did",
+        "to",
+        "every"
+      ],
+      "answers": [
+        "Did you use to shout every day?"
+      ],
+      "hideLine": 15,
+      "explain": "疑问句用 Did 开头，后面是 you use to + 动词原形。"
+    },
+    {
+      "id": "used-to-childhood.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "新规则说明了什么？",
+      "options": [
+        "Mr Grant wants to play with the children.",
+        "The children can't use the tree house.",
+        "Mr Grant is moving to a new street."
+      ],
+      "answer": "Mr Grant wants to play with the children.",
+      "explain": "国王就是格兰特先生，他要和孩子们一起踢球，还当守门员。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "strict",
+      "cn": "严厉的"
+    },
+    {
+      "word": "tree house",
+      "cn": "树屋"
+    },
+    {
+      "word": "king",
+      "cn": "国王"
+    },
+    {
+      "word": "rule",
+      "cn": "规则"
+    },
+    {
+      "word": "naughty",
+      "cn": "淘气的"
+    },
+    {
+      "word": "in goal",
+      "cn": "当守门员"
+    }
+  ]
+}

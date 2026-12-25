@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "town-then-now.st1",
+  "unit": "town-then-now",
+  "title": "The Mill in the Photo",
+  "titleCn": "照片里的磨坊",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma"
+    },
+    {
+      "id": "man",
+      "name": "Old Man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nina found an old photo in her grandmother's cupboard.",
+      "cn": "尼娜在奶奶的橱柜里发现了一张老照片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a tall stone building in it. A young man stood at the door.",
+      "cn": "照片里有一座高高的石头房子，门口站着一个年轻人。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "That is your great-grandfather. He was the owner of a mill.",
+      "cn": "那是你的曾祖父。他是一座磨坊的主人。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Where was the mill, Grandma?",
+      "cn": "磨坊在哪里呢，奶奶？"
+    },
+    {
+      "speaker": "grandma",
+      "en": "It was by the river. But I left the town sixty years ago.",
+      "cn": "在河边。不过我六十年前就离开那个镇子了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, Nina took the photo to the river.",
+      "cn": "星期六，尼娜带着照片来到河边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There were shops, cafés and modern buildings, but there was no mill.",
+      "cn": "那里有商店、咖啡馆和现代建筑，却没有磨坊。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Excuse me. Was there a mill here in the past?",
+      "cn": "打扰一下，这里从前有磨坊吗？"
+    },
+    {
+      "speaker": "man",
+      "en": "Yes, there was. It closed fifty years ago.",
+      "cn": "有啊。五十年前关门了。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Oh no! Did the building disappear too?",
+      "cn": "不会吧！那座房子也没了吗？"
+    },
+    {
+      "speaker": "man",
+      "en": "No, it didn't. Look at the stone wall behind you.",
+      "cn": "没有。看看你身后的石墙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nina looked at the wall, and then she looked at the photo again.",
+      "cn": "尼娜看了看那面墙，又看了看照片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was the same round window above the same old door.",
+      "cn": "同样的圆窗，同样的旧门。"
+    },
+    {
+      "speaker": "nina",
+      "en": "But this is my swimming pool! I come here every Tuesday!",
+      "cn": "可这是我常去的游泳馆呀！我每个星期二都来！"
+    },
+    {
+      "speaker": "man",
+      "en": "And the water still comes from the river.",
+      "cn": "而且里面的水还是从这条河来的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next Tuesday, Nina came back with her grandmother.",
+      "cn": "下一个星期二，尼娜和奶奶一起回来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grandma stood at the old door, and Nina took a new photo.",
+      "cn": "奶奶站在那扇旧门前，尼娜拍了一张新照片。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "town-then-now.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "照片里的年轻人是谁？",
+      "options": [
+        "A local farmer",
+        "Nina's great-grandfather",
+        "Nina's brother"
+      ],
+      "answer": "Nina's great-grandfather",
+      "explain": "第 3 行奶奶说 That is your great-grandfather。"
+    },
+    {
+      "id": "town-then-now.st1.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "尼娜在河边看到了什么？",
+      "options": [
+        "Shops and modern buildings",
+        "An old mill",
+        "Fields and a farm"
+      ],
+      "answer": "Shops and modern buildings",
+      "explain": "第 7 行说有商店、咖啡馆和现代建筑，没有磨坊。"
+    },
+    {
+      "id": "town-then-now.st1.c3",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "mill",
+        "the",
+        "here",
+        "in",
+        "there",
+        "past?",
+        "Was",
+        "a"
+      ],
+      "answers": [
+        "Was there a mill here in the past?"
+      ],
+      "hideLine": 8,
+      "explain": "疑问句把 Was 放到 there 前面，句末的 past? 带问号。"
+    },
+    {
+      "id": "town-then-now.st1.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "老磨坊现在是什么地方？",
+      "options": [
+        "A school",
+        "A swimming pool",
+        "A café"
+      ],
+      "answer": "A swimming pool",
+      "explain": "尼娜说 this is my swimming pool。"
+    },
+    {
+      "id": "town-then-now.st1.c5",
+      "afterLine": 17,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "奶奶站在那扇旧门前，尼娜找到了一张老照片。",
+        "奶奶站在那扇旧门前，尼娜拍了一张新照片。",
+        "尼娜站在那扇旧门前，奶奶拍了一张新照片。"
+      ],
+      "answer": "奶奶站在那扇旧门前，尼娜拍了一张新照片。",
+      "hideLine": 17,
+      "explain": "Grandma stood 是奶奶站着，Nina took a new photo 是尼娜拍照。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "cupboard",
+      "cn": "橱柜"
+    },
+    {
+      "word": "great-grandfather",
+      "cn": "曾祖父"
+    },
+    {
+      "word": "owner",
+      "cn": "主人"
+    },
+    {
+      "word": "stone",
+      "cn": "石头"
+    },
+    {
+      "word": "round",
+      "cn": "圆的"
+    },
+    {
+      "word": "pool",
+      "cn": "游泳池"
+    }
+  ]
+}

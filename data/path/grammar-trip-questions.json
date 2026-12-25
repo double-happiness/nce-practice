@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "trip-questions",
+  "points": [
+    {
+      "id": "trip-questions.g1",
+      "title": "问感受：How was …?",
+      "explain": "问对方“……怎么样、好不好”，用 How was 或 How were 开头，后面放旅行、天气、饭菜这样的名词。回答常用 It was …，不用 did。看后面的名词选 was 或 were：How was the food? How were the beaches?",
+      "pattern": "How was + 单数名词 ? / How were + 复数名词 ?",
+      "examples": [
+        {
+          "en": "How was your flight?",
+          "cn": "你的航班怎么样？"
+        },
+        {
+          "en": "How were the hotels there?",
+          "cn": "那里的酒店怎么样？"
+        },
+        {
+          "en": "How was the food? It was delicious.",
+          "cn": "饭菜怎么样？很好吃。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How did your holiday?",
+          "right": "How was your holiday?",
+          "why": "问“假期怎么样”，假期是名词，要用 was。"
+        },
+        {
+          "wrong": "How was the beaches?",
+          "right": "How were the beaches?",
+          "why": "beaches 是复数，用 were。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "trip-questions.g1.q1",
+          "stem": "How ___ your trip to Egypt last month?",
+          "cn": "",
+          "options": [
+            "did",
+            "is",
+            "were",
+            "was"
+          ],
+          "answer": "was",
+          "explain": "your trip 是单数，last month 是过去，用 was。"
+        },
+        {
+          "id": "trip-questions.g1.q2",
+          "stem": "How ___ the mountains last winter?",
+          "cn": "",
+          "options": [
+            "was",
+            "were",
+            "are",
+            "did"
+          ],
+          "answer": "were",
+          "explain": "mountains 是复数，last winter 是过去，用 were。"
+        },
+        {
+          "id": "trip-questions.g1.q3",
+          "stem": "How was the lake yesterday? It ___ very cold.",
+          "cn": "",
+          "options": [
+            "did",
+            "is",
+            "were",
+            "was"
+          ],
+          "answer": "was",
+          "explain": "问句用 was，回答也用 It was。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "trip-questions.g2",
+      "title": "问细节：疑问词 + did",
+      "explain": "想问哪里、什么时候、怎么去、做了什么，把疑问词放最前面，后面跟 did，再跟“谁”和动词原形。did 已经表示过去，动词不再变：Where did you stay? 不说 stayed。",
+      "pattern": "Where / When / What / How / Why + did + 主语 + 动词原形 ?",
+      "examples": [
+        {
+          "en": "Where did they put the tent?",
+          "cn": "他们把帐篷搭在哪儿了？"
+        },
+        {
+          "en": "When did you get back from the island?",
+          "cn": "你们什么时候从岛上回来的？"
+        },
+        {
+          "en": "How long did you stay on the island?",
+          "cn": "你们在岛上住了多久？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Where you went last summer?",
+          "right": "Where did you go last summer?",
+          "why": "问句里要有 did，动词用原形 go。"
+        },
+        {
+          "wrong": "What did you bought there?",
+          "right": "What did you buy there?",
+          "why": "did 后面用动词原形 buy。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "trip-questions.g2.q1",
+          "stem": "___ did you buy at the market? Two shells and a postcard.",
+          "cn": "",
+          "options": [
+            "Where",
+            "When",
+            "Why",
+            "What"
+          ],
+          "answer": "What",
+          "explain": "回答是买的东西，问“什么”用 What。"
+        },
+        {
+          "id": "trip-questions.g2.q2",
+          "stem": "Where ___ they go last weekend?",
+          "cn": "",
+          "options": [
+            "do",
+            "was",
+            "did",
+            "were"
+          ],
+          "answer": "did",
+          "explain": "last weekend 是过去，后面的 go 是原形，用 did。"
+        },
+        {
+          "id": "trip-questions.g2.q3",
+          "stem": "How did you ___ to the coast?",
+          "cn": "",
+          "options": [
+            "get",
+            "gets",
+            "getting",
+            "got"
+          ],
+          "answer": "get",
+          "explain": "did 后面用动词原形。"
+        }
+      ],
+      "related": [
+        "一般过去时",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "trip-questions.g3",
+      "title": "没做某事：didn't + 动词原形",
+      "explain": "说过去没做某事，用 didn't，后面的动词还原成原形，所有人称都一样。如果后面接的是形容词，不是动词，就用 wasn't / weren't：The sea wasn't warm. 简短回答用 Yes, I did. / No, I didn't.",
+      "pattern": "主语 + didn't + 动词原形；主语 + wasn't / weren't + 形容词",
+      "examples": [
+        {
+          "en": "We didn't see the lake.",
+          "cn": "我们没看到那个湖。"
+        },
+        {
+          "en": "She didn't take her passport.",
+          "cn": "她没带护照。"
+        },
+        {
+          "en": "The beach wasn't very clean.",
+          "cn": "海滩不太干净。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I didn't slept in the tent.",
+          "right": "I didn't sleep in the tent.",
+          "why": "didn't 后面用动词原形 sleep。"
+        },
+        {
+          "wrong": "The hotel didn't clean.",
+          "right": "The hotel wasn't clean.",
+          "why": "clean 在这里是形容词，“不干净”用 wasn't。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "trip-questions.g3.q1",
+          "stem": "He didn't ___ any postcards last week.",
+          "cn": "",
+          "options": [
+            "sending",
+            "send",
+            "sent",
+            "sends"
+          ],
+          "answer": "send",
+          "explain": "didn't 后面用动词原形。"
+        },
+        {
+          "id": "trip-questions.g3.q2",
+          "stem": "The mountains ___ far from the hotel, so we walked.",
+          "cn": "",
+          "options": [
+            "don't",
+            "weren't",
+            "didn't",
+            "wasn't"
+          ],
+          "answer": "weren't",
+          "explain": "far 是形容词，mountains 是复数，用 weren't。"
+        },
+        {
+          "id": "trip-questions.g3.q3",
+          "stem": "Did you explore the island? No, we ___.",
+          "cn": "",
+          "options": [
+            "aren't",
+            "don't",
+            "weren't",
+            "didn't"
+          ],
+          "answer": "didn't",
+          "explain": "用 Did 提问，否定回答用 didn't。"
+        }
+      ],
+      "related": [
+        "一般过去时否定",
+        "一般过去时"
+      ]
+    }
+  ]
+}

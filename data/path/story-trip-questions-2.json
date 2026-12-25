@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "id": "trip-questions.st2",
+  "unit": "trip-questions",
+  "title": "The Wrong Backpack",
+  "titleCn": "背错的背包",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "kai",
+      "name": "Kai"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Kai got off the bus in the mountains and put on a green backpack.",
+      "cn": "凯在山里下了公交车，背上一个绿色背包。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, he opened it in the forest.",
+      "cn": "那天傍晚，他在森林里打开了背包。"
+    },
+    {
+      "speaker": "kai",
+      "en": "These aren't my things! Whose backpack is this?",
+      "cn": "这些不是我的东西！这是谁的背包？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a pink tent, a flute and a lot of chocolate in it.",
+      "cn": "里面有一顶粉色帐篷、一支长笛和很多巧克力。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His phone didn't work there, and the last bus was at five.",
+      "cn": "他的手机在那里没信号，末班车五点就开走了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Kai slept in the pink tent and ate chocolate for dinner.",
+      "cn": "于是凯睡在粉色帐篷里，晚饭吃的是巧克力。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the morning, he found a map. There was a red star on it.",
+      "cn": "早上，他找到一张地图，上面有一颗红星。"
+    },
+    {
+      "speaker": "kai",
+      "en": "What is at the red star?",
+      "cn": "红星那里有什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He walked through the forest all day and ate more chocolate.",
+      "cn": "他在森林里走了一整天，又吃了些巧克力。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finally, he arrived at a small lake. The scenery was wonderful.",
+      "cn": "最后他来到一个小湖边。那里的风景美极了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a tent by the water. It was his tent!",
+      "cn": "水边有一顶帐篷。那是他的帐篷！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A woman sat in front of it with a bowl of hot noodles.",
+      "cn": "一位女士坐在帐篷前，端着一碗热面条。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Hello! Is that my backpack?",
+      "cn": "你好！那是我的背包吗？"
+    },
+    {
+      "speaker": "kai",
+      "en": "Yes, it is. And are those my noodles?",
+      "cn": "是的。那这些是我的面条吧？"
+    },
+    {
+      "speaker": "woman",
+      "en": "Yes. Sorry, I was very hungry! How was the chocolate?",
+      "cn": "是的。对不起，我太饿了！巧克力怎么样？"
+    },
+    {
+      "speaker": "kai",
+      "en": "It was good for dinner, but not for breakfast!",
+      "cn": "当晚饭还不错，当早饭可不行！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They laughed, and she gave him some noodles.",
+      "cn": "两人都笑了，她分给他一些面条。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After dinner, she played the flute under the stars.",
+      "cn": "晚饭后，她在星空下吹起了长笛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Kai didn't want his backpack back that night.",
+      "cn": "那天晚上，凯不急着要回自己的背包了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "trip-questions.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "背包里没有什么？",
+      "options": [
+        "Noodles",
+        "Chocolate",
+        "A tent"
+      ],
+      "answer": "Noodles",
+      "explain": "第 4 行说有帐篷、长笛和巧克力，没提到面条。"
+    },
+    {
+      "id": "trip-questions.st2.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "凯在红星那里找到了什么？",
+      "options": [
+        "A small lake",
+        "A bus stop",
+        "A hotel"
+      ],
+      "answer": "A small lake",
+      "explain": "他跟着地图走，第 10 行说 he arrived at a small lake。"
+    },
+    {
+      "id": "trip-questions.st2.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "that",
+        "backpack?",
+        "my",
+        "Is"
+      ],
+      "answers": [
+        "Is that my backpack?"
+      ],
+      "hideLine": 13,
+      "explain": "疑问句把 Is 放到 that 前面。"
+    },
+    {
+      "id": "trip-questions.st2.c4",
+      "afterLine": 16,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "当晚饭还不错，当早饭可不行！",
+        "晚饭很好吃，早饭也很好吃！",
+        "当早饭还不错，当晚饭可不行！"
+      ],
+      "answer": "当晚饭还不错，当早饭可不行！",
+      "hideLine": 16,
+      "explain": "good for dinner 是“当晚饭不错”，not for breakfast 是“当早饭不行”。"
+    },
+    {
+      "id": "trip-questions.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "故事最后，凯的心情怎样？",
+      "options": [
+        "He was sad about his noodles.",
+        "He was angry with the woman.",
+        "He had a good time."
+      ],
+      "answer": "He had a good time.",
+      "explain": "两人一起笑、吃面、听长笛，他也不急着换回背包。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "backpack",
+      "cn": "背包"
+    },
+    {
+      "word": "flute",
+      "cn": "长笛"
+    },
+    {
+      "word": "map",
+      "cn": "地图"
+    },
+    {
+      "word": "scenery",
+      "cn": "风景"
+    },
+    {
+      "word": "noodles",
+      "cn": "面条"
+    }
+  ]
+}

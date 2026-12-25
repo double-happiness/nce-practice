@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "id": "local-news.st1",
+  "unit": "local-news",
+  "title": "Where Is the General?",
+  "titleCn": "将军去哪儿了？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dora",
+      "name": "Dora"
+    },
+    {
+      "id": "mayor",
+      "name": "Mayor"
+    },
+    {
+      "id": "boy",
+      "name": "Boy"
+    },
+    {
+      "id": "cleaner",
+      "name": "Cleaner"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dora wrote for a small newspaper in a very quiet town.",
+      "cn": "多拉给一家小报写稿，小镇非常安静。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Tuesday morning, a boy ran into her office.",
+      "cn": "星期二早上，一个男孩跑进了她的办公室。"
+    },
+    {
+      "speaker": "boy",
+      "en": "The General has gone! Somebody has stolen the statue!",
+      "cn": "将军不见了！有人偷走了雕像！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dora ran to the square. There was only an empty stone there.",
+      "cn": "多拉跑到广场上，那里只剩下一块空空的石座。"
+    },
+    {
+      "speaker": "dora",
+      "en": "When did you last see him?",
+      "cn": "你最后一次看见他是什么时候？"
+    },
+    {
+      "speaker": "boy",
+      "en": "Last night, at about eight. There was a pigeon on his head.",
+      "cn": "昨晚八点左右，他头上还站着一只鸽子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By lunchtime, the whole town was talking about thieves.",
+      "cn": "到午饭时，全镇都在谈论小偷。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "This is terrible. I'll give a reward of one hundred pounds!",
+      "cn": "太可怕了。我愿出一百英镑的酬金！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dora looked at the ground. She found some water and white soap.",
+      "cn": "多拉看了看地面，发现了一些水和白色的肥皂。"
+    },
+    {
+      "speaker": "dora",
+      "en": "Thieves don't usually bring soap.",
+      "cn": "小偷一般不会带肥皂。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She followed the water to a big garage behind the council building.",
+      "cn": "她跟着水迹走到了议会大楼后面的一个大车库。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Inside, a woman was singing and washing a very large ear.",
+      "cn": "里面，一个女人正唱着歌，洗着一只很大的耳朵。"
+    },
+    {
+      "speaker": "cleaner",
+      "en": "Good afternoon! He hasn't had a bath since 1950.",
+      "cn": "下午好！他从 1950 年起就没洗过澡。"
+    },
+    {
+      "speaker": "dora",
+      "en": "Did you tell the mayor about this?",
+      "cn": "这件事您告诉镇长了吗？"
+    },
+    {
+      "speaker": "cleaner",
+      "en": "Of course. He asked me to do it. His note is still on his desk!",
+      "cn": "当然。就是他让我洗的，他写的便条还在他桌上呢！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The mayor's face turned as red as a tomato.",
+      "cn": "镇长的脸红得像番茄。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next headline was short: \"Mayor finds General in the bath.\"",
+      "cn": "下一期的标题很短：“镇长在浴缸里找到了将军。”"
+    },
+    {
+      "speaker": "dora",
+      "en": "And the reward, Mr Mayor?",
+      "cn": "那酬金呢，镇长先生？"
+    },
+    {
+      "speaker": "mayor",
+      "en": "Give it to the cleaner. She has done a wonderful job.",
+      "cn": "给清洁工吧。她干得非常棒。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "local-news.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "男孩最后一次看见雕像是什么时候？",
+      "options": [
+        "On Tuesday morning",
+        "Last night",
+        "Last week"
+      ],
+      "answer": "Last night",
+      "explain": "他说 Last night, at about eight。"
+    },
+    {
+      "id": "local-news.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "太可怕了。我丢了一百英镑！",
+        "太好了。我得到了一百英镑的酬金！",
+        "太可怕了。我愿出一百英镑的酬金！"
+      ],
+      "answer": "太可怕了。我愿出一百英镑的酬金！",
+      "hideLine": 8,
+      "explain": "give a reward 是“给酬金”，terrible 是“可怕”。"
+    },
+    {
+      "id": "local-news.st1.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "soap.",
+        "white",
+        "and",
+        "some water",
+        "found",
+        "She"
+      ],
+      "answers": [
+        "She found some water and white soap."
+      ],
+      "hideLine": 9,
+      "explain": "some 放在名词前，两样东西用 and 连接。"
+    },
+    {
+      "id": "local-news.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "是谁让清洁工洗雕像的？",
+      "options": [
+        "The boy",
+        "The mayor",
+        "Dora"
+      ],
+      "answer": "The mayor",
+      "explain": "He asked me to do it 里的 He 指镇长。"
+    },
+    {
+      "id": "local-news.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "雕像其实怎么了？",
+      "options": [
+        "A thief sold it.",
+        "It fell into the river.",
+        "It was in the garage for a wash."
+      ],
+      "answer": "It was in the garage for a wash.",
+      "explain": "清洁工在车库里给雕像洗澡，根本没有小偷。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "statue",
+      "cn": "雕像"
+    },
+    {
+      "word": "general",
+      "cn": "将军"
+    },
+    {
+      "word": "pigeon",
+      "cn": "鸽子"
+    },
+    {
+      "word": "reward",
+      "cn": "酬金"
+    },
+    {
+      "word": "garage",
+      "cn": "车库"
+    }
+  ]
+}

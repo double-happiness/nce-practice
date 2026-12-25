@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "id": "learning-new-things.st1",
+  "unit": "learning-new-things",
+  "title": "The Best Knight in the Room",
+  "titleCn": "全场最像的“马”",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mei",
+      "name": "Mei"
+    },
+    {
+      "id": "mr",
+      "name": "Mr Hall"
+    },
+    {
+      "id": "tom",
+      "name": "Tom"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mei wanted to learn chess, so she signed up for an evening course.",
+      "cn": "梅想学国际象棋，所以报了一门夜校课程。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Tuesday, she walked into Room 6 with a chess book.",
+      "cn": "星期二，她带着一本国际象棋书走进了 6 号教室。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There were no chessboards there, only bags of wet clay.",
+      "cn": "那里没有棋盘，只有一袋袋湿黏土。"
+    },
+    {
+      "speaker": "mr",
+      "en": "Welcome to pottery for beginners! Please sit down.",
+      "cn": "欢迎来到陶艺初学者班！请坐。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mei's form said \"Room 9\", but she was too shy to leave.",
+      "cn": "梅的表格上写着“9 号教室”，可她太害羞，不好意思离开。"
+    },
+    {
+      "speaker": "mr",
+      "en": "Today we're going to make a cup. Just enjoy playing with the clay.",
+      "cn": "今天我们要做一个杯子。尽情玩黏土就好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mei's first cup fell over. Her second cup looked like an old shoe.",
+      "cn": "梅的第一个杯子倒了。第二个杯子看起来像只旧鞋。"
+    },
+    {
+      "speaker": "mei",
+      "en": "I'm not good at making cups.",
+      "cn": "我不擅长做杯子。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Keep trying! Mine looks like a potato.",
+      "cn": "继续试！我的看着像个土豆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mei looked at her chess book. There was a horse's head on the front.",
+      "cn": "梅看了看她的国际象棋书。封面上有一个马头。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She decided to make a cup with a horse's head on it.",
+      "cn": "她决定做一个带马头的杯子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the end, Mr Hall walked around and stopped at her table.",
+      "cn": "快下课时，霍尔老师走了一圈，停在了她的桌子旁。"
+    },
+    {
+      "speaker": "mr",
+      "en": "This is the most creative cup in the room! Is it a knight?",
+      "cn": "这是全场最有创意的杯子！这是国际象棋里的“马”吗？"
+    },
+    {
+      "speaker": "mei",
+      "en": "Yes. I really wanted to learn chess. I'm in the wrong class.",
+      "cn": "是的。我其实想学国际象棋。我走错教室了。"
+    },
+    {
+      "speaker": "mr",
+      "en": "Don't worry. I teach the chess class, too. It's on Thursdays.",
+      "cn": "别担心。国际象棋课也是我教的，在星期四。"
+    },
+    {
+      "speaker": "mr",
+      "en": "Our old knight broke last week. Do you mind making another one?",
+      "cn": "我们的旧“马”上星期摔坏了。你介意再做一个吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mei kept going to both classes.",
+      "cn": "梅两门课都一直上了下去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In June, they played chess with thirty-two little clay cups.",
+      "cn": "六月，大家用三十二个小陶杯下起了国际象棋。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "learning-new-things.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "梅为什么会觉得奇怪？",
+      "options": [
+        "It was the wrong class for her.",
+        "The teacher was late.",
+        "She didn't bring a book."
+      ],
+      "answer": "It was the wrong class for her.",
+      "explain": "她想学国际象棋，这里却是陶艺课。"
+    },
+    {
+      "id": "learning-new-things.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "别试了！我的看着像个土豆。",
+        "继续试！我的看着像只鞋。",
+        "继续试！我的看着像个土豆。"
+      ],
+      "answer": "继续试！我的看着像个土豆。",
+      "hideLine": 9,
+      "explain": "Keep trying 是“继续试”，potato 是土豆。"
+    },
+    {
+      "id": "learning-new-things.st1.c3",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "it.",
+        "She",
+        "decided",
+        "to",
+        "make",
+        "a cup",
+        "with a horse's",
+        "head",
+        "on"
+      ],
+      "answers": [
+        "She decided to make a cup with a horse's head on it."
+      ],
+      "hideLine": 11,
+      "explain": "decide 后面用 to + 动词原形。"
+    },
+    {
+      "id": "learning-new-things.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "国际象棋课的老师是谁？",
+      "options": [
+        "Tom",
+        "Mr Hall",
+        "Another teacher"
+      ],
+      "answer": "Mr Hall",
+      "explain": "他说 I teach the chess class, too。"
+    },
+    {
+      "id": "learning-new-things.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "最后他们用什么下棋？",
+      "options": [
+        "Real horses",
+        "Old shoes",
+        "Little cups"
+      ],
+      "answer": "Little cups",
+      "explain": "最后一行说用的是 little clay cups。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "clay",
+      "cn": "黏土"
+    },
+    {
+      "word": "knight",
+      "cn": "（国际象棋的）马"
+    },
+    {
+      "word": "chessboard",
+      "cn": "棋盘"
+    },
+    {
+      "word": "fall over",
+      "cn": "倒下"
+    },
+    {
+      "word": "creative",
+      "cn": "有创意的"
+    }
+  ]
+}

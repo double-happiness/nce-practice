@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "made-in-town",
+  "points": [
+    {
+      "id": "made-in-town.g1",
+      "title": "东西怎样被做：is / are + 过去分词",
+      "explain": "关心的是东西，不是谁做的，就把东西放在句首，用被动语态。主语是单数或不可数用 is，复数用 are，后面接过去分词。分词不变，变的是 be。否定在 be 后加 not，疑问把 be 提前。中文常不说“被”，英语的 be 不能省。",
+      "pattern": "主语 + am / is / are + 过去分词",
+      "examples": [
+        {
+          "en": "Rice is eaten all over the world.",
+          "cn": "全世界的人都吃米饭。"
+        },
+        {
+          "en": "These toys are made in our town.",
+          "cn": "这些玩具是我们镇上做的。"
+        },
+        {
+          "en": "Is the bread baked here?",
+          "cn": "面包是在这里烤的吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "These bags make in China.",
+          "right": "These bags are made in China.",
+          "why": "包是被人做出来的，要用 are made。"
+        },
+        {
+          "wrong": "The shop is clean every night by Tom.",
+          "right": "The shop is cleaned every night by Tom.",
+          "why": "be 后面用过去分词 cleaned。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "made-in-town.g1.q1",
+          "stem": "The windows ___ washed every month.",
+          "cn": "窗户每个月清洗一次。",
+          "options": [
+            "is",
+            "do",
+            "are",
+            "have"
+          ],
+          "answer": "are",
+          "explain": "windows 是复数，用 are。"
+        },
+        {
+          "id": "made-in-town.g1.q2",
+          "stem": "English is ___ in many countries.",
+          "cn": "许多国家说英语。",
+          "options": [
+            "speak",
+            "spoken",
+            "speaks",
+            "spoke"
+          ],
+          "answer": "spoken",
+          "explain": "is 后面用过去分词 spoken。"
+        },
+        {
+          "id": "made-in-town.g1.q3",
+          "stem": "___ this cheese made from milk?",
+          "cn": "这种奶酪是用牛奶做的吗？",
+          "options": [
+            "Does",
+            "Are",
+            "Do",
+            "Is"
+          ],
+          "answer": "Is",
+          "explain": "被动的疑问句把 be 提前，cheese 是单数。"
+        }
+      ],
+      "related": [
+        "被动语态"
+      ]
+    },
+    {
+      "id": "made-in-town.g2",
+      "title": "过去怎样被做：was / were + 过去分词",
+      "explain": "事情发生在过去，把 be 换成 was / were，过去分词不变。常和 in 1900、last year、ago 一起用。要说是谁做的，在后面加 by + 人；不知道或不重要就不说。提问说 When was it built?，不要用 did。",
+      "pattern": "主语 + was / were + 过去分词（+ by + 人）",
+      "examples": [
+        {
+          "en": "The bridge was opened in 1932.",
+          "cn": "这座桥 1932 年通车。"
+        },
+        {
+          "en": "The photos were taken by my sister.",
+          "cn": "照片是我姐姐拍的。"
+        },
+        {
+          "en": "When was this letter written?",
+          "cn": "这封信是什么时候写的？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The school built in 1980.",
+          "right": "The school was built in 1980.",
+          "why": "学校是被建的，不能少了 was。"
+        },
+        {
+          "wrong": "When did the house built?",
+          "right": "When was the house built?",
+          "why": "被动的疑问句把 was 提前，不用 did。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "made-in-town.g2.q1",
+          "stem": "The cakes ___ made this morning.",
+          "cn": "这些蛋糕是今天早上做的。",
+          "options": [
+            "was",
+            "were",
+            "did",
+            "are"
+          ],
+          "answer": "were",
+          "explain": "cakes 是复数，this morning 已经过去，用 were。"
+        },
+        {
+          "id": "made-in-town.g2.q2",
+          "stem": "This song was written ___ a teacher.",
+          "cn": "这首歌是一位老师写的。",
+          "options": [
+            "from",
+            "of",
+            "at",
+            "by"
+          ],
+          "answer": "by",
+          "explain": "说出做事的人用 by。"
+        },
+        {
+          "id": "made-in-town.g2.q3",
+          "stem": "My bike was ___ last night.",
+          "cn": "我的自行车昨晚被偷了。",
+          "options": [
+            "stolen",
+            "steal",
+            "stole",
+            "stealing"
+          ],
+          "answer": "stolen",
+          "explain": "was 后面用过去分词 stolen。"
+        }
+      ],
+      "related": [
+        "被动语态",
+        "一般过去时"
+      ]
+    },
+    {
+      "id": "made-in-town.g3",
+      "title": "made 后面用哪个词：of / in / by",
+      "explain": "made of 接材料，made in 接产地或年份，made by 接制作的人。“手工做的”是 made by hand，hand 前不加 the 或 a。原料做完已经看不出来时，常用 made from：Paper is made from wood.",
+      "pattern": "made of + 材料 / made in + 地方 / made by + 人",
+      "examples": [
+        {
+          "en": "The table is made of glass.",
+          "cn": "这张桌子是玻璃做的。"
+        },
+        {
+          "en": "My watch was made in Japan.",
+          "cn": "我的手表是日本制造的。"
+        },
+        {
+          "en": "The cake was made by my dad.",
+          "cn": "蛋糕是我爸爸做的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The ring is made by silver.",
+          "right": "The ring is made of silver.",
+          "why": "silver 是材料，用 of。"
+        },
+        {
+          "wrong": "It was made by the hand.",
+          "right": "It was made by hand.",
+          "why": "by hand 是固定说法，中间不加 the。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "made-in-town.g3.q1",
+          "stem": "This hat is made ___ wool.",
+          "cn": "这顶帽子是羊毛的。",
+          "options": [
+            "in",
+            "of",
+            "by",
+            "at"
+          ],
+          "answer": "of",
+          "explain": "wool 是材料，用 of。"
+        },
+        {
+          "id": "made-in-town.g3.q2",
+          "stem": "These cars are made ___ Germany.",
+          "cn": "这些汽车是德国制造的。",
+          "options": [
+            "of",
+            "at",
+            "in",
+            "to"
+          ],
+          "answer": "in",
+          "explain": "Germany 是产地，用 in。"
+        },
+        {
+          "id": "made-in-town.g3.q3",
+          "stem": "This card was made ___ my students.",
+          "cn": "这张卡片是我的学生做的。",
+          "options": [
+            "by",
+            "of",
+            "in",
+            "at"
+          ],
+          "answer": "by",
+          "explain": "students 是制作的人，用 by。"
+        }
+      ],
+      "related": [
+        "被动语态",
+        "介词"
+      ]
+    }
+  ]
+}

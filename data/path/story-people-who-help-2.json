@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "people-who-help.st2",
+  "unit": "people-who-help",
+  "title": "What Is It For?",
+  "titleCn": "它是干什么用的？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "otto",
+      "name": "Otto"
+    },
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "man",
+      "name": "Shop owner"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Otto was an inventor who never slept much.",
+      "cn": "奥托是个不怎么睡觉的发明家。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One morning, he showed his sister a strange new device.",
+      "cn": "一天早上，他给妹妹看了一个奇怪的新装置。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was round and warm, and it made a soft noise.",
+      "cn": "它圆圆的，暖暖的，还发出轻柔的声音。"
+    },
+    {
+      "speaker": "lena",
+      "en": "It's lovely, Otto. What does it do?",
+      "cn": "很可爱，奥托。它是干什么用的？"
+    },
+    {
+      "speaker": "otto",
+      "en": "I don't know yet. I was tired, and I just kept building.",
+      "cn": "我还不知道。我当时很累，就一直做个不停。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Is it a kettle?",
+      "cn": "是烧水壶吗？"
+    },
+    {
+      "speaker": "otto",
+      "en": "No, there's no place for the water.",
+      "cn": "不是，没有地方装水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They took it to a man who sold gadgets in town.",
+      "cn": "他们把它拿给镇上一个卖小器具的人看。"
+    },
+    {
+      "speaker": "man",
+      "en": "Does it cook? Does it clean? Does it tell the time?",
+      "cn": "它会做饭吗？会打扫吗？会报时吗？"
+    },
+    {
+      "speaker": "otto",
+      "en": "No. It only gets warm and says \"Rrrr\".",
+      "cn": "不会。它只会变暖，然后“呼噜噜”地响。"
+    },
+    {
+      "speaker": "man",
+      "en": "Then nobody will buy it. I'm sorry.",
+      "cn": "那就没人会买了，抱歉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Otto put the device on the kitchen floor and went to bed.",
+      "cn": "奥托把装置放在厨房地板上，就去睡觉了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the morning, his cat was asleep on top of it.",
+      "cn": "到了早上，他的猫正睡在上面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The cats from next door were waiting in a queue behind her.",
+      "cn": "隔壁的几只猫正排在它后面等着。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Otto! You've made a bed that purrs!",
+      "cn": "奥托！你做了一张会打呼噜的床！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The shop owner sold two hundred of them before Christmas.",
+      "cn": "圣诞节前，店主卖出了两百个。"
+    },
+    {
+      "speaker": "otto",
+      "en": "The cat is the real inventor. I only built it.",
+      "cn": "猫才是真正的发明家，我只是动手做出来而已。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "And that night, for once, Otto slept very well.",
+      "cn": "那天晚上，奥托难得睡了个好觉。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "people-who-help.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "奥托为什么说不出它的用途？",
+      "options": [
+        "He has lost it.",
+        "He doesn't know it himself.",
+        "He wants to keep a secret."
+      ],
+      "answer": "He doesn't know it himself.",
+      "explain": "他说 I don't know yet。"
+    },
+    {
+      "id": "people-who-help.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "会。它不但会变暖，还会做饭。",
+        "不会。它只会变冷，然后就停了。",
+        "不会。它只会变暖，然后“呼噜噜”地响。"
+      ],
+      "answer": "不会。它只会变暖，然后“呼噜噜”地响。",
+      "hideLine": 10,
+      "explain": "only gets warm 是“只会变暖”。"
+    },
+    {
+      "id": "people-who-help.st2.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "morning,",
+        "was",
+        "top",
+        "the",
+        "cat",
+        "on",
+        "it.",
+        "In",
+        "his",
+        "asleep",
+        "of"
+      ],
+      "answers": [
+        "In the morning, his cat was asleep on top of it."
+      ],
+      "hideLine": 13,
+      "explain": "时间 In the morning, 放句首，on top of it 说明位置。"
+    },
+    {
+      "id": "people-who-help.st2.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "最后谁发现了它的用途？",
+      "options": [
+        "The shop owner",
+        "The cat",
+        "The plumber"
+      ],
+      "answer": "The cat",
+      "explain": "猫先睡到了上面，大家才知道它可以当猫窝。"
+    },
+    {
+      "id": "people-who-help.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "这个装置后来怎么样？",
+      "options": [
+        "It sold well.",
+        "It stopped working.",
+        "It went back to the shop."
+      ],
+      "answer": "It sold well.",
+      "explain": "圣诞节前卖出了两百个，说明很受欢迎。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "inventor",
+      "cn": "发明家"
+    },
+    {
+      "word": "device",
+      "cn": "装置"
+    },
+    {
+      "word": "gadget",
+      "cn": "小器具"
+    },
+    {
+      "word": "purr",
+      "cn": "（猫）发出呼噜声"
+    },
+    {
+      "word": "queue",
+      "cn": "队伍"
+    }
+  ]
+}

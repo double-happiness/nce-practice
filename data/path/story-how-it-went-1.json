@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "id": "how-it-went.st1",
+  "unit": "how-it-went",
+  "title": "Loose Laces",
+  "titleCn": "松开的鞋带",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "girl",
+      "name": "Girl"
+    },
+    {
+      "id": "coach",
+      "name": "Coach"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Omar trained hard for the town race every morning.",
+      "cn": "奥马尔每天早上都为镇上的赛跑刻苦训练。"
+    },
+    {
+      "speaker": "coach",
+      "en": "Start quickly, and don't stop for anything!",
+      "cn": "起跑要快，什么都别让你停下来！"
+    },
+    {
+      "speaker": "omar",
+      "en": "OK, Coach. I can do it!",
+      "cn": "好的，教练。我能行！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday, two hundred runners stood at the start.",
+      "cn": "星期天，两百名选手站在起点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar ran really well, and he was nearly at the front.",
+      "cn": "奥马尔跑得非常好，几乎跑到了最前面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he saw a small girl at the side of the road. She was crying.",
+      "cn": "这时，他看到路边有个小女孩在哭。"
+    },
+    {
+      "speaker": "girl",
+      "en": "My laces are loose, and I can't tie them!",
+      "cn": "我的鞋带开了，我不会系！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar stopped. He tied her laces carefully.",
+      "cn": "奥马尔停下来，仔细地帮她系好了鞋带。"
+    },
+    {
+      "speaker": "girl",
+      "en": "Thank you! Can you help my grandpa too?",
+      "cn": "谢谢！你也能帮帮我爷爷吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her grandpa was a runner too, but his back hurt.",
+      "cn": "她爷爷也是选手，可是他背疼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, a tall man asked politely, and then a nurse.",
+      "cn": "接着，一个高个子男人礼貌地来求助，然后是一位护士。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Can nobody in this town tie their laces?",
+      "cn": "这镇上就没有人会系鞋带吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The champion finished in twenty minutes, and the crowd clapped.",
+      "cn": "冠军用二十分钟跑完，观众鼓起掌来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar finished after an hour. He was the last runner.",
+      "cn": "奥马尔一个小时后才跑完。他是最后一名。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But everyone stood up, and they clapped loudly for five minutes.",
+      "cn": "可是所有人都站了起来，热烈鼓掌五分钟。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Why are they clapping? I ran so slowly!",
+      "cn": "他们为什么鼓掌？我跑得那么慢！"
+    },
+    {
+      "speaker": "coach",
+      "en": "Look at their feet, Omar.",
+      "cn": "奥马尔，看看他们的脚。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the coach looked down and laughed.",
+      "cn": "接着，教练低头一看，笑了。"
+    },
+    {
+      "speaker": "coach",
+      "en": "But who can tie your laces?",
+      "cn": "可谁来给你系鞋带呢？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "how-it-went.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "比赛开始时，奥马尔跑得怎么样？",
+      "options": [
+        "He ran really well.",
+        "He started late.",
+        "He fell over."
+      ],
+      "answer": "He ran really well.",
+      "explain": "第 5 行说 Omar ran really well，几乎在最前面。"
+    },
+    {
+      "id": "how-it-went.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "laces",
+        "tied",
+        "carefully.",
+        "He",
+        "her"
+      ],
+      "answers": [
+        "He tied her laces carefully."
+      ],
+      "hideLine": 8,
+      "explain": "动词后先接宾语 her laces，副词 carefully 放在句尾。"
+    },
+    {
+      "id": "how-it-went.st1.c3",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这镇上就没有人会跑步吗？",
+        "这镇上就没有人会买鞋吗？",
+        "这镇上就没有人会系鞋带吗？"
+      ],
+      "answer": "这镇上就没有人会系鞋带吗？",
+      "hideLine": 12,
+      "explain": "nobody 是“没有人”，tie their laces 是“系鞋带”。"
+    },
+    {
+      "id": "how-it-went.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "大家为什么为奥马尔鼓掌这么久？",
+      "options": [
+        "He won the race.",
+        "He helped a lot of people.",
+        "It was his birthday."
+      ],
+      "answer": "He helped a lot of people.",
+      "explain": "他一路停下来帮别人系鞋带，所以跑得最慢却得到最长的掌声。"
+    },
+    {
+      "id": "how-it-went.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "最后奥马尔的鞋怎么了？",
+      "options": [
+        "His laces were loose.",
+        "His shoes were new.",
+        "His shoes were lost."
+      ],
+      "answer": "His laces were loose.",
+      "explain": "教练问 who can tie your laces，说明奥马尔自己的鞋带也开了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "laces",
+      "cn": "鞋带"
+    },
+    {
+      "word": "loose",
+      "cn": "松开的"
+    },
+    {
+      "word": "tie",
+      "cn": "系；绑"
+    },
+    {
+      "word": "politely",
+      "cn": "有礼貌地"
+    },
+    {
+      "word": "champion",
+      "cn": "冠军"
+    },
+    {
+      "word": "clap",
+      "cn": "鼓掌"
+    }
+  ]
+}

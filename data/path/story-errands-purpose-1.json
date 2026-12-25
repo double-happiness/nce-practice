@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "errands-purpose.st1",
+  "unit": "errands-purpose",
+  "title": "Five Small Errands",
+  "titleCn": "五件小差事",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    },
+    {
+      "id": "baker",
+      "name": "Baker"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Saturday morning, Rosa gave her husband Ben a list.",
+      "cn": "星期六早上，罗莎给了丈夫本一张单子。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I need you to run five small errands for me.",
+      "cn": "我需要你帮我跑腿办五件小事。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Five? I wanted to watch the football!",
+      "cn": "五件？我本来想看足球的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "First, he went to the baker's to collect a box.",
+      "cn": "他先去面包店取一个盒子。"
+    },
+    {
+      "speaker": "baker",
+      "en": "Don't open it. Your wife told me to remind you.",
+      "cn": "别打开。您太太让我提醒您。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he went to the card shop to buy twenty envelopes.",
+      "cn": "然后他去贺卡店买了二十个信封。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He stood in a queue at the chemist to buy candles.",
+      "cn": "他又在药店排队买蜡烛。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Candles? But our lights work well!",
+      "cn": "蜡烛？可是我们家的灯好好的啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Next, he got a haircut. That was on the list, too.",
+      "cn": "接着他去理了发。这件事也在单子上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The last errand was strange. \"Go to the park to find a red balloon.\"",
+      "cn": "最后一件事很奇怪：“去公园找一个红气球。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben saw the balloon behind a big tree. Then he heard loud music.",
+      "cn": "本在一棵大树后面看到了气球。接着他听到了响亮的音乐声。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Surprise! Happy birthday, Ben!",
+      "cn": "惊喜！生日快乐，本！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twenty friends were there. Each one had a card, but no envelope.",
+      "cn": "二十个朋友都在那里。每人都有一张贺卡，但没有信封。"
+    },
+    {
+      "speaker": "ben",
+      "en": "So the envelopes were for your cards!",
+      "cn": "原来信封是装你们的贺卡用的！"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Yes, and the box is for you. Open it now.",
+      "cn": "对，盒子是给你的。现在打开吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a cake inside, and the candles were for the top.",
+      "cn": "里面是一个蛋糕，蜡烛正好插在上面。"
+    },
+    {
+      "speaker": "ben",
+      "en": "And the haircut? What was that for?",
+      "cn": "那理发呢？那是为了什么？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "For the photos, of course!",
+      "cn": "当然是为了拍照啊！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "errands-purpose.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "面包师让本做什么？",
+      "options": [
+        "Open the box at once.",
+        "Keep the box closed.",
+        "Pay for the box again."
+      ],
+      "answer": "Keep the box closed.",
+      "explain": "面包师说 Don't open it，就是让他别打开盒子。"
+    },
+    {
+      "id": "errands-purpose.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "蜡烛？可是我们家一根也没有啊！",
+        "蜡烛？我们家的灯又坏了！",
+        "蜡烛？可是我们家的灯好好的啊！"
+      ],
+      "answer": "蜡烛？可是我们家的灯好好的啊！",
+      "hideLine": 8,
+      "explain": "But 表示转折，our lights work well 是“灯好好的”。"
+    },
+    {
+      "id": "errands-purpose.st1.c3",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "a red",
+        "to find",
+        "balloon.",
+        "Go",
+        "the park",
+        "to"
+      ],
+      "answers": [
+        "Go to the park to find a red balloon."
+      ],
+      "hideLine": 10,
+      "explain": "先说去哪里，再用 to find 说明目的。"
+    },
+    {
+      "id": "errands-purpose.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "盒子里最可能是什么？",
+      "options": [
+        "A birthday cake",
+        "A new pair of shoes",
+        "Some old letters"
+      ],
+      "answer": "A birthday cake",
+      "explain": "盒子来自面包店，今天又是本的生日，还买了蜡烛。"
+    },
+    {
+      "id": "errands-purpose.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "罗莎为什么让本去理发？",
+      "options": [
+        "To save some money",
+        "To look good in the photos",
+        "To meet an old friend"
+      ],
+      "answer": "To look good in the photos",
+      "explain": "罗莎说 For the photos，是为了拍照好看。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "errand",
+      "cn": "差事"
+    },
+    {
+      "word": "candle",
+      "cn": "蜡烛"
+    },
+    {
+      "word": "balloon",
+      "cn": "气球"
+    },
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "surprise",
+      "cn": "惊喜"
+    }
+  ]
+}

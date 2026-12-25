@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "local-news.st2",
+  "unit": "local-news",
+  "title": "The Wrong Goodbye",
+  "titleCn": "登错的告别",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "frank",
+      "name": "Frank"
+    },
+    {
+      "id": "editor",
+      "name": "Editor"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "After thirty-five years, Frank Bell still drove the number 9 bus.",
+      "cn": "三十五年过去了，弗兰克·贝尔还在开 9 路公交车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One Monday, he opened the newspaper and stopped eating his toast.",
+      "cn": "一个星期一，他翻开报纸，吐司都忘了吃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The headline said, \"Bus driver Frank Bell has retired.\"",
+      "cn": "标题写着：“公交司机弗兰克·贝尔退休了。”"
+    },
+    {
+      "speaker": "frank",
+      "en": "Retired? I'm working at ten o'clock!",
+      "cn": "退休？我十点还要上班呢！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He phoned the newspaper at once.",
+      "cn": "他马上给报社打了电话。"
+    },
+    {
+      "speaker": "editor",
+      "en": "I'm so sorry, Mr Bell. We've made a terrible mistake.",
+      "cn": "非常抱歉，贝尔先生。我们犯了一个严重的错误。"
+    },
+    {
+      "speaker": "editor",
+      "en": "The driver's name was Fred Ball. We'll change it tomorrow.",
+      "cn": "那位司机叫弗雷德·鲍尔。我们明天就更正。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But that morning, a lot of people read the paper and wrote to him.",
+      "cn": "可是那天早上，很多人看了报纸，给他写了信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Tuesday, there were two hundred letters on Frank's doormat.",
+      "cn": "星期二，弗兰克家门口的地垫上有两百封信。"
+    },
+    {
+      "speaker": "woman",
+      "en": "\"You waited for me every morning. I was always late.\"",
+      "cn": "“您每天早上都等我，我总是迟到。”"
+    },
+    {
+      "speaker": "woman",
+      "en": "\"In 1998, you found my son's hat and brought it to our house.\"",
+      "cn": "“1998 年，您找到了我儿子的帽子，还送到了我们家。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Frank read all of them and forgot to have dinner.",
+      "cn": "弗兰克把信全读完了，连晚饭都忘了吃。"
+    },
+    {
+      "speaker": "frank",
+      "en": "I thought nobody looked at the driver. I was wrong!",
+      "cn": "我以为没人会注意司机。我错了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Wednesday, the editor phoned him.",
+      "cn": "星期三，编辑给他打来了电话。"
+    },
+    {
+      "speaker": "editor",
+      "en": "We've printed the truth today. Are you still angry?",
+      "cn": "今天我们登了实情。您还生气吗？"
+    },
+    {
+      "speaker": "frank",
+      "en": "Angry? No! Your mistake has made me very happy!",
+      "cn": "生气？不！你们的错误让我非常高兴！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At ten, he started the bus, and everyone on it clapped.",
+      "cn": "十点，他发动了公交车，车上所有人都鼓起掌来。"
+    },
+    {
+      "speaker": "frank",
+      "en": "Thank you. Now please sit down. I haven't retired yet!",
+      "cn": "谢谢大家。现在请坐好，我还没退休呢！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "local-news.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "报纸上的消息有什么问题？",
+      "options": [
+        "It wasn't true.",
+        "It was too short.",
+        "It had no headline."
+      ],
+      "answer": "It wasn't true.",
+      "explain": "弗兰克十点还要上班，他没有退休。"
+    },
+    {
+      "id": "local-news.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "那位司机叫弗雷德·鲍尔。我们明天就更正。",
+        "那位司机叫弗雷德·鲍尔。我们昨天已经更正了。",
+        "那位司机叫弗兰克·贝尔。我们明天就更正。"
+      ],
+      "answer": "那位司机叫弗雷德·鲍尔。我们明天就更正。",
+      "hideLine": 7,
+      "explain": "名字是 Fred Ball，will change it tomorrow 是明天更正。"
+    },
+    {
+      "id": "local-news.st2.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "信里的人为什么感谢弗兰克？",
+      "options": [
+        "He gave her a free ticket.",
+        "He taught her to drive.",
+        "He was kind to her family."
+      ],
+      "answer": "He was kind to her family.",
+      "explain": "他每天等她，还把孩子的帽子送到家里。"
+    },
+    {
+      "id": "local-news.st2.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "happy!",
+        "made",
+        "very",
+        "has",
+        "Your",
+        "me",
+        "mistake"
+      ],
+      "answers": [
+        "Your mistake has made me very happy!"
+      ],
+      "hideLine": 16,
+      "explain": "has made 是现在完成时；make + 人 + 形容词表示“让某人……”。"
+    },
+    {
+      "id": "local-news.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "最后弗兰克做了什么？",
+      "options": [
+        "He went on driving his bus.",
+        "He moved to another town.",
+        "He wrote a letter to the paper."
+      ],
+      "answer": "He went on driving his bus.",
+      "explain": "他说自己还没退休，继续开车。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "retire",
+      "cn": "退休"
+    },
+    {
+      "word": "editor",
+      "cn": "编辑"
+    },
+    {
+      "word": "mistake",
+      "cn": "错误"
+    },
+    {
+      "word": "doormat",
+      "cn": "门口的地垫"
+    },
+    {
+      "word": "clap",
+      "cn": "鼓掌"
+    }
+  ]
+}

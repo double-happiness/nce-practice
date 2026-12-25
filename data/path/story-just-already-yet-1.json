@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "just-already-yet.st1",
+  "unit": "just-already-yet",
+  "title": "Everything on the List",
+  "titleCn": "清单上的一切",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The Parker family was going to the seaside by train.",
+      "cn": "帕克一家要坐火车去海边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mum had a long list, and everybody had to help.",
+      "cn": "妈妈有一张长长的清单，每个人都得帮忙。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Have you packed the sunscreen yet?",
+      "cn": "你们把防晒霜装好了吗？"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Yes! I've already ticked it.",
+      "cn": "装好了！我已经打了勾。"
+    },
+    {
+      "speaker": "dad",
+      "en": "I've just charged the phones, and I've printed the tickets.",
+      "cn": "我刚给手机充好电，票也打印好了。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Wonderful. What about the cat?",
+      "cn": "太好了。猫呢？"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Mrs Lee has already collected her.",
+      "cn": "李太太已经把它接走了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They ticked the last box and ran out to the taxi.",
+      "cn": "他们勾完最后一项，跑出去上了出租车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the station, Mum counted the bags.",
+      "cn": "到了车站，妈妈数了数包。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Five suitcases, one tent, and we haven't forgotten anything!",
+      "cn": "五个行李箱，一顶帐篷，我们什么都没忘！"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Mum, why have we got four tickets? There are only three of us here.",
+      "cn": "妈妈，我们为什么有四张票？这儿只有三个人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everybody looked at the list again.",
+      "cn": "大家又看了一遍清单。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Oh no. We haven't brought Grandpa!",
+      "cn": "糟了。我们没带爷爷！"
+    },
+    {
+      "speaker": "mum",
+      "en": "He wasn't on the list!",
+      "cn": "清单上没写他！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Just then, a taxi stopped, and Grandpa got out with an ice cream.",
+      "cn": "就在这时，一辆出租车停下来，爷爷拿着冰淇淋下了车。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Have you bought me a coffee yet?",
+      "cn": "你们给我买咖啡了吗？"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Grandpa! We're so sorry! Are you angry?",
+      "cn": "爷爷！真对不起！您生气了吗？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Not at all. I've made a list, too. Look at number one.",
+      "cn": "一点也不。我也列了一张清单。看第一条。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It said, \"Follow the family. They always forget something.\"",
+      "cn": "上面写着：“跟上家里人。他们总会忘点什么。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "just-already-yet.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "爸爸刚做完什么事？",
+      "options": [
+        "He bought sunscreen.",
+        "He charged the phones.",
+        "He wrote the list."
+      ],
+      "answer": "He charged the phones.",
+      "explain": "just charged 表示刚充好电。"
+    },
+    {
+      "id": "just-already-yet.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "四个行李箱，两顶帐篷，我们什么都没忘！",
+        "五个行李箱，一顶帐篷，我们什么都没忘！",
+        "五个行李箱，一顶帐篷，我们忘了一样东西！"
+      ],
+      "answer": "五个行李箱，一顶帐篷，我们什么都没忘！",
+      "hideLine": 10,
+      "explain": "haven't forgotten anything 是“什么都没忘”。"
+    },
+    {
+      "id": "just-already-yet.st1.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Grandpa!",
+        "brought",
+        "haven't",
+        "We"
+      ],
+      "answers": [
+        "We haven't brought Grandpa!"
+      ],
+      "hideLine": 13,
+      "explain": "否定是 haven't + 过去分词 brought。"
+    },
+    {
+      "id": "just-already-yet.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "爷爷是怎么到车站的？",
+      "options": [
+        "By bus",
+        "On foot",
+        "By taxi"
+      ],
+      "answer": "By taxi",
+      "explain": "一辆出租车停下来，爷爷从车上下来。"
+    },
+    {
+      "id": "just-already-yet.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "爷爷为什么没有生气？",
+      "options": [
+        "He was ready for this.",
+        "He didn't want to go.",
+        "He got a free coffee."
+      ],
+      "answer": "He was ready for this.",
+      "explain": "他的清单第一条就写着家人总会忘东西，早有准备。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sunscreen",
+      "cn": "防晒霜"
+    },
+    {
+      "word": "tick",
+      "cn": "打勾"
+    },
+    {
+      "word": "collect",
+      "cn": "接走"
+    },
+    {
+      "word": "count",
+      "cn": "数"
+    },
+    {
+      "word": "follow",
+      "cn": "跟着"
+    }
+  ]
+}

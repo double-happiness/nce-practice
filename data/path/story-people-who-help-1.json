@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "people-who-help.st1",
+  "unit": "people-who-help",
+  "title": "The Yellow Glove",
+  "titleCn": "黄手套",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "bill",
+      "name": "Bill"
+    },
+    {
+      "id": "host",
+      "name": "Radio host"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora was a doctor, and she had one yellow glove on her desk.",
+      "cn": "诺拉是一位医生，她的办公桌上放着一只黄手套。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She lost the other one on a snowy night twenty years ago.",
+      "cn": "二十年前的一个雪夜，她弄丢了另一只。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She was nine then, and she was lost and very cold.",
+      "cn": "那时她九岁，迷了路，冷得要命。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A stranger stopped his taxi and drove her home for free.",
+      "cn": "一个陌生人停下出租车，免费把她送回了家。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She never learned his name. One day, she phoned a radio show.",
+      "cn": "她一直不知道他的名字。一天，她给电台节目打了电话。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I'm looking for a taxi driver who helped me in 2005.",
+      "cn": "我在找一位 2005 年帮过我的出租车司机。"
+    },
+    {
+      "speaker": "host",
+      "en": "Can you describe him?",
+      "cn": "你能描述一下他吗？"
+    },
+    {
+      "speaker": "nora",
+      "en": "He was cheerful, and he sang the whole way. Very badly!",
+      "cn": "他很开朗，一路都在唱歌，唱得很难听！"
+    },
+    {
+      "speaker": "host",
+      "en": "That's strange. A man phoned us last week, too.",
+      "cn": "真奇怪。上星期也有一位先生给我们打过电话。"
+    },
+    {
+      "speaker": "host",
+      "en": "He's looking for a little girl who left something in his taxi.",
+      "cn": "他在找一个把东西落在他出租车里的小女孩。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, an old man walked into the radio station.",
+      "cn": "第二天，一位老人走进了电台。"
+    },
+    {
+      "speaker": "bill",
+      "en": "I've kept this in my taxi for twenty years.",
+      "cn": "这个我在出租车里放了二十年。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was a small yellow glove.",
+      "cn": "那是一只小小的黄手套。"
+    },
+    {
+      "speaker": "nora",
+      "en": "You're the man who sang to me!",
+      "cn": "您就是给我唱歌的那个人！"
+    },
+    {
+      "speaker": "bill",
+      "en": "You were crying, and singing was my only idea.",
+      "cn": "当时你在哭，我只想得到唱歌这个办法。"
+    },
+    {
+      "speaker": "nora",
+      "en": "It worked. I became a doctor because a stranger was kind to me.",
+      "cn": "很管用。因为有陌生人对我好，我才当了医生。"
+    },
+    {
+      "speaker": "bill",
+      "en": "A doctor? Good. Can you look at my knee?",
+      "cn": "医生？太好了。你能帮我看看膝盖吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora laughed, and Bill started to sing again.",
+      "cn": "诺拉笑了，比尔又唱起歌来。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "people-who-help.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "二十年前，陌生人为诺拉做了什么？",
+      "options": [
+        "He took her home.",
+        "He bought her gloves.",
+        "He took her to a hospital."
+      ],
+      "answer": "He took her home.",
+      "explain": "drove her home for free 是免费送她回家。"
+    },
+    {
+      "id": "people-who-help.st1.c2",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "him?",
+        "describe",
+        "you",
+        "Can"
+      ],
+      "answers": [
+        "Can you describe him?"
+      ],
+      "hideLine": 7,
+      "explain": "请求别人用 Can you 开头，describe 后面用宾格 him。"
+    },
+    {
+      "id": "people-who-help.st1.c3",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他很开朗，一路都在唱歌，唱得很难听！",
+        "他很害羞，一路都没说话！",
+        "他很开朗，一路都在讲笑话！"
+      ],
+      "answer": "他很开朗，一路都在唱歌，唱得很难听！",
+      "hideLine": 8,
+      "explain": "cheerful 是“开朗的”，sang the whole way 是“一路唱歌”。"
+    },
+    {
+      "id": "people-who-help.st1.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "比尔这些年一直留着什么？",
+      "options": [
+        "A photo of a girl",
+        "A yellow glove",
+        "An old radio"
+      ],
+      "answer": "A yellow glove",
+      "explain": "他在出租车里留了二十年的，是一只小黄手套。"
+    },
+    {
+      "id": "people-who-help.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "诺拉为什么当了医生？",
+      "options": [
+        "Her father was a doctor.",
+        "She liked hospitals.",
+        "A stranger was kind to her."
+      ],
+      "answer": "A stranger was kind to her.",
+      "explain": "她说因为有陌生人对她好，才当了医生。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "glove",
+      "cn": "手套"
+    },
+    {
+      "word": "stranger",
+      "cn": "陌生人"
+    },
+    {
+      "word": "cheerful",
+      "cn": "开朗的"
+    },
+    {
+      "word": "describe",
+      "cn": "描述"
+    },
+    {
+      "word": "knee",
+      "cn": "膝盖"
+    }
+  ]
+}

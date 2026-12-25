@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "since-then.st1",
+  "unit": "since-then",
+  "title": "Two Pen Friends",
+  "titleCn": "两个笔友",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "iris",
+      "name": "Iris"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "girl",
+      "name": "Shop girl"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Iris and Hugo have written to each other for twenty years.",
+      "cn": "艾丽斯和雨果通信二十年了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They have never met, and they have never sent a photo.",
+      "cn": "他们从没见过面，也从没寄过照片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Last week, Hugo wrote, \"I've just moved to a new flat in Bath, near you.\"",
+      "cn": "上星期，雨果写道：“我刚搬进巴斯的一套新公寓，离你很近。”"
+    },
+    {
+      "speaker": "iris",
+      "en": "That's wonderful! I've lived in Bath since I was born!",
+      "cn": "太好了！我从出生起就住在巴斯！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They planned to meet on Saturday outside the little paper shop.",
+      "cn": "他们打算星期六在那家小纸品店外面见面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Iris went early to buy some blue writing paper.",
+      "cn": "艾丽斯提前去买一些蓝色信纸。"
+    },
+    {
+      "speaker": "girl",
+      "en": "Sorry, that man has just taken the last box.",
+      "cn": "抱歉，那位先生刚拿走了最后一盒。"
+    },
+    {
+      "speaker": "iris",
+      "en": "But I've bought that paper here since 2006!",
+      "cn": "可我从 2006 年起就在这儿买这种信纸了！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "That's funny. Me too! I came by train every spring.",
+      "cn": "真有意思，我也是！我以前每年春天都坐火车来买。"
+    },
+    {
+      "speaker": "iris",
+      "en": "Every spring? For paper?",
+      "cn": "每年春天？就为了信纸？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "My pen friend loves this blue, and I want the same paper.",
+      "cn": "我的笔友很喜欢这种蓝色，我也想用一样的纸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Iris looked at his old brown bag. There was a blue letter inside.",
+      "cn": "艾丽斯看了看他的棕色旧包，里面有一封蓝色的信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She knew the writing on the envelope very well. It was hers.",
+      "cn": "信封上的字她再熟悉不过了。那是她自己写的。"
+    },
+    {
+      "speaker": "iris",
+      "en": "Hugo? How long have you had that awful bag?",
+      "cn": "雨果？这个难看的包你用了多久了？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Iris! You told me to buy a new one in 2011!",
+      "cn": "艾丽斯！你 2011 年就叫我买个新的了！"
+    },
+    {
+      "speaker": "girl",
+      "en": "You've both been my customers for years. Have you never met?",
+      "cn": "你们俩都是我多年的老顾客了。你们从没见过吗？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "No, I was too shy. But we can share this box now.",
+      "cn": "没见过，我太害羞了。不过现在这盒纸我们可以一起用了。"
+    },
+    {
+      "speaker": "iris",
+      "en": "We don't need it. From today, we can just talk!",
+      "cn": "用不着了。从今天起，我们可以直接聊天了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "since-then.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "艾丽斯为什么高兴？",
+      "options": [
+        "Hugo has stopped writing.",
+        "Hugo has got married.",
+        "Hugo is in her city now."
+      ],
+      "answer": "Hugo is in her city now.",
+      "explain": "雨果刚搬到巴斯，而她一直住在那里。"
+    },
+    {
+      "id": "since-then.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "真可惜，我不是。我以前每年春天都坐船来买。",
+        "真有意思，我也是！我以前每年冬天都走路来买。",
+        "真有意思，我也是！我以前每年春天都坐火车来买。"
+      ],
+      "answer": "真有意思，我也是！我以前每年春天都坐火车来买。",
+      "hideLine": 9,
+      "explain": "Me too 是“我也是”，every spring 是“每年春天”。"
+    },
+    {
+      "id": "since-then.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "雨果包里那封信是谁写的？",
+      "options": [
+        "The shop girl",
+        "Iris",
+        "His sister"
+      ],
+      "answer": "Iris",
+      "explain": "It was hers 说明信封上是艾丽斯的字。"
+    },
+    {
+      "id": "since-then.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "years.",
+        "for",
+        "customers",
+        "my",
+        "been",
+        "both",
+        "You've"
+      ],
+      "answers": [
+        "You've both been my customers for years."
+      ],
+      "hideLine": 16,
+      "explain": "both 放在 have 后面、been 前面，for years 放句末。"
+    },
+    {
+      "id": "since-then.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "艾丽斯为什么说不需要信纸了？",
+      "options": [
+        "They can talk face to face.",
+        "The paper is too expensive.",
+        "She has a lot at home."
+      ],
+      "answer": "They can talk face to face.",
+      "explain": "两人住在同一座城市，可以当面聊天。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "pen friend",
+      "cn": "笔友"
+    },
+    {
+      "word": "writing paper",
+      "cn": "信纸"
+    },
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "customer",
+      "cn": "顾客"
+    },
+    {
+      "word": "awful",
+      "cn": "糟糕的"
+    }
+  ]
+}

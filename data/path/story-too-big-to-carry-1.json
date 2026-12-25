@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "too-big-to-carry.st1",
+  "unit": "too-big-to-carry",
+  "title": "The Sofa on the Stairs",
+  "titleCn": "楼梯上的沙发",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "kate",
+      "name": "Kate"
+    },
+    {
+      "id": "raj",
+      "name": "Raj"
+    },
+    {
+      "id": "bell",
+      "name": "Mrs Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, Kate moved into a flat on the third floor.",
+      "cn": "星期六，凯特搬进了四楼的一套公寓。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her friend Raj helped her with the big green sofa.",
+      "cn": "她的朋友拉杰帮她搬那张绿色的大沙发。"
+    },
+    {
+      "speaker": "raj",
+      "en": "You push and I'll pull. It isn't too heavy to lift.",
+      "cn": "你推，我拉。它没有重到抬不动。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the second floor, the sofa stopped. It couldn't go up or down.",
+      "cn": "到了三楼，沙发卡住了，上不去也下不来。"
+    },
+    {
+      "speaker": "kate",
+      "en": "The stairs are too narrow! Why didn't we measure them?",
+      "cn": "楼梯太窄了！我们怎么没量一量呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Bell opened her door, but she couldn't get past the sofa.",
+      "cn": "贝尔太太打开门，却没法从沙发旁边过去。"
+    },
+    {
+      "speaker": "bell",
+      "en": "Oh dear. I need some bread for lunch.",
+      "cn": "哎呀，我午饭还缺点面包呢。"
+    },
+    {
+      "speaker": "kate",
+      "en": "I'm so sorry! Please sit down. We have plenty of sandwiches.",
+      "cn": "真对不起！您请坐。我们有很多三明治。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Bell sat on the sofa. Then a boy from upstairs sat down, too.",
+      "cn": "贝尔太太在沙发上坐下。接着，楼上的一个男孩也坐下了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By two o'clock, seven neighbours were on the stairs with tea and cake.",
+      "cn": "到两点钟，七位邻居带着茶和蛋糕聚在楼梯上。"
+    },
+    {
+      "speaker": "raj",
+      "en": "Are all these people your friends?",
+      "cn": "这些人都是你的朋友吗？"
+    },
+    {
+      "speaker": "kate",
+      "en": "No! I met them this morning.",
+      "cn": "不是！我今天早上才认识他们。"
+    },
+    {
+      "speaker": "bell",
+      "en": "I saw that man every day for years, but I never knew his name.",
+      "cn": "那位先生我好多年天天见，却一直不知道他叫什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the evening, a carpenter from the first floor came home.",
+      "cn": "傍晚，住二楼的一位木匠回来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He looked under the sofa, laughed and took off its legs.",
+      "cn": "他看了看沙发底下，笑了，把沙发腿卸了下来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now the sofa was thin enough to go round the corner.",
+      "cn": "现在沙发够薄，可以转过拐角了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone cheered. Then they went home, and the stairs were quiet again.",
+      "cn": "大家欢呼起来。然后他们各自回家，楼梯又安静了。"
+    },
+    {
+      "speaker": "bell",
+      "en": "What a pity! There's nowhere to sit now.",
+      "cn": "真可惜！现在没地方坐了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next Saturday, Kate heard voices outside and opened her door.",
+      "cn": "下一个星期六，凯特听见外面有说话声，便打开了门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was an old bench on the stairs, and seven cups of tea.",
+      "cn": "楼梯上放着一张旧长椅，还有七杯茶。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "too-big-to-carry.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "沙发出了什么问题？",
+      "options": [
+        "It lost a leg.",
+        "It was too heavy to lift.",
+        "It couldn't move."
+      ],
+      "answer": "It couldn't move.",
+      "explain": "第 4 行说它 couldn't go up or down，卡在了楼梯上。"
+    },
+    {
+      "id": "too-big-to-carry.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "真对不起！您请坐。我们有很多三明治。",
+        "真对不起！您请进。我们没有三明治了。",
+        "真对不起！您别坐。沙发上有三明治。"
+      ],
+      "answer": "真对不起！您请坐。我们有很多三明治。",
+      "hideLine": 8,
+      "explain": "plenty of 表示“很多，足够”。"
+    },
+    {
+      "id": "too-big-to-carry.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "贝尔太太以前和那位男士熟吗？",
+      "options": [
+        "Yes, he was an old friend.",
+        "No, she never saw him before.",
+        "No, she didn't know his name."
+      ],
+      "answer": "No, she didn't know his name.",
+      "explain": "她天天见到他，却一直不知道他的名字。"
+    },
+    {
+      "id": "too-big-to-carry.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "enough",
+        "the",
+        "sofa",
+        "to",
+        "Now",
+        "corner.",
+        "thin",
+        "was",
+        "go",
+        "round",
+        "the"
+      ],
+      "answers": [
+        "Now the sofa was thin enough to go round the corner."
+      ],
+      "hideLine": 16,
+      "explain": "enough 放在 thin 后面，再接 to go。"
+    },
+    {
+      "id": "too-big-to-carry.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "邻居们为什么把长椅放在楼梯上？",
+      "options": [
+        "They wanted to stop Kate.",
+        "They wanted to meet again.",
+        "They wanted to sell it."
+      ],
+      "answer": "They wanted to meet again.",
+      "explain": "沙发搬走后没地方坐，他们搬来长椅，又聚在一起喝茶。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stairs",
+      "cn": "楼梯"
+    },
+    {
+      "word": "narrow",
+      "cn": "窄的"
+    },
+    {
+      "word": "carpenter",
+      "cn": "木匠"
+    },
+    {
+      "word": "corner",
+      "cn": "拐角"
+    },
+    {
+      "word": "bench",
+      "cn": "长椅"
+    }
+  ]
+}

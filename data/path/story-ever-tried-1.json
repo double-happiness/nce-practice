@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "ever-tried.st1",
+  "unit": "ever-tried",
+  "title": "The Man Who Did Everything",
+  "titleCn": "什么都试过的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "max",
+      "name": "Max"
+    },
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "old",
+      "name": "Old Pete"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Max loved to talk about himself, and his office knew all his stories.",
+      "cn": "马克斯最爱谈自己，全办公室的人都听过他的故事。"
+    },
+    {
+      "speaker": "max",
+      "en": "I've ridden a camel, and I've flown in a helicopter.",
+      "cn": "我骑过骆驼，还坐过直升机。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Have you ever climbed a volcano?",
+      "cn": "你爬过火山吗？"
+    },
+    {
+      "speaker": "max",
+      "en": "A volcano? I've climbed three!",
+      "cn": "火山？我爬过三座！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One Friday, Nina invited him to a small festival.",
+      "cn": "一个星期五，尼娜邀请他去参加一个小型节庆活动。"
+    },
+    {
+      "speaker": "nina",
+      "en": "It's on the island across the river. Meet me at the ferry.",
+      "cn": "在河对面的小岛上。我们在渡船那儿碰面吧。"
+    },
+    {
+      "speaker": "max",
+      "en": "The ferry? Oh... of course.",
+      "cn": "渡船？哦……当然可以。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The ferry was only two minutes from Max's front door.",
+      "cn": "渡船离马克斯家门口只有两分钟路程。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, he stood next to the little boat. His face was white.",
+      "cn": "星期六，他站在小船旁边，脸色煞白。"
+    },
+    {
+      "speaker": "old",
+      "en": "Good morning! Do you live in that blue house?",
+      "cn": "早上好！你就住在那栋蓝房子里吧？"
+    },
+    {
+      "speaker": "old",
+      "en": "I see you at the window every day, but you've never come aboard.",
+      "cn": "我每天都看见你在窗口，可你从没上过船。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Max! Have you really never been on this ferry?",
+      "cn": "马克斯！你真的从没坐过这条渡船？"
+    },
+    {
+      "speaker": "max",
+      "en": "No. And I've never been to a volcano. I read about them in books.",
+      "cn": "没有。我也没去过火山，都是在书上看来的。"
+    },
+    {
+      "speaker": "max",
+      "en": "I'm afraid of water, and I'm afraid of camels, too!",
+      "cn": "我怕水，也怕骆驼！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nina didn't laugh. She held out her hand.",
+      "cn": "尼娜没有笑。她伸出了手。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Then today is your first real story.",
+      "cn": "那今天就是你第一个真实的故事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The trip took six minutes. Max kept his eyes closed for five of them.",
+      "cn": "船开了六分钟，马克斯有五分钟都闭着眼睛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, he told everyone about it, and this time he had a photo.",
+      "cn": "星期一，他把这件事讲给大家听，而这一次，他有照片。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ever-tried.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "火山？我见过三座！",
+        "火山？我爬过三座！",
+        "火山？我一座也没爬过！"
+      ],
+      "answer": "火山？我爬过三座！",
+      "hideLine": 4,
+      "explain": "climbed three 是“爬过三座”。"
+    },
+    {
+      "id": "ever-tried.st1.c2",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "老皮特说了马克斯的什么事？",
+      "options": [
+        "He has never taken the ferry.",
+        "He has sold his house.",
+        "He has never opened his window."
+      ],
+      "answer": "He has never taken the ferry.",
+      "explain": "you've never come aboard 意思是从没上过船。"
+    },
+    {
+      "id": "ever-tried.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "马克斯的故事是从哪里来的？",
+      "options": [
+        "From his old job",
+        "From books",
+        "From Nina"
+      ],
+      "answer": "From books",
+      "explain": "他说 I read about them in books。"
+    },
+    {
+      "id": "ever-tried.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "story.",
+        "first real",
+        "your",
+        "is",
+        "today",
+        "Then"
+      ],
+      "answers": [
+        "Then today is your first real story."
+      ],
+      "hideLine": 16,
+      "explain": "first real 放在 story 前面，说明是什么样的故事。"
+    },
+    {
+      "id": "ever-tried.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "这次的故事和以前的有什么不同？",
+      "options": [
+        "It was about a camel.",
+        "It was longer.",
+        "It was true."
+      ],
+      "answer": "It was true.",
+      "explain": "这次他真的坐了船，还有照片。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ferry",
+      "cn": "渡船"
+    },
+    {
+      "word": "aboard",
+      "cn": "在船上"
+    },
+    {
+      "word": "volcano",
+      "cn": "火山"
+    },
+    {
+      "word": "afraid",
+      "cn": "害怕的"
+    },
+    {
+      "word": "festival",
+      "cn": "节庆活动"
+    }
+  ]
+}

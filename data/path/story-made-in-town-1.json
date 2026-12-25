@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "made-in-town.st1",
+  "unit": "made-in-town",
+  "title": "Made in Far Away",
+  "titleCn": "远方制造",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "seller",
+      "name": "Seller"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "reed",
+      "name": "Mrs Reed"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ben finds a blue scarf at the Saturday market.",
+      "cn": "本在周六的集市上看到一条蓝围巾。"
+    },
+    {
+      "speaker": "ben",
+      "en": "It's beautiful! Is it made of silk?",
+      "cn": "真漂亮！是丝绸的吗？"
+    },
+    {
+      "speaker": "seller",
+      "en": "No, it's wool. It was woven by hand.",
+      "cn": "不，是羊毛的，手工织的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben reads the small label. It says, \"Made in Far Away.\"",
+      "cn": "本看了看小标签，上面写着：“远方制造”。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Far Away? Is that a country?",
+      "cn": "远方？那是个国家吗？"
+    },
+    {
+      "speaker": "seller",
+      "en": "I don't know. A woman brings me two scarves every month.",
+      "cn": "我也不知道。有位女士每个月给我送两条围巾来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben buys the scarf for his mother and hides it in his room.",
+      "cn": "本买下围巾，准备送给妈妈，把它藏在自己房间里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, he hears a noise from next door. Click, clack, click, clack.",
+      "cn": "那天晚上，他听见隔壁传来声音：咔嗒，咔嗒。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Mum, what's that noise? I hear it every night.",
+      "cn": "妈妈，那是什么声音？我每天晚上都听见。"
+    },
+    {
+      "speaker": "mum",
+      "en": "I think Mrs Reed has a machine. Take her some soup and ask her.",
+      "cn": "我想里德太太家有台机器。给她送点汤，顺便问问她。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Reed opens the door. Behind her, there is a big wooden machine.",
+      "cn": "里德太太打开门，她身后有一台大大的木头机器。"
+    },
+    {
+      "speaker": "ben",
+      "en": "That blue wool! Are the scarves made here?",
+      "cn": "那蓝色的羊毛！围巾是在这里做的吗？"
+    },
+    {
+      "speaker": "reed",
+      "en": "Yes, I weave them myself. I was taught by my grandmother.",
+      "cn": "对，是我自己织的，是我奶奶教我的。"
+    },
+    {
+      "speaker": "ben",
+      "en": "But the label says \"Made in Far Away\"!",
+      "cn": "可是标签上写的是“远方制造”！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Reed laughs. She moves the roses next to her door.",
+      "cn": "里德太太笑了，拨开门边的玫瑰花。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind the flowers, there is an old sign with two words: Far Away.",
+      "cn": "花后面有一块旧牌子，上面写着两个词：Far Away（远方）。"
+    },
+    {
+      "speaker": "reed",
+      "en": "That's the name of my house. It was built in 1900.",
+      "cn": "那是我这座房子的名字，它建于 1900 年。"
+    },
+    {
+      "speaker": "ben",
+      "en": "So my mum's present travelled five metres!",
+      "cn": "原来我妈妈的礼物只走了五米远！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday, Mum opens her present. \"It's lovely! Where was it made?\"",
+      "cn": "星期天，妈妈打开礼物。“真好看！是哪里做的？”"
+    },
+    {
+      "speaker": "ben",
+      "en": "Far Away, Mum. Take some more soup there, and you can see it!",
+      "cn": "“远方”，妈妈。你再送点汤过去，就能亲眼看到了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "made-in-town.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "围巾是什么做的？",
+      "options": [
+        "Silk",
+        "Wool",
+        "Leather"
+      ],
+      "answer": "Wool",
+      "explain": "卖家说 No, it's wool。"
+    },
+    {
+      "id": "made-in-town.st1.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "本为什么去里德太太家？",
+      "options": [
+        "To buy another scarf",
+        "To borrow a machine",
+        "To ask about the noise"
+      ],
+      "answer": "To ask about the noise",
+      "explain": "本每天晚上听到声音，妈妈让他送汤，顺便问问。"
+    },
+    {
+      "id": "made-in-town.st1.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对，是我自己织的，是我奶奶教我的。",
+        "不，是我奶奶织的，她没有教我。",
+        "对，是我自己买的，是我奶奶告诉我的。"
+      ],
+      "answer": "对，是我自己织的，是我奶奶教我的。",
+      "hideLine": 13,
+      "explain": "weave them myself 是“自己织”，was taught by 是“由……教”。"
+    },
+    {
+      "id": "made-in-town.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "Far Away 到底是什么？",
+      "options": [
+        "A country in the south",
+        "The name of Mrs Reed's house",
+        "A shop at the market"
+      ],
+      "answer": "The name of Mrs Reed's house",
+      "explain": "里德太太说 That's the name of my house。"
+    },
+    {
+      "id": "made-in-town.st1.c5",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "travelled",
+        "metres!",
+        "So",
+        "present",
+        "five",
+        "mum's",
+        "my"
+      ],
+      "answers": [
+        "So my mum's present travelled five metres!"
+      ],
+      "hideLine": 18,
+      "explain": "my mum's present 是主语，后面接动词 travelled 和距离。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "scarf",
+      "cn": "围巾"
+    },
+    {
+      "word": "wool",
+      "cn": "羊毛"
+    },
+    {
+      "word": "weave",
+      "cn": "织；编"
+    },
+    {
+      "word": "label",
+      "cn": "标签"
+    },
+    {
+      "word": "sign",
+      "cn": "牌子；标志"
+    }
+  ]
+}

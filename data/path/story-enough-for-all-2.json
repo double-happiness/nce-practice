@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "id": "enough-for-all.st2",
+  "unit": "enough-for-all",
+  "title": "A Hundred Extra Loaves",
+  "titleCn": "多出来的一百条面包",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "driver",
+      "name": "Driver"
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Omar has a small café next to a mountain road. Every Friday, he orders bread on his phone.",
+      "cn": "奥马尔在山路边开了一家小咖啡馆。每个星期五，他用手机订面包。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This Friday, a very big lorry stops at the door.",
+      "cn": "这个星期五，一辆特别大的货车停在门口。"
+    },
+    {
+      "speaker": "driver",
+      "en": "Good morning! Here are your hundred and ten loaves.",
+      "cn": "早上好！这是您的一百一十条面包。"
+    },
+    {
+      "speaker": "omar",
+      "en": "A hundred and ten? I only need ten!",
+      "cn": "一百一十条？我只要十条！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar looks at his phone. Next to the words \"extra loaves\", there is the number 100.",
+      "cn": "奥马尔看了看手机。“额外的面包”几个字旁边写着数字 100。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Dad, that's too many! We only have twenty customers a day.",
+      "cn": "爸爸，太多了！我们一天只有二十位客人。"
+    },
+    {
+      "speaker": "omar",
+      "en": "I know. And look at the snow!",
+      "cn": "我知道。再看看这场雪！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There are loaves on the tables, under the chairs and next to the sink.",
+      "cn": "桌子上、椅子下、水池边，到处都是面包。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six o'clock, Lily looks out of the window.",
+      "cn": "六点钟，莉莉向窗外望去。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Dad, come and look! There are three buses outside!",
+      "cn": "爸爸，快来看！外面有三辆大巴！"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Good evening. The road is closed, and a hundred people are cold and hungry.",
+      "cn": "晚上好。路封了，一百个人又冷又饿。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Do you have enough food for us?",
+      "cn": "你们有足够的食物给我们吃吗？"
+    },
+    {
+      "speaker": "omar",
+      "en": "Enough food? We have plenty of bread! Come in!",
+      "cn": "食物够不够？我们有的是面包！快进来！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar makes three big pots of soup. Lily cuts the bread for hours.",
+      "cn": "奥马尔煮了三大锅汤，莉莉切了好几个小时的面包。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The travellers sing old songs, and the children sleep on the sofas.",
+      "cn": "旅客们唱起老歌，孩子们睡在沙发上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the morning, the road is open again. There is only half a loaf on the table.",
+      "cn": "早上，路又通了。桌子上只剩半条面包。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Thank you! Why do you have so much bread in your café?",
+      "cn": "谢谢你们！你们咖啡馆里为什么有这么多面包？"
+    },
+    {
+      "speaker": "omar",
+      "en": "That's easy. I'm terrible with phones.",
+      "cn": "这很简单，我不会用手机。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Dad, can I order the eggs this week, please?",
+      "cn": "爸爸，这周的鸡蛋可以让我来订吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "enough-for-all.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "奥马尔本来需要多少面包？",
+      "options": [
+        "A hundred loaves",
+        "A hundred and ten loaves",
+        "Ten loaves"
+      ],
+      "answer": "Ten loaves",
+      "explain": "他说 I only need ten。"
+    },
+    {
+      "id": "enough-for-all.st2.c2",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "six",
+        "At",
+        "window.",
+        "o'clock,",
+        "of",
+        "looks",
+        "out",
+        "Lily"
+      ],
+      "answers": [
+        "At six o'clock, Lily looks out of the window."
+      ],
+      "hideLine": 9,
+      "explain": "“在六点钟”放在句首；“向窗外看”是 look out of the window。"
+    },
+    {
+      "id": "enough-for-all.st2.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "食物不够了！我们没有面包！请回去吧！",
+        "食物够不够？我们有的是面包！快进来！",
+        "食物太多了？我们只有一点面包！请等一等！"
+      ],
+      "answer": "食物够不够？我们有的是面包！快进来！",
+      "hideLine": 13,
+      "explain": "plenty of bread 是“很多面包”，Come in 是“进来”。"
+    },
+    {
+      "id": "enough-for-all.st2.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "面包最后怎么样了？",
+      "options": [
+        "The travellers eat almost all of it.",
+        "Omar sells it to the driver.",
+        "Lily puts it in the freezer."
+      ],
+      "answer": "The travellers eat almost all of it.",
+      "explain": "早上桌上只剩半条面包，说明旅客几乎吃光了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "lorry",
+      "cn": "货车"
+    },
+    {
+      "word": "snow",
+      "cn": "雪"
+    },
+    {
+      "word": "extra",
+      "cn": "额外的"
+    },
+    {
+      "word": "traveller",
+      "cn": "旅客"
+    },
+    {
+      "word": "almost",
+      "cn": "几乎"
+    }
+  ]
+}

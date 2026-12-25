@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "just-already-yet.st2",
+  "unit": "just-already-yet",
+  "title": "Nearly Finished",
+  "titleCn": "快写完了",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    },
+    {
+      "id": "boss",
+      "name": "Ms Reed"
+    },
+    {
+      "id": "kate",
+      "name": "Kate"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Oscar had thirty days to write a book about birds.",
+      "cn": "奥斯卡有三十天时间写一本关于鸟的书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On day one, he bought a new pen and cleaned his desk.",
+      "cn": "第一天，他买了一支新笔，擦干净了书桌。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Good morning, Oscar. Have you started yet?",
+      "cn": "早上好，奥斯卡。你动笔了吗？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Yes! I've just finished the first page.",
+      "cn": "动了！我刚写完第一页。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That wasn't true. The page only had his name on it.",
+      "cn": "这不是真的。那页纸上只有他的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On day fifteen, Ms Reed phoned again.",
+      "cn": "第十五天，里德女士又打来了电话。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Don't worry. It's nearly finished!",
+      "cn": "别担心，快写完了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he watched the birds in his garden all afternoon.",
+      "cn": "然后他看了一下午花园里的鸟。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Oscar, you haven't written anything yet!",
+      "cn": "奥斯卡，你什么都还没写呢！"
+    },
+    {
+      "speaker": "oscar",
+      "en": "No, but I've already learned all their songs.",
+      "cn": "是没写，不过它们的歌我全学会了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On day thirty, Oscar sat down and wrote for six hours.",
+      "cn": "第三十天，奥斯卡坐下来写了六个小时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He sent it to Ms Reed. It wasn't a book. It was a letter.",
+      "cn": "他把写好的东西寄给了里德女士。那不是书，而是一封信。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Dear Ms Reed, I'm sorry. I haven't written your book.",
+      "cn": "亲爱的里德女士，对不起。我没有写出您的书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he told her about the little brown bird outside his window.",
+      "cn": "接着，他给她讲了窗外那只棕色小鸟的事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He described its song, its nest and its three hungry babies.",
+      "cn": "他写了它的歌声、它的窝，还有三只饿肚子的雏鸟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The phone rang an hour later.",
+      "cn": "一小时后，电话响了。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Oscar, I've just read your letter twice.",
+      "cn": "奥斯卡，我刚把你的信读了两遍。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Are you very angry?",
+      "cn": "您很生气吗？"
+    },
+    {
+      "speaker": "boss",
+      "en": "No. It's a wonderful first chapter. Now write chapter two!",
+      "cn": "不生气。这第一章写得太棒了。现在去写第二章吧！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "just-already-yet.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "第一天，奥斯卡写了什么？",
+      "options": [
+        "A whole page about birds",
+        "Only his name",
+        "A list of pens"
+      ],
+      "answer": "Only his name",
+      "explain": "第 5 行说纸上只有他的名字。"
+    },
+    {
+      "id": "just-already-yet.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "奥斯卡，你已经写了不少呢！",
+        "奥斯卡，你什么都不想写呢！",
+        "奥斯卡，你什么都还没写呢！"
+      ],
+      "answer": "奥斯卡，你什么都还没写呢！",
+      "hideLine": 9,
+      "explain": "haven't written anything yet 是“什么都还没写”。"
+    },
+    {
+      "id": "just-already-yet.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "奥斯卡最后交了什么？",
+      "options": [
+        "A book",
+        "A song",
+        "A letter"
+      ],
+      "answer": "A letter",
+      "explain": "他交的不是书，而是一封信。"
+    },
+    {
+      "id": "just-already-yet.st2.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "letter",
+        "just",
+        "your",
+        "I've",
+        "twice.",
+        "read"
+      ],
+      "answers": [
+        "I've just read your letter twice."
+      ],
+      "hideLine": 17,
+      "explain": "just 在 have 和过去分词中间，twice 放句末。"
+    },
+    {
+      "id": "just-already-yet.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "里德女士觉得这封信怎么样？",
+      "options": [
+        "It was too long.",
+        "It was a good start for the book.",
+        "It was full of mistakes."
+      ],
+      "answer": "It was a good start for the book.",
+      "explain": "她说这第一章写得太棒了，还让他写第二章。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "nearly",
+      "cn": "几乎"
+    },
+    {
+      "word": "garden",
+      "cn": "花园"
+    },
+    {
+      "word": "nest",
+      "cn": "鸟窝"
+    },
+    {
+      "word": "chapter",
+      "cn": "（书的）章"
+    }
+  ]
+}

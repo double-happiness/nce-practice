@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "id": "just-as-good.st1",
+  "unit": "just-as-good",
+  "title": "The Best Headphones in the Room",
+  "titleCn": "全场最好的耳机",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "victor",
+      "name": "Victor"
+    },
+    {
+      "id": "owen",
+      "name": "Owen"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mia works for a small magazine. One Friday, she tested four pairs of headphones.",
+      "cn": "米娅在一家小杂志社工作。一个星期五，她测试了四副耳机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She covered the brand names with black tape.",
+      "cn": "她用黑胶带把品牌名遮住了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor came, too. He worked for Goldwave, the most expensive brand.",
+      "cn": "维克托也来了。他在最贵的品牌金浪公司工作。"
+    },
+    {
+      "speaker": "victor",
+      "en": "This is easy. Cheap headphones are never as good as ours.",
+      "cn": "这很简单。便宜的耳机从来不如我们的好。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Then you won't mind a test. Just listen and choose.",
+      "cn": "那你不会介意测一测吧。只管听，然后选。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twelve people listened to the same song four times.",
+      "cn": "十二个人把同一首歌听了四遍。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Owen, a music teacher, went first.",
+      "cn": "音乐老师欧文第一个来。"
+    },
+    {
+      "speaker": "owen",
+      "en": "Number three is clearer than the others.",
+      "cn": "三号比其他几副都清晰。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One by one, the other people chose number three, too.",
+      "cn": "其他人一个接一个，也都选了三号。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor was the last. He closed his eyes and smiled.",
+      "cn": "维克托是最后一个。他闭上眼睛，笑了。"
+    },
+    {
+      "speaker": "victor",
+      "en": "Number three, of course. I know that sound. It's Goldwave!",
+      "cn": "当然是三号。这声音我熟悉，就是金浪！"
+    },
+    {
+      "speaker": "mia",
+      "en": "Are you sure? Is it different from number two?",
+      "cn": "你确定吗？它和二号不一样吗？"
+    },
+    {
+      "speaker": "victor",
+      "en": "Very different. Number two isn't as clear. It sounds ordinary.",
+      "cn": "很不一样。二号没那么清晰，听起来很普通。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mia took the tape off number three. The price was still on it.",
+      "cn": "米娅撕下三号上的胶带。价签还在上面。"
+    },
+    {
+      "speaker": "owen",
+      "en": "Nine pounds? That's less expensive than my lunch!",
+      "cn": "九英镑？比我的午饭还便宜！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she showed them number two. It was Goldwave.",
+      "cn": "接着她给大家看二号。那才是金浪。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor looked at both pairs, and his face went red.",
+      "cn": "维克托看了看两副耳机，脸红了。"
+    },
+    {
+      "speaker": "victor",
+      "en": "Mia, could you do one thing for me?",
+      "cn": "米娅，你能帮我一个忙吗？"
+    },
+    {
+      "speaker": "mia",
+      "en": "I can't change my review, Victor.",
+      "cn": "我不能改评测，维克托。"
+    },
+    {
+      "speaker": "victor",
+      "en": "No, no. Where did you buy number three?",
+      "cn": "不是，不是。三号你是在哪儿买的？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "just-as-good.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "维克托觉得便宜的耳机怎么样？",
+      "options": [
+        "They are worse than Goldwave.",
+        "They are the same as Goldwave.",
+        "They are better than Goldwave."
+      ],
+      "answer": "They are worse than Goldwave.",
+      "explain": "never as good as ours 就是“从来不如我们的好”。"
+    },
+    {
+      "id": "just-as-good.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "clearer",
+        "three",
+        "others.",
+        "Number",
+        "the",
+        "is",
+        "than"
+      ],
+      "answers": [
+        "Number three is clearer than the others."
+      ],
+      "hideLine": 8,
+      "explain": "clearer 后面用 than 引出比较的对象。"
+    },
+    {
+      "id": "just-as-good.st1.c3",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "九英镑？和我的午饭一样贵！",
+        "九英镑？比我的午饭还便宜！",
+        "十九英镑？比我的午饭贵多了！"
+      ],
+      "answer": "九英镑？比我的午饭还便宜！",
+      "hideLine": 15,
+      "explain": "less expensive than 表示“没有……贵”。"
+    },
+    {
+      "id": "just-as-good.st1.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "维克托说哪一副“听起来很普通”？",
+      "options": [
+        "The cheapest pair",
+        "His own brand",
+        "Owen's favourite pair"
+      ],
+      "answer": "His own brand",
+      "explain": "他说二号普通，而二号正是他自己公司的金浪。"
+    },
+    {
+      "id": "just-as-good.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "维克托最后可能想做什么？",
+      "options": [
+        "Change Mia's review",
+        "Do the test again",
+        "Buy the cheap headphones"
+      ],
+      "answer": "Buy the cheap headphones",
+      "explain": "他问三号在哪儿买的，说明他自己也想要一副。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "headphones",
+      "cn": "头戴式耳机"
+    },
+    {
+      "word": "tape",
+      "cn": "胶带"
+    },
+    {
+      "word": "brand",
+      "cn": "品牌"
+    },
+    {
+      "word": "ordinary",
+      "cn": "普通的"
+    },
+    {
+      "word": "review",
+      "cn": "评价；评测"
+    }
+  ]
+}

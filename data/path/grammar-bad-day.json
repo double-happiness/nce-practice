@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "bad-day",
+  "points": [
+    {
+      "id": "bad-day.g1",
+      "title": "谁先谁后：before / after",
+      "explain": "before 是“在……之前”，after 是“在……之后”，后面可以接一个完整的句子。讲过去的经过时，两件事都用过去式。这样的句子放前面、放后面都行；放在前面时，中间用逗号隔开。中文常说“之前、之后”放在句末，英语要放在句子的最前面。",
+      "pattern": "After / Before + 句子, + 句子；句子 + after / before + 句子",
+      "examples": [
+        {
+          "en": "I washed my hands before I ate.",
+          "cn": "我吃东西之前洗了手。"
+        },
+        {
+          "en": "After the film ended, we went home.",
+          "cn": "电影结束后，我们回家了。"
+        },
+        {
+          "en": "She called me before she got on the plane.",
+          "cn": "她上飞机前给我打了电话。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I left before, I closed the door.",
+          "right": "Before I left, I closed the door.",
+          "why": "before 要放在“我离开”这个句子的前面。"
+        },
+        {
+          "wrong": "After he fell, he goes to hospital.",
+          "right": "After he fell, he went to hospital.",
+          "why": "两件事都发生在过去，都用过去式。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bad-day.g1.q1",
+          "stem": "I brushed my teeth ___ I went to bed.",
+          "cn": "我先刷牙，然后上床睡觉。",
+          "options": [
+            "during",
+            "ago",
+            "after",
+            "before"
+          ],
+          "answer": "before",
+          "explain": "先刷牙，后睡觉，用 before。"
+        },
+        {
+          "id": "bad-day.g1.q2",
+          "stem": "___ the car crashed, the driver called the police.",
+          "cn": "",
+          "options": [
+            "Then",
+            "Ago",
+            "After",
+            "Finally"
+          ],
+          "answer": "After",
+          "explain": "先撞车，后报警，用 After 引出先发生的事。"
+        },
+        {
+          "id": "bad-day.g1.q3",
+          "stem": "Before she ___ yesterday, she locked the door.",
+          "cn": "",
+          "options": [
+            "leaves",
+            "leaving",
+            "left",
+            "leave"
+          ],
+          "answer": "left",
+          "explain": "yesterday 是过去，用 left。"
+        }
+      ],
+      "related": [
+        "时间状语从句",
+        "一般过去时"
+      ]
+    },
+    {
+      "id": "bad-day.g2",
+      "title": "当……时，一……就……：when / as soon as",
+      "explain": "when 表示“当……的时候”。as soon as 表示“一……就……”，强调两件事紧挨着。它们后面都接完整的句子，讲过去的事都用过去式。as soon as 三个词是一个整体，后半句前面不用再加 then。",
+      "pattern": "When / As soon as + 句子（过去式）, + 句子（过去式）",
+      "examples": [
+        {
+          "en": "When I dropped the plate, everyone looked at me.",
+          "cn": "我摔了盘子的时候，大家都看着我。"
+        },
+        {
+          "en": "As soon as she sat down, she fell asleep.",
+          "cn": "她一坐下就睡着了。"
+        },
+        {
+          "en": "He was angry when he saw the dirty floor.",
+          "cn": "他看到脏地板时很生气。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "As soon as I got home, then I called you.",
+          "right": "As soon as I got home, I called you.",
+          "why": "as soon as 已经表示“一……就……”，不再加 then。"
+        },
+        {
+          "wrong": "When I arrive, the shop was closed.",
+          "right": "When I arrived, the shop was closed.",
+          "why": "讲过去的事，when 后面也用过去式。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bad-day.g2.q1",
+          "stem": "As ___ as the bell rang, the children ran outside.",
+          "cn": "",
+          "options": [
+            "fast",
+            "early",
+            "quick",
+            "soon"
+          ],
+          "answer": "soon",
+          "explain": "“一……就……”是 as soon as。"
+        },
+        {
+          "id": "bad-day.g2.q2",
+          "stem": "When he ___ off the ladder, his wife called a doctor.",
+          "cn": "",
+          "options": [
+            "fall",
+            "fell",
+            "falling",
+            "falls"
+          ],
+          "answer": "fell",
+          "explain": "后半句 called 是过去式，前面也用过去式 fell。"
+        },
+        {
+          "id": "bad-day.g2.q3",
+          "stem": "___ I opened the box last night, a mouse jumped out.",
+          "cn": "",
+          "options": [
+            "Then",
+            "Because of",
+            "When",
+            "What"
+          ],
+          "answer": "When",
+          "explain": "“当我打开盒子时”，用 When。"
+        }
+      ],
+      "related": [
+        "when/while 时间从句",
+        "时间状语从句"
+      ]
+    },
+    {
+      "id": "bad-day.g3",
+      "title": "原因和结果：because / so",
+      "explain": "because 后面说原因，so 后面说结果。中文常说“因为……所以……”，英语两个词只用一个。so 一般放在两句中间；because 可以放中间，也可以放句首。讲一连串倒霉事时，用它们把前因后果连起来。",
+      "pattern": "原因, so + 结果；结果 + because + 原因",
+      "examples": [
+        {
+          "en": "I missed the bus, so I was late.",
+          "cn": "我没赶上公交车，所以迟到了。"
+        },
+        {
+          "en": "He slipped because the floor was wet.",
+          "cn": "他滑倒了，因为地板是湿的。"
+        },
+        {
+          "en": "The shop was closed, so we went home.",
+          "cn": "商店关门了，所以我们回家了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Because I overslept, so I was late.",
+          "right": "I overslept, so I was late.",
+          "why": "because 和 so 只能用一个。"
+        },
+        {
+          "wrong": "I was ill, because I stayed at home.",
+          "right": "I was ill, so I stayed at home.",
+          "why": "待在家里是结果，前面用 so。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bad-day.g3.q1",
+          "stem": "I spilt coffee on my shirt, ___ I changed it.",
+          "cn": "我把咖啡洒在了衬衫上，所以换了一件。",
+          "options": [
+            "because",
+            "or",
+            "so",
+            "than"
+          ],
+          "answer": "so",
+          "explain": "换衬衫是结果，用 so。"
+        },
+        {
+          "id": "bad-day.g3.q2",
+          "stem": "She was late ___ her alarm did not ring.",
+          "cn": "她迟到了，因为闹钟没响。",
+          "options": [
+            "or",
+            "because",
+            "so",
+            "but"
+          ],
+          "answer": "because",
+          "explain": "闹钟没响是原因，用 because。"
+        },
+        {
+          "id": "bad-day.g3.q3",
+          "stem": "___ the road was wet, two cars crashed.",
+          "cn": "",
+          "options": [
+            "So",
+            "Because",
+            "But",
+            "Or"
+          ],
+          "answer": "Because",
+          "explain": "路湿是原因，放在句首用 Because。"
+        }
+      ],
+      "related": [
+        "连词",
+        "连接词"
+      ]
+    }
+  ]
+}

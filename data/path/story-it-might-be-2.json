@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "it-might-be.st2",
+  "unit": "it-might-be",
+  "title": "A Ticket to Somewhere",
+  "titleCn": "一张去某处的车票",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "martin",
+      "name": "Martin"
+    },
+    {
+      "id": "price",
+      "name": "Mrs Price"
+    },
+    {
+      "id": "guard",
+      "name": "Guard"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "One morning, Martin got an envelope with a train ticket inside.",
+      "cn": "一天早上，马丁收到一个信封，里面有一张火车票。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a date on it, but the destination was \"unknown\".",
+      "cn": "票上有日期，但目的地写着“未知”。"
+    },
+    {
+      "speaker": "martin",
+      "en": "Who sent this? It might be a mistake.",
+      "cn": "这是谁寄的？可能是弄错了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He showed it to his new neighbour, Mrs Price. She smiled.",
+      "cn": "他拿给新邻居普赖斯太太看。她笑了。"
+    },
+    {
+      "speaker": "price",
+      "en": "Perhaps it's a prize. Are you going to go?",
+      "cn": "也许是奖品呢。你打算去吗？"
+    },
+    {
+      "speaker": "martin",
+      "en": "Probably not. I don't like surprises.",
+      "cn": "多半不去。我不喜欢惊喜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But he couldn't sleep that night. He wondered about the ticket.",
+      "cn": "可是那天晚上他睡不着，一直琢磨着那张票。"
+    },
+    {
+      "speaker": "martin",
+      "en": "It might be the mountains, or it might be the sea.",
+      "cn": "可能是山里，也可能是海边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, he got on the train with boots and swimming shorts.",
+      "cn": "星期六，他带着靴子和泳裤上了火车。"
+    },
+    {
+      "speaker": "martin",
+      "en": "Excuse me, where do I get off?",
+      "cn": "请问，我在哪儿下车？"
+    },
+    {
+      "speaker": "guard",
+      "en": "I can't tell you, sir, but you can have three guesses.",
+      "cn": "先生，我不能告诉您，不过您可以猜三次。"
+    },
+    {
+      "speaker": "martin",
+      "en": "The beach? The mountains? The airport?",
+      "cn": "海滩？山里？机场？"
+    },
+    {
+      "speaker": "guard",
+      "en": "No, no and no. Get off at the next station, please.",
+      "cn": "不是，不是，都不是。请在下一站下车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Martin got off and looked around. He knew this place!",
+      "cn": "马丁下了车，环顾四周。他认得这个地方！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was his old village. He lived here as a boy.",
+      "cn": "这是他从前住的村子。他小时候就住在这里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twelve people with grey hair were waiting under a big sign.",
+      "cn": "十二个头发花白的人正在一块大牌子下面等着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The sign said, \"Welcome home, Martin! Your old class.\"",
+      "cn": "牌子上写着：“欢迎回家，马丁！你的老同学们。”"
+    },
+    {
+      "speaker": "martin",
+      "en": "Mrs Price? Why are you here, too?",
+      "cn": "普赖斯太太？您怎么也在这儿？"
+    },
+    {
+      "speaker": "price",
+      "en": "I sat behind you for six years, Martin. You never guessed!",
+      "cn": "我在你后面坐了六年，马丁。你一直没猜到！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "it-might-be.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "马丁觉得这张票是怎么回事？",
+      "options": [
+        "It might be a mistake.",
+        "It is certainly a prize.",
+        "It is from his boss."
+      ],
+      "answer": "It might be a mistake.",
+      "explain": "他说 It might be a mistake，可能是弄错了。"
+    },
+    {
+      "id": "it-might-be.st2.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "肯定会去。我喜欢惊喜。",
+        "也许会去。我不怕惊喜。",
+        "多半不去。我不喜欢惊喜。"
+      ],
+      "answer": "多半不去。我不喜欢惊喜。",
+      "hideLine": 6,
+      "explain": "Probably not 表示“多半不会”。"
+    },
+    {
+      "id": "it-might-be.st2.c3",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "他为什么既带靴子又带泳裤？",
+      "options": [
+        "He wanted to sell them.",
+        "He didn't know the place.",
+        "The guard asked for them."
+      ],
+      "answer": "He didn't know the place.",
+      "explain": "他猜可能是山里，也可能是海边，所以两样都带上。"
+    },
+    {
+      "id": "it-might-be.st2.c4",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "station,",
+        "Get",
+        "please.",
+        "next",
+        "at",
+        "off",
+        "the"
+      ],
+      "answers": [
+        "Get off at the next station, please."
+      ],
+      "hideLine": 13,
+      "explain": "get off 是“下车”，at 后面说地点。"
+    },
+    {
+      "id": "it-might-be.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "普赖斯太太其实是谁？",
+      "options": [
+        "His old teacher",
+        "The guard's wife",
+        "An old classmate"
+      ],
+      "answer": "An old classmate",
+      "explain": "她说在马丁后面坐了六年，是他的老同学。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "destination",
+      "cn": "目的地"
+    },
+    {
+      "word": "unknown",
+      "cn": "未知的"
+    },
+    {
+      "word": "guard",
+      "cn": "列车员"
+    },
+    {
+      "word": "guess",
+      "cn": "猜；猜测"
+    }
+  ]
+}

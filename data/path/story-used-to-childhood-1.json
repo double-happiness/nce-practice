@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "used-to-childhood.st1",
+  "unit": "used-to-childhood",
+  "title": "A Reply Under the Apple Tree",
+  "titleCn": "苹果树下的回信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Leo used to live in a small farmhouse by a lake.",
+      "cn": "利奥以前住在湖边的一座小农舍里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When he was nine, he hid a tin box under the apple tree.",
+      "cn": "九岁那年，他把一个铁盒藏在了苹果树下。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twenty years later, he came back with a spade.",
+      "cn": "二十年后，他带着一把铁锹回来了。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Hello! I used to live here. My box is under your tree.",
+      "cn": "您好！我以前住在这里。我的盒子在您家树下。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Under that tree? Oh! Yes, please have a look.",
+      "cn": "那棵树下？哦！好的，请去看看吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The woman smiled, but she didn't say anything else.",
+      "cn": "女人笑了笑，没再说别的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ten minutes later, Leo opened the cold, dirty box.",
+      "cn": "十分钟后，利奥打开了那个又冷又脏的盒子。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Look! My coins, my stamps and my favourite comic!",
+      "cn": "看！我的硬币、我的邮票，还有我最喜欢的漫画！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His old letter was there too, and he read it aloud.",
+      "cn": "他以前写的信也在，他大声读了出来。"
+    },
+    {
+      "speaker": "leo",
+      "en": "\"Dear Leo, do you still like sweets? Do you have a dog?\"",
+      "cn": "“亲爱的利奥，你还喜欢吃糖吗？你养狗了吗？”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But there was another letter under it.",
+      "cn": "可是，那封信下面还有一封信。"
+    },
+    {
+      "speaker": "leo",
+      "en": "This isn't my writing. \"Dear Leo, I found your box last year.\"",
+      "cn": "这不是我的字。“亲爱的利奥，我去年发现了你的盒子。”"
+    },
+    {
+      "speaker": "leo",
+      "en": "\"I didn't use to have any friends here. Now I have you.\"",
+      "cn": "“我以前在这里没有朋友。现在我有你了。”"
+    },
+    {
+      "speaker": "leo",
+      "en": "\"I read your comic every week, but I always put it back.\"",
+      "cn": "“我每个星期都看你的漫画，但总会放回去。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the bottom, there was a name: Amy, ten years old.",
+      "cn": "最下面有一个名字：艾米，十岁。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo looked up. The woman's face was red.",
+      "cn": "利奥抬起头。女人的脸红了。"
+    },
+    {
+      "speaker": "woman",
+      "en": "We moved here after your family left. I was that little girl.",
+      "cn": "你们家搬走后，我们搬来了这里。我就是那个小女孩。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Then here is my answer. I still like sweets, and I have a dog.",
+      "cn": "那我来回信吧。我还是喜欢吃糖，也养了一条狗。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Good. Come in for tea, and please bring the comic!",
+      "cn": "太好了。进来喝杯茶吧，记得带上那本漫画！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "used-to-childhood.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "利奥为什么回到农舍？",
+      "options": [
+        "He wants to find his old box.",
+        "He wants to buy some apples.",
+        "He wants to swim in the lake."
+      ],
+      "answer": "He wants to find his old box.",
+      "explain": "他小时候在树下藏了盒子，现在带着铁锹回来。"
+    },
+    {
+      "id": "used-to-childhood.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "看！我的玩具、我的日记，还有我最喜欢的漫画！",
+        "看！我的硬币、我的邮票，还有我最喜欢的糖果！",
+        "看！我的硬币、我的邮票，还有我最喜欢的漫画！"
+      ],
+      "answer": "看！我的硬币、我的邮票，还有我最喜欢的漫画！",
+      "hideLine": 8,
+      "explain": "coins 是硬币，stamps 是邮票，comic 是漫画。"
+    },
+    {
+      "id": "used-to-childhood.st1.c3",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "writing.",
+        "my",
+        "This",
+        "isn't"
+      ],
+      "answers": [
+        "This isn't my writing."
+      ],
+      "hideLine": 12,
+      "explain": "主语 This 在前，isn't 后面接 my writing。"
+    },
+    {
+      "id": "used-to-childhood.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "第二封信是谁写的？",
+      "options": [
+        "Leo's mother",
+        "The woman",
+        "Leo's best friend from school"
+      ],
+      "answer": "The woman",
+      "explain": "女人说 I was that little girl，她就是十岁的艾米。"
+    },
+    {
+      "id": "used-to-childhood.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "女人最后想要利奥带什么进屋？",
+      "options": [
+        "The spade",
+        "The dog",
+        "The comic"
+      ],
+      "answer": "The comic",
+      "explain": "她说 please bring the comic，她还想看那本漫画。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "farmhouse",
+      "cn": "农舍"
+    },
+    {
+      "word": "tin",
+      "cn": "铁罐；锡"
+    },
+    {
+      "word": "spade",
+      "cn": "铁锹"
+    },
+    {
+      "word": "stamp",
+      "cn": "邮票"
+    },
+    {
+      "word": "comic",
+      "cn": "漫画书"
+    },
+    {
+      "word": "aloud",
+      "cn": "出声地"
+    },
+    {
+      "word": "bottom",
+      "cn": "底部"
+    }
+  ]
+}

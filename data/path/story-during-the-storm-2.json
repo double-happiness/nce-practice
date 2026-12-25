@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "id": "during-the-storm.st2",
+  "unit": "during-the-storm",
+  "title": "A Line of Lights",
+  "titleCn": "一排灯光",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "finn",
+      "name": "Finn"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa"
+    },
+    {
+      "id": "captain",
+      "name": "Captain"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Finn's grandfather worked at the lighthouse on a small island.",
+      "cn": "芬恩的爷爷在一座小岛的灯塔工作。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One night, the wind was blowing hard, and the sea was wild.",
+      "cn": "一天夜里，风刮得很猛，海浪汹涌。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "While they were having soup, the big light went out.",
+      "cn": "他们正喝着汤，塔上的大灯灭了。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Oh no! There is no electricity, and five boats are coming home!",
+      "cn": "糟了！没电了，还有五条船正往回开呢！"
+    },
+    {
+      "speaker": "finn",
+      "en": "They can't see the island in the darkness!",
+      "cn": "天这么黑，他们看不见岛！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finn ran to the school. The village children were singing there.",
+      "cn": "芬恩跑到学校，村里的孩子们正在那里唱歌。"
+    },
+    {
+      "speaker": "finn",
+      "en": "Bring your torches to the beach! The boats need a light!",
+      "cn": "带上你们的手电筒去海滩！船需要灯光！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twenty children ran to the beach in the heavy rain.",
+      "cn": "二十个孩子冒着大雨跑向海滩。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They stood in a long line. Then they held up their torches.",
+      "cn": "他们站成长长的一排，然后举起了手电筒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The thunder was loud, but nobody went home.",
+      "cn": "雷声很响，可是没有一个人回家。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At sea, a captain was looking into the darkness.",
+      "cn": "海上，一位船长正望着一片漆黑。"
+    },
+    {
+      "speaker": "captain",
+      "en": "Look! There is a line of lights over there. Follow it!",
+      "cn": "看！那边有一排灯光。跟着它走！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One by one, the five boats arrived safely.",
+      "cn": "五条船一条接一条平安抵达。"
+    },
+    {
+      "speaker": "captain",
+      "en": "You rescued us! Who had this idea?",
+      "cn": "是你们救了我们！这是谁的主意？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "All the children looked at Finn.",
+      "cn": "孩子们都看着芬恩。"
+    },
+    {
+      "speaker": "finn",
+      "en": "It was my idea, but I forgot to check my battery!",
+      "cn": "是我的主意，可我忘了检查自己的电池！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone laughed. His torch was the only dark one in the line.",
+      "cn": "大家都笑了。那一排里，只有他的手电筒是黑的。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "during-the-storm.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "爷爷为什么着急？",
+      "options": [
+        "The boats had no light to follow.",
+        "The soup was cold.",
+        "His boat was lost."
+      ],
+      "answer": "The boats had no light to follow.",
+      "explain": "灯塔的灯灭了，五条船正在回来，黑暗中看不见岛。"
+    },
+    {
+      "id": "during-the-storm.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "把你们的蜡烛带到船上！我们需要灯光！",
+        "带上你们的手电筒去海滩！船需要灯光！",
+        "带上你们的雨伞去学校！船需要帮忙！"
+      ],
+      "answer": "带上你们的手电筒去海滩！船需要灯光！",
+      "hideLine": 7,
+      "explain": "torches 是“手电筒”，beach 是“海滩”。"
+    },
+    {
+      "id": "during-the-storm.st2.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "a",
+        "long",
+        "stood",
+        "line.",
+        "They",
+        "in"
+      ],
+      "answers": [
+        "They stood in a long line."
+      ],
+      "hideLine": 9,
+      "explain": "主语 They 在前，stood 是 stand 的过去式，后面说站成什么样子。"
+    },
+    {
+      "id": "during-the-storm.st2.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "芬恩的手电筒怎么了？",
+      "options": [
+        "It had no light.",
+        "He gave it to the captain.",
+        "He lost it in the sea."
+      ],
+      "answer": "It had no light.",
+      "explain": "他说忘了检查电池，所以他的手电筒没亮。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "lighthouse",
+      "cn": "灯塔"
+    },
+    {
+      "word": "electricity",
+      "cn": "电"
+    },
+    {
+      "word": "darkness",
+      "cn": "黑暗"
+    },
+    {
+      "word": "torch",
+      "cn": "手电筒"
+    },
+    {
+      "word": "captain",
+      "cn": "船长"
+    },
+    {
+      "word": "rescue",
+      "cn": "营救"
+    }
+  ]
+}

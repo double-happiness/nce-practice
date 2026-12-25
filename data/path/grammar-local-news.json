@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "unit": "local-news",
+  "points": [
+    {
+      "id": "local-news.g1",
+      "title": "先报消息，再讲细节",
+      "explain": "报一件新消息、不说时间，用现在完成时：A thief has stolen a bus。接着讲什么时候、在哪里、怎么发生的，换成一般过去时：He took it last night。中文两句都用“了”，英语要换时态。问具体时间 When 时，也用一般过去时。",
+      "pattern": "消息：have / has + 过去分词 → 细节：过去式 + 过去时间",
+      "examples": [
+        {
+          "en": "Grandpa has broken his leg. He fell off a ladder.",
+          "cn": "爷爷摔断了腿。他是从梯子上掉下来的。"
+        },
+        {
+          "en": "The factory has closed. It shut its doors on Monday.",
+          "cn": "工厂关门了，是星期一关的。"
+        },
+        {
+          "en": "Lucy has found a job. She started last week.",
+          "cn": "露西找到工作了，上周开始上班的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "When have you arrived?",
+          "right": "When did you arrive?",
+          "why": "问具体时间 when，用一般过去时。"
+        },
+        {
+          "wrong": "The shop has opened yesterday.",
+          "right": "The shop opened yesterday.",
+          "why": "有 yesterday，用一般过去时。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "local-news.g1.q1",
+          "stem": "I ___ my wallet last night.",
+          "cn": "我昨晚丢了钱包。",
+          "options": [
+            "have lost",
+            "lost",
+            "lose",
+            "has lost"
+          ],
+          "answer": "lost",
+          "explain": "last night 是已经过去的时间，用一般过去时。"
+        },
+        {
+          "id": "local-news.g1.q2",
+          "stem": "Look! Somebody ___ my window!",
+          "cn": "看！有人打破了我的窗户！",
+          "options": [
+            "breaks",
+            "have broken",
+            "breaking",
+            "has broken"
+          ],
+          "answer": "has broken",
+          "explain": "报新消息、不说时间，用现在完成时，somebody 用 has。"
+        },
+        {
+          "id": "local-news.g1.q3",
+          "stem": "When ___ the fire start?",
+          "cn": "火是什么时候起的？",
+          "options": [
+            "has",
+            "did",
+            "was",
+            "does"
+          ],
+          "answer": "did",
+          "explain": "when 问过去的时间，用 did。"
+        }
+      ],
+      "related": [
+        "现在完成时 vs 一般过去时",
+        "现在完成时"
+      ]
+    },
+    {
+      "id": "local-news.g2",
+      "title": "时间过完了没有",
+      "explain": "today、this week、this year 还没过完，事情还可能再发生，常用现在完成时，也常和 so far 连用。yesterday、last week、in 2010、two days ago 已经过完，只能用一般过去时。先看时间词，再选时态。",
+      "pattern": "未过完的时间 + have / has done / 已过完的时间 + 过去式",
+      "examples": [
+        {
+          "en": "I've drunk four coffees today.",
+          "cn": "我今天喝了四杯咖啡。"
+        },
+        {
+          "en": "We went to the cinema twice last month.",
+          "cn": "上个月我们看了两次电影。"
+        },
+        {
+          "en": "It has rained every day so far this week.",
+          "cn": "这周到现在天天下雨。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have seen her two days ago.",
+          "right": "I saw her two days ago.",
+          "why": "ago 说的是过去的时间点，用一般过去时。"
+        },
+        {
+          "wrong": "Last year I have moved.",
+          "right": "Last year I moved.",
+          "why": "last year 已经过完，用一般过去时。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "local-news.g2.q1",
+          "stem": "We ___ five tests so far this term.",
+          "cn": "这学期到现在我们考了五次试。",
+          "options": [
+            "have had",
+            "had had",
+            "has had",
+            "are having"
+          ],
+          "answer": "have had",
+          "explain": "so far this term 还没过完，用现在完成时。"
+        },
+        {
+          "id": "local-news.g2.q2",
+          "stem": "He ___ me three days ago.",
+          "cn": "他三天前给我打过电话。",
+          "options": [
+            "has phoned",
+            "phones",
+            "phoned",
+            "phoning"
+          ],
+          "answer": "phoned",
+          "explain": "three days ago 用一般过去时。"
+        },
+        {
+          "id": "local-news.g2.q3",
+          "stem": "They ___ married in 1999.",
+          "cn": "他们 1999 年结的婚。",
+          "options": [
+            "have got",
+            "got",
+            "have been",
+            "get"
+          ],
+          "answer": "got",
+          "explain": "in 1999 是过去的时间，用一般过去时。"
+        }
+      ],
+      "related": [
+        "现在完成时 vs 一般过去时",
+        "现在完成时"
+      ]
+    }
+  ]
+}

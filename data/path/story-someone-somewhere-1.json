@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "someone-somewhere.st1",
+  "unit": "someone-somewhere",
+  "title": "The Noise in the Attic",
+  "titleCn": "阁楼里的响声",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "theo",
+      "name": "Theo"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is midnight. Ivy hears a strange noise above her bed.",
+      "cn": "午夜时分，艾薇听到床的上方有奇怪的声音。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Dad, wake up! Someone is walking in the attic!",
+      "cn": "爸爸，快醒醒！有人在阁楼里走动！"
+    },
+    {
+      "speaker": "dad",
+      "en": "There's nobody up there, Ivy. Go back to bed.",
+      "cn": "上面没有人，艾薇，回去睡觉吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Knock, knock, crash! Now everyone in the house is awake.",
+      "cn": "咚，咚，哐当！现在全家人都醒了。"
+    },
+    {
+      "speaker": "mum",
+      "en": "OK, let's go up together. Bring a torch.",
+      "cn": "好吧，我们一起上去，带上手电筒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They go up the stairs. Theo is holding a big frying pan.",
+      "cn": "他们走上楼梯，西奥手里举着一口大煎锅。"
+    },
+    {
+      "speaker": "theo",
+      "en": "Is anyone here? We're not afraid of you!",
+      "cn": "有人在吗？我们才不怕你！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody answers. Everything is silent.",
+      "cn": "没有人回答，一切都静悄悄的。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Look, all the boxes are open!",
+      "cn": "看，所有的盒子都开着！"
+    },
+    {
+      "speaker": "mum",
+      "en": "Is everything here?",
+      "cn": "东西都在吗？"
+    },
+    {
+      "speaker": "dad",
+      "en": "The photos are here, but there is nothing in this box. Where are my nuts?",
+      "cn": "照片都在，可是这个盒子里什么也没有。我的坚果呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then something moves behind the lamp. A huge shadow runs across the wall.",
+      "cn": "这时，灯后面有东西动了一下，一个巨大的影子从墙上跑过。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Wait! The shadow is big, but the animal is small. It's a squirrel!",
+      "cn": "等等！影子很大，但动物很小，是一只松鼠！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The squirrel takes the lid off another box.",
+      "cn": "松鼠又揭开了一个盒子的盖子。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Stop! That's my secret chocolate!",
+      "cn": "住手！那是我藏的巧克力！"
+    },
+    {
+      "speaker": "mum",
+      "en": "Your secret chocolate?",
+      "cn": "你藏的巧克力？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now nobody is looking at the squirrel. Everyone is looking at Dad.",
+      "cn": "现在没有人看松鼠了，大家都在看爸爸。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Er... does anyone want some chocolate?",
+      "cn": "呃……有人想吃巧克力吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "someone-somewhere.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "艾薇认为阁楼里有什么？",
+      "options": [
+        "A broken window",
+        "A person",
+        "An old clock"
+      ],
+      "answer": "A person",
+      "explain": "她说 Someone is walking in the attic。"
+    },
+    {
+      "id": "someone-somewhere.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "没有人回答，一切都静悄悄的。",
+        "有人在回答，到处都很吵。",
+        "没有人回答，大家都很害怕。"
+      ],
+      "answer": "没有人回答，一切都静悄悄的。",
+      "hideLine": 8,
+      "explain": "Nobody answers 是“没有人回答”，silent 是“寂静的”。"
+    },
+    {
+      "id": "someone-somewhere.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "阁楼里的声音是谁弄出来的？",
+      "options": [
+        "Theo",
+        "A tall man",
+        "A squirrel"
+      ],
+      "answer": "A squirrel",
+      "explain": "艾薇看清了，影子大，动物小，是松鼠。"
+    },
+    {
+      "id": "someone-somewhere.st1.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "off",
+        "The",
+        "box.",
+        "takes",
+        "the",
+        "another",
+        "lid",
+        "squirrel"
+      ],
+      "answers": [
+        "The squirrel takes the lid off another box."
+      ],
+      "hideLine": 14,
+      "explain": "主语 The squirrel 放在最前；“揭开……的盖子”是 take the lid off，后面接 another box。"
+    },
+    {
+      "id": "someone-somewhere.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "为什么大家都看着爸爸？",
+      "options": [
+        "He is afraid of the squirrel.",
+        "He has the torch in his hand.",
+        "He has secret chocolate in the attic."
+      ],
+      "answer": "He has secret chocolate in the attic.",
+      "explain": "爸爸说漏了嘴：That's my secret chocolate。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "squirrel",
+      "cn": "松鼠"
+    },
+    {
+      "word": "nut",
+      "cn": "坚果"
+    },
+    {
+      "word": "huge",
+      "cn": "巨大的"
+    },
+    {
+      "word": "shadow",
+      "cn": "影子"
+    },
+    {
+      "word": "lid",
+      "cn": "盖子"
+    }
+  ]
+}

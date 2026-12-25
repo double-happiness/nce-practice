@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "id": "picture-people.st2",
+  "unit": "picture-people",
+  "title": "A Sad Wedding Photo",
+  "titleCn": "一张悲伤的婚礼照片",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ned",
+      "name": "Ned"
+    },
+    {
+      "id": "jess",
+      "name": "Jess"
+    },
+    {
+      "id": "bell",
+      "name": "Mrs Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ned works in a small photo shop. Today he is looking at a photo for a customer, Mrs Bell.",
+      "cn": "内德在一家小照相馆工作。今天，他正看着顾客贝尔太太的一张照片。"
+    },
+    {
+      "speaker": "ned",
+      "en": "Jess, look at this wedding photo. Everyone looks so sad!",
+      "cn": "杰丝，看看这张婚礼照片，大家看起来都好伤心！"
+    },
+    {
+      "speaker": "jess",
+      "en": "You're right. The bride is hiding her face behind her flowers.",
+      "cn": "没错。新娘把脸藏在花后面。"
+    },
+    {
+      "speaker": "ned",
+      "en": "Her father is holding a tissue, and a man is lying on the floor.",
+      "cn": "她爸爸手里拿着纸巾，还有一个男人躺在地上。"
+    },
+    {
+      "speaker": "jess",
+      "en": "Poor people! It seems like a terrible day.",
+      "cn": "真可怜！那天似乎很糟糕。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ned is a kind man. He puts the photo in a grey frame and writes a card.",
+      "cn": "内德心地善良。他把照片装进灰色的相框，还写了一张卡片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At three o'clock, Mrs Bell comes in. She reads the card: \"Please don't be sad.\"",
+      "cn": "三点钟，贝尔太太走了进来。她读着卡片：“请不要难过。”"
+    },
+    {
+      "speaker": "bell",
+      "en": "Thank you, but why is the card so sad?",
+      "cn": "谢谢你，可是这张卡片为什么这么悲伤？"
+    },
+    {
+      "speaker": "ned",
+      "en": "Because your family is crying in the photo.",
+      "cn": "因为照片里您的家人都在哭。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Bell looks at the photo. Her shoulders are shaking, and her face is wet.",
+      "cn": "贝尔太太看着照片，肩膀在抖，脸上湿湿的。"
+    },
+    {
+      "speaker": "jess",
+      "en": "Oh no, Ned! Now she is crying too!",
+      "cn": "糟了，内德！现在她也哭了！"
+    },
+    {
+      "speaker": "bell",
+      "en": "I'm not crying. I'm laughing!",
+      "cn": "我没有哭，我在笑！"
+    },
+    {
+      "speaker": "bell",
+      "en": "Look at the background. What can you see behind the table?",
+      "cn": "看看背景。你们能看到桌子后面有什么吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ned looks again. A big dog is eating the wedding cake, and it is wearing a hat!",
+      "cn": "内德又看了看。一只大狗正在吃婚礼蛋糕，头上还戴着一顶帽子！"
+    },
+    {
+      "speaker": "ned",
+      "en": "So the man on the floor isn't ill?",
+      "cn": "那么地上的那个人没有生病？"
+    },
+    {
+      "speaker": "bell",
+      "en": "No, that's my husband! He is laughing, and he can't stand up.",
+      "cn": "没有，那是我丈夫！他笑得站不起来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now all three of them are laughing. Ned takes a bright yellow frame from the shelf.",
+      "cn": "现在他们三个都笑了。内德从架子上拿下一个亮黄色的相框。"
+    },
+    {
+      "speaker": "bell",
+      "en": "Perfect! And can I keep the card, please? It's very funny too.",
+      "cn": "太好了！这张卡片我可以留着吗？它也很好笑。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "picture-people.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "内德和杰丝觉得照片里的人怎么样？",
+      "options": [
+        "They look proud.",
+        "They look sleepy.",
+        "They look sad."
+      ],
+      "answer": "They look sad.",
+      "explain": "内德说 Everyone looks so sad。"
+    },
+    {
+      "id": "picture-people.st2.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "so",
+        "card",
+        "Thank",
+        "but",
+        "sad?",
+        "the",
+        "is",
+        "why",
+        "you,"
+      ],
+      "answers": [
+        "Thank you, but why is the card so sad?"
+      ],
+      "hideLine": 8,
+      "explain": "疑问词 why 后面先放 is，再说主语 the card；so 放在 sad 前面。"
+    },
+    {
+      "id": "picture-people.st2.c3",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我没有哭，我在笑！",
+        "我没有笑，我在哭！",
+        "他们没有哭，他们在笑！"
+      ],
+      "answer": "我没有哭，我在笑！",
+      "hideLine": 12,
+      "explain": "not crying 是“没有哭”，laughing 是“在笑”。"
+    },
+    {
+      "id": "picture-people.st2.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "照片里的人其实在做什么？",
+      "options": [
+        "They haven't got any flowers.",
+        "They don't like the photo.",
+        "They are laughing at the dog."
+      ],
+      "answer": "They are laughing at the dog.",
+      "explain": "大狗戴着帽子吃蛋糕，大家都在笑它。"
+    },
+    {
+      "id": "picture-people.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "内德最后换了什么？",
+      "options": [
+        "A new photo",
+        "A grey card",
+        "A yellow frame"
+      ],
+      "answer": "A yellow frame",
+      "explain": "他从架子上拿下一个亮黄色的相框。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "wedding",
+      "cn": "婚礼"
+    },
+    {
+      "word": "bride",
+      "cn": "新娘"
+    },
+    {
+      "word": "tissue",
+      "cn": "纸巾"
+    },
+    {
+      "word": "shake",
+      "cn": "发抖"
+    },
+    {
+      "word": "frame",
+      "cn": "相框"
+    }
+  ]
+}

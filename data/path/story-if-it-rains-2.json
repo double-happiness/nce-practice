@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "if-it-rains.st2",
+  "unit": "if-it-rains",
+  "title": "Three Whistles",
+  "titleCn": "三声哨响",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "coach",
+      "name": "Mr Reed"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    },
+    {
+      "id": "tim",
+      "name": "Tim"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Reed took twelve children for a walk in the forest.",
+      "cn": "里德先生带十二个孩子去森林里走走。"
+    },
+    {
+      "speaker": "coach",
+      "en": "If you hear three whistles, stop and wait. I'll find you.",
+      "cn": "如果听到三声哨响，就停下来等着，我会来找你们。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "And if we hear only one?",
+      "cn": "要是只听到一声呢？"
+    },
+    {
+      "speaker": "coach",
+      "en": "Then keep walking. Is that clear?",
+      "cn": "那就继续走。明白了吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The children followed the trail for ten minutes. Then it came: three whistles!",
+      "cn": "孩子们沿着小路走了十分钟。这时，传来三声哨响！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone stopped. Mr Reed stopped, too.",
+      "cn": "大家都停了下来，里德先生也停了下来。"
+    },
+    {
+      "speaker": "coach",
+      "en": "Who did that? The whistle is in my pocket!",
+      "cn": "谁吹的？哨子在我口袋里啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They looked behind the trees, but they saw nobody.",
+      "cn": "他们看了看树后面，一个人也没有。"
+    },
+    {
+      "speaker": "coach",
+      "en": "All right, let's go.",
+      "cn": "好吧，我们走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After two minutes, it came again: three whistles. Everyone stopped.",
+      "cn": "过了两分钟，又是三声哨响。大家又停了下来。"
+    },
+    {
+      "speaker": "tim",
+      "en": "If this goes on, we'll be here until midnight!",
+      "cn": "再这样下去，我们得在这儿待到半夜！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Zoe looked up. A small black bird was sitting above them.",
+      "cn": "佐伊抬头一看，头顶上停着一只黑色的小鸟。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Look! It's the bird! It can do your whistle!",
+      "cn": "看！是那只鸟！它会学你的哨声！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The bird opened its mouth. Three perfect whistles!",
+      "cn": "小鸟张开嘴，三声哨响，学得一模一样！"
+    },
+    {
+      "speaker": "coach",
+      "en": "I come here with children every week. It's a good student.",
+      "cn": "我每星期都带孩子来这儿。它真是个好学生。"
+    },
+    {
+      "speaker": "tim",
+      "en": "So what will we do if we hear three whistles?",
+      "cn": "那我们听到三声哨响该怎么办？"
+    },
+    {
+      "speaker": "coach",
+      "en": "New rule! If you hear me sing, stop and wait.",
+      "cn": "新规定！如果听到我唱歌，就停下来等着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Reed sang very badly, and the bird flew away immediately.",
+      "cn": "里德先生唱得难听极了，小鸟立刻飞走了。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Great! It won't learn that one!",
+      "cn": "太好了！这个它可学不会！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-it-rains.st2.c1",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "里德先生为什么觉得奇怪？",
+      "options": [
+        "He lost his whistle.",
+        "He didn't blow the whistle.",
+        "He heard only one whistle."
+      ],
+      "answer": "He didn't blow the whistle.",
+      "explain": "哨子还在他口袋里，不是他吹的。"
+    },
+    {
+      "id": "if-it-rains.st2.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "如果天黑了，我们就在这儿睡觉！",
+        "再这样下去，我们中午就能到家！",
+        "再这样下去，我们得在这儿待到半夜！"
+      ],
+      "answer": "再这样下去，我们得在这儿待到半夜！",
+      "hideLine": 11,
+      "explain": "until midnight 是“直到半夜”。"
+    },
+    {
+      "id": "if-it-rains.st2.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "whistle!",
+        "do",
+        "can",
+        "It",
+        "your"
+      ],
+      "answers": [
+        "It can do your whistle!"
+      ],
+      "hideLine": 13,
+      "explain": "can 后面接动词原形 do。"
+    },
+    {
+      "id": "if-it-rains.st2.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "小鸟是怎么学会哨声的？",
+      "options": [
+        "Zoe taught it.",
+        "It lives in a school.",
+        "It heard Mr Reed every week."
+      ],
+      "answer": "It heard Mr Reed every week.",
+      "explain": "里德先生每周都来，小鸟听多了就会了。"
+    },
+    {
+      "id": "if-it-rains.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "小鸟听到里德先生唱歌后怎么了？",
+      "options": [
+        "It sang with him.",
+        "It fell asleep.",
+        "It left."
+      ],
+      "answer": "It left.",
+      "explain": "flew away 就是“飞走了”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "whistle",
+      "cn": "哨子；哨声"
+    },
+    {
+      "word": "forest",
+      "cn": "森林"
+    },
+    {
+      "word": "trail",
+      "cn": "小路"
+    },
+    {
+      "word": "midnight",
+      "cn": "半夜"
+    },
+    {
+      "word": "immediately",
+      "cn": "立刻"
+    }
+  ]
+}

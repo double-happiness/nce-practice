@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "during-the-storm.st1",
+  "unit": "during-the-storm",
+  "title": "The Piano at Midnight",
+  "titleCn": "午夜钢琴声",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "tess",
+      "name": "Tess"
+    },
+    {
+      "id": "hart",
+      "name": "Mr Hart"
+    },
+    {
+      "id": "lily",
+      "name": "Lily"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Tess was reading in bed when the lights went out.",
+      "cn": "灯灭的时候，苔丝正在床上看书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She took a torch and opened her door. All her neighbours were on the stairs.",
+      "cn": "她拿上手电筒，打开门。邻居们都在楼道里。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Is it a blackout?",
+      "cn": "是停电了吗？"
+    },
+    {
+      "speaker": "hart",
+      "en": "Yes, because of the storm. Please be quiet, everyone!",
+      "cn": "对，因为暴风雨。大家请安静！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Hart lived on the first floor. He never smiled, and he hated noise.",
+      "cn": "哈特先生住在一楼。他从来不笑，还讨厌吵闹。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They all sat on the stairs and listened to the thunder.",
+      "cn": "大家都坐在楼梯上，听着雷声。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Can I ask a question? Who plays the piano at midnight?",
+      "cn": "我能问个问题吗？是谁在半夜弹钢琴？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Suddenly, everyone was talking. They all heard the piano every night.",
+      "cn": "突然，大家都说了起来。每个人每晚都听到钢琴声。"
+    },
+    {
+      "speaker": "lily",
+      "en": "I love it! I always fall asleep to that music.",
+      "cn": "我喜欢！我总是听着那音乐睡着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Hart was looking at the floor. His face was red.",
+      "cn": "哈特先生正看着地板，脸都红了。"
+    },
+    {
+      "speaker": "hart",
+      "en": "It's me. My wife was a piano teacher.",
+      "cn": "是我。我妻子以前是钢琴老师。"
+    },
+    {
+      "speaker": "hart",
+      "en": "I play her songs when I can't sleep. I'm sorry about the noise.",
+      "cn": "我睡不着的时候，就弹她的曲子。吵到大家了，对不起。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Please don't stop!",
+      "cn": "请不要停下来！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At that moment, the lights came back, but nobody went home.",
+      "cn": "就在那时，灯亮了，可是没有人回家。"
+    },
+    {
+      "speaker": "tess",
+      "en": "Mr Hart, can you play something for us now?",
+      "cn": "哈特先生，您现在能给我们弹一首吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opened his door, and for the first time, he smiled.",
+      "cn": "他打开了家门，第一次露出了笑容。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "during-the-storm.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "哈特先生给人什么印象？",
+      "options": [
+        "Quiet and strict",
+        "Young and shy",
+        "Lively and funny"
+      ],
+      "answer": "Quiet and strict",
+      "explain": "他从不笑，讨厌吵闹，还叫大家安静。"
+    },
+    {
+      "id": "during-the-storm.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我能问个问题吗？是谁在半夜听收音机？",
+        "我能问个问题吗？是谁在半夜弹钢琴？",
+        "我能帮个忙吗？是谁在早上弹钢琴？"
+      ],
+      "answer": "我能问个问题吗？是谁在半夜弹钢琴？",
+      "hideLine": 7,
+      "explain": "plays the piano 是“弹钢琴”，at midnight 是“半夜”。"
+    },
+    {
+      "id": "during-the-storm.st1.c3",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "wife",
+        "a",
+        "My",
+        "was",
+        "piano",
+        "teacher."
+      ],
+      "answers": [
+        "My wife was a piano teacher."
+      ],
+      "hideLine": 11,
+      "explain": "主语 My wife 在前，was 后面接她的职业。"
+    },
+    {
+      "id": "during-the-storm.st1.c4",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "哈特先生为什么在半夜弹琴？",
+      "options": [
+        "He can't sleep.",
+        "Lily asked him.",
+        "He is a piano teacher."
+      ],
+      "answer": "He can't sleep.",
+      "explain": "他说 I play her songs when I can't sleep。"
+    },
+    {
+      "id": "during-the-storm.st1.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "灯亮了以后，发生了什么？",
+      "options": [
+        "Mr Hart opened his door to his neighbours.",
+        "Tess played the piano.",
+        "Everyone went to bed."
+      ],
+      "answer": "Mr Hart opened his door to his neighbours.",
+      "explain": "大家没有回家，苔丝请他弹琴，他笑着打开了门。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "blackout",
+      "cn": "停电"
+    },
+    {
+      "word": "thunder",
+      "cn": "雷声"
+    },
+    {
+      "word": "neighbour",
+      "cn": "邻居"
+    },
+    {
+      "word": "midnight",
+      "cn": "午夜"
+    },
+    {
+      "word": "fall asleep",
+      "cn": "睡着"
+    }
+  ]
+}

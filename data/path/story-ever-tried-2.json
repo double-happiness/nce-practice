@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "ever-tried.st2",
+  "unit": "ever-tried",
+  "title": "Never Have I Ever",
+  "titleCn": "我从没做过",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "amy",
+      "name": "Amy"
+    },
+    {
+      "id": "luke",
+      "name": "Luke"
+    },
+    {
+      "id": "grace",
+      "name": "Grace"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It was raining, so three friends were playing a game in a cafe.",
+      "cn": "外面下着雨，三个朋友在咖啡馆里玩游戏。"
+    },
+    {
+      "speaker": "amy",
+      "en": "Say something you've never done. If we've done it, we eat a chip.",
+      "cn": "说一件你从没做过的事。如果我们做过，就吃一根薯条。"
+    },
+    {
+      "speaker": "luke",
+      "en": "Easy. I've never met a celebrity.",
+      "cn": "简单。我从没见过名人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Amy ate a chip. She got a singer's autograph last year.",
+      "cn": "艾米吃了一根薯条。她去年要到过一位歌手的签名。"
+    },
+    {
+      "speaker": "amy",
+      "en": "My turn. I've never eaten raw fish.",
+      "cn": "轮到我了。我从没吃过生鱼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Luke ate a chip. Grace just drank her tea.",
+      "cn": "卢克吃了一根薯条。格蕾丝只是喝着茶。"
+    },
+    {
+      "speaker": "luke",
+      "en": "Poor Grace! You haven't eaten any chips!",
+      "cn": "可怜的格蕾丝！你一根薯条都没吃到。"
+    },
+    {
+      "speaker": "amy",
+      "en": "She works in a library. Nothing exciting ever happens to her!",
+      "cn": "她在图书馆上班，身上从没发生过什么刺激的事！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Luke thought hard. He wanted to say something impossible.",
+      "cn": "卢克想了半天。他想说一件不可能的事。"
+    },
+    {
+      "speaker": "luke",
+      "en": "I've got one. I've never run a marathon in the desert.",
+      "cn": "有了。我从没在沙漠里跑过马拉松。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Amy laughed. Then Grace quietly took a chip.",
+      "cn": "艾米笑了。这时，格蕾丝悄悄拿起了一根薯条。"
+    },
+    {
+      "speaker": "amy",
+      "en": "Wait. You've run a marathon? In a desert?",
+      "cn": "等等。你跑过马拉松？在沙漠里？"
+    },
+    {
+      "speaker": "grace",
+      "en": "Yes, three years ago. It was very hot, and I lost four toenails.",
+      "cn": "对，三年前。天很热，我掉了四个脚指甲。"
+    },
+    {
+      "speaker": "luke",
+      "en": "Why have you never told us?",
+      "cn": "你怎么从来没跟我们说过？"
+    },
+    {
+      "speaker": "grace",
+      "en": "You have never asked.",
+      "cn": "你们从来没问过呀。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Luke pushed the whole plate of chips across the table.",
+      "cn": "卢克把整盘薯条推到了桌子对面。"
+    },
+    {
+      "speaker": "luke",
+      "en": "Right. Tell us everything. And what else have you done?",
+      "cn": "好，全都讲给我们听。你还做过什么？"
+    },
+    {
+      "speaker": "grace",
+      "en": "Well, have you ever slept next to a snake?",
+      "cn": "嗯，你们在蛇旁边睡过觉吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ever-tried.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "艾米为什么吃了一根薯条？",
+      "options": [
+        "She was very hungry.",
+        "She has met someone famous.",
+        "She has never met a singer."
+      ],
+      "answer": "She has met someone famous.",
+      "explain": "做过的人要吃薯条，她见过歌手。"
+    },
+    {
+      "id": "ever-tried.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她在图书馆上班，身上从没发生过什么刺激的事！",
+        "她住在图书馆旁边，每天都很刺激！",
+        "她在图书馆上班，每天都要吃薯条！"
+      ],
+      "answer": "她在图书馆上班，身上从没发生过什么刺激的事！",
+      "hideLine": 8,
+      "explain": "Nothing exciting ever happens 是“从没发生过刺激的事”。"
+    },
+    {
+      "id": "ever-tried.st2.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "格蕾丝三年前做了什么？",
+      "options": [
+        "She ran in a desert.",
+        "She lived with camels.",
+        "She opened a library."
+      ],
+      "answer": "She ran in a desert.",
+      "explain": "她说自己跑过沙漠马拉松。"
+    },
+    {
+      "id": "ever-tried.st2.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "asked.",
+        "never",
+        "have",
+        "You"
+      ],
+      "answers": [
+        "You have never asked."
+      ],
+      "hideLine": 15,
+      "explain": "never 放在 have 和过去分词中间。"
+    },
+    {
+      "id": "ever-tried.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "最后一句让我们知道什么？",
+      "options": [
+        "Grace is afraid of snakes.",
+        "Grace has a pet snake.",
+        "Grace has more stories."
+      ],
+      "answer": "Grace has more stories.",
+      "explain": "她又提起一段经历，说明还有很多故事没讲。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "chip",
+      "cn": "薯条"
+    },
+    {
+      "word": "autograph",
+      "cn": "签名"
+    },
+    {
+      "word": "impossible",
+      "cn": "不可能的"
+    },
+    {
+      "word": "desert",
+      "cn": "沙漠"
+    },
+    {
+      "word": "toenail",
+      "cn": "脚指甲"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "it-might-be.st1",
+  "unit": "it-might-be",
+  "title": "Under the Oak Tree",
+  "titleCn": "橡树底下",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "adam",
+      "name": "Adam"
+    },
+    {
+      "id": "joe",
+      "name": "Joe"
+    },
+    {
+      "id": "father",
+      "name": "Father"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Adam and Joe found an old map in their father's desk.",
+      "cn": "亚当和乔在父亲的书桌里发现了一张旧地图。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a red cross on it, next to a big oak tree.",
+      "cn": "地图上有个红叉，就在一棵大橡树旁边。"
+    },
+    {
+      "speaker": "joe",
+      "en": "It might be a real treasure map!",
+      "cn": "这可能是一张真的藏宝图！"
+    },
+    {
+      "speaker": "adam",
+      "en": "It's probably just one of Dad's jokes.",
+      "cn": "多半只是爸爸开的玩笑。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Perhaps, but I'm going to get a spade. Are you coming?",
+      "cn": "也许吧，但我要去拿铁锹。你来吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Adam wasn't sure, but he decided to take a chance.",
+      "cn": "亚当没有把握，但他决定碰碰运气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They dug for two hours, and it started to rain.",
+      "cn": "他们挖了两个小时，天下起雨来。"
+    },
+    {
+      "speaker": "adam",
+      "en": "This is impossible. There's certainly nothing here.",
+      "cn": "这不可能。这里肯定什么都没有。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Just then, Joe's spade hit something hard.",
+      "cn": "就在这时，乔的铁锹碰到了硬东西。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was a metal box. The brothers opened it with cold hands.",
+      "cn": "是一个金属盒子。兄弟俩用冰冷的手打开了它。"
+    },
+    {
+      "speaker": "joe",
+      "en": "There's no gold. There's only a piece of paper.",
+      "cn": "没有金子，只有一张纸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was in their father's writing: \"Well done! Now look under the bridge.\"",
+      "cn": "上面是父亲的笔迹：“干得好！现在去桥下看看。”"
+    },
+    {
+      "speaker": "adam",
+      "en": "It's the next clue! But look at the date. We weren't born then.",
+      "cn": "是下一条线索！可你看日期，那时我们还没出生呢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They ran home and showed the paper to their father.",
+      "cn": "他们跑回家，把纸拿给父亲看。"
+    },
+    {
+      "speaker": "father",
+      "en": "Oh! I made this game for my little brother, your Uncle Ned.",
+      "cn": "噢！这个游戏是我给弟弟做的，就是你们的内德叔叔。"
+    },
+    {
+      "speaker": "father",
+      "en": "But he broke his leg that week, so we never played it.",
+      "cn": "可是那个星期他摔断了腿，所以我们一直没玩成。"
+    },
+    {
+      "speaker": "joe",
+      "en": "So the treasure might still be there?",
+      "cn": "那宝藏可能还在那儿？"
+    },
+    {
+      "speaker": "father",
+      "en": "Perhaps! Get your coats, boys. And call your uncle!",
+      "cn": "说不定！孩子们，穿上外套。再给你们叔叔打个电话！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, four people walked to the bridge with one spade.",
+      "cn": "那天傍晚，四个人带着一把铁锹向桥边走去。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "it-might-be.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "亚当觉得这张地图怎么样？",
+      "options": [
+        "It's certainly real.",
+        "It's from a shop.",
+        "It's probably a joke."
+      ],
+      "answer": "It's probably a joke.",
+      "explain": "他说 probably just one of Dad's jokes。"
+    },
+    {
+      "id": "it-might-be.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这不可能。这里肯定什么都没有。",
+        "这很有可能。这里也许有东西。",
+        "这不可能。我们也许走错了地方。"
+      ],
+      "answer": "这不可能。这里肯定什么都没有。",
+      "hideLine": 8,
+      "explain": "impossible 是“不可能”，certainly 表示很肯定。"
+    },
+    {
+      "id": "it-might-be.st1.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "something",
+        "then,",
+        "spade",
+        "Just",
+        "hard.",
+        "Joe's",
+        "hit"
+      ],
+      "answers": [
+        "Just then, Joe's spade hit something hard."
+      ],
+      "hideLine": 9,
+      "explain": "形容词 hard 放在 something 后面。"
+    },
+    {
+      "id": "it-might-be.st1.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "这个寻宝游戏本来是给谁玩的？",
+      "options": [
+        "Adam and Joe",
+        "Uncle Ned",
+        "Their father"
+      ],
+      "answer": "Uncle Ned",
+      "explain": "父亲说是给弟弟做的，也就是内德叔叔。"
+    },
+    {
+      "id": "it-might-be.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "那四个人是谁？",
+      "options": [
+        "The two boys and two neighbours",
+        "The two boys, their father and their uncle",
+        "The father and three brothers"
+      ],
+      "answer": "The two boys, their father and their uncle",
+      "explain": "父亲让孩子们穿外套，还叫上了叔叔，一共四个人。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "treasure",
+      "cn": "宝藏"
+    },
+    {
+      "word": "spade",
+      "cn": "铁锹"
+    },
+    {
+      "word": "clue",
+      "cn": "线索"
+    },
+    {
+      "word": "bridge",
+      "cn": "桥"
+    },
+    {
+      "word": "oak",
+      "cn": "橡树"
+    }
+  ]
+}

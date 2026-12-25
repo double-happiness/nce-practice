@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "do-it-myself.st2",
+  "unit": "do-it-myself",
+  "title": "The Man Behind the Bed",
+  "titleCn": "床后面的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "victor",
+      "name": "Victor"
+    },
+    {
+      "id": "nora",
+      "name": "Nora"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Victor's new bed arrived in six heavy boxes.",
+      "cn": "维克托的新床装在六个沉重的箱子里送到了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His neighbour Nora stood at the door with her toolbox.",
+      "cn": "邻居诺拉提着工具箱站在门口。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Beds are difficult. We can help each other.",
+      "cn": "床很难装的。我们可以互相帮忙。"
+    },
+    {
+      "speaker": "victor",
+      "en": "You're very kind, but I always do things by myself.",
+      "cn": "你真好，不过我做事向来靠自己。"
+    },
+    {
+      "speaker": "nora",
+      "en": "All right. Enjoy yourself!",
+      "cn": "好吧，祝你玩得开心！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor measured the wood, and he started in the corner of the room.",
+      "cn": "维克托量好木板，从房间的角落开始装。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He worked carefully. He used forty screws and never made a mistake.",
+      "cn": "他干得很仔细，用了四十颗螺丝，一次都没出错。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At nine o'clock, the bed was ready. It was strong and beautiful.",
+      "cn": "九点钟，床装好了，又结实又漂亮。"
+    },
+    {
+      "speaker": "victor",
+      "en": "Perfect! And nobody helped me.",
+      "cn": "完美！而且没有人帮我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he looked around. There was a wall behind him.",
+      "cn": "这时他看了看四周，身后是墙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a wall next to him. The huge bed was in front of him.",
+      "cn": "旁边也是墙，面前是那张巨大的床。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He pushed the bed, but it didn't move. It was too heavy.",
+      "cn": "他推了推床，床一动不动。它太重了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He tried to climb over it, but the top was too high.",
+      "cn": "他想爬过去，可是床架太高了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor sat on the floor and thought for a long time.",
+      "cn": "维克托坐在地上，想了很久。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finally, he knocked on the wall very quietly.",
+      "cn": "最后，他非常小声地敲了敲墙。"
+    },
+    {
+      "speaker": "victor",
+      "en": "Nora? Are you at home?",
+      "cn": "诺拉？你在家吗？"
+    },
+    {
+      "speaker": "nora",
+      "en": "Yes. Do you need help?",
+      "cn": "在啊。你需要帮忙吗？"
+    },
+    {
+      "speaker": "victor",
+      "en": "No, no! But would you like to see my bed?",
+      "cn": "不不！不过，你想来看看我的床吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora laughed. She was already at his door with her toolbox.",
+      "cn": "诺拉笑了。她早已提着工具箱站在他家门口。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "do-it-myself.st2.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你真好，不过我做事向来靠自己。",
+        "你真好，我们一起做吧。",
+        "你太忙了，不过我可以帮你。"
+      ],
+      "answer": "你真好，不过我做事向来靠自己。",
+      "hideLine": 4,
+      "explain": "by myself 是“靠我自己”。"
+    },
+    {
+      "id": "do-it-myself.st2.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "维克托的床装得怎么样？",
+      "options": [
+        "It was broken.",
+        "It was well made.",
+        "It was too short."
+      ],
+      "answer": "It was well made.",
+      "explain": "第 8 行说床 strong and beautiful，他也没有出错。"
+    },
+    {
+      "id": "do-it-myself.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "维克托遇到了什么麻烦？",
+      "options": [
+        "He was locked outside.",
+        "He lost his phone.",
+        "He was behind the bed."
+      ],
+      "answer": "He was behind the bed.",
+      "explain": "身后、旁边都是墙，前面是床，他被困在墙角了。"
+    },
+    {
+      "id": "do-it-myself.st2.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "wall",
+        "he",
+        "on",
+        "quietly.",
+        "Finally,",
+        "knocked",
+        "very"
+      ],
+      "answers": [
+        "Finally, he knocked on the wall very quietly."
+      ],
+      "hideLine": 15,
+      "explain": "先说动作 knocked on the wall，程度词 very 放在副词 quietly 前面。"
+    },
+    {
+      "id": "do-it-myself.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "维克托为什么请诺拉来看床？",
+      "options": [
+        "He needed help, but he didn't say it.",
+        "He wanted to sell the bed.",
+        "He wanted to give her the bed."
+      ],
+      "answer": "He needed help, but he didn't say it.",
+      "explain": "他被困住了，却嘴硬说不需要帮忙，只说请她来看床。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "arrive",
+      "cn": "到达"
+    },
+    {
+      "word": "toolbox",
+      "cn": "工具箱"
+    },
+    {
+      "word": "measure",
+      "cn": "测量"
+    },
+    {
+      "word": "screw",
+      "cn": "螺丝"
+    },
+    {
+      "word": "corner",
+      "cn": "角落"
+    },
+    {
+      "word": "push",
+      "cn": "推"
+    }
+  ]
+}

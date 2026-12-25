@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "just-as-good.st2",
+  "unit": "just-as-good",
+  "title": "The Boat on the Shelf",
+  "titleCn": "架子上的小船",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "seller",
+      "name": "Seller"
+    },
+    {
+      "id": "june",
+      "name": "Aunt June"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora had a small wooden boat from her grandfather.",
+      "cn": "诺拉有一只祖父留下的小木船。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone in the family called it \"the copy\".",
+      "cn": "家里人都管它叫“仿品”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The original was by a famous maker, and it was very expensive.",
+      "cn": "原作出自一位有名的工匠，非常昂贵。"
+    },
+    {
+      "speaker": "nora",
+      "en": "One day, I'm going to buy the real one.",
+      "cn": "总有一天，我要买下真的那只。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She saved money for three years. Then she found it in a shop.",
+      "cn": "她攒了三年钱。后来她在一家店里找到了它。"
+    },
+    {
+      "speaker": "seller",
+      "en": "This is the original. It costs eight hundred pounds.",
+      "cn": "这是原作，售价八百英镑。"
+    },
+    {
+      "speaker": "nora",
+      "en": "That's a lot of money, but I'll take it.",
+      "cn": "这可是一大笔钱，不过我买了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At home, she put the two boats next to each other.",
+      "cn": "回到家，她把两只船并排放在一起。"
+    },
+    {
+      "speaker": "nora",
+      "en": "That's strange. The copy is as beautiful as the original.",
+      "cn": "真奇怪。仿品和原作一样漂亮。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In fact, the expensive boat was heavier and less elegant.",
+      "cn": "其实，那只昂贵的船更重，也没那么雅致。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday, Aunt June came for tea and saw both boats.",
+      "cn": "星期天，琼姑姑来喝茶，看见了两只船。"
+    },
+    {
+      "speaker": "june",
+      "en": "Why did you buy another one? Your grandfather's boat is the best.",
+      "cn": "你为什么又买一只？你祖父的船是最好的。"
+    },
+    {
+      "speaker": "nora",
+      "en": "But his is only a copy. He bought it at a market.",
+      "cn": "可他那只只是仿品，是他在集市上买的。"
+    },
+    {
+      "speaker": "june",
+      "en": "Bought it? No! He made it himself at the kitchen table.",
+      "cn": "买的？不是！是他自己在厨房桌子上做的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora turned the old boat over. There were tiny words on the bottom.",
+      "cn": "诺拉把旧船翻过来。船底有一行很小的字。"
+    },
+    {
+      "speaker": "nora",
+      "en": "\"For Nora, my first grandchild.\" I never looked there!",
+      "cn": "“送给诺拉，我的第一个孙女。”我从来没看过那里！"
+    },
+    {
+      "speaker": "june",
+      "en": "He was shy about his work, so he called it a copy.",
+      "cn": "他不好意思夸自己的手艺，就说它是仿品。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, Nora took the expensive boat back to the shop.",
+      "cn": "第二天，诺拉把那只昂贵的船退回了店里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now there is only one boat on her shelf: the original.",
+      "cn": "现在她的架子上只有一只船：那才是原作。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "just-as-good.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "诺拉想买什么？",
+      "options": [
+        "A copy of her boat",
+        "A boat for her grandfather",
+        "The famous maker's boat"
+      ],
+      "answer": "The famous maker's boat",
+      "explain": "the real one 指前面说的那位有名工匠的原作。"
+    },
+    {
+      "id": "just-as-good.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这不算贵，我买两只。",
+        "这可是一大笔钱，不过我买了。",
+        "这太贵了，我不买了。"
+      ],
+      "answer": "这可是一大笔钱，不过我买了。",
+      "hideLine": 7,
+      "explain": "I'll take it 是买东西时说的“我买了”。"
+    },
+    {
+      "id": "just-as-good.st2.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "beautiful",
+        "as",
+        "original.",
+        "is",
+        "The",
+        "the",
+        "as",
+        "copy"
+      ],
+      "answers": [
+        "The copy is as beautiful as the original."
+      ],
+      "hideLine": 9,
+      "explain": "两个 as 中间放形容词原形 beautiful。"
+    },
+    {
+      "id": "just-as-good.st2.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "祖父的船是从哪儿来的？",
+      "options": [
+        "He bought it at a market.",
+        "A famous maker gave it to him.",
+        "He made it by himself."
+      ],
+      "answer": "He made it by himself.",
+      "explain": "琼姑姑说 He made it himself，是他亲手做的。"
+    },
+    {
+      "id": "just-as-good.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "最后一行的 the original 指哪只船？",
+      "options": [
+        "Her grandfather's boat",
+        "The expensive boat",
+        "A third boat from the shop"
+      ],
+      "answer": "Her grandfather's boat",
+      "explain": "昂贵的船已经退了，架子上只剩祖父亲手做的那只。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "copy",
+      "cn": "仿制品；复制品"
+    },
+    {
+      "word": "original",
+      "cn": "原作"
+    },
+    {
+      "word": "wooden",
+      "cn": "木制的"
+    },
+    {
+      "word": "shelf",
+      "cn": "架子"
+    },
+    {
+      "word": "shy",
+      "cn": "害羞的；不好意思的"
+    }
+  ]
+}

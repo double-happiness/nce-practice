@@ -1,0 +1,1927 @@
+{
+  "format": 1,
+  "id": "weather-reports",
+  "title": "今日天气播报",
+  "cefr": "A2",
+  "grammar": [
+    "复习现在完成时与一般过去时：Heavy snow has closed roads. It fell all night.",
+    "复习 will：用 will / won't 预报接下来的天气。"
+  ],
+  "words": [
+    {
+      "word": "breeze",
+      "pos": "n.",
+      "cn": "微风",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "gale",
+      "pos": "n.",
+      "cn": "大风；狂风",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "sleet",
+      "pos": "n.",
+      "cn": "雨夹雪",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "heatwave",
+      "pos": "n.",
+      "cn": "热浪",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "foggy",
+      "pos": "adj.",
+      "cn": "有雾的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "icy",
+      "pos": "adj.",
+      "cn": "结冰的；冰冷的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "drizzle",
+      "pos": "n.",
+      "cn": "毛毛雨",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "frost",
+      "pos": "n.",
+      "cn": "霜",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "landslide",
+      "pos": "n.",
+      "cn": "山体滑坡",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "thermostat",
+      "pos": "n.",
+      "cn": "温控器",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "news",
+      "pos": "n.",
+      "cn": "新闻；消息",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "forecast",
+      "pos": "n.",
+      "cn": "（天气）预报",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "newspaper",
+      "pos": "n.",
+      "cn": "报纸",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "waterproof",
+      "pos": "adj.",
+      "cn": "防水的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "headline",
+      "pos": "n.",
+      "cn": "（新闻）标题",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "sandals",
+      "pos": "n.",
+      "cn": "凉鞋",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "journalist",
+      "pos": "n.",
+      "cn": "记者",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "cap",
+      "pos": "n.",
+      "cn": "（有檐的）帽子",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "article",
+      "pos": "n.",
+      "cn": "文章",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "sunhat",
+      "pos": "n.",
+      "cn": "遮阳帽",
+      "level": 3,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "heavy snow has closed roads",
+      "cn": "大雪封了路",
+      "level": 2
+    },
+    {
+      "en": "a light breeze",
+      "cn": "微风",
+      "level": 1
+    },
+    {
+      "en": "It rained all night.",
+      "cn": "下了一整夜雨。",
+      "level": 2
+    },
+    {
+      "en": "drop below zero",
+      "cn": "降到零度以下",
+      "level": 3
+    },
+    {
+      "en": "The fog has cleared.",
+      "cn": "雾散了。",
+      "level": 2
+    },
+    {
+      "en": "a week of sunshine",
+      "cn": "一周的晴天",
+      "level": 3
+    },
+    {
+      "en": "stay indoors",
+      "cn": "待在室内",
+      "level": 4
+    },
+    {
+      "en": "in the north",
+      "cn": "在北方",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "weather-reports.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "There's a light breeze from the sea.",
+      "cn": "海上吹来一阵微风。",
+      "altEn": [
+        "There is a gentle breeze from the sea.",
+        "A light breeze is coming from the sea."
+      ],
+      "avoid": [],
+      "target": [
+        "a light breeze",
+        "breeze"
+      ],
+      "reviewWords": [
+        "breeze"
+      ],
+      "tiles": [
+        "there's",
+        "a",
+        "light",
+        "breeze",
+        "from",
+        "the",
+        "sea"
+      ],
+      "extraTiles": [
+        "are",
+        "windy"
+      ],
+      "cloze": {
+        "stem": "There's a light ___ from the sea.",
+        "answer": "breeze",
+        "distractors": [
+          "breezes",
+          "windy",
+          "icy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "It's too foggy to see the bridge.",
+      "cn": "雾太大，看不见桥。",
+      "altEn": [
+        "It's so foggy that I can't see the bridge."
+      ],
+      "avoid": [],
+      "target": [
+        "foggy"
+      ],
+      "reviewWords": [
+        "foggy"
+      ],
+      "tiles": [
+        "it's",
+        "too",
+        "foggy",
+        "to",
+        "see",
+        "the",
+        "bridge"
+      ],
+      "extraTiles": [
+        "enough",
+        "seeing"
+      ],
+      "cloze": {
+        "stem": "It's too ___ to see the bridge.",
+        "answer": "foggy",
+        "distractors": [
+          "fog",
+          "frost",
+          "sleet"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Be careful, the steps are icy!",
+      "cn": "小心，台阶结冰了！",
+      "altEn": [
+        "Careful, the steps are icy!",
+        "Watch out, the steps are icy!"
+      ],
+      "avoid": [],
+      "target": [
+        "icy"
+      ],
+      "reviewWords": [
+        "icy"
+      ],
+      "tiles": [
+        "be",
+        "careful",
+        "the",
+        "steps",
+        "are",
+        "icy"
+      ],
+      "extraTiles": [
+        "carefully",
+        "ice"
+      ],
+      "cloze": {
+        "stem": "Be careful, the steps are ___!",
+        "answer": "icy",
+        "distractors": [
+          "ice",
+          "frost",
+          "drizzle"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The gale broke two of our windows.",
+      "cn": "大风刮破了我们两扇窗户。",
+      "altEn": [
+        "The strong wind broke two of our windows."
+      ],
+      "avoid": [],
+      "target": [
+        "gale"
+      ],
+      "reviewWords": [
+        "gale"
+      ],
+      "tiles": [
+        "the",
+        "gale",
+        "broke",
+        "two",
+        "of",
+        "our",
+        "windows"
+      ],
+      "extraTiles": [
+        "breaks",
+        "window"
+      ],
+      "cloze": {
+        "stem": "The gale ___ two of our windows.",
+        "answer": "broke",
+        "distractors": [
+          "break",
+          "breaking",
+          "broken"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "There was thick frost on the car this morning.",
+      "cn": "今天早上车上结了厚厚的霜。",
+      "altEn": [
+        "This morning there was thick frost on the car."
+      ],
+      "avoid": [],
+      "target": [
+        "frost"
+      ],
+      "reviewWords": [
+        "frost"
+      ],
+      "tiles": [
+        "there",
+        "was",
+        "thick",
+        "frost",
+        "on",
+        "the",
+        "car",
+        "this",
+        "morning"
+      ],
+      "extraTiles": [
+        "were",
+        "icy"
+      ],
+      "cloze": {
+        "stem": "There was thick ___ on the car this morning.",
+        "answer": "frost",
+        "distractors": [
+          "frosty",
+          "foggy",
+          "icy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Sleet is a mix of rain and snow.",
+      "cn": "雨夹雪就是雨和雪混在一起。",
+      "altEn": [
+        "Sleet is rain mixed with snow."
+      ],
+      "avoid": [],
+      "target": [
+        "sleet"
+      ],
+      "reviewWords": [
+        "sleet"
+      ],
+      "tiles": [
+        "sleet",
+        "is",
+        "a",
+        "mix",
+        "of",
+        "rain",
+        "and",
+        "snow"
+      ],
+      "extraTiles": [
+        "are",
+        "snowy"
+      ],
+      "cloze": {
+        "stem": "Sleet is a ___ of rain and snow.",
+        "answer": "mix",
+        "distractors": [
+          "mixed",
+          "mixes",
+          "mixing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "It's only drizzle, so don't wait for me.",
+      "cn": "只是毛毛雨，别等我了。",
+      "altEn": [
+        "It's just drizzle, so don't wait for me."
+      ],
+      "avoid": [],
+      "target": [
+        "drizzle"
+      ],
+      "reviewWords": [
+        "drizzle"
+      ],
+      "tiles": [
+        "it's",
+        "only",
+        "drizzle",
+        "so",
+        "don't",
+        "wait",
+        "for",
+        "me"
+      ],
+      "extraTiles": [
+        "aren't",
+        "rainy"
+      ],
+      "cloze": {
+        "stem": "It's only ___, so don't wait for me.",
+        "answer": "drizzle",
+        "distractors": [
+          "rainy",
+          "foggy",
+          "icy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Dad always changes the thermostat in secret.",
+      "cn": "爸爸总是偷偷调温控器。",
+      "altEn": [
+        "Dad always changes the thermostat secretly."
+      ],
+      "avoid": [],
+      "target": [
+        "thermostat"
+      ],
+      "reviewWords": [
+        "thermostat"
+      ],
+      "tiles": [
+        "dad",
+        "always",
+        "changes",
+        "the",
+        "thermostat",
+        "in",
+        "secret"
+      ],
+      "extraTiles": [
+        "change",
+        "secrets"
+      ],
+      "cloze": {
+        "stem": "Dad always ___ the thermostat in secret.",
+        "answer": "changes",
+        "distractors": [
+          "change",
+          "changing",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The village is quiet after the landslide.",
+      "cn": "山体滑坡以后，村子里很安静。",
+      "altEn": [
+        "After the landslide, the village is quiet."
+      ],
+      "avoid": [],
+      "target": [
+        "landslide"
+      ],
+      "reviewWords": [
+        "landslide"
+      ],
+      "tiles": [
+        "the",
+        "village",
+        "is",
+        "quiet",
+        "after",
+        "the",
+        "landslide"
+      ],
+      "extraTiles": [
+        "are",
+        "quietly"
+      ],
+      "cloze": {
+        "stem": "The village is quiet ___ the landslide.",
+        "answer": "after",
+        "distractors": [
+          "ago",
+          "later",
+          "next"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is this cap waterproof?",
+      "cn": "这顶帽子防水吗？",
+      "altEn": [
+        "Is this a waterproof cap?"
+      ],
+      "avoid": [],
+      "target": [
+        "cap",
+        "waterproof"
+      ],
+      "reviewWords": [
+        "cap",
+        "waterproof"
+      ],
+      "tiles": [
+        "is",
+        "this",
+        "cap",
+        "waterproof"
+      ],
+      "extraTiles": [
+        "are",
+        "water"
+      ],
+      "cloze": {
+        "stem": "Is this cap ___?",
+        "answer": "waterproof",
+        "distractors": [
+          "water",
+          "watering",
+          "waters"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Heavy snow has closed six roads since Monday.",
+      "cn": "从星期一到现在，大雪封了六条路。",
+      "altEn": [
+        "Since Monday, heavy snow has closed six roads."
+      ],
+      "avoid": [],
+      "target": [
+        "heavy snow has closed roads"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "heavy",
+        "snow",
+        "has",
+        "closed",
+        "six",
+        "roads",
+        "since",
+        "Monday"
+      ],
+      "extraTiles": [
+        "have",
+        "close"
+      ],
+      "cloze": {
+        "stem": "Heavy snow has ___ six roads since Monday.",
+        "answer": "closed",
+        "distractors": [
+          "close",
+          "closes",
+          "closing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Has the fog cleared yet?",
+      "cn": "雾散了吗？",
+      "altEn": [
+        "Has the fog lifted yet?",
+        "Has the fog gone yet?",
+        "Has the fog cleared?"
+      ],
+      "avoid": [],
+      "target": [
+        "The fog has cleared."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "has",
+        "the",
+        "fog",
+        "cleared",
+        "yet"
+      ],
+      "extraTiles": [
+        "have",
+        "clear"
+      ],
+      "cloze": {
+        "stem": "Has the fog ___ yet?",
+        "answer": "cleared",
+        "distractors": [
+          "clear",
+          "clears",
+          "clearing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "It rained all night.",
+      "cn": "下了一整夜雨。",
+      "altEn": [
+        "It rained the whole night.",
+        "It was raining all night."
+      ],
+      "avoid": [],
+      "target": [
+        "It rained all night."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it",
+        "rained",
+        "all",
+        "night"
+      ],
+      "extraTiles": [
+        "is",
+        "rainy"
+      ],
+      "cloze": {
+        "stem": "It ___ all night.",
+        "answer": "rained",
+        "distractors": [
+          "rain",
+          "rains",
+          "raining"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "The gale has blown down forty trees.",
+      "cn": "大风刮倒了四十棵树。",
+      "altEn": [
+        "The strong wind has blown down forty trees."
+      ],
+      "avoid": [],
+      "target": [
+        "gale"
+      ],
+      "reviewWords": [
+        "gale"
+      ],
+      "tiles": [
+        "the",
+        "gale",
+        "has",
+        "blown",
+        "down",
+        "forty",
+        "trees"
+      ],
+      "extraTiles": [
+        "blow",
+        "have"
+      ],
+      "cloze": {
+        "stem": "The gale has ___ down forty trees.",
+        "answer": "blown",
+        "distractors": [
+          "blew",
+          "blow",
+          "blowing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Has a landslide ever stopped the trains here?",
+      "cn": "这里的火车有没有因为山体滑坡停运过？",
+      "altEn": [
+        "Have the trains here ever stopped because of a landslide?",
+        "Has a landslide stopped the trains here before?"
+      ],
+      "avoid": [],
+      "target": [
+        "landslide"
+      ],
+      "reviewWords": [
+        "landslide"
+      ],
+      "tiles": [
+        "has",
+        "a",
+        "landslide",
+        "ever",
+        "stopped",
+        "the",
+        "trains",
+        "here"
+      ],
+      "extraTiles": [
+        "have",
+        "every"
+      ],
+      "cloze": {
+        "stem": "Has a landslide ever ___ the trains here?",
+        "answer": "stopped",
+        "distractors": [
+          "stop",
+          "stops",
+          "stopping"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "This heatwave has lasted since Sunday.",
+      "cn": "这股热浪从星期天持续到现在。",
+      "altEn": [
+        "This heatwave has gone on since Sunday."
+      ],
+      "avoid": [],
+      "target": [
+        "heatwave"
+      ],
+      "reviewWords": [
+        "heatwave"
+      ],
+      "tiles": [
+        "this",
+        "heatwave",
+        "has",
+        "lasted",
+        "since",
+        "Sunday"
+      ],
+      "extraTiles": [
+        "for",
+        "last"
+      ],
+      "cloze": {
+        "stem": "This heatwave has lasted ___ Sunday.",
+        "answer": "since",
+        "distractors": [
+          "for",
+          "during",
+          "ago"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The river has risen two metres.",
+      "cn": "河水上涨了两米。",
+      "altEn": [
+        "The water in the river has risen by two metres."
+      ],
+      "avoid": [],
+      "target": [
+        "rise"
+      ],
+      "reviewWords": [
+        "rise"
+      ],
+      "tiles": [
+        "the",
+        "river",
+        "has",
+        "risen",
+        "two",
+        "metres"
+      ],
+      "extraTiles": [
+        "rise",
+        "metre"
+      ],
+      "cloze": {
+        "stem": "The river has ___ two metres.",
+        "answer": "risen",
+        "distractors": [
+          "rose",
+          "rise",
+          "rising"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Last winter the pipes froze three times.",
+      "cn": "去年冬天水管冻住了三次。",
+      "altEn": [
+        "The pipes froze three times last winter."
+      ],
+      "avoid": [],
+      "target": [
+        "frost"
+      ],
+      "reviewWords": [
+        "frost"
+      ],
+      "tiles": [
+        "last",
+        "winter",
+        "the",
+        "pipes",
+        "froze",
+        "three",
+        "times"
+      ],
+      "extraTiles": [
+        "have",
+        "frozen"
+      ],
+      "cloze": {
+        "stem": "Last winter the pipes ___ three times.",
+        "answer": "froze",
+        "distractors": [
+          "frozen",
+          "freeze",
+          "freezing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "My new sandals have fallen apart in the rain!",
+      "cn": "我的新凉鞋在雨里散架了！",
+      "altEn": [
+        "My new sandals have come apart in the rain!"
+      ],
+      "avoid": [],
+      "target": [
+        "sandals"
+      ],
+      "reviewWords": [
+        "sandals"
+      ],
+      "tiles": [
+        "my",
+        "new",
+        "sandals",
+        "have",
+        "fallen",
+        "apart",
+        "in",
+        "the",
+        "rain"
+      ],
+      "extraTiles": [
+        "fall",
+        "has"
+      ],
+      "cloze": {
+        "stem": "My new sandals have ___ apart in the rain!",
+        "answer": "fallen",
+        "distractors": [
+          "fell",
+          "fall",
+          "falling"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Journalists have already reached the flooded town.",
+      "cn": "记者已经赶到了被淹的小镇。",
+      "altEn": [
+        "Journalists have already arrived in the flooded town.",
+        "Journalists already reached the flooded town."
+      ],
+      "avoid": [],
+      "target": [
+        "journalist"
+      ],
+      "reviewWords": [
+        "journalist"
+      ],
+      "tiles": [
+        "journalists",
+        "have",
+        "already",
+        "reached",
+        "the",
+        "flooded",
+        "town"
+      ],
+      "extraTiles": [
+        "yet",
+        "journalist"
+      ],
+      "cloze": {
+        "stem": "Journalists have ___ reached the flooded town.",
+        "answer": "already",
+        "distractors": [
+          "yet",
+          "ever",
+          "ago"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Temperatures will drop below zero tonight.",
+      "cn": "今晚气温会降到零度以下。",
+      "altEn": [
+        "Tonight temperatures will drop below zero.",
+        "Temperatures will fall below zero tonight."
+      ],
+      "avoid": [],
+      "target": [
+        "drop below zero"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "temperatures",
+        "will",
+        "drop",
+        "below",
+        "zero",
+        "tonight"
+      ],
+      "extraTiles": [
+        "dropping",
+        "dropped"
+      ],
+      "cloze": {
+        "stem": "Temperatures will ___ below zero tonight.",
+        "answer": "drop",
+        "distractors": [
+          "dropping",
+          "dropped",
+          "drops"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "It'll be sunny in the north.",
+      "cn": "北方会是晴天。",
+      "altEn": [
+        "The north will be sunny.",
+        "It will be sunny up north."
+      ],
+      "avoid": [],
+      "target": [
+        "in the north"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it'll",
+        "be",
+        "sunny",
+        "in",
+        "the",
+        "north"
+      ],
+      "extraTiles": [
+        "on",
+        "is"
+      ],
+      "cloze": {
+        "stem": "It'll ___ sunny in the north.",
+        "answer": "be",
+        "distractors": [
+          "is",
+          "being",
+          "been"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "We won't see any frost this week.",
+      "cn": "这个星期不会有霜。",
+      "altEn": [
+        "There won't be any frost this week.",
+        "This week we won't see any frost."
+      ],
+      "avoid": [],
+      "target": [
+        "frost"
+      ],
+      "reviewWords": [
+        "frost"
+      ],
+      "tiles": [
+        "we",
+        "won't",
+        "see",
+        "any",
+        "frost",
+        "this",
+        "week"
+      ],
+      "extraTiles": [
+        "isn't",
+        "some"
+      ],
+      "cloze": {
+        "stem": "We won't ___ any frost this week.",
+        "answer": "see",
+        "distractors": [
+          "seeing",
+          "saw",
+          "sees"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Will the heatwave end before Friday?",
+      "cn": "热浪会在星期五之前结束吗？",
+      "altEn": [
+        "Is the heatwave going to end before Friday?"
+      ],
+      "avoid": [],
+      "target": [
+        "heatwave"
+      ],
+      "reviewWords": [
+        "heatwave"
+      ],
+      "tiles": [
+        "will",
+        "the",
+        "heatwave",
+        "end",
+        "before",
+        "Friday"
+      ],
+      "extraTiles": [
+        "ends",
+        "ending"
+      ],
+      "cloze": {
+        "stem": "Will the heatwave ___ before Friday?",
+        "answer": "end",
+        "distractors": [
+          "ends",
+          "ending",
+          "ended"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "The forecast says snow, so take your boots.",
+      "cn": "预报说有雪，带上靴子吧。",
+      "altEn": [
+        "The forecast is for snow, so take your boots."
+      ],
+      "avoid": [],
+      "target": [
+        "forecast"
+      ],
+      "reviewWords": [
+        "forecast"
+      ],
+      "tiles": [
+        "the",
+        "forecast",
+        "says",
+        "snow",
+        "so",
+        "take",
+        "your",
+        "boots"
+      ],
+      "extraTiles": [
+        "say",
+        "tells"
+      ],
+      "cloze": {
+        "stem": "The forecast ___ snow, so take your boots.",
+        "answer": "says",
+        "distractors": [
+          "say",
+          "saying",
+          "tell"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Expect sleet in the morning and rain after lunch.",
+      "cn": "上午会有雨夹雪，午饭后转雨。",
+      "altEn": [
+        "Expect sleet in the morning and rain in the afternoon."
+      ],
+      "avoid": [],
+      "target": [
+        "sleet"
+      ],
+      "reviewWords": [
+        "sleet"
+      ],
+      "tiles": [
+        "expect",
+        "sleet",
+        "in",
+        "the",
+        "morning",
+        "and",
+        "rain",
+        "after",
+        "lunch"
+      ],
+      "extraTiles": [
+        "raining",
+        "expects"
+      ],
+      "cloze": {
+        "stem": "___ sleet in the morning and rain after lunch.",
+        "answer": "Expect",
+        "distractors": [
+          "Expects",
+          "Expecting",
+          "Expected"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "If the breeze gets stronger, we'll go sailing.",
+      "cn": "风再大一点，我们就去划帆船。",
+      "altEn": [
+        "We'll go sailing if the breeze gets stronger."
+      ],
+      "avoid": [],
+      "target": [
+        "breeze"
+      ],
+      "reviewWords": [
+        "breeze"
+      ],
+      "tiles": [
+        "if",
+        "the",
+        "breeze",
+        "gets",
+        "stronger",
+        "we'll",
+        "go",
+        "sailing"
+      ],
+      "extraTiles": [
+        "will",
+        "strongest"
+      ],
+      "cloze": {
+        "stem": "If the breeze ___ stronger, we'll go sailing.",
+        "answer": "gets",
+        "distractors": [
+          "get",
+          "getting",
+          "will"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "You'll need a sunhat and lots of water.",
+      "cn": "你会需要一顶遮阳帽和很多水。",
+      "altEn": [
+        "You will need a sunhat and plenty of water."
+      ],
+      "avoid": [],
+      "target": [
+        "sunhat"
+      ],
+      "reviewWords": [
+        "sunhat"
+      ],
+      "tiles": [
+        "you'll",
+        "need",
+        "a",
+        "sunhat",
+        "and",
+        "lots",
+        "of",
+        "water"
+      ],
+      "extraTiles": [
+        "an",
+        "needs"
+      ],
+      "cloze": {
+        "stem": "You'll ___ a sunhat and lots of water.",
+        "answer": "need",
+        "distractors": [
+          "needs",
+          "needing",
+          "needed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "It might be foggy near the airport.",
+      "cn": "机场附近可能有雾。",
+      "altEn": [
+        "It may be foggy near the airport.",
+        "Perhaps it will be foggy near the airport."
+      ],
+      "avoid": [],
+      "target": [
+        "foggy"
+      ],
+      "reviewWords": [
+        "foggy"
+      ],
+      "tiles": [
+        "it",
+        "might",
+        "be",
+        "foggy",
+        "near",
+        "the",
+        "airport"
+      ],
+      "extraTiles": [
+        "fog",
+        "is"
+      ],
+      "cloze": {
+        "stem": "It might ___ foggy near the airport.",
+        "answer": "be",
+        "distractors": [
+          "is",
+          "being",
+          "been"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "We'll have a week of sunshine from Monday.",
+      "cn": "从星期一起，会有一周晴天。",
+      "altEn": [
+        "From Monday, we'll have a week of sunshine."
+      ],
+      "avoid": [],
+      "target": [
+        "a week of sunshine"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we'll",
+        "have",
+        "a",
+        "week",
+        "of",
+        "sunshine",
+        "from",
+        "Monday"
+      ],
+      "extraTiles": [
+        "sunny",
+        "has"
+      ],
+      "cloze": {
+        "stem": "We'll ___ a week of sunshine from Monday.",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "had"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Old people should stay indoors at midday.",
+      "cn": "老人中午应该待在室内。",
+      "altEn": [
+        "At midday, old people should stay indoors."
+      ],
+      "avoid": [],
+      "target": [
+        "stay indoors"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "old",
+        "people",
+        "should",
+        "stay",
+        "indoors",
+        "at",
+        "midday"
+      ],
+      "extraTiles": [
+        "staying",
+        "door"
+      ],
+      "cloze": {
+        "stem": "Old people should stay ___ at midday.",
+        "answer": "indoors",
+        "distractors": [
+          "door",
+          "outer",
+          "doors"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s02",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Good evening. Here is the weather for tomorrow.",
+      "cn": "晚上好，下面是明天的天气。",
+      "altEn": [
+        "Good evening. Here's tomorrow's weather."
+      ],
+      "avoid": [],
+      "target": [
+        "weather"
+      ],
+      "reviewWords": [
+        "weather"
+      ],
+      "tiles": [
+        "good",
+        "evening",
+        "here",
+        "is",
+        "the",
+        "weather",
+        "for",
+        "tomorrow"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Good evening. Here is the weather ___ tomorrow.",
+        "answer": "for",
+        "distractors": [
+          "at",
+          "to",
+          "since"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Read the article on page four about the storm.",
+      "cn": "看看第四版那篇讲暴风雨的文章。",
+      "altEn": [
+        "Read the article about the storm on page four."
+      ],
+      "avoid": [],
+      "target": [
+        "article"
+      ],
+      "reviewWords": [
+        "article"
+      ],
+      "tiles": [
+        "read",
+        "the",
+        "article",
+        "on",
+        "page",
+        "four",
+        "about",
+        "the",
+        "storm"
+      ],
+      "extraTiles": [
+        "reads",
+        "in"
+      ],
+      "cloze": {
+        "stem": "Read the article on page four ___ the storm.",
+        "answer": "about",
+        "distractors": [
+          "to",
+          "at",
+          "into"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s04",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The newspaper got the weather wrong again!",
+      "cn": "报纸又把天气报错了！",
+      "altEn": [
+        "The newspaper was wrong about the weather again!"
+      ],
+      "avoid": [],
+      "target": [
+        "newspaper"
+      ],
+      "reviewWords": [
+        "newspaper"
+      ],
+      "tiles": [
+        "the",
+        "newspaper",
+        "got",
+        "the",
+        "weather",
+        "wrong",
+        "again"
+      ],
+      "extraTiles": [
+        "get",
+        "mistake"
+      ],
+      "cloze": {
+        "stem": "The newspaper got the weather ___ again!",
+        "answer": "wrong",
+        "distractors": [
+          "wrongly",
+          "wronger",
+          "mistake"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Last night's headline was \"Snow in June\".",
+      "cn": "昨晚的头条是“六月飞雪”。",
+      "altEn": [
+        "\"Snow in June\" was last night's headline."
+      ],
+      "avoid": [],
+      "target": [
+        "headline"
+      ],
+      "reviewWords": [
+        "headline"
+      ],
+      "tiles": [
+        "last",
+        "night's",
+        "headline",
+        "was",
+        "Snow",
+        "in",
+        "June"
+      ],
+      "extraTiles": [
+        "were",
+        "on"
+      ],
+      "cloze": {
+        "stem": "Last night's headline ___ \"Snow in June\".",
+        "answer": "was",
+        "distractors": [
+          "were",
+          "be",
+          "been"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We'll bring you more news after ten.",
+      "cn": "十点以后我们会带来更多消息。",
+      "altEn": [
+        "After ten, we'll bring you more news."
+      ],
+      "avoid": [],
+      "target": [
+        "news"
+      ],
+      "reviewWords": [
+        "news"
+      ],
+      "tiles": [
+        "we'll",
+        "bring",
+        "you",
+        "more",
+        "news",
+        "after",
+        "ten"
+      ],
+      "extraTiles": [
+        "many",
+        "bringing"
+      ],
+      "cloze": {
+        "stem": "We'll bring you ___ news after ten.",
+        "answer": "more",
+        "distractors": [
+          "many",
+          "most",
+          "another"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The drizzle has gone, and the sun is out.",
+      "cn": "毛毛雨停了，太阳出来了。",
+      "altEn": [
+        "The drizzle has stopped, and the sun is out."
+      ],
+      "avoid": [],
+      "target": [
+        "drizzle"
+      ],
+      "reviewWords": [
+        "drizzle"
+      ],
+      "tiles": [
+        "the",
+        "drizzle",
+        "has",
+        "gone",
+        "and",
+        "the",
+        "sun",
+        "is",
+        "out"
+      ],
+      "extraTiles": [
+        "have",
+        "sunny"
+      ],
+      "cloze": {
+        "stem": "The drizzle has ___, and the sun is out.",
+        "answer": "gone",
+        "distractors": [
+          "went",
+          "go",
+          "going"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Drive slowly, because the icy roads are still dangerous.",
+      "cn": "慢点开，结冰的路还很危险。",
+      "altEn": [
+        "Drive slowly. The icy roads are still dangerous."
+      ],
+      "avoid": [],
+      "target": [
+        "icy"
+      ],
+      "reviewWords": [
+        "icy"
+      ],
+      "tiles": [
+        "drive",
+        "slowly",
+        "because",
+        "the",
+        "icy",
+        "roads",
+        "are",
+        "still",
+        "dangerous"
+      ],
+      "extraTiles": [
+        "slow",
+        "danger"
+      ],
+      "cloze": {
+        "stem": "Drive ___, because the icy roads are still dangerous.",
+        "answer": "slowly",
+        "distractors": [
+          "slow",
+          "slowness",
+          "slowest"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Someone has broken the thermostat, so everybody's wearing coats.",
+      "cn": "有人弄坏了温控器，大家都穿着大衣。",
+      "altEn": [
+        "Somebody has broken the thermostat, so everyone's wearing coats."
+      ],
+      "avoid": [],
+      "target": [
+        "thermostat"
+      ],
+      "reviewWords": [
+        "thermostat"
+      ],
+      "tiles": [
+        "someone",
+        "has",
+        "broken",
+        "the",
+        "thermostat",
+        "so",
+        "everybody's",
+        "wearing",
+        "coats"
+      ],
+      "extraTiles": [
+        "break",
+        "wears"
+      ],
+      "cloze": {
+        "stem": "Someone has ___ the thermostat, so everybody's wearing coats.",
+        "answer": "broken",
+        "distractors": [
+          "broke",
+          "break",
+          "breaking"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-reports.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "It was colder yesterday than it will be tomorrow.",
+      "cn": "昨天比明天要冷。",
+      "altEn": [
+        "Yesterday was colder than tomorrow will be."
+      ],
+      "avoid": [],
+      "target": [
+        "cold"
+      ],
+      "reviewWords": [
+        "cold"
+      ],
+      "tiles": [
+        "it",
+        "was",
+        "colder",
+        "yesterday",
+        "than",
+        "it",
+        "will",
+        "be",
+        "tomorrow"
+      ],
+      "extraTiles": [
+        "cold",
+        "then"
+      ],
+      "cloze": {
+        "stem": "It was ___ yesterday than it will be tomorrow.",
+        "answer": "colder",
+        "distractors": [
+          "cold",
+          "coldest",
+          "coldly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

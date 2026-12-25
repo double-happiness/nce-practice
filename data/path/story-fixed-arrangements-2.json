@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "fixed-arrangements.st2",
+  "unit": "fixed-arrangements",
+  "title": "The Show with One Actor",
+  "titleCn": "一个人的演出",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    },
+    {
+      "id": "kate",
+      "name": "Kate"
+    },
+    {
+      "id": "mrsbell",
+      "name": "Mrs Bell"
+    },
+    {
+      "id": "man",
+      "name": "Man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Oscar had a very small part in a play. He only had one line.",
+      "cn": "奥斯卡在一出戏里演个很小的角色，只有一句台词。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Thursday evening, he arrived at the rehearsal on time.",
+      "cn": "星期四晚上，他准时来到排练场。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Hello? Is anyone here?",
+      "cn": "有人吗？这儿有人在吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody answered. There were no actors, and the lights were off.",
+      "cn": "没人回答。一个演员也没有，灯也关着。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Maybe they're all late. I'll start without them.",
+      "cn": "也许他们都迟到了。我先开始吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Oscar performed the whole play. He was the king, the queen and the angry cook.",
+      "cn": "于是奥斯卡把整出戏都演了。他一会儿是国王，一会儿是王后，一会儿又是那个生气的厨师。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was even the horse, and he was wonderful.",
+      "cn": "他连那匹马都演了，而且演得棒极了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the end, someone clapped in the dark.",
+      "cn": "演完时，黑暗中有人鼓起掌来。"
+    },
+    {
+      "speaker": "mrsbell",
+      "en": "I clean here every Thursday, but tonight I just sat and watched!",
+      "cn": "我每星期四来这里打扫，今晚我光坐着看戏了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, Oscar called Kate.",
+      "cn": "第二天，奥斯卡给凯特打了电话。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Where was everyone last night?",
+      "cn": "昨晚大家都去哪儿了？"
+    },
+    {
+      "speaker": "kate",
+      "en": "Oh, Oscar! We changed the rehearsal to Friday. I sent you a reminder!",
+      "cn": "哎呀，奥斯卡！我们把排练改到星期五了。我给你发过提醒！"
+    },
+    {
+      "speaker": "oscar",
+      "en": "I didn't get a reminder.",
+      "cn": "我没收到提醒啊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Kate looked at her phone and went red.",
+      "cn": "凯特看了看手机，脸一下红了。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Oh dear. I sent it to Oscar, my dentist!",
+      "cn": "天哪，我发给奥斯卡了，就是我的牙医！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, a man in a white coat walked onto the stage.",
+      "cn": "当天晚上，一个穿白大褂的男人走上了舞台。"
+    },
+    {
+      "speaker": "man",
+      "en": "Good evening. I got your message. Which part am I playing?",
+      "cn": "晚上好，我收到你们的消息了。我演哪个角色？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "fixed-arrangements.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "奥斯卡到的时候，排练场怎么样？",
+      "options": [
+        "It was locked.",
+        "It was full of actors.",
+        "It was dark and empty."
+      ],
+      "answer": "It was dark and empty.",
+      "explain": "没有演员，灯也关着。"
+    },
+    {
+      "id": "fixed-arrangements.st2.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "end,",
+        "in",
+        "clapped",
+        "dark.",
+        "At",
+        "the",
+        "someone",
+        "the"
+      ],
+      "answers": [
+        "At the end, someone clapped in the dark."
+      ],
+      "hideLine": 8,
+      "explain": "At the end 放在句首，后面加逗号；主语 someone 放在动词前。"
+    },
+    {
+      "id": "fixed-arrangements.st2.c3",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我每星期四来这里表演，今晚我光顾着听歌了！",
+        "我每星期四来这里打扫，今晚我光坐着看戏了！",
+        "我每星期五来这里打扫，今晚我把椅子都擦了！"
+      ],
+      "answer": "我每星期四来这里打扫，今晚我光坐着看戏了！",
+      "hideLine": 9,
+      "explain": "clean 是“打扫”，sat and watched 是“坐着看”。"
+    },
+    {
+      "id": "fixed-arrangements.st2.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "奥斯卡为什么没收到通知？",
+      "options": [
+        "He lost his phone.",
+        "Kate forgot the date.",
+        "Kate sent it to the wrong person."
+      ],
+      "answer": "Kate sent it to the wrong person.",
+      "explain": "凯特发给了同名的牙医。"
+    },
+    {
+      "id": "fixed-arrangements.st2.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "最后走上舞台的人是谁？",
+      "options": [
+        "Mrs Bell's husband",
+        "Kate's dentist",
+        "The king"
+      ],
+      "answer": "Kate's dentist",
+      "explain": "他收到了消息，又穿着白大褂，就是那位牙医。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "rehearsal",
+      "cn": "排练"
+    },
+    {
+      "word": "perform",
+      "cn": "表演"
+    },
+    {
+      "word": "reminder",
+      "cn": "提醒"
+    },
+    {
+      "word": "stage",
+      "cn": "舞台"
+    },
+    {
+      "word": "part",
+      "cn": "角色"
+    }
+  ]
+}

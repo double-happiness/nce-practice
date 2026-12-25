@@ -1,0 +1,2000 @@
+{
+  "format": 1,
+  "id": "lost-and-returned",
+  "title": "失而复得",
+  "cefr": "A2",
+  "grammar": [
+    "用 did 问句问丢东西的经过：Where did you last see it?",
+    "用 mine、yours、hers 说东西是谁的，用 with 说东西的特征：a bag with a red strap"
+  ],
+  "words": [
+    {
+      "word": "finder",
+      "pos": "n.",
+      "cn": "拾到者",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "description",
+      "pos": "n.",
+      "cn": "描述",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "handbag",
+      "pos": "n.",
+      "cn": "（女式）手提包",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "contents",
+      "pos": "n.",
+      "cn": "里面的东西",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "strap",
+      "pos": "n.",
+      "cn": "带子；包带",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "identical",
+      "pos": "adj.",
+      "cn": "一模一样的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "initials",
+      "pos": "n.",
+      "cn": "姓名首字母",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "repair",
+      "pos": "v.",
+      "cn": "修理",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "whose",
+      "pos": "det.",
+      "cn": "谁的",
+      "level": 1,
+      "srs": false
+    },
+    {
+      "word": "suddenly",
+      "pos": "adv.",
+      "cn": "突然",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "basket",
+      "pos": "n.",
+      "cn": "篮子",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "luckily",
+      "pos": "adv.",
+      "cn": "幸好",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "soap",
+      "pos": "n.",
+      "cn": "肥皂",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "unfortunately",
+      "pos": "adv.",
+      "cn": "不幸地；可惜",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "towel",
+      "pos": "n.",
+      "cn": "毛巾",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "accident",
+      "pos": "n.",
+      "cn": "事故；意外",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "blanket",
+      "pos": "n.",
+      "cn": "毯子",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Where did you last see it?",
+      "cn": "你最后一次在哪儿看到它？",
+      "level": 3
+    },
+    {
+      "en": "a black handbag",
+      "cn": "一个黑色手提包",
+      "level": 1
+    },
+    {
+      "en": "left it on the train",
+      "cn": "把它落在火车上了",
+      "level": 2
+    },
+    {
+      "en": "with my initials on it",
+      "cn": "上面有我姓名的首字母",
+      "level": 1
+    },
+    {
+      "en": "Somebody found it.",
+      "cn": "有人找到了它。",
+      "level": 4
+    },
+    {
+      "en": "describe the bag",
+      "cn": "描述一下那个包",
+      "level": 3
+    },
+    {
+      "en": "got it back",
+      "cn": "把它拿回来了",
+      "level": 3
+    },
+    {
+      "en": "What was inside?",
+      "cn": "里面有什么？",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "lost-and-returned.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I lost a black handbag last Tuesday.",
+      "cn": "上周二我丢了一个黑色手提包。",
+      "altEn": [
+        "Last Tuesday, I lost a black handbag.",
+        "I lost my black handbag last Tuesday."
+      ],
+      "avoid": [],
+      "target": [
+        "handbag",
+        "a black handbag"
+      ],
+      "reviewWords": [
+        "handbag"
+      ],
+      "tiles": [
+        "I",
+        "lost",
+        "a",
+        "black",
+        "handbag",
+        "last",
+        "Tuesday"
+      ],
+      "extraTiles": [
+        "lose",
+        "an"
+      ],
+      "cloze": {
+        "stem": "I ___ a black handbag last Tuesday.",
+        "answer": "lost",
+        "distractors": [
+          "lose",
+          "loses",
+          "losing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "It is a small blue case with my initials on it.",
+      "cn": "它是一个蓝色小箱子，上面有我姓名的首字母。",
+      "altEn": [
+        "It is a little blue case with my initials on it.",
+        "It is a small blue case, and my initials are on it."
+      ],
+      "avoid": [],
+      "target": [
+        "initials",
+        "with my initials on it"
+      ],
+      "reviewWords": [
+        "initials"
+      ],
+      "tiles": [
+        "it",
+        "is",
+        "a",
+        "small",
+        "blue",
+        "case",
+        "with",
+        "my",
+        "initials",
+        "on",
+        "it"
+      ],
+      "extraTiles": [
+        "are",
+        "me"
+      ],
+      "cloze": {
+        "stem": "It is a small blue case with my ___ on it.",
+        "answer": "initials",
+        "distractors": [
+          "identical",
+          "contents",
+          "luckily"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The strap was too short for me.",
+      "cn": "当时包带对我来说太短了。",
+      "altEn": [
+        "For me, the strap was too short.",
+        "The strap was not long enough for me."
+      ],
+      "avoid": [],
+      "target": [
+        "strap"
+      ],
+      "reviewWords": [
+        "strap"
+      ],
+      "tiles": [
+        "the",
+        "strap",
+        "was",
+        "too",
+        "short",
+        "for",
+        "me"
+      ],
+      "extraTiles": [
+        "were",
+        "I"
+      ],
+      "cloze": {
+        "stem": "The ___ was too short for me.",
+        "answer": "strap",
+        "distractors": [
+          "straps",
+          "contents",
+          "initials"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Our two umbrellas were identical.",
+      "cn": "当时我们俩的伞一模一样。",
+      "altEn": [
+        "We had two identical umbrellas.",
+        "Our two umbrellas were exactly the same."
+      ],
+      "avoid": [],
+      "target": [
+        "identical"
+      ],
+      "reviewWords": [
+        "identical"
+      ],
+      "tiles": [
+        "our",
+        "two",
+        "umbrellas",
+        "were",
+        "identical"
+      ],
+      "extraTiles": [
+        "was",
+        "umbrella"
+      ],
+      "cloze": {
+        "stem": "Our two umbrellas were ___.",
+        "answer": "identical",
+        "distractors": [
+          "description",
+          "initials",
+          "contents"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Whose blanket is this, yours or hers?",
+      "cn": "这是谁的毯子，你的还是她的？",
+      "altEn": [
+        "Whose is this blanket, yours or hers?",
+        "Is this blanket yours or hers?"
+      ],
+      "avoid": [],
+      "target": [
+        "whose",
+        "blanket"
+      ],
+      "reviewWords": [
+        "blanket"
+      ],
+      "tiles": [
+        "whose",
+        "blanket",
+        "is",
+        "this",
+        "yours",
+        "or",
+        "hers"
+      ],
+      "extraTiles": [
+        "who",
+        "her"
+      ],
+      "cloze": {
+        "stem": "___ blanket is this, yours or hers?",
+        "answer": "Whose",
+        "distractors": [
+          "Who",
+          "What",
+          "Where"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The basket was full of soap and towels.",
+      "cn": "当时篮子里装满了肥皂和毛巾。",
+      "altEn": [
+        "The basket was full of towels and soap.",
+        "The basket had a lot of soap and towels in it."
+      ],
+      "avoid": [],
+      "target": [
+        "basket",
+        "soap",
+        "towel"
+      ],
+      "reviewWords": [
+        "basket",
+        "soap",
+        "towel"
+      ],
+      "tiles": [
+        "the",
+        "basket",
+        "was",
+        "full",
+        "of",
+        "soap",
+        "and",
+        "towels"
+      ],
+      "extraTiles": [
+        "were",
+        "with"
+      ],
+      "cloze": {
+        "stem": "The ___ was full of soap and towels.",
+        "answer": "basket",
+        "distractors": [
+          "baskets",
+          "contents",
+          "initials"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "He wrote a short description of his bag.",
+      "cn": "他给自己的包写了一段简短的描述。",
+      "altEn": [
+        "He wrote a brief description of his bag."
+      ],
+      "avoid": [],
+      "target": [
+        "description"
+      ],
+      "reviewWords": [
+        "description"
+      ],
+      "tiles": [
+        "he",
+        "wrote",
+        "a",
+        "short",
+        "description",
+        "of",
+        "his",
+        "bag"
+      ],
+      "extraTiles": [
+        "write",
+        "him"
+      ],
+      "cloze": {
+        "stem": "He wrote a short ___ of his bag.",
+        "answer": "description",
+        "distractors": [
+          "identical",
+          "contents",
+          "initials"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "This towel is mine, and that one is yours.",
+      "cn": "这条毛巾是我的，那条是你的。",
+      "altEn": [
+        "This towel is mine, and that towel is yours.",
+        "That towel is yours, and this one is mine."
+      ],
+      "avoid": [],
+      "target": [
+        "towel"
+      ],
+      "reviewWords": [
+        "towel"
+      ],
+      "tiles": [
+        "this",
+        "towel",
+        "is",
+        "mine",
+        "and",
+        "that",
+        "one",
+        "is",
+        "yours"
+      ],
+      "extraTiles": [
+        "my",
+        "are"
+      ],
+      "cloze": {
+        "stem": "This towel is mine, and that one is ___.",
+        "answer": "yours",
+        "distractors": [
+          "your",
+          "you",
+          "my"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The finder was a young bus driver.",
+      "cn": "拾到东西的人是一位年轻的公交车司机。",
+      "altEn": [
+        "A young bus driver was the finder."
+      ],
+      "avoid": [],
+      "target": [
+        "finder"
+      ],
+      "reviewWords": [
+        "finder"
+      ],
+      "tiles": [
+        "the",
+        "finder",
+        "was",
+        "a",
+        "young",
+        "bus",
+        "driver"
+      ],
+      "extraTiles": [
+        "were",
+        "find"
+      ],
+      "cloze": {
+        "stem": "The ___ was a young bus driver.",
+        "answer": "finder",
+        "distractors": [
+          "finders",
+          "strap",
+          "contents"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Her initials were on the inside of the hat.",
+      "cn": "当时帽子里面有她姓名的首字母。",
+      "altEn": [
+        "Her initials were inside the hat.",
+        "The hat had her initials on the inside."
+      ],
+      "avoid": [],
+      "target": [
+        "initials"
+      ],
+      "reviewWords": [
+        "initials"
+      ],
+      "tiles": [
+        "her",
+        "initials",
+        "were",
+        "on",
+        "the",
+        "inside",
+        "of",
+        "the",
+        "hat"
+      ],
+      "extraTiles": [
+        "was",
+        "hers"
+      ],
+      "cloze": {
+        "stem": "___ initials were on the inside of the hat.",
+        "answer": "Her",
+        "distractors": [
+          "Hers",
+          "She",
+          "Herself"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "It was my favourite umbrella, and I left it on the train.",
+      "cn": "那是我最喜欢的伞，我却把它落在火车上了。",
+      "altEn": [
+        "I left my favourite umbrella on the train.",
+        "It was my favourite umbrella, but I left it on the train.",
+        "That was my favourite umbrella, but I left it on the train."
+      ],
+      "avoid": [],
+      "target": [
+        "left it on the train"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it",
+        "was",
+        "my",
+        "favourite",
+        "umbrella",
+        "and",
+        "I",
+        "left",
+        "it",
+        "on",
+        "the",
+        "train"
+      ],
+      "extraTiles": [
+        "leaves",
+        "at"
+      ],
+      "cloze": {
+        "stem": "It was my favourite umbrella, and I ___ it on the train.",
+        "answer": "left",
+        "distractors": [
+          "leave",
+          "leaving",
+          "leaves"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "She forgot her towel at the pool last night.",
+      "cn": "昨晚她把毛巾忘在游泳馆了。",
+      "altEn": [
+        "Last night, she forgot her towel at the pool.",
+        "She left her towel at the pool last night."
+      ],
+      "avoid": [],
+      "target": [
+        "towel"
+      ],
+      "reviewWords": [
+        "towel"
+      ],
+      "tiles": [
+        "she",
+        "forgot",
+        "her",
+        "towel",
+        "at",
+        "the",
+        "pool",
+        "last",
+        "night"
+      ],
+      "extraTiles": [
+        "forget",
+        "hers"
+      ],
+      "cloze": {
+        "stem": "She ___ her towel at the pool last night.",
+        "answer": "forgot",
+        "distractors": [
+          "forget",
+          "forgets",
+          "forgetting"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Suddenly, the strap broke, and my bag fell.",
+      "cn": "突然，带子断了，我的包掉了下去。",
+      "altEn": [
+        "The strap suddenly broke, and my bag fell.",
+        "Suddenly, the strap broke and my bag fell down."
+      ],
+      "avoid": [],
+      "target": [
+        "strap",
+        "suddenly"
+      ],
+      "reviewWords": [
+        "strap",
+        "suddenly"
+      ],
+      "tiles": [
+        "suddenly",
+        "the",
+        "strap",
+        "broke",
+        "and",
+        "my",
+        "bag",
+        "fell"
+      ],
+      "extraTiles": [
+        "break",
+        "mine"
+      ],
+      "cloze": {
+        "stem": "Suddenly, the strap ___, and my bag fell.",
+        "answer": "broke",
+        "distractors": [
+          "break",
+          "breaking",
+          "to break"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "I lost both gloves in the accident.",
+      "cn": "那次事故中，我两只手套都丢了。",
+      "altEn": [
+        "In the accident, I lost both gloves.",
+        "I lost my gloves in the accident."
+      ],
+      "avoid": [],
+      "target": [
+        "accident"
+      ],
+      "reviewWords": [
+        "accident"
+      ],
+      "tiles": [
+        "I",
+        "lost",
+        "both",
+        "gloves",
+        "in",
+        "the",
+        "accident"
+      ],
+      "extraTiles": [
+        "loses",
+        "glove"
+      ],
+      "cloze": {
+        "stem": "I lost ___ gloves in the accident.",
+        "answer": "both",
+        "distractors": [
+          "every",
+          "much",
+          "this"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "I put my handbag on a chair and forgot about it.",
+      "cn": "我把手提包放在椅子上，然后就忘了。",
+      "altEn": [
+        "I left my handbag on a chair and forgot about it.",
+        "I put my handbag on a chair, and then I forgot it."
+      ],
+      "avoid": [],
+      "target": [
+        "handbag"
+      ],
+      "reviewWords": [
+        "handbag"
+      ],
+      "tiles": [
+        "I",
+        "put",
+        "my",
+        "handbag",
+        "on",
+        "a",
+        "chair",
+        "and",
+        "forgot",
+        "about",
+        "it"
+      ],
+      "extraTiles": [
+        "forgets",
+        "an"
+      ],
+      "cloze": {
+        "stem": "I put my handbag on a chair and forgot ___ it.",
+        "answer": "about",
+        "distractors": [
+          "at",
+          "to",
+          "until"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "He took my coat because it was identical to his.",
+      "cn": "他拿走了我的大衣，因为它和他的一模一样。",
+      "altEn": [
+        "My coat was identical to his, so he took mine.",
+        "He took my coat because it was the same as his."
+      ],
+      "avoid": [],
+      "target": [
+        "identical"
+      ],
+      "reviewWords": [
+        "identical"
+      ],
+      "tiles": [
+        "he",
+        "took",
+        "my",
+        "coat",
+        "because",
+        "it",
+        "was",
+        "identical",
+        "to",
+        "his"
+      ],
+      "extraTiles": [
+        "him",
+        "so"
+      ],
+      "cloze": {
+        "stem": "He took my coat because it was identical to ___.",
+        "answer": "his",
+        "distractors": [
+          "he",
+          "they",
+          "we"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Unfortunately, the taxi left with my phone inside.",
+      "cn": "可惜，出租车带着我的手机开走了。",
+      "altEn": [
+        "Unfortunately, the taxi left, and my phone was inside.",
+        "The taxi unfortunately left with my phone in it."
+      ],
+      "avoid": [],
+      "target": [
+        "unfortunately"
+      ],
+      "reviewWords": [
+        "unfortunately"
+      ],
+      "tiles": [
+        "Unfortunately",
+        "the",
+        "taxi",
+        "left",
+        "with",
+        "my",
+        "phone",
+        "inside"
+      ],
+      "extraTiles": [
+        "leave",
+        "mine"
+      ],
+      "cloze": {
+        "stem": "Unfortunately, the taxi left ___ my phone inside.",
+        "answer": "with",
+        "distractors": [
+          "of",
+          "at",
+          "until"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The baby dropped her blanket in the supermarket.",
+      "cn": "宝宝把毯子掉在超市里了。",
+      "altEn": [
+        "In the supermarket, the baby dropped her blanket.",
+        "The baby dropped her blanket at the supermarket."
+      ],
+      "avoid": [],
+      "target": [
+        "blanket"
+      ],
+      "reviewWords": [
+        "blanket"
+      ],
+      "tiles": [
+        "the",
+        "baby",
+        "dropped",
+        "her",
+        "blanket",
+        "in",
+        "the",
+        "supermarket"
+      ],
+      "extraTiles": [
+        "drop",
+        "hers"
+      ],
+      "cloze": {
+        "stem": "The baby ___ her blanket in the supermarket.",
+        "answer": "dropped",
+        "distractors": [
+          "drop",
+          "dropping",
+          "to drop"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "We left the basket at home with our lunch in it.",
+      "cn": "我们把装着午饭的篮子忘在家里了。",
+      "altEn": [
+        "We left the basket with our lunch in it at home.",
+        "We forgot the basket at home, and our lunch was in it."
+      ],
+      "avoid": [],
+      "target": [
+        "basket"
+      ],
+      "reviewWords": [
+        "basket"
+      ],
+      "tiles": [
+        "we",
+        "left",
+        "the",
+        "basket",
+        "at",
+        "home",
+        "with",
+        "our",
+        "lunch",
+        "in",
+        "it"
+      ],
+      "extraTiles": [
+        "ours",
+        "leaves"
+      ],
+      "cloze": {
+        "stem": "We left the basket at home with ___ lunch in it.",
+        "answer": "our",
+        "distractors": [
+          "ours",
+          "us",
+          "we"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "When I got off the bus, my bag was still on the seat.",
+      "cn": "我下公交车时，包还在座位上。",
+      "altEn": [
+        "My bag was still on the seat when I got off the bus.",
+        "My bag was still on the seat after I got off the bus."
+      ],
+      "avoid": [],
+      "target": [
+        "seat"
+      ],
+      "reviewWords": [
+        "seat"
+      ],
+      "tiles": [
+        "when",
+        "I",
+        "got",
+        "off",
+        "the",
+        "bus",
+        "my",
+        "bag",
+        "was",
+        "still",
+        "on",
+        "the",
+        "seat"
+      ],
+      "extraTiles": [
+        "gets",
+        "were"
+      ],
+      "cloze": {
+        "stem": "When I got ___ the bus, my bag was still on the seat.",
+        "answer": "off",
+        "distractors": [
+          "of",
+          "at",
+          "until"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Where did you last see it?",
+      "cn": "你最后一次在哪儿看到它？",
+      "altEn": [
+        "Where did you see it last?",
+        "Where was the last place you saw it?"
+      ],
+      "avoid": [],
+      "target": [
+        "Where did you last see it?"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "where",
+        "did",
+        "you",
+        "last",
+        "see",
+        "it"
+      ],
+      "extraTiles": [
+        "saw",
+        "were"
+      ],
+      "cloze": {
+        "stem": "Where did you last ___ it?",
+        "answer": "see",
+        "distractors": [
+          "saw",
+          "sees",
+          "seeing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "What was inside your handbag?",
+      "cn": "当时你的手提包里有什么？",
+      "altEn": [
+        "What was in your handbag?",
+        "What did you have inside your handbag?"
+      ],
+      "avoid": [],
+      "target": [
+        "handbag",
+        "What was inside?"
+      ],
+      "reviewWords": [
+        "handbag"
+      ],
+      "tiles": [
+        "what",
+        "was",
+        "inside",
+        "your",
+        "handbag"
+      ],
+      "extraTiles": [
+        "were",
+        "did"
+      ],
+      "cloze": {
+        "stem": "___ was inside your handbag?",
+        "answer": "What",
+        "distractors": [
+          "When",
+          "Where",
+          "Why"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Can you describe the bag, please?",
+      "cn": "请您描述一下那个包，好吗？",
+      "altEn": [
+        "Please can you describe the bag?",
+        "Could you describe the bag, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "describe the bag"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "can",
+        "you",
+        "describe",
+        "the",
+        "bag",
+        "please"
+      ],
+      "extraTiles": [
+        "describes",
+        "description"
+      ],
+      "cloze": {
+        "stem": "Can you ___ the bag, please?",
+        "answer": "describe",
+        "distractors": [
+          "description",
+          "describes",
+          "described"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "What colour was the strap?",
+      "cn": "那条包带当时是什么颜色的？",
+      "altEn": [
+        "What was the colour of the strap?",
+        "Which colour was the strap?"
+      ],
+      "avoid": [],
+      "target": [
+        "strap"
+      ],
+      "reviewWords": [
+        "strap"
+      ],
+      "tiles": [
+        "what",
+        "colour",
+        "was",
+        "the",
+        "strap"
+      ],
+      "extraTiles": [
+        "were",
+        "did"
+      ],
+      "cloze": {
+        "stem": "What ___ was the strap?",
+        "answer": "colour",
+        "distractors": [
+          "colours",
+          "long",
+          "identical"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Whose initials are these on the box?",
+      "cn": "盒子上的首字母是谁的？",
+      "altEn": [
+        "Whose initials are on the box?",
+        "Whose are these initials on the box?"
+      ],
+      "avoid": [],
+      "target": [
+        "initials",
+        "whose"
+      ],
+      "reviewWords": [
+        "initials"
+      ],
+      "tiles": [
+        "whose",
+        "initials",
+        "are",
+        "these",
+        "on",
+        "the",
+        "box"
+      ],
+      "extraTiles": [
+        "this",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Whose initials are ___ on the box?",
+        "answer": "these",
+        "distractors": [
+          "this",
+          "that",
+          "it"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "What time did you leave the café?",
+      "cn": "你是几点离开咖啡馆的？",
+      "altEn": [
+        "When did you leave the café?",
+        "At what time did you leave the café?"
+      ],
+      "avoid": [],
+      "target": [
+        "leave"
+      ],
+      "reviewWords": [
+        "leave"
+      ],
+      "tiles": [
+        "what",
+        "time",
+        "did",
+        "you",
+        "leave",
+        "the",
+        "café"
+      ],
+      "extraTiles": [
+        "left",
+        "was"
+      ],
+      "cloze": {
+        "stem": "What time did you ___ the café?",
+        "answer": "leave",
+        "distractors": [
+          "left",
+          "leaves",
+          "leaving"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Did the finder call you or send a message?",
+      "cn": "拾到的人是给你打电话还是发消息？",
+      "altEn": [
+        "Did the finder call you, or did they send a message?",
+        "Did the finder phone you or send a message?"
+      ],
+      "avoid": [],
+      "target": [
+        "finder"
+      ],
+      "reviewWords": [
+        "finder"
+      ],
+      "tiles": [
+        "did",
+        "the",
+        "finder",
+        "call",
+        "you",
+        "or",
+        "send",
+        "a",
+        "message"
+      ],
+      "extraTiles": [
+        "sent",
+        "were"
+      ],
+      "cloze": {
+        "stem": "Did the finder call you or ___ a message?",
+        "answer": "send",
+        "distractors": [
+          "sent",
+          "sends",
+          "sending"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Was there any money in it?",
+      "cn": "当时里面有钱吗？",
+      "altEn": [
+        "Was there any money inside?",
+        "Did it have any money in it?",
+        "Was there money in it?"
+      ],
+      "avoid": [],
+      "target": [
+        "any"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "was",
+        "there",
+        "any",
+        "money",
+        "in",
+        "it"
+      ],
+      "extraTiles": [
+        "were",
+        "did"
+      ],
+      "cloze": {
+        "stem": "Was there ___ money in it?",
+        "answer": "any",
+        "distractors": [
+          "many",
+          "a",
+          "few"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Did you check the contents after you got it back?",
+      "cn": "你拿回来以后检查过里面的东西吗？",
+      "altEn": [
+        "After you got it back, did you check the contents?",
+        "Did you check the contents when you got it back?"
+      ],
+      "avoid": [],
+      "target": [
+        "contents",
+        "got it back"
+      ],
+      "reviewWords": [
+        "contents"
+      ],
+      "tiles": [
+        "did",
+        "you",
+        "check",
+        "the",
+        "contents",
+        "after",
+        "you",
+        "got",
+        "it",
+        "back"
+      ],
+      "extraTiles": [
+        "checked",
+        "ago"
+      ],
+      "cloze": {
+        "stem": "Did you ___ the contents after you got it back?",
+        "answer": "check",
+        "distractors": [
+          "checked",
+          "checks",
+          "checking"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "How did you lose a blanket and two towels?",
+      "cn": "你怎么会弄丢一条毯子和两条毛巾？",
+      "altEn": [
+        "How did you lose two towels and a blanket?",
+        "How could you lose a blanket and two towels?"
+      ],
+      "avoid": [],
+      "target": [
+        "towel",
+        "blanket"
+      ],
+      "reviewWords": [
+        "towel",
+        "blanket"
+      ],
+      "tiles": [
+        "how",
+        "did",
+        "you",
+        "lose",
+        "a",
+        "blanket",
+        "and",
+        "two",
+        "towels"
+      ],
+      "extraTiles": [
+        "lost",
+        "towel"
+      ],
+      "cloze": {
+        "stem": "How did you ___ a blanket and two towels?",
+        "answer": "lose",
+        "distractors": [
+          "lost",
+          "loses",
+          "losing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s01",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I am looking for a black handbag with a red strap.",
+      "cn": "我在找一个红色带子的黑色手提包。",
+      "altEn": [
+        "I am trying to find a black handbag with a red strap.",
+        "I am searching for a black handbag with a red strap."
+      ],
+      "avoid": [],
+      "target": [
+        "handbag",
+        "strap"
+      ],
+      "reviewWords": [
+        "handbag",
+        "strap"
+      ],
+      "tiles": [
+        "I",
+        "am",
+        "looking",
+        "for",
+        "a",
+        "black",
+        "handbag",
+        "with",
+        "a",
+        "red",
+        "strap"
+      ],
+      "extraTiles": [
+        "is",
+        "look"
+      ],
+      "cloze": {
+        "stem": "I am looking for a black handbag ___ a red strap.",
+        "answer": "with",
+        "distractors": [
+          "of",
+          "at",
+          "by"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "I lost it near the station last Friday evening.",
+      "cn": "上周五傍晚，我在车站附近把它弄丢了。",
+      "altEn": [
+        "Last Friday evening, I lost it near the station.",
+        "I lost it close to the station last Friday evening."
+      ],
+      "avoid": [],
+      "target": [
+        "near"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "lost",
+        "it",
+        "near",
+        "the",
+        "station",
+        "last",
+        "Friday",
+        "evening"
+      ],
+      "extraTiles": [
+        "lose",
+        "at"
+      ],
+      "cloze": {
+        "stem": "I lost it ___ the station last Friday evening.",
+        "answer": "near",
+        "distractors": [
+          "next",
+          "between",
+          "into"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "The contents are cheap, but they are important to me.",
+      "cn": "里面的东西不值钱，但对我很重要。",
+      "altEn": [
+        "The contents are not expensive, but they are important to me.",
+        "The contents are important to me, but they are cheap."
+      ],
+      "avoid": [],
+      "target": [
+        "contents"
+      ],
+      "reviewWords": [
+        "contents"
+      ],
+      "tiles": [
+        "the",
+        "contents",
+        "are",
+        "cheap",
+        "but",
+        "they",
+        "are",
+        "important",
+        "to",
+        "me"
+      ],
+      "extraTiles": [
+        "is",
+        "my"
+      ],
+      "cloze": {
+        "stem": "The ___ are cheap, but they are important to me.",
+        "answer": "contents",
+        "distractors": [
+          "strap",
+          "finder",
+          "description"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s04",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "There is an old photo of my grandmother inside.",
+      "cn": "里面有一张我奶奶的老照片。",
+      "altEn": [
+        "Inside, there is an old photo of my grandmother.",
+        "There is an old picture of my grandmother inside."
+      ],
+      "avoid": [],
+      "target": [
+        "photo"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "there",
+        "is",
+        "an",
+        "old",
+        "photo",
+        "of",
+        "my",
+        "grandmother",
+        "inside"
+      ],
+      "extraTiles": [
+        "are",
+        "a"
+      ],
+      "cloze": {
+        "stem": "There is an old ___ of my grandmother inside.",
+        "answer": "photo",
+        "distractors": [
+          "photos",
+          "contents",
+          "identical"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Please call this number and ask for Anna.",
+      "cn": "请拨打这个号码，找安娜。",
+      "altEn": [
+        "Please phone this number and ask for Anna.",
+        "Call this number and ask for Anna, please."
+      ],
+      "avoid": [],
+      "target": [
+        "number"
+      ],
+      "reviewWords": [
+        "number"
+      ],
+      "tiles": [
+        "please",
+        "call",
+        "this",
+        "number",
+        "and",
+        "ask",
+        "for",
+        "Anna"
+      ],
+      "extraTiles": [
+        "calls",
+        "these"
+      ],
+      "cloze": {
+        "stem": "Please call this number and ask ___ Anna.",
+        "answer": "for",
+        "distractors": [
+          "of",
+          "until",
+          "by"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Somebody found it and took it to the police.",
+      "cn": "有人找到了它，并把它交给了警察。",
+      "altEn": [
+        "Someone found it and took it to the police.",
+        "Somebody found it and gave it to the police."
+      ],
+      "avoid": [],
+      "target": [
+        "Somebody found it."
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "Somebody",
+        "found",
+        "it",
+        "and",
+        "took",
+        "it",
+        "to",
+        "the",
+        "police"
+      ],
+      "extraTiles": [
+        "find",
+        "anybody"
+      ],
+      "cloze": {
+        "stem": "___ found it and took it to the police.",
+        "answer": "Somebody",
+        "distractors": [
+          "Anybody",
+          "Something",
+          "Anything"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Luckily, the finder read my description online.",
+      "cn": "幸好，拾到的人在网上看到了我的描述。",
+      "altEn": [
+        "The finder luckily read my description online.",
+        "Luckily, the finder saw my description online."
+      ],
+      "avoid": [],
+      "target": [
+        "finder",
+        "description",
+        "luckily"
+      ],
+      "reviewWords": [
+        "finder",
+        "description",
+        "luckily"
+      ],
+      "tiles": [
+        "luckily",
+        "the",
+        "finder",
+        "read",
+        "my",
+        "description",
+        "online"
+      ],
+      "extraTiles": [
+        "find",
+        "mine"
+      ],
+      "cloze": {
+        "stem": "___, the finder read my description online.",
+        "answer": "Luckily",
+        "distractors": [
+          "Luck",
+          "Lucky",
+          "Badly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "I got it back after two days, with everything inside.",
+      "cn": "两天后我把它拿了回来，东西全都在里面。",
+      "altEn": [
+        "After two days, I got it back with everything inside.",
+        "I got it back two days later, with everything inside."
+      ],
+      "avoid": [],
+      "target": [
+        "got it back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "got",
+        "it",
+        "back",
+        "after",
+        "two",
+        "days",
+        "with",
+        "everything",
+        "inside"
+      ],
+      "extraTiles": [
+        "gets",
+        "ago"
+      ],
+      "cloze": {
+        "stem": "I got it ___ after two days, with everything inside.",
+        "answer": "back",
+        "distractors": [
+          "backs",
+          "ago",
+          "front"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "She repaired the strap before she gave it back.",
+      "cn": "她把包带修好以后才还回来。",
+      "altEn": [
+        "Before she gave it back, she repaired the strap.",
+        "She fixed the strap before she gave it back.",
+        "She repaired the strap before giving it back."
+      ],
+      "avoid": [],
+      "target": [
+        "strap",
+        "repair"
+      ],
+      "reviewWords": [
+        "strap",
+        "repair"
+      ],
+      "tiles": [
+        "she",
+        "repaired",
+        "the",
+        "strap",
+        "before",
+        "she",
+        "gave",
+        "it",
+        "back"
+      ],
+      "extraTiles": [
+        "repair",
+        "ago"
+      ],
+      "cloze": {
+        "stem": "She ___ the strap before she gave it back.",
+        "answer": "repaired",
+        "distractors": [
+          "repair",
+          "repairing",
+          "to repair"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "lost-and-returned.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "I wanted to thank him, but he did not leave his name.",
+      "cn": "我想感谢他，但他没有留下姓名。",
+      "altEn": [
+        "I wanted to thank him, but he did not give his name."
+      ],
+      "avoid": [],
+      "target": [
+        "leave"
+      ],
+      "reviewWords": [
+        "leave"
+      ],
+      "tiles": [
+        "I",
+        "wanted",
+        "to",
+        "thank",
+        "him",
+        "but",
+        "he",
+        "did",
+        "not",
+        "leave",
+        "his",
+        "name"
+      ],
+      "extraTiles": [
+        "left",
+        "wants"
+      ],
+      "cloze": {
+        "stem": "I wanted to thank him, but he did not ___ his name.",
+        "answer": "leave",
+        "distractors": [
+          "left",
+          "leaves",
+          "leaving"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

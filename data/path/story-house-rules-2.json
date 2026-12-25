@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "house-rules.st2",
+  "unit": "house-rules",
+  "title": "One Small Good Thing",
+  "titleCn": "一件小小的好事",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "otto",
+      "name": "Otto"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is raining in the mountains. Lena walks into a small hostel with a heavy bag.",
+      "cn": "山里下着雨，莱娜背着沉重的包走进一家小旅舍。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Welcome! You have to leave a deposit, but we don't want your money.",
+      "cn": "欢迎！你得留下押金，但我们不要你的钱。"
+    },
+    {
+      "speaker": "lena",
+      "en": "That's strange! Why not?",
+      "cn": "真奇怪！为什么不要？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Every guest must do one small good thing for this place. Look at the wall!",
+      "cn": "每位客人都必须为这里做一件小小的好事。看看这面墙！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There are notes all over the wall: \"Clean windows.\" \"Soup for ten people.\" \"A new song.\"",
+      "cn": "墙上贴满了字条：“擦干净的窗户。”“十人份的汤。”“一首新歌。”"
+    },
+    {
+      "speaker": "lena",
+      "en": "But I can't cook, and I can't sing!",
+      "cn": "可是我不会做饭，也不会唱歌！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Don't worry. You don't have to do it today.",
+      "cn": "别担心，你不必今天就做。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At midnight, Lena can't sleep. A strange noise is coming from the kitchen.",
+      "cn": "午夜，莱娜睡不着。厨房里传来奇怪的声音。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Creak, creak! An old man is drinking tea on a very old chair.",
+      "cn": "吱嘎，吱嘎！一位老人正坐在一把很旧的椅子上喝茶。"
+    },
+    {
+      "speaker": "otto",
+      "en": "Sorry! This chair is always noisy, and one leg is too short.",
+      "cn": "对不起！这把椅子总是响，还有一条腿太短了。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Why do you keep it?",
+      "cn": "你们为什么还留着它？"
+    },
+    {
+      "speaker": "otto",
+      "en": "It's Hugo's favourite chair. It belongs to his family.",
+      "cn": "这是雨果最喜欢的椅子，是他家里的东西。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lena looks under the chair. Then she opens her heavy bag and takes out her tools.",
+      "cn": "莱娜看了看椅子下面，然后打开沉重的包，拿出工具。"
+    },
+    {
+      "speaker": "otto",
+      "en": "Do you always travel with tools?",
+      "cn": "你旅行总是带着工具吗？"
+    },
+    {
+      "speaker": "lena",
+      "en": "Of course! I make chairs all day long.",
+      "cn": "当然！我整天都在做椅子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, Hugo sits down with his coffee. He waits for the noise, but there isn't any.",
+      "cn": "第二天早上，雨果端着咖啡坐下来。他等着那个声音，却什么也没听到。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "My chair is silent! Who is the magician?",
+      "cn": "我的椅子不响了！是哪位魔术师？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lena is putting a note on the wall: \"One quiet chair. You mustn't dance on it.\"",
+      "cn": "莱娜正往墙上贴字条：“一把安静的椅子。不准在上面跳舞。”"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Thank you, Lena! Now you have to come back. Our table is noisy too!",
+      "cn": "谢谢你，莱娜！现在你必须再来，我们的桌子也会响！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "house-rules.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "这家旅舍的“押金”是什么？",
+      "options": [
+        "A small good thing",
+        "Fifty euros",
+        "A photo of the guest"
+      ],
+      "answer": "A small good thing",
+      "explain": "雨果说每位客人都要做一件小小的好事。"
+    },
+    {
+      "id": "house-rules.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "快一点，你必须今天就做。",
+        "别担心，你今天不准做。",
+        "别担心，你不必今天就做。"
+      ],
+      "answer": "别担心，你不必今天就做。",
+      "hideLine": 7,
+      "explain": "don't have to 是“不必”，不是“不准”。"
+    },
+    {
+      "id": "house-rules.st2.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "莱娜的包里有什么？",
+      "options": [
+        "Old notes",
+        "Tools",
+        "Wet clothes"
+      ],
+      "answer": "Tools",
+      "explain": "她从包里拿出了工具。"
+    },
+    {
+      "id": "house-rules.st2.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "with",
+        "tools?",
+        "travel",
+        "you",
+        "always",
+        "Do"
+      ],
+      "answers": [
+        "Do you always travel with tools?"
+      ],
+      "hideLine": 14,
+      "explain": "提问用 Do 开头，always 放在主语 you 和动词 travel 之间。"
+    },
+    {
+      "id": "house-rules.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "莱娜留下了什么好事？",
+      "options": [
+        "A quiet chair",
+        "A song about tea",
+        "A new table"
+      ],
+      "answer": "A quiet chair",
+      "explain": "她修好了椅子，字条上写着 One quiet chair。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "deposit",
+      "cn": "押金"
+    },
+    {
+      "word": "tool",
+      "cn": "工具"
+    },
+    {
+      "word": "noisy",
+      "cn": "吵闹的"
+    },
+    {
+      "word": "magician",
+      "cn": "魔术师"
+    },
+    {
+      "word": "heavy",
+      "cn": "沉重的"
+    }
+  ]
+}

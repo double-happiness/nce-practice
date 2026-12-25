@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "offers-promises.st1",
+  "unit": "offers-promises",
+  "title": "Leo Says Yes",
+  "titleCn": "有求必应的利奥",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "paul",
+      "name": "Paul"
+    },
+    {
+      "id": "chair",
+      "name": "Mrs Park"
+    },
+    {
+      "id": "cook",
+      "name": "Joe"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The village party was on Saturday, and there was a lot of work.",
+      "cn": "村里的聚会在星期六，要做的事很多。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Leo, can you decorate the stage at two o'clock?",
+      "cn": "利奥，两点你能布置舞台吗？"
+    },
+    {
+      "speaker": "leo",
+      "en": "Of course! I'll do it. Don't worry.",
+      "cn": "当然！我来做，别担心。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Leo, I need help with the microphones at two.",
+      "cn": "利奥，两点我需要人帮忙弄麦克风。"
+    },
+    {
+      "speaker": "leo",
+      "en": "No problem. I'll be there!",
+      "cn": "没问题，我会到的！"
+    },
+    {
+      "speaker": "chair",
+      "en": "Leo, will you sweep the hall for me? At two, please.",
+      "cn": "利奥，你帮我扫一下大厅好吗？请两点来。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Yes, Mrs Park. I promise!",
+      "cn": "好的，帕克太太，我保证！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday morning, Joe the cook phoned him.",
+      "cn": "星期六早上，厨师乔给他打来电话。"
+    },
+    {
+      "speaker": "cook",
+      "en": "Who will cut fifty tomatoes for me at two?",
+      "cn": "两点谁来帮我切五十个番茄？"
+    },
+    {
+      "speaker": "leo",
+      "en": "I will!",
+      "cn": "我来！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo put down the phone and looked at his list. \"Oh no,\" he said.",
+      "cn": "利奥放下电话，看了看清单，说：“糟了。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At two o'clock, four people were waiting for Leo.",
+      "cn": "两点钟，四个人都在等利奥。"
+    },
+    {
+      "speaker": "leo",
+      "en": "I'm sorry. I said yes to everyone, and I only have two hands.",
+      "cn": "对不起。我答应了所有人，可我只有两只手。"
+    },
+    {
+      "speaker": "leo",
+      "en": "But Paul is tall. Paul, will you help Nina with the stage?",
+      "cn": "不过保罗个子高。保罗，你帮尼娜布置舞台好吗？"
+    },
+    {
+      "speaker": "paul",
+      "en": "OK, but who will help me with the microphones?",
+      "cn": "行，可谁来帮我弄麦克风？"
+    },
+    {
+      "speaker": "nina",
+      "en": "I'll do that. I had a band at school.",
+      "cn": "我来吧。我上学时有过一支乐队。"
+    },
+    {
+      "speaker": "chair",
+      "en": "And I'll cut the tomatoes. Joe can sweep, he has a big broom!",
+      "cn": "那我来切番茄。乔可以扫地，他有把大扫帚！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By three o'clock, everything was ready.",
+      "cn": "到三点，一切都准备好了。"
+    },
+    {
+      "speaker": "nina",
+      "en": "So, Leo, what did you do?",
+      "cn": "那么，利奥，你干了什么呢？"
+    },
+    {
+      "speaker": "leo",
+      "en": "I made four new teams. Shall I make some tea, too?",
+      "cn": "我组了四支新队伍。要不要我再泡点茶？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "offers-promises.st1.c1",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "利奥的问题是什么？",
+      "options": [
+        "He doesn't like parties.",
+        "He can't find the stage.",
+        "He has three tasks at the same time."
+      ],
+      "answer": "He has three tasks at the same time.",
+      "explain": "三个人都约了两点，利奥全答应了。"
+    },
+    {
+      "id": "offers-promises.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "利奥放下电话，看了看清单，说：“糟了。”",
+        "利奥拿起电话，找到了清单，说：“没事。”",
+        "利奥放下清单，看了看电话，说：“太好了。”"
+      ],
+      "answer": "利奥放下电话，看了看清单，说：“糟了。”",
+      "hideLine": 11,
+      "explain": "put down 是“放下”，list 是“清单”，Oh no 表示糟糕。"
+    },
+    {
+      "id": "offers-promises.st1.c3",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "尼娜为什么能帮忙弄麦克风？",
+      "options": [
+        "She sells microphones.",
+        "She was in a band before.",
+        "She is very tall."
+      ],
+      "answer": "She was in a band before.",
+      "explain": "她说 I had a band at school。"
+    },
+    {
+      "id": "offers-promises.st1.c4",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "too?",
+        "some",
+        "I",
+        "tea,",
+        "make",
+        "Shall"
+      ],
+      "answers": [
+        "Shall I make some tea, too?"
+      ],
+      "hideLine": 20,
+      "explain": "主动提出帮忙，Shall 放在 I 前面。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "decorate",
+      "cn": "布置；装饰"
+    },
+    {
+      "word": "microphone",
+      "cn": "麦克风"
+    },
+    {
+      "word": "sweep",
+      "cn": "扫"
+    },
+    {
+      "word": "list",
+      "cn": "清单"
+    },
+    {
+      "word": "broom",
+      "cn": "扫帚"
+    }
+  ]
+}

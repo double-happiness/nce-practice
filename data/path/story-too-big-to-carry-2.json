@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "too-big-to-carry.st2",
+  "unit": "too-big-to-carry",
+  "title": "The Smallest Theatre in the World",
+  "titleCn": "世界上最小的剧院",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "grant",
+      "name": "Ms Grant"
+    },
+    {
+      "id": "felix",
+      "name": "Felix"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The room at the top of the old house was tiny.",
+      "cn": "老房子顶层的那个房间很小。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was too small for a bed and too dark for an office.",
+      "cn": "放床太小，当办公室又太暗。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ms Grant showed it to twenty people, but nobody wanted it.",
+      "cn": "格兰特女士带二十个人看过，可是没人要。"
+    },
+    {
+      "speaker": "grant",
+      "en": "Even a desk is too wide for that door.",
+      "cn": "连一张书桌都宽得进不了那扇门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Felix came. He measured the floor and smiled.",
+      "cn": "后来费利克斯来了。他量了量地板，笑了。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Two metres long and two metres wide. It's perfect!",
+      "cn": "两米长，两米宽。太完美了！"
+    },
+    {
+      "speaker": "grant",
+      "en": "Perfect? It isn't big enough to live in!",
+      "cn": "完美？这么小根本住不了人！"
+    },
+    {
+      "speaker": "felix",
+      "en": "I'm not going to live here. I'm going to bring my theatre.",
+      "cn": "我不住这儿。我要把我的剧院搬来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ms Grant laughed, but he came back with a van the next day.",
+      "cn": "格兰特女士笑了，但第二天他开着面包车回来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He carried in a little stage, thin red curtains and six puppets.",
+      "cn": "他搬进来一个小舞台、薄薄的红幕布和六个木偶。"
+    },
+    {
+      "speaker": "felix",
+      "en": "It was too big for my flat and too small for a real hall.",
+      "cn": "它放在我公寓里太大，放在真正的大厅里又太小。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He worked all day, and every part fitted the room exactly.",
+      "cn": "他忙了一整天，每个部件都和房间严丝合缝。"
+    },
+    {
+      "speaker": "grant",
+      "en": "And where will all the people sit?",
+      "cn": "那观众都坐哪儿呢？"
+    },
+    {
+      "speaker": "felix",
+      "en": "There is enough space for one chair.",
+      "cn": "够放一把椅子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ms Grant was the first guest. She sat down, and the lights went out.",
+      "cn": "格兰特女士是第一位客人。她坐下来，灯灭了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The play was about a little room. Nobody loved it.",
+      "cn": "这出戏讲的是一个小房间，没有人喜欢它。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the end, a puppet opened the door and said, \"Home at last!\"",
+      "cn": "最后，一个木偶打开门说：“终于到家了！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ms Grant couldn't speak for a moment. Her eyes were wet.",
+      "cn": "格兰特女士一时说不出话来，眼睛湿了。"
+    },
+    {
+      "speaker": "grant",
+      "en": "Can I buy a ticket for tomorrow, too?",
+      "cn": "我能再买一张明天的票吗？"
+    },
+    {
+      "speaker": "felix",
+      "en": "I'm sorry, you're too late. We're full until June!",
+      "cn": "对不起，您来晚了。六月之前都满座了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "too-big-to-carry.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "为什么没人要这个房间？",
+      "options": [
+        "It was too small and dark.",
+        "It was too expensive.",
+        "It was too noisy."
+      ],
+      "answer": "It was too small and dark.",
+      "explain": "第 2 行说放床太小，当办公室太暗。"
+    },
+    {
+      "id": "too-big-to-carry.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "完美？这里大得可以住人！",
+        "完美？这里太吵，住不了人！",
+        "完美？这么小根本住不了人！"
+      ],
+      "answer": "完美？这么小根本住不了人！",
+      "hideLine": 7,
+      "explain": "isn't big enough to live in 表示不够大，不能住。"
+    },
+    {
+      "id": "too-big-to-carry.st2.c3",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "space",
+        "one",
+        "There",
+        "chair.",
+        "is",
+        "for",
+        "enough"
+      ],
+      "answers": [
+        "There is enough space for one chair."
+      ],
+      "hideLine": 14,
+      "explain": "enough 修饰名词 space 时放在前面。"
+    },
+    {
+      "id": "too-big-to-carry.st2.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "这出戏讲的故事像什么？",
+      "options": [
+        "The story of Ms Grant's bed",
+        "The story of this room",
+        "The story of a big hall"
+      ],
+      "answer": "The story of this room",
+      "explain": "戏里的小房间没人喜欢，最后有了主人，和这个房间一样。"
+    },
+    {
+      "id": "too-big-to-carry.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "格兰特女士明天能看戏吗？",
+      "options": [
+        "Yes, she can sit on the floor.",
+        "No, the theatre is closing.",
+        "No, there are no tickets."
+      ],
+      "answer": "No, there are no tickets.",
+      "explain": "费利克斯说六月之前都满座了，她来晚了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "theatre",
+      "cn": "剧院"
+    },
+    {
+      "word": "stage",
+      "cn": "舞台"
+    },
+    {
+      "word": "curtain",
+      "cn": "幕布；窗帘"
+    },
+    {
+      "word": "puppet",
+      "cn": "木偶"
+    },
+    {
+      "word": "measure",
+      "cn": "测量"
+    }
+  ]
+}

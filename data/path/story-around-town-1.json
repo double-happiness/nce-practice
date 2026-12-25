@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "id": "around-town.st1",
+  "unit": "around-town",
+  "title": "At the End of the Map",
+  "titleCn": "地图的尽头",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "kim",
+      "name": "Kim"
+    },
+    {
+      "id": "barber",
+      "name": "Barber"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Leo has a very old map of his town. There is a small red star near the top.",
+      "cn": "利奥有一张很旧的小镇地图，靠上的地方有一颗小红星。"
+    },
+    {
+      "speaker": "leo",
+      "en": "The star is at the old town gate. Let's find it, Kim!",
+      "cn": "星星就在老城门那里。基姆，我们去找它吧！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They walk along the river and across a stone bridge.",
+      "cn": "他们沿着河走，走过一座石桥。"
+    },
+    {
+      "speaker": "kim",
+      "en": "The map says, \"Go past the church and up the hill.\"",
+      "cn": "地图上写着：“经过教堂，然后上山。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The hill is long. Kim is hot and tired.",
+      "cn": "山坡很长，基姆又热又累。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Now we go through the market and into this narrow street.",
+      "cn": "现在我们穿过市场，走进这条窄街。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the end of the street, there is no gate. There is only a tiny barber's shop.",
+      "cn": "街的尽头没有城门，只有一家小小的理发店。"
+    },
+    {
+      "speaker": "kim",
+      "en": "Is your map wrong, Leo?",
+      "cn": "利奥，你的地图是不是错了？"
+    },
+    {
+      "speaker": "leo",
+      "en": "Maybe. Excuse me, sir. Where is the old gate?",
+      "cn": "也许吧。打扰一下，先生，老城门在哪里？"
+    },
+    {
+      "speaker": "barber",
+      "en": "There is no gate here. But come in, please. Your hair is very long!",
+      "cn": "这里没有城门。不过请进来吧，你的头发太长了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo sits down and looks at an old photo. The boy in it has a map.",
+      "cn": "利奥坐下来，看着一张老照片。照片里的男孩拿着一张地图。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Wait! That's my map!",
+      "cn": "等等！那是我的地图！"
+    },
+    {
+      "speaker": "barber",
+      "en": "This shop is a hundred years old. Every child gets a map here after the first haircut.",
+      "cn": "这家店有一百年了。每个孩子在这里第一次理完发，都会得到一张地图。"
+    },
+    {
+      "speaker": "kim",
+      "en": "So the star isn't the gate. It's this shop!",
+      "cn": "原来星星标的不是城门，而是这家店！"
+    },
+    {
+      "speaker": "barber",
+      "en": "That's right. Now read the name below the photo.",
+      "cn": "没错。现在读一读照片下面的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo reads it slowly. It is his grandfather's name.",
+      "cn": "利奥慢慢地读了出来，那是他爷爷的名字。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Grandpa always says, \"Good things are at the end of a long walk.\"",
+      "cn": "爷爷总说：“好东西都在一段长路的尽头。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Leo has short hair, a new map and a very big smile.",
+      "cn": "现在，利奥剪了短发，拿着一张新地图，笑得特别开心。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "around-town.st1.c1",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "街的尽头有什么？",
+      "options": [
+        "The old town gate",
+        "A barber's shop",
+        "A market"
+      ],
+      "answer": "A barber's shop",
+      "explain": "第 7 行说没有城门，只有一家理发店。"
+    },
+    {
+      "id": "around-town.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Is",
+        "wrong,",
+        "map",
+        "your",
+        "Leo?"
+      ],
+      "answers": [
+        "Is your map wrong, Leo?"
+      ],
+      "hideLine": 8,
+      "explain": "疑问句把 is 提到 your map 前面，称呼 Leo 放在最后，用逗号隔开。"
+    },
+    {
+      "id": "around-town.st1.c3",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "城门就在这里。不过请等一下，你的头发太长了！",
+        "这里没有城门。不过请进来吧，你的头发太长了！",
+        "这里没有理发店。不过请进来吧，你的头发太短了！"
+      ],
+      "answer": "这里没有城门。不过请进来吧，你的头发太长了！",
+      "hideLine": 10,
+      "explain": "There is no gate 是“没有城门”，long 是“长”。"
+    },
+    {
+      "id": "around-town.st1.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "地图上的红星标的是哪里？",
+      "options": [
+        "The church",
+        "The stone bridge",
+        "The barber's shop"
+      ],
+      "answer": "The barber's shop",
+      "explain": "基姆说 It's this shop。"
+    },
+    {
+      "id": "around-town.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "照片里的男孩是谁？",
+      "options": [
+        "Leo's grandfather",
+        "The barber's son",
+        "Kim's brother"
+      ],
+      "answer": "Leo's grandfather",
+      "explain": "照片下面写的是利奥爷爷的名字。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "barber",
+      "cn": "理发师"
+    },
+    {
+      "word": "narrow",
+      "cn": "狭窄的"
+    },
+    {
+      "word": "haircut",
+      "cn": "理发"
+    },
+    {
+      "word": "stone",
+      "cn": "石头"
+    },
+    {
+      "word": "town",
+      "cn": "小镇；城镇"
+    }
+  ]
+}

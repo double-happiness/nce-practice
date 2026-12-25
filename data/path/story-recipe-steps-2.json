@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "recipe-steps.st2",
+  "unit": "recipe-steps",
+  "title": "A Cake for Daisy",
+  "titleCn": "给黛西的蛋糕",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "green",
+      "name": "Mr Green"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Today is Ella's birthday. Her dad Ben wants to bake a cake for her.",
+      "cn": "今天是埃拉的生日。她的爸爸叫本，他想给她烤个蛋糕。"
+    },
+    {
+      "speaker": "ben",
+      "en": "This is easy. First, mix the flour, the butter and the eggs.",
+      "cn": "这很简单。首先，把面粉、黄油和鸡蛋混合。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Then add a big cup of sugar.",
+      "cn": "然后加一大杯糖。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There are two white boxes on the shelf. Ben takes one and doesn't read the name on it.",
+      "cn": "架子上有两个白盒子。本拿了一个，没有看上面的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After forty minutes, the cake is golden and beautiful.",
+      "cn": "四十分钟后，蛋糕金黄漂亮。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Thank you, Dad! Can I have the first slice?",
+      "cn": "谢谢爸爸！我可以吃第一块吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ella eats one small piece. She drinks three glasses of water and looks at the white box.",
+      "cn": "埃拉吃了一小块。她喝了三杯水，看了看那个白盒子。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Dad, please read the name on it.",
+      "cn": "爸爸，请念一下上面的名字。"
+    },
+    {
+      "speaker": "ben",
+      "en": "S, A, L, T. Oh no! It's salt!",
+      "cn": "S、A、L、T。天哪！是盐！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben is sad. He puts the cake on the garden table and goes back to the kitchen.",
+      "cn": "本很难过。他把蛋糕放在花园的桌子上，回到了厨房。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ten minutes later, there is a loud noise outside.",
+      "cn": "十分钟后，外面传来很大的响声。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Dad, come here! There is a goat on our table!",
+      "cn": "爸爸，快来！我们的桌子上有一只山羊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The goat eats the cake, the flowers and one birthday candle.",
+      "cn": "山羊吃掉了蛋糕、花，还有一根生日蜡烛。"
+    },
+    {
+      "speaker": "green",
+      "en": "Oh, I'm sorry! This is Daisy. She never eats her breakfast, so I worry about her.",
+      "cn": "哎呀，对不起！这是黛西。她从来不吃早饭，我很担心她。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Well, she likes my cake!",
+      "cn": "嗯，她喜欢我的蛋糕！"
+    },
+    {
+      "speaker": "green",
+      "en": "Of course! Goats love salt. Can you give me the recipe?",
+      "cn": "当然啦！山羊爱吃盐。你能把配方给我吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Ben bakes every Sunday. He makes a sweet cake for Ella and a tiny salty one for Daisy.",
+      "cn": "现在本每个星期天都烤蛋糕，给埃拉做一个甜的，给黛西做一个小小的咸的。"
+    },
+    {
+      "speaker": "ella",
+      "en": "But first, Dad, read the boxes!",
+      "cn": "不过爸爸，先看清盒子！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "recipe-steps.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "本犯了什么错？",
+      "options": [
+        "He forgets the eggs.",
+        "He doesn't turn on the oven.",
+        "He doesn't read the name on the box."
+      ],
+      "answer": "He doesn't read the name on the box.",
+      "explain": "第 4 行说 doesn't read the name on it。"
+    },
+    {
+      "id": "recipe-steps.st2.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "read",
+        "on",
+        "name",
+        "Dad,",
+        "the",
+        "it.",
+        "please"
+      ],
+      "answers": [
+        "Dad, please read the name on it."
+      ],
+      "hideLine": 8,
+      "explain": "祈使句用动词原形 read 开头，前面加 please；on it 放在 the name 后面。"
+    },
+    {
+      "id": "recipe-steps.st2.c3",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "S、A、L、T。天哪！是盐！",
+        "S、A、L、T。太好了！是糖！",
+        "S、A、L、T。天哪！是面粉！"
+      ],
+      "answer": "S、A、L、T。天哪！是盐！",
+      "hideLine": 9,
+      "explain": "salt 是“盐”，Oh no 表示出了糟糕的事。"
+    },
+    {
+      "id": "recipe-steps.st2.c4",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "桌子上发生了什么？",
+      "options": [
+        "A goat eats the cake.",
+        "Ella cuts the cake.",
+        "Ben makes a new cake."
+      ],
+      "answer": "A goat eats the cake.",
+      "explain": "第 13 行说山羊吃掉了蛋糕。"
+    },
+    {
+      "id": "recipe-steps.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "现在本每个星期天做什么？",
+      "options": [
+        "He buys salt for Mr Green.",
+        "He takes Daisy to a farm.",
+        "He bakes two different cakes."
+      ],
+      "answer": "He bakes two different cakes.",
+      "explain": "他做一个甜的给埃拉，一个咸的给黛西。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "goat",
+      "cn": "山羊"
+    },
+    {
+      "word": "golden",
+      "cn": "金黄色的"
+    },
+    {
+      "word": "loud",
+      "cn": "响亮的"
+    },
+    {
+      "word": "candle",
+      "cn": "蜡烛"
+    },
+    {
+      "word": "salty",
+      "cn": "咸的"
+    }
+  ]
+}

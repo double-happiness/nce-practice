@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "errands-purpose.st2",
+  "unit": "errands-purpose",
+  "title": "The Man at Window Three",
+  "titleCn": "三号窗口的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "woman",
+      "name": "Old woman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Leo went to the post office every day to buy one stamp.",
+      "cn": "利奥每天都去邮局买一张邮票。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There were four windows, but he always chose the queue for window three.",
+      "cn": "邮局有四个窗口，但他总是排三号窗口的队。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada worked there. She had a quiet voice and a kind smile.",
+      "cn": "阿达在那里上班。她说话轻声细语，笑容亲切。"
+    },
+    {
+      "speaker": "leo",
+      "en": "One stamp, please.",
+      "cn": "请给我一张邮票。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Here you are. Have a nice day.",
+      "cn": "给您。祝您愉快。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That was all. Leo was too shy to say more.",
+      "cn": "就这么几句。利奥太害羞，不敢多说。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One wet Monday, the queue at window three was very long.",
+      "cn": "一个下雨的星期一，三号窗口的队排得很长。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Young man, window one is empty. Why are you standing here?",
+      "cn": "年轻人，一号窗口没有人。你为什么站在这儿？"
+    },
+    {
+      "speaker": "leo",
+      "en": "I'm waiting to talk to Ada.",
+      "cn": "我在等着和阿达说话。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Then ask her to have a coffee with you!",
+      "cn": "那就请她和你一起喝杯咖啡呀！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo's face turned red. Then it was his turn.",
+      "cn": "利奥的脸红了。接着就轮到他了。"
+    },
+    {
+      "speaker": "leo",
+      "en": "One stamp, please. And... do you like coffee?",
+      "cn": "请给我一张邮票。还有……你喜欢喝咖啡吗？"
+    },
+    {
+      "speaker": "ada",
+      "en": "I love it. But first, I want to ask you something.",
+      "cn": "很喜欢。不过，我想先问你一件事。"
+    },
+    {
+      "speaker": "ada",
+      "en": "You buy a stamp every day. Who do you write to?",
+      "cn": "你每天都买一张邮票。你是给谁写信？"
+    },
+    {
+      "speaker": "leo",
+      "en": "Nobody. I have two hundred stamps at home.",
+      "cn": "谁也没写。我家里有两百张邮票。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada laughed and gave him an envelope from under the counter.",
+      "cn": "阿达笑了，从柜台下面拿出一个信封给他。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Then use one tonight. This is my address.",
+      "cn": "那今晚用一张吧。这是我的地址。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "errands-purpose.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "利奥为什么每天去邮局？",
+      "options": [
+        "To buy one stamp",
+        "To send a parcel",
+        "To get some cash"
+      ],
+      "answer": "To buy one stamp",
+      "explain": "第 1 行说他每天去买一张邮票。"
+    },
+    {
+      "id": "errands-purpose.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我在等着和阿达说话。",
+        "我在等着给阿达寄信。",
+        "我不想和阿达说话。"
+      ],
+      "answer": "我在等着和阿达说话。",
+      "hideLine": 9,
+      "explain": "waiting to talk to Ada 是“等着和阿达说话”。"
+    },
+    {
+      "id": "errands-purpose.st2.c3",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "coffee",
+        "a",
+        "have",
+        "to",
+        "her",
+        "ask",
+        "you!",
+        "Then",
+        "with"
+      ],
+      "answers": [
+        "Then ask her to have a coffee with you!"
+      ],
+      "hideLine": 10,
+      "explain": "ask + 人 + to + 动词原形。"
+    },
+    {
+      "id": "errands-purpose.st2.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "利奥买的邮票都去哪儿了？",
+      "options": [
+        "He sold them.",
+        "He put them on letters.",
+        "He kept them at home."
+      ],
+      "answer": "He kept them at home.",
+      "explain": "他说自己没给谁写信，两百张邮票都在家里。"
+    },
+    {
+      "id": "errands-purpose.st2.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "阿达想让利奥做什么？",
+      "options": [
+        "Stop coming to the post office",
+        "Buy more envelopes",
+        "Write her a letter"
+      ],
+      "answer": "Write her a letter",
+      "explain": "她给了信封和自己的地址，让他今晚用一张邮票，就是想收到他的信。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stamp",
+      "cn": "邮票"
+    },
+    {
+      "word": "queue",
+      "cn": "队伍"
+    },
+    {
+      "word": "shy",
+      "cn": "害羞的"
+    },
+    {
+      "word": "counter",
+      "cn": "柜台"
+    },
+    {
+      "word": "address",
+      "cn": "地址"
+    }
+  ]
+}

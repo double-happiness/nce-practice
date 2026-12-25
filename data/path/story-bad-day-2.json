@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "id": "bad-day.st2",
+  "unit": "bad-day",
+  "title": "The Phone and the Goldfish",
+  "titleCn": "手机和金鱼",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "victor",
+      "name": "Victor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Every evening, Ella talked to her mother on the phone on her balcony.",
+      "cn": "每天晚上，埃拉都在阳台上和妈妈打电话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening, a bird flew past her head, and she dropped the phone.",
+      "cn": "一天晚上，一只鸟从她头边飞过，她手一松，手机掉了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It did not fall into the street. It fell into a fish tank on the balcony below!",
+      "cn": "手机没有掉到街上，而是掉进了楼下阳台的鱼缸里！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ella ran down the staircase and knocked on her neighbour's door.",
+      "cn": "埃拉跑下楼梯，敲了邻居的门。"
+    },
+    {
+      "speaker": "ella",
+      "en": "I'm so sorry! I dropped my phone, and now it is in your fish tank.",
+      "cn": "真对不起！我的手机掉了，现在在您的鱼缸里。"
+    },
+    {
+      "speaker": "victor",
+      "en": "So that was the loud noise! Please come in.",
+      "cn": "原来刚才那声巨响是这个！请进。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Three goldfish swam around the phone and looked at it.",
+      "cn": "三条金鱼围着手机游来游去，盯着它看。"
+    },
+    {
+      "speaker": "ella",
+      "en": "I want to apologise to your fish too.",
+      "cn": "我也想向您的鱼道个歉。"
+    },
+    {
+      "speaker": "victor",
+      "en": "They're fine. Their days are usually a bit dull.",
+      "cn": "它们没事。它们平时的日子有点闷。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor took the phone out of the water, but the screen was black.",
+      "cn": "维克托把手机从水里捞出来，可是屏幕黑了。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Oh no! All my photos are on it.",
+      "cn": "糟了！我的照片都在里面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor opened a cupboard. It was full of small tools and old phones.",
+      "cn": "维克托打开一个柜子，里面全是小工具和旧手机。"
+    },
+    {
+      "speaker": "ella",
+      "en": "What is all this?",
+      "cn": "这些都是什么？"
+    },
+    {
+      "speaker": "victor",
+      "en": "It's my job! I repair phones.",
+      "cn": "这是我的工作！我修手机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He worked on the phone, and Ella made tea. They talked for two hours.",
+      "cn": "他修手机，埃拉泡茶。两人聊了两个小时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Suddenly, the phone rang. It was Ella's mother!",
+      "cn": "突然，手机响了。是埃拉的妈妈！"
+    },
+    {
+      "speaker": "ella",
+      "en": "I can't talk now, Mum. I'm having tea with a friend.",
+      "cn": "妈妈，我现在不方便说话。我正和一位朋友喝茶呢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, she bought a present for the goldfish: a tiny toy phone.",
+      "cn": "第二天，她给金鱼买了一份礼物：一个小小的玩具手机。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "bad-day.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "手机掉到哪儿了？",
+      "options": [
+        "Into a flowerpot",
+        "Into a fish tank",
+        "Into the street"
+      ],
+      "answer": "Into a fish tank",
+      "explain": "第 3 行说 It fell into a fish tank。"
+    },
+    {
+      "id": "bad-day.st2.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "to",
+        "fish",
+        "too.",
+        "I",
+        "want",
+        "to",
+        "apologise",
+        "your"
+      ],
+      "answers": [
+        "I want to apologise to your fish too."
+      ],
+      "hideLine": 8,
+      "explain": "want to 后面接动词原形 apologise，句末 too. 表示“也”。"
+    },
+    {
+      "id": "bad-day.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "埃拉为什么很走运？",
+      "options": [
+        "Victor gave her a new phone.",
+        "Her phone was not wet.",
+        "Victor repairs phones."
+      ],
+      "answer": "Victor repairs phones.",
+      "explain": "维克托说 I repair phones，正好会修手机。"
+    },
+    {
+      "id": "bad-day.st2.c4",
+      "afterLine": 17,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "妈妈，我现在不方便说话。我正和三条金鱼玩呢。",
+        "妈妈，我现在可以说话。我正一个人喝茶呢。",
+        "妈妈，我现在不方便说话。我正和一位朋友喝茶呢。"
+      ],
+      "answer": "妈妈，我现在不方便说话。我正和一位朋友喝茶呢。",
+      "hideLine": 17,
+      "explain": "can't talk 是“不方便说话”，with a friend 是“和一位朋友”。"
+    },
+    {
+      "id": "bad-day.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "埃拉给谁买了礼物？",
+      "options": [
+        "The goldfish",
+        "Her mother",
+        "Her boss"
+      ],
+      "answer": "The goldfish",
+      "explain": "最后一行说 she bought a present for the goldfish。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "balcony",
+      "cn": "阳台"
+    },
+    {
+      "word": "tank",
+      "cn": "（鱼）缸"
+    },
+    {
+      "word": "staircase",
+      "cn": "楼梯"
+    },
+    {
+      "word": "apologise",
+      "cn": "道歉"
+    },
+    {
+      "word": "repair",
+      "cn": "修理"
+    },
+    {
+      "word": "tool",
+      "cn": "工具"
+    }
+  ]
+}

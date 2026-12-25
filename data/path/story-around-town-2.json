@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "id": "around-town.st2",
+  "unit": "around-town",
+  "title": "Follow the Umbrella",
+  "titleCn": "跟着雨伞走",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "pablo",
+      "name": "Pablo"
+    },
+    {
+      "id": "hall",
+      "name": "Mrs Hall"
+    },
+    {
+      "id": "suzy",
+      "name": "Suzy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Pablo is a guide in the old town. Today he has twenty tourists and a yellow umbrella.",
+      "cn": "巴勃罗是老城的导游。今天他带着二十位游客，打着一把黄伞。"
+    },
+    {
+      "speaker": "pablo",
+      "en": "Good morning! Please follow my umbrella.",
+      "cn": "早上好！请跟着我的伞走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It is Pablo's first day at work, and he is a little nervous.",
+      "cn": "这是巴勃罗第一天上班，他有点紧张。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They go through the main gate, past the fountain and into a narrow street.",
+      "cn": "他们穿过大门，经过喷泉，走进一条窄街。"
+    },
+    {
+      "speaker": "pablo",
+      "en": "And here is our famous tower!",
+      "cn": "这就是我们著名的塔楼！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But there is no tower. There is only a wall with a sleepy cat on it.",
+      "cn": "可是并没有塔楼，只有一面墙，墙上趴着一只困倦的猫。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Is the cat famous?",
+      "cn": "这只猫很有名吗？"
+    },
+    {
+      "speaker": "pablo",
+      "en": "Er... yes! Very famous. This way, please!",
+      "cn": "呃……对！非常有名。请这边走！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ten minutes later, they see the same cat again.",
+      "cn": "十分钟后，他们又看见了同一只猫。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Pablo, are we lost?",
+      "cn": "巴勃罗，我们是不是迷路了？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pablo's face is red. Then a small hand takes his umbrella.",
+      "cn": "巴勃罗的脸红了。这时，一只小手拿过了他的伞。"
+    },
+    {
+      "speaker": "suzy",
+      "en": "Follow me! I can find the tower!",
+      "cn": "跟我来！我能找到塔楼！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Suzy is only seven. She walks along the wall, over a little bridge and up some stairs.",
+      "cn": "苏西才七岁。她沿着墙走，走过一座小桥，又上了几段楼梯。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now they are at the top of the tower. The view of the city is wonderful.",
+      "cn": "现在他们到了塔楼顶上，城市的景色美极了。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Suzy, you're a tourist too! How do you know the way?",
+      "cn": "苏西，你也是游客呀！你怎么会认识路？"
+    },
+    {
+      "speaker": "suzy",
+      "en": "I don't. But the cat has a sign on its neck: \"I live in the tower.\"",
+      "cn": "我不认识。不过那只猫的脖子上挂着牌子：“我住在塔楼里。”"
+    },
+    {
+      "speaker": "pablo",
+      "en": "So you follow the cat, and we follow you?",
+      "cn": "所以你跟着猫，我们跟着你？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, Pablo has no umbrella. He has a small fish in his hand.",
+      "cn": "第二天早上，巴勃罗没有带伞，他手里拿着一条小鱼。"
+    },
+    {
+      "speaker": "pablo",
+      "en": "Good morning, everyone! Please follow the cat.",
+      "cn": "大家早上好！请跟着猫走。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "around-town.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "巴勃罗为什么紧张？",
+      "options": [
+        "It is his first day at work.",
+        "He hasn't got an umbrella.",
+        "There are no tourists."
+      ],
+      "answer": "It is his first day at work.",
+      "explain": "第 3 行说这是他第一天上班。"
+    },
+    {
+      "id": "around-town.st2.c2",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "they",
+        "later,",
+        "Ten",
+        "same",
+        "again.",
+        "minutes",
+        "see",
+        "cat"
+      ],
+      "answers": [
+        "Ten minutes later, they see the same cat again."
+      ],
+      "hideLine": 9,
+      "explain": "“十分钟后”放在句首；again 放在句末。"
+    },
+    {
+      "id": "around-town.st2.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "他们为什么又看见那只猫？",
+      "options": [
+        "There are two cats.",
+        "The tower is near.",
+        "They are lost."
+      ],
+      "answer": "They are lost.",
+      "explain": "走了十分钟又回到同一只猫那里，说明迷路了。"
+    },
+    {
+      "id": "around-town.st2.c4",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "跟我来！我能找到塔楼！",
+        "等等我！我找不到塔楼！",
+        "跟我来！我能看见那只猫！"
+      ],
+      "answer": "跟我来！我能找到塔楼！",
+      "hideLine": 12,
+      "explain": "Follow me 是“跟我来”，find the tower 是“找到塔楼”。"
+    },
+    {
+      "id": "around-town.st2.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "苏西是怎么找到塔楼的？",
+      "options": [
+        "She follows the cat.",
+        "She lives in the tower.",
+        "She has a good map."
+      ],
+      "answer": "She follows the cat.",
+      "explain": "猫住在塔楼里，她跟着猫走就到了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "famous",
+      "cn": "著名的"
+    },
+    {
+      "word": "sleepy",
+      "cn": "困倦的"
+    },
+    {
+      "word": "lost",
+      "cn": "迷路的"
+    },
+    {
+      "word": "top",
+      "cn": "顶部"
+    },
+    {
+      "word": "way",
+      "cn": "路"
+    }
+  ]
+}

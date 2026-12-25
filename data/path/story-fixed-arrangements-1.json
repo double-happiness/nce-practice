@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "id": "fixed-arrangements.st1",
+  "unit": "fixed-arrangements",
+  "title": "Dinner at Seven, Twice",
+  "titleCn": "七点的两顿晚饭",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mei",
+      "name": "Mei"
+    },
+    {
+      "id": "rose",
+      "name": "Aunt Rose"
+    },
+    {
+      "id": "boss",
+      "name": "Mr Grant"
+    },
+    {
+      "id": "henry",
+      "name": "Henry"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Friday morning, Mei looked at her schedule and stopped smiling.",
+      "cn": "星期五早上，梅看了看日程，笑容一下没了。"
+    },
+    {
+      "speaker": "mei",
+      "en": "Oh no! I'm having dinner with Aunt Rose at seven.",
+      "cn": "糟了！我七点要和罗丝姑姑吃晚饭。"
+    },
+    {
+      "speaker": "mei",
+      "en": "And I'm having dinner with my boss at seven, too!",
+      "cn": "我七点还要和老板吃晚饭！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She called her aunt first.",
+      "cn": "她先给姑姑打了电话。"
+    },
+    {
+      "speaker": "mei",
+      "en": "Aunt Rose, can we change the time tonight?",
+      "cn": "罗丝姑姑，今晚能改个时间吗？"
+    },
+    {
+      "speaker": "rose",
+      "en": "Sorry, dear. My old friend is coming, and he's only here for one day.",
+      "cn": "对不起，亲爱的。我的老朋友要来，他只在这儿待一天。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she called her boss.",
+      "cn": "接着她又给老板打电话。"
+    },
+    {
+      "speaker": "boss",
+      "en": "We can't cancel, Mei. An important client is coming.",
+      "cn": "不能取消，梅。有位重要的客户要来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Luckily, the two restaurants were on the same street.",
+      "cn": "幸好，两家餐馆在同一条街上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At seven, Mei sat down with her aunt. At ten past seven, she ran across the road.",
+      "cn": "七点，梅和姑姑坐下。七点十分，她跑到了马路对面。"
+    },
+    {
+      "speaker": "boss",
+      "en": "You're late, Mei. But our client is late, too.",
+      "cn": "你迟到了，梅。不过我们的客户也迟到了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At half past seven, she ran back again.",
+      "cn": "七点半，她又跑了回来。"
+    },
+    {
+      "speaker": "rose",
+      "en": "My friend isn't here. He never forgets an appointment!",
+      "cn": "我朋友还没到。他从来不会忘记约会的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mei went outside. A man was standing between the two restaurants.",
+      "cn": "梅走到外面。两家餐馆中间站着一个男人。"
+    },
+    {
+      "speaker": "henry",
+      "en": "I'm meeting an old friend at seven, and I'm meeting a client at seven.",
+      "cn": "我七点要见一位老朋友，七点还要见一位客户。"
+    },
+    {
+      "speaker": "henry",
+      "en": "I said yes to both, and now I'm too scared to go in!",
+      "cn": "我两边都答应了，现在哪边都不敢进！"
+    },
+    {
+      "speaker": "mei",
+      "en": "Wait. Is my aunt Rose your old friend?",
+      "cn": "等一下。我姑姑罗丝是您的老朋友吗？"
+    },
+    {
+      "speaker": "henry",
+      "en": "Yes! And do you work for Mr Grant?",
+      "cn": "是啊！那你是在格兰特先生那儿工作吗？"
+    },
+    {
+      "speaker": "mei",
+      "en": "Come with me. We're having one big dinner tonight!",
+      "cn": "跟我来吧。今晚我们一起吃一顿大餐！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "fixed-arrangements.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "梅遇到了什么麻烦？",
+      "options": [
+        "She said yes to two dinners.",
+        "Her aunt is ill.",
+        "She lost her schedule."
+      ],
+      "answer": "She said yes to two dinners.",
+      "explain": "她七点既要和姑姑吃饭，又要和老板吃饭。"
+    },
+    {
+      "id": "fixed-arrangements.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对不起，亲爱的。我的老朋友要来，他只在这儿待一天。",
+        "对不起，亲爱的。我的新同事要来，他会待一个星期。",
+        "对不起，亲爱的。我的老朋友病了，他今天不来。"
+      ],
+      "answer": "对不起，亲爱的。我的老朋友要来，他只在这儿待一天。",
+      "hideLine": 6,
+      "explain": "old friend 是“老朋友”，only here for one day 是“只待一天”。"
+    },
+    {
+      "id": "fixed-arrangements.st1.c3",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "is",
+        "But",
+        "late,",
+        "client",
+        "too.",
+        "our"
+      ],
+      "answers": [
+        "But our client is late, too."
+      ],
+      "hideLine": 11,
+      "explain": "too 表示“也”，放在句末。"
+    },
+    {
+      "id": "fixed-arrangements.st1.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "这个男人为什么站在外面？",
+      "options": [
+        "Both restaurants are closed.",
+        "He doesn't have any money.",
+        "He has two appointments at seven."
+      ],
+      "answer": "He has two appointments at seven.",
+      "explain": "他说 I said yes to both，和梅犯了同样的错。"
+    },
+    {
+      "id": "fixed-arrangements.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "梅最后打算怎么办？",
+      "options": [
+        "Go home alone.",
+        "Cancel both dinners.",
+        "Put everyone at one table."
+      ],
+      "answer": "Put everyone at one table.",
+      "explain": "one big dinner 是说两桌人合在一起吃。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "schedule",
+      "cn": "日程"
+    },
+    {
+      "word": "cancel",
+      "cn": "取消"
+    },
+    {
+      "word": "client",
+      "cn": "客户"
+    },
+    {
+      "word": "important",
+      "cn": "重要的"
+    },
+    {
+      "word": "appointment",
+      "cn": "约会；预约"
+    }
+  ]
+}

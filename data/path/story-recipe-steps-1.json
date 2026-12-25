@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "recipe-steps.st1",
+  "unit": "recipe-steps",
+  "title": "The Wrong Pie",
+  "titleCn": "做错的馅饼",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "marco",
+      "name": "Marco"
+    },
+    {
+      "id": "writer",
+      "name": "Food Writer"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nina's family has a small restaurant. Everyone comes for Grandma's tomato pie.",
+      "cn": "尼娜家开了一家小餐馆，大家都是冲着奶奶的番茄馅饼来的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today Grandma is on a train, and a food writer is at table four.",
+      "cn": "今天奶奶在火车上，而四号桌坐着一位美食作家。"
+    },
+    {
+      "speaker": "writer",
+      "en": "One tomato pie, please.",
+      "cn": "请给我来一份番茄馅饼。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Dad, look at Grandma's recipe book! There is no page twelve!",
+      "cn": "爸爸，快看奶奶的菜谱！第十二页不见了！"
+    },
+    {
+      "speaker": "dad",
+      "en": "Don't worry. We all know this pie. First, peel the tomatoes.",
+      "cn": "别担心，这个馅饼我们都熟悉。首先，给番茄去皮。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Next, fry the onions until they are brown.",
+      "cn": "接下来，把洋葱炒到变成棕色。"
+    },
+    {
+      "speaker": "marco",
+      "en": "And finally, add a big cup of honey!",
+      "cn": "最后，加一大杯蜂蜜！"
+    },
+    {
+      "speaker": "nina",
+      "en": "Honey? Are you sure, Marco?",
+      "cn": "蜂蜜？马尔科，你确定吗？"
+    },
+    {
+      "speaker": "marco",
+      "en": "No, but Grandma always says, \"Be brave in the kitchen!\"",
+      "cn": "不确定，但奶奶总说：“在厨房里要大胆！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The pie is in the oven for thirty minutes. Then Dad opens the door.",
+      "cn": "馅饼在烤箱里烤了三十分钟，然后爸爸打开了烤箱门。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Oh no! It is dark and sweet. This isn't Grandma's pie.",
+      "cn": "糟了！又黑又甜，这不是奶奶的馅饼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the writer is hungry, so Nina serves it.",
+      "cn": "可是作家饿了，尼娜只好把它端上桌。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The writer eats one slice. Then she eats the whole pie.",
+      "cn": "作家吃了一块，接着把整个馅饼都吃光了。"
+    },
+    {
+      "speaker": "writer",
+      "en": "This is wonderful! What do you call it?",
+      "cn": "太好吃了！这道菜叫什么？"
+    },
+    {
+      "speaker": "nina",
+      "en": "It's... the Wrong Pie.",
+      "cn": "它叫……“做错的馅饼”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next evening, Grandma comes home. There are fifty people at the door.",
+      "cn": "第二天晚上，奶奶回到家，门口有五十个人。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Why do they all want a wrong pie?",
+      "cn": "他们为什么都想要一个做错的馅饼？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She tries a small slice, closes her eyes and smiles.",
+      "cn": "她尝了一小块，闭上眼睛，笑了。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Write this recipe down now. And don't lose the page!",
+      "cn": "现在就把这个菜谱写下来。这一页可别再弄丢了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "recipe-steps.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "尼娜发现了什么问题？",
+      "options": [
+        "A page isn't in the book.",
+        "The oven is too hot.",
+        "There are no tomatoes."
+      ],
+      "answer": "A page isn't in the book.",
+      "explain": "第 4 行说 There is no page twelve。"
+    },
+    {
+      "id": "recipe-steps.st1.c2",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "they",
+        "onions",
+        "the",
+        "brown.",
+        "Next,",
+        "are",
+        "until",
+        "fry"
+      ],
+      "answers": [
+        "Next, fry the onions until they are brown."
+      ],
+      "hideLine": 6,
+      "explain": "until 后面接一句话 they are brown，说明炒到什么程度。"
+    },
+    {
+      "id": "recipe-steps.st1.c3",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "太好了！又香又甜，这就是奶奶的馅饼。",
+        "糟了！又黑又咸，这不是奶奶的馅饼。",
+        "糟了！又黑又甜，这不是奶奶的馅饼。"
+      ],
+      "answer": "糟了！又黑又甜，这不是奶奶的馅饼。",
+      "hideLine": 11,
+      "explain": "dark 是“颜色深”，sweet 是“甜的”，isn't 表示“不是”。"
+    },
+    {
+      "id": "recipe-steps.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "作家觉得这个馅饼怎么样？",
+      "options": [
+        "She loves it.",
+        "It is too salty for her.",
+        "She can't eat it."
+      ],
+      "answer": "She loves it.",
+      "explain": "她吃光了整个馅饼，还说 This is wonderful。"
+    },
+    {
+      "id": "recipe-steps.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "奶奶最后是什么意思？",
+      "options": [
+        "She wants to keep the new recipe.",
+        "She wants her old pie again.",
+        "She wants to close the restaurant."
+      ],
+      "answer": "She wants to keep the new recipe.",
+      "explain": "她尝完笑了，还让家人把菜谱写下来。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "honey",
+      "cn": "蜂蜜"
+    },
+    {
+      "word": "brave",
+      "cn": "勇敢的；大胆的"
+    },
+    {
+      "word": "sweet",
+      "cn": "甜的"
+    },
+    {
+      "word": "whole",
+      "cn": "整个的"
+    },
+    {
+      "word": "lose",
+      "cn": "弄丢"
+    }
+  ]
+}

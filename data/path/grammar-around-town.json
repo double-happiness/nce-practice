@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "around-town",
+  "points": [
+    {
+      "id": "around-town.g1",
+      "title": "过、穿、沿：看路线的样子",
+      "explain": "中文都说“过”或“穿过”，英语要看怎么走。从一边到另一边，用 across：过马路、过桥。从里面穿过去，用 through：穿过大门、森林、隧道。顺着走，用 along：沿着河、沿着街。",
+      "pattern": "go / walk + across / through / along + 地点",
+      "examples": [
+        {
+          "en": "They swim across the lake.",
+          "cn": "他们游到湖对岸。"
+        },
+        {
+          "en": "We drive through three small towns.",
+          "cn": "我们开车穿过三个小镇。"
+        },
+        {
+          "en": "Tall trees grow along the canal.",
+          "cn": "运河沿岸长着高大的树。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Go across the tunnel.",
+          "right": "Go through the tunnel.",
+          "why": "隧道四周都有墙，从里面过，用 through。"
+        },
+        {
+          "wrong": "I cross through the road here.",
+          "right": "I walk across the road here.",
+          "why": "马路是平面，从这边到那边，用 across。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "around-town.g1.q1",
+          "stem": "The cat comes in ___ the open window.",
+          "cn": "猫从开着的窗户钻进来。",
+          "options": [
+            "across",
+            "along",
+            "through",
+            "between"
+          ],
+          "answer": "through",
+          "explain": "从窗户中间穿进来，用 through。"
+        },
+        {
+          "id": "around-town.g1.q2",
+          "stem": "There are boats all ___ the river.",
+          "cn": "沿河一路都有船。",
+          "options": [
+            "across",
+            "into",
+            "along",
+            "through"
+          ],
+          "answer": "along",
+          "explain": "“沿河一路”用 all along。"
+        },
+        {
+          "id": "around-town.g1.q3",
+          "stem": "Look left and right, and then walk ___ the street.",
+          "cn": "走到街对面。",
+          "options": [
+            "across",
+            "through",
+            "along",
+            "into"
+          ],
+          "answer": "across",
+          "explain": "走到街对面是从一边到另一边，用 across。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "around-town.g2",
+      "title": "从上面、从旁边：over 和 past",
+      "explain": "over 是从上方越过，常说翻山、过桥、跳过去。past 是从旁边经过，不进去也不停下：Go past the bank，走过银行还要往前。前面的动词可以换：walk past、run past、drive past。",
+      "pattern": "动作 + over / past + 地点",
+      "examples": [
+        {
+          "en": "The ball goes over the wall.",
+          "cn": "球飞过了墙头。"
+        },
+        {
+          "en": "We drive past the airport every day.",
+          "cn": "我们每天开车经过机场。"
+        },
+        {
+          "en": "Walk past the cinema and stop at the lights.",
+          "cn": "走过电影院，在红绿灯处停下。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I pass from the school every day.",
+          "right": "I go past the school every day.",
+          "why": "“从学校旁边经过”用 go past，不用 from。"
+        },
+        {
+          "wrong": "The dog jumps past the wall.（狗跳过墙。）",
+          "right": "The dog jumps over the wall.",
+          "why": "从上面跳过去用 over，past 是从旁边过去。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "around-town.g2.q1",
+          "stem": "Don't stop at the hotel. Go ___ it and turn right.",
+          "cn": "走过酒店再右转。",
+          "options": [
+            "past",
+            "through",
+            "into",
+            "over"
+          ],
+          "answer": "past",
+          "explain": "不进去，从旁边走过去，用 past。"
+        },
+        {
+          "id": "around-town.g2.q2",
+          "stem": "The plane flies ___ our house every night.",
+          "cn": "飞机飞过我们家上空。",
+          "options": [
+            "over",
+            "into",
+            "along",
+            "through"
+          ],
+          "answer": "over",
+          "explain": "从上空飞过用 over。"
+        },
+        {
+          "id": "around-town.g2.q3",
+          "stem": "The bus goes ___ my school, but it doesn't stop there.",
+          "cn": "",
+          "options": [
+            "into",
+            "of",
+            "past",
+            "between"
+          ],
+          "answer": "past",
+          "explain": "经过学校但不停，用 past。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "around-town.g3",
+      "title": "进到里面，还是朝那边走：into 和 towards",
+      "explain": "into 说从外面到里面：go into the shop，人已经进店了。towards 只说方向：walk towards the shop，朝商店走，不一定到。in 多说位置：He is in the shop，人在店里。",
+      "pattern": "动作 + into + 里面；动作 + towards + 方向",
+      "examples": [
+        {
+          "en": "She runs into the house.",
+          "cn": "她跑进屋里。"
+        },
+        {
+          "en": "Walk towards the tall white building.",
+          "cn": "朝那座高高的白楼走。"
+        },
+        {
+          "en": "He puts the map into his bag.",
+          "cn": "他把地图放进包里。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Walk to towards the station.",
+          "right": "Walk towards the station.",
+          "why": "towards 已经有“向”的意思，不再加 to。"
+        },
+        {
+          "wrong": "They go into home.",
+          "right": "They go home.",
+          "why": "home 前面不加 into 或 to，直接说 go home。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "around-town.g3.q1",
+          "stem": "It is cold. Let's go ___ the café.",
+          "cn": "我们进咖啡馆吧。",
+          "options": [
+            "into",
+            "over",
+            "past",
+            "towards"
+          ],
+          "answer": "into",
+          "explain": "要进到里面，用 into。"
+        },
+        {
+          "id": "around-town.g3.q2",
+          "stem": "The lion walks ___ us, and then it stops.",
+          "cn": "狮子朝我们走来。",
+          "options": [
+            "into",
+            "through",
+            "towards",
+            "of"
+          ],
+          "answer": "towards",
+          "explain": "只说方向，没有走到，用 towards。"
+        },
+        {
+          "id": "around-town.g3.q3",
+          "stem": "My keys are ___ my pocket now.",
+          "cn": "",
+          "options": [
+            "in",
+            "into",
+            "towards",
+            "through"
+          ],
+          "answer": "in",
+          "explain": "句子说位置，没有动作，用 in。"
+        }
+      ],
+      "related": [
+        "介词",
+        "祈使句"
+      ]
+    }
+  ]
+}

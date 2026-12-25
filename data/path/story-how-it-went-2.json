@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "id": "how-it-went.st2",
+  "unit": "how-it-went",
+  "title": "Slow Down",
+  "titleCn": "慢一点",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "coach",
+      "name": "Coach Bell"
+    },
+    {
+      "id": "kim",
+      "name": "Kim"
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It was the final, and Kim's team was very nervous.",
+      "cn": "决赛到了，金的球队非常紧张。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The other team, the Lions, always played fast.",
+      "cn": "对手狮子队向来打得很快。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "They run so quickly! How can we beat them?",
+      "cn": "她们跑得太快了！我们怎么能打败她们？"
+    },
+    {
+      "speaker": "coach",
+      "en": "Slow down.",
+      "cn": "慢一点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The game began. Kim got the ball and ran hard.",
+      "cn": "比赛开始了。金拿到球，拼命往前跑。"
+    },
+    {
+      "speaker": "coach",
+      "en": "Slow down, Kim!",
+      "cn": "慢一点，金！"
+    },
+    {
+      "speaker": "kim",
+      "en": "That is a strange idea. We need a goal!",
+      "cn": "这主意真奇怪。我们需要进球！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But they listened. They passed the ball slowly and carefully.",
+      "cn": "但她们还是听了。她们慢慢地、仔细地传球。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The Lions ran left. The Lions ran right. The Lions ran everywhere.",
+      "cn": "狮子队跑到左边，跑到右边，满场都是她们在跑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At half-time, the score was nil-nil.",
+      "cn": "中场时，比分是零比零。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Coach, do you know any other words?",
+      "cn": "教练，您还会说别的话吗？"
+    },
+    {
+      "speaker": "coach",
+      "en": "Yes. Drink some water. Then slow down.",
+      "cn": "会。喝点水，然后慢一点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the second half, the Lions became tired.",
+      "cn": "下半场，狮子队累了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Their legs were heavy, and they passed the ball badly.",
+      "cn": "她们的腿很沉，球也传得很糟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was only one minute left. The coach stood up.",
+      "cn": "只剩一分钟了。教练站了起来。"
+    },
+    {
+      "speaker": "coach",
+      "en": "Now!",
+      "cn": "现在！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Kim ran past everyone. She scored a goal easily.",
+      "cn": "金冲过了所有人，轻松进了一球。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "We won! We are the champions!",
+      "cn": "我们赢了！我们是冠军！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone ran to the bus with the prize, and they sang loudly.",
+      "cn": "大家抱着奖杯跑向大巴，大声唱着歌。"
+    },
+    {
+      "speaker": "coach",
+      "en": "Slow down!",
+      "cn": "慢一点！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "how-it-went.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "教练一直让队员怎么做？",
+      "options": [
+        "Run quickly",
+        "Play slowly",
+        "Shout loudly"
+      ],
+      "answer": "Play slowly",
+      "explain": "教练反复说 Slow down，意思是慢一点。"
+    },
+    {
+      "id": "how-it-went.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "但她们没有听。她们跑得又快又猛。",
+        "但她们还是听了。她们大声地、礼貌地说话。",
+        "但她们还是听了。她们慢慢地、仔细地传球。"
+      ],
+      "answer": "但她们还是听了。她们慢慢地、仔细地传球。",
+      "hideLine": 8,
+      "explain": "listened 是听了，slowly and carefully 是慢慢地、仔细地。"
+    },
+    {
+      "id": "how-it-went.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "狮子队下半场为什么传球很差？",
+      "options": [
+        "They were tired.",
+        "The ball was wet.",
+        "They lost a player."
+      ],
+      "answer": "They were tired.",
+      "explain": "她们一直在快跑，下半场累了，腿很沉。"
+    },
+    {
+      "id": "how-it-went.st2.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "easily.",
+        "goal",
+        "scored",
+        "She",
+        "a"
+      ],
+      "answers": [
+        "She scored a goal easily."
+      ],
+      "hideLine": 17,
+      "explain": "动词 scored 后先接宾语 a goal，副词 easily 放在句尾。"
+    },
+    {
+      "id": "how-it-went.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "教练的计划是什么？",
+      "options": [
+        "Save energy, and run at the end.",
+        "Run fast all the time.",
+        "Stop and go home early."
+      ],
+      "answer": "Save energy, and run at the end.",
+      "explain": "前面慢慢踢是为了省力，最后一分钟才让金全力冲刺。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "final",
+      "cn": "决赛"
+    },
+    {
+      "word": "beat",
+      "cn": "打败"
+    },
+    {
+      "word": "pass",
+      "cn": "传（球）"
+    },
+    {
+      "word": "half-time",
+      "cn": "中场休息"
+    },
+    {
+      "word": "nil",
+      "cn": "零（球赛比分）"
+    },
+    {
+      "word": "score",
+      "cn": "得分；比分"
+    },
+    {
+      "word": "champion",
+      "cn": "冠军"
+    }
+  ]
+}

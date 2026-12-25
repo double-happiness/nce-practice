@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "id": "learning-new-things.st2",
+  "unit": "learning-new-things",
+  "title": "The Lady in the Front Row",
+  "titleCn": "第一排的老太太",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "joan",
+      "name": "Joan"
+    },
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Joan was seventy, and she was the oldest beginner in the computer class.",
+      "cn": "琼七十岁了，是电脑班里年纪最大的初学者。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She always sat in the front row and asked a lot of questions.",
+      "cn": "她总是坐在第一排，问很多问题。"
+    },
+    {
+      "speaker": "joan",
+      "en": "Excuse me, miss. Which button do I press to send this?",
+      "cn": "打扰一下，老师。发送要按哪个键？"
+    },
+    {
+      "speaker": "ella",
+      "en": "The blue one, madam.",
+      "cn": "蓝色的那个，女士。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The teacher, Ella, was young and very nervous. It was her first job.",
+      "cn": "老师埃拉很年轻，也很紧张。这是她的第一份工作。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When Ella forgot a word, Joan put her hand up.",
+      "cn": "每当埃拉忘词，琼就举手。"
+    },
+    {
+      "speaker": "joan",
+      "en": "Can you say that one more time? I'm old, and I'm very slow.",
+      "cn": "您能再说一遍吗？我老了，反应很慢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Ella had time to think, and she continued with a smile.",
+      "cn": "这样埃拉就有时间思考，笑着继续讲下去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening, Sam saw Joan's phone on her desk.",
+      "cn": "一天晚上，萨姆看到了琼桌上的手机。"
+    },
+    {
+      "speaker": "sam",
+      "en": "You send twenty messages a day! You aren't a beginner at all!",
+      "cn": "您一天发二十条信息！您根本不是初学者！"
+    },
+    {
+      "speaker": "joan",
+      "en": "Be quiet, please. I don't want her to hear.",
+      "cn": "请小声点。我不想让她听见。"
+    },
+    {
+      "speaker": "sam",
+      "en": "Then why do you keep coming to this class?",
+      "cn": "那您为什么一直来上这门课？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Just then, Ella walked over with two coats.",
+      "cn": "就在这时，埃拉拿着两件外套走了过来。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Are you ready to go home, Grandma?",
+      "cn": "准备回家了吗，奶奶？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sam looked at Joan and started laughing.",
+      "cn": "萨姆看着琼，笑了起来。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Grandma, I know about your phone. I taught you to use it!",
+      "cn": "奶奶，您手机的事我知道。是我教您用的呀！"
+    },
+    {
+      "speaker": "joan",
+      "en": "Well, I enjoy learning from a good teacher.",
+      "cn": "嗯，我喜欢跟着好老师学。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "learning-new-things.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "埃拉为什么紧张？",
+      "options": [
+        "She was new to teaching.",
+        "She didn't like computers.",
+        "She was late for class."
+      ],
+      "answer": "She was new to teaching.",
+      "explain": "第 5 行说这是她的第一份工作。"
+    },
+    {
+      "id": "learning-new-things.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "您能说慢点吗？我耳朵不好。",
+        "您能再说一遍吗？我老了，反应很慢。",
+        "您能写下来吗？我老了，看不清。"
+      ],
+      "answer": "您能再说一遍吗？我老了，反应很慢。",
+      "hideLine": 7,
+      "explain": "say that one more time 是“再说一遍”，slow 是“慢”。"
+    },
+    {
+      "id": "learning-new-things.st2.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "萨姆发现了什么？",
+      "options": [
+        "Joan was a teacher.",
+        "Joan could already use a phone well.",
+        "Joan's phone was broken."
+      ],
+      "answer": "Joan could already use a phone well.",
+      "explain": "她一天发二十条信息，说明她很会用。"
+    },
+    {
+      "id": "learning-new-things.st2.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Grandma?",
+        "home,",
+        "go",
+        "to",
+        "ready",
+        "you",
+        "Are"
+      ],
+      "answers": [
+        "Are you ready to go home, Grandma?"
+      ],
+      "hideLine": 14,
+      "explain": "be ready to do 表示“准备好做某事”，称呼放在句末。"
+    },
+    {
+      "id": "learning-new-things.st2.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "琼来上课，真正的原因是什么？",
+      "options": [
+        "She wanted a certificate.",
+        "She wanted to help Ella.",
+        "She wanted to meet Sam."
+      ],
+      "answer": "She wanted to help Ella.",
+      "explain": "她坐在第一排提问，是为了给紧张的孙女时间思考。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "row",
+      "cn": "排"
+    },
+    {
+      "word": "beginner",
+      "cn": "初学者"
+    },
+    {
+      "word": "press",
+      "cn": "按"
+    },
+    {
+      "word": "nervous",
+      "cn": "紧张的"
+    },
+    {
+      "word": "continue",
+      "cn": "继续"
+    }
+  ]
+}

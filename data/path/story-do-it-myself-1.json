@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "do-it-myself.st1",
+  "unit": "do-it-myself",
+  "title": "A Bed for Biscuit",
+  "titleCn": "饼干的床",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dad bought a tall cat tree for Biscuit, the family cat.",
+      "cn": "爸爸给家里的猫咪饼干买了一个高高的猫爬架。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It came in a box with wood, screws and a small metal tool.",
+      "cn": "箱子里有木板、螺丝和一个小小的金属工具。"
+    },
+    {
+      "speaker": "lily",
+      "en": "There is a video, Dad. Do you want to watch it?",
+      "cn": "爸爸，有个视频，您要看看吗？"
+    },
+    {
+      "speaker": "dad",
+      "en": "No, thank you. I can do it myself.",
+      "cn": "不用了，谢谢。我自己能行。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad worked by himself all afternoon.",
+      "cn": "爸爸独自忙了整整一下午。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He hit his thumb twice, and he glued his sleeve to the box.",
+      "cn": "他两次砸到拇指，还把袖子粘在了箱子上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six o'clock, he proudly opened the door.",
+      "cn": "六点钟，他自豪地打开了门。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Come and look, everybody! I built it by myself!",
+      "cn": "大家快来看！我一个人搭好的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mum looked at Lily. Lily looked at Mum.",
+      "cn": "妈妈看看莉莉，莉莉看看妈妈。"
+    },
+    {
+      "speaker": "mum",
+      "en": "It's lovely, dear. But why are the stairs on top?",
+      "cn": "真不错，亲爱的。可是楼梯怎么在最上面？"
+    },
+    {
+      "speaker": "lily",
+      "en": "And why is the little house on the floor?",
+      "cn": "还有，小房子怎么在地板上？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad looked at the picture on the box. Then he turned it round.",
+      "cn": "爸爸看了看箱子上的图，然后把图转了过来。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Oh no. The whole thing is upside down!",
+      "cn": "糟糕，整个都装反了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He picked up his tools again, but Biscuit walked in.",
+      "cn": "他又拿起工具，可是饼干走了进来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She looked at the little house, and she climbed inside.",
+      "cn": "她看了看小房子，钻了进去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She turned round twice, closed her eyes and fell asleep.",
+      "cn": "她转了两圈，闭上眼睛，睡着了。"
+    },
+    {
+      "speaker": "lily",
+      "en": "She thinks it's a bed! Put down your tools, Dad.",
+      "cn": "她把它当成床了！爸爸，把工具放下吧。"
+    },
+    {
+      "speaker": "mum",
+      "en": "We can leave it like this. Biscuit loves it.",
+      "cn": "就这样留着吧，饼干很喜欢。"
+    },
+    {
+      "speaker": "dad",
+      "en": "You see? I made it perfectly.",
+      "cn": "看见没？我做得很完美。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "do-it-myself.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不用了，谢谢。她自己能行。",
+        "不用了，谢谢。我自己能行。",
+        "好的，谢谢。我们一起做吧。"
+      ],
+      "answer": "不用了，谢谢。我自己能行。",
+      "hideLine": 4,
+      "explain": "I can do it myself 是“我自己能做”。"
+    },
+    {
+      "id": "do-it-myself.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "爸爸干活时发生了什么？",
+      "options": [
+        "He hurt his thumb.",
+        "He lost the screws.",
+        "He broke the window."
+      ],
+      "answer": "He hurt his thumb.",
+      "explain": "第 6 行说 He hit his thumb twice。"
+    },
+    {
+      "id": "do-it-myself.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "猫爬架出了什么问题？",
+      "options": [
+        "It was too small.",
+        "It was the wrong colour.",
+        "It was upside down."
+      ],
+      "answer": "It was upside down.",
+      "explain": "楼梯在上面，小房子在地上，说明上下装反了。"
+    },
+    {
+      "id": "do-it-myself.st1.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "your",
+        "tools,",
+        "Dad.",
+        "Put down"
+      ],
+      "answers": [
+        "Put down your tools, Dad."
+      ],
+      "hideLine": 17,
+      "explain": "祈使句用 Put 开头，称呼 Dad 放在最后。"
+    },
+    {
+      "id": "do-it-myself.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "全家最后怎么决定？",
+      "options": [
+        "They bought a new one.",
+        "They left it upside down.",
+        "They gave the cat away."
+      ],
+      "answer": "They left it upside down.",
+      "explain": "妈妈说 We can leave it like this，因为饼干喜欢。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "cat tree",
+      "cn": "猫爬架"
+    },
+    {
+      "word": "screw",
+      "cn": "螺丝"
+    },
+    {
+      "word": "glue",
+      "cn": "用胶水粘"
+    },
+    {
+      "word": "sleeve",
+      "cn": "袖子"
+    },
+    {
+      "word": "proudly",
+      "cn": "自豪地"
+    },
+    {
+      "word": "upside down",
+      "cn": "上下颠倒"
+    }
+  ]
+}

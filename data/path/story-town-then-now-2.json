@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "town-then-now.st2",
+  "unit": "town-then-now",
+  "title": "The Last Wooden House",
+  "titleCn": "最后一栋木屋",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "boss",
+      "name": "Boss"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Thirty years ago, there were forty wooden houses in Green Street.",
+      "cn": "三十年前，格林街上有四十栋木屋。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now there was only one, between two tall modern buildings.",
+      "cn": "如今只剩一栋，夹在两座现代高楼中间。"
+    },
+    {
+      "speaker": "boss",
+      "en": "We need that house, Omar. Find the owner and buy it.",
+      "cn": "我们需要那栋房子，奥马尔。找到主人，把它买下来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar knocked on the door, but nobody answered.",
+      "cn": "奥马尔敲了门，但没有人应。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He asked at the bank, the school and the hospital.",
+      "cn": "他去银行、学校和医院打听。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody knew the owner's name.",
+      "cn": "没有人知道房主的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was tired, so he went into a small café across the street.",
+      "cn": "他累了，就走进街对面的一家小咖啡馆。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Do you know the owner of that wooden house?",
+      "cn": "您认识那栋木屋的主人吗？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "A lot of people ask me that question.",
+      "cn": "很多人都问过我这个问题。"
+    },
+    {
+      "speaker": "omar",
+      "en": "It's strange. There are fresh flowers in the window.",
+      "cn": "真奇怪，窗台上有新鲜的花。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Do you like it?",
+      "cn": "你喜欢那房子吗？"
+    },
+    {
+      "speaker": "omar",
+      "en": "Yes. My grandmother had a wooden house, but it disappeared.",
+      "cn": "喜欢。我奶奶也有过一栋木屋，可是后来没了。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "What is there now?",
+      "cn": "那里现在是什么？"
+    },
+    {
+      "speaker": "omar",
+      "en": "A car park. I never walk down that street now.",
+      "cn": "停车场。我现在再也不走那条街了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa was quiet for a moment. Then she put an old key on the table.",
+      "cn": "罗莎沉默了一会儿，然后把一把旧钥匙放在桌上。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Is this the key to the house? So you are the owner!",
+      "cn": "这是那栋房子的钥匙吗？原来您就是主人！"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Yes, but it's a secret. Would you like to see the garden?",
+      "cn": "对，不过这是秘密。你想看看花园吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, Omar wrote to his boss: \"Nobody knows the owner.\"",
+      "cn": "那天晚上，奥马尔给老板写道：“没有人认识房主。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "town-then-now.st2.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "格林街现在还有几栋木屋？",
+      "options": [
+        "One",
+        "Forty",
+        "Two"
+      ],
+      "answer": "One",
+      "explain": "第 2 行说 Now there was only one。"
+    },
+    {
+      "id": "town-then-now.st2.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "没有人知道那条街的名字。",
+        "没有人知道房主的名字。",
+        "大家都知道房主的名字。"
+      ],
+      "answer": "没有人知道房主的名字。",
+      "hideLine": 6,
+      "explain": "Nobody 是“没有人”，the owner's name 是“房主的名字”。"
+    },
+    {
+      "id": "town-then-now.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "奥马尔奶奶的木屋那里，现在是什么？",
+      "options": [
+        "A modern hotel",
+        "A car park",
+        "A small café"
+      ],
+      "answer": "A car park",
+      "explain": "罗莎问那里现在是什么，他回答 A car park。"
+    },
+    {
+      "id": "town-then-now.st2.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "this",
+        "key",
+        "house?",
+        "the",
+        "Is",
+        "to",
+        "the"
+      ],
+      "answers": [
+        "Is this the key to the house?"
+      ],
+      "hideLine": 16,
+      "explain": "疑问句把 Is 放在 this 前面，the key to the house 是“那栋房子的钥匙”。"
+    },
+    {
+      "id": "town-then-now.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "奥马尔最后为什么那样写？",
+      "options": [
+        "He wanted to keep Rosa's secret.",
+        "He did not find the house.",
+        "He forgot Rosa's name."
+      ],
+      "answer": "He wanted to keep Rosa's secret.",
+      "explain": "他已经知道罗莎是房主，却替她保守秘密。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "owner",
+      "cn": "主人"
+    },
+    {
+      "word": "wooden",
+      "cn": "木制的"
+    },
+    {
+      "word": "knock",
+      "cn": "敲（门）"
+    },
+    {
+      "word": "across",
+      "cn": "在……对面"
+    },
+    {
+      "word": "disappear",
+      "cn": "消失"
+    },
+    {
+      "word": "secret",
+      "cn": "秘密"
+    }
+  ]
+}

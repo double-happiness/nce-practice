@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "offers-promises.st2",
+  "unit": "offers-promises",
+  "title": "The Paper Flowers",
+  "titleCn": "纸上的花",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ruby",
+      "name": "Ruby"
+    },
+    {
+      "id": "mrlane",
+      "name": "Mr Lane"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Lane lived next door to Ruby. He had one plant with a big red flower.",
+      "cn": "莱恩先生住在鲁比家隔壁。他有一盆花，开着一朵大红花。"
+    },
+    {
+      "speaker": "mrlane",
+      "en": "I'm going to stay with my son for two weeks. Who will look after my flower?",
+      "cn": "我要去儿子家住两个星期。谁来照看我的花呢？"
+    },
+    {
+      "speaker": "ruby",
+      "en": "I will! I'll water it every day. I promise.",
+      "cn": "我来！我会每天给它浇水，我保证。"
+    },
+    {
+      "speaker": "mrlane",
+      "en": "Thank you, Ruby. I trust you.",
+      "cn": "谢谢你，鲁比，我相信你。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruby kept her promise. She watered the flower every morning.",
+      "cn": "鲁比遵守了诺言，每天早上都给花浇水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But on the fifth day, all the red petals were on the floor.",
+      "cn": "可是到了第五天，红色的花瓣全落在了地上。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "Mum! I killed Mr Lane's flower!",
+      "cn": "妈妈！我把莱恩先生的花弄死了！"
+    },
+    {
+      "speaker": "mum",
+      "en": "No, you didn't. Flowers don't live for a long time.",
+      "cn": "不，不是你的错。花本来就开不了多久。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "But he'll be so sad. What shall I do?",
+      "cn": "可是他会很伤心的。我该怎么办？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruby thought for a minute. Then she found her crayons.",
+      "cn": "鲁比想了一会儿，然后找出了蜡笔。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She drew a red flower and put it on the plant.",
+      "cn": "她画了一朵红花，放在那盆植物上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, she drew a yellow one. Then a blue one.",
+      "cn": "第二天，她画了一朵黄的，接着又画了一朵蓝的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After two weeks, Mr Lane came home and opened his door.",
+      "cn": "两个星期后，莱恩先生回到家，打开了门。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "I'm sorry. Your flower died, so I made you one every day.",
+      "cn": "对不起。您的花谢了，所以我每天给您做了一朵。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Lane looked at the ten paper flowers for a long time.",
+      "cn": "莱恩先生久久地看着那十朵纸花。"
+    },
+    {
+      "speaker": "mrlane",
+      "en": "The red flower comes back every spring, Ruby. But these are new!",
+      "cn": "鲁比，那朵红花每年春天都会再开。这些可是新的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He put them all in his window, and he watered the plant himself.",
+      "cn": "他把纸花全摆在窗边，然后自己给那盆植物浇了水。"
+    },
+    {
+      "speaker": "mrlane",
+      "en": "Next year, I'll stay for three weeks. I need more flowers!",
+      "cn": "明年我要去住三个星期，我还想要更多的花！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "offers-promises.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "鲁比答应了什么？",
+      "options": [
+        "She will buy a new plant.",
+        "She will water the flower.",
+        "She will visit his son."
+      ],
+      "answer": "She will water the flower.",
+      "explain": "她说 I'll water it every day。"
+    },
+    {
+      "id": "offers-promises.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，是你的错。花需要很多水。",
+        "不，不是你的错。花本来就开不了多久。",
+        "对，是你弄的。花不喜欢太阳。"
+      ],
+      "answer": "不，不是你的错。花本来就开不了多久。",
+      "hideLine": 8,
+      "explain": "you didn't 是说“你没有弄死它”，don't live for a long time 是“活不久”。"
+    },
+    {
+      "id": "offers-promises.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "鲁比找出蜡笔做什么？",
+      "options": [
+        "She painted the door.",
+        "She wrote a letter.",
+        "She drew new flowers."
+      ],
+      "answer": "She drew new flowers.",
+      "explain": "她每天画一朵花补上。"
+    },
+    {
+      "id": "offers-promises.st2.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "every",
+        "Your",
+        "so",
+        "you",
+        "one",
+        "flower",
+        "made",
+        "died,",
+        "I",
+        "day."
+      ],
+      "answers": [
+        "Your flower died, so I made you one every day."
+      ],
+      "hideLine": 14,
+      "explain": "so 连接原因和结果；one 代替 a flower。"
+    },
+    {
+      "id": "offers-promises.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "莱恩先生看到纸花后感觉怎么样？",
+      "options": [
+        "He was angry.",
+        "He loved them.",
+        "He didn't want them."
+      ],
+      "answer": "He loved them.",
+      "explain": "他把纸花都摆在窗边，还说想要更多。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "trust",
+      "cn": "信任"
+    },
+    {
+      "word": "promise",
+      "cn": "诺言"
+    },
+    {
+      "word": "petal",
+      "cn": "花瓣"
+    },
+    {
+      "word": "crayon",
+      "cn": "蜡笔"
+    },
+    {
+      "word": "die",
+      "cn": "死；（花）凋谢"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "picture-people.st1",
+  "unit": "picture-people",
+  "title": "The Man with the Umbrella",
+  "titleCn": "撑伞的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mina",
+      "name": "Mina"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mina is sitting on the sofa with an old family album.",
+      "cn": "米娜坐在沙发上，手里拿着一本旧的家庭相册。"
+    },
+    {
+      "speaker": "mina",
+      "en": "Grandma, you look so young in this photo!",
+      "cn": "奶奶，这张照片里你看起来好年轻！"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Thank you! I'm standing on the beach with my sister.",
+      "cn": "谢谢！我和我妹妹正站在海滩上。"
+    },
+    {
+      "speaker": "mina",
+      "en": "But who is the man in the background? He has an umbrella, and it isn't raining!",
+      "cn": "可是背景里的那个男人是谁？他撑着伞，可是并没有下雨！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the next photo, Grandma is eating ice cream. The same man is standing behind her.",
+      "cn": "下一张照片里，奶奶正在吃冰淇淋，同一个男人站在她身后。"
+    },
+    {
+      "speaker": "mina",
+      "en": "He's here too! And here, in front of the church!",
+      "cn": "这里也有他！还有这张，在教堂前面！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mina counts the photos. The man is in eleven of them.",
+      "cn": "米娜数了数照片，有十一张里都有那个男人。"
+    },
+    {
+      "speaker": "mina",
+      "en": "This is very strange. He looks like a spy!",
+      "cn": "太奇怪了，他看起来像个间谍！"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Look at his red face. Does he look like a spy?",
+      "cn": "看看他那张红红的脸，他像间谍吗？"
+    },
+    {
+      "speaker": "mina",
+      "en": "No, he looks shy.",
+      "cn": "不像，他看起来很害羞。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "That's right. The umbrella belongs to me, and he wants to give it back.",
+      "cn": "没错。那把伞是我的，他想把伞还给我。"
+    },
+    {
+      "speaker": "grandma",
+      "en": "But he is so shy! He never says hello.",
+      "cn": "可是他太害羞了，从来不打招呼。"
+    },
+    {
+      "speaker": "mina",
+      "en": "Poor man! Is there a photo of him without the umbrella?",
+      "cn": "真可怜！有没有他不拿伞的照片？"
+    },
+    {
+      "speaker": "grandma",
+      "en": "No, but turn to the last page.",
+      "cn": "没有，不过你翻到最后一页看看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the last photo, it is raining. Grandma and the man are standing under the umbrella together.",
+      "cn": "最后一张照片里下着雨，奶奶和那个男人一起站在伞下。"
+    },
+    {
+      "speaker": "mina",
+      "en": "Wait. I know that nose! Is that Grandpa?",
+      "cn": "等等，我认得那个鼻子！那是爷爷吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The kitchen door opens. An old man comes in with three cups of tea.",
+      "cn": "厨房的门开了，一位老人端着三杯茶走进来。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Why are you two laughing at me?",
+      "cn": "你们俩为什么在笑我？"
+    },
+    {
+      "speaker": "mina",
+      "en": "It's a lovely sunny day, Grandpa. Where is your umbrella?",
+      "cn": "今天天气真好呀，爷爷。你的伞呢？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "picture-people.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "米娜为什么觉得那个男人奇怪？",
+      "options": [
+        "He is lying on the beach.",
+        "He has an umbrella on a dry day.",
+        "He looks like her father."
+      ],
+      "answer": "He has an umbrella on a dry day.",
+      "explain": "没有下雨，他却撑着伞。"
+    },
+    {
+      "id": "picture-people.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对，他看起来像个间谍。",
+        "不像，他看起来很害羞。",
+        "不像，他看起来很生气。"
+      ],
+      "answer": "不像，他看起来很害羞。",
+      "hideLine": 10,
+      "explain": "shy 是“害羞的”，No 说明米娜觉得他不像间谍。"
+    },
+    {
+      "id": "picture-people.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "那个男人为什么总是跟着奶奶？",
+      "options": [
+        "He wants to buy ice cream.",
+        "He wants to take a photo.",
+        "He wants to give the umbrella back."
+      ],
+      "answer": "He wants to give the umbrella back.",
+      "explain": "伞是奶奶的，他想还伞，却不敢开口。"
+    },
+    {
+      "id": "picture-people.st1.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "you",
+        "are",
+        "two",
+        "me?",
+        "Why",
+        "at",
+        "laughing"
+      ],
+      "answers": [
+        "Why are you two laughing at me?"
+      ],
+      "hideLine": 18,
+      "explain": "疑问词 why 放最前，然后是 are，再说主语 you two；laugh at 是“笑话”。"
+    },
+    {
+      "id": "picture-people.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "撑伞的人是谁？",
+      "options": [
+        "Grandma's brother",
+        "A famous spy",
+        "Mina's grandfather"
+      ],
+      "answer": "Mina's grandfather",
+      "explain": "米娜认出了鼻子，那个人就是爷爷。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "spy",
+      "cn": "间谍"
+    },
+    {
+      "word": "shy",
+      "cn": "害羞的"
+    },
+    {
+      "word": "belong",
+      "cn": "属于"
+    },
+    {
+      "word": "background",
+      "cn": "背景"
+    },
+    {
+      "word": "beach",
+      "cn": "海滩"
+    }
+  ]
+}

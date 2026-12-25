@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "made-in-town.st2",
+  "unit": "made-in-town",
+  "title": "A Line Inside the Clock",
+  "titleCn": "钟里的一行字",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "man",
+      "name": "Customer"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ada repairs old clocks in a small workshop.",
+      "cn": "艾达在一间小作坊里修旧钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One morning, a man brings in a tall clock. It is made of dark wood.",
+      "cn": "一天早上，一位男士搬来一座高高的钟，是深色木头做的。"
+    },
+    {
+      "speaker": "man",
+      "en": "It was made in 1890, but it stopped last month. Can you repair it?",
+      "cn": "它是 1890 年做的，可上个月停了。您能修吗？"
+    },
+    {
+      "speaker": "ada",
+      "en": "I hope so. Leave it here for a few days.",
+      "cn": "希望可以。先在这儿放几天吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada works for three days. Every wheel is cleaned, but the clock is still silent.",
+      "cn": "艾达干了三天，每个齿轮都清洗了，钟还是没有声音。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Nothing is broken. Why doesn't it work?",
+      "cn": "什么都没坏，它为什么不走呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She is tired and angry. She wants to give the clock back.",
+      "cn": "她又累又气，想把钟退回去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she opens a tiny door at the back. There is a line in pencil.",
+      "cn": "这时，她打开背面的一扇小门，里面有一行铅笔字。"
+    },
+    {
+      "speaker": "ada",
+      "en": "\"Ada, drink your tea first. Then look again.\"",
+      "cn": "“艾达，先把茶喝了，再看一遍。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada sits down. She knows this handwriting very well.",
+      "cn": "艾达坐了下来，这笔迹她太熟悉了。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Mr Stone! He was my teacher, but he died ten years ago.",
+      "cn": "斯通先生！他是我师父，可他十年前就去世了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The clock was repaired by Mr Stone once. Young Ada was always in a hurry then.",
+      "cn": "这座钟斯通先生修过一次。那时年轻的艾达总是急急忙忙的。"
+    },
+    {
+      "speaker": "ada",
+      "en": "He wrote this for me. He knew me so well!",
+      "cn": "这是他写给我的，他太了解我了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada makes a cup of tea and drinks it slowly.",
+      "cn": "艾达泡了一杯茶，慢慢喝完。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she looks again. There is a thin white hair between two wheels.",
+      "cn": "然后她又看了一遍，两个齿轮之间有一根细细的白毛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She takes the hair out. Tick, tock, tick, tock!",
+      "cn": "她把毛取了出来。嘀嗒，嘀嗒！"
+    },
+    {
+      "speaker": "man",
+      "en": "Wonderful! What was the problem?",
+      "cn": "太好了！问题出在哪儿？"
+    },
+    {
+      "speaker": "ada",
+      "en": "Your cat, I think. And I forgot to drink my tea.",
+      "cn": "我想是您家的猫。还有，我忘了喝茶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Before the clock goes home, Ada writes a new line under the old one.",
+      "cn": "钟送回去之前，艾达在那行旧字下面写了一行新的。"
+    },
+    {
+      "speaker": "ada",
+      "en": "\"Thank you, Mr Stone. The tea was good.\"",
+      "cn": "“谢谢您，斯通先生。茶很好喝。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "made-in-town.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "钟是什么时候停的？",
+      "options": [
+        "Last month",
+        "Three days ago",
+        "In 1890"
+      ],
+      "answer": "Last month",
+      "explain": "客人说 it stopped last month；1890 是制造的年份。"
+    },
+    {
+      "id": "made-in-town.st2.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "什么都没找到，它是什么时候坏的？",
+        "有东西坏了，它为什么还在走？",
+        "什么都没坏，它为什么不走呢？"
+      ],
+      "answer": "什么都没坏，它为什么不走呢？",
+      "hideLine": 6,
+      "explain": "Nothing is broken 是“什么都没坏”，doesn't work 是“不走、不能用”。"
+    },
+    {
+      "id": "made-in-town.st2.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "那行字是谁写的？",
+      "options": [
+        "The customer's father",
+        "Ada's old teacher",
+        "Ada herself"
+      ],
+      "answer": "Ada's old teacher",
+      "explain": "艾达认出笔迹，说 He was my teacher。"
+    },
+    {
+      "id": "made-in-town.st2.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "tea",
+        "slowly.",
+        "a",
+        "drinks",
+        "Ada",
+        "it",
+        "cup",
+        "and",
+        "makes",
+        "of"
+      ],
+      "answers": [
+        "Ada makes a cup of tea and drinks it slowly."
+      ],
+      "hideLine": 14,
+      "explain": "两个动作用 and 连接，it 指那杯茶，slowly 放在最后。"
+    },
+    {
+      "id": "made-in-town.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "钟为什么停了？",
+      "options": [
+        "A wheel was broken",
+        "A cat hair was in it",
+        "The door was open"
+      ],
+      "answer": "A cat hair was in it",
+      "explain": "齿轮之间有一根细白毛，艾达认为是客人家的猫掉的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "repair",
+      "cn": "修理"
+    },
+    {
+      "word": "wheel",
+      "cn": "轮子；齿轮"
+    },
+    {
+      "word": "silent",
+      "cn": "无声的"
+    },
+    {
+      "word": "handwriting",
+      "cn": "笔迹"
+    },
+    {
+      "word": "workshop",
+      "cn": "作坊"
+    }
+  ]
+}
