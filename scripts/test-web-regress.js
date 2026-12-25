@@ -850,9 +850,9 @@ async function modBackup(c) {
     return;
   }
   let exported = null;
-  await S('备份页：概览显示 11 项，含测验次数', async () => {
+  await S('备份页：概览显示 12 项，含测验和闯关', async () => {
     await go(page, 'backup');
-    await waitFor(async () => (await page.$$eval('.bk-stats li', (e) => e.length)) === 11, 5000, '概览 11 格');
+    await waitFor(async () => (await page.$$eval('.bk-stats li', (e) => e.length)) === 12, 5000, '概览 12 格');
     const t = await panelText(page, '#feat-backup');
     check(t.includes('测验次数'), '没有「测验次数」');
   });
