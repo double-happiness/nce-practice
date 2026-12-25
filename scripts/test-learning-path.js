@@ -898,14 +898,14 @@ test('定级提交：重复提交返回已存结果；不越过没通过的；�
   await rejects(url, 400, '没有可识别的作答', { rounds: [{ sectionId: sectionId(0), answers: [{ id: 'x' }] }] });
 });
 
-test('定级后：跳过的单元全部开放；重测更低时从新结果开始，不重新锁上；做题后以最近的为准', async () => {
+test('定级后：跳过的单元全部开放；重测更低时从新结果开始，之前跳过的要学但不锁上；做题后以最近的为准', async () => {
   const skipTo = (id, skipped, ts) => ({ id: `placement-${ts}`, ts, sectionId: id, skipped, correct: 4, total: 4 });
   seedRuns([], [skipTo('a1-2', [U1, U2], T0)]);
   assert.deepStrictEqual(await statuses(), { [U1]: 'skipped', [U2]: 'skipped', [U3]: 'current', [U4]: 'locked' });
   assert.ok((await get(`/path/unit/${U1}`)).nodes.every((node) => node.status === 'open'));
   assert.deepStrictEqual((await get('/path/overview')).placement, { available: false, taken: true, lastAt: T0, sectionId: 'a1-2' });
   seedRuns([], [skipTo('a1-2', [U1, U2], T0), skipTo('a1-1', [], T0 + 1)]);
-  assert.deepStrictEqual(await statuses(), { [U1]: 'current', [U2]: 'skipped', [U3]: 'locked', [U4]: 'locked' });
+  assert.deepStrictEqual(await statuses(), { [U1]: 'current', [U2]: 'open', [U3]: 'locked', [U4]: 'locked' });
   // 定级之后又回头学跳过的单元
   seedRuns([{ ref: `${U2}.l1`, ts: T0 + 5 }], [skipTo('a1-2', [U1, U2], T0)]);
   assert.strictEqual((await get('/path/overview')).current.ref, `${U2}.l2`);
@@ -915,6 +915,10 @@ test('定级后：跳过的单元全部开放；重测更低时从新结果开�
   assert.strictEqual((await statuses())['where-from'], 'skipped');
   seedRuns([], [skipTo(null, IDS, T0)]);
   setContent([...standardUnits(), makeUnit('new-higher', { section: 'a2-1' })]);
+  assert.strictEqual((await get('/path/overview')).current.unitId, 'new-higher');
+  // 全部通过后，在前面补进来的单元也算跳过，不会把人拉回最低级
+  setContent([makeUnit('where-from'), ...standardUnits(), makeUnit('new-higher', { section: 'a2-1' })]);
+  assert.strictEqual((await statuses())['where-from'], 'skipped');
   assert.strictEqual((await get('/path/overview')).current.unitId, 'new-higher');
 });
 
