@@ -296,6 +296,105 @@
     });
   }
 
+  // ---------- 整句判分（闯关用，设计文档 §6.2）----------
+  // 和上面的 normalizeAnswer 相互独立：这里忽略全部标点，刷题和情景对话的规则不受影响。
+
+  // 美式 → 英式拼写。只收读音相同、拼法不同的词，用词不同的（flat/apartment）不收。
+  // 有歧义的不收：meter、program、license、practice、check、tire、curb、story 在英式里也是正确拼写。
+  var US_TO_UK_SPELLING = {};
+  (
+    'color:colour colors:colours colored:coloured colorful:colourful favorite:favourite favorites:favourites ' +
+    'favor:favour favors:favours neighbor:neighbour neighbors:neighbours neighborhood:neighbourhood ' +
+    'neighborhoods:neighbourhoods neighboring:neighbouring flavor:flavour flavors:flavours honor:honour honors:honours ' +
+    'honored:honoured humor:humour labor:labour behavior:behaviour behaviors:behaviours harbor:harbour harbors:harbours ' +
+    'rumor:rumour rumors:rumours center:centre centers:centres theater:theatre theaters:theatres liter:litre liters:litres ' +
+    'kilometer:kilometre kilometers:kilometres centimeter:centimetre centimeters:centimetres fiber:fibre gray:grey ' +
+    'traveling:travelling traveled:travelled traveler:traveller travelers:travellers canceled:cancelled canceling:cancelling ' +
+    'jewelry:jewellery pajamas:pyjamas mustache:moustache catalog:catalogue catalogs:catalogues dialog:dialogue ' +
+    'dialogs:dialogues defense:defence offense:offence skillful:skilful fulfill:fulfil enrollment:enrolment ' +
+    'organize:organise organized:organised organizes:organises organizing:organising organization:organisation ' +
+    'organizations:organisations realize:realise realized:realised realizes:realises realizing:realising ' +
+    'recognize:recognise recognized:recognised recognizes:recognises recognizing:recognising ' +
+    'apologize:apologise apologized:apologised apologizes:apologises apologizing:apologising ' +
+    'analyze:analyse analyzed:analysed analyzing:analysing criticize:criticise criticized:criticised ' +
+    'memorize:memorise memorized:memorised emphasize:emphasise emphasized:emphasised ' +
+    'summarize:summarise summarized:summarised plow:plough aging:ageing cozy:cosy'
+  )
+    .split(' ')
+    .forEach(function (pair) {
+      var parts = pair.split(':');
+      US_TO_UK_SPELLING[parts[0]] = parts[1];
+    });
+
+  // 's 只在这些词后面当缩写；Tom's 这类所有格不展开
+  var S_CONTRACTION = /\b(it|that|he|she|what|where|there|here|who|how)'s\b/g;
+  var D_CONTRACTION = /\b(i|you|he|she|it|we|they)'d\b/g;
+
+  function expandContractions(text, sForm, dForm) {
+    return text
+      .replace(/\bwon't\b/g, 'will not')
+      .replace(/\bshan't\b/g, 'shall not')
+      .replace(/\bcan't\b/g, 'can not')
+      .replace(/\bcannot\b/g, 'can not')
+      .replace(/([a-z])n't\b/g, '$1 not')
+      .replace(/\bi'm\b/g, 'i am')
+      .replace(/([a-z])'re\b/g, '$1 are')
+      .replace(/([a-z])'ll\b/g, '$1 will')
+      .replace(/([a-z])'ve\b/g, '$1 have')
+      .replace(S_CONTRACTION, '$1 ' + sForm)
+      .replace(D_CONTRACTION, '$1 ' + dForm);
+  }
+
+  // 小写、统一撇号、去掉除撇号外的标点、统一成英式拼写
+  function sentenceWords(text) {
+    return String(text == null ? '' : text)
+      .normalize('NFKC')
+      .replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'")
+      .toLowerCase()
+      .replace(/\b[a-z](?:\.[a-z])+\b/g, function (m) {
+        return m.replace(/\./g, ''); // O.K. → ok，a.m. → am
+      })
+      .replace(/(\d),(?=\d{3}(?!\d))/g, '$1') // 1,000 → 1000
+      .replace(/[^\p{L}\p{N}']+/gu, ' ') // 标点换成空格，tired?no 和 tired? No 相同
+      .split(' ')
+      .map(function (word) {
+        var w = word.replace(/^'+|'+$/g, ''); // 当引号用的撇号
+        return Object.prototype.hasOwnProperty.call(US_TO_UK_SPELLING, w) ? US_TO_UK_SPELLING[w] : w;
+      })
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  /** 统一成可直接比较的形式；contractions 为 true 时展开缩写（'s 按 is、'd 按 would） */
+  function normalizeSentence(text, opts) {
+    var s = sentenceWords(text);
+    return opts && opts.contractions ? expandContractions(s, 'is', 'would') : s;
+  }
+
+  // he's 可能是 he is 或 he has，I'd 可能是 I would 或 I had：两种都算
+  function sentenceForms(text, contractions) {
+    var s = sentenceWords(text);
+    if (!contractions) return [s];
+    return [
+      expandContractions(s, 'is', 'would'),
+      expandContractions(s, 'has', 'would'),
+      expandContractions(s, 'is', 'had'),
+      expandContractions(s, 'has', 'had'),
+    ];
+  }
+
+  /** 整句判分：忽略大小写、标点和英美拼写差异。answers 可以是字符串或数组 */
+  function matchSentence(response, answers, opts) {
+    var contractions = !!(opts && opts.contractions);
+    var got = sentenceForms(response, contractions);
+    if (!got[0]) return false;
+    return (Array.isArray(answers) ? answers : [answers]).some(function (answer) {
+      return sentenceForms(answer, contractions).some(function (form) {
+        return !!form && got.indexOf(form) !== -1;
+      });
+    });
+  }
+
   return {
     normalizeAnswer: normalizeAnswer,
     EQUIV_GROUPS: EQUIV_GROUPS,
@@ -306,5 +405,8 @@
     generateAllVariants: generateAllVariants,
     matchesDialogueResponse: matchesDialogueResponse,
     matchAnswers: matchAnswers,
+    US_TO_UK_SPELLING: US_TO_UK_SPELLING,
+    normalizeSentence: normalizeSentence,
+    matchSentence: matchSentence,
   };
 });
