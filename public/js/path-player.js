@@ -95,6 +95,7 @@
       .path-play-input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
       .path-play-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
       .path-play-acts .btn { min-height: 44px; }
+      .path-play-note .btn, .path-play-note button { flex: none; white-space: nowrap; }
       .path-play-fb { margin-top: 18px; padding: 14px 16px; border: 1px solid; border-radius: 12px; scroll-margin: calc(var(--topbar-h, 64px) + 12px) 0 20px; }
       .path-play-fb .t { font-weight: 700; }
       .path-play-fb.ok .t { color: var(--ok); }

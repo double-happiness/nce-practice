@@ -59,6 +59,7 @@
     .path-map-tag.st-current { border-color: var(--brand); color: var(--brand); }
     .path-map-tag.st-done { border-color: var(--ok); color: var(--ok); }
     .path-map-grammar { flex: none; }
+    .path-map-fact { white-space: nowrap; }
     .path-map-nodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; padding: 4px 0 14px; }
     .path-map-node { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--border);
       border-radius: var(--radius-sm); background: none; font: inherit; font-size: 13px; font-weight: 600; text-align: left;
@@ -343,7 +344,7 @@
       `<span class="path-map-no">${st === 'done' ? '✓' : num(u.no)}</span>` +
       `<span class="path-map-main">${st === 'done' ? num(u.no) + '. ' : ''}${esc(u.title)}` +
       `<span class="path-map-sub"><span class="path-map-tag st-${st}">${STATUS[st][1]}</span> ` +
-      `${u.kind === 'practice' ? '<span class="path-map-tag">巩固</span> ' : ''}${facts.join(' · ')}</span></span></button>` +
+      `${u.kind === 'practice' ? '<span class="path-map-tag">巩固</span> ' : ''}${facts.map((t) => `<span class="path-map-fact">${t}</span>`).join(' · ')}</span></span></button>` +
       `<button type="button" class="btn small path-map-grammar" data-act="grammar" data-key="${esc(u.id)}">📖 语法</button></div>` +
       `<div data-unit="${esc(u.id)}" ${open ? '' : 'hidden'}></div></div>`;
   }
