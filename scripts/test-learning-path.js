@@ -1082,6 +1082,29 @@ test('录音：按优先顺序下发，路径不合规的丢弃；停用后换�
   assert.deepStrictEqual((await get(`/path/sources?unit=${U1}`)).items.map((item) => item.audio.length), [0, 0, 1]);
 });
 
+test('sources.json 读不出来：不下发任何录音，题目照常；修好后恢复，停用的仍停用', async () => {
+  const units = externalUnits();
+  setContent(units, { sources: SOURCES, disabledAudio: ['nc-nd'] });
+  const urls = async () => (await get(`/path/lesson/${U1}.l1`)).questions.flatMap((question) => question.audio || []).map((item) => item.url);
+  const enabled = await urls();
+  assert.deepStrictEqual(enabled.slice().sort(), [`/audio/path/by/tatoeba-5.mp3`, `/audio/path/${synth.file}`]);
+  const damaged = { ...BREAKS, 没有停用列表: (name) => write(name, { format: 1, sources: [] }) };
+  for (const how of Object.keys(damaged)) {
+    const saved = fs.readFileSync(contentPath('sources.json'), 'utf8');
+    content.reload();
+    damaged[how]('sources.json');
+    const logs = await quietly(async () => {
+      assert.deepStrictEqual(await urls(), [], how);
+      assert.strictEqual((await get(`/path/lesson/${U1}.l1`)).questions.length, 14);
+      assert.ok((await get(`/path/sources?unit=${U1}`)).items.every((item) => !item.audio.length));
+    });
+    assert.strictEqual(logs.length, 1, logs.join('\n')); // 同样的错误只记一次
+    await quietly(() => fails('/path/sources'));
+    fs.writeFileSync(contentPath('sources.json'), saved);
+    assert.deepStrictEqual(await urls(), enabled, `${how}，修好后`);
+  }
+});
+
 // ---------- 每日目标和徽章 ----------
 
 const PLAN_NOTE = '今日目标统计刷题、句型转换、背单词、词汇量测试、听写、情景对话、雅思写作与口语等所有练习次数';
