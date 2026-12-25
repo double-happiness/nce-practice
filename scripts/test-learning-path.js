@@ -764,6 +764,44 @@ test('复习题：挑战关里答对也算答对，不在挑战关里的句子�
   assert.ok(reviewsIn(await get(`/path/lesson/${U2}.l1`)).some((question) => question.kind === 'type_en'));
 });
 
+test('复习题：只算挑战关里真正出过的题，每种题型前 6 句', async () => {
+  const units = standardUnits();
+  const extra = sentenceOf(units[0], 'l4.s09'); // 前面已有 6 句听写，这句排不进去
+  Object.assign(extra, { ch: 'dictation' });
+  setContent(units);
+  assert.ok(!(await get(`/path/lesson/${U1}.ch`)).questions.some((question) => question.id.startsWith(extra.id)));
+  seedRuns([...allLessons(U1), { ref: `${U1}.l4`, wrong: [`${extra.id}:build`] }, { ref: `${U1}.ch` }]);
+  assert.ok(reviewsIn(await get(`/path/lesson/${U2}.l1`)).some((question) => question.id === `${extra.id}:build`));
+});
+
+test('复习题：做过很多挑战关后，再次取题不用重新打开单元文件', async () => {
+  const units = Array.from({ length: 60 }, (_, i) => makeUnit(`many-${letters(100 + i)}`));
+  setContent(units);
+  const last = units[units.length - 1].file.id;
+  seedRuns(units.slice(0, -1).flatMap(({ file: { id } }) => [
+    ...allLessons(id), { ref: `${id}.l2`, wrong: [`${id}.l2.s01:choose_cn`] }, { ref: `${id}.ch` },
+  ]));
+  const { readFileSync } = fs;
+  const opened = async () => {
+    let count = 0;
+    fs.readFileSync = (name, ...args) => {
+      if (path.basename(String(name)).startsWith('unit-')) count++;
+      return readFileSync(name, ...args);
+    };
+    try {
+      await get(`/path/lesson/${last}.l1`);
+    } finally {
+      fs.readFileSync = readFileSync;
+    }
+    return count;
+  };
+  assert.ok((await opened()) >= 59); // 第一次要逐个看
+  const again = await opened();
+  assert.ok(again <= 3, `又打开了 ${again} 个单元文件`);
+  content.reload();
+  assert.ok((await opened()) >= 59, '重载后要重新看');
+});
+
 test('复习题：定级跳过的单元不出现；候选不足时有几道出几道', async () => {
   seedRuns([], [{ id: 'placement-1', ts: T0, sectionId: 'a1-2', skipped: [U1, U2], correct: 4, total: 4 }]);
   assert.strictEqual(reviewsIn(await get(`/path/lesson/${U3}.l1`)).length, 0);
