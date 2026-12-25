@@ -514,7 +514,8 @@ function expectedContentPaths(root) {
     'reference/cambridge-grammar.json', 'lesson-texts.json', 'ielts/plan.json', 'ielts/rubrics.json'];
   for (const rel of singles) if (fs.existsSync(path.join(root, 'data', rel))) out.push(`data/${rel}`);
   for (const name of fs.readdirSync(path.join(root, 'data'))) if (/^word-lexicon.*\.json$/.test(name)) out.push(`data/${name}`);
-  return out.sort();
+  jsonIn('data/path');
+  return out.filter((p) => !p.startsWith('data/path/alt-')).sort();
 }
 
 function expectedModulePaths(root) {
