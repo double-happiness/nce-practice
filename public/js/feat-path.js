@@ -261,6 +261,16 @@
     });
   }
 
+  // 断网做完、服务端还没算进去的关数或故事数。关卡和故事都按顺序做，编号比已完成数大的才是新做的，重做旧关不重复加
+  function offlineExtra(unitId, type, done) {
+    const re = new RegExp(`^${unitId.replace(/-/g, '\\-')}\\.${type}(\\d)$`);
+    return [...offlineDone].filter((ref) => Number((re.exec(ref) || [])[1]) > done).length;
+  }
+
+  function offlineLessonCount() {
+    return Object.values(view.sections).flat().reduce((n, u) => n + offlineExtra(u.id, 'l', num(u.doneLessons)), 0);
+  }
+
   // ---------- 地图 ----------
   function statsHtml() {
     const t = view.overview.totals || {};
@@ -270,7 +280,7 @@
       parts.push(`🔥 连续 <b>${num(p.streak)}</b> 天`);
       parts.push(`今日 <b>${num(p.todayCount)}</b> / ${num(p.goal)} 题`);
     }
-    parts.push(`完成 <b>${num(t.doneLessons)}</b> / ${num(t.lessons)} 关`);
+    parts.push(`完成 <b>${num(t.doneLessons) + offlineLessonCount()}</b> / ${num(t.lessons)} 关`);
     return `<div class="path-map-stats">${parts.join(' · ')}</div>`;
   }
 
@@ -338,9 +348,11 @@
   function unitHtml(u) {
     const st = statusOf(u.status);
     const open = view.openUnits.has(u.id);
-    const facts = [`${num(u.doneLessons)}/${num(u.lessons)} 关`];
+    const doneLessons = num(u.doneLessons) + offlineExtra(u.id, 'l', num(u.doneLessons));
+    const storiesDone = num(u.storiesDone) + offlineExtra(u.id, 'st', num(u.storiesDone));
+    const facts = [`${doneLessons}/${num(u.lessons)} 关`];
     if (num(u.stars)) facts.push(`★ ${num(u.stars)}`);
-    if (num(u.stories)) facts.push(`故事 ${num(u.storiesDone)}/${num(u.stories)}`);
+    if (num(u.stories)) facts.push(`故事 ${storiesDone}/${num(u.stories)}`);
     if (u.challengeDone) facts.push('🏆 挑战完成');
     return `<div class="path-map-unit st-${st}"><div class="path-map-unit-head">` +
       `<button type="button" class="path-map-row path-map-unit-row" data-act="unit" data-key="${esc(u.id)}" aria-expanded="${open}">` +
