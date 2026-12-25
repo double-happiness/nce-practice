@@ -639,6 +639,26 @@ test('写 path.json 失败返回 500，重试后单词和复习队列没有重�
   assert.strictEqual(runs().length, 1);
 });
 
+test('path.json 结构不对：提交返回 500，三个文件都不动；读取仍可用', async () => {
+  placementContent(2);
+  const unitId = content.getCatalog().units[0].id;
+  const [{ id, questions }] = (await get('/path/placement')).sections;
+  const run = { id: 'old-run-1', ts: T0, ref: `${unitId}.l1`, correct: 9, total: 10, wrong: [], review: [] };
+  const damaged = [{ runs: { 0: run }, placements: [] }, { runs: [run], placements: { a: 1 } }, { runs: null, placements: [] }, [run]];
+  for (const value of damaged) {
+    seed('path.json', value);
+    await get('/path/overview');
+    await quietly(async () => {
+      await fails('/path/submit', { ref: `${unitId}.l1`, answers: [{ id: `${unitId}.l1:match:w`, response: { wrong: [] } }], clientId: nextId() });
+      await fails('/path/placement/submit', { rounds: [{ sectionId: id, answers: answersFor(questions) }], clientId: nextId() });
+    });
+    assert.deepStrictEqual(readRecord('path.json'), value);
+  }
+  setContent(standardUnits());
+  await quietly(() => fails('/path/submit', { ref: `${U1}.l1`, answers: [{ id: `${U1}.l1.s01:cloze`, response: 'x' }] }));
+  assert.deepStrictEqual([readRecord('words.json'), readRecord('srs.json')], [null, null]);
+});
+
 test('空作答（看答案、不会）按答错计入 total 和 wrong，不当成无效作答', async () => {
   const story = await get(`/path/story/${U1}.st1`);
   const ids = story.checks.map((check) => check.id);
