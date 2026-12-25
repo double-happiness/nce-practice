@@ -1325,10 +1325,10 @@ test('boot：document start 同步建好 __NCE_APP__、固定 onLine、提供 nc
   await waitFor(() => app.version.app === '1.0 (7)', 1000, 'env.info');
   // 全部路由挂上，按文件名排序
   const routes = rt.localApi().routes();
-  assert.strictEqual(routes.length, 132, `路由数 ${routes.length}`);
+  assert.strictEqual(routes.length, 133, `路由数 ${routes.length}`);
   const files = rt.localApi().status().mounted;
   assert.deepStrictEqual(files, files.slice().sort());
-  assert.strictEqual(files.length, 31);
+  assert.strictEqual(files.length, 32);
   assertNativeMatchesVfs(rt);
 });
 
@@ -2206,6 +2206,7 @@ function buildCorpus() {
   post('grade answers 含 null（非对象项跳过）', '/api/grade', { answers: [null, 'x'] });
   get('progress', '/api/progress');
   get('wrong', '/api/wrong');
+  get('search/index', '/api/search/index');
 
   // ---- 活动、计划、徽章、UI 状态 ----
   post('activity/log', '/api/activity/log', (c) => ({ source: 'dictation', correct: true, clientId: 'act-1', clientTs: c.now - 60000 }));
@@ -2696,7 +2697,7 @@ test('对拍：同一份请求语料在 App 运行时与真实 Express 上逐条
 // 只能走到错误路径的端点：写作 AI 批改在 App 里关闭（MVP，D4），两边都按「未开启」返回错误
 const EXPECTED_NO_2XX = ['POST /api/ielts/writing/:id/ai-review'];
 
-test('对拍：覆盖全部 132 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
+test('对拍：覆盖全部 133 个端点（含 2 个死端点），除 AI 批改外每个端点至少一次 2xx', async () => {
   assert.ok(parity.routes, '依赖上一项对拍');
   const missing = parity.routes.filter((r) => !r.hits).map((r) => `${r.method} ${r.path}`);
   const noOk = parity.routes.filter((r) => r.hits && !r.ok && !EXPECTED_NO_2XX.includes(`${r.method} ${r.path}`)).map((r) => `${r.method} ${r.path}`);

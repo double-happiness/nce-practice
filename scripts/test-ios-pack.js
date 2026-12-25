@@ -511,7 +511,7 @@ function expectedContentPaths(root) {
   for (const dir of ['questions', 'lessons', 'articles', 'transforms', 'dialogues']) jsonIn(`data/${dir}`);
   for (const dir of ['vocab', 'writing', 'speaking', 'listening', 'reading', 'knowledge']) jsonIn(`data/ielts/${dir}`);
   const singles = ['questions.json', 'lessons.json', 'meta.json', 'official/passages.json', 'global-vocab.json', 'global-vocab-eg.json', 'word-enrich.json',
-    'reference/cambridge-grammar.json', 'lesson-texts.json', 'ielts/plan.json', 'ielts/rubrics.json'];
+    'reference/cambridge-grammar.json', 'lesson-texts.json', 'search-scenes.json', 'ielts/plan.json', 'ielts/rubrics.json'];
   for (const rel of singles) if (fs.existsSync(path.join(root, 'data', rel))) out.push(`data/${rel}`);
   for (const name of fs.readdirSync(path.join(root, 'data'))) if (/^word-lexicon.*\.json$/.test(name)) out.push(`data/${name}`);
   jsonIn('data/path');
