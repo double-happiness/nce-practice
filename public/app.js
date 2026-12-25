@@ -831,6 +831,85 @@ function speak(text, opts) {
   if (trySpeakHuman(t, fallbackTts)) return;
   fallbackTts();
 }
+
+// ---------- 与教材页状态无关的朗读（闯关用）----------
+// speak() 会看教材页停在哪个子页，停在「教材原文」时匹配不到原声就不出声；这里只按传入的内容朗读。
+
+// 放一条录音。resolve：'ended' 放完；'failed' 加载或播放失败；'stopped' 中途被停止或换成了别的
+function playPlainClip(clip, rate) {
+  return new Promise((resolve) => {
+    stopAllSpeakAudio();
+    const a = new Audio(clip.url);
+    a.defaultPlaybackRate = rate; // 加载时 playbackRate 会被重置成它
+    a.playbackRate = rate;
+    humanAudio = a; // 沿用真人发音的播放变量，stopAllSpeakAudio 才停得掉
+    const finish = (result) => {
+      if (humanAudio !== a) { resolve('stopped'); return; }
+      humanAudio = null;
+      releaseBoost();
+      resolve(result);
+    };
+    const checkStopped = () => { if (humanAudio !== a) resolve('stopped'); };
+    a.onended = () => finish('ended');
+    a.onerror = () => finish('failed');
+    a.onpause = checkStopped;
+    playHumanAtGain(a, clip.gain).then(checkStopped, () => finish('failed'));
+  });
+}
+
+let plainUtterance = null; // 留住引用：部分浏览器会提前回收 utterance，onend 就不触发了
+function speakPlainTts(t, rate) {
+  return new Promise((resolve) => {
+    if (!window.speechSynthesis || ttsOfflineNoLocalVoice()) {
+      speakWithTts(t); // 读不了：由它给出对应的提示
+      resolve('failed');
+      return;
+    }
+    stopAllSpeakAudio();
+    try { speechSynthesis.resume(); } catch (e) { /* 个别浏览器不支持，不影响朗读 */ }
+    const u = makeUtterance(t, rate);
+    const toastOnError = u.onerror;
+    u.onend = () => resolve('ended');
+    u.onerror = (ev) => {
+      toastOnError(ev);
+      resolve(!ev || ev.error === 'interrupted' || ev.error === 'canceled' ? 'stopped' : 'failed');
+    };
+    plainUtterance = u;
+    speechSynthesis.speak(u);
+  });
+}
+
+/**
+ * opts.audio：[{ url, gain }]，按顺序尝试，前一个放不了就换下一个，都不行再用 TTS；gain 是分贝，只在播放时调音量。
+ * opts.source：没有 audio 时用。'auto' 有单词录音就用，否则 TTS；'tts' 只用 TTS。
+ * opts.rate：相对顶栏语速的倍数，录音用 playbackRate。
+ * 返回 Promise<'ended' | 'stopped' | 'failed'>，不需要知道何时读完的可以不管。
+ */
+async function speakPlain(text, opts) {
+  const { audio, source = 'auto', rate = 1 } = opts || {};
+  const t = enOnly(text);
+  const clips = (audio || []).filter((c) => c && c.url);
+  if (!clips.length && source !== 'tts') {
+    const entry = lookupHumanPronunc(t);
+    if (entry) clips.push({ url: entry.file, gain: entry.gain });
+  }
+  for (const clip of clips) {
+    const result = await playPlainClip(clip, rate);
+    if (result !== 'failed') return result;
+    console.warn('[speak] 录音放不了，换下一个', clip.url);
+  }
+  if (!t) {
+    toast('没有可朗读的英文内容', 'warn');
+    return 'failed';
+  }
+  return speakPlainTts(t, rate);
+}
+
+// 现在能不能用 TTS 读英文。声音列表可能晚加载，刚打开页面时为 false 不代表一直不能
+function canSpeak() {
+  return !!window.speechSynthesis && !!ensureVoice();
+}
+
 // 依次朗读一组词（用于“全部单词连读”）
 function speakSequence(list) {
   stopAllSpeakAudio();
@@ -1506,6 +1585,8 @@ function goToDictionary(q, book, opts) {
 window.NCE = {
   api,
   speak,
+  speakPlain,
+  canSpeak,
   speakSequence,
   setSpeakContext: function (ctx) { state.speakContext = ctx || null; },
   hasOfficialSegment: function (text) { return !!lookupOfficialSegment(text); },
