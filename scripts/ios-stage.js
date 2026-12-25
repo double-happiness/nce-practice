@@ -111,6 +111,7 @@ const DATA_LAYOUT = {
     'global-vocab-eg.json': FILE,
     'word-enrich.json': FILE,
     'word-phrase-cn.json': never('短语译文源，只给 build-word-enrich 用，结果已写进 word-enrich.json'),
+    'search-scenes.json': FILE, // 全局搜索的场景词表
     'lesson-texts.json': FILE, // D9：当用户数据，App 里编辑后由 overlay 遮住包内版本
     official: { type: 'dir', entries: { 'passages.json': FILE } },
     reference: {
