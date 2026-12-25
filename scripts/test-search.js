@@ -17,7 +17,7 @@ const { loadScenes } = require('../lib/search-scenes');
 const { buildIndex, getIndex, buildDictionary } = require('../lib/search-index');
 const { norm, parseLessonNo, similarScenes, search, buildCatalog } = require('../public/js/global-search');
 
-const MAX_BYTES = 600 * 1024; // 现在约 480 KB；明显变大时应先想想是不是把正文放进来了
+const MAX_BYTES = 700 * 1024; // 500 个闯关单元全部上线后约 608 KB；明显变大时应先想想是不是把正文放进来了
 const scenes = loadScenes();
 const catalog = buildCatalog(getIndex());
 const find = (q) => search(catalog, q);
