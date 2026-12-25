@@ -46,7 +46,7 @@
     .path-map-section-row { font-size: 14px; font-weight: 700; }
     .path-map-section-body { padding: 0 10px 10px; }
 
-    .path-map-unit { border-top: 1px solid var(--border-soft); }
+    .path-map-unit { border-top: 1px solid var(--border-soft); scroll-margin-top: calc(var(--topbar-h, 64px) + 12px); }
     .path-map-unit-head { display: flex; align-items: center; gap: 6px; }
     .path-map-unit-row { flex: 1; min-width: 0; padding: 10px 6px; font-size: 14px; font-weight: 600; }
     .path-map-no { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
@@ -126,7 +126,9 @@
     openSections: new Set(),
     openUnits: new Set(),
     closedLevels: new Set(),
+    focus: null, // 地图画好后要聚焦的位置：{ unitId, ref?, grammar?, jump? }
   };
+  let lastOpened = null; // 最近打开的子页面，返回地图时焦点回到它
   let loadSeq = 0; // 重新取过数据后，之前发出的请求作废
   const offlineDone = new Set(); // 断网做完、还没补传的 ref：先在页面上当作已完成
 
@@ -176,7 +178,48 @@
     const plan = await planReq;
     if (seq !== loadSeq) return;
     applyOverview(overview, plan);
+    if (view.focus) await expandTo(view.focus.unitId, seq);
+    if (seq !== loadSeq) return;
     renderMap();
+  }
+
+  // 把单元所在的等级、阶段和它自己设为展开。单元详情里没有阶段编号，只能逐个阶段找
+  async function expandTo(unitId, seq) {
+    for (const s of view.overview.sections || []) {
+      if (!view.sections[s.id]) {
+        try {
+          const section = await getJson(`/api/path/section/${encodeURIComponent(s.id)}`);
+          if (seq !== loadSeq) return;
+          view.sections[s.id] = section.units || [];
+        } catch (e) {
+          console.warn('[path] 查找单元时阶段加载失败', s.id, e);
+          continue;
+        }
+      }
+      if (view.sections[s.id].some((u) => u.id === unitId)) {
+        view.closedLevels.delete(s.cefr);
+        view.openSections.add(s.id);
+        view.openUnits.add(unitId);
+        return;
+      }
+    }
+    view.focus = null;
+    NCE.toast('没有找到这个单元', 'warn');
+  }
+
+  // 展开的单元都画好后再聚焦：上面的单元晚画出来会把目标挤走
+  function applyFocus() {
+    const f = view.focus;
+    const box = f && findBody('unit', f.unitId);
+    if (!box || !box.offsetParent) return;
+    view.focus = null;
+    const unit = box.parentElement;
+    const node = f.ref && box.querySelector(`[data-key="${CSS.escape(f.ref)}"]:not(:disabled)`);
+    const target = node || unit.querySelector(f.grammar ? '[data-act="grammar"]' : '[data-act="unit"]');
+    target.focus({ preventScroll: true });
+    // 跳到单元时让它顶到上面；返回时只要焦点所在处看得见
+    if (f.jump) unit.scrollIntoView({ block: 'start' });
+    else target.scrollIntoView({ block: 'center' });
   }
 
   function applyOverview(overview, plan) {
@@ -327,7 +370,7 @@
       '<div class="path-map-more"><div class="path-map-more-title">更多练习</div><div class="path-map-btns">' +
       MORE_LINKS.map(([id, label]) => `<button type="button" class="btn small" data-act="tab" data-key="${id}">${label}</button>`).join('') +
       '</div></div>';
-    view.openSections.forEach(showSection);
+    Promise.all([...view.openSections].map(showSection)).then(applyFocus);
   }
 
   const findBody = (attr, id) => mapEl.querySelector(`[data-${attr}="${CSS.escape(id)}"]`);
@@ -348,7 +391,7 @@
       }
     }
     box.innerHTML = view.sections[id].map(unitHtml).join('') || noteHtml('这个阶段还没有单元。');
-    view.sections[id].filter((u) => view.openUnits.has(u.id)).forEach((u) => showUnit(u.id));
+    await Promise.all(view.sections[id].filter((u) => view.openUnits.has(u.id)).map((u) => showUnit(u.id)));
   }
 
   async function showUnit(id) {
@@ -368,7 +411,8 @@
     }
     // 等待期间所在阶段可能重画过，容器要重新找
     const target = findBody('unit', id);
-    if (target) target.innerHTML = `<div class="path-map-nodes">${withOfflineDone(view.units[id].nodes || []).map(nodeHtml).join('')}</div>`;
+    if (!target) return;
+    target.innerHTML = `<div class="path-map-nodes">${withOfflineDone(view.units[id].nodes || []).map(nodeHtml).join('')}</div>`;
   }
 
   // 只改这一行的展开状态，不重画整页，键盘焦点留在原处
@@ -498,19 +542,20 @@
       onExit() {
         if (!current()) return;
         noteOffline();
-        showMap();
+        showMap(lastOpened);
       },
       go(next) {
         if (!current()) return;
         noteOffline();
         if (next && next.ref) openRef(next.ref, next.type);
-        else showMap();
+        else showMap(lastOpened);
       },
     });
   }
 
   // type 缺省时按 ref 的后缀判断：.st1 故事、.g1 语法，其余是关卡和挑战
   function openRef(ref, type) {
+    lastOpened = { unitId: ref.split('.')[0], ref };
     const kind = type || (/\.st\d+$/.test(ref) ? 'story' : /\.g\d+$/.test(ref) ? 'grammar' : 'lesson');
     if (kind === 'story') openChild(NCE.pathStory, ref, (el, ctx) => NCE.pathStory.openStory(el, ref, ctx));
     else if (kind === 'grammar') openGrammar(ref.replace(/\.g\d+$/, ''));
@@ -518,14 +563,17 @@
   }
 
   function openGrammar(unitId) {
+    if (!lastOpened || lastOpened.unitId !== unitId) lastOpened = { unitId, grammar: true };
     openChild(NCE.pathStory, null, (el, ctx) => NCE.pathStory.openGrammar(el, unitId, ctx));
   }
 
   function openPlacement() {
+    lastOpened = null;
     openChild(NCE.pathPlayer, null, (el, ctx) => NCE.pathPlayer.openPlacement(el, ctx));
   }
 
-  function showMap() {
+  function showMap(focus) {
+    view.focus = focus || null;
     closeChild();
     mapEl.hidden = false;
     window.scrollTo(0, 0);
@@ -539,7 +587,10 @@
     placement: openPlacement,
     sources: showSources,
     open: (id) => openRef(id),
-    grammar: openGrammar,
+    grammar(unitId) {
+      lastOpened = { unitId, grammar: true };
+      openGrammar(unitId);
+    },
     tab: (id) => NCE.gotoTab(id),
     level(id, btn) {
       const open = btn.getAttribute('aria-expanded') !== 'true';
