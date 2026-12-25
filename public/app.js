@@ -1301,7 +1301,7 @@ function hideAll() {
 const FEATURES = [];
 // 标签分组：id → 组名（学/练/复习/我的）；未列出的默认追加到「我的」组
 const TAB_GROUP_OF = {
-  dictionary: 'learn', ielts: 'learn',
+  path: 'learn', dictionary: 'learn', ielts: 'learn',
   dictation: 'practice', exam: 'practice', transform: 'practice', dialogue: 'practice',
   review: 'review', wordhub: 'review',
   stats: 'mine', plan: 'mine', backup: 'mine',
@@ -1462,6 +1462,7 @@ const DICT_RETURN_LABELS = {
   comprehension: '📖 返回阅读理解',
   level: '📊 返回水平评估',
   ielts: '🎓 返回雅思备考',
+  path: '🚩 返回闯关',
 };
 
 function dictReturnLabel(tabId, hash) {
@@ -1798,6 +1799,8 @@ async function renderHome() {
       : '') +
     // 雅思备考倒计时（开启后由 renderHomeIeltsCard 异步填充，未开启或接口失败时保持隐藏）
     '<div id="homeIeltsSlot" class="hidden"></div>' +
+    // 继续闯关（由 renderHomePathCard 异步填充，没有内容或接口失败时保持隐藏）
+    '<div id="homePathSlot" class="hidden"></div>' +
     // 今日目标
     `<div class="home-card">
       <div class="hc-title">🎯 今日目标</div>
@@ -1907,6 +1910,7 @@ async function renderHome() {
     el.onclick = () => gotoTab(el.dataset.goto);
   });
   renderHomeIeltsCard($('homeIeltsSlot')); // 不 await：不拖慢首页其他卡片
+  renderHomePathCard($('homePathSlot'));
   const helpBtn = $('homeHelpBtn');
   if (helpBtn) helpBtn.onclick = () => { window.location.href = '/help.html'; };
   const guideDismiss = $('homeGuideDismiss');
@@ -2049,6 +2053,39 @@ async function renderHomeIeltsCard(slot) {
     slot.querySelector('#homeIeltsBtn').onclick = () => gotoTab('ielts');
   } catch (e) {
     console.warn('[home] 雅思倒计时卡渲染失败', e); // 只记录，不影响首页
+  }
+}
+
+// ---------- 首页「继续闯关」卡 ----------
+// 和雅思卡一样独立加载：没有闯关内容、接口失败（旧版服务 / 离线没缓存）时不显示，也不弹提示。
+let homePathSeq = 0;
+
+async function renderHomePathCard(slot) {
+  if (!slot || !document.querySelector('.tab[data-tab="path"]')) return;
+  const seq = ++homePathSeq;
+  try {
+    const ov = await quietGetJson('/api/path/overview');
+    if (seq !== homePathSeq || !slot.isConnected) return;
+    if (!ov || !Array.isArray(ov.sections) || !ov.sections.length) return;
+    const cur = ov.current;
+    const totals = ov.totals || {};
+    const placement = ov.placement || {};
+    // 还没开始时先到闯关页，在那里选定级还是从头开始
+    const fresh = !totals.doneLessons && !placement.taken;
+    const pct = totals.lessons ? Math.round((totals.doneLessons / totals.lessons) * 100) : 0;
+    slot.className = 'home-card';
+    slot.innerHTML =
+      '<div class="hc-title">🚩 闯关</div>' +
+      `<div class="hc-big hc-small">${escapeHtml(cur ? cur.unitTitle : '已上线的单元都学完了')}</div>` +
+      `<div class="hc-bar"><i style="width:${pct}%"></i></div>` +
+      `<div class="hc-sub">${cur ? escapeHtml(cur.title) + ' · ' : ''}已完成 <b>${Number(totals.doneLessons) || 0}</b> / ${Number(totals.lessons) || 0} 关</div>` +
+      `<button class="btn primary" type="button">${!cur ? '回顾闯关' : fresh ? '开始闯关' : '继续闯关'} →</button>`;
+    slot.querySelector('button').onclick = () => {
+      if (cur && !fresh) window.NCE.pendingPath = { ref: cur.ref };
+      gotoTab('path');
+    };
+  } catch (e) {
+    console.warn('[home] 闯关进度暂不可用，不显示卡片', e);
   }
 }
 
