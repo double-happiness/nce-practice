@@ -389,7 +389,10 @@
       s.error = e.message;
     }
     s.touchedAt = Date.now();
-    if (s.root.isConnected) render(s);
+    if (!s.root.isConnected) return;
+    render(s);
+    // 打开后焦点给「开始读」或「返回」，键盘不用从页面开头重新找
+    if (!s.overlay && isVisible(s) && !s.root.contains(document.activeElement)) focusKey(s, s.kind === 'story' ? 'next' : 'exit');
   }
 
   // 提交首次作答。s.saves[ref] = { state: 'saving' | 'saved' | 'queued' | 'error', data }

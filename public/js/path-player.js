@@ -365,6 +365,7 @@
       return;
     }
     render();
+    focusPrimary(); // 键盘打开的关卡，焦点落在「继续」「开始」上
   }
 
   function knownQuestions(list) {
