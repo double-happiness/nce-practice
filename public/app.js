@@ -1243,8 +1243,19 @@ function gotoTab(id) {
   if (tab) tab.click();
 }
 
+// 手机上标签栏是一行横向滑动的，把当前标签滚到中间；放得下时不动
+function centerActiveTab() {
+  const bar = document.querySelector('.tabs');
+  const tab = bar && bar.querySelector('.tab.active');
+  if (!tab || bar.scrollWidth <= bar.clientWidth) return;
+  const offset = tab.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+  bar.scrollLeft += offset - (bar.clientWidth - tab.offsetWidth) / 2;
+}
+document.querySelector('.tabs').addEventListener('click', () => requestAnimationFrame(centerActiveTab));
+
 // 仅切换可见面板，不触发 onShow（用于词典返回，避免打断进行中的练习）
 function showTabSilent(id, ret) {
+  requestAnimationFrame(centerActiveTab);
   document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
   if (id === 'home') {
     document.querySelector('.tab[data-tab="home"]')?.classList.add('active');

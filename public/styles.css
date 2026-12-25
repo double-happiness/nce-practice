@@ -791,9 +791,13 @@ table.words .pos { color: var(--brand); font-size: 12px; font-weight: 600; }
   .tts-rate select { background-position: right 9px center; }
   .brand { font-size: 17px; }
   .panel { padding: 20px 18px; }
-  /* 小屏：分组允许内部换行，圆角改成卡片状，避免整组过宽被裁切 */
-  .tabs { width: 100%; justify-content: flex-start; border-radius: 16px; }
-  .tab-group { flex-wrap: wrap; }
+  /* 小屏：标签排成一行横向滑动（折行会占掉大半屏）；切换时由 app.js 把当前标签滚进来 */
+  .tabs { width: 100%; justify-content: flex-start; border-radius: 16px; flex-wrap: nowrap; margin-bottom: 14px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-right: 32px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); /* 右边渐隐，提示还能往右滑 */
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab, .tab-group { flex: none; }
   .tab { padding: 8px 13px; font-size: 13px; }
   .lesson-actions { flex-wrap: wrap; gap: 6px; }
   table.words thead { display: none; }
