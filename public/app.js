@@ -1807,7 +1807,7 @@ async function renderHome() {
       <div class="hc-big">${plan.todayCount} <span class="hc-unit">/ ${plan.goal} 题</span></div>
       <div class="hc-bar"><i style="width:${goalPct}%"></i></div>
       <div class="hc-sub">${goalDone ? '今日目标已完成，真棒！' : `还差 ${plan.goal - plan.todayCount} 次完成今日目标`} · 连续打卡 <b>${plan.streak}</b> 天${todayDetail}</div>
-      <div class="hc-sub" style="margin-top:6px;font-size:12px;color:#94a3b8">统计刷题、句型转换、背单词、词汇测、听写、对话等练习</div>
+      <div class="hc-sub" style="margin-top:6px;font-size:12px;color:#94a3b8">统计闯关、刷题、句型转换、背单词、词汇测、听写、对话等练习</div>
       <button class="btn primary" data-goto="practice">开始练习 →</button>
     </div>` +
     // 今日复习（到期错题 + 待巩固单词）
