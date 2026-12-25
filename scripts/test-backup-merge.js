@@ -26,6 +26,7 @@ const mockLib = require('../lib/ielts-mock');
 const activity = require('../lib/activity');
 const { MAX_TESTS } = require('../lib/vocabtest');
 const ielts = require('../lib/ielts');
+const { KEYS, checkKey } = require('../lib/backup-check');
 
 const { mergeBackup, mergeModule, MODULE_KEYS } = merge;
 const DAY = 86400000;
@@ -85,6 +86,7 @@ const QUESTIONS = Array.from({ length: 10 }, (_, i) => `1-${i}`);
 const WORDS = ['apple', 'book', 'Cat ', 'dog', 'egg', 'fish'];
 const LESSONS = ['1-1', '1-3', '1-5', '2-1', '2-2'];
 const DIALOGUES = ['d-1', 'd-2', 'd-3'];
+const PATH_REFS = ['greetings-intro.l1', 'greetings-intro.ch', 'family-people.l1', 'greetings-intro.st1', 'greetings-intro.g1'];
 
 const emptyDevice = () => ({
   progress: { attempts: [], wrong: {}, perQuestion: {} },
@@ -101,6 +103,7 @@ const emptyDevice = () => ({
   dialogues: { attempts: [], completed: {} },
   ielts: {},
   exams: { exams: [] },
+  path: { runs: [], placements: [] },
 });
 
 let uuid = 0;
@@ -219,6 +222,16 @@ const OPS = {
     if (d.ui['dct-best'] == null || avg > d.ui['dct-best']) d.ui['dct-best'] = avg;
     d.ui['dct-pos'] = { ...(d.ui['dct-pos'] || {}), [r.pick(LESSONS)]: r.int(20) };
   },
+  // 闯关记录的 id 由 ts 得出（每次操作的 ts 都不同），「放在一台设备上做」的对照重放时才会得到同一个 id
+  pathRun(d, r, ts) {
+    const ref = r.pick(PATH_REFS);
+    const wrong = [1, 2, 3].filter(() => r.chance(0.3)).map((n) => `${ref}.s0${n}:build`);
+    const review = r.chance(0.5) ? ['greetings-intro.l2.s04:build'] : [];
+    d.path.runs.push({ id: `run-${ts}`, ts, ref, correct: 14 - wrong.length, total: 14, durationSec: r.int(400), wrong, review });
+  },
+  pathPlacement(d, r, ts) {
+    d.path.placements.push({ id: `place-${ts}`, ts, sectionId: r.pick(['a1-2', 'a2-1', null]), skipped: r.chance(0.5) ? ['greetings-intro'] : [], correct: r.int(13), total: 12 });
+  },
   settings(d, r) {
     if (r.chance(0.5)) d.plan.goal = 10 + r.int(20);
     else d.plan.level = r.pick(['starter', 'medium', 'ielts']);
@@ -333,6 +346,7 @@ const copyDevice = (d) => {
 const LISTS = [
   ['progress', 'attempts'], ['transforms', 'attempts'], ['dialogues', 'attempts'], ['exams', 'exams'], ['activity', 'log'],
   ['listen-vocab', 'tests'], ['read-vocab', 'tests'], ['global-vocab', 'tests'],
+  ['path', 'runs'], ['path', 'placements'],
 ];
 const IELTS_ID_LISTS = ['writings', 'speakings', 'listenings', 'readings', 'mocks', 'externalTests'];
 
@@ -531,7 +545,7 @@ function randomScenario(seed) {
   if (!removals) {
     const single = newDevice();
     for (const op of [...baseOps, ...logs]) OPS[op.name](single, rng(op.seed), op.ts);
-    for (const k of ['progress', 'transforms', 'exams', 'listen-vocab', 'read-vocab', 'global-vocab']) {
+    for (const k of ['progress', 'transforms', 'exams', 'listen-vocab', 'read-vocab', 'global-vocab', 'path']) {
       assert.deepStrictEqual(a1[k], single[k], `${k} 和在一台设备上学的结果不一致`);
     }
     assert.deepStrictEqual(a1.dialogues.attempts, single.dialogues.attempts, '对话明细和在一台设备上学的结果不一致');
@@ -573,6 +587,8 @@ function junkDevice(r) {
   if (r.chance(0.5)) d.transforms.perStep['t1#0'] = maybe({ seen: r.int(6), correct: r.int(6) });
   d.activity.log = many(12, () => maybe({ ts: ts(), correct: true, source: 'words' }));
   d.exams.exams = many(4, () => ({ ts: r.pick([T0, T0 + 5]), accuracy: r.int(3) }));
+  d.path.runs = many(8, () => maybe({ id: r.pick(['p1', 'p2', 'p3', '', undefined]), ts: ts(), ref: r.pick(PATH_REFS), correct: r.int(15), total: 14, wrong: r.pick([[], ['x'], undefined, 'x']), review: [] }));
+  d.path.placements = many(4, () => maybe({ id: r.pick(['q1', 'q2']), ts: ts(), sectionId: r.pick(['a1-2', null]), skipped: [] }));
   d['listen-vocab'].tests = many(4, () => maybe({ ts: ts(), book: 1, estimate: r.int(3) }));
   for (const q of QUESTIONS.slice(0, 4)) {
     if (r.chance(0.6)) d.srs.items[q] = maybe({ step: r.int(9), dueAt: T0 + r.int(5) * DAY, reps: r.int(3), lapses: r.int(3), addedAt: T0 - r.int(5) });
@@ -961,6 +977,72 @@ test('雅思：不合法的记录不参与合并，不会挤占条数上限', ()
   assert.strictEqual(r.changed, false);
 });
 
+test('备份的键和合并规则一一对应；闯关加在末尾，原来的键和顺序不变', () => {
+  assert.deepStrictEqual([...MODULE_KEYS].sort(), [...KEYS].sort());
+  assert.deepStrictEqual(KEYS, ['progress', 'srs', 'vocab', 'plan', 'words', 'transforms', 'ui', 'activity', 'listen-vocab', 'read-vocab', 'global-vocab', 'dialogues', 'ielts', 'exams', 'path']);
+});
+
+test('闯关：结构校验。缺的数组补空，坏结构整键跳过，记录里没有 wrong、review 或多出字段都原样保留', () => {
+  assert.deepStrictEqual(checkKey('path', {}), { value: { runs: [], placements: [] } });
+  const old = { runs: [{ id: 'r1', ts: T0, ref: 'greetings-intro.l1', extra: 1 }], placements: [], later: 2 };
+  assert.deepStrictEqual(checkKey('path', old), { value: old });
+  for (const bad of [null, [], { runs: {} }, { runs: [null] }, { runs: [], placements: 'x' }, { placements: [3] }]) {
+    assert.ok(checkKey('path', bad).error, `应当不合格：${JSON.stringify(bad)}`);
+  }
+});
+
+// 一句话现在算不算错过：按记录顺序看最后一次出现时有没有答错（朴素重算，读取方的实现在 lib/learning-path-progress.js）
+function stillWrong(runs, ref, itemId) {
+  let wrong = false;
+  for (const run of runs) if (run.ref === ref || (run.review || []).includes(itemId)) wrong = (run.wrong || []).includes(itemId);
+  return wrong;
+}
+
+test('闯关：两台设备都做过同一关，两条记录和各自的 wrong 都在；先错后对算答对，先对后错算错过', () => {
+  const ref = 'greetings-intro.l2';
+  const item = `${ref}.s04:build`;
+  const run = (id, ts, wrong, extra) => ({ id, ts, ref, correct: 14 - wrong.length, total: 14, durationSec: 60, wrong, review: [], ...extra });
+  const missed = run('phone', T0, [item, `${ref}.s05:order`]);
+  // 另一台上是在别的关里作为复习题答对的
+  const solved = run('mac', T0 + DAY, ['family-people.l1.s01:build'], { ref: 'family-people.l1', review: [item] });
+  const again = run('mac2', T0 + DAY, []);
+  const side = (...runs) => ({ runs, placements: [] });
+  for (const right of [solved, again]) {
+    for (const [x, y] of [[missed, right], [right, missed]]) {
+      const r = mergeModule('path', side(x), side(y));
+      assert.deepStrictEqual(r.value.runs, [missed, right], '按时间排列，wrong、review 整条保留');
+      assert.strictEqual(r.added, 1);
+      assert.strictEqual(stillWrong(r.value.runs, ref, item), false, '先错后对');
+    }
+    const later = { ...missed, ts: T0 + 2 * DAY };
+    for (const [x, y] of [[later, right], [right, later]]) {
+      assert.strictEqual(stillWrong(mergeModule('path', side(x), side(y)).value.runs, ref, item), true, '先对后错');
+    }
+  }
+  // 时间相同时按 id 排，两边算出来一样
+  const tie = { ...again, id: 'a', ts: T0 };
+  for (const [x, y] of [[missed, tie], [tie, missed]]) {
+    assert.deepStrictEqual(mergeModule('path', side(x), side(y)).value.runs.map((v) => v.id), ['a', 'phone']);
+  }
+});
+
+test('闯关：同 id 内容不同时留有 wrong 的，都有时固定选一份；不设条数上限；定级记录取并集', () => {
+  const full = { id: 'r', ts: T0, ref: 'a.l1', correct: 1, total: 2, wrong: ['a.l1.s01:build'], review: [] };
+  const { wrong: _w, ...bare } = full;
+  const other = { ...full, correct: 2, wrong: [] };
+  const merged = (x, y) => mergeModule('path', { runs: [x], placements: [] }, { runs: [y], placements: [] }).value.runs;
+  for (const [x, y] of [[full, bare], [bare, full]]) assert.deepStrictEqual(merged(x, y), [full]);
+  assert.deepStrictEqual(merged(full, other), merged(other, full));
+
+  const many = (p) => Array.from({ length: 4000 }, (_, i) => ({ ...full, id: `${p}${i}`, ts: T0 + i }));
+  const big = mergeModule('path', { runs: many('a'), placements: [] }, { runs: many('b'), placements: [] });
+  assert.deepStrictEqual([big.value.runs.length, big.added, big.trimmed], [8000, 4000, 0]);
+
+  const place = (id, sectionId, skipped) => ({ id, ts: T0, sectionId, skipped, correct: 9, total: 12 });
+  const [p1, p2] = [place('p1', 'a2-1', ['greetings-intro']), place('p2', null, [])];
+  assert.deepStrictEqual(mergeModule('path', { runs: [], placements: [p2] }, { runs: [], placements: [p1] }).value.placements, [p1, p2]);
+});
+
 test('空备份、缺的模块：不改动当前数据，也不报有变化', () => {
   const d = newDevice();
   study(d, rng(5), makeClock(rng(6)), 60, false);
@@ -1002,6 +1084,7 @@ function bigDevice(seed, base) {
       rules.applyReview(it, r.chance(0.7), tick());
       d.srs.items[id] = it;
     }
+    for (let i = 0; i < 20; i++) OPS.pathRun(d, r, tick());
     OPS.exam(d, r, tick());
     listOf(d, 'writings').push({ id: newId(), promptId: 'w1', task: 2, text: 'In recent years many people argue. '.repeat(50), wordCount: 300, band: 6, ts: tick() });
     OPS.listening(d, r, tick());

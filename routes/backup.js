@@ -223,6 +223,7 @@ router.get('/backup/info', (req, res) => {
       speakings: countEntries(v && v.speakings),
     })),
     exams: build('exams', (v) => ({ exists: true, count: countEntries(v && v.exams) })),
+    path: build('path', (v) => ({ exists: true, runs: countEntries(v && v.runs), placements: countEntries(v && v.placements) })),
   });
 });
 
