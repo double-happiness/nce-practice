@@ -1028,9 +1028,9 @@
       render();
       focusQuestion();
     },
-    closeNotice() {
+    closeNotice(d, e, el) {
       S.noticeClosed = true;
-      S.root.querySelector('.path-play-note').remove();
+      el.closest('.path-play-note').remove(); // 页面上可能同时有别的提示条
     },
     autoread(d, e, el) {
       S.autoread = !S.autoread;
