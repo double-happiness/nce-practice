@@ -4,7 +4,7 @@
 //
 // NCE.pathStory = {
 //   openStory(el, storyId, ctx)     在 el 里打开故事；同一篇没读完时再次调用会接着读
-//   openGrammar(el, unitId, ctx)    在 el 里打开语法讲解
+//   openGrammar(el, unitId, ctx, pointId)  在 el 里打开语法讲解；给了要点 id 就滚到那个要点
 //   openGrammarOverlay(unitId, { onClose })  答题页答错时用的浮层，不影响下面的页面
 //   stop()      停止朗读、关掉浮层、清理监听；已读到的位置和作答都保留
 //   isActive()  el 里是否还有打开着的故事或语法（stop 之后仍为 true；退出、进入下一步或 el 被清空后为 false）
@@ -52,6 +52,7 @@
     .path-story-icon:focus-visible, .path-story-opt:focus-visible, .path-story-tile:focus-visible { outline: none; box-shadow: var(--ring); }
     .path-story-card { padding: 16px; margin: 14px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow-sm); }
     .path-story-card:focus { outline: none; }
+    .path-story-card[data-point] { scroll-margin-top: calc(var(--topbar-h, 64px) + 12px); }
     .path-story-card h3 { margin: 0 0 8px; font-size: 17px; }
     .path-story-card h4 { margin: 16px 0 6px; font-size: 14px; color: var(--muted); }
     .path-story-prompt { font-weight: 700; margin-bottom: 10px; }
@@ -853,22 +854,34 @@
     return s;
   }
 
-  function openGrammar(el, unitId, ctx) {
+  // 滚到指定要点；编号不存在（内容改过）就停在开头
+  function showPoint(s) {
+    const target = s.pointId && s.root.querySelector(`[data-point="${CSS.escape(s.pointId)}"]`);
+    s.pointId = null;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  }
+
+  function openGrammar(el, unitId, ctx, pointId) {
     haltSpeech();
     const same = current && current.kind === 'grammar' && current.id === unitId && current.data;
     if (same) {
       current.ctx = ctx || {};
       mount(current, el);
+      current.pointId = pointId;
       render(current);
+      showPoint(current);
       return;
     }
     current = createGrammar(unitId, ctx, false);
+    current.pointId = pointId;
     mount(current, el);
     loadGrammar(current);
   }
 
   function loadGrammar(s) {
-    load(s, '/api/path/grammar/' + encodeURIComponent(s.id), (data) => { s.data = data; });
+    load(s, '/api/path/grammar/' + encodeURIComponent(s.id), (data) => { s.data = data; }).then(() => showPoint(s));
   }
 
   function fillStem(stem, answer) {
@@ -891,7 +904,7 @@
   function pointHtml(s, p, pi) {
     const correct = p.quiz.filter((q) => s.answers[q.id] && s.answers[q.id].ok).length;
     const finished = p.quiz.every((q) => s.answers[q.id]);
-    return `<section class="path-story-card">
+    return `<section class="path-story-card" tabindex="-1" data-point="${esc(p.id)}">
       <h3>${esc(p.title)}</h3>
       <div>${esc(p.explain)}</div>
       ${p.pattern ? `<h4>句型</h4><div class="path-story-pattern">${esc(p.pattern)}</div>` : ''}

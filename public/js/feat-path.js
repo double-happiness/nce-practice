@@ -553,18 +553,24 @@
     });
   }
 
+  // 别处跳进来的 ref：单元 id（不带点）在地图上展开并滚到那个单元，其余直接打开
+  function openPending(ref) {
+    if (ref.includes('.')) openRef(ref);
+    else showMap({ unitId: ref, jump: true });
+  }
+
   // type 缺省时按 ref 的后缀判断：.st1 故事、.g1 语法，其余是关卡和挑战
   function openRef(ref, type) {
     lastOpened = { unitId: ref.split('.')[0], ref };
     const kind = type || (/\.st\d+$/.test(ref) ? 'story' : /\.g\d+$/.test(ref) ? 'grammar' : 'lesson');
     if (kind === 'story') openChild(NCE.pathStory, ref, (el, ctx) => NCE.pathStory.openStory(el, ref, ctx));
-    else if (kind === 'grammar') openGrammar(ref.replace(/\.g\d+$/, ''));
+    else if (kind === 'grammar') openGrammar(ref.replace(/\.g\d+$/, ''), ref);
     else openChild(NCE.pathPlayer, ref, (el, ctx) => NCE.pathPlayer.openLesson(el, ref, ctx));
   }
 
-  function openGrammar(unitId) {
+  function openGrammar(unitId, pointId) {
     if (!lastOpened || lastOpened.unitId !== unitId) lastOpened = { unitId, grammar: true };
-    openChild(NCE.pathStory, null, (el, ctx) => NCE.pathStory.openGrammar(el, unitId, ctx));
+    openChild(NCE.pathStory, null, (el, ctx) => NCE.pathStory.openGrammar(el, unitId, ctx, pointId));
   }
 
   function openPlacement() {
@@ -640,8 +646,9 @@
     // 点标签回来：接着看原来的页面。跳转进来：只有还没保存的内容才保留，免得停在旧页面
     if (child && child.isActive() && (!pending || child.hasUnsaved())) return;
     if (child) closeChild();
-    if (pending && pending.ref) openRef(pending.ref);
-    if (!child) showMap(); // 没有指定关卡，或页面脚本没加载到
+    if (pending && pending.ref) openPending(pending.ref);
+    else showMap();
+    if (!child && mapEl.hidden) showMap(); // 页面脚本没加载到
   }
 
   NCE.registerFeature({ id: 'path', label: '闯关', icon: '🚩', onShow });
