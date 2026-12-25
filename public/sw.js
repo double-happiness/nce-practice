@@ -79,6 +79,7 @@ var PRECACHE_URLS = [
   '/js/ielts-knowledge-ui.js',
   '/js/ielts-mock-ui.js',
   '/js/feat-level.js',
+  '/js/global-search.js',
   '/js/path-player.js',
   '/js/path-story.js',
   '/js/feat-path.js',
