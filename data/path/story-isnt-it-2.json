@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "id": "isnt-it.st2",
+  "unit": "isnt-it",
+  "title": "Don't Look Back",
+  "titleCn": "不能回头",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lin",
+      "name": "Lin"
+    },
+    {
+      "id": "gran",
+      "name": "Gran"
+    },
+    {
+      "id": "mayor",
+      "name": "Mayor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Every autumn, the people of Low Hill walked to the river with lanterns.",
+      "cn": "每年秋天，低山村的人都提着灯笼走到河边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was only one rule: on the way home, nobody could look back.",
+      "cn": "规矩只有一条：回家路上，谁都不许回头。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lin was seven, and it was her first procession.",
+      "cn": "琳七岁，这是她第一次参加游行。"
+    },
+    {
+      "speaker": "lin",
+      "en": "Gran, what's behind us?",
+      "cn": "奶奶，我们后面是什么？"
+    },
+    {
+      "speaker": "gran",
+      "en": "Don't turn round, will you? It brings bad luck.",
+      "cn": "别转身，好吗？会带来坏运气的。"
+    },
+    {
+      "speaker": "lin",
+      "en": "But you've seen it, haven't you?",
+      "cn": "可是你看见过，对吧？"
+    },
+    {
+      "speaker": "gran",
+      "en": "No, I haven't. My mother told me not to look.",
+      "cn": "没有。是我妈妈叫我别看的。"
+    },
+    {
+      "speaker": "lin",
+      "en": "And she had seen it, hadn't she?",
+      "cn": "那她看见过，对吧？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gran opened her mouth and closed it again.",
+      "cn": "奶奶张了张嘴，又闭上了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lin asked the baker, the teacher and the doctor, but none of them knew.",
+      "cn": "琳问了面包师、老师和医生，可他们谁也不知道。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "It's a very old tradition, and old traditions have good reasons.",
+      "cn": "这是很古老的传统，古老的传统自有道理。"
+    },
+    {
+      "speaker": "lin",
+      "en": "What's the reason for this one?",
+      "cn": "那这一条的道理是什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The mayor walked faster and pretended that he hadn't heard her.",
+      "cn": "镇长加快脚步，假装没听见。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Lin stopped in the middle of the road and turned round.",
+      "cn": "于是琳在路中间停下，转过了身。"
+    },
+    {
+      "speaker": "lin",
+      "en": "Oh! How beautiful the river is!",
+      "cn": "哇！这条河真美啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One by one, the others heard her and turned round too.",
+      "cn": "其他人听见她的话，也一个接一个转过身来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind them, hundreds of lanterns were floating down the dark river like stars.",
+      "cn": "在他们身后，几百盏灯笼像星星一样，顺着漆黑的河水漂流而下。"
+    },
+    {
+      "speaker": "gran",
+      "en": "I'm seventy-six, and I've missed this every year of my life.",
+      "cn": "我七十六岁了，年年都错过了这一幕。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night the mayor looked through the oldest book in the town hall.",
+      "cn": "当晚，镇长翻查了镇公所里最古老的一本书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On page one, he found the rule, and under it was a line that nobody had copied.",
+      "cn": "在第一页，他找到了那条规矩，下面还有一行没有人抄下来的字。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "\"Don't look back until you reach the top of the hill, where the view is best.\"",
+      "cn": "“走到山顶再回头，那里的景色最好。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "isnt-it.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "回家路上的规矩是什么？",
+      "options": [
+        "Nobody may look back.",
+        "Nobody may carry a light.",
+        "Nobody may speak."
+      ],
+      "answer": "Nobody may look back.",
+      "explain": "第 2 行说 nobody could look back。"
+    },
+    {
+      "id": "isnt-it.st2.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "大人们为什么答不上来？",
+      "options": [
+        "They had promised to keep a secret.",
+        "They had never looked.",
+        "They were angry with Lin."
+      ],
+      "answer": "They had never looked.",
+      "explain": "大家都只是遵守规矩，从没回头看过。"
+    },
+    {
+      "id": "isnt-it.st2.c3",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "哇！这条河真美啊！",
+        "哇！这条河真安静啊！",
+        "哎呀！这条河真可怕啊！"
+      ],
+      "answer": "哇！这条河真美啊！",
+      "hideLine": 15,
+      "explain": "How beautiful ...! 感叹“真美”。"
+    },
+    {
+      "id": "isnt-it.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "missed",
+        "every",
+        "I've",
+        "and",
+        "of",
+        "I'm",
+        "year",
+        "this",
+        "my",
+        "seventy-six,",
+        "life."
+      ],
+      "answers": [
+        "I'm seventy-six, and I've missed this every year of my life."
+      ],
+      "hideLine": 18,
+      "explain": "现在完成时 I've missed 说到现在为止一直错过。"
+    },
+    {
+      "id": "isnt-it.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "这条规矩原本的用意是什么？",
+      "options": [
+        "To make children walk faster.",
+        "To help people enjoy the view.",
+        "To keep people safe from ghosts."
+      ],
+      "answer": "To help people enjoy the view.",
+      "explain": "原文说到山顶再回头，因为那里景色最好。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "procession",
+      "cn": "游行队伍"
+    },
+    {
+      "word": "rule",
+      "cn": "规矩"
+    },
+    {
+      "word": "bad luck",
+      "cn": "坏运气"
+    },
+    {
+      "word": "pretend",
+      "cn": "假装"
+    },
+    {
+      "word": "float",
+      "cn": "漂浮"
+    },
+    {
+      "word": "copy",
+      "cn": "抄写"
+    },
+    {
+      "word": "view",
+      "cn": "景色"
+    }
+  ]
+}

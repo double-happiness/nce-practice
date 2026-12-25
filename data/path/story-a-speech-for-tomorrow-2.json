@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "a-speech-for-tomorrow.st2",
+  "unit": "a-speech-for-tomorrow",
+  "title": "One Object from Today",
+  "titleCn": "今天的一件物品",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "june",
+      "name": "June"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The Museum of the Future had one empty glass case and one question for the public.",
+      "cn": "未来博物馆有一个空玻璃柜，和一个要问公众的问题。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Which single object should tell the people of tomorrow who we were?\"",
+      "cn": "“哪一件物品，能告诉明天的人我们是谁？”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nine thousand objects arrived. Omar and June had to choose one by Sunday.",
+      "cn": "寄来了九千件物品。奥马尔和琼必须在周日前选出一件。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Phones, phones, a gold phone, and somebody's tooth.",
+      "cn": "手机，手机，一部金手机，还有不知谁的一颗牙。"
+    },
+    {
+      "speaker": "june",
+      "en": "Here's a robot that folds socks. That's progress.",
+      "cn": "这儿有个会叠袜子的机器人。这就是进步。"
+    },
+    {
+      "speaker": "omar",
+      "en": "It has folded mine into a ball and won't give it back.",
+      "cn": "它把我的袜子叠成了一个球，还不肯还给我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By Saturday night, they had stopped speaking to each other.",
+      "cn": "到了周六晚上，两人已经不说话了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "June wanted a solar lamp, because it stood for hope. Omar called the idea childish.",
+      "cn": "琼想选太阳能灯，因为它代表希望。奥马尔说这个想法很幼稚。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She picked up her coat, and the door closed behind her with a bang.",
+      "cn": "她拿起外套走了，门在她身后砰地关上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar went on working alone. At midnight, he found an envelope with no name on it.",
+      "cn": "奥马尔一个人继续干活。半夜，他发现了一个没有署名的信封。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Inside was a yellow note that had been folded and unfolded many times.",
+      "cn": "里面是一张黄色便条，折了又打开过许多次。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"I was wrong, and I was loud about it. Your dinner is in the oven. Please wake me up.\"",
+      "cn": "“是我错了，还错得理直气壮。晚饭在烤箱里。请叫醒我。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar read it three times. Then he put on his shoes.",
+      "cn": "奥马尔读了三遍，然后穿上了鞋。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "June opened her door at one in the morning. He was holding the note and a cold pizza.",
+      "cn": "凌晨一点，琼打开了门。他手里拿着那张便条和一块冷比萨。"
+    },
+    {
+      "speaker": "omar",
+      "en": "I was wrong, and I was loud about it.",
+      "cn": "是我错了，还错得理直气壮。"
+    },
+    {
+      "speaker": "june",
+      "en": "Did you write that yourself?",
+      "cn": "这话是你自己想的？"
+    },
+    {
+      "speaker": "omar",
+      "en": "No. It's from somebody braver than me.",
+      "cn": "不是，是一个比我勇敢的人写的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They read it together on the stairs, and neither of them mentioned the lamp.",
+      "cn": "他们坐在楼梯上一起读，谁也没再提那盏灯。"
+    },
+    {
+      "speaker": "june",
+      "en": "A phone shows what we could do. This shows what we tried to be.",
+      "cn": "手机说明我们能做什么。这个说明我们努力想成为什么样的人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, the note was placed in the glass case under a single light.",
+      "cn": "周一，便条被放进玻璃柜，头顶只有一盏灯。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Some critics were furious. Where was the science? Where was the gold?",
+      "cn": "有些评论家大为恼火：科学在哪里？金子在哪里？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But visitors stood there longer than anywhere else, and many of them took out their phones.",
+      "cn": "但参观者在那里停留得比哪儿都久，许多人还掏出了手机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They were not taking pictures. They were calling home.",
+      "cn": "他们不是在拍照，而是在给家里打电话。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "a-speech-for-tomorrow.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "奥马尔对机器人有什么看法？",
+      "options": [
+        "It should fold shirts instead.",
+        "It does not work very well.",
+        "It is the best object of all."
+      ],
+      "answer": "It does not work very well.",
+      "explain": "它把袜子团成球还不肯还，说明并不好用。"
+    },
+    {
+      "id": "a-speech-for-tomorrow.st2.c2",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "这张便条是什么？",
+      "options": [
+        "A recipe for dinner.",
+        "An apology to someone at home.",
+        "A complaint about noise."
+      ],
+      "answer": "An apology to someone at home.",
+      "explain": "写便条的人承认自己错了，还给对方留了晚饭。"
+    },
+    {
+      "id": "a-speech-for-tomorrow.st2.c3",
+      "afterLine": 17,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "是的，我比那个人勇敢多了。",
+        "不是，是一个比我更聪明的人偷的。",
+        "不是，是一个比我勇敢的人写的。"
+      ],
+      "answer": "不是，是一个比我勇敢的人写的。",
+      "hideLine": 17,
+      "explain": "braver than me 是“比我勇敢”，from somebody 说明话出自别人。"
+    },
+    {
+      "id": "a-speech-for-tomorrow.st2.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "what",
+        "tried",
+        "to",
+        "shows",
+        "This",
+        "be.",
+        "we"
+      ],
+      "answers": [
+        "This shows what we tried to be."
+      ],
+      "hideLine": 19,
+      "explain": "what 引导宾语从句，从句用陈述语序。"
+    },
+    {
+      "id": "a-speech-for-tomorrow.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "参观者看完便条后做了什么？",
+      "options": [
+        "They phoned their families.",
+        "They asked for their money back.",
+        "They photographed the lamp."
+      ],
+      "answer": "They phoned their families.",
+      "explain": "最后一行说 They were calling home。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "glass case",
+      "cn": "玻璃展柜"
+    },
+    {
+      "word": "solar lamp",
+      "cn": "太阳能灯"
+    },
+    {
+      "word": "childish",
+      "cn": "幼稚的"
+    },
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "furious",
+      "cn": "大怒的"
+    }
+  ]
+}

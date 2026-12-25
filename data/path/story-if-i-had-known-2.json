@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "if-i-had-known.st2",
+  "unit": "if-i-had-known",
+  "title": "The Letter He Never Sent",
+  "titleCn": "没寄出的信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "henry",
+      "name": "Henry"
+    },
+    {
+      "id": "grace",
+      "name": "Grace"
+    },
+    {
+      "id": "lucy",
+      "name": "Lucy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "For thirty years, Henry kept a letter in the back of his desk.",
+      "cn": "三十年来，亨利一直把一封信藏在书桌最里面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had written it to Grace the week before she moved to Canada.",
+      "cn": "那是格雷丝搬去加拿大的前一周，他写给她的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had bought the stamp, walked to the post box and walked home again.",
+      "cn": "他买了邮票，走到邮筒前，又走回了家。"
+    },
+    {
+      "speaker": "lucy",
+      "en": "Grandpa, why didn't you post it?",
+      "cn": "外公，您为什么没寄出去？"
+    },
+    {
+      "speaker": "henry",
+      "en": "I was afraid of the answer. I should have been braver.",
+      "cn": "我害怕她的答复。我当时应该勇敢一点的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lucy was twelve, and she thought that adults were very strange.",
+      "cn": "露西十二岁，她觉得大人真奇怪。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening she found Grace's name online, and she wrote a short message.",
+      "cn": "当天晚上，她在网上找到了格雷丝的名字，写了一条简短的留言。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Three weeks later, a woman with white hair rang the doorbell.",
+      "cn": "三个星期后，一位白发女士按响了门铃。"
+    },
+    {
+      "speaker": "grace",
+      "en": "Hello, Henry. You still haven't fixed that gate.",
+      "cn": "你好，亨利。那扇门你到现在还没修好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Henry dropped his cup. Lucy quickly put the kettle on.",
+      "cn": "亨利的杯子掉在了地上。露西赶紧去烧水。"
+    },
+    {
+      "speaker": "henry",
+      "en": "Grace, there's something I should have given you in 1996.",
+      "cn": "格雷丝，有样东西我在 1996 年就该给你。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His hands shook as he held out the yellow envelope.",
+      "cn": "他递出那个发黄的信封，手在发抖。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grace didn't open it. She smiled and began to speak.",
+      "cn": "格雷丝没有拆开。她微笑着开口了。"
+    },
+    {
+      "speaker": "grace",
+      "en": "\"Dear Grace, I have started this letter so many times.\"",
+      "cn": "“亲爱的格雷丝，这封信我已经开了好多次头。”"
+    },
+    {
+      "speaker": "henry",
+      "en": "How do you know that? Nobody has ever read it!",
+      "cn": "你怎么知道？从来没人看过这封信！"
+    },
+    {
+      "speaker": "grace",
+      "en": "You threw the first eight into my mother's recycling bin, next door.",
+      "cn": "前八封你都扔进了隔壁我妈妈家的废纸回收箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Henry turned as red as the post box.",
+      "cn": "亨利的脸红得像邮筒。"
+    },
+    {
+      "speaker": "henry",
+      "en": "You knew? If you had said something, I would have asked you to stay!",
+      "cn": "你早就知道？你要是说一声，我就会求你留下来了！"
+    },
+    {
+      "speaker": "grace",
+      "en": "I waited a whole week for the ninth one. I was afraid too.",
+      "cn": "我等第九封等了整整一个星期。我也害怕。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They looked at each other, and then they both began to laugh.",
+      "cn": "他们互相看着，然后一起笑了起来。"
+    },
+    {
+      "speaker": "grace",
+      "en": "Well, I'm here now. Are you going to read me the ending?",
+      "cn": "好了，我现在来了。你要不要把结尾念给我听？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-i-had-known.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "亨利为什么没有寄信？",
+      "options": [
+        "He was afraid of the answer.",
+        "He couldn't find a stamp.",
+        "He didn't know her address."
+      ],
+      "answer": "He was afraid of the answer.",
+      "explain": "他说自己害怕对方的答复；邮票他早就买好了。"
+    },
+    {
+      "id": "if-i-had-known.st2.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "格雷丝为什么会来？",
+      "options": [
+        "Lucy had sent her a message.",
+        "She was looking for a new house.",
+        "Henry had posted the letter."
+      ],
+      "answer": "Lucy had sent her a message.",
+      "explain": "露西在网上找到她，给她留了言。"
+    },
+    {
+      "id": "if-i-had-known.st2.c3",
+      "afterLine": 14,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“亲爱的格雷丝，这封信我已经写了好多年。”",
+        "“亲爱的格雷丝，这封信我已经开了好多次头。”",
+        "“亲爱的格雷丝，我已经给你寄了好多封信。”"
+      ],
+      "answer": "“亲爱的格雷丝，这封信我已经开了好多次头。”",
+      "hideLine": 14,
+      "explain": "started this letter so many times 是“开了好多次头”，不是写了好多年，也不是寄了好多封。"
+    },
+    {
+      "id": "if-i-had-known.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "have",
+        "would",
+        "I",
+        "stay!",
+        "asked",
+        "to",
+        "you"
+      ],
+      "answers": [
+        "I would have asked you to stay!"
+      ],
+      "hideLine": 18,
+      "explain": "would have + 过去分词 asked，再接 you to stay。"
+    },
+    {
+      "id": "if-i-had-known.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "格雷丝当年为什么没有说出来？",
+      "options": [
+        "She never understood the letters.",
+        "She was angry about the bin.",
+        "She was afraid, just like Henry."
+      ],
+      "answer": "She was afraid, just like Henry.",
+      "explain": "她说自己等了一个星期，“我也害怕”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "post box",
+      "cn": "邮筒"
+    },
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "stamp",
+      "cn": "邮票"
+    },
+    {
+      "word": "recycling bin",
+      "cn": "回收箱"
+    },
+    {
+      "word": "ending",
+      "cn": "结尾"
+    }
+  ]
+}

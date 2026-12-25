@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "compound-nouns",
+  "points": [
+    {
+      "id": "compound-nouns.g1",
+      "title": "名词 + 名词：前面说种类，后面是主角",
+      "explain": "两个名词放在一起，最后一个才是真正说的东西：a wine glass 是杯子，chocolate milk 是奶。前面的名词一般用单数：a shoe shop，不说 a shoes shop。带数字时用连字符，也用单数：a three-day course。复数只变后一个：wine glasses。",
+      "pattern": "名词（单数，说明种类）+ 名词（主角）；数字-单数名词 + 名词",
+      "examples": [
+        {
+          "en": "I left my gloves on the kitchen table.",
+          "cn": "我把手套落在厨房的桌子上了。"
+        },
+        {
+          "en": "They live in a ten-storey building.",
+          "cn": "他们住在一栋十层的楼里。"
+        },
+        {
+          "en": "Is this a soup bowl or a salad bowl?",
+          "cn": "这是汤碗还是沙拉碗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I bought them at a flowers shop.",
+          "right": "I bought them at a flower shop.",
+          "why": "前面的名词说明种类，用单数。"
+        },
+        {
+          "wrong": "It's a five-days trip.",
+          "right": "It's a five-day trip.",
+          "why": "数字 + 名词放在名词前面时用单数。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compound-nouns.g1.q1",
+          "stem": "She works in a ___ factory.",
+          "cn": "",
+          "options": [
+            "toy's",
+            "toys",
+            "toy",
+            "toys'"
+          ],
+          "answer": "toy",
+          "explain": "说明是哪种工厂，前面用单数名词。"
+        },
+        {
+          "id": "compound-nouns.g1.q2",
+          "stem": "We went on a two-___ boat trip.",
+          "cn": "",
+          "options": [
+            "hourly",
+            "hours",
+            "hour",
+            "hour's"
+          ],
+          "answer": "hour",
+          "explain": "连字符后面用单数。"
+        },
+        {
+          "id": "compound-nouns.g1.q3",
+          "stem": "There were six empty ___ on the table, so I washed them.",
+          "cn": "",
+          "options": [
+            "wine glasses",
+            "wine glass",
+            "glasses wine",
+            "wines glass"
+          ],
+          "answer": "wine glasses",
+          "explain": "six 后面要用复数，只变最后一个名词。"
+        }
+      ],
+      "related": [
+        "名词单复数",
+        "可数不可数名词"
+      ]
+    },
+    {
+      "id": "compound-nouns.g2",
+      "title": "-ing + 名词：说用途",
+      "explain": "sewing machine 是“用来缝纫的机器”，washing powder 是“洗衣粉”，waiting room 是“等候室”。这里的 -ing 说的是用途，不是说机器正在缝东西。“跑鞋”就是 running shoes，不能用动词原形代替 -ing。",
+      "pattern": "动词-ing + 名词 = 用来做某事的东西 / 地方",
+      "examples": [
+        {
+          "en": "The waiting room was completely full.",
+          "cn": "候诊室里坐满了人。"
+        },
+        {
+          "en": "Don't forget your sleeping bag.",
+          "cn": "别忘了带睡袋。"
+        },
+        {
+          "en": "Our washing machine makes a strange noise.",
+          "cn": "我们家的洗衣机有怪声。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I need new run shoes.",
+          "right": "I need new running shoes.",
+          "why": "说用途要用 -ing：running shoes。"
+        },
+        {
+          "wrong": "Where is the wait room?",
+          "right": "Where is the waiting room?",
+          "why": "“用来等候的房间”是 waiting room。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compound-nouns.g2.q1",
+          "stem": "We ate in the ___ room.",
+          "cn": "",
+          "options": [
+            "dines",
+            "dined",
+            "dining",
+            "dine"
+          ],
+          "answer": "dining",
+          "explain": "“用来吃饭的房间”是 dining room。"
+        },
+        {
+          "id": "compound-nouns.g2.q2",
+          "stem": "I've lost my ___ glasses, so I can't see the page.",
+          "cn": "",
+          "options": [
+            "read",
+            "reader",
+            "reading",
+            "reads"
+          ],
+          "answer": "reading",
+          "explain": "“看书用的眼镜”是 reading glasses。"
+        },
+        {
+          "id": "compound-nouns.g2.q3",
+          "stem": "There is a big ___ pool behind the hotel.",
+          "cn": "",
+          "options": [
+            "swims",
+            "swimming",
+            "swim",
+            "swam"
+          ],
+          "answer": "swimming",
+          "explain": "“用来游泳的池子”是 swimming pool。"
+        }
+      ],
+      "related": [
+        "动名词",
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "compound-nouns.g3",
+      "title": "三种“的”：'s、of、名词 + 名词",
+      "explain": "中文都用“的”，英语分三种。人和时间多用 's：my aunt's car。物体的一部分或抽象关系多用 of：the top of the page。说“哪一种”用名词 + 名词：a car key。注意 a wine glass 是酒杯，a glass of wine 是一杯酒。",
+      "pattern": "人 / 时间 + 's + 名词；部分 + of + 整体；种类名词 + 名词",
+      "examples": [
+        {
+          "en": "This is my grandfather's watch.",
+          "cn": "这是我爷爷的手表。"
+        },
+        {
+          "en": "Write your name at the top of the page.",
+          "cn": "把名字写在这一页的最上面。"
+        },
+        {
+          "en": "Have you seen my car keys?",
+          "cn": "你看见我的车钥匙了吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like the hat of Anna.",
+          "right": "I like Anna's hat.",
+          "why": "说某人的东西用 's，放在前面。"
+        },
+        {
+          "wrong": "I drank a tea cup.",
+          "right": "I drank a cup of tea.",
+          "why": "a tea cup 是茶杯；“一杯茶”是 a cup of tea。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compound-nouns.g3.q1",
+          "stem": "I'm thirsty. Can I have a ___?",
+          "cn": "",
+          "options": [
+            "water's glass",
+            "glass water",
+            "glass of water",
+            "water glass"
+          ],
+          "answer": "glass of water",
+          "explain": "口渴要的是一杯水，用 a glass of water。"
+        },
+        {
+          "id": "compound-nouns.g3.q2",
+          "stem": "Have you read ___ newspaper?",
+          "cn": "",
+          "options": [
+            "today's",
+            "todays",
+            "today",
+            "of today"
+          ],
+          "answer": "today's",
+          "explain": "时间用 's：today's newspaper。"
+        },
+        {
+          "id": "compound-nouns.g3.q3",
+          "stem": "My room is at the ___ the stairs.",
+          "cn": "",
+          "options": [
+            "top",
+            "top's",
+            "topped",
+            "top of"
+          ],
+          "answer": "top of",
+          "explain": "说物体的部分用 of：the top of the stairs。"
+        }
+      ],
+      "related": [
+        "名词所有格"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "as-long-as.st1",
+  "unit": "as-long-as",
+  "title": "The Hour of Stars",
+  "titleCn": "看星星的一小时",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    },
+    {
+      "id": "ken",
+      "name": "Ken"
+    },
+    {
+      "id": "boss",
+      "name": "Ken's boss"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Rosa was the mayor of Little Marsh, a town with one bakery and very bright streets.",
+      "cn": "罗莎是小沼镇的镇长。镇上只有一家面包店，街道却亮得很。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One night, her young son asked, \"Mum, what does a sky full of stars look like?\"",
+      "cn": "一天晚上，她年幼的儿子问：“妈妈，满天星星是什么样子的？”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She had no answer, so she called a meeting.",
+      "cn": "她答不上来，于是召集了一次会议。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "If we turn off every light for one hour, our children will see the stars.",
+      "cn": "如果我们把所有的灯关一个小时，孩子们就能看见星星。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone agreed, as long as the hospital kept its lights on.",
+      "cn": "大家都同意了，条件是医院的灯要一直亮着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday at nine o'clock, the whole town went dark.",
+      "cn": "星期五九点，整个小镇暗了下来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twenty kilometres away, Ken was finishing his shift at the electricity company.",
+      "cn": "二十公里外，肯在电力公司正要下班。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Ken, the lights are out in Little Marsh! Get over there, or people will panic!",
+      "cn": "肯，小沼镇的灯全灭了！快过去，不然大家要慌了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ken threw his tools into the van and drove as fast as he could.",
+      "cn": "肯把工具扔进面包车，拼命往那边开。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He took ten torches with him in case the houses had none.",
+      "cn": "他带了十支手电筒，以防镇上的人家没有。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When he arrived, he heard no crying and no shouting. He heard laughter.",
+      "cn": "他到了以后，没听见哭声，也没听见叫喊，听到的是笑声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hundreds of people were lying on the grass in the park.",
+      "cn": "几百个人正躺在公园的草地上。"
+    },
+    {
+      "speaker": "ken",
+      "en": "Don't worry! I'll fix the power in ten minutes!",
+      "cn": "别担心！我十分钟就把电修好！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"No!\" shouted the whole park.",
+      "cn": "“不要！”整个公园的人一齐喊道。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Please don't fix anything. Nothing is broken. Just look up.",
+      "cn": "请什么都别修。什么都没坏。你抬头看看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ken looked up. He hadn't seen so many stars since he was a boy.",
+      "cn": "肯抬起头。从小时候到现在，他再没见过这么多星星。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His phone rang. It was his boss again.",
+      "cn": "他的手机响了。又是老板打来的。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Well? How bad is it?",
+      "cn": "怎么样？情况有多严重？"
+    },
+    {
+      "speaker": "ken",
+      "en": "It's very serious. Unless you come and see it yourself, you won't believe it.",
+      "cn": "非常严重。除非你亲自来看，否则你不会相信的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next year, two towns turned off their lights, and Ken's boss brought the blankets.",
+      "cn": "第二年，两个镇子一起关了灯，毯子是肯的老板带来的。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "as-long-as.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "罗莎为什么想让全镇关灯？",
+      "options": [
+        "She wants the children to see the stars.",
+        "She wants the bakery to close early.",
+        "She wants to pay less for electricity."
+      ],
+      "answer": "She wants the children to see the stars.",
+      "explain": "她说关灯一小时，孩子们就能看见星星。"
+    },
+    {
+      "id": "as-long-as.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "肯，小沼镇的灯全灭了！快过去，不然大家要慌了！",
+        "肯，小沼镇的水停了！快过去，不然大家要生气了！",
+        "肯，小沼镇的灯全亮了！别过去，不然大家要慌了！"
+      ],
+      "answer": "肯，小沼镇的灯全灭了！快过去，不然大家要慌了！",
+      "hideLine": 8,
+      "explain": "the lights are out 是“灯灭了”，or 引出不去的坏结果。"
+    },
+    {
+      "id": "as-long-as.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "肯到达时，镇上的人在做什么？",
+      "options": [
+        "They were lying on the grass in the park.",
+        "They were shouting at the mayor.",
+        "They were waiting for him outside the hospital."
+      ],
+      "answer": "They were lying on the grass in the park.",
+      "explain": "他听到笑声，看见几百人躺在公园草地上。"
+    },
+    {
+      "id": "as-long-as.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Nothing",
+        "is",
+        "broken."
+      ],
+      "answers": [
+        "Nothing is broken."
+      ],
+      "hideLine": 15,
+      "explain": "主语 Nothing 放在句首，后面接 is broken。"
+    },
+    {
+      "id": "as-long-as.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "肯为什么对老板说情况“非常严重”？",
+      "options": [
+        "He found a dangerous problem with the power.",
+        "He wanted his boss to come and see the stars.",
+        "He was angry about the long drive."
+      ],
+      "answer": "He wanted his boss to come and see the stars.",
+      "explain": "其实什么都没坏，他是想骗老板也来看星星，第二年老板还带了毯子。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "mayor",
+      "cn": "市长；镇长"
+    },
+    {
+      "word": "shift",
+      "cn": "轮班；当班时间"
+    },
+    {
+      "word": "panic",
+      "cn": "恐慌"
+    },
+    {
+      "word": "torch",
+      "cn": "手电筒"
+    },
+    {
+      "word": "blanket",
+      "cn": "毯子"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "id": "before-that-day.st2",
+  "unit": "before-that-day",
+  "title": "The Empty Boat",
+  "titleCn": "空船",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    },
+    {
+      "id": "tom",
+      "name": "Tom"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ruth's grandmother had never talked about the island of Skarra.",
+      "cn": "露丝的外婆从来没提起过斯卡拉岛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After the funeral, Ruth found a trunk full of old letters.",
+      "cn": "葬礼之后，露丝发现了一箱旧信。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Tom, listen to this. It's from 1931.",
+      "cn": "汤姆，你听听这个，是1931年的。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"The boat came for us on Sunday, but nobody got on it.\"",
+      "cn": "“星期天船来接我们了，可是没有一个人上船。”"
+    },
+    {
+      "speaker": "tom",
+      "en": "I know that story! In the village, people still call it the Empty Boat.",
+      "cn": "我知道这个故事！村里人至今还管它叫“空船”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That winter, the government had sent a boat to take everyone off the island.",
+      "cn": "那年冬天，政府派了一条船，要把岛上所有人接走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Life there was too hard, and all thirty people had agreed to leave.",
+      "cn": "岛上的日子太苦，三十个人都同意离开了。"
+    },
+    {
+      "speaker": "tom",
+      "en": "So why did the boat go back empty? Were they afraid of the sea?",
+      "cn": "那船为什么空着回去了？他们怕海吗？"
+    },
+    {
+      "speaker": "ruth",
+      "en": "My grandmother was nine. She had a little brother, Finn.",
+      "cn": "我外婆当时九岁，她有个小弟弟叫芬恩。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruth opened the next letter. Her hands were shaking.",
+      "cn": "露丝打开下一封信，手在发抖。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"By the time the boat arrived, Finn had been ill for three days.\"",
+      "cn": "“船到的时候，芬恩已经病了三天。”"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"The doctor said the cold sea was too dangerous for him.\"",
+      "cn": "“医生说，海上太冷，对他太危险了。”"
+    },
+    {
+      "speaker": "tom",
+      "en": "So his family stayed with him. But what about the others?",
+      "cn": "所以他的家人留下来陪他。可是其他人呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruth read the last lines twice before she could speak.",
+      "cn": "露丝把最后几行读了两遍，才说得出话来。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"Father told them to go. They had already packed their bags.\"",
+      "cn": "“父亲让他们走。他们的行李都已经收拾好了。”"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"Then old Mrs Orr put her bag down and lit our fire.\"",
+      "cn": "“这时，奥尔老太太放下行李，替我们生起了火。”"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"One by one, they all went home and unpacked.\"",
+      "cn": "“大家一个接一个地回了家，把行李又打开了。”"
+    },
+    {
+      "speaker": "tom",
+      "en": "Thirty people stayed for one small boy.",
+      "cn": "三十个人，为了一个小男孩留了下来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the bottom of the trunk, there was a photo of a tall young man.",
+      "cn": "箱子底下有一张照片，上面是个高大的年轻人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the back, her grandmother had written: \"Finn, 1952. Doctor.\"",
+      "cn": "照片背面，外婆写着：“芬恩，1952年，医生。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "before-that-day.st2.c1",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "政府为什么派船去岛上？",
+      "options": [
+        "To take the people away",
+        "To look for a lost child",
+        "To bring food and letters"
+      ],
+      "answer": "To take the people away",
+      "explain": "第 6 行说 to take everyone off the island。"
+    },
+    {
+      "id": "before-that-day.st2.c2",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“医生说，海上太冷，对大家都很危险。”",
+        "“医生说，海上太冷，对他太危险了。”",
+        "“医生说，他不怕冷，可以上船。”"
+      ],
+      "answer": "“医生说，海上太冷，对他太危险了。”",
+      "hideLine": 12,
+      "explain": "too dangerous for him 只说芬恩一个人受不了。"
+    },
+    {
+      "id": "before-that-day.st2.c3",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "last",
+        "read",
+        "twice",
+        "Ruth",
+        "before",
+        "the",
+        "speak.",
+        "she",
+        "could",
+        "lines"
+      ],
+      "answers": [
+        "Ruth read the last lines twice before she could speak."
+      ],
+      "hideLine": 14,
+      "explain": "twice 放在动作后面；before 引出后发生的事。"
+    },
+    {
+      "id": "before-that-day.st2.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "岛上的人为什么没有上船？",
+      "options": [
+        "They had lost all their bags.",
+        "They didn't want to leave Finn's family alone.",
+        "They didn't believe the government."
+      ],
+      "answer": "They didn't want to leave Finn's family alone.",
+      "explain": "芬恩不能走，邻居们也都留下来陪他们一家。"
+    },
+    {
+      "id": "before-that-day.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "芬恩后来怎么样了？",
+      "options": [
+        "He died on the island.",
+        "He grew up and became a doctor.",
+        "He became a sailor."
+      ],
+      "answer": "He grew up and became a doctor.",
+      "explain": "照片背面写着 Finn, 1952. Doctor。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "funeral",
+      "cn": "葬礼"
+    },
+    {
+      "word": "island",
+      "cn": "岛"
+    },
+    {
+      "word": "government",
+      "cn": "政府"
+    },
+    {
+      "word": "pack",
+      "cn": "收拾行李"
+    },
+    {
+      "word": "unpack",
+      "cn": "打开行李"
+    },
+    {
+      "word": "light a fire",
+      "cn": "生火"
+    }
+  ]
+}

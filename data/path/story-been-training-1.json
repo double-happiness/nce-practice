@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "id": "been-training.st1",
+  "unit": "been-training",
+  "title": "The Dog Who Stole Breakfast",
+  "titleCn": "偷早餐的狗",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "baker",
+      "name": "Mrs Hart"
+    },
+    {
+      "id": "neighbour",
+      "name": "Priya"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Leo has been running every morning for six months.",
+      "cn": "利奥每天早上跑步，已经跑了半年。"
+    },
+    {
+      "speaker": "neighbour",
+      "en": "You have lost weight, Leo! What's your secret?",
+      "cn": "你瘦了，利奥！有什么秘诀吗？"
+    },
+    {
+      "speaker": "leo",
+      "en": "Discipline. I just love fresh air.",
+      "cn": "靠自律。我就是喜欢新鲜空气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That wasn't true. The real reason had four legs and a brown tail.",
+      "cn": "这不是真话。真正的原因有四条腿和一条棕色的尾巴。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One day in April, Leo was sitting on a bench with a warm bacon sandwich.",
+      "cn": "四月的一天，利奥坐在长椅上，手里拿着热乎乎的培根三明治。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A small dog took it out of his hand and disappeared round the corner.",
+      "cn": "一只小狗从他手里叼走三明治，转过街角就不见了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo ran after it, but after fifty metres he was out of breath.",
+      "cn": "利奥追了上去，可才跑五十米就上气不接下气了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning he came back in trainers, with another sandwich.",
+      "cn": "第二天早上，他穿着运动鞋、带着另一份三明治又来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The dog came back too, and it won again.",
+      "cn": "那只狗也来了，而且又赢了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo bought a book about stamina and made a training plan.",
+      "cn": "利奥买了一本讲体力的书，还定了训练计划。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By August he could run five kilometres, but the dog could always run a little faster.",
+      "cn": "到八月，他能跑五公里了，可那只狗总能再快一点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, one cold morning in October, he finally followed it all the way home.",
+      "cn": "后来，十月一个寒冷的早晨，他终于一路跟着它到了它的家。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It stopped outside a bakery and sat down next to a large pile of sandwich papers.",
+      "cn": "它在一家面包店门口停下，坐到一大堆三明治包装纸旁边。"
+    },
+    {
+      "speaker": "baker",
+      "en": "Biscuit! Have you been stealing again?",
+      "cn": "饼干！你又去偷东西了？"
+    },
+    {
+      "speaker": "leo",
+      "en": "He has been stealing my breakfast since April.",
+      "cn": "从四月起，他一直在偷我的早餐。"
+    },
+    {
+      "speaker": "baker",
+      "en": "So you are the runner! He used to be fat and lazy, you know.",
+      "cn": "原来你就是那个跑步的人！你知道吗，他以前又胖又懒。"
+    },
+    {
+      "speaker": "baker",
+      "en": "The vet told him to get more exercise, but he hated walks.",
+      "cn": "兽医让他多运动，可他讨厌散步。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Are you saying that I have been training your dog?",
+      "cn": "您是说，我一直在训练您的狗？"
+    },
+    {
+      "speaker": "baker",
+      "en": "Yes, and he has been training you!",
+      "cn": "对，而且他也一直在训练你！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Leo has breakfast at the bakery every morning, and it is free.",
+      "cn": "现在利奥每天早上在面包店吃早餐，还不用付钱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But first, he and Biscuit always run five kilometres together.",
+      "cn": "不过在那之前，他总要和饼干一起跑五公里。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "been-training.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "利奥为什么开始跑步？",
+      "options": [
+        "A dog took his sandwich.",
+        "His neighbour told him to run.",
+        "He wanted fresh air."
+      ],
+      "answer": "A dog took his sandwich.",
+      "explain": "“新鲜空气”是他对邻居的说法；真正的原因是那只抢走三明治的狗。"
+    },
+    {
+      "id": "been-training.st1.c2",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "and",
+        "came back",
+        "again.",
+        "The dog",
+        "it won",
+        "too,"
+      ],
+      "answers": [
+        "The dog came back too, and it won again."
+      ],
+      "hideLine": 9,
+      "explain": "两个分句用 and 连接，too 放在第一个分句末尾。"
+    },
+    {
+      "id": "been-training.st1.c3",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "到八月，他能跑五公里了，那只狗再也追不上他。",
+        "到八月，他能跑五公里了，可那只狗总能再快一点。",
+        "到八月，他能跑十五公里了，可那只狗总能再快一点。"
+      ],
+      "answer": "到八月，他能跑五公里了，可那只狗总能再快一点。",
+      "hideLine": 11,
+      "explain": "five kilometres 是五公里；狗 always a little faster，总是更快一点。"
+    },
+    {
+      "id": "been-training.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "那只狗以前是什么样的？",
+      "options": [
+        "It was fat and lazy.",
+        "It was very fast.",
+        "It was afraid of people."
+      ],
+      "answer": "It was fat and lazy.",
+      "explain": "Mrs Hart 说他以前 fat and lazy，还讨厌散步。"
+    },
+    {
+      "id": "been-training.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "故事最后发生了什么？",
+      "options": [
+        "Leo takes the dog home.",
+        "Leo and the dog run together.",
+        "Leo stops running."
+      ],
+      "answer": "Leo and the dog run together.",
+      "explain": "最后一句说他们总是一起跑五公里。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stamina",
+      "cn": "体力"
+    },
+    {
+      "word": "out of breath",
+      "cn": "上气不接下气"
+    },
+    {
+      "word": "disappear",
+      "cn": "消失"
+    },
+    {
+      "word": "bakery",
+      "cn": "面包店"
+    },
+    {
+      "word": "vet",
+      "cn": "兽医"
+    },
+    {
+      "word": "steal",
+      "cn": "偷"
+    },
+    {
+      "word": "discipline",
+      "cn": "自律"
+    }
+  ]
+}

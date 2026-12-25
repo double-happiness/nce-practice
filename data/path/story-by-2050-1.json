@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "id": "by-2050.st1",
+  "unit": "by-2050",
+  "title": "Next Stop: Bookshop",
+  "titleCn": "下一站：书店",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Ines"
+    },
+    {
+      "id": "paul",
+      "name": "Paul"
+    },
+    {
+      "id": "mayor",
+      "name": "Mayor"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The new metro line was due to open in two years.",
+      "cn": "新地铁线定于两年后开通。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, eleven metres under Mill Street, a digging machine broke through a wall.",
+      "cn": "就在磨坊街地下十一米处，一台挖掘机打穿了一面墙。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Ines, stop the machine! There's a room down here, and it's full of books.",
+      "cn": "伊内丝，让机器停下！这下面有个房间，里面全是书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was a complete bookshop with a desk, a lamp and four thousand books.",
+      "cn": "那是一家完整的书店，有书桌、台灯和四千本书。"
+    },
+    {
+      "speaker": "ines",
+      "en": "The street was raised after the great flood. Everyone had forgotten this shop.",
+      "cn": "大洪水之后，街道被垫高了。大家早就忘了这家店。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "It's very charming, but we're already behind schedule. Dig through it.",
+      "cn": "很有味道，但我们已经落后于计划了。直接挖过去吧。"
+    },
+    {
+      "speaker": "ines",
+      "en": "If we do that, we will have destroyed it by Friday.",
+      "cn": "那样的话，到星期五它就毁掉了。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "And if we go around it, we will have lost a whole year.",
+      "cn": "可要是绕过去，我们就要损失整整一年。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, Ines opened a small notebook on the shop's desk.",
+      "cn": "那天晚上，伊内丝翻开了书桌上的一个小本子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was a list of customers who had never paid for their books.",
+      "cn": "那是一份名单，上面是拿了书却一直没付钱的顾客。"
+    },
+    {
+      "speaker": "ines",
+      "en": "Paul, look at the last name. Hugo Brandt.",
+      "cn": "保罗，你看最后一个名字。雨果·勃兰特。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Brandt? That's the mayor's family name.",
+      "cn": "勃兰特？那可是市长家的姓。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, the mayor came back with his grandfather, who was ninety-six.",
+      "cn": "第二天，市长带着他九十六岁的祖父又来了。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "I took a book on the morning of the flood. I've been meaning to pay ever since.",
+      "cn": "洪水那天早上我拿了一本书。从那以后我一直想把钱付了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He put two coins on the desk, and the mayor looked at the floor.",
+      "cn": "他把两枚硬币放在桌上，市长低头看着地面。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "All right. Move the line.",
+      "cn": "好吧，线路改道。"
+    },
+    {
+      "speaker": "paul",
+      "en": "People are bound to complain about the delay.",
+      "cn": "延期的事，肯定会有人抱怨。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "Let them. In fifty years, nobody will have remembered the delay.",
+      "cn": "让他们抱怨吧。五十年后，没人会记得这次延期。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The line opened one year late, with an extra station called Bookshop.",
+      "cn": "地铁晚了一年开通，多了一站，名叫“书店”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Passengers could borrow a book there and return it at any other stop.",
+      "cn": "乘客可以在那里借书，到任何一站归还。"
+    },
+    {
+      "speaker": "ines",
+      "en": "It was the busiest station on the line by the first winter.",
+      "cn": "到第一个冬天，它已经是全线最热闹的一站了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "And on the desk, under glass, there were still two coins.",
+      "cn": "书桌上的玻璃下面，那两枚硬币还在。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "by-2050.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "书店为什么会在地下？",
+      "options": [
+        "The machine had pushed it down.",
+        "The street level was raised after a flood.",
+        "Someone had built it for metro passengers."
+      ],
+      "answer": "The street level was raised after a flood.",
+      "explain": "伊内丝说，大洪水之后街道垫高了，书店就被埋在下面。"
+    },
+    {
+      "id": "by-2050.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "可要是绕过去，我们就要损失整整一年。",
+        "要是挖过去，我们就要多花一大笔钱。",
+        "要是绕过去，我们下个月就能完工。"
+      ],
+      "answer": "可要是绕过去，我们就要损失整整一年。",
+      "hideLine": 8,
+      "explain": "go around it 是“绕过去”，will have lost a whole year 是“将损失整整一年”。"
+    },
+    {
+      "id": "by-2050.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "雨果为什么一直没有付钱？",
+      "options": [
+        "He didn't like the book.",
+        "His family refused to help him.",
+        "The shop disappeared in the flood."
+      ],
+      "answer": "The shop disappeared in the flood.",
+      "explain": "他拿书的那天早上发生了洪水，书店从此不见了。"
+    },
+    {
+      "id": "by-2050.st1.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "called",
+        "an",
+        "one",
+        "line",
+        "extra",
+        "opened",
+        "with",
+        "The",
+        "year",
+        "station",
+        "late,",
+        "Bookshop."
+      ],
+      "answers": [
+        "The line opened one year late, with an extra station called Bookshop."
+      ],
+      "hideLine": 19,
+      "explain": "with an extra station 说明这条线路多了什么，called Bookshop 说明车站的名字。"
+    },
+    {
+      "id": "by-2050.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "最后玻璃下面放着什么？",
+      "options": [
+        "the list of customers",
+        "the coins that Hugo had paid",
+        "the mayor's metro ticket"
+      ],
+      "answer": "the coins that Hugo had paid",
+      "explain": "雨果把两枚硬币放在书桌上，它们一直被保存在那里。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "metro",
+      "cn": "地铁"
+    },
+    {
+      "word": "dig",
+      "cn": "挖"
+    },
+    {
+      "word": "flood",
+      "cn": "洪水"
+    },
+    {
+      "word": "charming",
+      "cn": "迷人的"
+    },
+    {
+      "word": "go around",
+      "cn": "绕过"
+    },
+    {
+      "word": "coin",
+      "cn": "硬币"
+    },
+    {
+      "word": "delay",
+      "cn": "延误"
+    }
+  ]
+}

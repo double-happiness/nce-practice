@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "id": "this-time-next-year.st1",
+  "unit": "this-time-next-year",
+  "title": "One Minute Ahead",
+  "titleCn": "提前一分钟",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "marcus",
+      "name": "Marcus"
+    },
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "lucy",
+      "name": "Lucy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Marcus bought the cleverest household assistant in the shop and called it Ada.",
+      "cn": "马库斯买了店里最聪明的家庭助手，给它取名叫阿达。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada had one special function. It could predict people's words.",
+      "cn": "阿达有一项特别的功能：能预测人要说的话。"
+    },
+    {
+      "speaker": "ada",
+      "en": "In one minute, you will say, \"I'm hungry.\"",
+      "cn": "一分钟后，您会说：“我饿了。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marcus laughed. A minute later, his stomach made a noise.",
+      "cn": "马库斯笑了。一分钟后，他的肚子叫了一声。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "I'm hungry. Oh! That's amazing!",
+      "cn": "我饿了。哦！太神奇了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For a month, life was easy. The coffee was ready before he asked.",
+      "cn": "有一个月，日子过得很轻松。他还没开口，咖啡就好了。"
+    },
+    {
+      "speaker": "ada",
+      "en": "This time tomorrow, you will be complaining about your boss.",
+      "cn": "明天这个时候，您会在抱怨您的老板。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "I don't complain every day, do I?",
+      "cn": "我没有天天抱怨吧？"
+    },
+    {
+      "speaker": "ada",
+      "en": "You have complained on twenty-six of the last thirty days.",
+      "cn": "过去三十天里，您抱怨了二十六天。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marcus began to notice how often he said the same things.",
+      "cn": "马库斯开始注意到，自己总在重复同样的话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening his sister Lucy rang, as she did every Sunday.",
+      "cn": "那天晚上，妹妹露西打来电话，她每个星期天都会打。"
+    },
+    {
+      "speaker": "ada",
+      "en": "You will say, \"Sorry, I'm busy.\" You always do.",
+      "cn": "您会说：“抱歉，我在忙。”您一向如此。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opened his mouth and closed it again.",
+      "cn": "他张开嘴，又闭上了。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "Lucy! I was hoping you would call. How's your new job?",
+      "cn": "露西！我正盼着你打来呢。新工作怎么样？"
+    },
+    {
+      "speaker": "lucy",
+      "en": "Who is this? What have you done with my brother?",
+      "cn": "你是谁？你把我哥哥怎么了？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They talked for two hours, and Ada said nothing at all.",
+      "cn": "他们聊了两个小时，阿达一句话也没说。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, Marcus changed one sentence every day.",
+      "cn": "从那以后，马库斯每天都改掉一句话。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "Good morning, Ada. I'm going to walk to work and thank my boss.",
+      "cn": "早上好，阿达。我要走路去上班，还要谢谢我的老板。"
+    },
+    {
+      "speaker": "ada",
+      "en": "I did not predict that. My results are getting worse every week.",
+      "cn": "这我没有预测到。我的准确率一周比一周低。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "Do you want me to take you back to the shop?",
+      "cn": "要我把你退回店里吗？"
+    },
+    {
+      "speaker": "ada",
+      "en": "No, thank you. It is much more interesting this way.",
+      "cn": "不用了，谢谢。这样有意思多了。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "You know, I was just going to say that.",
+      "cn": "你知道吗，我正想这么说呢。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "this-time-next-year.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "阿达有什么特别的本领？",
+      "options": [
+        "It can predict what people will say.",
+        "It can cook without a recipe.",
+        "It can make people hungry."
+      ],
+      "answer": "It can predict what people will say.",
+      "explain": "第二行说它能预测人要说的话。"
+    },
+    {
+      "id": "this-time-next-year.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "过去二十六天里，您迟到了三十次。",
+        "过去三十天里，您抱怨了二十六天。",
+        "过去三十天里，您工作了二十六天。"
+      ],
+      "answer": "过去三十天里，您抱怨了二十六天。",
+      "hideLine": 9,
+      "explain": "complained 是抱怨，twenty-six of the last thirty days 是三十天里的二十六天。"
+    },
+    {
+      "id": "this-time-next-year.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "阿达认为马库斯会对露西说什么？",
+      "options": [
+        "He misses her very much.",
+        "He is too busy to talk.",
+        "He will visit her on Sunday."
+      ],
+      "answer": "He is too busy to talk.",
+      "explain": "阿达预言他会说 Sorry, I'm busy。"
+    },
+    {
+      "id": "this-time-next-year.st1.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "did",
+        "not",
+        "predict",
+        "I",
+        "that."
+      ],
+      "answers": [
+        "I did not predict that."
+      ],
+      "hideLine": 19,
+      "explain": "did not 后面用动词原形 predict。"
+    },
+    {
+      "id": "this-time-next-year.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "阿达的预测为什么越来越不准？",
+      "options": [
+        "The machine was old and broken.",
+        "Marcus had begun to say different things.",
+        "Marcus had stopped speaking to it."
+      ],
+      "answer": "Marcus had begun to say different things.",
+      "explain": "他每天改掉一句老话，所以阿达猜不到了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "assistant",
+      "cn": "助手"
+    },
+    {
+      "word": "function",
+      "cn": "功能"
+    },
+    {
+      "word": "stomach",
+      "cn": "肚子；胃"
+    },
+    {
+      "word": "complain",
+      "cn": "抱怨"
+    },
+    {
+      "word": "notice",
+      "cn": "注意到"
+    },
+    {
+      "word": "amazing",
+      "cn": "惊人的"
+    }
+  ]
+}

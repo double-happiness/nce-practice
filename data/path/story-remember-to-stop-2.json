@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "remember-to-stop.st2",
+  "unit": "remember-to-stop",
+  "title": "Sweet Friendship",
+  "titleCn": "甜蜜的友谊",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "gus",
+      "name": "Gus"
+    },
+    {
+      "id": "tim",
+      "name": "Tim"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Gus ate six bars of chocolate a day, and his dentist was getting rich.",
+      "cn": "格斯一天吃六条巧克力，他的牙医都快发财了。"
+    },
+    {
+      "speaker": "gus",
+      "en": "That's it. I'm quitting sugar today.",
+      "cn": "够了，我今天就戒糖。"
+    },
+    {
+      "speaker": "tim",
+      "en": "Good for you! Call me when you have a craving. I'll talk to you until it stops.",
+      "cn": "好样的！想吃的时候就给我打电话，我陪你聊到不想吃为止。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gus called at nine, at eleven and at two.",
+      "cn": "格斯九点打了，十一点打了，两点又打了。"
+    },
+    {
+      "speaker": "gus",
+      "en": "Tim, I'm standing outside a cake shop. Help!",
+      "cn": "蒂姆，我正站在蛋糕店外面。救命！"
+    },
+    {
+      "speaker": "tim",
+      "en": "Try to breathe slowly. Now, what can you see?",
+      "cn": "尽量慢慢呼吸。好，你看见了什么？"
+    },
+    {
+      "speaker": "gus",
+      "en": "A lemon cake with white cream and fresh strawberries.",
+      "cn": "一个柠檬蛋糕，上面有白奶油和新鲜草莓。"
+    },
+    {
+      "speaker": "tim",
+      "en": "Oh. That sounds really good. Keep walking, Gus.",
+      "cn": "哦，听着真不错。继续往前走，格斯。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gus walked home. But Tim put on his coat and went out.",
+      "cn": "格斯走回了家。可是蒂姆穿上外套出了门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was the same every day. Gus described the cakes, and Tim listened hungrily.",
+      "cn": "每天都是这样。格斯描述蛋糕，蒂姆饿着肚子听。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After two months, the friends met for a walk in the park.",
+      "cn": "两个月后，两个朋友约在公园散步。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gus was thin and full of energy. Tim stopped to rest at every bench.",
+      "cn": "格斯瘦了，精力充沛。蒂姆每到一张长椅就要停下来歇一歇。"
+    },
+    {
+      "speaker": "gus",
+      "en": "Tim, is that a new coat?",
+      "cn": "蒂姆，这是新外套吗？"
+    },
+    {
+      "speaker": "tim",
+      "en": "Yes. I can't close the old one. I've put on eight kilos.",
+      "cn": "对，旧的那件扣不上了。我胖了八公斤。"
+    },
+    {
+      "speaker": "gus",
+      "en": "How did that happen? You don't even like sweet things!",
+      "cn": "怎么会这样？你又不爱吃甜的！"
+    },
+    {
+      "speaker": "tim",
+      "en": "I didn't. Then you called me two hundred times about cake.",
+      "cn": "以前是不爱吃。后来你给我打了两百次电话聊蛋糕。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gus felt terrible for a moment. Then he had an idea.",
+      "cn": "格斯愧疚了一会儿，然后想到了一个主意。"
+    },
+    {
+      "speaker": "gus",
+      "en": "It's your turn. When you want cake, call me. I'll talk about cabbage.",
+      "cn": "这回轮到你了。你想吃蛋糕就打给我，我跟你聊卷心菜。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "remember-to-stop.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "蒂姆打算怎么帮格斯？",
+      "options": [
+        "Take him to the dentist",
+        "Talk to him on the phone",
+        "Hide his chocolate"
+      ],
+      "answer": "Talk to him on the phone",
+      "explain": "他说 Call me when you have a craving。"
+    },
+    {
+      "id": "remember-to-stop.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "一杯柠檬茶，还有白面包和草莓酱。",
+        "一个草莓蛋糕，上面有黄奶油和新鲜柠檬。",
+        "一个柠檬蛋糕，上面有白奶油和新鲜草莓。"
+      ],
+      "answer": "一个柠檬蛋糕，上面有白奶油和新鲜草莓。",
+      "hideLine": 7,
+      "explain": "lemon cake 是柠檬蛋糕，cream 是奶油，strawberries 是草莓。"
+    },
+    {
+      "id": "remember-to-stop.st2.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "你猜蒂姆出门去做什么了？",
+      "options": [
+        "To buy some cake",
+        "To meet Gus",
+        "To see a doctor"
+      ],
+      "answer": "To buy some cake",
+      "explain": "他说蛋糕听起来真不错，接着就穿上外套出门了。"
+    },
+    {
+      "id": "remember-to-stop.st2.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "I",
+        "close",
+        "old",
+        "can't",
+        "one."
+      ],
+      "answers": [
+        "I can't close the old one."
+      ],
+      "hideLine": 14,
+      "explain": "can't 后面接动词原形，the old one 指那件旧外套。"
+    },
+    {
+      "id": "remember-to-stop.st2.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "格斯为什么要聊卷心菜？",
+      "options": [
+        "It is cheaper than cake",
+        "It is Tim's favourite food",
+        "It won't make Tim hungry for cake"
+      ],
+      "answer": "It won't make Tim hungry for cake",
+      "explain": "蒂姆听蛋糕听馋了，聊卷心菜就不会让他想吃甜的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "craving",
+      "cn": "强烈的渴望"
+    },
+    {
+      "word": "quit",
+      "cn": "戒掉"
+    },
+    {
+      "word": "cream",
+      "cn": "奶油"
+    },
+    {
+      "word": "bench",
+      "cn": "长椅"
+    },
+    {
+      "word": "put on eight kilos",
+      "cn": "胖了八公斤"
+    },
+    {
+      "word": "cabbage",
+      "cn": "卷心菜"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "this-time-next-year.st2",
+  "unit": "this-time-next-year",
+  "title": "A Letter to Myself",
+  "titleCn": "写给自己的信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "elif",
+      "name": "Elif"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On her last day in the old flat, Elif wrote a letter to herself.",
+      "cn": "在旧公寓的最后一天，埃利夫给自己写了一封信。"
+    },
+    {
+      "speaker": "elif",
+      "en": "\"Dear me, this time next year you will be living in Lisbon.",
+      "cn": "“亲爱的我，明年这个时候，你会住在里斯本。"
+    },
+    {
+      "speaker": "elif",
+      "en": "You will be working in a small restaurant and speaking perfect Portuguese.\"",
+      "cn": "你会在一家小餐馆工作，说一口流利的葡萄牙语。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She asked a website to post it exactly one year later.",
+      "cn": "她委托一个网站，整整一年后把信寄出。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then her plans fell apart. The restaurant closed before she even arrived.",
+      "cn": "后来她的计划全乱了。她还没到，餐馆就关门了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She stayed in her home town, found a job in a bakery and forgot the letter.",
+      "cn": "她留在家乡，在面包店找了份工作，忘掉了那封信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A year later, a strange envelope came through her parents' door.",
+      "cn": "一年后，一个陌生的信封塞进了她父母家的门。"
+    },
+    {
+      "speaker": "sam",
+      "en": "\"Dear Elif, I'm sorry, but I opened your letter by mistake.\"",
+      "cn": "“亲爱的埃利夫，很抱歉，我误拆了你的信。”"
+    },
+    {
+      "speaker": "sam",
+      "en": "\"It came to your old flat, and I live here now.\"",
+      "cn": "“信寄到了你的旧公寓，现在是我住在这里。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sam's letter was three pages long and full of questions.",
+      "cn": "萨姆的信有三页长，满是问题。"
+    },
+    {
+      "speaker": "sam",
+      "en": "\"Are you in Lisbon? Is your Portuguese perfect? I need to know the ending!\"",
+      "cn": "“你在里斯本吗？你的葡萄牙语流利了吗？我得知道结局！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Elif felt embarrassed, but she picked up a pen.",
+      "cn": "埃利夫觉得很难为情，但她还是拿起了笔。"
+    },
+    {
+      "speaker": "elif",
+      "en": "\"Dear Sam, none of it happened. I sell bread, and I know four words.\"",
+      "cn": "“亲爱的萨姆，一件都没有实现。我在卖面包，只会四个词。”"
+    },
+    {
+      "speaker": "sam",
+      "en": "\"Four is a good start. Why don't we learn the fifth one together?\"",
+      "cn": "“四个就是好的开始。我们一起学第五个怎么样？”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sam was looking for somebody to share the flat, and the rent was low.",
+      "cn": "萨姆正在找人合租，而且房租很便宜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Elif moved back into her own old room.",
+      "cn": "于是埃利夫搬回了自己从前的房间。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every evening they burned dinner and practised Portuguese verbs.",
+      "cn": "每天晚上，他们一边把饭烧糊，一边练葡萄牙语动词。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the last night of the year, they wrote a new letter.",
+      "cn": "那一年的最后一晚，他们写了一封新的信。"
+    },
+    {
+      "speaker": "elif",
+      "en": "\"Dear us, this time next year we are likely to be somewhere unexpected.\"",
+      "cn": "“亲爱的我们，明年这个时候，我们很可能会在一个意想不到的地方。”"
+    },
+    {
+      "speaker": "sam",
+      "en": "And what if a stranger opens it again?",
+      "cn": "要是又被陌生人拆开了呢？"
+    },
+    {
+      "speaker": "elif",
+      "en": "Then I hope they write back.",
+      "cn": "那我希望那个人也会回信。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "this-time-next-year.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "埃利夫原来打算做什么？",
+      "options": [
+        "Work in a restaurant in Lisbon.",
+        "Open a website in her old flat.",
+        "Write a book about Portugal."
+      ],
+      "answer": "Work in a restaurant in Lisbon.",
+      "explain": "信里写她会住在里斯本，在一家小餐馆工作。"
+    },
+    {
+      "id": "this-time-next-year.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“信寄到了你父母家，现在我就住在隔壁。”",
+        "“信寄到了你的旧公寓，现在是我住在这里。”",
+        "“信寄到了我的办公室，现在它在我这里。”"
+      ],
+      "answer": "“信寄到了你的旧公寓，现在是我住在这里。”",
+      "hideLine": 9,
+      "explain": "your old flat 是“你的旧公寓”，I live here now 是“我现在住这儿”。"
+    },
+    {
+      "id": "this-time-next-year.st2.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "埃利夫在回信里说了什么？",
+      "options": [
+        "Her plans had not worked out.",
+        "She was writing from Lisbon.",
+        "She wanted her old flat back."
+      ],
+      "answer": "Her plans had not worked out.",
+      "explain": "none of it happened 表示信里的计划都没有实现。"
+    },
+    {
+      "id": "this-time-next-year.st2.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "her",
+        "own",
+        "Elif",
+        "old",
+        "room.",
+        "moved",
+        "into",
+        "So",
+        "back"
+      ],
+      "answers": [
+        "So Elif moved back into her own old room."
+      ],
+      "hideLine": 16,
+      "explain": "moved back into 是“搬回”，own 放在 old 前面。"
+    },
+    {
+      "id": "this-time-next-year.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "埃利夫为什么希望陌生人回信？",
+      "options": [
+        "She had forgotten what she wrote.",
+        "A stranger's reply had changed her life for the better.",
+        "She wanted to find the lost envelope."
+      ],
+      "answer": "A stranger's reply had changed her life for the better.",
+      "explain": "正是萨姆的回信，让她有了新朋友和新的生活。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "Portuguese",
+      "cn": "葡萄牙语"
+    },
+    {
+      "word": "bakery",
+      "cn": "面包店"
+    },
+    {
+      "word": "rent",
+      "cn": "房租"
+    },
+    {
+      "word": "embarrassed",
+      "cn": "难为情的"
+    },
+    {
+      "word": "unexpected",
+      "cn": "意想不到的"
+    }
+  ]
+}

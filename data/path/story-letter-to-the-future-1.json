@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "letter-to-the-future.st1",
+  "unit": "letter-to-the-future",
+  "title": "We Have Borrowed It",
+  "titleCn": "东西我们借走了",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mayor",
+      "name": "Mayor Quill"
+    },
+    {
+      "id": "clerk",
+      "name": "Tess"
+    },
+    {
+      "id": "old",
+      "name": "Mrs Abbot"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On the town's birthday, two hundred people watched a crane lift a steel box out of the ground.",
+      "cn": "建镇纪念日那天，两百个人看着吊车把一个钢箱从地下吊了出来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It had been buried fifty years before, and the mayor had prepared a very long speech.",
+      "cn": "箱子是五十年前埋下的，镇长准备了一篇很长的演讲稿。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "Never have we been so close to our own past!",
+      "cn": "我们从未离自己的过去这么近！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The lid came off. Inside, there was no gold, no newspaper and no photograph.",
+      "cn": "盖子打开了。里面没有金子，没有报纸，也没有照片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was one piece of paper. Tess, the town clerk, read it aloud.",
+      "cn": "只有一张纸。镇政府的办事员苔丝把它大声念了出来。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "\"Sorry. We have borrowed the things. We will bring them back.\"",
+      "cn": "“对不起，东西我们借走了。我们会还回来的。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Somebody laughed. The mayor put his speech away, page by page.",
+      "cn": "有人笑了出来。镇长一页一页地收起了演讲稿。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "We have been robbed by people who said sorry!",
+      "cn": "我们被人偷了，小偷居然还道了歉！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The old records listed what had been buried: coats, blankets, boots and forty tins of food.",
+      "cn": "旧档案上列着当年埋下的东西：大衣、毯子、靴子，还有四十罐食品。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "That's odd. It says that the box was closed in October. What happened that winter?",
+      "cn": "奇怪。上面说箱子是十月封上的。那年冬天出了什么事？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody knew. Then an old woman at the back put up her hand.",
+      "cn": "没有人知道。这时，后排一位老太太举起了手。"
+    },
+    {
+      "speaker": "old",
+      "en": "The river came. Eleven families lost everything in one night.",
+      "cn": "河水来了。一夜之间，十一户人家什么都没了。"
+    },
+    {
+      "speaker": "old",
+      "en": "The roads were cut, the shops were under water, and the children were cold.",
+      "cn": "路断了，商店泡在水里，孩子们都冻坏了。"
+    },
+    {
+      "speaker": "old",
+      "en": "Then my father remembered that there was a box full of warm coats, waiting for people who weren't born yet.",
+      "cn": "后来我父亲想起来，有一箱暖和的大衣，正等着还没出生的人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It had gone very quiet.",
+      "cn": "四周变得非常安静。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "He wrote the note?",
+      "cn": "纸条是他写的？"
+    },
+    {
+      "speaker": "old",
+      "en": "He did, and he meant to put everything back. But a coat that has been worn by six children isn't much of a present.",
+      "cn": "是他写的，他本来打算全部还回去。可是一件六个孩子穿过的大衣，实在不像样的礼物。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "And are any of those children still here?",
+      "cn": "那些孩子现在还有人在这儿吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Abbot looked around the square and pointed. The baker. The bus driver. The mayor's own mother.",
+      "cn": "阿博特太太环视广场，一个个指了过去：面包师，公交司机，还有镇长自己的母亲。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The mayor did not give his speech. He took off his coat, folded it and laid it in the box.",
+      "cn": "镇长没有演讲。他脱下大衣，叠好，放进了箱子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By the end of the afternoon, the box was so full that two men had to sit on the lid.",
+      "cn": "到傍晚时，箱子塞得满满的，得两个人坐在盖子上才合得上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tess added a new note on top: \"Dear friends, please borrow these if you need them.\"",
+      "cn": "苔丝在最上面放了一张新纸条：“亲爱的朋友，如有需要，请尽管借用。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "letter-to-the-future.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "箱子里有什么？",
+      "options": [
+        "The mayor's speech.",
+        "Gold and old newspapers.",
+        "Only a note."
+      ],
+      "answer": "Only a note.",
+      "explain": "里面只有一张纸条。"
+    },
+    {
+      "id": "letter-to-the-future.st1.c2",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "that",
+        "happened",
+        "What",
+        "winter?"
+      ],
+      "answers": [
+        "What happened that winter?"
+      ],
+      "hideLine": 10,
+      "explain": "what 作主语时直接接动词，不用 did。"
+    },
+    {
+      "id": "letter-to-the-future.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "箱子里的东西当年用来做什么了？",
+      "options": [
+        "Helping families after a flood.",
+        "Filling a museum.",
+        "Paying for a new road."
+      ],
+      "answer": "Helping families after a flood.",
+      "explain": "洪水让十一户人家一无所有，她父亲想起了箱里的大衣。"
+    },
+    {
+      "id": "letter-to-the-future.st1.c4",
+      "afterLine": 17,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "是他写的，可他从没打算还东西。六个孩子每人都得到了一件新大衣当礼物。",
+        "是他写的，他本来打算全部还回去。可是一件六个孩子穿过的大衣，实在不像样的礼物。",
+        "不是他写的，不过他本来打算还回去。可是六件大衣都被孩子们弄丢了。"
+      ],
+      "answer": "是他写的，他本来打算全部还回去。可是一件六个孩子穿过的大衣，实在不像样的礼物。",
+      "hideLine": 17,
+      "explain": "meant to put everything back 是“打算全部还回去”。"
+    },
+    {
+      "id": "letter-to-the-future.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "镇长为什么把大衣放进箱子？",
+      "options": [
+        "The day had become too hot.",
+        "His mother told him to do it.",
+        "He understood what the box was really for."
+      ],
+      "answer": "He understood what the box was really for.",
+      "explain": "听完故事，他明白这个箱子最大的意义是帮助有需要的人。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "crane",
+      "cn": "吊车"
+    },
+    {
+      "word": "lid",
+      "cn": "盖子"
+    },
+    {
+      "word": "town clerk",
+      "cn": "镇政府办事员"
+    },
+    {
+      "word": "flood",
+      "cn": "洪水"
+    },
+    {
+      "word": "fold",
+      "cn": "叠"
+    }
+  ]
+}

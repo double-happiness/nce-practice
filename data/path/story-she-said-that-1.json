@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "she-said-that.st1",
+  "unit": "she-said-that",
+  "title": "Eight Phones Later",
+  "titleCn": "传过八个人之后",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "max",
+      "name": "Max"
+    },
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "raj",
+      "name": "Raj"
+    },
+    {
+      "id": "boss",
+      "name": "Mrs Cole"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Max had a headache on Monday evening. He phoned his colleague Ivy.",
+      "cn": "星期一晚上，马克斯头疼。他给同事艾维打了电话。"
+    },
+    {
+      "speaker": "max",
+      "en": "I might be a bit late tomorrow. Please tell the others.",
+      "cn": "我明天可能会晚到一会儿。请告诉其他人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy was cooking, so she sent a quick message to Raj.",
+      "cn": "艾维正在做饭，就匆匆给拉吉发了条消息。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Max said that he was ill and might not come early.",
+      "cn": "马克斯说他病了，可能不会早来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Raj told Tina. Tina told Paul. Every version was a little bigger.",
+      "cn": "拉吉告诉了蒂娜，蒂娜告诉了保罗。每个说法都比上一个夸张一点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Paul said that Max was in hospital.",
+      "cn": "保罗说马克斯住院了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next person said that he had lost his memory.",
+      "cn": "下一个人说他失忆了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By midnight, the news had passed through eight phones.",
+      "cn": "到了半夜，这个消息已经传过了八部手机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At nine the next morning, Mrs Cole stood in front of the team.",
+      "cn": "第二天早上九点，科尔太太站在全组人面前。"
+    },
+    {
+      "speaker": "boss",
+      "en": "I have some very sad news. Max is never coming back.",
+      "cn": "我有个非常难过的消息。马克斯再也不回来了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tina began to cry. Raj put a large card and some flowers on Max's desk.",
+      "cn": "蒂娜哭了起来。拉吉在马克斯的桌上放了一张大卡片和一些花。"
+    },
+    {
+      "speaker": "raj",
+      "en": "He told me that he loved this job.",
+      "cn": "他跟我说过他很爱这份工作。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy looked confused. That was not her message at all.",
+      "cn": "艾维一脸困惑。这根本不是她传出去的话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At ten past nine, the door opened, and Max walked in with a coffee.",
+      "cn": "九点十分，门开了，马克斯端着咖啡走了进来。"
+    },
+    {
+      "speaker": "max",
+      "en": "Good morning. Sorry I'm late. Is it somebody's birthday?",
+      "cn": "早上好。抱歉我迟到了。今天有谁过生日吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody said a word. Then everybody looked at Ivy.",
+      "cn": "没有人说话。然后大家都看向了艾维。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Don't look at me! I only told one person.",
+      "cn": "别看我！我只告诉了一个人。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Max, sit down. According to this team, you are a ghost.",
+      "cn": "马克斯，坐吧。照这个团队的说法，你已经是个鬼了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Max read the card slowly and smiled.",
+      "cn": "马克斯慢慢读完卡片，笑了。"
+    },
+    {
+      "speaker": "max",
+      "en": "These are such kind words. I should be late more often.",
+      "cn": "这些话真暖心。我应该多迟到几次。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "she-said-that.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "马克斯自己到底说了什么？",
+      "options": [
+        "He might be a bit late",
+        "He wanted a new job",
+        "He was very ill"
+      ],
+      "answer": "He might be a bit late",
+      "explain": "第 2 行他只说 I might be a bit late tomorrow。"
+    },
+    {
+      "id": "she-said-that.st1.c2",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "person",
+        "he",
+        "memory.",
+        "lost",
+        "his",
+        "The",
+        "had",
+        "said",
+        "next",
+        "that"
+      ],
+      "answers": [
+        "The next person said that he had lost his memory."
+      ],
+      "hideLine": 7,
+      "explain": "said that 后面用 had + 过去分词，表示转述之前已经发生的事。"
+    },
+    {
+      "id": "she-said-that.st1.c3",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我有个非常难过的消息。马克斯再也不回来了。",
+        "我有个难过的消息。马克斯今天会晚到。",
+        "我有个好消息。马克斯很快就回来了。"
+      ],
+      "answer": "我有个非常难过的消息。马克斯再也不回来了。",
+      "hideLine": 10,
+      "explain": "sad news 是“难过的消息”，never coming back 是“再也不回来了”。"
+    },
+    {
+      "id": "she-said-that.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "马克斯为什么问是不是有人过生日？",
+      "options": [
+        "He saw the flowers and the card",
+        "Tina gave him a cake",
+        "He forgot his own birthday"
+      ],
+      "answer": "He saw the flowers and the card",
+      "explain": "拉吉在他桌上放了卡片和花，他不知道那是给他的。"
+    },
+    {
+      "id": "she-said-that.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "故事里的消息为什么会变成这样？",
+      "options": [
+        "Mrs Cole made it up",
+        "Each person changed it a little",
+        "Max told eight different stories"
+      ],
+      "answer": "Each person changed it a little",
+      "explain": "每传一次，说法就夸大一点，最后完全走了样。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "headache",
+      "cn": "头疼"
+    },
+    {
+      "word": "colleague",
+      "cn": "同事"
+    },
+    {
+      "word": "version",
+      "cn": "版本；说法"
+    },
+    {
+      "word": "memory",
+      "cn": "记忆"
+    },
+    {
+      "word": "confused",
+      "cn": "困惑的"
+    },
+    {
+      "word": "according to",
+      "cn": "据……说"
+    }
+  ]
+}

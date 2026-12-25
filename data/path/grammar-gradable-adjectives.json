@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "gradable-adjectives",
+  "points": [
+    {
+      "id": "gradable-adjectives.g1",
+      "title": "普通形容词和极端形容词",
+      "explain": "cold、tired 有高有低，可以说 a bit cold、very cold。freezing、exhausted 本身就是“非常冷、非常累”，叫极端形容词，前面不加 very，也不用比较级。really 两类都能修饰。",
+      "pattern": "very + 普通形容词；absolutely + 极端形容词",
+      "examples": [
+        {
+          "en": "I'm very tired, but my brother is absolutely exhausted.",
+          "cn": "我很累，而我弟弟是彻底累垮了。"
+        },
+        {
+          "en": "The soup was really delicious.",
+          "cn": "那汤真是美味极了。"
+        },
+        {
+          "en": "Her flat is tiny, but the balcony is enormous.",
+          "cn": "她的公寓很小，阳台却特别大。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The film was very terrible.",
+          "right": "The film was absolutely terrible.",
+          "why": "terrible 是极端形容词，不用 very。"
+        },
+        {
+          "wrong": "This lake is more enormous than that one.",
+          "right": "This lake is bigger than that one.",
+          "why": "极端形容词一般不用比较级。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "gradable-adjectives.g1.q1",
+          "stem": "The water is ___ freezing. Don't jump in!",
+          "cn": "水冰冷刺骨，别往里跳！",
+          "options": [
+            "absolutely",
+            "a bit",
+            "fairly",
+            "very"
+          ],
+          "answer": "absolutely",
+          "explain": "freezing 是极端形容词，用 absolutely 加强。"
+        },
+        {
+          "id": "gradable-adjectives.g1.q2",
+          "stem": "He was very ___ when he saw the bill.",
+          "cn": "他看到账单时非常生气。",
+          "options": [
+            "furious",
+            "devastated",
+            "angry",
+            "ecstatic"
+          ],
+          "answer": "angry",
+          "explain": "very 后面用可分级形容词 angry。"
+        },
+        {
+          "id": "gradable-adjectives.g1.q3",
+          "stem": "Is it big? It's not just big, it's ___!",
+          "cn": "它大吗？不只是大，是巨大！",
+          "options": [
+            "quite big",
+            "gigantic",
+            "bigger",
+            "large"
+          ],
+          "answer": "gigantic",
+          "explain": "要比 big 更强，用极端形容词 gigantic。"
+        }
+      ],
+      "related": [
+        "形容词"
+      ]
+    },
+    {
+      "id": "gradable-adjectives.g2",
+      "title": "固定的好搭档：哪个副词配哪个形容词",
+      "explain": "fairly、rather 配普通形容词；utterly、completely 多配极端形容词，或 different、wrong 这类词。另有固定搭配：bitterly cold、highly unlikely。两个词要当一个词组来记。",
+      "pattern": "bitterly cold；highly unlikely；fairly certain；utterly ridiculous",
+      "examples": [
+        {
+          "en": "We are deeply sorry for the delay.",
+          "cn": "对于延误，我们深表歉意。"
+        },
+        {
+          "en": "It's highly likely that prices will fall.",
+          "cn": "价格很可能会下跌。"
+        },
+        {
+          "en": "The instructions were utterly useless.",
+          "cn": "那份说明书一点用都没有。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It is bitterly hot today.",
+          "right": "It is extremely hot today.",
+          "why": "bitterly 只和 cold、disappointed 等搭配。"
+        },
+        {
+          "wrong": "The answer is slightly perfect.",
+          "right": "The answer is absolutely perfect.",
+          "why": "perfect 是极端形容词，不能用 slightly。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "gradable-adjectives.g2.q1",
+          "stem": "It is ___ unlikely that anyone will notice.",
+          "cn": "极不可能有人会注意到。",
+          "options": [
+            "tightly",
+            "heavily",
+            "bitterly",
+            "highly"
+          ],
+          "answer": "highly",
+          "explain": "“极不可能”的固定搭配是 highly unlikely。"
+        },
+        {
+          "id": "gradable-adjectives.g2.q2",
+          "stem": "January nights there are ___ cold.",
+          "cn": "那里一月的夜晚严寒刺骨。",
+          "options": [
+            "utter",
+            "highly",
+            "bitterly",
+            "strongly"
+          ],
+          "answer": "bitterly",
+          "explain": "“严寒”的固定搭配是 bitterly cold。"
+        },
+        {
+          "id": "gradable-adjectives.g2.q3",
+          "stem": "His second story was ___ different from his first.",
+          "cn": "他第二次的说法和第一次完全不同。",
+          "options": [
+            "complete",
+            "bitterly",
+            "highly",
+            "completely"
+          ],
+          "answer": "completely",
+          "explain": "different 常和 completely 搭配。"
+        }
+      ],
+      "related": [
+        "形容词"
+      ]
+    },
+    {
+      "id": "gradable-adjectives.g3",
+      "title": "quite 的两种意思",
+      "explain": "quite 要看后面的词。跟 good、small、funny 这类普通形容词，意思是“相当”，比 very 弱。跟 impossible、right、different 这类词，意思是“完全”。有名词时说 quite a long walk。别和 quiet 混淆。",
+      "pattern": "quite + 普通形容词 = 相当；quite + 极端形容词 = 完全",
+      "examples": [
+        {
+          "en": "The exam was quite easy, but the last question was tricky.",
+          "cn": "考试还算简单，不过最后一题有点难。"
+        },
+        {
+          "en": "I'm sorry, but that is quite out of the question.",
+          "cn": "抱歉，那是完全不可能的。"
+        },
+        {
+          "en": "He's quite a good cook.",
+          "cn": "他厨艺相当不错。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It was a quite long meeting for me.",
+          "right": "It was quite a long meeting for me.",
+          "why": "通常说 quite a + 形容词 + 名词。"
+        },
+        {
+          "wrong": "Please be quite; the baby is asleep.",
+          "right": "Please be quiet; the baby is asleep.",
+          "why": "“安静的”是 quiet，不是 quite。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "gradable-adjectives.g3.q1",
+          "stem": "It's ___ long journey, so bring a book.",
+          "cn": "路途相当远，带本书吧。",
+          "options": [
+            "quite a",
+            "quiet a",
+            "quite",
+            "a quiet"
+          ],
+          "answer": "quite a",
+          "explain": "quite 放在 a 前面。"
+        },
+        {
+          "id": "gradable-adjectives.g3.q2",
+          "stem": "\"Is it finished?\" \"Not ___. I need ten more minutes.\"",
+          "cn": "“做完了吗？”“还没完全好，再给我十分钟。”",
+          "options": [
+            "quite",
+            "quiet",
+            "utter",
+            "very"
+          ],
+          "answer": "quite",
+          "explain": "not quite 表示“还没完全”。"
+        },
+        {
+          "id": "gradable-adjectives.g3.q3",
+          "stem": "You're quite ___! I hadn't thought of that.",
+          "cn": "你说得完全对！我没想到这一点。",
+          "options": [
+            "rights",
+            "right",
+            "rightly",
+            "more right"
+          ],
+          "answer": "right",
+          "explain": "quite right 是“完全正确”。"
+        }
+      ],
+      "related": [
+        "形容词"
+      ]
+    }
+  ]
+}

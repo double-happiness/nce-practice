@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "id": "it-is-said-that.st2",
+  "unit": "it-is-said-that",
+  "title": "The Swan on Platform Four",
+  "titleCn": "四号站台的天鹅",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nadia",
+      "name": "Nadia"
+    },
+    {
+      "id": "boss",
+      "name": "Mr Finch"
+    },
+    {
+      "id": "clerk",
+      "name": "Station clerk"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nadia checked facts for a national newspaper. She trusted nobody, not even her own memory.",
+      "cn": "娜迪娅在一家全国性报社负责核查事实。她谁也不信，连自己的记忆都不信。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Here's one for you. A swan is said to have taken the train from Milford to the sea.",
+      "cn": "这个交给你。据说有只天鹅从米尔福德坐火车去了海边。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "A swan? With a ticket?",
+      "cn": "天鹅？还买了票？"
+    },
+    {
+      "speaker": "boss",
+      "en": "People love it. It has been in three books and a school play. Find out if it's true.",
+      "cn": "大家都爱这个故事。它上过三本书，还进了一出校园剧。去查查是不是真的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The first book quoted the second book. The second book quoted the third.",
+      "cn": "第一本书引用了第二本，第二本又引用了第三本。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The third book thanked \"a railway magazine\", so Nadia spent two days in a cold library.",
+      "cn": "第三本书感谢的是“一本铁路杂志”，于是娜迪娅在冰冷的图书馆里待了两天。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The magazine said only this: \"The swan was reported to be very polite.\"",
+      "cn": "杂志上只写了一句：“据报道，那只天鹅很有礼貌。”"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Reported by whom? Why does nobody ever write that down?",
+      "cn": "谁报道的？怎么从来没人把这个写下来？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She took the train to Milford and talked to the oldest clerk at the station.",
+      "cn": "她坐火车去了米尔福德，找到车站里年纪最大的职员。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "The swan? Oh yes. It began with a notice on Platform Four, about twenty-five years ago.",
+      "cn": "天鹅？哦，有的。那是从四号站台的一张告示开始的，大约二十五年前。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "We kept it. It always made the passengers laugh.",
+      "cn": "我们把它留了下来，乘客看了总会笑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opened a drawer and took out a yellow piece of paper.",
+      "cn": "他打开抽屉，拿出一张发黄的纸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"PLEASE LET THE SWAN SIT DOWN,\" it said. \"HE HAS PAID.\"",
+      "cn": "上面写着：“请让天鹅坐下，他买过票了。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nadia stared at the paper. The letter S was written backwards every time.",
+      "cn": "娜迪娅盯着那张纸。上面每个字母 S 都写反了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She stepped outside and phoned her mother.",
+      "cn": "她走到外面，给妈妈打了个电话。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Mum, did I use to write my S backwards?",
+      "cn": "妈，我以前写 S 是不是总写反？"
+    },
+    {
+      "speaker": "mum",
+      "en": "Until you were eight! You wrote notices for everything. You even wrote one for the cat.",
+      "cn": "一直写反到八岁！你什么都要写张告示，连猫都有一张。"
+    },
+    {
+      "speaker": "mum",
+      "en": "And one for a swan, I think. We missed our train that day because of you.",
+      "cn": "好像还给一只天鹅写过。那天就因为你，我们没赶上火车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, Mr Finch was waiting at her desk.",
+      "cn": "第二天早上，芬奇先生在她的办公桌旁等着。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Well? Did you find a credible source?",
+      "cn": "怎么样？找到可信的消息来源了吗？"
+    },
+    {
+      "speaker": "nadia",
+      "en": "I found the source. I'm afraid she isn't credible at all.",
+      "cn": "来源找到了。恐怕她一点也不可信。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "She was six years old, and she is asking for a day off.",
+      "cn": "她当时六岁，而且她现在想请一天假。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "it-is-said-that.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "芬奇先生要娜迪娅做什么？",
+      "options": [
+        "Buy a train ticket",
+        "Check an old story",
+        "Write a school play"
+      ],
+      "answer": "Check an old story",
+      "explain": "他说 Find out if it's true，就是去核实这个故事。"
+    },
+    {
+      "id": "it-is-said-that.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "报道了谁？为什么人人都要写下来？",
+        "谁报道的？怎么从来没人把这个写下来？",
+        "是谁送来的？为什么没有人坐下来？"
+      ],
+      "answer": "谁报道的？怎么从来没人把这个写下来？",
+      "hideLine": 8,
+      "explain": "Reported by whom 问的是“由谁报道的”，write down 是“写下来”。"
+    },
+    {
+      "id": "it-is-said-that.st2.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "这个传说最早来自哪里？",
+      "options": [
+        "A school play",
+        "A notice at the station",
+        "A railway magazine"
+      ],
+      "answer": "A notice at the station",
+      "explain": "职员说故事是从四号站台的一张告示开始的。"
+    },
+    {
+      "id": "it-is-said-that.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "because",
+        "that day",
+        "of",
+        "you.",
+        "We",
+        "missed",
+        "our train"
+      ],
+      "answers": [
+        "We missed our train that day because of you."
+      ],
+      "hideLine": 18,
+      "explain": "because of 后面接代词 you，that day 放在宾语后面。"
+    },
+    {
+      "id": "it-is-said-that.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "谣言的源头是谁？",
+      "options": [
+        "Nadia's mother",
+        "Nadia herself",
+        "The station clerk"
+      ],
+      "answer": "Nadia herself",
+      "explain": "告示上写反的 S 和妈妈的话，说明是娜迪娅自己六岁时写的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "swan",
+      "cn": "天鹅"
+    },
+    {
+      "word": "quote",
+      "cn": "引用"
+    },
+    {
+      "word": "clerk",
+      "cn": "职员"
+    },
+    {
+      "word": "notice",
+      "cn": "告示"
+    },
+    {
+      "word": "drawer",
+      "cn": "抽屉"
+    },
+    {
+      "word": "backwards",
+      "cn": "反着"
+    },
+    {
+      "word": "source",
+      "cn": "消息来源"
+    }
+  ]
+}

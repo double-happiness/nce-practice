@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "places-where.st1",
+  "unit": "places-where",
+  "title": "Three Days Without Bars",
+  "titleCn": "没有信号的三天",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mum booked a wooden house in a forest where no phone worked.",
+      "cn": "妈妈在森林里订了一座木屋，那里手机完全没信号。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Three days with no internet. We'll talk, walk and play cards.",
+      "cn": "三天不上网。我们可以聊天、散步、打牌。"
+    },
+    {
+      "speaker": "leo",
+      "en": "What about the game I play every night?",
+      "cn": "那我每晚都玩的游戏怎么办？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Young people today! In my time, we looked at the stars.",
+      "cn": "现在的年轻人啊！我们那会儿，看的是星星。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the first morning, Leo built a fire, and Zoe found a frog.",
+      "cn": "第一天早上，利奥生起了火，佐伊发现了一只青蛙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grandpa stood on a chair and held his phone near the ceiling.",
+      "cn": "爷爷站在椅子上，把手机举到天花板边上。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Grandpa, what are you doing up there?",
+      "cn": "爷爷，你在上面干什么呢？"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Nothing. I'm checking the roof.",
+      "cn": "没什么，我在检查屋顶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the second day, he walked to the top of the hill four times.",
+      "cn": "第二天，他往山顶上跑了四趟。"
+    },
+    {
+      "speaker": "mum",
+      "en": "He says he loves the view. I've never seen him walk so fast.",
+      "cn": "他说他喜欢那儿的风景。我从没见他走得这么快。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night there was a cry from the kitchen.",
+      "cn": "那天夜里，厨房里传来一声大叫。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "I can't do it any more! I need the internet!",
+      "cn": "我受不了了！我要上网！"
+    },
+    {
+      "speaker": "leo",
+      "en": "You, Grandpa? You don't even like phones.",
+      "cn": "爷爷，是你？你连手机都不喜欢啊。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "There's a woman in Canada whose name I don't know.",
+      "cn": "加拿大有一位女士，我不知道她叫什么。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "We play chess online. It's my move, and I only have three days.",
+      "cn": "我们在网上下棋。该我走了，而我只有三天时间。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Three days? It's the evening of day two!",
+      "cn": "三天？现在已经是第二天晚上了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six in the morning, the whole family climbed onto the roof of the car.",
+      "cn": "早上六点，全家人都爬上了车顶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo held Zoe, Zoe held Grandpa, and Grandpa held the phone.",
+      "cn": "利奥扶着佐伊，佐伊扶着爷爷，爷爷举着手机。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "One bar! I've sent it! Queen to the corner!",
+      "cn": "有一格信号了！发出去了！王后走到角上！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A minute later the phone rang with a message from Canada.",
+      "cn": "一分钟后，手机响了，是加拿大来的消息。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "She says, \"Good move. Sorry I'm late. I was in a forest with my grandchildren.\"",
+      "cn": "她说：“好棋。抱歉回晚了，我和孙辈们在森林里。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "places-where.st1.c1",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "爷爷站在椅子上，很可能是在做什么？",
+      "options": [
+        "Looking for a phone signal",
+        "Repairing the roof",
+        "Trying to catch a frog"
+      ],
+      "answer": "Looking for a phone signal",
+      "explain": "他把手机举得高高的，“检查屋顶”只是借口。"
+    },
+    {
+      "id": "places-where.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他说他喜欢那儿的风景。我从没见他走得这么快。",
+        "他说他不喜欢那儿的风景。他以前走得很快。",
+        "他说他喜欢那儿的风景。我从没见他走得这么慢。"
+      ],
+      "answer": "他说他喜欢那儿的风景。我从没见他走得这么快。",
+      "hideLine": 10,
+      "explain": "love the view 是“喜欢风景”，so fast 是“这么快”。"
+    },
+    {
+      "id": "places-where.st1.c3",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I",
+        "a woman in Canada",
+        "don't know.",
+        "There's",
+        "whose name"
+      ],
+      "answers": [
+        "There's a woman in Canada whose name I don't know."
+      ],
+      "hideLine": 14,
+      "explain": "whose name 紧跟在它说明的人后面，I don't know 放在最后。"
+    },
+    {
+      "id": "places-where.st1.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "爷爷为什么着急？",
+      "options": [
+        "He has forgotten his password.",
+        "He may lose his online chess game.",
+        "He wants to call the police."
+      ],
+      "answer": "He may lose his online chess game.",
+      "explain": "轮到他走棋，而时限只有三天。"
+    },
+    {
+      "id": "places-where.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "那位加拿大女士为什么回得晚？",
+      "options": [
+        "She had lost her phone.",
+        "She was in a similar situation.",
+        "She didn't want to play any more."
+      ],
+      "answer": "She was in a similar situation.",
+      "explain": "她也和孙辈待在森林里，处境和爷爷一样。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "roof",
+      "cn": "屋顶"
+    },
+    {
+      "word": "ceiling",
+      "cn": "天花板"
+    },
+    {
+      "word": "view",
+      "cn": "风景"
+    },
+    {
+      "word": "chess",
+      "cn": "国际象棋"
+    },
+    {
+      "word": "move",
+      "cn": "（下棋的）一步"
+    },
+    {
+      "word": "bar",
+      "cn": "（信号的）一格"
+    },
+    {
+      "word": "queen",
+      "cn": "（棋子）王后"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "make-it-work.st2",
+  "unit": "make-it-work",
+  "title": "Finished Twice",
+  "titleCn": "完成了两遍",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nadia",
+      "name": "Nadia"
+    },
+    {
+      "id": "colin",
+      "name": "Colin"
+    },
+    {
+      "id": "bea",
+      "name": "Bea"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nadia's team had to write a guidebook for the city museum by Monday.",
+      "cn": "纳迪娅的团队必须在星期一前为市博物馆写好一本导览手册。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Six chapters, three people. Let's share the workload fairly.",
+      "cn": "六章，三个人。咱们公平地分一分。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Colin took chapters one and two, Bea took three and four, and Nadia took the rest.",
+      "cn": "科林负责第一、二章，贝亚负责第三、四章，剩下的归纳迪娅。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday night, Colin noticed that Bea looked exhausted.",
+      "cn": "星期五晚上，科林发现贝亚看上去累坏了。"
+    },
+    {
+      "speaker": "colin",
+      "en": "Poor Bea. I'll write her chapters as a surprise.",
+      "cn": "可怜的贝亚。我来替她写，给她个惊喜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bea, meanwhile, had heard Nadia coughing on the phone.",
+      "cn": "与此同时，贝亚在电话里听见纳迪娅在咳嗽。"
+    },
+    {
+      "speaker": "bea",
+      "en": "Nadia should be in bed. I won't let her work all weekend.",
+      "cn": "纳迪娅该卧床休息。我不能让她整个周末都干活。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "And Nadia knew that Colin's baby never slept.",
+      "cn": "而纳迪娅知道，科林家的宝宝从来不睡觉。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "He can't write with a crying baby. I'll do his part, too.",
+      "cn": "孩子哭着，他没法写。他那部分我也做了吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody told anybody. All three worked until Sunday midnight.",
+      "cn": "谁也没告诉谁。三个人都干到了星期天半夜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday morning, they put their pages on the table.",
+      "cn": "星期一早上，他们把稿子放到了桌上。"
+    },
+    {
+      "speaker": "colin",
+      "en": "Why are there twelve chapters?",
+      "cn": "怎么有十二章？"
+    },
+    {
+      "speaker": "bea",
+      "en": "This is my part, but I didn't write it.",
+      "cn": "这是我那部分，可不是我写的。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Oh no. We've finished the project twice!",
+      "cn": "天哪，我们把这个项目做了两遍！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They laughed until Nadia started coughing again.",
+      "cn": "他们笑个不停，直到纳迪娅又咳嗽起来。"
+    },
+    {
+      "speaker": "colin",
+      "en": "So what do we do with six extra chapters?",
+      "cn": "那多出来的六章怎么办？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bea read both copies of chapter one. Nadia's was serious, but Colin's was full of jokes.",
+      "cn": "贝亚把两份第一章都读了。纳迪娅写得很正经，科林写的却满是笑话。"
+    },
+    {
+      "speaker": "bea",
+      "en": "This one is for adults, and that one is perfect for children.",
+      "cn": "这份给大人看，那份给孩子看正合适。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The museum ordered both books and asked who had planned such a clever strategy.",
+      "cn": "博物馆两本都订了，还问这么聪明的策略是谁想出来的。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "It was teamwork, but next time we'll try talking first.",
+      "cn": "这是团队合作，不过下次我们会先试试沟通。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "make-it-work.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "纳迪娅要写哪几章？",
+      "options": [
+        "five and six",
+        "one and two",
+        "three and four"
+      ],
+      "answer": "five and six",
+      "explain": "一共六章，前四章分给了另外两人，剩下的是五和六。"
+    },
+    {
+      "id": "make-it-work.st2.c2",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "纳迪娅打算替谁写？",
+      "options": [
+        "nobody",
+        "Bea",
+        "Colin"
+      ],
+      "answer": "Colin",
+      "explain": "她说 I'll do his part，指家里有宝宝的科林。"
+    },
+    {
+      "id": "make-it-work.st2.c3",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "谁也没告诉谁。三个人都干到了星期天半夜。",
+        "谁也没告诉谁。三个人都睡到了星期天半夜。",
+        "大家互相都说了。三个人星期天中午就干完了。"
+      ],
+      "answer": "谁也没告诉谁。三个人都干到了星期天半夜。",
+      "hideLine": 10,
+      "explain": "Nobody told anybody 是“谁也没告诉谁”，worked until midnight 是“干到半夜”。"
+    },
+    {
+      "id": "make-it-work.st2.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "多出来的稿子最后怎么样了？",
+      "options": [
+        "The museum refused it.",
+        "It became a children's book.",
+        "Colin threw it away."
+      ],
+      "answer": "It became a children's book.",
+      "explain": "贝亚发现其中一份适合孩子，博物馆两本都订了。"
+    },
+    {
+      "id": "make-it-work.st2.c5",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "It",
+        "try",
+        "next",
+        "we'll",
+        "first.",
+        "was",
+        "teamwork,",
+        "time",
+        "but",
+        "talking"
+      ],
+      "answers": [
+        "It was teamwork, but next time we'll try talking first."
+      ],
+      "hideLine": 20,
+      "explain": "but 前后是两个完整的分句；try 后面接 talking，表示“试试看”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "guidebook",
+      "cn": "导览手册"
+    },
+    {
+      "word": "chapter",
+      "cn": "章"
+    },
+    {
+      "word": "exhausted",
+      "cn": "筋疲力尽的"
+    },
+    {
+      "word": "cough",
+      "cn": "咳嗽"
+    },
+    {
+      "word": "extra",
+      "cn": "额外的"
+    },
+    {
+      "word": "strategy",
+      "cn": "策略"
+    }
+  ]
+}

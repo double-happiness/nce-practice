@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "having-been-chosen.st1",
+  "unit": "having-been-chosen",
+  "title": "Ten Metres Short",
+  "titleCn": "短了十米",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "official",
+      "name": "Mr Dunn"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Lena Hart had won the island race and set a new record of thirty-one minutes.",
+      "cn": "莉娜·哈特赢得了环岛赛，还创下了三十一分钟的新纪录。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Having been photographed with the medal, she went for a slow run along the same road.",
+      "cn": "戴着奖牌拍完照后，她沿着同一条路慢跑放松。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Why aren't you celebrating? You deserve to be carried home!",
+      "cn": "你怎么不庆祝？你应该被大家抬回家才对！"
+    },
+    {
+      "speaker": "lena",
+      "en": "Something bothers me. I turned at the red gate. Last year, we turned at the oak tree.",
+      "cn": "有件事让我不安。我是在红色大门那里折返的，去年我们是在橡树那里折返的。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "A gate, a tree, what does it matter? You won by almost a minute.",
+      "cn": "大门也好，树也好，有什么关系？你领先了将近一分钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening they went back with a tape measure and a torch.",
+      "cn": "那天晚上，他们带着卷尺和手电筒回到了那里。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "From the gate to the tree is five metres.",
+      "cn": "从大门到橡树是五米。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Five metres out and five metres back.",
+      "cn": "去五米，回来五米。"
+    },
+    {
+      "speaker": "lena",
+      "en": "The course was ten metres short.",
+      "cn": "赛道短了十米。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Nobody else knows. Nobody else needs to know.",
+      "cn": "没有别人知道，也没必要让别人知道。"
+    },
+    {
+      "speaker": "lena",
+      "en": "I know. That's already one person too many.",
+      "cn": "我知道。有一个人知道就已经够多了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, she put the medal on the organiser's desk.",
+      "cn": "第二天早上，她把奖牌放在了组织者的办公桌上。"
+    },
+    {
+      "speaker": "official",
+      "en": "Are you admitting to having cheated?",
+      "cn": "你是在承认自己作弊吗？"
+    },
+    {
+      "speaker": "lena",
+      "en": "No. I'm telling you that I ran a different race. The record can't stand.",
+      "cn": "不是。我是说我跑的不是同一场比赛。这个纪录不能算数。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Dunn turned pale. The gate had been his idea, because the oak tree was full of bees.",
+      "cn": "邓恩先生脸色发白。改到大门是他的主意，因为那棵橡树上全是蜜蜂。"
+    },
+    {
+      "speaker": "official",
+      "en": "Thirty-eight people ran the same course. Must I ask for thirty-eight medals back?",
+      "cn": "有三十八个人跑了同样的赛道。难道我得要回三十八块奖牌吗？"
+    },
+    {
+      "speaker": "lena",
+      "en": "Only the record is wrong. We all ran the same distance, so the places are right.",
+      "cn": "错的只是纪录。大家跑的距离相同，所以名次没有问题。"
+    },
+    {
+      "speaker": "official",
+      "en": "Then why are you giving the medal back?",
+      "cn": "那你为什么还要把奖牌交回来？"
+    },
+    {
+      "speaker": "lena",
+      "en": "Look at the back.",
+      "cn": "您看看背面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the back were the words \"Fastest Ever\".",
+      "cn": "背面刻着“史上最快”几个字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A week later, a small parcel arrived. The old words had been scratched out, and new ones added by hand.",
+      "cn": "一周后，她收到一个小包裹。原来的字已被刮掉，换上了手刻的新字。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "And what have they written instead?",
+      "cn": "那他们改成什么了？"
+    },
+    {
+      "speaker": "lena",
+      "en": "\"First, and honest to the last ten metres.\"",
+      "cn": "“第一名，而且诚实到最后十米。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "having-been-chosen.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "莉娜在为什么事不安？",
+      "options": [
+        "The turning point was different.",
+        "The gate had been painted red.",
+        "Somebody had cut down the oak tree."
+      ],
+      "answer": "The turning point was different.",
+      "explain": "今年在红门折返，去年在橡树折返，折返点不一样。"
+    },
+    {
+      "id": "having-been-chosen.st1.c2",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "metres",
+        "short.",
+        "ten",
+        "was",
+        "course",
+        "The"
+      ],
+      "answers": [
+        "The course was ten metres short."
+      ],
+      "hideLine": 9,
+      "explain": "short 放在长度后面，ten metres short 表示“短了十米”。"
+    },
+    {
+      "id": "having-been-chosen.st1.c3",
+      "afterLine": 14,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "是的。我是说我没有跑完比赛。这个纪录不能算数。",
+        "不是。我是说有人抄了近路。比赛应该重来。",
+        "不是。我是说我跑的不是同一场比赛。这个纪录不能算数。"
+      ],
+      "answer": "不是。我是说我跑的不是同一场比赛。这个纪录不能算数。",
+      "hideLine": 14,
+      "explain": "a different race 指赛道不一样，所以 The record can't stand，纪录不能算数。"
+    },
+    {
+      "id": "having-been-chosen.st1.c4",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "莉娜为什么交还奖牌？",
+      "options": [
+        "She thought another runner had won.",
+        "The words on it were not true.",
+        "She was afraid of the bees."
+      ],
+      "answer": "The words on it were not true.",
+      "explain": "奖牌背面写着“史上最快”，可赛道短了十米，这句话不成立。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "tape measure",
+      "cn": "卷尺"
+    },
+    {
+      "word": "medal",
+      "cn": "奖牌"
+    },
+    {
+      "word": "organiser",
+      "cn": "组织者"
+    },
+    {
+      "word": "groundsman",
+      "cn": "场地管理员"
+    },
+    {
+      "word": "apologise",
+      "cn": "道歉"
+    }
+  ]
+}

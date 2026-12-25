@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "id": "reading-at-sixty.st1",
+  "unit": "reading-at-sixty",
+  "title": "The Kind Neighbour",
+  "titleCn": "好心的邻居",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "elsie",
+      "name": "Elsie"
+    },
+    {
+      "id": "tutor",
+      "name": "Tutor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "While Omar worked on a ship, his wife wrote to him every month.",
+      "cn": "奥马尔在船上干活时，妻子每个月都给他写信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He couldn't read, so he saved the letters until he came home between trips.",
+      "cn": "他不识字，只好把信攒着，等两次出海之间回家时再说。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he carried them next door to Elsie, who read them aloud at her kitchen table.",
+      "cn": "然后他拿着信去隔壁找埃尔茜，她就在厨房的桌边念给他听。"
+    },
+    {
+      "speaker": "omar",
+      "en": "But my wife is at home. Why doesn't she just tell me?",
+      "cn": "可我妻子就在家里，她干吗不直接跟我说？"
+    },
+    {
+      "speaker": "elsie",
+      "en": "She says some things are easier on paper. Sit down, Omar.",
+      "cn": "她说有些话写在纸上更容易。坐吧，奥马尔。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One winter there was a letter with a blue stamp. Elsie looked at it for a long time.",
+      "cn": "有年冬天，来了一封贴着蓝色邮票的信。埃尔茜看了很久。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Is it bad news?",
+      "cn": "是坏消息吗？"
+    },
+    {
+      "speaker": "elsie",
+      "en": "No, no. She says the garden is lovely, and she's painting the small bedroom yellow.",
+      "cn": "没有，没有。她说花园很美，她正把小卧室刷成黄色。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar was so happy that he whistled all the way back to the harbour.",
+      "cn": "奥马尔高兴极了，吹着口哨一路走回港口。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Forty years went by. His wife died, and Elsie grew old.",
+      "cn": "四十年过去了。妻子去世了，埃尔茜也老了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At sixty-four, Omar finally walked into a reading class.",
+      "cn": "六十四岁那年，奥马尔终于走进了识字班。"
+    },
+    {
+      "speaker": "tutor",
+      "en": "Bring something you really want to read.",
+      "cn": "带一样你真正想读的东西来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He brought a shoebox. It took him a whole evening to reach the blue stamp.",
+      "cn": "他带来了一个鞋盒，花了一整晚才读到那封贴着蓝色邮票的信。"
+    },
+    {
+      "speaker": "omar",
+      "en": "\"My love, we have lost the baby. I cannot say it to your face.\"",
+      "cn": "“亲爱的，我们的孩子没了。当着你的面，我说不出口。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The tutor found him sitting very still, with the letter flat under his hands.",
+      "cn": "老师发现他一动不动地坐着，双手平按着那封信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night he knocked on Elsie's door.",
+      "cn": "那天晚上，他敲开了埃尔茜的门。"
+    },
+    {
+      "speaker": "omar",
+      "en": "You told me she was painting the bedroom yellow.",
+      "cn": "你跟我说，她在把卧室刷成黄色。"
+    },
+    {
+      "speaker": "elsie",
+      "en": "You were sailing the next morning. Six months at sea, alone with that. I couldn't do it.",
+      "cn": "你第二天一早就要出海。在海上六个月，一个人扛着这件事。我做不到。"
+    },
+    {
+      "speaker": "omar",
+      "en": "And her? She waited for me to say something.",
+      "cn": "那她呢？她一直在等我说点什么。"
+    },
+    {
+      "speaker": "elsie",
+      "en": "I went to her that same night and told her what I had done.",
+      "cn": "我当天晚上就去找她，把我做的事告诉了她。"
+    },
+    {
+      "speaker": "elsie",
+      "en": "She cried. Then she asked me for a brush, and we painted the room yellow together.",
+      "cn": "她哭了。后来她向我要了把刷子，我们一起把那间屋子刷成了黄色。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar looked at the letter, and for a long time he said nothing.",
+      "cn": "奥马尔看着那封信，很久没有说话。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Will you read it to me once more? The way you read it then.",
+      "cn": "你能再念一遍给我听吗？像你当年那样念。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "reading-at-sixty.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "奥马尔为什么要去找埃尔茜？",
+      "options": [
+        "His wife has gone away",
+        "He needs someone to read the letters",
+        "He wants to borrow her table"
+      ],
+      "answer": "He needs someone to read the letters",
+      "explain": "旁白说他不识字，所以请邻居念信。"
+    },
+    {
+      "id": "reading-at-sixty.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "是的，是的。她说她要把花园卖掉，搬到小卧室去。",
+        "没有，没有。她说花园荒了，小卧室也漏雨了。",
+        "没有，没有。她说花园很美，她正把小卧室刷成黄色。"
+      ],
+      "answer": "没有，没有。她说花园很美，她正把小卧室刷成黄色。",
+      "hideLine": 8,
+      "explain": "the garden is lovely 是“花园很美”，paint … yellow 是“刷成黄色”。"
+    },
+    {
+      "id": "reading-at-sixty.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "信里真正写的是什么？",
+      "options": [
+        "She wanted to move house",
+        "The garden was full of flowers",
+        "They had lost their baby"
+      ],
+      "answer": "They had lost their baby",
+      "explain": "原信说 we have lost the baby，和埃尔茜当年念的完全不同。"
+    },
+    {
+      "id": "reading-at-sixty.st1.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "for",
+        "She",
+        "waited",
+        "say",
+        "to",
+        "something.",
+        "me"
+      ],
+      "answers": [
+        "She waited for me to say something."
+      ],
+      "hideLine": 19,
+      "explain": "wait for somebody to do，表示“等某人做某事”。"
+    },
+    {
+      "id": "reading-at-sixty.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "奥马尔最后的请求说明了什么？",
+      "options": [
+        "He forgives her for the lie",
+        "He does not believe the letter",
+        "He still cannot read the words"
+      ],
+      "answer": "He forgives her for the lie",
+      "explain": "他已经自己读懂了原信，却请她按当年的“好消息”再念一遍，说明他理解并原谅了她。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stamp",
+      "cn": "邮票"
+    },
+    {
+      "word": "whistle",
+      "cn": "吹口哨"
+    },
+    {
+      "word": "harbour",
+      "cn": "港口"
+    },
+    {
+      "word": "shoebox",
+      "cn": "鞋盒"
+    },
+    {
+      "word": "tutor",
+      "cn": "辅导老师"
+    },
+    {
+      "word": "sail",
+      "cn": "出海"
+    },
+    {
+      "word": "forgive",
+      "cn": "原谅"
+    }
+  ]
+}

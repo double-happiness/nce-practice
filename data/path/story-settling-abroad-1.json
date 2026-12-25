@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "settling-abroad.st1",
+  "unit": "settling-abroad",
+  "title": "Good Morning, Potato",
+  "titleCn": "早上好，土豆",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "jun",
+      "name": "Jun"
+    },
+    {
+      "id": "baker",
+      "name": "Mrs Doyle"
+    },
+    {
+      "id": "boy",
+      "name": "The boy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Jun moved to a small fishing town in the west and wanted to fit in.",
+      "cn": "阿俊搬到西部一个小渔镇，很想融入那里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The people there used an old dialect, and it was very confusing.",
+      "cn": "那里的人说一种古老的方言，听得人一头雾水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He bought a tiny book and practised one greeting all night.",
+      "cn": "他买了本小册子，把一句问候练了一整晚。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, he walked proudly into the bakery.",
+      "cn": "第二天早上，他自豪地走进面包店。"
+    },
+    {
+      "speaker": "jun",
+      "en": "Good potato to you!",
+      "cn": "祝您土豆好！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Doyle stopped. A man with a sandwich stopped chewing.",
+      "cn": "多伊尔太太愣住了，一个吃三明治的男人也不嚼了。"
+    },
+    {
+      "speaker": "baker",
+      "en": "And a very good potato to you, too!",
+      "cn": "也祝您土豆非常好！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone laughed, and Jun laughed too, but he didn't understand why.",
+      "cn": "大家都笑了，阿俊也跟着笑，却不明白为什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At home, he opened the book again and turned red.",
+      "cn": "回到家，他再翻开小册子，脸一下子红了。"
+    },
+    {
+      "speaker": "jun",
+      "en": "Oh no. \"Morning\" and \"potato\" are almost the same word!",
+      "cn": "天哪，“早晨”和“土豆”几乎是同一个词！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For a week, he went to work by the back streets.",
+      "cn": "整整一个星期，他上班都走后街。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But on Monday, a small boy was waiting at his gate.",
+      "cn": "可是星期一，一个小男孩在他家门口等着。"
+    },
+    {
+      "speaker": "boy",
+      "en": "Good potato, Mr Jun!",
+      "cn": "土豆好，俊先生！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the postman said it, and the fishermen, and even the priest.",
+      "cn": "接着邮递员这么说，渔夫们这么说，连神父也这么说。"
+    },
+    {
+      "speaker": "jun",
+      "en": "Mrs Doyle, are they all laughing at me?",
+      "cn": "多伊尔太太，他们都是在笑话我吗？"
+    },
+    {
+      "speaker": "baker",
+      "en": "At you? No! We've had the same boring greeting for three hundred years.",
+      "cn": "笑话你？才不是！我们那句无聊的问候已经用了三百年。"
+    },
+    {
+      "speaker": "baker",
+      "en": "Everybody smiles when they hear yours. We're not going to give it back.",
+      "cn": "你这句让人一听就笑，我们可不打算还给你。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Years later, a tourist asked Jun about the strange sign by the harbour.",
+      "cn": "多年以后，一位游客向阿俊问起港口边那块奇怪的牌子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It said: \"Good potato! Welcome to our town.\"",
+      "cn": "牌子上写着：“土豆好！欢迎来到我们镇。”"
+    },
+    {
+      "speaker": "jun",
+      "en": "It's a very old custom here.",
+      "cn": "这是我们这儿很古老的习俗。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "settling-abroad.st1.c1",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对不起，土豆卖完了！",
+        "也祝您早上非常好！",
+        "也祝您土豆非常好！"
+      ],
+      "answer": "也祝您土豆非常好！",
+      "hideLine": 7,
+      "explain": "potato 是“土豆”，她在学阿俊说错的话。"
+    },
+    {
+      "id": "settling-abroad.st1.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "阿俊说错了什么？",
+      "options": [
+        "He asked for the wrong bread.",
+        "He forgot the baker's name.",
+        "He mixed up \"morning\" and \"potato\"."
+      ],
+      "answer": "He mixed up \"morning\" and \"potato\".",
+      "explain": "他回家一看，两个词几乎一样，所以说混了。"
+    },
+    {
+      "id": "settling-abroad.st1.c3",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "镇上的人为什么学阿俊说话？",
+      "options": [
+        "They want to hurt him.",
+        "They have forgotten the old words.",
+        "They like his greeting."
+      ],
+      "answer": "They like his greeting.",
+      "explain": "多伊尔太太说他的问候让人微笑，他们很喜欢。"
+    },
+    {
+      "id": "settling-abroad.st1.c4",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "阿俊最后的话说明了什么？",
+      "options": [
+        "He is still ashamed of his mistake.",
+        "He wants to sell potatoes.",
+        "He feels at home in the town."
+      ],
+      "answer": "He feels at home in the town.",
+      "explain": "他说 here，还开玩笑把它叫作古老的习俗，说明他已经把自己当成镇上的人。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "greeting",
+      "cn": "问候语"
+    },
+    {
+      "word": "bakery",
+      "cn": "面包店"
+    },
+    {
+      "word": "chew",
+      "cn": "嚼"
+    },
+    {
+      "word": "priest",
+      "cn": "神父"
+    },
+    {
+      "word": "harbour",
+      "cn": "港口"
+    },
+    {
+      "word": "sign",
+      "cn": "牌子"
+    }
+  ]
+}

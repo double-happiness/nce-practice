@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "could-you-tell-me",
+  "points": [
+    {
+      "id": "could-you-tell-me.g1",
+      "title": "礼貌地问：Could you tell me where … is?",
+      "explain": "直接问 Where is the bank? 有时显得生硬。前面加 Could you tell me、Do you know，听起来更客气。这时后半句已经不是问句，要用陈述语序：先主语，后动词，也不再用 do / does / did。中文前后语序一样，所以最容易忘记把词序换回来。",
+      "pattern": "Could you tell me / Do you know + 疑问词 + 主语 + 动词 ?",
+      "examples": [
+        {
+          "en": "Could you tell me where the lift is?",
+          "cn": "您能告诉我电梯在哪里吗？"
+        },
+        {
+          "en": "Do you know when the next train leaves?",
+          "cn": "你知道下一班火车几点开吗？"
+        },
+        {
+          "en": "I'd like to know how much this lamp costs.",
+          "cn": "我想知道这盏灯多少钱。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Could you tell me where is the toilet?",
+          "right": "Could you tell me where the toilet is?",
+          "why": "后半句用陈述语序，is 放到主语后面。"
+        },
+        {
+          "wrong": "Do you know what time does it start?",
+          "right": "Do you know what time it starts?",
+          "why": "去掉 does，动词自己变成 starts。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "could-you-tell-me.g1.q1",
+          "stem": "Could you tell me where ___?",
+          "cn": "",
+          "options": [
+            "does the exit",
+            "the exit is",
+            "the exit does",
+            "is the exit"
+          ],
+          "answer": "the exit is",
+          "explain": "间接疑问句先说主语 the exit，再说 is。"
+        },
+        {
+          "id": "could-you-tell-me.g1.q2",
+          "stem": "Do you know what time the shop ___?",
+          "cn": "",
+          "options": [
+            "closes",
+            "close",
+            "does close",
+            "closing"
+          ],
+          "answer": "closes",
+          "explain": "不用 does，主语 the shop 后面动词加 -s。"
+        },
+        {
+          "id": "could-you-tell-me.g1.q3",
+          "stem": "Can you tell me what ___ yesterday?",
+          "cn": "问对方昨天买了什么",
+          "options": [
+            "you did buy it",
+            "bought you",
+            "you bought",
+            "did you buy"
+          ],
+          "answer": "you bought",
+          "explain": "去掉 did，直接用过去式 bought。"
+        }
+      ],
+      "related": [
+        "间接疑问句",
+        "宾语从句"
+      ]
+    },
+    {
+      "id": "could-you-tell-me.g2",
+      "title": "谁做的，还是对谁做的：Who told you? / Who did you tell?",
+      "explain": "who、what、which 问的是“谁做了这件事”，它就是主语，后面直接接动词，不加 do / does / did。问的是动作的对象，才需要助动词。中文“谁告诉你”和“你告诉谁”靠位置区分，英语还要看有没有 did。",
+      "pattern": "Who / What / Which … + 动词 …?（问主语）；Who / What + do / does / did + 主语 + 动词原形 ?（问宾语）",
+      "examples": [
+        {
+          "en": "Who cooked dinner last night?",
+          "cn": "昨晚是谁做的饭？"
+        },
+        {
+          "en": "Who did you meet at the station?",
+          "cn": "你在车站见到了谁？"
+        },
+        {
+          "en": "What makes that noise at night?",
+          "cn": "晚上是什么东西发出那种响声？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Who did call you?",
+          "right": "Who called you?",
+          "why": "who 是打电话的人，作主语，不用 did。"
+        },
+        {
+          "wrong": "Who you invited?",
+          "right": "Who did you invite?",
+          "why": "you 是主语，who 是对象，要用 did 加原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "could-you-tell-me.g2.q1",
+          "stem": "Who ___ the window? The floor is covered in glass.",
+          "cn": "",
+          "options": [
+            "breaking",
+            "did break",
+            "does break",
+            "broke"
+          ],
+          "answer": "broke",
+          "explain": "问谁打破的，who 作主语，直接用过去式。"
+        },
+        {
+          "id": "could-you-tell-me.g2.q2",
+          "stem": "Who ___ for lunch yesterday? Was it Anna?",
+          "cn": "",
+          "options": [
+            "did you invite",
+            "you did invite",
+            "you invited",
+            "invited you did"
+          ],
+          "answer": "did you invite",
+          "explain": "主语是 you，要用 did 加动词原形。"
+        },
+        {
+          "id": "could-you-tell-me.g2.q3",
+          "stem": "Which train ___ to the airport?",
+          "cn": "",
+          "options": [
+            "do go",
+            "does go",
+            "goes",
+            "going"
+          ],
+          "answer": "goes",
+          "explain": "which train 作主语，一般现在时用 goes。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "间接疑问句"
+      ]
+    },
+    {
+      "id": "could-you-tell-me.g3",
+      "title": "“是不是”怎么接：if / whether",
+      "explain": "原来的问题能用 yes 或 no 回答时，变成间接疑问句要加 if 或 whether，意思是“是否”，后面同样用陈述语序。这里的 if 不是“如果”。后面带 or not 紧跟连接词时，只能用 whether or not。",
+      "pattern": "I wonder / Do you know / Can you tell me + if / whether + 主语 + 动词",
+      "examples": [
+        {
+          "en": "I wonder if the pool is open today.",
+          "cn": "不知道游泳池今天开不开门。"
+        },
+        {
+          "en": "Do you know whether she speaks French?",
+          "cn": "你知道她会不会说法语吗？"
+        },
+        {
+          "en": "Can you tell me if this seat is free?",
+          "cn": "能告诉我这个座位有没有人吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Do you know is he at home?",
+          "right": "Do you know if he is at home?",
+          "why": "两部分之间要有 if 或 whether，后面用陈述语序。"
+        },
+        {
+          "wrong": "I wonder that he likes fish.",
+          "right": "I wonder if he likes fish.",
+          "why": "不确定“是不是”，用 if，不用 that。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "could-you-tell-me.g3.q1",
+          "stem": "I wonder ___ the museum is free on Sundays.",
+          "cn": "",
+          "options": [
+            "what",
+            "if",
+            "that",
+            "which"
+          ],
+          "answer": "if",
+          "explain": "不确定是不是免费，用 if。"
+        },
+        {
+          "id": "could-you-tell-me.g3.q2",
+          "stem": "Do you know if ___ a car?",
+          "cn": "",
+          "options": [
+            "he have",
+            "does he have",
+            "has he",
+            "he has"
+          ],
+          "answer": "he has",
+          "explain": "if 后面用陈述语序，he 后面用 has。"
+        },
+        {
+          "id": "could-you-tell-me.g3.q3",
+          "stem": "Please tell me ___ or not you can come.",
+          "cn": "",
+          "options": [
+            "that",
+            "if",
+            "whether",
+            "what"
+          ],
+          "answer": "whether",
+          "explain": "紧跟 or not 时只能用 whether。"
+        }
+      ],
+      "related": [
+        "间接疑问句",
+        "wonder whether"
+      ]
+    }
+  ]
+}

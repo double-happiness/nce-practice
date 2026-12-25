@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "id": "what-must-have-happened.st2",
+  "unit": "what-must-have-happened",
+  "title": "The Second Bang",
+  "titleCn": "第二声巨响",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "cole",
+      "name": "Inspector Cole"
+    },
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "baker",
+      "name": "Mr Penn"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "At midnight, a bang woke the whole mountain village.",
+      "cn": "半夜，一声巨响惊醒了整个山村。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the morning, the bank had a hole in its door, and the money was gone.",
+      "cn": "到了早上，银行的门上有个洞，钱不见了。"
+    },
+    {
+      "speaker": "cole",
+      "en": "Tell me exactly what you heard, Mr Penn.",
+      "cn": "佩恩先生，请准确告诉我您听到了什么。"
+    },
+    {
+      "speaker": "baker",
+      "en": "Two bangs. One, and then another about three seconds later.",
+      "cn": "两声巨响。先是一声，大约三秒之后又是一声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Eleven other people said exactly the same thing.",
+      "cn": "另外十一个人的说法一模一样。"
+    },
+    {
+      "speaker": "cole",
+      "en": "Two bangs, but only one hole. So where was the second bomb?",
+      "cn": "两声巨响，却只有一个洞。那第二颗炸弹在哪儿？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The police searched for a second hole for six days and found nothing.",
+      "cn": "警察花了六天找第二个洞，什么也没找到。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the seventh day, a girl named Ivy was shouting at the mountain.",
+      "cn": "第七天，一个叫艾维的女孩正对着大山喊叫。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Hello! ... Listen, Inspector. It always says hello back.",
+      "cn": "你好！……听，警官，它总会回一声你好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Cole stood completely still. He looked at his watch and counted.",
+      "cn": "科尔站着一动不动。他看着手表，数着时间。"
+    },
+    {
+      "speaker": "cole",
+      "en": "Three seconds. There can't have been a second bomb. It must have been an echo!",
+      "cn": "三秒。不可能有第二颗炸弹。那一定是回声！"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Everybody here knows about the echo. You should have asked me.",
+      "cn": "这儿人人都知道有回声。你早该问我。"
+    },
+    {
+      "speaker": "cole",
+      "en": "Everybody knows about it?",
+      "cn": "人人都知道？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He stopped smiling. He was thinking about twelve statements, all exactly the same.",
+      "cn": "他收起了笑容。他想到了那十二份一模一样的证词。"
+    },
+    {
+      "speaker": "cole",
+      "en": "Then why did nobody mention it? They must have wanted me to look for a second bomb.",
+      "cn": "那为什么没人提起？他们一定是想让我去找第二颗炸弹。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He walked back to the bakery. Mr Penn was serving bread in a new gold watch.",
+      "cn": "他走回面包店。佩恩先生正在卖面包，手上戴着一块新金表。"
+    },
+    {
+      "speaker": "cole",
+      "en": "It's a lovely morning, Mr Penn. I came to ask you about the echo.",
+      "cn": "早上天气真好，佩恩先生。我来问问回声的事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The baker put down the bread very slowly.",
+      "cn": "面包师慢慢地放下了面包。"
+    },
+    {
+      "speaker": "baker",
+      "en": "That bank was going to take all our farms in the spring.",
+      "cn": "那家银行打算开春就收走我们所有的农场。"
+    },
+    {
+      "speaker": "cole",
+      "en": "You should have gone to a lawyer.",
+      "cn": "你们本该去找律师的。"
+    },
+    {
+      "speaker": "baker",
+      "en": "We did. We found one in the city.",
+      "cn": "我们找了，在城里找到了一位。"
+    },
+    {
+      "speaker": "baker",
+      "en": "He was the man who carried the bomb.",
+      "cn": "拿炸弹的就是他。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Cole looked at the mountain for a long time before he wrote anything down.",
+      "cn": "科尔望着大山，过了很久才动笔记录。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "what-must-have-happened.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "村民们都说听到了什么？",
+      "options": [
+        "a car and then a bang",
+        "two bangs, seconds apart",
+        "one bang and a scream"
+      ],
+      "answer": "two bangs, seconds apart",
+      "explain": "佩恩先生说有两声，间隔约三秒，其他人说法相同。"
+    },
+    {
+      "id": "what-must-have-happened.st2.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "三秒。不可能有第二颗炸弹。那一定是回声！",
+        "三秒。也许有第二颗炸弹。那一定是雷声！",
+        "五秒。一定有第二颗炸弹。那不可能是回声！"
+      ],
+      "answer": "三秒。不可能有第二颗炸弹。那一定是回声！",
+      "hideLine": 11,
+      "explain": "can't have been 是“不可能是”，must have been an echo 是“一定是回声”。"
+    },
+    {
+      "id": "what-must-have-happened.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "科尔为什么起了疑心？",
+      "options": [
+        "The villagers knew about the echo but hid it.",
+        "Ivy had heard three bangs that night.",
+        "His watch had stopped at midnight."
+      ],
+      "answer": "The villagers knew about the echo but hid it.",
+      "explain": "人人都知道有回声，却没有一个人告诉他，说明他们有意误导。"
+    },
+    {
+      "id": "what-must-have-happened.st2.c4",
+      "afterLine": 22,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "bomb.",
+        "the",
+        "carried",
+        "who",
+        "was",
+        "man",
+        "He"
+      ],
+      "answers": [
+        "He was the man who carried the bomb."
+      ],
+      "hideLine": 22,
+      "explain": "who 引导的从句说明是哪个人；全句说律师就是那个拿炸弹的人。"
+    },
+    {
+      "id": "what-must-have-happened.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "故事最后，案情的真相是什么？",
+      "options": [
+        "The mountain had fallen on the bank.",
+        "A stranger had robbed the bank alone.",
+        "The villagers had planned it together."
+      ],
+      "answer": "The villagers had planned it together.",
+      "explain": "村民们证词一致又隐瞒回声，律师也参与了，说明是大家一起策划的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bang",
+      "cn": "巨响"
+    },
+    {
+      "word": "bomb",
+      "cn": "炸弹"
+    },
+    {
+      "word": "echo",
+      "cn": "回声"
+    },
+    {
+      "word": "inspector",
+      "cn": "警官；探长"
+    },
+    {
+      "word": "statement",
+      "cn": "证词；陈述"
+    },
+    {
+      "word": "mention",
+      "cn": "提到"
+    },
+    {
+      "word": "lawyer",
+      "cn": "律师"
+    }
+  ]
+}

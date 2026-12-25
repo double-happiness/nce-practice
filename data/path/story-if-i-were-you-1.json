@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "if-i-were-you.st1",
+  "unit": "if-i-were-you",
+  "title": "The Bag on Platform Four",
+  "titleCn": "四号站台上的袋子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Omar, Lily and Ben worked for the same small company. One evening they found a blue bag at the station.",
+      "cn": "奥马尔、莉莉和本在同一家小公司上班。一天晚上，他们在车站发现了一个蓝色袋子。"
+    },
+    {
+      "speaker": "ben",
+      "en": "There's no name on it. Let me look inside.",
+      "cn": "上面没有名字。我看看里面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The bag was full of cash.",
+      "cn": "袋子里装满了现金。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Nobody saw us. If we shared it, we could all buy a new car!",
+      "cn": "没人看见我们。如果我们分了它，每个人都能买辆新车！"
+    },
+    {
+      "speaker": "lily",
+      "en": "I wouldn't buy a car. I would take my mother to Italy.",
+      "cn": "我不会买车。我会带我妈妈去意大利。"
+    },
+    {
+      "speaker": "omar",
+      "en": "If I were you two, I'd stop dreaming. It isn't ours.",
+      "cn": "我要是你们俩，就别做梦了。这不是我们的钱。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Suppose the owner is very wealthy. He might not miss it.",
+      "cn": "假如失主很有钱呢，他可能都不在意。"
+    },
+    {
+      "speaker": "omar",
+      "en": "And suppose he isn't? What would you do in his place?",
+      "cn": "假如他没钱呢？换作是你，你会怎么办？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody answered. They bought three coffees and argued for an hour.",
+      "cn": "没有人回答。他们买了三杯咖啡，争了一个小时。"
+    },
+    {
+      "speaker": "lily",
+      "en": "My conscience hurts already, and I haven't spent a penny.",
+      "cn": "我的良心已经不安了，可我一分钱都还没花呢。"
+    },
+    {
+      "speaker": "ben",
+      "en": "All right. I was greedy, I admit it. Let's take it to the police.",
+      "cn": "好吧，我承认我太贪心了。我们把它交给警察吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Lily found a small piece of paper under the money.",
+      "cn": "这时，莉莉在钱下面发现了一张小纸条。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Wait. It says \"June wages, Green and Hall\".",
+      "cn": "等等，上面写着“六月工资，格林与霍尔公司”。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Green and Hall? But that's our company!",
+      "cn": "格林与霍尔？那不就是我们公司吗！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben's phone rang. It was their boss, and he was almost crying.",
+      "cn": "本的手机响了。是老板打来的，他都快哭了。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Don't worry, sir. We have found your bag.",
+      "cn": "别担心，老板。我们找到您的袋子了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a short silence on the phone.",
+      "cn": "电话那头安静了一会儿。"
+    },
+    {
+      "speaker": "ben",
+      "en": "He says thank you. He also says it was our pay.",
+      "cn": "他说谢谢，还说那是给我们发的工资。"
+    },
+    {
+      "speaker": "lily",
+      "en": "So we almost stole our own money!",
+      "cn": "所以，我们差点偷了自己的钱！"
+    },
+    {
+      "speaker": "omar",
+      "en": "Honesty is cheaper, my friends. Now, who is paying for the coffee?",
+      "cn": "朋友们，还是诚实划算。那么，咖啡谁付钱？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-i-were-you.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "他们在袋子里发现了什么？",
+      "options": [
+        "A train ticket",
+        "Some old clothes",
+        "A lot of money"
+      ],
+      "answer": "A lot of money",
+      "explain": "第 3 行说 The bag was full of cash，cash 就是现金。"
+    },
+    {
+      "id": "if-i-were-you.st1.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我不会带妈妈去。我会买一辆意大利车。",
+        "我不会买车。我会带我妈妈去意大利。",
+        "我不想买车。我妈妈已经去过意大利了。"
+      ],
+      "answer": "我不会买车。我会带我妈妈去意大利。",
+      "hideLine": 5,
+      "explain": "wouldn't buy a car 是“不会买车”，take my mother to Italy 是“带妈妈去意大利”。"
+    },
+    {
+      "id": "if-i-were-you.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "本最后同意怎么做？",
+      "options": [
+        "Take the bag to the police",
+        "Give the bag to Lily",
+        "Hide the bag at home"
+      ],
+      "answer": "Take the bag to the police",
+      "explain": "他承认自己贪心，然后说 Let's take it to the police。"
+    },
+    {
+      "id": "if-i-were-you.st1.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "our",
+        "that's",
+        "company!",
+        "But"
+      ],
+      "answers": [
+        "But that's our company!"
+      ],
+      "hideLine": 14,
+      "explain": "that's 后面接“我们的公司”，but 放在句首表示意外。"
+    },
+    {
+      "id": "if-i-were-you.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "袋子里的钱本来要用来做什么？",
+      "options": [
+        "To buy a car for the boss",
+        "To pay the three friends and other workers",
+        "To help a charity in Italy"
+      ],
+      "answer": "To pay the three friends and other workers",
+      "explain": "纸条写着六月工资，老板也说那是发给他们的钱。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "cash",
+      "cn": "现金"
+    },
+    {
+      "word": "platform",
+      "cn": "站台"
+    },
+    {
+      "word": "wages",
+      "cn": "工资"
+    },
+    {
+      "word": "conscience",
+      "cn": "良心"
+    },
+    {
+      "word": "greedy",
+      "cn": "贪心的"
+    },
+    {
+      "word": "silence",
+      "cn": "沉默"
+    }
+  ]
+}

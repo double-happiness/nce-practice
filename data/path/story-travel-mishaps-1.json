@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "travel-mishaps.st1",
+  "unit": "travel-mishaps",
+  "title": "The Wrong Station",
+  "titleCn": "开错的“车站”",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "paul",
+      "name": "Paul"
+    },
+    {
+      "id": "driver",
+      "name": "The driver"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mia and Paul were travelling through a remote rural area.",
+      "cn": "米娅和保罗正在一个偏远的乡村地区旅行。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They had one hour before the last train, so they stopped a taxi.",
+      "cn": "离末班火车还有一个小时，他们就拦了辆出租车。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Station, please! Train! Choo-choo!",
+      "cn": "请去车站！火车！呜呜！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The driver smiled, nodded and drove off very fast.",
+      "cn": "司机笑了笑，点点头，飞快地开走了。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Do you think he understood you?",
+      "cn": "你觉得他听懂了吗？"
+    },
+    {
+      "speaker": "paul",
+      "en": "Of course. Everybody knows choo-choo.",
+      "cn": "当然了，谁都知道“呜呜”是什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At first, the road was wide. Then it became narrow and dusty.",
+      "cn": "起初路很宽，后来变得又窄又尘土飞扬。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Paul, I can't see a railway. I can only see goats.",
+      "cn": "保罗，我没看见铁路，只看见山羊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Eventually, the taxi stopped in front of a big white tent.",
+      "cn": "最后，出租车停在一顶白色大帐篷前。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Music was playing, and two hundred people were dancing.",
+      "cn": "音乐正响着，两百个人在跳舞。"
+    },
+    {
+      "speaker": "driver",
+      "en": "My brother! Today! Wedding!",
+      "cn": "我弟弟！今天！婚礼！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Paul checked his watch and panicked. The train was leaving in ten minutes.",
+      "cn": "保罗看了看表，慌了。火车还有十分钟就开了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the moment Mia got out, a grandmother put a plate in her hands.",
+      "cn": "可米娅一下车，一位老奶奶就把盘子塞到了她手里。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Paul, try this! It's the best rice in the world!",
+      "cn": "保罗，尝尝这个！这是世界上最好吃的米饭！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They ate, danced and took photos with the bride until midnight.",
+      "cn": "他们吃饭、跳舞，还和新娘合影，一直玩到半夜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The family gave them a room, and they slept there until ten.",
+      "cn": "这家人给他们安排了房间，他们在那里一觉睡到十点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At breakfast, the driver came to them with a newspaper.",
+      "cn": "吃早饭时，司机拿着报纸来找他们。"
+    },
+    {
+      "speaker": "driver",
+      "en": "No train last night. Snow on the line. Forty people slept in the station.",
+      "cn": "昨晚没有火车，铁轨上有雪。四十个人睡在车站里。"
+    },
+    {
+      "speaker": "paul",
+      "en": "So how did you know?",
+      "cn": "那你是怎么知道的？"
+    },
+    {
+      "speaker": "driver",
+      "en": "Everybody here knows. You said station, and I thought: poor people!",
+      "cn": "这儿的人都知道。你说车站，我就想：真可怜！"
+    },
+    {
+      "speaker": "mia",
+      "en": "Paul, he understood every word.",
+      "cn": "保罗，他每个字都听懂了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "travel-mishaps.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "保罗怎么告诉司机要去哪里？",
+      "options": [
+        "He used an interpreter.",
+        "He made the sound of a train.",
+        "He showed him a map."
+      ],
+      "answer": "He made the sound of a train.",
+      "explain": "保罗说 Choo-choo，模仿火车的声音。"
+    },
+    {
+      "id": "travel-mishaps.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "保罗，我没看见山羊，只看见铁路。",
+        "保罗，我听不见火车，只听见山羊。",
+        "保罗，我没看见铁路，只看见山羊。"
+      ],
+      "answer": "保罗，我没看见铁路，只看见山羊。",
+      "hideLine": 8,
+      "explain": "can't see a railway 是“看不见铁路”，only see goats 是“只看见山羊”。"
+    },
+    {
+      "id": "travel-mishaps.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "司机把他们带到了哪里？",
+      "options": [
+        "To the wrong railway station",
+        "To his brother's wedding",
+        "To a village market"
+      ],
+      "answer": "To his brother's wedding",
+      "explain": "司机说 My brother! Today! Wedding!，这是他弟弟的婚礼。"
+    },
+    {
+      "id": "travel-mishaps.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "family",
+        "gave",
+        "there",
+        "until",
+        "a",
+        "The",
+        "ten.",
+        "room,",
+        "and",
+        "them",
+        "they",
+        "slept"
+      ],
+      "answers": [
+        "The family gave them a room, and they slept there until ten."
+      ],
+      "hideLine": 16,
+      "explain": "give + 人 + 物；until ten 放在句末，表示一直睡到十点。"
+    },
+    {
+      "id": "travel-mishaps.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "司机为什么没送他们去车站？",
+      "options": [
+        "He knew there was no train.",
+        "He wanted more money.",
+        "He didn't know the word \"station\"."
+      ],
+      "answer": "He knew there was no train.",
+      "explain": "司机说这儿的人都知道没有火车，他是可怜他们才带去婚礼。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "goat",
+      "cn": "山羊"
+    },
+    {
+      "word": "tent",
+      "cn": "帐篷"
+    },
+    {
+      "word": "bride",
+      "cn": "新娘"
+    },
+    {
+      "word": "wedding",
+      "cn": "婚礼"
+    },
+    {
+      "word": "dusty",
+      "cn": "满是尘土的"
+    },
+    {
+      "word": "narrow",
+      "cn": "窄的"
+    }
+  ]
+}

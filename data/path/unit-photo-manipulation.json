@@ -1,0 +1,2040 @@
+{
+  "format": 1,
+  "id": "photo-manipulation",
+  "title": "照片也会撒谎",
+  "cefr": "B2",
+  "grammar": [
+    "复习 It is claimed / thought that … 和 be thought to be：谈一张来历不明的照片。",
+    "复习情态动词 + be + 过去分词：can be faked、should be labelled、must have been edited。"
+  ],
+  "words": [
+    {
+      "word": "doctored",
+      "pos": "adj.",
+      "cn": "（照片、文件）被动过手脚的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "deepfake",
+      "pos": "n.",
+      "cn": "深度伪造的视频或图像",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "airbrush",
+      "pos": "v.",
+      "cn": "修饰（照片）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "watermark",
+      "pos": "n.",
+      "cn": "水印",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "forensics",
+      "pos": "n.",
+      "cn": "取证技术；法医学",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "manipulation",
+      "pos": "n.",
+      "cn": "操纵；篡改",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "hoax",
+      "pos": "n.",
+      "cn": "骗局；恶作剧",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "lifelike",
+      "pos": "adj.",
+      "cn": "逼真的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "allegedly",
+      "pos": "adv.",
+      "cn": "据称（尚未证实）",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "portray",
+      "pos": "v.",
+      "cn": "描绘；塑造",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "misleading",
+      "pos": "adj.",
+      "cn": "误导人的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "retouch",
+      "pos": "v.",
+      "cn": "润饰；修图",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "flattering",
+      "pos": "adj.",
+      "cn": "显得好看的；讨人喜欢的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "propaganda",
+      "pos": "n.",
+      "cn": "宣传（多含贬义）",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "close-up",
+      "pos": "n.",
+      "cn": "特写镜头",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bias",
+      "pos": "n.",
+      "cn": "偏见；偏向",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "photogenic",
+      "pos": "adj.",
+      "cn": "上镜的",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "be digitally altered",
+      "cn": "经过数字修改",
+      "level": 2
+    },
+    {
+      "en": "It is thought to be fake",
+      "cn": "人们认为它是假的",
+      "level": 2
+    },
+    {
+      "en": "seeing is no longer believing",
+      "cn": "眼见不再为实",
+      "level": 3
+    },
+    {
+      "en": "spread before anyone checks",
+      "cn": "还没人核实就传开了",
+      "level": 3
+    },
+    {
+      "en": "label edited images",
+      "cn": "给修改过的图片加标注",
+      "level": 4
+    },
+    {
+      "en": "go unnoticed",
+      "cn": "没有被人注意到",
+      "level": 2
+    },
+    {
+      "en": "put words in his mouth",
+      "cn": "硬说他说过某些话",
+      "level": 2
+    },
+    {
+      "en": "trace the original source",
+      "cn": "追查最初的来源",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "photo-manipulation.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The wedding photographer retouched every single picture.",
+      "cn": "婚礼摄影师把每一张照片都修过了。",
+      "altEn": [
+        "The wedding photographer edited every single picture.",
+        "The wedding photographer retouched every single photo."
+      ],
+      "avoid": [],
+      "target": [
+        "retouch"
+      ],
+      "reviewWords": [
+        "retouch"
+      ],
+      "tiles": [
+        "the",
+        "wedding",
+        "photographer",
+        "retouched",
+        "every",
+        "single",
+        "picture"
+      ],
+      "extraTiles": [
+        "retouch",
+        "pictures"
+      ],
+      "cloze": {
+        "stem": "The wedding photographer ___ every single picture.",
+        "answer": "retouched",
+        "distractors": [
+          "retouch",
+          "retouching",
+          "to retouch"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "That photo is not very flattering, but it is honest.",
+      "cn": "那张照片不怎么好看，但很真实。",
+      "altEn": [
+        "That picture is not very flattering, but it is honest.",
+        "It is not a very flattering photo, but it is honest."
+      ],
+      "avoid": [],
+      "target": [
+        "flattering"
+      ],
+      "reviewWords": [
+        "flattering"
+      ],
+      "tiles": [
+        "that",
+        "photo",
+        "is",
+        "not",
+        "very",
+        "flattering",
+        "but",
+        "it",
+        "is",
+        "honest"
+      ],
+      "extraTiles": [
+        "flatter",
+        "are"
+      ],
+      "cloze": {
+        "stem": "That photo is not very ___, but it is honest.",
+        "answer": "flattering",
+        "distractors": [
+          "flatter",
+          "flattered",
+          "flatteringly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The portrait was so lifelike that my dog barked at it.",
+      "cn": "那幅肖像太逼真了，我的狗都冲着它叫。",
+      "altEn": [
+        "The portrait looked so lifelike that my dog barked at it.",
+        "The portrait was so realistic that my dog barked at it."
+      ],
+      "avoid": [],
+      "target": [
+        "lifelike"
+      ],
+      "reviewWords": [
+        "lifelike"
+      ],
+      "tiles": [
+        "the",
+        "portrait",
+        "was",
+        "so",
+        "lifelike",
+        "that",
+        "my",
+        "dog",
+        "barked",
+        "at",
+        "it"
+      ],
+      "extraTiles": [
+        "barking",
+        "such"
+      ],
+      "cloze": {
+        "stem": "The portrait was so lifelike ___ my dog barked at it.",
+        "answer": "that",
+        "distractors": [
+          "what",
+          "as",
+          "than"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "There was a faint watermark across the middle of the image.",
+      "cn": "图片中间有一道淡淡的水印。",
+      "altEn": [
+        "There was a faint watermark across the centre of the image.",
+        "A faint watermark ran across the middle of the image."
+      ],
+      "avoid": [],
+      "target": [
+        "watermark"
+      ],
+      "reviewWords": [
+        "watermark"
+      ],
+      "tiles": [
+        "there",
+        "was",
+        "a",
+        "faint",
+        "watermark",
+        "across",
+        "the",
+        "middle",
+        "of",
+        "the",
+        "image"
+      ],
+      "extraTiles": [
+        "were",
+        "marking"
+      ],
+      "cloze": {
+        "stem": "There was a faint watermark ___ the middle of the image.",
+        "answer": "across",
+        "distractors": [
+          "among",
+          "between",
+          "during"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The magazine airbrushed the scar out of his portrait.",
+      "cn": "杂志把他肖像照上的伤疤修掉了。",
+      "altEn": [
+        "The magazine airbrushed the scar from his portrait.",
+        "The magazine edited the scar out of his portrait."
+      ],
+      "avoid": [],
+      "target": [
+        "airbrush"
+      ],
+      "reviewWords": [
+        "airbrush"
+      ],
+      "tiles": [
+        "the",
+        "magazine",
+        "airbrushed",
+        "the",
+        "scar",
+        "out",
+        "of",
+        "his",
+        "portrait"
+      ],
+      "extraTiles": [
+        "airbrush",
+        "them"
+      ],
+      "cloze": {
+        "stem": "The magazine ___ the scar out of his portrait.",
+        "answer": "airbrushed",
+        "distractors": [
+          "airbrush",
+          "airbrushing",
+          "to airbrush"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The close-up shows two shadows but only one person.",
+      "cn": "特写里有两个影子，却只有一个人。",
+      "altEn": [
+        "The close-up shows two shadows but just one person.",
+        "In the close-up there are two shadows but only one person."
+      ],
+      "avoid": [],
+      "target": [
+        "close-up"
+      ],
+      "reviewWords": [
+        "close-up"
+      ],
+      "tiles": [
+        "the",
+        "close-up",
+        "shows",
+        "two",
+        "shadows",
+        "but",
+        "only",
+        "one",
+        "person"
+      ],
+      "extraTiles": [
+        "showing",
+        "persons"
+      ],
+      "cloze": {
+        "stem": "The close-up ___ two shadows but only one person.",
+        "answer": "shows",
+        "distractors": [
+          "show",
+          "showing",
+          "shown"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The whole thing was a hoax by two bored students.",
+      "cn": "整件事是两个闲得无聊的学生搞的恶作剧。",
+      "altEn": [
+        "It was all a hoax by two bored students.",
+        "The whole thing was a trick by two bored students."
+      ],
+      "avoid": [],
+      "target": [
+        "hoax"
+      ],
+      "reviewWords": [
+        "hoax"
+      ],
+      "tiles": [
+        "the",
+        "whole",
+        "thing",
+        "was",
+        "a",
+        "hoax",
+        "by",
+        "two",
+        "bored",
+        "students"
+      ],
+      "extraTiles": [
+        "boring",
+        "were"
+      ],
+      "cloze": {
+        "stem": "The whole thing was a hoax by two ___ students.",
+        "answer": "bored",
+        "distractors": [
+          "boredom",
+          "bore",
+          "bores"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "My passport photo makes me look like a criminal.",
+      "cn": "我的护照照片把我照得像个罪犯。",
+      "altEn": [
+        "I look like a criminal in my passport photo.",
+        "In my passport photo I look like a criminal."
+      ],
+      "avoid": [],
+      "target": [
+        "look"
+      ],
+      "reviewWords": [
+        "look"
+      ],
+      "tiles": [
+        "my",
+        "passport",
+        "photo",
+        "makes",
+        "me",
+        "look",
+        "like",
+        "a",
+        "criminal"
+      ],
+      "extraTiles": [
+        "looks",
+        "to"
+      ],
+      "cloze": {
+        "stem": "My passport photo makes me ___ like a criminal.",
+        "answer": "look",
+        "distractors": [
+          "looks",
+          "looking",
+          "looked"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Some people are photogenic without even trying.",
+      "cn": "有些人不用刻意就很上镜。",
+      "altEn": [
+        "Some people are photogenic without trying.",
+        "Some people are photogenic without making any effort."
+      ],
+      "avoid": [],
+      "target": [
+        "photogenic"
+      ],
+      "reviewWords": [
+        "photogenic"
+      ],
+      "tiles": [
+        "some",
+        "people",
+        "are",
+        "photogenic",
+        "without",
+        "even",
+        "trying"
+      ],
+      "extraTiles": [
+        "try",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Some people are photogenic without even ___.",
+        "answer": "trying",
+        "distractors": [
+          "try",
+          "tried",
+          "tries"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "She used forensics software to compare the two files.",
+      "cn": "她用取证软件比对了这两个文件。",
+      "altEn": [
+        "She compared the two files with forensics software.",
+        "She compared the two files using forensics software."
+      ],
+      "avoid": [],
+      "target": [
+        "forensics"
+      ],
+      "reviewWords": [
+        "forensics"
+      ],
+      "tiles": [
+        "she",
+        "used",
+        "forensics",
+        "software",
+        "to",
+        "compare",
+        "the",
+        "two",
+        "files"
+      ],
+      "extraTiles": [
+        "comparing",
+        "uses"
+      ],
+      "cloze": {
+        "stem": "She used forensics software to ___ the two files.",
+        "answer": "compare",
+        "distractors": [
+          "comparing",
+          "compared",
+          "comparison"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "It is claimed that the photo was taken on the moon.",
+      "cn": "有人声称这张照片是在月球上拍的。",
+      "altEn": [
+        "The photo is claimed to have been taken on the moon.",
+        "Some people claim that the photo was taken on the moon.",
+        "Someone claims that the photo was taken on the moon.",
+        "It is claimed that this photo was taken on the moon."
+      ],
+      "avoid": [],
+      "target": [
+        "taken"
+      ],
+      "reviewWords": [
+        "take"
+      ],
+      "tiles": [
+        "it",
+        "is",
+        "claimed",
+        "that",
+        "the",
+        "photo",
+        "was",
+        "taken",
+        "on",
+        "the",
+        "moon"
+      ],
+      "extraTiles": [
+        "took",
+        "in"
+      ],
+      "cloze": {
+        "stem": "It is claimed that the photo was ___ on the moon.",
+        "answer": "taken",
+        "distractors": [
+          "took",
+          "take",
+          "taking"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The cloud above the castle had been digitally altered.",
+      "cn": "城堡上空的云经过了数字修改。",
+      "altEn": [
+        "The cloud above the castle had been altered digitally.",
+        "Someone had digitally altered the cloud above the castle.",
+        "The cloud above the castle was digitally altered."
+      ],
+      "avoid": [],
+      "target": [
+        "be digitally altered"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "cloud",
+        "above",
+        "the",
+        "castle",
+        "had",
+        "been",
+        "digitally",
+        "altered"
+      ],
+      "extraTiles": [
+        "alter",
+        "has"
+      ],
+      "cloze": {
+        "stem": "The cloud above the castle had been digitally ___.",
+        "answer": "altered",
+        "distractors": [
+          "alter",
+          "altering",
+          "alters"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The shark in the flooded street is thought to be fake.",
+      "cn": "人们认为，那条在积水街道里的鲨鱼是假的。",
+      "altEn": [
+        "It is thought that the shark in the flooded street is fake.",
+        "The shark in the flooded street is believed to be fake.",
+        "People think that the shark in the flooded street is fake."
+      ],
+      "avoid": [],
+      "target": [
+        "It is thought to be fake"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "shark",
+        "in",
+        "the",
+        "flooded",
+        "street",
+        "is",
+        "thought",
+        "to",
+        "be",
+        "fake"
+      ],
+      "extraTiles": [
+        "been",
+        "thinks"
+      ],
+      "cloze": {
+        "stem": "The shark in the flooded street is thought to ___ fake.",
+        "answer": "be",
+        "distractors": [
+          "being",
+          "been",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": "type_en",
+      "en": "A crowd of two hundred was made to look like thousands.",
+      "cn": "两百人的人群被弄得看上去像有好几千人。",
+      "altEn": [
+        "A crowd of two hundred people was made to look like thousands.",
+        "They made a crowd of two hundred look like thousands."
+      ],
+      "avoid": [],
+      "target": [
+        "made"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "a",
+        "crowd",
+        "of",
+        "two",
+        "hundred",
+        "was",
+        "made",
+        "to",
+        "look",
+        "like",
+        "thousands"
+      ],
+      "extraTiles": [
+        "making",
+        "looked"
+      ],
+      "cloze": {
+        "stem": "A crowd of two hundred was ___ to look like thousands.",
+        "answer": "made",
+        "distractors": [
+          "make",
+          "making",
+          "makes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "The mayor was portrayed as a cartoon villain.",
+      "cn": "市长被塑造成了一个卡通反派。",
+      "altEn": [
+        "They portrayed the mayor as a cartoon villain.",
+        "The mayor was depicted as a cartoon villain."
+      ],
+      "avoid": [],
+      "target": [
+        "portray"
+      ],
+      "reviewWords": [
+        "portray"
+      ],
+      "tiles": [
+        "the",
+        "mayor",
+        "was",
+        "portrayed",
+        "as",
+        "a",
+        "cartoon",
+        "villain"
+      ],
+      "extraTiles": [
+        "than",
+        "portraying"
+      ],
+      "cloze": {
+        "stem": "The mayor was portrayed ___ a cartoon villain.",
+        "answer": "as",
+        "distractors": [
+          "than",
+          "so",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "In the doctored version, the empty bottles have disappeared.",
+      "cn": "在动过手脚的那一版里，空瓶子不见了。",
+      "altEn": [
+        "The empty bottles have disappeared in the doctored version.",
+        "In the edited version, the empty bottles have disappeared."
+      ],
+      "avoid": [],
+      "target": [
+        "doctored"
+      ],
+      "reviewWords": [
+        "doctored"
+      ],
+      "tiles": [
+        "in",
+        "the",
+        "doctored",
+        "version",
+        "the",
+        "empty",
+        "bottles",
+        "have",
+        "disappeared"
+      ],
+      "extraTiles": [
+        "has",
+        "disappear"
+      ],
+      "cloze": {
+        "stem": "In the doctored version, the empty bottles ___ disappeared.",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "A deepfake of the singer thanked fans for money she never received.",
+      "cn": "一段深度伪造的视频里，那位歌手感谢粉丝给了她从没收到过的钱。",
+      "altEn": [
+        "A deepfake of the singer thanked her fans for money she never received.",
+        "In a deepfake, the singer thanked fans for money she never received."
+      ],
+      "avoid": [],
+      "target": [
+        "deepfake"
+      ],
+      "reviewWords": [
+        "deepfake"
+      ],
+      "tiles": [
+        "a",
+        "deepfake",
+        "of",
+        "the",
+        "singer",
+        "thanked",
+        "fans",
+        "for",
+        "money",
+        "she",
+        "never",
+        "received"
+      ],
+      "extraTiles": [
+        "receiving",
+        "thank"
+      ],
+      "cloze": {
+        "stem": "A deepfake of the singer thanked fans for money she never ___.",
+        "answer": "received",
+        "distractors": [
+          "receives",
+          "receive",
+          "receiving"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The change was so small that it went unnoticed for years.",
+      "cn": "改动太小了，好多年都没人发现。",
+      "altEn": [
+        "The change was so tiny that it went unnoticed for years.",
+        "The change was so small that nobody noticed it for years."
+      ],
+      "avoid": [],
+      "target": [
+        "go unnoticed"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "change",
+        "was",
+        "so",
+        "small",
+        "that",
+        "it",
+        "went",
+        "unnoticed",
+        "for",
+        "years"
+      ],
+      "extraTiles": [
+        "such",
+        "notices"
+      ],
+      "cloze": {
+        "stem": "The change was so small that it went ___ for years.",
+        "answer": "unnoticed",
+        "distractors": [
+          "unnoticing",
+          "noticing",
+          "notice"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "By cutting the video, the editor put words in his mouth.",
+      "cn": "剪辑师通过剪切视频，硬让他“说”了没说过的话。",
+      "altEn": [
+        "The editor put words in his mouth by cutting the video.",
+        "The editor put words in his mouth by cutting up the video."
+      ],
+      "avoid": [],
+      "target": [
+        "put words in his mouth"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "by",
+        "cutting",
+        "the",
+        "video",
+        "the",
+        "editor",
+        "put",
+        "words",
+        "in",
+        "his",
+        "mouth"
+      ],
+      "extraTiles": [
+        "cuts",
+        "mouths"
+      ],
+      "cloze": {
+        "stem": "By ___ the video, the editor put words in his mouth.",
+        "answer": "cutting",
+        "distractors": [
+          "cut",
+          "cuts",
+          "to cut"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The missing finger must have been a mistake by the software.",
+      "cn": "少掉的那根手指一定是软件出的错。",
+      "altEn": [
+        "The missing finger must have been a software error.",
+        "The missing finger must have been the software's mistake."
+      ],
+      "avoid": [],
+      "target": [
+        "been"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "missing",
+        "finger",
+        "must",
+        "have",
+        "been",
+        "a",
+        "mistake",
+        "by",
+        "the",
+        "software"
+      ],
+      "extraTiles": [
+        "being",
+        "has"
+      ],
+      "cloze": {
+        "stem": "The missing finger must have ___ a mistake by the software.",
+        "answer": "been",
+        "distractors": [
+          "be",
+          "being",
+          "was"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "With deepfakes, seeing is no longer believing.",
+      "cn": "有了深度伪造，眼见不再为实。",
+      "altEn": [
+        "Seeing is no longer believing with deepfakes.",
+        "Now that we have deepfakes, seeing is no longer believing.",
+        "With deepfakes, you can no longer believe what you see."
+      ],
+      "avoid": [],
+      "target": [
+        "deepfake",
+        "seeing is no longer believing"
+      ],
+      "reviewWords": [
+        "deepfake"
+      ],
+      "tiles": [
+        "with",
+        "deepfakes",
+        "seeing",
+        "is",
+        "no",
+        "longer",
+        "believing"
+      ],
+      "extraTiles": [
+        "see",
+        "believe"
+      ],
+      "cloze": {
+        "stem": "With deepfakes, seeing is no longer ___.",
+        "answer": "believing",
+        "distractors": [
+          "believe",
+          "believed",
+          "believes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Most false images spread before anyone checks.",
+      "cn": "多数假图片还没人核实就传开了。",
+      "altEn": [
+        "Most fake images spread before anyone checks.",
+        "Most false images spread before anybody checks them."
+      ],
+      "avoid": [],
+      "target": [
+        "spread before anyone checks"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "most",
+        "false",
+        "images",
+        "spread",
+        "before",
+        "anyone",
+        "checks"
+      ],
+      "extraTiles": [
+        "checking",
+        "spreads"
+      ],
+      "cloze": {
+        "stem": "Most false images spread before anyone ___.",
+        "answer": "checks",
+        "distractors": [
+          "check",
+          "checking",
+          "to check"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Teenagers compare themselves with bodies that do not exist.",
+      "cn": "青少年拿自己和根本不存在的身材作比较。",
+      "altEn": [
+        "Teenagers compare themselves to bodies that do not exist."
+      ],
+      "avoid": [],
+      "target": [
+        "themselves"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "teenagers",
+        "compare",
+        "themselves",
+        "with",
+        "bodies",
+        "that",
+        "do",
+        "not",
+        "exist"
+      ],
+      "extraTiles": [
+        "them",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Teenagers compare ___ with bodies that do not exist.",
+        "answer": "themselves",
+        "distractors": [
+          "himself",
+          "itself",
+          "ourselves"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "A single misleading picture can ruin a person's career.",
+      "cn": "一张误导人的照片就能毁掉一个人的事业。",
+      "altEn": [
+        "One misleading picture can ruin a person's career.",
+        "A single misleading photo can ruin somebody's career."
+      ],
+      "avoid": [],
+      "target": [
+        "misleading"
+      ],
+      "reviewWords": [
+        "misleading"
+      ],
+      "tiles": [
+        "a",
+        "single",
+        "misleading",
+        "picture",
+        "can",
+        "ruin",
+        "a",
+        "person's",
+        "career"
+      ],
+      "extraTiles": [
+        "ruins",
+        "careers"
+      ],
+      "cloze": {
+        "stem": "A single misleading picture can ___ a person's career.",
+        "answer": "ruin",
+        "distractors": [
+          "ruins",
+          "ruined",
+          "ruining"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Dictators have used photo manipulation as propaganda for a century.",
+      "cn": "一百年来，独裁者一直用篡改照片来做宣传。",
+      "altEn": [
+        "For a century, dictators have used photo manipulation as propaganda.",
+        "Dictators have been using photo manipulation as propaganda for a century."
+      ],
+      "avoid": [],
+      "target": [
+        "manipulation",
+        "propaganda"
+      ],
+      "reviewWords": [
+        "manipulation",
+        "propaganda"
+      ],
+      "tiles": [
+        "dictators",
+        "have",
+        "used",
+        "photo",
+        "manipulation",
+        "as",
+        "propaganda",
+        "for",
+        "a",
+        "century"
+      ],
+      "extraTiles": [
+        "since",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Dictators have used photo manipulation as propaganda ___ a century.",
+        "answer": "for",
+        "distractors": [
+          "since",
+          "during",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "The more lifelike the fakes become, the less we trust real evidence.",
+      "cn": "假图越逼真，我们就越不相信真的证据。",
+      "altEn": [
+        "The more realistic the fakes become, the less we trust real evidence.",
+        "The more lifelike the fakes get, the less we trust real evidence."
+      ],
+      "avoid": [],
+      "target": [
+        "lifelike"
+      ],
+      "reviewWords": [
+        "lifelike"
+      ],
+      "tiles": [
+        "the",
+        "more",
+        "lifelike",
+        "the",
+        "fakes",
+        "become",
+        "the",
+        "less",
+        "we",
+        "trust",
+        "real",
+        "evidence"
+      ],
+      "extraTiles": [
+        "most",
+        "least"
+      ],
+      "cloze": {
+        "stem": "The more lifelike the fakes become, the ___ we trust real evidence.",
+        "answer": "less",
+        "distractors": [
+          "least",
+          "little",
+          "few"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "He allegedly sold fake photos of the crash to three newspapers.",
+      "cn": "据称他把伪造的车祸照片卖给了三家报纸。",
+      "altEn": [
+        "He allegedly sold three newspapers fake photos of the crash.",
+        "It is alleged that he sold fake photos of the crash to three newspapers.",
+        "He is alleged to have sold fake photos of the crash to three newspapers."
+      ],
+      "avoid": [],
+      "target": [
+        "allegedly"
+      ],
+      "reviewWords": [
+        "allegedly"
+      ],
+      "tiles": [
+        "he",
+        "allegedly",
+        "sold",
+        "fake",
+        "photos",
+        "of",
+        "the",
+        "crash",
+        "to",
+        "three",
+        "newspapers"
+      ],
+      "extraTiles": [
+        "selling",
+        "alleged"
+      ],
+      "cloze": {
+        "stem": "He allegedly sold fake photos of the crash ___ three newspapers.",
+        "answer": "to",
+        "distractors": [
+          "at",
+          "by",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Old photos are often shared as if they were taken yesterday.",
+      "cn": "老照片经常被转发得像是昨天才拍的一样。",
+      "altEn": [
+        "Old photos are often shared as if they had been taken yesterday.",
+        "People often share old photos as if they were taken yesterday."
+      ],
+      "avoid": [],
+      "target": [
+        "shared"
+      ],
+      "reviewWords": [
+        "share"
+      ],
+      "tiles": [
+        "old",
+        "photos",
+        "are",
+        "often",
+        "shared",
+        "as",
+        "if",
+        "they",
+        "were",
+        "taken",
+        "yesterday"
+      ],
+      "extraTiles": [
+        "sharing",
+        "share"
+      ],
+      "cloze": {
+        "stem": "Old photos are often ___ as if they were taken yesterday.",
+        "answer": "shared",
+        "distractors": [
+          "share",
+          "sharing",
+          "shares"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Victims of deepfakes often struggle to prove that they are innocent.",
+      "cn": "深度伪造的受害者往往很难证明自己的清白。",
+      "altEn": [
+        "Victims of deepfakes often find it hard to prove that they are innocent.",
+        "Victims of deepfakes often struggle to prove their innocence."
+      ],
+      "avoid": [],
+      "target": [
+        "deepfake"
+      ],
+      "reviewWords": [
+        "deepfake"
+      ],
+      "tiles": [
+        "victims",
+        "of",
+        "deepfakes",
+        "often",
+        "struggle",
+        "to",
+        "prove",
+        "that",
+        "they",
+        "are",
+        "innocent"
+      ],
+      "extraTiles": [
+        "proof",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Victims of deepfakes often struggle to ___ that they are innocent.",
+        "answer": "prove",
+        "distractors": [
+          "proof",
+          "proving",
+          "proved"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Even a genuine photograph has a bias, because someone chose where to stand.",
+      "cn": "就连真实的照片也有偏向，因为站在哪里拍是有人选的。",
+      "altEn": [
+        "Even a real photograph has a bias, because someone chose where to stand.",
+        "Even a genuine photograph is biased, because someone chose where to stand."
+      ],
+      "avoid": [],
+      "target": [
+        "bias"
+      ],
+      "reviewWords": [
+        "bias"
+      ],
+      "tiles": [
+        "even",
+        "a",
+        "genuine",
+        "photograph",
+        "has",
+        "a",
+        "bias",
+        "because",
+        "someone",
+        "chose",
+        "where",
+        "to",
+        "stand"
+      ],
+      "extraTiles": [
+        "choosing",
+        "which"
+      ],
+      "cloze": {
+        "stem": "Even a genuine photograph has a bias, because someone ___ where to stand.",
+        "answer": "chose",
+        "distractors": [
+          "choose",
+          "chosen",
+          "choosing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Look closely at the hands, the ears and the shadows.",
+      "cn": "仔细看看手、耳朵和影子。",
+      "altEn": [
+        "Take a close look at the hands, the ears and the shadows.",
+        "Look carefully at the hands, the ears and the shadows."
+      ],
+      "avoid": [],
+      "target": [
+        "closely"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "look",
+        "closely",
+        "at",
+        "the",
+        "hands",
+        "the",
+        "ears",
+        "and",
+        "the",
+        "shadows"
+      ],
+      "extraTiles": [
+        "closed",
+        "watch"
+      ],
+      "cloze": {
+        "stem": "Look ___ at the hands, the ears and the shadows.",
+        "answer": "closely",
+        "distractors": [
+          "closed",
+          "closeness",
+          "closing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Edited images should be clearly labelled as such.",
+      "cn": "修改过的图片应当明确标注出来。",
+      "altEn": [
+        "Images that have been edited should be clearly labelled as such.",
+        "Edited images should be clearly labelled.",
+        "Edited images should be clearly marked as such."
+      ],
+      "avoid": [],
+      "target": [
+        "label edited images"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "edited",
+        "images",
+        "should",
+        "be",
+        "clearly",
+        "labelled",
+        "as",
+        "such"
+      ],
+      "extraTiles": [
+        "label",
+        "clear"
+      ],
+      "cloze": {
+        "stem": "Edited images should be clearly ___ as such.",
+        "answer": "labelled",
+        "distractors": [
+          "label",
+          "labelling",
+          "labels"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Always try to trace the original source of a photo.",
+      "cn": "要始终设法追查照片最初的来源。",
+      "altEn": [
+        "Always try to trace a photo's original source.",
+        "Always try to find the original source of a photo."
+      ],
+      "avoid": [],
+      "target": [
+        "trace the original source"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "always",
+        "try",
+        "to",
+        "trace",
+        "the",
+        "original",
+        "source",
+        "of",
+        "a",
+        "photo"
+      ],
+      "extraTiles": [
+        "tracing",
+        "origin"
+      ],
+      "cloze": {
+        "stem": "Always try to ___ the original source of a photo.",
+        "answer": "trace",
+        "distractors": [
+          "tracing",
+          "traced",
+          "traces"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "An image search takes less than ten seconds.",
+      "cn": "用图片搜索花不了十秒钟。",
+      "altEn": [
+        "A search by image takes less than ten seconds.",
+        "Searching by image takes less than ten seconds.",
+        "It takes less than ten seconds to search by image."
+      ],
+      "avoid": [],
+      "target": [
+        "search"
+      ],
+      "reviewWords": [
+        "search"
+      ],
+      "tiles": [
+        "an",
+        "image",
+        "search",
+        "takes",
+        "less",
+        "than",
+        "ten",
+        "seconds"
+      ],
+      "extraTiles": [
+        "then",
+        "take"
+      ],
+      "cloze": {
+        "stem": "An image search takes ___ than ten seconds.",
+        "answer": "less",
+        "distractors": [
+          "lesser",
+          "little",
+          "least"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Cameras could add a watermark that nobody can remove.",
+      "cn": "相机可以加上谁也去不掉的水印。",
+      "altEn": [
+        "Cameras could add a watermark that no one can remove.",
+        "Cameras could add a watermark which nobody can remove.",
+        "Cameras could add a watermark that nobody is able to remove."
+      ],
+      "avoid": [],
+      "target": [
+        "watermark"
+      ],
+      "reviewWords": [
+        "watermark"
+      ],
+      "tiles": [
+        "cameras",
+        "could",
+        "add",
+        "a",
+        "watermark",
+        "that",
+        "nobody",
+        "can",
+        "remove"
+      ],
+      "extraTiles": [
+        "what",
+        "removing"
+      ],
+      "cloze": {
+        "stem": "Cameras could add a watermark ___ nobody can remove.",
+        "answer": "that",
+        "distractors": [
+          "what",
+          "who",
+          "whose"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "If the weather in the picture looks wrong, check the date.",
+      "cn": "如果照片里的天气看着不对，就查一查日期。",
+      "altEn": [
+        "Check the date if the weather in the picture looks wrong.",
+        "If the weather in the photo looks wrong, check the date."
+      ],
+      "avoid": [],
+      "target": [
+        "looks"
+      ],
+      "reviewWords": [
+        "look"
+      ],
+      "tiles": [
+        "if",
+        "the",
+        "weather",
+        "in",
+        "the",
+        "picture",
+        "looks",
+        "wrong",
+        "check",
+        "the",
+        "date"
+      ],
+      "extraTiles": [
+        "looking",
+        "wrongly"
+      ],
+      "cloze": {
+        "stem": "If the weather in the picture ___ wrong, check the date.",
+        "answer": "looks",
+        "distractors": [
+          "look",
+          "looking",
+          "to look"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We should teach children to question every picture they see.",
+      "cn": "我们应该教孩子对看到的每张图片都多问几个为什么。",
+      "altEn": [
+        "We should teach children to question every image they see.",
+        "Children should be taught to question every picture they see."
+      ],
+      "avoid": [],
+      "target": [
+        "question"
+      ],
+      "reviewWords": [
+        "question"
+      ],
+      "tiles": [
+        "we",
+        "should",
+        "teach",
+        "children",
+        "to",
+        "question",
+        "every",
+        "picture",
+        "they",
+        "see"
+      ],
+      "extraTiles": [
+        "teaching",
+        "seen"
+      ],
+      "cloze": {
+        "stem": "We should ___ children to question every picture they see.",
+        "answer": "teach",
+        "distractors": [
+          "teaches",
+          "taught",
+          "teaching"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "No software can catch every fake, so human judgement still matters.",
+      "cn": "没有哪个软件能识破所有假图，所以人的判断依然重要。",
+      "altEn": [
+        "No software can detect every fake, so human judgement still matters.",
+        "No software can catch every fake, so human judgement is still important."
+      ],
+      "avoid": [],
+      "target": [
+        "matters"
+      ],
+      "reviewWords": [
+        "matter"
+      ],
+      "tiles": [
+        "no",
+        "software",
+        "can",
+        "catch",
+        "every",
+        "fake",
+        "so",
+        "human",
+        "judgement",
+        "still",
+        "matters"
+      ],
+      "extraTiles": [
+        "matter",
+        "none"
+      ],
+      "cloze": {
+        "stem": "No software can catch every fake, so human judgement still ___.",
+        "answer": "matters",
+        "distractors": [
+          "matter",
+          "mattering",
+          "to matter"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Advertisers must not be allowed to airbrush models without telling us.",
+      "cn": "不能允许广告商偷偷修饰模特的照片而不告诉我们。",
+      "altEn": [
+        "Advertisers should not be allowed to airbrush models without telling us."
+      ],
+      "avoid": [],
+      "target": [
+        "airbrush"
+      ],
+      "reviewWords": [
+        "airbrush"
+      ],
+      "tiles": [
+        "advertisers",
+        "must",
+        "not",
+        "be",
+        "allowed",
+        "to",
+        "airbrush",
+        "models",
+        "without",
+        "telling",
+        "us"
+      ],
+      "extraTiles": [
+        "allow",
+        "told"
+      ],
+      "cloze": {
+        "stem": "Advertisers must not be ___ to airbrush models without telling us.",
+        "answer": "allowed",
+        "distractors": [
+          "allow",
+          "allowing",
+          "allows"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "photo-manipulation.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "If an image makes you angry, that is a good reason to pause.",
+      "cn": "如果一张图让你生气，那正是该停一停的理由。",
+      "altEn": [
+        "If a picture makes you angry, that is a good reason to pause.",
+        "If an image makes you angry, that is a good reason to stop for a moment."
+      ],
+      "avoid": [],
+      "target": [
+        "angry"
+      ],
+      "reviewWords": [
+        "angry"
+      ],
+      "tiles": [
+        "if",
+        "an",
+        "image",
+        "makes",
+        "you",
+        "angry",
+        "that",
+        "is",
+        "a",
+        "good",
+        "reason",
+        "to",
+        "pause"
+      ],
+      "extraTiles": [
+        "angrily",
+        "making"
+      ],
+      "cloze": {
+        "stem": "If an image makes you ___, that is a good reason to pause.",
+        "answer": "angry",
+        "distractors": [
+          "angrily",
+          "anger",
+          "angering"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

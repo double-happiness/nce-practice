@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "id": "years-of-research.st2",
+  "unit": "years-of-research",
+  "title": "The Other Half",
+  "titleCn": "另一半",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "maya",
+      "name": "Maya"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "petrov",
+      "name": "Professor Petrov"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Maya's team had been studying a rare fever for seven years.",
+      "cn": "玛雅的团队研究一种罕见的热病已经七年了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So had Professor Petrov's team, on the other side of the world.",
+      "cn": "在世界的另一头，彼得罗夫教授的团队也一样。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The two groups had never exchanged a single email.",
+      "cn": "两个团队从来没有互通过一封邮件。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Maya, a parcel has arrived. It's from Petrov!",
+      "cn": "玛雅，来了一个包裹。是彼得罗夫寄来的！"
+    },
+    {
+      "speaker": "maya",
+      "en": "From our biggest rival? Don't open it. It's probably a copy of his prize.",
+      "cn": "我们最大的对手寄来的？别打开，八成是他的获奖证书复印件。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben opened it anyway. Inside were four thick notebooks.",
+      "cn": "本还是打开了。里面是四本厚厚的笔记本。"
+    },
+    {
+      "speaker": "ben",
+      "en": "These aren't results. They're all the experiments that failed.",
+      "cn": "这些不是成果，全是失败的实验。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Why would anyone post their failures to us?",
+      "cn": "怎么会有人把自己的失败寄给我们？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a short note on the first page.",
+      "cn": "第一页上有一张简短的便条。"
+    },
+    {
+      "speaker": "petrov",
+      "en": "\"I am retiring in June. I have been hiding these for too long.\"",
+      "cn": "“我六月就要退休了。这些东西我藏得太久了。”"
+    },
+    {
+      "speaker": "petrov",
+      "en": "\"Perhaps my wrong turns will save you some time.\"",
+      "cn": "“也许我走过的弯路能替你们省些时间。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Maya read all night. At four in the morning, she stopped at page ninety.",
+      "cn": "玛雅读了一整夜。凌晨四点，她在第九十页停了下来。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Ben, wake up! His drug failed because it only worked on young patients.",
+      "cn": "本，醒醒！他的药失败，是因为只对年轻病人有效。"
+    },
+    {
+      "speaker": "ben",
+      "en": "But ours failed because it only worked on old ones.",
+      "cn": "可我们的药失败，是因为只对年老的病人有效。"
+    },
+    {
+      "speaker": "maya",
+      "en": "So we had been holding two halves of the same answer!",
+      "cn": "原来我们手里一直拿着同一个答案的两半！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She picked up the phone and called her rival for the first time.",
+      "cn": "她拿起电话，第一次打给了自己的对手。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Professor, please don't retire yet. We need your half.",
+      "cn": "教授，请先别退休。我们需要您的那一半。"
+    },
+    {
+      "speaker": "petrov",
+      "en": "My half of what?",
+      "cn": "我的哪一半？"
+    },
+    {
+      "speaker": "maya",
+      "en": "Of the cure. I'm sending you our failures tonight.",
+      "cn": "治疗方法的一半。今晚我就把我们的失败记录寄给您。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A year later, they published one paper with both names on it.",
+      "cn": "一年后，他们联名发表了一篇论文。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Its last page listed every experiment that had gone wrong.",
+      "cn": "论文的最后一页列出了每一个失败的实验。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "years-of-research.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "包裹里装的是什么？",
+      "options": [
+        "a copy of a prize",
+        "a letter from the hospital",
+        "four thick notebooks"
+      ],
+      "answer": "four thick notebooks",
+      "explain": "玛雅猜是奖状，但打开后是四本厚笔记本。"
+    },
+    {
+      "id": "years-of-research.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“我六月就要退休了。这些东西我藏得太久了。”",
+        "“我六月就要结婚了。这些东西我找了很久。”",
+        "“我六月就要搬家了。这些东西我藏不下了。”"
+      ],
+      "answer": "“我六月就要退休了。这些东西我藏得太久了。”",
+      "hideLine": 10,
+      "explain": "retire 是“退休”，have been hiding 表示一直藏着。"
+    },
+    {
+      "id": "years-of-research.st2.c3",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "had",
+        "we",
+        "of",
+        "So",
+        "halves",
+        "been",
+        "two",
+        "the",
+        "answer!",
+        "same",
+        "holding"
+      ],
+      "answers": [
+        "So we had been holding two halves of the same answer!"
+      ],
+      "hideLine": 15,
+      "explain": "had been holding 表示到那时为止一直拿着；two halves of the same answer 是一个整体。"
+    },
+    {
+      "id": "years-of-research.st2.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "玛雅为什么要把失败记录寄给教授？",
+      "options": [
+        "The two drugs may work together.",
+        "He had asked for them in his note.",
+        "She wants to end her research."
+      ],
+      "answer": "The two drugs may work together.",
+      "explain": "两种药各自只对一部分病人有效，合起来就能互补。"
+    },
+    {
+      "id": "years-of-research.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "论文最后一页写了什么？",
+      "options": [
+        "the names of the patients",
+        "all the failed experiments",
+        "Petrov's plans for retirement"
+      ],
+      "answer": "all the failed experiments",
+      "explain": "最后一行说，那一页列出了所有出错的实验。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fever",
+      "cn": "热病；发烧"
+    },
+    {
+      "word": "rival",
+      "cn": "对手"
+    },
+    {
+      "word": "parcel",
+      "cn": "包裹"
+    },
+    {
+      "word": "retire",
+      "cn": "退休"
+    },
+    {
+      "word": "wrong turn",
+      "cn": "弯路"
+    },
+    {
+      "word": "cure",
+      "cn": "治疗方法"
+    },
+    {
+      "word": "failure",
+      "cn": "失败"
+    }
+  ]
+}

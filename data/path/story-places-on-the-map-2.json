@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "id": "places-on-the-map.st2",
+  "unit": "places-on-the-map",
+  "title": "The Map Without Names",
+  "titleCn": "没有名字的地图",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "teacher",
+      "name": "Mr Dunn"
+    },
+    {
+      "id": "lin",
+      "name": "Lin"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Dunn put a strange map on the wall of the classroom.",
+      "cn": "邓恩老师在教室墙上贴了一张奇怪的地图。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It showed rivers, hills and valleys, but there were no names on it.",
+      "cn": "图上有河流、丘陵和山谷，却没有任何名字。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Your job is easy. Look at the landscape and guess the country.",
+      "cn": "你们的任务很简单：看地貌，猜国家。"
+    },
+    {
+      "speaker": "omar",
+      "en": "There's a glacier in the west, so it's probably cold there.",
+      "cn": "西边有冰川，所以那里大概很冷。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Good. And what about the south?",
+      "cn": "很好。那南边呢？"
+    },
+    {
+      "speaker": "omar",
+      "en": "It's flat and green. I think it's a fertile plain.",
+      "cn": "又平又绿，我觉得是一片肥沃的平原。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lin was sitting at the back. She was new, and she hadn't spoken all week.",
+      "cn": "林坐在后排。她是新来的，整整一个星期都没说过话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now she stood up and walked slowly to the map.",
+      "cn": "这时她站了起来，慢慢走到地图前。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her finger followed a thin blue line between two hills.",
+      "cn": "她的手指沿着两座山之间一条细细的蓝线移动。"
+    },
+    {
+      "speaker": "lin",
+      "en": "This river turns left, then right, and then left again.",
+      "cn": "这条河先向左拐，再向右，然后又向左。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "That's right. Do you know the country, Lin?",
+      "cn": "没错。林，你知道是哪个国家吗？"
+    },
+    {
+      "speaker": "lin",
+      "en": "I don't need the country. That's my grandmother's bridge.",
+      "cn": "不用猜国家。那是我奶奶家旁边的桥。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everybody looked. There was only a tiny black mark on the river.",
+      "cn": "大家都凑过去看。河上只有一个小小的黑点。"
+    },
+    {
+      "speaker": "omar",
+      "en": "How can you be so sure? It's just a dot!",
+      "cn": "你怎么这么肯定？不过是一个点！"
+    },
+    {
+      "speaker": "lin",
+      "en": "I crossed it every day for ten years. There's a hill behind it like a sleeping cat.",
+      "cn": "十年里我每天都从那儿过。桥后面有一座山，像一只睡着的猫。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Dunn checked the list behind the map and opened his mouth in surprise.",
+      "cn": "邓恩老师查了查地图背后的清单，惊讶得张大了嘴。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "She's right. I chose this valley because nobody ever recognises it.",
+      "cn": "她说对了。我选这个山谷，就是因为从来没有人认得出来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar moved his chair and made a space next to him.",
+      "cn": "奥马尔挪开椅子，在身边空出一个位置。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Sit here, Lin. Tell me about the cat.",
+      "cn": "林，坐这儿来，给我讲讲那只“猫”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She talked until the bell rang, and nobody wanted to go home.",
+      "cn": "她一直讲到下课铃响，谁也不想回家。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "places-on-the-map.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "奥马尔认为地图南部是什么？",
+      "options": [
+        "A fertile plain.",
+        "A glacier.",
+        "A desert."
+      ],
+      "answer": "A fertile plain.",
+      "explain": "他说那里又平又绿，是 a fertile plain。"
+    },
+    {
+      "id": "places-on-the-map.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这条河先向右拐，再向左，然后流进大海。",
+        "这条路先向左拐，再向右，然后又向左。",
+        "这条河先向左拐，再向右，然后又向左。"
+      ],
+      "answer": "这条河先向左拐，再向右，然后又向左。",
+      "hideLine": 10,
+      "explain": "river 是“河”；left, right, left again 是左、右、再左。"
+    },
+    {
+      "id": "places-on-the-map.st2.c3",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "ten",
+        "years.",
+        "day",
+        "for",
+        "crossed",
+        "it",
+        "every",
+        "I"
+      ],
+      "answers": [
+        "I crossed it every day for ten years."
+      ],
+      "hideLine": 15,
+      "explain": "主语 + 过去式 + 宾语，every day 和 for ten years 放在后面。"
+    },
+    {
+      "id": "places-on-the-map.st2.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "老师为什么选了这个山谷？",
+      "options": [
+        "It is a famous place.",
+        "Nobody ever recognises it.",
+        "His grandmother lived there."
+      ],
+      "answer": "Nobody ever recognises it.",
+      "explain": "他说从来没有人能认出这里。"
+    },
+    {
+      "id": "places-on-the-map.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "林在这节课以后有什么变化？",
+      "options": [
+        "She started to talk to her classmates.",
+        "She went back to her village.",
+        "She changed schools."
+      ],
+      "answer": "She started to talk to her classmates.",
+      "explain": "之前她一周没说话，现在一直讲到铃响。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "glacier",
+      "cn": "冰川"
+    },
+    {
+      "word": "fertile",
+      "cn": "肥沃的"
+    },
+    {
+      "word": "landscape",
+      "cn": "地貌"
+    },
+    {
+      "word": "valley",
+      "cn": "山谷"
+    },
+    {
+      "word": "dot",
+      "cn": "小点"
+    },
+    {
+      "word": "recognise",
+      "cn": "认出"
+    },
+    {
+      "word": "cross",
+      "cn": "穿过"
+    }
+  ]
+}

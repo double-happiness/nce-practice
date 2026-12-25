@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "as-a-consequence",
+  "points": [
+    {
+      "id": "as-a-consequence.g1",
+      "title": "分清方向：result in / lead to 与 result from / stem from",
+      "explain": "因果动词分两个方向。原因作主语，用 lead to、result in、give rise to、bring about，后面写结果；结果作主语，用 result from、stem from，后面写原因。contribute to 表示“是原因之一”。介词后面接名词或 -ing。",
+      "pattern": "原因 + leads to / results in / gives rise to + 结果；结果 + results from / stems from + 原因",
+      "examples": [
+        {
+          "en": "Lack of sleep can lead to serious mistakes.",
+          "cn": "睡眠不足会导致严重失误。"
+        },
+        {
+          "en": "The delay resulted from a missing signature.",
+          "cn": "延误是因为少了一个签名。"
+        },
+        {
+          "en": "Stress contributes to heart disease.",
+          "cn": "压力是引发心脏病的因素之一。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The accident resulted in a broken traffic light.",
+          "right": "The accident resulted from a broken traffic light.",
+          "why": "红绿灯坏了是原因，用 result from；result in 后面写结果。"
+        },
+        {
+          "wrong": "This will lead to raise prices.",
+          "right": "This will lead to higher prices.",
+          "why": "lead to 的 to 是介词，后面接名词或 -ing，不接动词原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "as-a-consequence.g1.q1",
+          "stem": "The new road resulted ___ more accidents.",
+          "cn": "新路造成了更多事故。",
+          "options": [
+            "to",
+            "from",
+            "in",
+            "of"
+          ],
+          "answer": "in",
+          "explain": "“更多事故”是结果，用 result in。"
+        },
+        {
+          "id": "as-a-consequence.g1.q2",
+          "stem": "His back pain stems ___ years of lifting boxes.",
+          "cn": "他的背痛源于多年搬箱子。",
+          "options": [
+            "with",
+            "to",
+            "in",
+            "from"
+          ],
+          "answer": "from",
+          "explain": "后面是原因，用 stem from。"
+        },
+        {
+          "id": "as-a-consequence.g1.q3",
+          "stem": "Skipping breakfast may lead to ___ too much at lunch.",
+          "cn": "不吃早饭可能导致午饭吃得过多。",
+          "options": [
+            "eaten",
+            "ate",
+            "eat",
+            "eating"
+          ],
+          "answer": "eating",
+          "explain": "to 是介词，后面接 -ing。"
+        }
+      ],
+      "related": [
+        "动词介词搭配"
+      ]
+    },
+    {
+      "id": "as-a-consequence.g2",
+      "title": "因为：owing to / due to / on account of + 名词",
+      "explain": "三个都是“由于”，比 because of 正式，后面接名词，不能直接接句子。owing to 和 on account of 修饰整句。due to 最稳妥的位置是 be 动词之后：The delay was due to fog；现在也常用来修饰整句。要接句子，就用 because。",
+      "pattern": "Owing to / On account of + 名词, 主句；名词 + be + due to + 名词",
+      "examples": [
+        {
+          "en": "Owing to illness, the singer will not appear tonight.",
+          "cn": "歌手因病今晚不能登台。"
+        },
+        {
+          "en": "His success is due to luck and long hours.",
+          "cn": "他的成功靠的是运气和长时间的付出。"
+        },
+        {
+          "en": "The museum is closed on account of a burst pipe.",
+          "cn": "因为水管爆裂，博物馆闭馆。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Owing to it snowed, the bus was late.",
+          "right": "Owing to the snow, the bus was late.",
+          "why": "owing to 后面接名词，不接句子。"
+        },
+        {
+          "wrong": "The shop closed because of nobody came.",
+          "right": "The shop closed because nobody came.",
+          "why": "后面是句子时，用 because。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "as-a-consequence.g2.q1",
+          "stem": "The match was stopped owing ___ bad light.",
+          "cn": "由于光线不好，比赛中止了。",
+          "options": [
+            "to",
+            "for",
+            "by",
+            "of"
+          ],
+          "answer": "to",
+          "explain": "固定搭配 owing to。"
+        },
+        {
+          "id": "as-a-consequence.g2.q2",
+          "stem": "The error was ___ to a tired typist.",
+          "cn": "这个错误是因为打字员太累。",
+          "options": [
+            "because",
+            "reason",
+            "due",
+            "account"
+          ],
+          "answer": "due",
+          "explain": "be 动词后、to 前面，用 due。"
+        },
+        {
+          "id": "as-a-consequence.g2.q3",
+          "stem": "We stayed inside ___ there was a wasp in the garden.",
+          "cn": "因为花园里有黄蜂，我们待在屋里。",
+          "options": [
+            "due to",
+            "on account of",
+            "owing to",
+            "because"
+          ],
+          "answer": "because",
+          "explain": "后面是完整句子，只能用 because。"
+        }
+      ],
+      "related": [
+        "原因状语从句",
+        "连接词"
+      ]
+    },
+    {
+      "id": "as-a-consequence.g3",
+      "title": "引出结果：-ing、thereby、thus / hence",
+      "explain": "前面整件事自然带来一个结果，可以在逗号后直接用 -ing；它的逻辑主语就是前面的事。thereby 是“从而”，后面多接 -ing，点明手段。thus 和 hence 相当于正式的 so，可以放在分号后引出句子；thus 后也可接 -ing。口语里用 so 就好，不必处处用这些词。",
+      "pattern": "句子, (thereby / thus) + -ing；句子; hence / thus / consequently, + 句子",
+      "examples": [
+        {
+          "en": "He forgot the key, leaving us outside for an hour.",
+          "cn": "他忘带钥匙，害我们在外面站了一小时。"
+        },
+        {
+          "en": "The firm moved online, thereby cutting its costs.",
+          "cn": "公司转到线上，从而降低了成本。"
+        },
+        {
+          "en": "The roof is new; hence, the price is higher.",
+          "cn": "屋顶是新的，所以价格更高。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The dam broke, flooded the valley.",
+          "right": "The dam broke, flooding the valley.",
+          "why": "两个谓语不能只用逗号连接；说结果用 -ing。"
+        },
+        {
+          "wrong": "Because it was late, hence we went home.",
+          "right": "It was late; hence, we went home.",
+          "why": "because 和 hence 只留一个。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "as-a-consequence.g3.q1",
+          "stem": "The storm knocked down a mast, ___ the town without signal.",
+          "cn": "风暴刮倒信号塔，全镇没了信号。",
+          "options": [
+            "leaving",
+            "leaves",
+            "to leaving",
+            "left"
+          ],
+          "answer": "leaving",
+          "explain": "前一件事的自然结果，用 -ing。"
+        },
+        {
+          "id": "as-a-consequence.g3.q2",
+          "stem": "She sold the car, ___ saving a fortune on parking.",
+          "cn": "她卖了车，从而省下一大笔停车费。",
+          "options": [
+            "so that",
+            "thereby",
+            "whereas",
+            "because"
+          ],
+          "answer": "thereby",
+          "explain": "saving 是 -ing，前面用 thereby 点明手段。"
+        },
+        {
+          "id": "as-a-consequence.g3.q3",
+          "stem": "The data were wrong; ___, the conclusion was too.",
+          "cn": "数据错了，所以结论也错了。",
+          "options": [
+            "because",
+            "hence",
+            "thereby",
+            "due to"
+          ],
+          "answer": "hence",
+          "explain": "分号后引出结果句，用 hence；thereby 后面多接 -ing。"
+        }
+      ],
+      "related": [
+        "现在分词",
+        "连接词"
+      ]
+    }
+  ]
+}

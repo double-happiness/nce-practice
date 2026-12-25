@@ -1,0 +1,1975 @@
+{
+  "format": 1,
+  "id": "coding-for-beginners",
+  "title": "第一行代码",
+  "cefr": "B1",
+  "grammar": [
+    "复习：介词后面的动词用 -ing，如 by breaking it into steps、without copying。",
+    "复习：疑问词 + to do，如 I don't know what to do next."
+  ],
+  "words": [
+    {
+      "word": "coding",
+      "pos": "n.",
+      "cn": "编程",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "programmer",
+      "pos": "n.",
+      "cn": "程序员",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bug",
+      "pos": "n.",
+      "cn": "程序错误；漏洞",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "logic",
+      "pos": "n.",
+      "cn": "逻辑",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "loop",
+      "pos": "n.",
+      "cn": "循环",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "developer",
+      "pos": "n.",
+      "cn": "开发者",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "beginner-friendly",
+      "pos": "adj.",
+      "cn": "适合初学者的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "debug",
+      "pos": "v.",
+      "cn": "排除（程序）错误",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "computing",
+      "pos": "n.",
+      "cn": "计算机技术；计算机学科",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "solve",
+      "pos": "v.",
+      "cn": "解决",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "webinar",
+      "pos": "n.",
+      "cn": "网络研讨课",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "communicate",
+      "pos": "v.",
+      "cn": "沟通",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "mute",
+      "pos": "v.",
+      "cn": "静音",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "contribute",
+      "pos": "v.",
+      "cn": "贡献；提供",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "slide",
+      "pos": "n.",
+      "cn": "幻灯片",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "initiative",
+      "pos": "n.",
+      "cn": "主动性",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "chatroom",
+      "pos": "n.",
+      "cn": "聊天室",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "leadership",
+      "pos": "n.",
+      "cn": "领导力",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "unmute",
+      "pos": "v.",
+      "cn": "取消静音",
+      "level": 2,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "write a program",
+      "cn": "写程序",
+      "level": 1
+    },
+    {
+      "en": "find a bug",
+      "cn": "找到一个错误",
+      "level": 3
+    },
+    {
+      "en": "by breaking it into steps",
+      "cn": "通过把它分成几步",
+      "level": 2
+    },
+    {
+      "en": "keep on trying",
+      "cn": "不断尝试",
+      "level": 3
+    },
+    {
+      "en": "run the code",
+      "cn": "运行代码",
+      "level": 1
+    },
+    {
+      "en": "without copying",
+      "cn": "不抄袭；不照搬",
+      "level": 2
+    },
+    {
+      "en": "be made up of simple commands",
+      "cn": "由简单的命令组成",
+      "level": 1
+    },
+    {
+      "en": "ask an online forum",
+      "cn": "到网上论坛提问",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "coding-for-beginners.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I wrote my first line of code on Tuesday.",
+      "cn": "我星期二写了我的第一行代码。",
+      "altEn": [
+        "On Tuesday, I wrote my first line of code."
+      ],
+      "avoid": [],
+      "target": [
+        "wrote"
+      ],
+      "reviewWords": [
+        "write"
+      ],
+      "tiles": [
+        "I",
+        "wrote",
+        "my",
+        "first",
+        "line",
+        "of",
+        "code",
+        "on",
+        "Tuesday"
+      ],
+      "extraTiles": [
+        "written",
+        "in"
+      ],
+      "cloze": {
+        "stem": "I ___ my first line of code on Tuesday.",
+        "answer": "wrote",
+        "distractors": [
+          "write",
+          "written",
+          "writing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My aunt is a programmer at a hospital.",
+      "cn": "我姑姑在一家医院当程序员。",
+      "altEn": [
+        "My aunt works as a programmer at a hospital."
+      ],
+      "avoid": [],
+      "target": [
+        "programmer"
+      ],
+      "reviewWords": [
+        "programmer"
+      ],
+      "tiles": [
+        "my",
+        "aunt",
+        "is",
+        "a",
+        "programmer",
+        "at",
+        "a",
+        "hospital"
+      ],
+      "extraTiles": [
+        "programming",
+        "work"
+      ],
+      "cloze": {
+        "stem": "My aunt is a ___ at a hospital.",
+        "answer": "programmer",
+        "distractors": [
+          "program",
+          "programming",
+          "programs"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "There's a bug, and all the prices are zero.",
+      "cn": "程序出了错，所有价格都成了零。",
+      "altEn": [
+        "There is a bug, and all of the prices are zero."
+      ],
+      "avoid": [],
+      "target": [
+        "bug"
+      ],
+      "reviewWords": [
+        "bug"
+      ],
+      "tiles": [
+        "there's",
+        "a",
+        "bug",
+        "and",
+        "all",
+        "the",
+        "prices",
+        "are",
+        "zero"
+      ],
+      "extraTiles": [
+        "every",
+        "bugs"
+      ],
+      "cloze": {
+        "stem": "There's a bug, and ___ the prices are zero.",
+        "answer": "all",
+        "distractors": [
+          "every",
+          "each",
+          "whole"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "This website is really beginner-friendly.",
+      "cn": "这个网站特别适合初学者。",
+      "altEn": [
+        "This website is really good for beginners."
+      ],
+      "avoid": [],
+      "target": [
+        "beginner-friendly"
+      ],
+      "reviewWords": [
+        "beginner-friendly"
+      ],
+      "tiles": [
+        "this",
+        "website",
+        "is",
+        "really",
+        "beginner-friendly"
+      ],
+      "extraTiles": [
+        "are",
+        "beginning"
+      ],
+      "cloze": {
+        "stem": "This website ___ really beginner-friendly.",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "be",
+          "has"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Click here to run the code.",
+      "cn": "点击这里运行代码。",
+      "altEn": [
+        "To run the code, click here."
+      ],
+      "avoid": [],
+      "target": [
+        "run the code"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "click",
+        "here",
+        "to",
+        "run",
+        "the",
+        "code"
+      ],
+      "extraTiles": [
+        "running",
+        "clicking"
+      ],
+      "cloze": {
+        "stem": "Click here to ___ the code.",
+        "answer": "run",
+        "distractors": [
+          "runs",
+          "ran",
+          "running"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "A loop repeats the same command many times.",
+      "cn": "循环会把同一个命令重复很多次。",
+      "altEn": [
+        "A loop repeats one command many times."
+      ],
+      "avoid": [],
+      "target": [
+        "loop"
+      ],
+      "reviewWords": [
+        "loop"
+      ],
+      "tiles": [
+        "a",
+        "loop",
+        "repeats",
+        "the",
+        "same",
+        "command",
+        "many",
+        "times"
+      ],
+      "extraTiles": [
+        "repeat",
+        "much"
+      ],
+      "cloze": {
+        "stem": "A loop ___ the same command many times.",
+        "answer": "repeats",
+        "distractors": [
+          "repeat",
+          "repeating",
+          "to repeat"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "How long does it take to write a program like that?",
+      "cn": "写一个那样的程序要多久？",
+      "altEn": [
+        "How long does it take to write that kind of program?"
+      ],
+      "avoid": [],
+      "target": [
+        "write a program"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "how",
+        "long",
+        "does",
+        "it",
+        "take",
+        "to",
+        "write",
+        "a",
+        "program",
+        "like",
+        "that"
+      ],
+      "extraTiles": [
+        "writing",
+        "takes"
+      ],
+      "cloze": {
+        "stem": "How long does it ___ to write a program like that?",
+        "answer": "take",
+        "distractors": [
+          "takes",
+          "took",
+          "taking"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Coding is taught in the evenings at our library.",
+      "cn": "我们图书馆晚上教编程。",
+      "altEn": [
+        "Our library teaches coding in the evenings."
+      ],
+      "avoid": [],
+      "target": [
+        "coding"
+      ],
+      "reviewWords": [
+        "coding"
+      ],
+      "tiles": [
+        "Coding",
+        "is",
+        "taught",
+        "in",
+        "the",
+        "evenings",
+        "at",
+        "our",
+        "library"
+      ],
+      "extraTiles": [
+        "teach",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Coding is ___ in the evenings at our library.",
+        "answer": "taught",
+        "distractors": [
+          "teach",
+          "teaching",
+          "teaches"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Every program is made up of simple commands.",
+      "cn": "每个程序都由简单的命令组成。",
+      "altEn": [
+        "Every program consists of simple commands."
+      ],
+      "avoid": [],
+      "target": [
+        "be made up of simple commands"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "every",
+        "program",
+        "is",
+        "made",
+        "up",
+        "of",
+        "simple",
+        "commands"
+      ],
+      "extraTiles": [
+        "makes",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Every program is made up ___ simple commands.",
+        "answer": "of",
+        "distractors": [
+          "at",
+          "by",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "She studied computing before she became a teacher.",
+      "cn": "她当老师之前学的是计算机。",
+      "altEn": [
+        "Before she became a teacher, she studied computing."
+      ],
+      "avoid": [],
+      "target": [
+        "computing"
+      ],
+      "reviewWords": [
+        "computing"
+      ],
+      "tiles": [
+        "she",
+        "studied",
+        "computing",
+        "before",
+        "she",
+        "became",
+        "a",
+        "teacher"
+      ],
+      "extraTiles": [
+        "become",
+        "computer"
+      ],
+      "cloze": {
+        "stem": "She studied ___ before she became a teacher.",
+        "answer": "computing",
+        "distractors": [
+          "compute",
+          "computed",
+          "computes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Solve the problem by breaking it into steps.",
+      "cn": "把问题分成几步来解决。",
+      "altEn": [
+        "Break the problem into steps to solve it.",
+        "Solve the problem by dividing it into steps."
+      ],
+      "avoid": [],
+      "target": [
+        "solve",
+        "by breaking it into steps"
+      ],
+      "reviewWords": [
+        "solve"
+      ],
+      "tiles": [
+        "solve",
+        "the",
+        "problem",
+        "by",
+        "breaking",
+        "it",
+        "into",
+        "steps"
+      ],
+      "extraTiles": [
+        "break",
+        "for"
+      ],
+      "cloze": {
+        "stem": "Solve the problem by ___ it into steps.",
+        "answer": "breaking",
+        "distractors": [
+          "break",
+          "broke",
+          "broken"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "First, decide what to show on the screen.",
+      "cn": "首先，决定屏幕上显示什么。",
+      "altEn": [
+        "First, decide what you want to show on the screen.",
+        "First, decide what will be shown on the screen."
+      ],
+      "avoid": [],
+      "target": [
+        "what"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "first",
+        "decide",
+        "what",
+        "to",
+        "show",
+        "on",
+        "the",
+        "screen"
+      ],
+      "extraTiles": [
+        "showing",
+        "if"
+      ],
+      "cloze": {
+        "stem": "First, decide ___ to show on the screen.",
+        "answer": "what",
+        "distractors": [
+          "that",
+          "if",
+          "because"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "I didn't know where to put the last bracket.",
+      "cn": "我不知道最后一个括号该放哪儿。",
+      "altEn": [
+        "I didn't know where I should put the last bracket."
+      ],
+      "avoid": [],
+      "target": [
+        "where"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "didn't",
+        "know",
+        "where",
+        "to",
+        "put",
+        "the",
+        "last",
+        "bracket"
+      ],
+      "extraTiles": [
+        "puts",
+        "what"
+      ],
+      "cloze": {
+        "stem": "I didn't know ___ to put the last bracket.",
+        "answer": "where",
+        "distractors": [
+          "what",
+          "who",
+          "which"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Write the logic on paper before touching the keyboard.",
+      "cn": "碰键盘之前，先把逻辑写在纸上。",
+      "altEn": [
+        "Before touching the keyboard, write the logic on paper."
+      ],
+      "avoid": [],
+      "target": [
+        "logic"
+      ],
+      "reviewWords": [
+        "logic"
+      ],
+      "tiles": [
+        "write",
+        "the",
+        "logic",
+        "on",
+        "paper",
+        "before",
+        "touching",
+        "the",
+        "keyboard"
+      ],
+      "extraTiles": [
+        "touch",
+        "logical"
+      ],
+      "cloze": {
+        "stem": "Write the logic on paper before ___ the keyboard.",
+        "answer": "touching",
+        "distractors": [
+          "touch",
+          "touched",
+          "touches"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Run the code after every small change.",
+      "cn": "每做一点小改动，就运行一次代码。",
+      "altEn": [
+        "After every small change, run the code.",
+        "Run the code after each small change."
+      ],
+      "avoid": [],
+      "target": [
+        "run the code"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "run",
+        "the",
+        "code",
+        "after",
+        "every",
+        "small",
+        "change"
+      ],
+      "extraTiles": [
+        "running",
+        "all"
+      ],
+      "cloze": {
+        "stem": "Run the code after every small ___.",
+        "answer": "change",
+        "distractors": [
+          "changes",
+          "changed",
+          "changeable"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The webinar showed us how to name our files.",
+      "cn": "那场网络课教了我们怎样给文件命名。",
+      "altEn": [
+        "We learnt how to name our files in the webinar."
+      ],
+      "avoid": [],
+      "target": [
+        "webinar"
+      ],
+      "reviewWords": [
+        "webinar"
+      ],
+      "tiles": [
+        "the",
+        "webinar",
+        "showed",
+        "us",
+        "how",
+        "to",
+        "name",
+        "our",
+        "files"
+      ],
+      "extraTiles": [
+        "naming",
+        "what"
+      ],
+      "cloze": {
+        "stem": "The webinar showed us ___ to name our files.",
+        "answer": "how",
+        "distractors": [
+          "what",
+          "who",
+          "which"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Please mute your microphone while the developer is speaking.",
+      "cn": "开发者讲话时，请把麦克风静音。",
+      "altEn": [
+        "While the developer is speaking, please mute your microphone."
+      ],
+      "avoid": [],
+      "target": [
+        "mute",
+        "developer"
+      ],
+      "reviewWords": [
+        "mute",
+        "developer"
+      ],
+      "tiles": [
+        "please",
+        "mute",
+        "your",
+        "microphone",
+        "while",
+        "the",
+        "developer",
+        "is",
+        "speaking"
+      ],
+      "extraTiles": [
+        "muting",
+        "until"
+      ],
+      "cloze": {
+        "stem": "Please ___ your microphone while the developer is speaking.",
+        "answer": "mute",
+        "distractors": [
+          "mutes",
+          "muted",
+          "muting"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "You can unmute yourself if you have a question.",
+      "cn": "如果有问题，你可以取消静音。",
+      "altEn": [
+        "If you have a question, you can unmute yourself."
+      ],
+      "avoid": [],
+      "target": [
+        "unmute"
+      ],
+      "reviewWords": [
+        "unmute"
+      ],
+      "tiles": [
+        "you",
+        "can",
+        "unmute",
+        "yourself",
+        "if",
+        "you",
+        "have",
+        "a",
+        "question"
+      ],
+      "extraTiles": [
+        "you'll",
+        "muting"
+      ],
+      "cloze": {
+        "stem": "You can ___ yourself if you have a question.",
+        "answer": "unmute",
+        "distractors": [
+          "unmutes",
+          "unmuted",
+          "unmuting"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The third slide explains when to use a loop.",
+      "cn": "第三张幻灯片讲了什么时候该用循环。",
+      "altEn": [
+        "The third slide explains when you should use a loop."
+      ],
+      "avoid": [],
+      "target": [
+        "slide",
+        "loop"
+      ],
+      "reviewWords": [
+        "slide",
+        "loop"
+      ],
+      "tiles": [
+        "the",
+        "third",
+        "slide",
+        "explains",
+        "when",
+        "to",
+        "use",
+        "a",
+        "loop"
+      ],
+      "extraTiles": [
+        "using",
+        "explain"
+      ],
+      "cloze": {
+        "stem": "The third slide explains ___ to use a loop.",
+        "answer": "when",
+        "distractors": [
+          "what",
+          "who",
+          "which"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Try to write the next part without copying mine.",
+      "cn": "下一部分试着自己写，别抄我的。",
+      "altEn": [
+        "Try to write the next part without copying from me."
+      ],
+      "avoid": [],
+      "target": [
+        "without copying"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "try",
+        "to",
+        "write",
+        "the",
+        "next",
+        "part",
+        "without",
+        "copying",
+        "mine"
+      ],
+      "extraTiles": [
+        "copy",
+        "writes"
+      ],
+      "cloze": {
+        "stem": "Try to write the next part without ___ mine.",
+        "answer": "copying",
+        "distractors": [
+          "copy",
+          "copied",
+          "copies"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "It took me three hours to find a bug in ten lines of code.",
+      "cn": "我花了三小时才在十行代码里找到一个错误。",
+      "altEn": [
+        "I spent three hours finding a bug in ten lines of code."
+      ],
+      "avoid": [],
+      "target": [
+        "find a bug",
+        "bug"
+      ],
+      "reviewWords": [
+        "bug"
+      ],
+      "tiles": [
+        "it",
+        "took",
+        "me",
+        "three",
+        "hours",
+        "to",
+        "find",
+        "a",
+        "bug",
+        "in",
+        "ten",
+        "lines",
+        "of",
+        "code"
+      ],
+      "extraTiles": [
+        "found",
+        "spent"
+      ],
+      "cloze": {
+        "stem": "It ___ me three hours to find a bug in ten lines of code.",
+        "answer": "took",
+        "distractors": [
+          "take",
+          "spent",
+          "taken"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The problem was a missing comma.",
+      "cn": "问题出在少了一个逗号。",
+      "altEn": [
+        "The problem was that a comma was missing."
+      ],
+      "avoid": [],
+      "target": [
+        "was"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "problem",
+        "was",
+        "a",
+        "missing",
+        "comma"
+      ],
+      "extraTiles": [
+        "were",
+        "miss"
+      ],
+      "cloze": {
+        "stem": "The problem ___ a missing comma.",
+        "answer": "was",
+        "distractors": [
+          "were",
+          "be",
+          "been"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Don't panic if the whole screen turns red.",
+      "cn": "如果整个屏幕变红，别慌。",
+      "altEn": [
+        "If the whole screen turns red, don't panic.",
+        "If the whole screen goes red, don't panic."
+      ],
+      "avoid": [],
+      "target": [
+        "turns"
+      ],
+      "reviewWords": [
+        "turn"
+      ],
+      "tiles": [
+        "don't",
+        "panic",
+        "if",
+        "the",
+        "whole",
+        "screen",
+        "turns",
+        "red"
+      ],
+      "extraTiles": [
+        "turning",
+        "will"
+      ],
+      "cloze": {
+        "stem": "Don't panic if the whole screen ___ red.",
+        "answer": "turns",
+        "distractors": [
+          "turn",
+          "turning",
+          "to turn"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "My code worked yesterday, but today it doesn't.",
+      "cn": "我的代码昨天还能用，今天就不行了。",
+      "altEn": [
+        "My code was working yesterday, but it isn't today."
+      ],
+      "avoid": [],
+      "target": [
+        "doesn't"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "my",
+        "code",
+        "worked",
+        "yesterday",
+        "but",
+        "today",
+        "it",
+        "doesn't"
+      ],
+      "extraTiles": [
+        "don't",
+        "works"
+      ],
+      "cloze": {
+        "stem": "My code worked yesterday, but today it ___.",
+        "answer": "doesn't",
+        "distractors": [
+          "isn't",
+          "don't",
+          "weren't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Keep on trying until the message disappears.",
+      "cn": "不断尝试，直到那条提示消失。",
+      "altEn": [
+        "Keep trying until the message disappears."
+      ],
+      "avoid": [],
+      "target": [
+        "keep on trying"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "keep",
+        "on",
+        "trying",
+        "until",
+        "the",
+        "message",
+        "disappears"
+      ],
+      "extraTiles": [
+        "try",
+        "disappear"
+      ],
+      "cloze": {
+        "stem": "Keep on ___ until the message disappears.",
+        "answer": "trying",
+        "distractors": [
+          "try",
+          "tried",
+          "tries"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "When I'm stuck, I ask an online forum for advice.",
+      "cn": "卡住的时候，我会去网上论坛求助。",
+      "altEn": [
+        "I ask an online forum for advice when I'm stuck."
+      ],
+      "avoid": [],
+      "target": [
+        "ask an online forum"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "when",
+        "I'm",
+        "stuck",
+        "I",
+        "ask",
+        "an",
+        "online",
+        "forum",
+        "for",
+        "advice"
+      ],
+      "extraTiles": [
+        "asking",
+        "advices"
+      ],
+      "cloze": {
+        "stem": "When I'm stuck, I ask an online forum ___ advice.",
+        "answer": "for",
+        "distractors": [
+          "to",
+          "at",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "He learnt to debug by explaining the code to his cat.",
+      "cn": "他靠给猫讲解代码学会了排错。",
+      "altEn": [
+        "He learned to debug by explaining the code to his cat."
+      ],
+      "avoid": [],
+      "target": [
+        "debug"
+      ],
+      "reviewWords": [
+        "debug"
+      ],
+      "tiles": [
+        "he",
+        "learnt",
+        "to",
+        "debug",
+        "by",
+        "explaining",
+        "the",
+        "code",
+        "to",
+        "his",
+        "cat"
+      ],
+      "extraTiles": [
+        "explain",
+        "for"
+      ],
+      "cloze": {
+        "stem": "He learnt to debug by ___ the code to his cat.",
+        "answer": "explaining",
+        "distractors": [
+          "explain",
+          "explained",
+          "explains"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Somebody in the chatroom had already solved the same problem.",
+      "cn": "聊天室里有人早就解决过同样的问题。",
+      "altEn": [
+        "Someone in the chatroom had already solved the same problem."
+      ],
+      "avoid": [],
+      "target": [
+        "chatroom",
+        "solve"
+      ],
+      "reviewWords": [
+        "chatroom",
+        "solve"
+      ],
+      "tiles": [
+        "somebody",
+        "in",
+        "the",
+        "chatroom",
+        "had",
+        "already",
+        "solved",
+        "the",
+        "same",
+        "problem"
+      ],
+      "extraTiles": [
+        "solving",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Somebody in the chatroom had already ___ the same problem.",
+        "answer": "solved",
+        "distractors": [
+          "solve",
+          "solving",
+          "solves"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "I fixed one bug and created two new ones.",
+      "cn": "我修好了一个错误，又弄出两个新的。",
+      "altEn": [
+        "I fixed one bug but created two new ones."
+      ],
+      "avoid": [],
+      "target": [
+        "bug"
+      ],
+      "reviewWords": [
+        "bug"
+      ],
+      "tiles": [
+        "I",
+        "fixed",
+        "one",
+        "bug",
+        "and",
+        "created",
+        "two",
+        "new",
+        "ones"
+      ],
+      "extraTiles": [
+        "create",
+        "them"
+      ],
+      "cloze": {
+        "stem": "I fixed one bug and created two new ___.",
+        "answer": "ones",
+        "distractors": [
+          "one",
+          "them",
+          "it"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Nobody told me what to do with these error messages.",
+      "cn": "没人告诉我该怎么处理这些报错信息。",
+      "altEn": [
+        "No one told me what to do with these error messages."
+      ],
+      "avoid": [],
+      "target": [
+        "what"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "nobody",
+        "told",
+        "me",
+        "what",
+        "to",
+        "do",
+        "with",
+        "these",
+        "error",
+        "messages"
+      ],
+      "extraTiles": [
+        "doing",
+        "how"
+      ],
+      "cloze": {
+        "stem": "Nobody told me ___ to do with these error messages.",
+        "answer": "what",
+        "distractors": [
+          "how",
+          "why",
+          "which"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "My first app tells you when to water your plants.",
+      "cn": "我的第一个应用会告诉你什么时候给植物浇水。",
+      "altEn": [
+        "My first app tells you when you should water your plants."
+      ],
+      "avoid": [],
+      "target": [
+        "when"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "my",
+        "first",
+        "app",
+        "tells",
+        "you",
+        "when",
+        "to",
+        "water",
+        "your",
+        "plants"
+      ],
+      "extraTiles": [
+        "watering",
+        "tell"
+      ],
+      "cloze": {
+        "stem": "My first app tells you ___ to water your plants.",
+        "answer": "when",
+        "distractors": [
+          "what",
+          "who",
+          "which"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "It's only forty lines long, but it's all mine.",
+      "cn": "它只有四十行，但全是我自己写的。",
+      "altEn": [
+        "It has only forty lines, but I wrote all of it.",
+        "It's only forty lines long, but I wrote it all myself."
+      ],
+      "avoid": [],
+      "target": [
+        "mine"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it's",
+        "only",
+        "forty",
+        "lines",
+        "long",
+        "but",
+        "it's",
+        "all",
+        "mine"
+      ],
+      "extraTiles": [
+        "my",
+        "longer"
+      ],
+      "cloze": {
+        "stem": "It's only forty lines long, but it's all ___.",
+        "answer": "mine",
+        "distractors": [
+          "my",
+          "me",
+          "I"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Three classmates contributed ideas for the design.",
+      "cn": "三位同学为设计提供了点子。",
+      "altEn": [
+        "Three classmates gave ideas for the design."
+      ],
+      "avoid": [],
+      "target": [
+        "contribute"
+      ],
+      "reviewWords": [
+        "contribute"
+      ],
+      "tiles": [
+        "three",
+        "classmates",
+        "contributed",
+        "ideas",
+        "for",
+        "the",
+        "design"
+      ],
+      "extraTiles": [
+        "contributing",
+        "idea"
+      ],
+      "cloze": {
+        "stem": "Three classmates ___ ideas for the design.",
+        "answer": "contributed",
+        "distractors": [
+          "contribution",
+          "contributing",
+          "contributes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Developers must also communicate with people who hate computers.",
+      "cn": "开发者还必须和讨厌电脑的人沟通。",
+      "altEn": [
+        "Developers also have to communicate with people who hate computers."
+      ],
+      "avoid": [],
+      "target": [
+        "developer",
+        "communicate"
+      ],
+      "reviewWords": [
+        "developer",
+        "communicate"
+      ],
+      "tiles": [
+        "developers",
+        "must",
+        "also",
+        "communicate",
+        "with",
+        "people",
+        "who",
+        "hate",
+        "computers"
+      ],
+      "extraTiles": [
+        "which",
+        "communicating"
+      ],
+      "cloze": {
+        "stem": "Developers must also communicate with people ___ hate computers.",
+        "answer": "who",
+        "distractors": [
+          "which",
+          "whose",
+          "what"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Rosa showed leadership by helping the slowest group first.",
+      "cn": "罗莎先去帮最慢的小组，展现了领导力。",
+      "altEn": [
+        "Rosa showed leadership when she helped the slowest group first."
+      ],
+      "avoid": [],
+      "target": [
+        "leadership"
+      ],
+      "reviewWords": [
+        "leadership"
+      ],
+      "tiles": [
+        "Rosa",
+        "showed",
+        "leadership",
+        "by",
+        "helping",
+        "the",
+        "slowest",
+        "group",
+        "first"
+      ],
+      "extraTiles": [
+        "help",
+        "slowly"
+      ],
+      "cloze": {
+        "stem": "Rosa showed leadership by ___ the slowest group first.",
+        "answer": "helping",
+        "distractors": [
+          "help",
+          "helped",
+          "helps"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "You showed real initiative, and now the club has a website.",
+      "cn": "你真的很主动，现在俱乐部有了网站。",
+      "altEn": [
+        "You really took the initiative, and now the club has a website."
+      ],
+      "avoid": [],
+      "target": [
+        "initiative"
+      ],
+      "reviewWords": [
+        "initiative"
+      ],
+      "tiles": [
+        "you",
+        "showed",
+        "real",
+        "initiative",
+        "and",
+        "now",
+        "the",
+        "club",
+        "has",
+        "a",
+        "website"
+      ],
+      "extraTiles": [
+        "have",
+        "initiate"
+      ],
+      "cloze": {
+        "stem": "You showed real ___, and now the club has a website.",
+        "answer": "initiative",
+        "distractors": [
+          "initiate",
+          "initiated",
+          "initiating"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Would you like to test my game before I share it?",
+      "cn": "我分享之前，你想先试玩一下我的游戏吗？",
+      "altEn": [
+        "Would you like to try my game before I share it?"
+      ],
+      "avoid": [],
+      "target": [
+        "share"
+      ],
+      "reviewWords": [
+        "share"
+      ],
+      "tiles": [
+        "would",
+        "you",
+        "like",
+        "to",
+        "test",
+        "my",
+        "game",
+        "before",
+        "I",
+        "share",
+        "it"
+      ],
+      "extraTiles": [
+        "testing",
+        "shares"
+      ],
+      "cloze": {
+        "stem": "Would you like to test my game before I ___ it?",
+        "answer": "share",
+        "distractors": [
+          "shares",
+          "sharing",
+          "to share"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "The game stops working if you press two keys together.",
+      "cn": "同时按两个键，游戏就会停住。",
+      "altEn": [
+        "If you press two keys together, the game stops working."
+      ],
+      "avoid": [],
+      "target": [
+        "working"
+      ],
+      "reviewWords": [
+        "work"
+      ],
+      "tiles": [
+        "the",
+        "game",
+        "stops",
+        "working",
+        "if",
+        "you",
+        "press",
+        "two",
+        "keys",
+        "together"
+      ],
+      "extraTiles": [
+        "work",
+        "stopping"
+      ],
+      "cloze": {
+        "stem": "The game stops ___ if you press two keys together.",
+        "answer": "working",
+        "distractors": [
+          "work",
+          "worked",
+          "works"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "I'm prouder of this ugly little game than of my degree.",
+      "cn": "比起我的学位，这个丑丑的小游戏更让我自豪。",
+      "altEn": [
+        "This ugly little game makes me prouder than my degree."
+      ],
+      "avoid": [],
+      "target": [
+        "prouder"
+      ],
+      "reviewWords": [
+        "proud"
+      ],
+      "tiles": [
+        "I'm",
+        "prouder",
+        "of",
+        "this",
+        "ugly",
+        "little",
+        "game",
+        "than",
+        "of",
+        "my",
+        "degree"
+      ],
+      "extraTiles": [
+        "proud",
+        "then"
+      ],
+      "cloze": {
+        "stem": "I'm ___ of this ugly little game than of my degree.",
+        "answer": "prouder",
+        "distractors": [
+          "proud",
+          "proudest",
+          "proudly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "coding-for-beginners.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Next month, I'll learn how to make it work on a phone.",
+      "cn": "下个月，我要学怎样让它在手机上运行。",
+      "altEn": [
+        "Next month, I'm going to learn how to make it work on a phone."
+      ],
+      "avoid": [],
+      "target": [
+        "work"
+      ],
+      "reviewWords": [
+        "work"
+      ],
+      "tiles": [
+        "next",
+        "month",
+        "I'll",
+        "learn",
+        "how",
+        "to",
+        "make",
+        "it",
+        "work",
+        "on",
+        "a",
+        "phone"
+      ],
+      "extraTiles": [
+        "working",
+        "what"
+      ],
+      "cloze": {
+        "stem": "Next month, I'll learn how to make it ___ on a phone.",
+        "answer": "work",
+        "distractors": [
+          "works",
+          "worked",
+          "to work"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

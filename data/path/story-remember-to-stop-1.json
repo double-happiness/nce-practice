@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "remember-to-stop.st1",
+  "unit": "remember-to-stop",
+  "title": "Forty-One Yellow Notes",
+  "titleCn": "四十一张黄纸条",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "bea",
+      "name": "Bea"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Hugo was the most absent-minded man in his street.",
+      "cn": "雨果是他们那条街上最丢三落四的人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One Monday he went to work in his slippers.",
+      "cn": "有个星期一，他穿着拖鞋就去上班了。"
+    },
+    {
+      "speaker": "bea",
+      "en": "You need a system. Why don't you write yourself some notes?",
+      "cn": "你需要一套办法。你为什么不给自己写点纸条呢？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "That's a great idea. I'll start tonight.",
+      "cn": "好主意，我今晚就开始。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By midnight, there were forty yellow notes on the walls.",
+      "cn": "到了半夜，墙上贴了四十张黄色纸条。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "\"Remember to lock the door.\" \"Remember to eat lunch.\"",
+      "cn": "“记得锁门。”“记得吃午饭。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For three days, everything was perfect.",
+      "cn": "头三天，一切都很完美。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the notes became part of the wall, and he stopped seeing them.",
+      "cn": "后来，纸条成了墙的一部分，他就视而不见了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, he forgot to turn off the bath taps and went shopping.",
+      "cn": "星期五，他忘了关浴缸的水龙头，就出去买东西了。"
+    },
+    {
+      "speaker": "bea",
+      "en": "Hugo! Water is coming under your door!",
+      "cn": "雨果！水从你家门底下流出来了！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "But I wrote a note about that. It's next to the mirror.",
+      "cn": "可是我写过纸条提醒这件事，就贴在镜子旁边。"
+    },
+    {
+      "speaker": "bea",
+      "en": "Did you read it today?",
+      "cn": "你今天看了吗？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "I don't remember reading any of them this week.",
+      "cn": "我不记得这周看过其中任何一张。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, Hugo wrote one more note and put it on the front door.",
+      "cn": "那天晚上，雨果又写了一张纸条，贴在大门上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, Bea stopped to read it.",
+      "cn": "第二天早上，贝亚停下来看了看。"
+    },
+    {
+      "speaker": "bea",
+      "en": "\"Remember to read the other notes.\" Oh, Hugo!",
+      "cn": "“记得看其他纸条。”哎呀，雨果！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "What? It's a good system. It just needs a manager.",
+      "cn": "怎么了？这办法不错，就是缺个管理员。"
+    },
+    {
+      "speaker": "bea",
+      "en": "Fine. I'll knock on your door at eight every morning.",
+      "cn": "好吧。我每天早上八点来敲你的门。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Wonderful! Wait, let me write that down.",
+      "cn": "太好了！等一下，我把这个记下来。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "remember-to-stop.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "贝亚给了雨果什么建议？",
+      "options": [
+        "To stay at home on Mondays",
+        "To write notes to himself",
+        "To buy new slippers"
+      ],
+      "answer": "To write notes to himself",
+      "explain": "她说 Why don't you write yourself some notes?"
+    },
+    {
+      "id": "remember-to-stop.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“我记得锁过门。”“我记得吃过午饭。”",
+        "“记得锁门。”“记得吃午饭。”",
+        "“记得开门。”“记得做午饭。”"
+      ],
+      "answer": "“记得锁门。”“记得吃午饭。”",
+      "hideLine": 6,
+      "explain": "remember to do 是“记得去做”，还没做；lock the door 是“锁门”。"
+    },
+    {
+      "id": "remember-to-stop.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "浴缸为什么会漫水？",
+      "options": [
+        "There was no note about the bath",
+        "Hugo no longer noticed his notes",
+        "Bea took the notes down"
+      ],
+      "answer": "Hugo no longer noticed his notes",
+      "explain": "他写过纸条，但看久了就不再注意到它们。"
+    },
+    {
+      "id": "remember-to-stop.st1.c4",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "of them",
+        "this",
+        "remember",
+        "I",
+        "don't",
+        "reading any",
+        "week."
+      ],
+      "answers": [
+        "I don't remember reading any of them this week."
+      ],
+      "hideLine": 13,
+      "explain": "remember 后面接 -ing，表示记不记得做过这件事。"
+    },
+    {
+      "id": "remember-to-stop.st1.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "雨果最后的反应为什么好笑？",
+      "options": [
+        "He locks Bea outside",
+        "He refuses her help",
+        "He wants to write yet another note"
+      ],
+      "answer": "He wants to write yet another note",
+      "explain": "贝亚已经答应来提醒他，他却又想写一张新纸条。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "absent-minded",
+      "cn": "心不在焉的"
+    },
+    {
+      "word": "slippers",
+      "cn": "拖鞋"
+    },
+    {
+      "word": "note",
+      "cn": "纸条"
+    },
+    {
+      "word": "system",
+      "cn": "一套办法"
+    },
+    {
+      "word": "mirror",
+      "cn": "镜子"
+    },
+    {
+      "word": "manager",
+      "cn": "管理员；经理"
+    }
+  ]
+}

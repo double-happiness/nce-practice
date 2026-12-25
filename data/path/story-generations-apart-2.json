@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "id": "generations-apart.st2",
+  "unit": "generations-apart",
+  "title": "The Letter in the Blue Tin",
+  "titleCn": "蓝铁盒里的信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "aunt",
+      "name": "Aunt May"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "When Nina said that she was leaving law school, her father put down his fork.",
+      "cn": "尼娜说要从法学院退学时，父亲放下了叉子。"
+    },
+    {
+      "speaker": "dad",
+      "en": "To do what?",
+      "cn": "去做什么？"
+    },
+    {
+      "speaker": "nina",
+      "en": "To build boats. There's a small workshop on the coast, and they've offered me a place.",
+      "cn": "去造船。海边有个小作坊，他们愿意收我。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Boats! Nobody can live on boats. You'll finish your degree.",
+      "cn": "造船！没人能靠造船过日子。你得把学位读完。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They had never seen eye to eye, but this was the worst argument yet.",
+      "cn": "他们一向意见不合，但这次吵得最凶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For ten days, they spoke only about the weather.",
+      "cn": "整整十天，他们只谈天气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Aunt May asked Nina to help her empty Grandpa's old house.",
+      "cn": "后来梅姑妈请尼娜帮忙清空爷爷的老房子。"
+    },
+    {
+      "speaker": "aunt",
+      "en": "Look at this blue tin! Your grandfather used to keep his treasures in it.",
+      "cn": "看这个蓝铁盒！你爷爷以前总把宝贝放在里面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Inside were two medals, a broken watch and one letter.",
+      "cn": "里面有两枚奖章、一块坏表和一封信。"
+    },
+    {
+      "speaker": "nina",
+      "en": "\"Dear Father, I am leaving the bank. I know that you will be disappointed.\"",
+      "cn": "“亲爱的父亲，我要离开银行了。我知道您会失望。”"
+    },
+    {
+      "speaker": "nina",
+      "en": "\"But I would rather be a poor carpenter than an unhappy banker.\"",
+      "cn": "“但我宁可做穷木匠，也不愿做不快乐的银行职员。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nina knew that untidy handwriting. It was on all her birthday cards.",
+      "cn": "尼娜认得那潦草的字迹，她所有的生日贺卡上都是这种字。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Dad wrote this? He's worked at the bank for thirty years!",
+      "cn": "这是爸爸写的？他在银行干了三十年了！"
+    },
+    {
+      "speaker": "aunt",
+      "en": "He stayed. Your grandfather never answered the letter, and your father never asked why.",
+      "cn": "他留下来了。你爷爷一直没有回信，你爸爸也从没问过为什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night, Nina put the letter beside her father's plate.",
+      "cn": "那天晚上，尼娜把信放在父亲的盘子旁边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He read it slowly. Then he turned it over, and his hands began to shake.",
+      "cn": "他慢慢读完，又把信翻过来，双手开始发抖。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the back, in pencil, there were five words from his own father.",
+      "cn": "信的背面，是他父亲用铅笔写的五个词。"
+    },
+    {
+      "speaker": "dad",
+      "en": "\"Go. I should have too.\"",
+      "cn": "“去吧。我当年也该去的。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The answer had been lying in the tin for thirty years.",
+      "cn": "这个答复在铁盒里躺了三十年。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Why didn't he send it to you?",
+      "cn": "他为什么没寄给您呢？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Perhaps he was waiting for me to ask. We're a stubborn family.",
+      "cn": "也许他在等我开口问。我们这一家子都倔。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He picked up a pencil and wrote one word under his father's.",
+      "cn": "他拿起铅笔，在父亲的字下面写了一个词。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It said \"Go\", and he passed the letter to his daughter.",
+      "cn": "他写的是“去吧”，然后把信递给了女儿。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "generations-apart.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "尼娜想做什么？",
+      "options": [
+        "leave law school and build boats",
+        "buy a house near the coast",
+        "finish her degree and travel"
+      ],
+      "answer": "leave law school and build boats",
+      "explain": "她说要离开法学院，去海边的作坊造船。"
+    },
+    {
+      "id": "generations-apart.st2.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“但我宁可做穷木匠，也不愿做不快乐的银行职员。”",
+        "“但我以前是个穷木匠，现在是银行职员。”",
+        "“但我宁可做银行职员，也不愿做穷木匠。”"
+      ],
+      "answer": "“但我宁可做穷木匠，也不愿做不快乐的银行职员。”",
+      "hideLine": 11,
+      "explain": "would rather A than B 是“宁可 A，也不 B”。"
+    },
+    {
+      "id": "generations-apart.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "父亲当年寄出那封信之后怎样了？",
+      "options": [
+        "He got no answer and stayed at the bank.",
+        "He became a carpenter for thirty years.",
+        "He had a long argument with Aunt May."
+      ],
+      "answer": "He got no answer and stayed at the bank.",
+      "explain": "姑妈说爷爷没有回信，父亲也就留在了银行。"
+    },
+    {
+      "id": "generations-apart.st2.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "been",
+        "the",
+        "in",
+        "had",
+        "answer",
+        "years.",
+        "for",
+        "The",
+        "lying",
+        "tin",
+        "thirty"
+      ],
+      "answers": [
+        "The answer had been lying in the tin for thirty years."
+      ],
+      "hideLine": 19,
+      "explain": "过去完成进行时 had been lying 表示到那时为止一直躺在那里。"
+    },
+    {
+      "id": "generations-apart.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "父亲最后是什么态度？",
+      "options": [
+        "He wants Nina to work at the bank.",
+        "He now supports Nina's choice.",
+        "He is angry that Nina read the letter."
+      ],
+      "answer": "He now supports Nina's choice.",
+      "explain": "他也写下 Go 交给女儿，表示同意她去做想做的事。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "law school",
+      "cn": "法学院"
+    },
+    {
+      "word": "workshop",
+      "cn": "作坊"
+    },
+    {
+      "word": "tin",
+      "cn": "铁盒"
+    },
+    {
+      "word": "treasure",
+      "cn": "宝贝"
+    },
+    {
+      "word": "carpenter",
+      "cn": "木匠"
+    },
+    {
+      "word": "handwriting",
+      "cn": "字迹"
+    },
+    {
+      "word": "stubborn",
+      "cn": "固执的"
+    }
+  ]
+}

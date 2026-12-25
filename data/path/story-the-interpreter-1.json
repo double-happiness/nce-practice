@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "id": "the-interpreter.st1",
+  "unit": "the-interpreter",
+  "title": "What the Minister Said",
+  "titleCn": "部长说了什么",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas"
+    },
+    {
+      "id": "korin",
+      "name": "Minister Korin"
+    },
+    {
+      "id": "hale",
+      "name": "Minister Hale"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Lena had been an interpreter for twenty years, and she had never once changed a speaker's meaning.",
+      "cn": "莱娜做了二十年口译，从来没有改动过讲话人的意思。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "Your water. They've been arguing since eight. Nobody has slept.",
+      "cn": "你的水。他们从八点吵到现在，谁都没睡。"
+    },
+    {
+      "speaker": "lena",
+      "en": "How bad is it?",
+      "cn": "有多糟？"
+    },
+    {
+      "speaker": "tomas",
+      "en": "Minister Hale has already ordered his car.",
+      "cn": "黑尔部长已经叫好车了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She put on her headphones and closed the door of the booth.",
+      "cn": "她戴上耳机，关上了隔音间的门。"
+    },
+    {
+      "speaker": "hale",
+      "en": "We have offered you our harbour, our fuel and our patience. What do you say?",
+      "cn": "我们给了你们港口、燃料，还有耐心。你们怎么说？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Minister Korin leaned towards the microphone. His face was red.",
+      "cn": "科林部长凑近话筒，满脸通红。"
+    },
+    {
+      "speaker": "korin",
+      "en": "I say this man couldn't share a sandwich, let alone a harbour.",
+      "cn": "要我说，这个人连一块三明治都不肯分，更别说港口了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lena opened her mouth. In that half second she saw Hale's hand reach for his coat.",
+      "cn": "莱娜张开了嘴。就在那半秒里，她看见黑尔的手伸向了外套。"
+    },
+    {
+      "speaker": "lena",
+      "en": "The minister says that sharing is never easy, not even between friends.",
+      "cn": "部长说，分享从来都不容易，即使是朋友之间。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hale's hand stopped.",
+      "cn": "黑尔的手停住了。"
+    },
+    {
+      "speaker": "hale",
+      "en": "Between friends?",
+      "cn": "朋友之间？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was silent for a while. Then he took his hand off the coat.",
+      "cn": "他沉默了一会儿，然后把手从外套上拿开了。"
+    },
+    {
+      "speaker": "hale",
+      "en": "Tell him he's right. It isn't easy. My own people shout at me every day.",
+      "cn": "告诉他，他说得对。的确不容易。我自己的国民天天冲我喊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lena translated that exactly, word for word.",
+      "cn": "这句话莱娜译得一字不差。"
+    },
+    {
+      "speaker": "korin",
+      "en": "They shout at you as well?",
+      "cn": "他们也冲你喊？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For the first time that week, the two men looked at each other instead of at their papers.",
+      "cn": "那一周里，两个人头一次看着对方，而不是看着文件。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By noon they had shaken hands, and Hale's driver had been sent home.",
+      "cn": "到中午，两人已经握了手，黑尔的司机也被打发回家了。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "What did Korin really say? I was only listening to your channel.",
+      "cn": "科林到底说了什么？我只听了你的频道。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Something about lunch.",
+      "cn": "说了点跟午饭有关的事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night she took the recording home and wrote her letter of resignation.",
+      "cn": "那天夜里，她把录音带回家，写了一封辞职信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the morning she read it, folded it into a small boat, and went back to work.",
+      "cn": "第二天早上她读了一遍，把信折成一只小船，回去上班了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "the-interpreter.st1.c1",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "microphone.",
+        "Minister",
+        "the",
+        "Korin",
+        "towards",
+        "leaned"
+      ],
+      "answers": [
+        "Minister Korin leaned towards the microphone."
+      ],
+      "hideLine": 7,
+      "explain": "lean towards 是“身体凑向……”，介词短语放在动词后面。"
+    },
+    {
+      "id": "the-interpreter.st1.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "科林部长这句话是什么意思？",
+      "options": [
+        "He accepts the offer",
+        "He thinks Hale is selfish",
+        "He wants to stop for lunch"
+      ],
+      "answer": "He thinks Hale is selfish",
+      "explain": "连三明治都不肯分，是在讽刺黑尔自私。"
+    },
+    {
+      "id": "the-interpreter.st1.c3",
+      "afterLine": 17,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "那一周里，两个人每天都看着对方的文件。",
+        "那一周里，两个人头一次看着对方，而不是看着文件。",
+        "那一周里，两个人最后一次一起看文件。"
+      ],
+      "answer": "那一周里，两个人头一次看着对方，而不是看着文件。",
+      "hideLine": 17,
+      "explain": "instead of 是“而不是”，他们看的是对方。"
+    },
+    {
+      "id": "the-interpreter.st1.c4",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "莱娜为什么这样回答托马斯？",
+      "options": [
+        "She did not hear the minister clearly",
+        "She does not want anyone to know the truth",
+        "She is hungry and wants a sandwich"
+      ],
+      "answer": "She does not want anyone to know the truth",
+      "explain": "她只说“跟午饭有关”，没有说出部长的原话。"
+    },
+    {
+      "id": "the-interpreter.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "最后莱娜怎么做了？",
+      "options": [
+        "She told the ministers the truth",
+        "She gave the recording to Tomas",
+        "She decided to stay in her job"
+      ],
+      "answer": "She decided to stay in her job",
+      "explain": "她把辞职信折成纸船，又回去上班了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "headphones",
+      "cn": "耳机"
+    },
+    {
+      "word": "harbour",
+      "cn": "港口"
+    },
+    {
+      "word": "fuel",
+      "cn": "燃料"
+    },
+    {
+      "word": "let alone",
+      "cn": "更不用说"
+    },
+    {
+      "word": "sandwich",
+      "cn": "三明治"
+    },
+    {
+      "word": "channel",
+      "cn": "频道"
+    },
+    {
+      "word": "resignation",
+      "cn": "辞职"
+    }
+  ]
+}

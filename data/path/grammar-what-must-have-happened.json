@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "what-must-have-happened",
+  "points": [
+    {
+      "id": "what-must-have-happened.g1",
+      "title": "推断过去：must / can't / might have done",
+      "explain": "根据证据推断过去：几乎肯定用 must have done；几乎不可能用 can't / couldn't have done；说不准用 might / may / could have done。注意，“一定没有”不能说 mustn't have，要用 can't have。",
+      "pattern": "must / can't / might / may / could + have + 过去分词",
+      "examples": [
+        {
+          "en": "The lights are off, so they must have gone out.",
+          "cn": "灯关着，他们一定出门了。"
+        },
+        {
+          "en": "He can't have finished already; he only started at noon.",
+          "cn": "他不可能已经做完了，他中午才开始。"
+        },
+        {
+          "en": "The parcel might have gone to the wrong flat.",
+          "cn": "包裹也许送到别的住户家去了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She mustn't have heard the bell.",
+          "right": "She can't have heard the bell.",
+          "why": "过去不可能，用 can't have done。"
+        },
+        {
+          "wrong": "He must has forgotten the meeting.",
+          "right": "He must have forgotten the meeting.",
+          "why": "情态动词后面一律用 have。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "what-must-have-happened.g1.q1",
+          "stem": "The floor is covered in feathers. The cat ___ caught a bird.",
+          "cn": "地板上全是羽毛，猫一定抓到了一只鸟。",
+          "options": [
+            "must has",
+            "can't have",
+            "must have",
+            "must"
+          ],
+          "answer": "must have",
+          "explain": "有明显证据，推断很有把握，用 must have caught。"
+        },
+        {
+          "id": "what-must-have-happened.g1.q2",
+          "stem": "It ___ been Tom at the door. He's in Peru this week.",
+          "cn": "门口的不可能是汤姆，他这星期在秘鲁。",
+          "options": [
+            "must have",
+            "can't has",
+            "mustn't",
+            "can't have"
+          ],
+          "answer": "can't have",
+          "explain": "他在秘鲁，所以不可能是他，用 can't have been。"
+        },
+        {
+          "id": "what-must-have-happened.g1.q3",
+          "stem": "I'm not sure, but I might ___ my keys on the bus.",
+          "cn": "我不确定，不过我可能把钥匙落在公交车上了。",
+          "options": [
+            "had left",
+            "have left",
+            "have leave",
+            "left"
+          ],
+          "answer": "have left",
+          "explain": "might 后面用 have + 过去分词，表示过去可能。"
+        }
+      ],
+      "related": [
+        "must have done 推测",
+        "情态动词 + have done 推测"
+      ]
+    },
+    {
+      "id": "what-must-have-happened.g2",
+      "title": "评价过去：should have done 与 needn't have done",
+      "explain": "should have done 是“本该做，却没做”；shouldn't have done 是“不该做，却做了”，都带批评或后悔。needn't have done 是“做了，其实没必要”。didn't need to do 只说没有必要，事情可能做了，也可能没做。",
+      "pattern": "should / shouldn't / needn't + have + 过去分词",
+      "examples": [
+        {
+          "en": "The hotel should have warned us about the noise.",
+          "cn": "酒店本该提醒我们有噪音的。"
+        },
+        {
+          "en": "You shouldn't have opened that letter.",
+          "cn": "你不该拆那封信。"
+        },
+        {
+          "en": "I needn't have cooked, because everyone had already eaten.",
+          "cn": "我其实不必做饭，因为大家都吃过了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You should checked the map.",
+          "right": "You should have checked the map.",
+          "why": "说过去本该做的事，should 后面要有 have。"
+        },
+        {
+          "wrong": "I needn't have to bring a coat; it was hot.",
+          "right": "I needn't have brought a coat; it was hot.",
+          "why": "带了却没必要，用 needn't have + 过去分词。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "what-must-have-happened.g2.q1",
+          "stem": "You ___ told me you were vegetarian! I've made beef.",
+          "cn": "你本该告诉我你吃素的！我做了牛肉。",
+          "options": [
+            "needn't have",
+            "can't have",
+            "must have",
+            "should have"
+          ],
+          "answer": "should have",
+          "explain": "对方没说，带有责备，用 should have told。"
+        },
+        {
+          "id": "what-must-have-happened.g2.q2",
+          "stem": "We ___ have hurried. The train was an hour late.",
+          "cn": "我们其实不必赶，火车晚点了一小时。",
+          "options": [
+            "can't",
+            "needn't",
+            "must",
+            "mustn't"
+          ],
+          "answer": "needn't",
+          "explain": "赶了路却没有必要，用 needn't have hurried。"
+        },
+        {
+          "id": "what-must-have-happened.g2.q3",
+          "stem": "He shouldn't have ___ so close to the edge.",
+          "cn": "他不该站得离边缘那么近。",
+          "options": [
+            "standing",
+            "stood",
+            "stand",
+            "stands"
+          ],
+          "answer": "stood",
+          "explain": "shouldn't have 后面用过去分词。"
+        }
+      ],
+      "related": [
+        "情态动词"
+      ]
+    },
+    {
+      "id": "what-must-have-happened.g3",
+      "title": "当时正在……／是被……：must have been doing / done",
+      "explain": "推断当时正在进行的动作，用 have been + -ing：must have been driving。推断某物是被处理的，用 have been + 过去分词：must have been stolen。先问自己：主语是做动作的人，还是承受动作的东西？",
+      "pattern": "情态动词 + have been + 动词-ing；情态动词 + have been + 过去分词",
+      "examples": [
+        {
+          "en": "They must have been talking about us when we came in.",
+          "cn": "我们进来时，他们一定正在谈论我们。"
+        },
+        {
+          "en": "The painting might have been stolen years ago.",
+          "cn": "那幅画也许多年前就被偷了。"
+        },
+        {
+          "en": "The dog should have been wearing a collar.",
+          "cn": "那条狗当时应该戴着项圈的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The car must have stolen last night.",
+          "right": "The car must have been stolen last night.",
+          "why": "车是被偷的，要用被动 have been stolen。"
+        },
+        {
+          "wrong": "He must have been drove home.",
+          "right": "He must have been driving home.",
+          "why": "推断当时正在开车，been 后面用 -ing。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "what-must-have-happened.g3.q1",
+          "stem": "Her hair was wet. She must have been ___.",
+          "cn": "她头发是湿的，刚才一定在游泳。",
+          "options": [
+            "swimming",
+            "swum",
+            "swim",
+            "swam"
+          ],
+          "answer": "swimming",
+          "explain": "推断之前正在做的动作，用 have been + -ing。"
+        },
+        {
+          "id": "what-must-have-happened.g3.q2",
+          "stem": "This wall must ___ painted recently; it still smells.",
+          "cn": "这面墙一定刚刷过，还有味道。",
+          "options": [
+            "been",
+            "have",
+            "has been",
+            "have been"
+          ],
+          "answer": "have been",
+          "explain": "墙是被刷的，用 must have been + 过去分词。"
+        },
+        {
+          "id": "what-must-have-happened.g3.q3",
+          "stem": "The letter can't have been ___ by him; he couldn't write.",
+          "cn": "这封信不可能是他写的，他不会写字。",
+          "options": [
+            "write",
+            "wrote",
+            "writing",
+            "written"
+          ],
+          "answer": "written",
+          "explain": "信是被写的，用过去分词 written。"
+        }
+      ],
+      "related": [
+        "情态动词 + have done 推测"
+      ]
+    }
+  ]
+}

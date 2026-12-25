@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "unit": "before-that-day",
+  "points": [
+    {
+      "id": "before-that-day.g1",
+      "title": "过去完成时：过去之前的过去",
+      "explain": "讲过去的事时，如果要说“在那之前已经……”，用 had + 过去分词，所有人称都用 had。它总要有一个过去的参照点：我到的时候，火车已经开走了。没有参照点、只说昨天做了什么，用一般过去时就够了。",
+      "pattern": "主语 + had (not) + 过去分词；Had + 主语 + 过去分词 ?",
+      "examples": [
+        {
+          "en": "The shop had closed when I arrived.",
+          "cn": "我到的时候，商店已经关门了。"
+        },
+        {
+          "en": "He was hungry because he hadn't eaten.",
+          "cn": "他饿了，因为没吃东西。"
+        },
+        {
+          "en": "Had they seen the note before dinner?",
+          "cn": "晚饭前他们看到那张便条了吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "When we arrived, the film has started.",
+          "right": "When we arrived, the film had started.",
+          "why": "参照点 arrived 在过去，has 要改成 had。"
+        },
+        {
+          "wrong": "Yesterday I had bought a new lamp.",
+          "right": "Yesterday I bought a new lamp.",
+          "why": "只说昨天做的一件事，用一般过去时。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "before-that-day.g1.q1",
+          "stem": "I couldn't pay because I ___ my wallet at home.",
+          "cn": "我付不了钱，因为把钱包落在家里了。",
+          "options": [
+            "leave",
+            "had left",
+            "am leaving",
+            "have left"
+          ],
+          "answer": "had left",
+          "explain": "落钱包发生在付钱之前，用 had left。"
+        },
+        {
+          "id": "before-that-day.g1.q2",
+          "stem": "She ___ never been abroad before that summer.",
+          "cn": "那年夏天之前，她从没出过国。",
+          "options": [
+            "has",
+            "have",
+            "had",
+            "was"
+          ],
+          "answer": "had",
+          "explain": "参照点 that summer 在过去，用 had。"
+        },
+        {
+          "id": "before-that-day.g1.q3",
+          "stem": "The cake was gone because the children had ___ it.",
+          "cn": "蛋糕没了，因为孩子们吃掉了。",
+          "options": [
+            "eat",
+            "eaten",
+            "ate",
+            "eating"
+          ],
+          "answer": "eaten",
+          "explain": "had 后面用过去分词 eaten。"
+        }
+      ],
+      "related": [
+        "过去完成时",
+        "一般过去时"
+      ]
+    },
+    {
+      "id": "before-that-day.g2",
+      "title": "谁先谁后：by the time / already / before",
+      "explain": "两件过去的事，先发生的用 had done，后发生的用过去式。by the time 后面放较晚的那件事，主句放早已完成的事，常加 already。before 已经说清先后时，两边都用过去式也可以；never ... before 则常用 had never。",
+      "pattern": "By the time + 主语 + 过去式, 主语 + had (already) + 过去分词",
+      "examples": [
+        {
+          "en": "By the time I woke up, she had cooked lunch.",
+          "cn": "我醒来时，她已经做好午饭了。"
+        },
+        {
+          "en": "They had already sold the car when we called.",
+          "cn": "我们打电话时，他们已经把车卖了。"
+        },
+        {
+          "en": "He had never driven in snow before.",
+          "cn": "他以前从没在雪里开过车。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "By the time we had arrived, the food ran out.",
+          "right": "By the time we arrived, the food had run out.",
+          "why": "食物先吃光了，用 had；我们后到，用过去式。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "before-that-day.g2.q1",
+          "stem": "By the time the doctor ___, the baby had been born.",
+          "cn": "医生赶到时，宝宝已经出生了。",
+          "options": [
+            "arrived",
+            "arriving",
+            "had arrived",
+            "arrives"
+          ],
+          "answer": "arrived",
+          "explain": "by the time 后面是较晚发生的事，用过去式。"
+        },
+        {
+          "id": "before-that-day.g2.q2",
+          "stem": "The match had ___ started when we found our seats.",
+          "cn": "我们找到座位时，比赛已经开始了。",
+          "options": [
+            "before",
+            "ever",
+            "yet",
+            "already"
+          ],
+          "answer": "already",
+          "explain": "“已经”用 already，放在 had 和过去分词之间。"
+        },
+        {
+          "id": "before-that-day.g2.q3",
+          "stem": "By the time he was twenty, he ___ three books.",
+          "cn": "到二十岁时，他已经写了三本书。",
+          "options": [
+            "had written",
+            "writes",
+            "has written",
+            "is writing"
+          ],
+          "answer": "had written",
+          "explain": "“到过去某时已经完成”用 had + 过去分词。"
+        }
+      ],
+      "related": [
+        "过去完成时",
+        "时间状语从句"
+      ]
+    },
+    {
+      "id": "before-that-day.g3",
+      "title": "was / were going to：本来打算",
+      "explain": "be going to 说现在的打算；把 am / is / are 换成 was / were，就是“当时本来打算”。后面往往有 but，说明为什么没做成。后面仍然用动词原形。它和过去完成时不同：had done 是已经做了，was going to do 是想做而没做。",
+      "pattern": "主语 + was / were going to + 动词原形, but ...",
+      "examples": [
+        {
+          "en": "I was going to cook, but we had no gas.",
+          "cn": "我本来要做饭，可是没煤气了。"
+        },
+        {
+          "en": "We were going to visit you last week.",
+          "cn": "我们上周本来打算去看你。"
+        },
+        {
+          "en": "She was going to be a dancer, but she hurt her leg.",
+          "cn": "她本来要当舞蹈演员，后来腿受伤了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I was going to called you, but I forgot.",
+          "right": "I was going to call you, but I forgot.",
+          "why": "going to 后面用动词原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "before-that-day.g3.q1",
+          "stem": "They ___ going to move, but the house was too expensive.",
+          "cn": "他们本来打算搬家，可房子太贵。",
+          "options": [
+            "did",
+            "were",
+            "was",
+            "are"
+          ],
+          "answer": "were",
+          "explain": "主语 they，说过去的打算，用 were。"
+        },
+        {
+          "id": "before-that-day.g3.q2",
+          "stem": "I was going to ___ him the truth, but he had already left.",
+          "cn": "我本想告诉他真相，可他已经走了。",
+          "options": [
+            "told",
+            "telling",
+            "tells",
+            "tell"
+          ],
+          "answer": "tell",
+          "explain": "going to 后面用动词原形。"
+        },
+        {
+          "id": "before-that-day.g3.q3",
+          "stem": "Dad was ___ to paint the door, but it rained.",
+          "cn": "爸爸本来要刷门，可下雨了。",
+          "options": [
+            "goes",
+            "going",
+            "go",
+            "went"
+          ],
+          "answer": "going",
+          "explain": "固定结构是 was going to。"
+        }
+      ],
+      "related": [
+        "过去将来时",
+        "will / be going to"
+      ]
+    }
+  ]
+}

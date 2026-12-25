@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "id": "the-rise-of.st1",
+  "unit": "the-rise-of",
+  "title": "The Coffee Index",
+  "titleCn": "咖啡指数",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "tess",
+      "name": "Tess"
+    },
+    {
+      "id": "reporter",
+      "name": "Reporter"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Leo was an economist, and he did not trust official figures.",
+      "cn": "利奥是一位经济学家，他不相信官方数字。"
+    },
+    {
+      "speaker": "leo",
+      "en": "If you want to understand the economy, look at the price of coffee in one street.",
+      "cn": "想了解经济，就去看一条街上的咖啡价格。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every morning he wrote down the prices in all six cafés on Mill Street.",
+      "cn": "每天早上，他都把磨坊街六家咖啡馆的价格全部记下来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His favourite was the smallest one. Tess had run it for eleven years.",
+      "cn": "他最喜欢的是最小的那家，苔丝已经经营了十一年。"
+    },
+    {
+      "speaker": "tess",
+      "en": "You always write in that notebook. Are you a spy or a poet?",
+      "cn": "你总在那个本子上写东西。你是间谍还是诗人？"
+    },
+    {
+      "speaker": "leo",
+      "en": "Worse. I'm an economist.",
+      "cn": "比那更糟，我是经济学家。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In March, five cafés cut their prices in the same week. Leo dropped his spoon.",
+      "cn": "三月，有五家咖啡馆在同一周降价。利奥的勺子都掉了。"
+    },
+    {
+      "speaker": "leo",
+      "en": "A sudden fall in coffee prices means a fall in customers. A recession is coming!",
+      "cn": "咖啡价格突然下跌，说明顾客在减少。衰退要来了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening he published an article called \"The Coffee Index\".",
+      "cn": "当天晚上，他发表了一篇文章，题为《咖啡指数》。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A television crew arrived on Mill Street the next day.",
+      "cn": "第二天，一个电视摄制组来到了磨坊街。"
+    },
+    {
+      "speaker": "reporter",
+      "en": "Which café gave you the first sign?",
+      "cn": "是哪家咖啡馆最先让您看出苗头的？"
+    },
+    {
+      "speaker": "leo",
+      "en": "That one. Look how empty it is!",
+      "cn": "那一家。你看，里面多空啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was seven in the morning. Tess had not opened yet.",
+      "cn": "当时是早上七点，苔丝还没开门呢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Millions of people saw the empty café. They became nervous and started to save money.",
+      "cn": "几百万人看到了那家空荡荡的咖啡馆。他们紧张起来，开始省钱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They stopped buying cakes, coats and, above all, coffee.",
+      "cn": "他们不再买蛋糕，不再买大衣，尤其不再买咖啡。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By autumn there really was a recession. The newspapers called Leo a genius.",
+      "cn": "到了秋天，真的发生了衰退。报纸称利奥是天才。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He walked to Mill Street to celebrate with a coffee. There was a notice on Tess's door.",
+      "cn": "他走到磨坊街，想喝杯咖啡庆祝一下。苔丝的门上贴着一张告示。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Closed,\" it said. \"Thank you for eleven wonderful years.\"",
+      "cn": "上面写着：“本店已停业，感谢大家十一年来的美好陪伴。”"
+    },
+    {
+      "speaker": "tess",
+      "en": "Congratulations, Leo. You were right about everything.",
+      "cn": "恭喜你，利奥。你全说对了。"
+    },
+    {
+      "speaker": "leo",
+      "en": "But why did the prices fall in March? What did you all know?",
+      "cn": "可三月份为什么会降价？你们当时都知道些什么？"
+    },
+    {
+      "speaker": "tess",
+      "en": "Nothing! It was the street's birthday. We did it for fun.",
+      "cn": "什么也不知道！那是这条街的生日，我们就是图个高兴。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo closed his notebook. Then he took out his savings and asked how much a coffee machine cost.",
+      "cn": "利奥合上本子，然后拿出积蓄，问一台咖啡机要多少钱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The new café opened in January. The economist washed the cups, and he never predicted anything again.",
+      "cn": "新咖啡馆一月份开张了。经济学家负责洗杯子，从此再也没做过任何预测。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "the-rise-of.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "利奥每天早上在做什么？",
+      "options": [
+        "Writing poems about coffee",
+        "Working in Tess's café",
+        "Recording coffee prices"
+      ],
+      "answer": "Recording coffee prices",
+      "explain": "第 3 行说他每天记下六家咖啡馆的价格。"
+    },
+    {
+      "id": "the-rise-of.st1.c2",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "苔丝的店里为什么没有人？",
+      "options": [
+        "The recession had begun.",
+        "It was not open yet.",
+        "Her coffee was too expensive."
+      ],
+      "answer": "It was not open yet.",
+      "explain": "那时才早上七点，店还没有开门。"
+    },
+    {
+      "id": "the-rise-of.st1.c3",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他们不再买蛋糕和咖啡，反而多买大衣。",
+        "他们不再买蛋糕，不再买大衣，尤其不再买咖啡。",
+        "他们开始卖蛋糕、大衣，当然还有咖啡。"
+      ],
+      "answer": "他们不再买蛋糕，不再买大衣，尤其不再买咖啡。",
+      "hideLine": 15,
+      "explain": "stopped buying 是“不再买”，above all 是“尤其”。"
+    },
+    {
+      "id": "the-rise-of.st1.c4",
+      "afterLine": 21,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "It",
+        "street's",
+        "birthday.",
+        "the",
+        "was"
+      ],
+      "answers": [
+        "It was the street's birthday."
+      ],
+      "hideLine": 21,
+      "explain": "It was 后面接名词短语，the street's birthday 是“这条街的生日”。"
+    },
+    {
+      "id": "the-rise-of.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "三月份降价的真正原因是什么？",
+      "options": [
+        "The street was celebrating.",
+        "Coffee beans had become cheap.",
+        "Customers had disappeared."
+      ],
+      "answer": "The street was celebrating.",
+      "explain": "苔丝说那天是这条街的生日，大家降价只是图高兴。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "economist",
+      "cn": "经济学家"
+    },
+    {
+      "word": "index",
+      "cn": "指数"
+    },
+    {
+      "word": "spy",
+      "cn": "间谍"
+    },
+    {
+      "word": "crew",
+      "cn": "摄制组"
+    },
+    {
+      "word": "genius",
+      "cn": "天才"
+    },
+    {
+      "word": "savings",
+      "cn": "积蓄"
+    },
+    {
+      "word": "predict",
+      "cn": "预测"
+    }
+  ]
+}

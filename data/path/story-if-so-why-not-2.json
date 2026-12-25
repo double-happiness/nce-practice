@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "id": "if-so-why-not.st2",
+  "unit": "if-so-why-not",
+  "title": "The Longest Silence",
+  "titleCn": "最长的沉默",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "dan",
+      "name": "Dan"
+    },
+    {
+      "id": "host",
+      "name": "Host"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ivy had practised her first comedy set in front of the bathroom mirror for six weeks.",
+      "cn": "艾薇对着浴室镜子，把自己的第一段脱口秀练了六个星期。"
+    },
+    {
+      "speaker": "dan",
+      "en": "You know every word. What could go wrong?",
+      "cn": "每个字你都记住了，还能出什么岔子？"
+    },
+    {
+      "speaker": "ivy",
+      "en": "I could forget every word.",
+      "cn": "我可能每个字都忘掉。"
+    },
+    {
+      "speaker": "dan",
+      "en": "You won't. And if you do, just keep breathing.",
+      "cn": "不会的。真忘了，就保持呼吸。"
+    },
+    {
+      "speaker": "host",
+      "en": "Please welcome a brand new comedian, Ivy Marsh!",
+      "cn": "有请一位全新的喜剧演员，艾薇·马什！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She walked into the light, took the microphone, and her mind went completely blank.",
+      "cn": "她走进灯光里，拿起话筒，脑子里一片空白。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Five seconds passed, and then ten.",
+      "cn": "五秒过去了，接着是十秒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Somebody coughed. A chair creaked. Ivy kept breathing, as Dan had told her to.",
+      "cn": "有人咳了一声，一把椅子吱呀作响。艾薇照丹说的，继续呼吸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Unfortunately, she was doing so straight into the microphone.",
+      "cn": "不幸的是，她正对着话筒喘气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A long, windy sound filled the room, like a tired whale.",
+      "cn": "一阵长长的呼呼声充满了整个房间，像一头疲惫的鲸鱼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Someone at the back began to laugh, and tried hard not to.",
+      "cn": "后排有人笑了起来，又拼命想忍住。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Sorry. That was the best part of my show.",
+      "cn": "抱歉，刚才那是我节目里最精彩的部分。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This time the whole room laughed, and something in her chest came loose.",
+      "cn": "这回全场都笑了，她胸口绷着的那股劲一下子松开了。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "I prepared twelve jokes for tonight. I can remember none of them.",
+      "cn": "我为今晚准备了十二个笑话，现在一个也想不起来。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "My husband knows them all, though. He's heard them through the bathroom door since March.",
+      "cn": "不过我丈夫全知道，从三月起他就隔着浴室门听。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Dan, what comes first?",
+      "cn": "丹，第一个是什么？"
+    },
+    {
+      "speaker": "dan",
+      "en": "The one about your mother's parrot!",
+      "cn": "你妈妈那只鹦鹉的！"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Thank you. Is it funny?",
+      "cn": "谢谢。好笑吗？"
+    },
+    {
+      "speaker": "dan",
+      "en": "Not really!",
+      "cn": "不怎么好笑！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The audience roared, and she never did get to the parrot.",
+      "cn": "观众哄堂大笑，而鹦鹉的笑话她始终没讲成。"
+    },
+    {
+      "speaker": "host",
+      "en": "That silence was brave. How long did you rehearse it?",
+      "cn": "那段沉默真大胆。你排练了多久？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy looked at Dan, and Dan looked at the floor.",
+      "cn": "艾薇看看丹，丹看着地板。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Six weeks.",
+      "cn": "六个星期。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-so-why-not.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "艾薇上台后发生了什么？",
+      "options": [
+        "She fell off the stage",
+        "The microphone broke",
+        "She forgot what to say"
+      ],
+      "answer": "She forgot what to say",
+      "explain": "her mind went completely blank 指脑子一片空白，忘了词。"
+    },
+    {
+      "id": "if-so-why-not.st2.c2",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "观众这时听到了什么？",
+      "options": [
+        "Dan shouting her first line",
+        "Music from the next room",
+        "Her breathing through the speakers"
+      ],
+      "answer": "Her breathing through the speakers",
+      "explain": "doing so 指 breathing，她正对着话筒呼吸。"
+    },
+    {
+      "id": "if-so-why-not.st2.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这回全场都笑了，她胸口绷着的那股劲一下子松开了。",
+        "这回全场都没笑，她胸口绷得更紧了。",
+        "这回只有丹笑了，她一下子从台上跑了下去。"
+      ],
+      "answer": "这回全场都笑了，她胸口绷着的那股劲一下子松开了。",
+      "hideLine": 13,
+      "explain": "the whole room laughed 是“全场都笑了”，came loose 是“松开了”。"
+    },
+    {
+      "id": "if-so-why-not.st2.c4",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "never did",
+        "audience",
+        "the",
+        "she",
+        "The",
+        "get to",
+        "roared,",
+        "and",
+        "parrot."
+      ],
+      "answers": [
+        "The audience roared, and she never did get to the parrot."
+      ],
+      "hideLine": 20,
+      "explain": "never did get to 用 did 加强语气，表示“到底没讲到”。"
+    },
+    {
+      "id": "if-so-why-not.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "艾薇最后的回答为什么好笑？",
+      "options": [
+        "She had rehearsed the jokes, not the silence",
+        "She had really planned the silence",
+        "She had never practised at all"
+      ],
+      "answer": "She had rehearsed the jokes, not the silence",
+      "explain": "她练了六周的是笑话，沉默其实是忘词造成的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "set",
+      "cn": "一段表演"
+    },
+    {
+      "word": "blank",
+      "cn": "空白的"
+    },
+    {
+      "word": "creak",
+      "cn": "吱呀作响"
+    },
+    {
+      "word": "whale",
+      "cn": "鲸鱼"
+    },
+    {
+      "word": "parrot",
+      "cn": "鹦鹉"
+    },
+    {
+      "word": "roar",
+      "cn": "哄堂大笑"
+    },
+    {
+      "word": "rehearse",
+      "cn": "排练"
+    }
+  ]
+}

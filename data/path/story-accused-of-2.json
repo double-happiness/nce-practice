@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "id": "accused-of.st2",
+  "unit": "accused-of",
+  "title": "Ten Past Four",
+  "titleCn": "四点十分",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "joan",
+      "name": "Joan"
+    },
+    {
+      "id": "judge",
+      "name": "The Judge"
+    },
+    {
+      "id": "pros",
+      "name": "The Prosecutor"
+    },
+    {
+      "id": "luke",
+      "name": "Luke"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Joan had never been on a jury before. She was given seat number seven, right opposite the judge.",
+      "cn": "琼以前从没当过陪审员。她坐七号座位，正对着法官。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Luke, a young cleaner, was accused of stealing a gold watch from a hotel room.",
+      "cn": "年轻的清洁工卢克被控从酒店房间偷了一块金表。"
+    },
+    {
+      "speaker": "pros",
+      "en": "The watch is old and valuable. On the back are the letters R and M. It has never been found.",
+      "cn": "这块表古老又贵重，背面刻着字母 R 和 M，至今没有找到。"
+    },
+    {
+      "speaker": "luke",
+      "en": "I cleaned the room at three. I never saw a watch.",
+      "cn": "我三点打扫的房间，从没见过什么表。"
+    },
+    {
+      "speaker": "pros",
+      "en": "A guest heard it ticking when the clock in the hall struck four. By five, it had gone.",
+      "cn": "大厅的钟敲四点时，有位客人还听见它在走。到五点，它就不见了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everybody seemed to have decided already. Luke was poor, and he had a key.",
+      "cn": "似乎人人都已经有了结论。卢克很穷，又有钥匙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The afternoon was hot and slow. Joan began to watch the judge's hands.",
+      "cn": "下午又热又漫长。琼开始盯着法官的手看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On his left wrist was a gold watch. She looked at the clock on the wall. It was twenty to three.",
+      "cn": "他左手腕上戴着一块金表。她看了看墙上的钟，是两点四十分。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The judge's watch said ten past four. An hour later, it still said ten past four.",
+      "cn": "法官的表却是四点十分。一小时后，还是四点十分。"
+    },
+    {
+      "speaker": "joan",
+      "en": "Excuse me, Your Honour. May I ask you the time?",
+      "cn": "打扰一下，法官大人。请问几点了？"
+    },
+    {
+      "speaker": "judge",
+      "en": "Jurors do not usually ask questions. But it is, let me see... How odd. It has stopped.",
+      "cn": "陪审员通常不提问。不过现在是，我看看……真奇怪，它停了。"
+    },
+    {
+      "speaker": "joan",
+      "en": "Where did you get that watch, sir?",
+      "cn": "先生，您这块表是从哪儿来的？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The room went silent. The judge turned the watch over, and his face became as white as paper.",
+      "cn": "屋里一片寂静。法官把表翻过来，脸色变得像纸一样白。"
+    },
+    {
+      "speaker": "judge",
+      "en": "R and M. I bought it in a little shop on Station Road, on the day after the theft.",
+      "cn": "R 和 M。这是我在车站路一家小店买的，就在失窃的第二天。"
+    },
+    {
+      "speaker": "pros",
+      "en": "So the thief may have sold it there! But that could still be Luke.",
+      "cn": "那小偷可能就是在那儿卖掉的！但那仍然可能是卢克。"
+    },
+    {
+      "speaker": "joan",
+      "en": "A watch stops when it is dropped. Where was Luke at ten past four?",
+      "cn": "表摔了才会停。四点十分的时候，卢克在哪儿？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The hotel manager stood up slowly at the back of the room.",
+      "cn": "酒店经理在屋子后面慢慢站了起来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"He was with me,\" she said. \"I was blaming him for a broken window. Nobody asked me before.\"",
+      "cn": "“他和我在一起，”她说，“我正在为一扇破窗户责怪他。之前没人问过我。”"
+    },
+    {
+      "speaker": "judge",
+      "en": "I cannot be the judge in this case any longer. It seems that I am part of it.",
+      "cn": "我不能再担任本案的法官了。看来我也成了案子的一部分。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A week later, the shopkeeper told the police who had sold him the watch. It was the guest with the good ears.",
+      "cn": "一周后，店主告诉警方是谁把表卖给了他。正是那位耳朵很灵的客人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Luke went free, and the judge sent Joan a small present. It was a clock, and it worked.",
+      "cn": "卢克获释了，法官送给琼一份小礼物。那是一座钟，而且走得很准。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "accused-of.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "卢克是什么时候打扫房间的？",
+      "options": [
+        "At four",
+        "At five",
+        "At three"
+      ],
+      "answer": "At three",
+      "explain": "他说 I cleaned the room at three。"
+    },
+    {
+      "id": "accused-of.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "法官的表却是四点十分。一小时后，还是四点十分。",
+        "法官的表却是四点十分。一小时后，变成了五点十分。",
+        "法官的表却是三点四十分。一小时后，变成了四点十分。"
+      ],
+      "answer": "法官的表却是四点十分。一小时后，还是四点十分。",
+      "hideLine": 9,
+      "explain": "still said ten past four 说明表停了，一直是四点十分。"
+    },
+    {
+      "id": "accused-of.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "法官的手表是怎么来的？",
+      "options": [
+        "Luke gave it to him.",
+        "He bought it in a shop.",
+        "He took it from the hotel."
+      ],
+      "answer": "He bought it in a shop.",
+      "explain": "他说是失窃第二天在车站路一家小店买的。"
+    },
+    {
+      "id": "accused-of.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "for",
+        "a broken window.",
+        "blaming",
+        "I",
+        "was",
+        "him"
+      ],
+      "answers": [
+        "I was blaming him for a broken window."
+      ],
+      "hideLine": 18,
+      "explain": "blame somebody for something，介词用 for。"
+    },
+    {
+      "id": "accused-of.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "真正的小偷是谁？",
+      "options": [
+        "The guest who heard the watch",
+        "The owner of the shop",
+        "The hotel manager"
+      ],
+      "answer": "The guest who heard the watch",
+      "explain": "店主说卖表的是那位“耳朵很灵”的客人，也就是作证听见表声的人。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "juror",
+      "cn": "陪审员"
+    },
+    {
+      "word": "wrist",
+      "cn": "手腕"
+    },
+    {
+      "word": "prosecutor",
+      "cn": "检察官"
+    },
+    {
+      "word": "cleaner",
+      "cn": "清洁工"
+    },
+    {
+      "word": "tick",
+      "cn": "滴答走动"
+    },
+    {
+      "word": "manager",
+      "cn": "经理"
+    }
+  ]
+}

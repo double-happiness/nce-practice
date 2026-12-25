@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "if-i-had-known.st1",
+  "unit": "if-i-had-known",
+  "title": "The Boat They Missed",
+  "titleCn": "没赶上的那班船",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "eli",
+      "name": "Eli"
+    },
+    {
+      "id": "captain",
+      "name": "Captain Reed"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora ran along the pier with a suitcase in each hand.",
+      "cn": "诺拉两手各提一只行李箱，沿着码头飞奔。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The last ferry, a small white boat called Patience, was already moving away.",
+      "cn": "末班渡轮是一艘白色小船，名叫“耐心号”，已经开走了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Wait! Please wait!",
+      "cn": "等等！请等一下！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A young man ran past her, tripped over her suitcase and fell flat.",
+      "cn": "一个年轻人从她身边跑过，被她的箱子绊倒，重重地摔在地上。"
+    },
+    {
+      "speaker": "eli",
+      "en": "If you hadn't left that there, I would have caught the boat!",
+      "cn": "要不是你把箱子放那儿，我就赶上船了！"
+    },
+    {
+      "speaker": "nora",
+      "en": "If you had looked where you were going, you wouldn't have fallen!",
+      "cn": "你要是看着路，就不会摔倒了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next ferry was at seven the following morning, and the only café was closed.",
+      "cn": "下一班船要等到第二天早上七点，唯一的咖啡馆也关门了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They sat at opposite ends of a cold bench and said nothing for an hour.",
+      "cn": "他们坐在冰冷长椅的两头，一个小时没说话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Eli opened his bag and took out half a sandwich.",
+      "cn": "后来伊莱打开包，拿出半个三明治。"
+    },
+    {
+      "speaker": "eli",
+      "en": "I'm sorry. I should have watched my step. Are you hungry?",
+      "cn": "对不起，我该看着点路的。你饿吗？"
+    },
+    {
+      "speaker": "nora",
+      "en": "Starving. I have two apples, if you don't mind sharing.",
+      "cn": "饿坏了。我有两个苹果，你不介意的话，我们分着吃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By sunrise, they had told each other almost everything.",
+      "cn": "到日出时，两人几乎已经无话不谈。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twelve years later, they came back to the pier with two children and a newspaper.",
+      "cn": "十二年后，他们带着两个孩子和一张报纸回到码头。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The newspaper said that Patience was for sale. If nobody bought her, she would be broken up.",
+      "cn": "报纸上说“耐心号”正在出售，要是没人买，就会被拆掉。"
+    },
+    {
+      "speaker": "captain",
+      "en": "She's slow, she leaks, and nobody wants her. Why do you?",
+      "cn": "她跑得慢，还漏水，没人要。你们为什么想买？"
+    },
+    {
+      "speaker": "nora",
+      "en": "Because twelve years ago, she left without us.",
+      "cn": "因为十二年前，她没等我们就开走了。"
+    },
+    {
+      "speaker": "captain",
+      "en": "And you're not angry about that?",
+      "cn": "你们不生气吗？"
+    },
+    {
+      "speaker": "eli",
+      "en": "If she had waited two minutes, we would never have met.",
+      "cn": "她要是多等两分钟，我们就永远不会认识了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The captain was quiet for a moment. Then he laughed until he had to sit down.",
+      "cn": "船长沉默了一会儿，接着大笑起来，笑得不得不坐下。"
+    },
+    {
+      "speaker": "captain",
+      "en": "I saw you both running that night. My wife said, \"Don't stop. Look at them.\"",
+      "cn": "那天晚上我看见你们俩在跑。我妻子说：“别停船，你看看他们。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He gave them the keys and asked for only half the price.",
+      "cn": "他把钥匙交给他们，只收了一半的钱。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-i-had-known.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "伊莱为什么摔倒？",
+      "options": [
+        "He tripped over Nora's suitcase.",
+        "He jumped off the ferry.",
+        "Nora pushed him."
+      ],
+      "answer": "He tripped over Nora's suitcase.",
+      "explain": "第 4 行说他被诺拉的箱子绊倒了。"
+    },
+    {
+      "id": "if-i-had-known.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对不起，我该看着点路的。你饿吗？",
+        "没关系，你该看着点路的。你饿吗？",
+        "对不起，我不该跑这么快。你冷吗？"
+      ],
+      "answer": "对不起，我该看着点路的。你饿吗？",
+      "hideLine": 10,
+      "explain": "should have watched my step 是“本该看着点路”，说话人在道歉。"
+    },
+    {
+      "id": "if-i-had-known.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "报纸上有什么消息？",
+      "options": [
+        "The old boat was for sale.",
+        "The pier was going to close.",
+        "A new ferry was going to start."
+      ],
+      "answer": "The old boat was for sale.",
+      "explain": "报纸说 Patience 正在出售，否则会被拆掉。"
+    },
+    {
+      "id": "if-i-had-known.st1.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "never",
+        "two minutes,",
+        "we",
+        "waited",
+        "would",
+        "If she had",
+        "have met."
+      ],
+      "answers": [
+        "If she had waited two minutes, we would never have met."
+      ],
+      "hideLine": 18,
+      "explain": "if 从句用 had waited，主句 never 放在 would 和 have 中间。"
+    },
+    {
+      "id": "if-i-had-known.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "船长那晚为什么没有停船？",
+      "options": [
+        "He didn't see anyone on the pier.",
+        "His wife told him not to stop.",
+        "The engine had broken down."
+      ],
+      "answer": "His wife told him not to stop.",
+      "explain": "船长说他看见了两人，是妻子叫他别停。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "pier",
+      "cn": "码头"
+    },
+    {
+      "word": "trip over",
+      "cn": "被……绊倒"
+    },
+    {
+      "word": "bench",
+      "cn": "长椅"
+    },
+    {
+      "word": "leak",
+      "cn": "漏水"
+    },
+    {
+      "word": "for sale",
+      "cn": "待售"
+    }
+  ]
+}

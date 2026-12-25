@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "id": "most-of-the-city.st2",
+  "unit": "most-of-the-city",
+  "title": "The Dancing Officer",
+  "titleCn": "跳舞的交警",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "bella",
+      "name": "Bella"
+    },
+    {
+      "id": "driver",
+      "name": "Driver"
+    },
+    {
+      "id": "boss",
+      "name": "Chief Stone"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Five roads met at Cannon Cross, and all of them were always full.",
+      "cn": "五条路在加农路口交汇，每一条都永远堵着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was the slowest crossing in the city, and most drivers knew it by its smell.",
+      "cn": "这是全城最慢的路口，大多数司机闻味道就知道到了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One morning the traffic lights broke, so Officer Bella Cruz was sent to help.",
+      "cn": "一天早上，红绿灯坏了，贝拉·克鲁兹警官被派去帮忙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She raised one arm, but nobody looked at her.",
+      "cn": "她举起一只手臂，可是没有人看她。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bella had been a dancer before she joined the police, and she was getting cold.",
+      "cn": "贝拉当警察以前是跳舞的，而且她越来越冷了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So she turned on one foot, bowed to a bus and waved it through.",
+      "cn": "于是她单脚转了个圈，向一辆公交车鞠了一躬，挥手让它通过。"
+    },
+    {
+      "speaker": "driver",
+      "en": "Did you see that? Do it again!",
+      "cn": "你看见了吗？再来一次！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every driver put down their phone, and every passenger opened a window.",
+      "cn": "每个司机都放下了手机，每个乘客都打开了车窗。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The queue was just as long as before, but none of the drivers were angry.",
+      "cn": "车队和以前一样长，可是没有一个司机生气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By the end of the week, a number of people were coming to Cannon Cross on purpose.",
+      "cn": "到了周末，已经有不少人专门跑来加农路口了。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Cruz, the number of cars at your crossing has doubled!",
+      "cn": "克鲁兹，你那个路口的车多了一倍！"
+    },
+    {
+      "speaker": "bella",
+      "en": "Yes, sir, but the number of complaints is zero.",
+      "cn": "是的，长官，可投诉的数量是零。"
+    },
+    {
+      "speaker": "boss",
+      "en": "That may be true, but roads are for moving. The lights will be repaired tonight.",
+      "cn": "也许是这样，可路是用来通行的。今晚就把红绿灯修好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day the lights worked perfectly, and Bella was back at her desk.",
+      "cn": "第二天，红绿灯一切正常，贝拉回到了办公桌前。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At eight o'clock, the whole crossing went silent. The lights were green, but nobody moved.",
+      "cn": "八点钟，整个路口安静了下来。绿灯亮着，却没有一辆车动。"
+    },
+    {
+      "speaker": "driver",
+      "en": "We'll wait for her. We're not in a hurry.",
+      "cn": "我们等她。我们不着急。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Chief Stone drove there himself, and he was stuck for two hours.",
+      "cn": "斯通局长亲自开车赶去，结果被堵了两个小时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At ten o'clock, he picked up the radio and gave a very short order.",
+      "cn": "十点钟，他拿起对讲机，下了一道很短的命令。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Send the dancer.",
+      "cn": "把跳舞的那位派来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today most of the lights in the city are new, but there are none at Cannon Cross.",
+      "cn": "如今城里大部分红绿灯都是新的，加农路口却一个也没有。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "most-of-the-city.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "贝拉为什么被派到路口？",
+      "options": [
+        "The lights were not working.",
+        "There had been an accident.",
+        "Somebody had stolen a bus."
+      ],
+      "answer": "The lights were not working.",
+      "explain": "the traffic lights broke：红绿灯坏了。"
+    },
+    {
+      "id": "most-of-the-city.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "每个乘客都下了车，每个司机都按了喇叭。",
+        "每个司机都放下了手机，每个乘客都打开了车窗。",
+        "每个司机都拿起了手机，每个乘客都关上了车窗。"
+      ],
+      "answer": "每个司机都放下了手机，每个乘客都打开了车窗。",
+      "hideLine": 8,
+      "explain": "put down 是“放下”，opened a window 是“打开车窗”。"
+    },
+    {
+      "id": "most-of-the-city.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "贝拉来了以后，路口有什么变化？",
+      "options": [
+        "The same cars, but more noise",
+        "More cars, but no complaints",
+        "Fewer cars and fewer accidents"
+      ],
+      "answer": "More cars, but no complaints",
+      "explain": "车多了一倍，投诉却是零。"
+    },
+    {
+      "id": "most-of-the-city.st2.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "hurry.",
+        "not",
+        "a",
+        "in",
+        "We're"
+      ],
+      "answers": [
+        "We're not in a hurry."
+      ],
+      "hideLine": 16,
+      "explain": "be in a hurry 表示“着急”，not 放在 be 后面。"
+    },
+    {
+      "id": "most-of-the-city.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "为什么加农路口现在没有红绿灯？",
+      "options": [
+        "The road has been closed.",
+        "Bella directs the traffic there.",
+        "The city has no money."
+      ],
+      "answer": "Bella directs the traffic there.",
+      "explain": "局长下令把跳舞的贝拉派回去，由她指挥交通。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "crossing",
+      "cn": "路口"
+    },
+    {
+      "word": "traffic light",
+      "cn": "红绿灯"
+    },
+    {
+      "word": "bow",
+      "cn": "鞠躬"
+    },
+    {
+      "word": "wave",
+      "cn": "挥手"
+    },
+    {
+      "word": "on purpose",
+      "cn": "特意"
+    },
+    {
+      "word": "complaint",
+      "cn": "投诉"
+    },
+    {
+      "word": "repair",
+      "cn": "修理"
+    },
+    {
+      "word": "order",
+      "cn": "命令"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "isnt-it",
+  "points": [
+    {
+      "id": "isnt-it.g1",
+      "title": "反意疑问句：前肯后否，前否后肯",
+      "explain": "中文句尾加“对吧”就行，英语要按前半句变化：前半句肯定，后面用否定；前半句否定，后面用肯定。有 be、have、can 等就用它们；没有就用 do / does / did。最后用代词，不重复名字。回答看事实：Yes 后接肯定，No 后接否定。",
+      "pattern": "肯定句, 助动词 + n't + 代词？／ 否定句, 助动词 + 代词？",
+      "examples": [
+        {
+          "en": "The parade starts at noon, doesn't it?",
+          "cn": "游行中午开始，对吧？"
+        },
+        {
+          "en": "You haven't met my cousin, have you?",
+          "cn": "你没见过我表弟，对吧？"
+        },
+        {
+          "en": "Your parents were at the wedding, weren't they?",
+          "cn": "你父母参加了婚礼，是不是？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You like dancing, isn't it?",
+          "right": "You like dancing, don't you?",
+          "why": "不能一律用 isn't it；like 是一般现在时，主语 you，用 don't you。"
+        },
+        {
+          "wrong": "She can't cook, can't she?",
+          "right": "She can't cook, can she?",
+          "why": "前面已经否定，后面用肯定。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "isnt-it.g1.q1",
+          "stem": "Tom broke the vase, ___ he?",
+          "cn": "花瓶是汤姆打碎的，对吧？",
+          "options": [
+            "hasn't",
+            "wasn't",
+            "didn't",
+            "doesn't"
+          ],
+          "answer": "didn't",
+          "explain": "broke 是过去式，用 didn't。"
+        },
+        {
+          "id": "isnt-it.g1.q2",
+          "stem": "We aren't late, ___ we?",
+          "cn": "我们没迟到吧？",
+          "options": [
+            "aren't",
+            "are",
+            "do",
+            "have"
+          ],
+          "answer": "are",
+          "explain": "前面是 aren't，后面用肯定的 are。"
+        },
+        {
+          "id": "isnt-it.g1.q3",
+          "stem": "The keys are in your bag, aren't ___?",
+          "cn": "钥匙在你包里，对吧？",
+          "options": [
+            "they",
+            "keys",
+            "it",
+            "there"
+          ],
+          "answer": "they",
+          "explain": "用代词 they 代替 the keys。"
+        }
+      ],
+      "related": [
+        "反意疑问句"
+      ]
+    },
+    {
+      "id": "isnt-it.g2",
+      "title": "几个特殊的问尾",
+      "explain": "有几种要单独记：Let's 开头用 shall we；I'm 开头用 aren't I；祈使句请人做事用 will you。nobody、everyone 指人，代词用 they；nothing、everything 用 it。句子里有 nobody、nothing、never、hardly 时，意思已经否定，后面要用肯定形式。",
+      "pattern": "Let's ..., shall we? / I'm ..., aren't I? / Nobody ..., do they? / 祈使句, will you?",
+      "examples": [
+        {
+          "en": "Let's sit near the stage, shall we?",
+          "cn": "我们坐靠近舞台的位置，好吗？"
+        },
+        {
+          "en": "I'm on your team, aren't I?",
+          "cn": "我和你一队，对吧？"
+        },
+        {
+          "en": "Nobody called while I was out, did they?",
+          "cn": "我不在的时候没人打电话吧？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Let's go home, will we?",
+          "right": "Let's go home, shall we?",
+          "why": "Let's 开头的提议，固定用 shall we。"
+        },
+        {
+          "wrong": "He never smiles, doesn't he?",
+          "right": "He never smiles, does he?",
+          "why": "never 已经是否定，后面用肯定的 does he。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "isnt-it.g2.q1",
+          "stem": "I'm too early, ___ I?",
+          "cn": "我来早了，是吧？",
+          "options": [
+            "aren't",
+            "wasn't",
+            "isn't",
+            "don't"
+          ],
+          "answer": "aren't",
+          "explain": "I'm 的问尾固定用 aren't I。"
+        },
+        {
+          "id": "isnt-it.g2.q2",
+          "stem": "Everybody knows the song, don't ___?",
+          "cn": "大家都会唱这首歌，对吧？",
+          "options": [
+            "everybody",
+            "he",
+            "it",
+            "they"
+          ],
+          "answer": "they",
+          "explain": "everybody 在问尾里用 they。"
+        },
+        {
+          "id": "isnt-it.g2.q3",
+          "stem": "You've never eaten mooncakes, ___ you?",
+          "cn": "你从没吃过月饼，对吧？",
+          "options": [
+            "did",
+            "haven't",
+            "do",
+            "have"
+          ],
+          "answer": "have",
+          "explain": "never 是否定意思，用肯定的 have。"
+        }
+      ],
+      "related": [
+        "反意疑问句",
+        "祈使句"
+      ]
+    },
+    {
+      "id": "isnt-it.g3",
+      "title": "感叹句：What 还是 How",
+      "explain": "中文都是“多么……啊”，英语看感叹的中心。中心是名词，用 What：What a noisy crowd! 单数可数名词要加 a / an，复数和不可数不加。中心是形容词或副词，用 How：How noisy! 后面可以再加主语和动词，但不用问句语序。",
+      "pattern": "What（+ a / an）+ 形容词 + 名词！／ How + 形容词 / 副词（+ 主语 + 动词）！",
+      "examples": [
+        {
+          "en": "What a clever costume!",
+          "cn": "多巧妙的装扮啊！"
+        },
+        {
+          "en": "What lovely music they are playing!",
+          "cn": "他们演奏的音乐真动听！"
+        },
+        {
+          "en": "How fast time goes!",
+          "cn": "时间过得真快！"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What a terrible weather!",
+          "right": "What terrible weather!",
+          "why": "weather 不可数，不加 a。"
+        },
+        {
+          "wrong": "How tall is he!",
+          "right": "How tall he is!",
+          "why": "感叹句用正常语序，主语在动词前。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "isnt-it.g3.q1",
+          "stem": "___ strange stories your uncle tells!",
+          "cn": "你叔叔讲的故事真古怪！",
+          "options": [
+            "What a",
+            "How",
+            "So",
+            "What"
+          ],
+          "answer": "What",
+          "explain": "中心是复数名词 stories，用 What，不加 a。"
+        },
+        {
+          "id": "isnt-it.g3.q2",
+          "stem": "How brave ___!",
+          "cn": "这些消防员真勇敢！",
+          "options": [
+            "do the firefighters",
+            "are the firefighters",
+            "the firefighters are",
+            "the firefighters"
+          ],
+          "answer": "the firefighters are",
+          "explain": "感叹句用“主语 + be”的语序。"
+        },
+        {
+          "id": "isnt-it.g3.q3",
+          "stem": "What ___ honest answer!",
+          "cn": "多诚实的回答！",
+          "options": [
+            "the",
+            "a",
+            "some",
+            "an"
+          ],
+          "answer": "an",
+          "explain": "honest 的 h 不发音，以元音音素开头，用 an。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "冠词a/an"
+      ]
+    }
+  ]
+}

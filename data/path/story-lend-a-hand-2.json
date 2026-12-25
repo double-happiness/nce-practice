@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "id": "lend-a-hand.st2",
+  "unit": "lend-a-hand",
+  "title": "The Man at Table Six",
+  "titleCn": "六号桌的客人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "priya",
+      "name": "Priya"
+    },
+    {
+      "id": "george",
+      "name": "George"
+    },
+    {
+      "id": "lucas",
+      "name": "Lucas"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On the first Monday of every month, George had a free lunch at the community kitchen.",
+      "cn": "每个月的第一个星期一，乔治都来社区厨房吃免费午餐。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He always wore the same old coat and always sat at table six.",
+      "cn": "他总穿同一件旧外套，总坐六号桌。"
+    },
+    {
+      "speaker": "lucas",
+      "en": "He never says much, but he asks strange questions.",
+      "cn": "他话不多，可老问些奇怪的问题。"
+    },
+    {
+      "speaker": "priya",
+      "en": "What kind of questions?",
+      "cn": "什么样的问题？"
+    },
+    {
+      "speaker": "lucas",
+      "en": "Last month he wanted to know how much we pay for carrots.",
+      "cn": "上个月他想知道我们买胡萝卜花多少钱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Priya, the new manager, had bigger problems than carrots.",
+      "cn": "新来的经理普里娅有比胡萝卜更大的烦恼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The kitchen was funded by somebody who never gave a name.",
+      "cn": "厨房由一位从不留名的人资助。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now a letter had arrived: \"I will decide this week whether to continue.\"",
+      "cn": "现在来了一封信：“本周我将决定是否继续资助。”"
+    },
+    {
+      "speaker": "priya",
+      "en": "We should clean everything and cook something expensive.",
+      "cn": "我们应该把一切打扫干净，做点贵的菜。"
+    },
+    {
+      "speaker": "lucas",
+      "en": "But we don't know when this person is coming, or if they're coming at all.",
+      "cn": "可我们不知道这个人什么时候来，甚至不知道会不会来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At noon a pipe burst, and there was water all over the kitchen floor.",
+      "cn": "中午一根水管爆了，厨房地上全是水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was no hot food, and sixty people were already waiting outside.",
+      "cn": "没有热饭菜，外面已经有六十个人在等。"
+    },
+    {
+      "speaker": "george",
+      "en": "Have you got bread and cheese? I can cut quite fast.",
+      "cn": "你们有面包和奶酪吗？我切得挺快。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "George took off his coat and made sandwiches for two hours without a break.",
+      "cn": "乔治脱下外套，做了两个小时三明治，一刻没歇。"
+    },
+    {
+      "speaker": "priya",
+      "en": "You were wonderful today. Please take some food home, free of charge.",
+      "cn": "您今天帮了大忙。请带些吃的回家，不要钱。"
+    },
+    {
+      "speaker": "george",
+      "en": "Thank you, but give it to the lady with the twins. She won't ask.",
+      "cn": "谢谢，不过还是给带双胞胎的那位女士吧。她不会开口的。"
+    },
+    {
+      "speaker": "priya",
+      "en": "How did you notice that?",
+      "cn": "您是怎么注意到的？"
+    },
+    {
+      "speaker": "george",
+      "en": "You see a lot from table six.",
+      "cn": "坐在六号桌，能看到很多事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, another letter came with a cheque for the whole year.",
+      "cn": "星期五又来了一封信，附着一整年的支票。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lucas read it aloud: \"Good sandwiches. But you still pay too much for carrots.\"",
+      "cn": "卢卡斯念了出来：“三明治不错。不过你们的胡萝卜还是买贵了。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Priya looked at table six and began to laugh.",
+      "cn": "普里娅望着六号桌，笑了起来。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "lend-a-hand.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "乔治上个月问了什么？",
+      "options": [
+        "The name of the cook.",
+        "The price of the carrots.",
+        "The time of the next lunch."
+      ],
+      "answer": "The price of the carrots.",
+      "explain": "卢卡斯说他想知道胡萝卜花多少钱。"
+    },
+    {
+      "id": "lend-a-hand.st2.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "a",
+        "somebody",
+        "funded",
+        "never",
+        "name.",
+        "was",
+        "gave",
+        "The",
+        "kitchen",
+        "who",
+        "by"
+      ],
+      "answers": [
+        "The kitchen was funded by somebody who never gave a name."
+      ],
+      "hideLine": 7,
+      "explain": "was funded by 是被动语态，who 从句说明 somebody。"
+    },
+    {
+      "id": "lend-a-hand.st2.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你们有面包和汤吗？我吃得挺快。",
+        "你们有刀和盘子吗？我洗得挺快。",
+        "你们有面包和奶酪吗？我切得挺快。"
+      ],
+      "answer": "你们有面包和奶酪吗？我切得挺快。",
+      "hideLine": 13,
+      "explain": "bread and cheese 是面包和奶酪，cut quite fast 是切得很快。"
+    },
+    {
+      "id": "lend-a-hand.st2.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "乔治为什么没有把食物带回家？",
+      "options": [
+        "He didn't like sandwiches.",
+        "He thought somebody else needed it more.",
+        "He had already eaten too much."
+      ],
+      "answer": "He thought somebody else needed it more.",
+      "explain": "他让普里娅把食物给那位带双胞胎、又不好意思开口的女士。"
+    },
+    {
+      "id": "lend-a-hand.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "从最后这封信可以看出什么？",
+      "options": [
+        "Lucas had written the letter as a joke.",
+        "The kitchen had to close on Friday.",
+        "George was the person who gave the money."
+      ],
+      "answer": "George was the person who gave the money.",
+      "explain": "信里提到三明治和胡萝卜，只有乔治两样都知道。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "community",
+      "cn": "社区"
+    },
+    {
+      "word": "carrot",
+      "cn": "胡萝卜"
+    },
+    {
+      "word": "pipe",
+      "cn": "水管"
+    },
+    {
+      "word": "burst",
+      "cn": "爆裂"
+    },
+    {
+      "word": "cheque",
+      "cn": "支票"
+    },
+    {
+      "word": "twins",
+      "cn": "双胞胎"
+    }
+  ]
+}

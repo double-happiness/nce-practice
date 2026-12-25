@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "unit": "places-on-the-map",
+  "points": [
+    {
+      "id": "places-on-the-map.g1",
+      "title": "哪些地名前面要加 the",
+      "explain": "加 the：海洋、河流、沙漠、山脉、群岛，以及名字里有 Kingdom、States、Republic 或本身是复数的国家，如 the Netherlands。不加：洲、多数国家、省、城市、单座山和单个湖，如 Asia, Lake Geneva。中文没有冠词，按类别记。",
+      "pattern": "the + 海 / 河 / 山脉 / 群岛 / 复数国名；零冠词 + 洲 / 国 / 城市 / 单座山 / 湖",
+      "examples": [
+        {
+          "en": "The Danube is a very long river.",
+          "cn": "多瑙河是一条很长的河。"
+        },
+        {
+          "en": "Mount Fuji is the highest mountain in Japan.",
+          "cn": "富士山是日本最高的山。"
+        },
+        {
+          "en": "They are sailing across the Atlantic.",
+          "cn": "他们正在横渡大西洋。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I want to visit the Europe.",
+          "right": "I want to visit Europe.",
+          "why": "洲名前不加 the。"
+        },
+        {
+          "wrong": "He lives in United States.",
+          "right": "He lives in the United States.",
+          "why": "名字里有 States，要加 the。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "places-on-the-map.g1.q1",
+          "stem": "___ is the longest river in China.",
+          "cn": "",
+          "options": [
+            "A Yangtze",
+            "The Yangtze",
+            "An Yangtze",
+            "Yangtze"
+          ],
+          "answer": "The Yangtze",
+          "explain": "河流名前要加 the。"
+        },
+        {
+          "id": "places-on-the-map.g1.q2",
+          "stem": "We climbed ___ last summer.",
+          "cn": "",
+          "options": [
+            "the Mount Kenya",
+            "a Mount Kenya",
+            "Mount Kenya",
+            "Mount the Kenya"
+          ],
+          "answer": "Mount Kenya",
+          "explain": "单座山的名字前不用冠词。"
+        },
+        {
+          "id": "places-on-the-map.g1.q3",
+          "stem": "She was born in ___.",
+          "cn": "",
+          "options": [
+            "Brazil",
+            "a Brazil",
+            "Brazil the",
+            "the Brazil"
+          ],
+          "answer": "Brazil",
+          "explain": "多数国家名前不用冠词。"
+        }
+      ],
+      "related": [
+        "冠词",
+        "冠词a/an"
+      ]
+    },
+    {
+      "id": "places-on-the-map.g2",
+      "title": "in / on / to the north of：里面、边上、外面",
+      "explain": "在某地范围内的北部，用 in the north of；在它外面、位于它北边，用 to the north of，也可以只说 north of。海岸、边界、河边这类“线”用 on：on the coast, on the border。中文都说“在北边”，英语先想清楚在里面还是外面。",
+      "pattern": "in the north of + 所在区域；to the north of + 外部参照；on + 海岸 / 边界 / 河流",
+      "examples": [
+        {
+          "en": "Milan is in the north of Italy.",
+          "cn": "米兰在意大利北部。"
+        },
+        {
+          "en": "Canada is to the north of the United States.",
+          "cn": "加拿大在美国以北。"
+        },
+        {
+          "en": "The factory is on the river.",
+          "cn": "工厂在河边。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Scotland is to the north of Britain.",
+          "right": "Scotland is in the north of Britain.",
+          "why": "苏格兰是英国的一部分，在境内，用 in。"
+        },
+        {
+          "wrong": "My hometown is in the coast.",
+          "right": "My hometown is on the coast.",
+          "why": "海岸是一条线，用 on the coast。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "places-on-the-map.g2.q1",
+          "stem": "Portugal is ___ the west of Spain.",
+          "cn": "",
+          "options": [
+            "on",
+            "at",
+            "to",
+            "in"
+          ],
+          "answer": "to",
+          "explain": "葡萄牙在西班牙外面的西边，用 to。"
+        },
+        {
+          "id": "places-on-the-map.g2.q2",
+          "stem": "Marseille is a big port ___ the south coast of France.",
+          "cn": "",
+          "options": [
+            "from",
+            "on",
+            "in",
+            "to"
+          ],
+          "answer": "on",
+          "explain": "“在海岸上”用 on。"
+        },
+        {
+          "id": "places-on-the-map.g2.q3",
+          "stem": "Harbin is ___ the north-east of China.",
+          "cn": "",
+          "options": [
+            "in",
+            "on",
+            "to",
+            "by"
+          ],
+          "answer": "in",
+          "explain": "哈尔滨在中国境内，用 in。"
+        }
+      ],
+      "related": [
+        "介词",
+        "介词短语"
+      ]
+    }
+  ]
+}

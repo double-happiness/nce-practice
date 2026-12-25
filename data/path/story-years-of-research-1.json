@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "years-of-research.st1",
+  "unit": "years-of-research",
+  "title": "The Beaker by the Window",
+  "titleCn": "窗边的烧杯",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lin",
+      "name": "Dr Lin"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dr Lin had been trying to grow a special crystal for ten years.",
+      "cn": "林博士想培养出一种特殊的晶体，已经试了十年。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every trial had failed, and the money was running out.",
+      "cn": "每次试验都失败了，经费也快用完了。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Dr Lin, come quickly! There's something in beaker nine!",
+      "cn": "林博士，快来！九号烧杯里有东西！"
+    },
+    {
+      "speaker": "lin",
+      "en": "That's impossible. I gave up on beaker nine last week.",
+      "cn": "不可能。上星期我就对九号烧杯不抱希望了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But there it was: one perfect blue crystal.",
+      "cn": "可它就在那儿：一颗完美的蓝色晶体。"
+    },
+    {
+      "speaker": "lin",
+      "en": "What did we do differently? Check the notes, Omar.",
+      "cn": "我们哪里做得不一样？奥马尔，查一下记录。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Nothing. The temperature, the salt and the water were all the same.",
+      "cn": "没有不同。温度、盐和水都一样。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Rosa, the cleaner, put down her bucket.",
+      "cn": "这时，清洁工罗莎放下了水桶。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I moved it on Monday. It had been standing in a dirty spot, so I put it by the window.",
+      "cn": "星期一我挪过它。它原来放的地方很脏，我就把它放到窗边了。"
+    },
+    {
+      "speaker": "lin",
+      "en": "By the window! It needed sunlight!",
+      "cn": "窗边！原来它需要阳光！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Within a month, they had grown thirty more crystals.",
+      "cn": "不到一个月，他们又培养出了三十颗晶体。"
+    },
+    {
+      "speaker": "lin",
+      "en": "Rosa, your name must go on this paper. You solved it.",
+      "cn": "罗莎，这篇论文上一定要有你的名字。是你解决了问题。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "No, thank you. I can't sign something I don't believe.",
+      "cn": "不用了，谢谢。我不能在自己不相信的东西上签名。"
+    },
+    {
+      "speaker": "omar",
+      "en": "You don't believe it? But you can see the crystals!",
+      "cn": "你不信？可你明明看得见这些晶体啊！"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I see them. But that window faces north, and it never gets any sun.",
+      "cn": "我看见了。可那扇窗户朝北，从来晒不到太阳。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The room went very quiet.",
+      "cn": "房间里顿时鸦雀无声。"
+    },
+    {
+      "speaker": "lin",
+      "en": "Then what is different about that window?",
+      "cn": "那么，那扇窗户有什么不同呢？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "It doesn't close properly. I've been complaining about the cold air for years.",
+      "cn": "它关不严。那股冷风我都抱怨好几年了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They repeated the trial in a dark, cold cupboard, and the crystals grew even faster.",
+      "cn": "他们在又黑又冷的柜子里重复了试验，晶体长得更快了。"
+    },
+    {
+      "speaker": "lin",
+      "en": "We nearly published the wrong explanation. Please, Rosa, sign it now.",
+      "cn": "我们差点发表了错误的解释。罗莎，现在请你签名吧。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Now I will. But first, promise me you'll never repair that window.",
+      "cn": "现在我签。不过你先答应我，永远别修那扇窗户。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "years-of-research.st1.c1",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "it",
+        "But",
+        "crystal.",
+        "perfect",
+        "there",
+        "one",
+        "blue",
+        "was:"
+      ],
+      "answers": [
+        "But there it was: one perfect blue crystal."
+      ],
+      "hideLine": 5,
+      "explain": "there it was 是固定的强调说法，冒号后面说出看到的东西。"
+    },
+    {
+      "id": "years-of-research.st1.c2",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "烧杯为什么会在窗边？",
+      "options": [
+        "Rosa had moved it while cleaning.",
+        "Omar wanted to test the light.",
+        "Dr Lin had thrown it there."
+      ],
+      "answer": "Rosa had moved it while cleaning.",
+      "explain": "罗莎说原来的地方很脏，所以她把烧杯挪到了窗边。"
+    },
+    {
+      "id": "years-of-research.st1.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不用了，谢谢。我不会写自己的名字。",
+        "好的，谢谢。我相信你们写的东西。",
+        "不用了，谢谢。我不能在自己不相信的东西上签名。"
+      ],
+      "answer": "不用了，谢谢。我不能在自己不相信的东西上签名。",
+      "hideLine": 13,
+      "explain": "I can't sign something I don't believe 是说不愿为自己不信的内容署名。"
+    },
+    {
+      "id": "years-of-research.st1.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "罗莎认为窗边真正特别的是什么？",
+      "options": [
+        "the clean table",
+        "the cold air",
+        "the bright sunlight"
+      ],
+      "answer": "the cold air",
+      "explain": "窗户朝北没有阳光，而且关不严，会漏进冷风。"
+    },
+    {
+      "id": "years-of-research.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "为什么罗莎后来愿意署名？",
+      "options": [
+        "The explanation was finally right.",
+        "The window had been repaired.",
+        "Dr Lin offered her money."
+      ],
+      "answer": "The explanation was finally right.",
+      "explain": "她先前不签是因为解释不对；重做试验后，正确的原因找到了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "beaker",
+      "cn": "烧杯"
+    },
+    {
+      "word": "crystal",
+      "cn": "晶体"
+    },
+    {
+      "word": "run out",
+      "cn": "用完"
+    },
+    {
+      "word": "bucket",
+      "cn": "水桶"
+    },
+    {
+      "word": "face north",
+      "cn": "朝北"
+    },
+    {
+      "word": "cupboard",
+      "cn": "柜子"
+    },
+    {
+      "word": "publish",
+      "cn": "发表"
+    }
+  ]
+}

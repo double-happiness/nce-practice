@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "unit": "adverb-comments",
+  "points": [
+    {
+      "id": "adverb-comments.g1",
+      "title": "句子副词：一个词说出你的态度",
+      "explain": "fortunately、sadly、obviously、apparently 这类词评论的是整句话，不是某个动作。它们大多放在句首，后面加逗号。apparently 是“听说、看来”，表示消息不是亲眼所见，说话人不完全肯定；obviously 才是“显然”。两个词不要弄混。",
+      "pattern": "句子副词, + 完整句子；主语 + 句子副词 + 动词",
+      "examples": [
+        {
+          "en": "Luckily, the shop was still open.",
+          "cn": "幸好商店还开着。"
+        },
+        {
+          "en": "Apparently, the lift has been out of order since May.",
+          "cn": "听说电梯从五月起就坏了。"
+        },
+        {
+          "en": "Obviously, we can't leave the baby here.",
+          "cn": "显然，我们不能把宝宝留在这里。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Fortunate, we found the key.",
+          "right": "Fortunately, we found the key.",
+          "why": "评论整句话要用副词 fortunately。"
+        },
+        {
+          "wrong": "Apparently, two and two is four.",
+          "right": "Obviously, two and two is four.",
+          "why": "明摆着的事用 obviously；apparently 是“听说”。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "adverb-comments.g1.q1",
+          "stem": "___, nobody was in the building during the fire.",
+          "cn": "",
+          "options": [
+            "Luck",
+            "Luckier",
+            "Lucky",
+            "Luckily"
+          ],
+          "answer": "Luckily",
+          "explain": "评论整句话，用副词。"
+        },
+        {
+          "id": "adverb-comments.g1.q2",
+          "stem": "I haven't seen it, but ___ the new film is great.",
+          "cn": "",
+          "options": [
+            "apparently",
+            "clear",
+            "obvious",
+            "apparent"
+          ],
+          "answer": "apparently",
+          "explain": "自己没看过，是听说的，而且要用副词。"
+        },
+        {
+          "id": "adverb-comments.g1.q3",
+          "stem": "___, my grandfather's shop closed last year.",
+          "cn": "",
+          "options": [
+            "Sadly",
+            "Sadder",
+            "Sad",
+            "Sadness"
+          ],
+          "answer": "Sadly",
+          "explain": "表示“可惜”，用副词 sadly。"
+        }
+      ],
+      "related": [
+        "连接词",
+        "频率副词"
+      ]
+    },
+    {
+      "id": "adverb-comments.g2",
+      "title": "副词放在哪里",
+      "explain": "频率副词（always、often）放在实义动词前面，be 和第一个助动词后面：He is often late. 方式副词（slowly、well）一般放在动词和宾语后面，不能插在动词和宾语中间。句子副词可以放句首，也可以和频率副词的位置一样：She has obviously left.",
+      "pattern": "主语 + be / 助动词 + 副词 ...；主语 + 副词 + 实义动词；动词 + 宾语 + 方式副词",
+      "examples": [
+        {
+          "en": "He always locks the door carefully.",
+          "cn": "他总是仔细地锁好门。"
+        },
+        {
+          "en": "They have obviously been here before.",
+          "cn": "他们显然以前来过这里。"
+        },
+        {
+          "en": "She speaks Japanese very well.",
+          "cn": "她日语说得很好。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She speaks very well Japanese.",
+          "right": "She speaks Japanese very well.",
+          "why": "方式副词不能插在动词和宾语中间。"
+        },
+        {
+          "wrong": "He goes always to bed late.",
+          "right": "He always goes to bed late.",
+          "why": "频率副词放在实义动词前面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "adverb-comments.g2.q1",
+          "stem": "Ella ___ on Fridays.",
+          "cn": "",
+          "options": [
+            "late is often",
+            "often is lately",
+            "is late often is",
+            "is often late"
+          ],
+          "answer": "is often late",
+          "explain": "often 放在 be 后面；late 是形容词，不能换成 lately。"
+        },
+        {
+          "id": "adverb-comments.g2.q2",
+          "stem": "You ___ my message.",
+          "cn": "",
+          "options": [
+            "clearly has read",
+            "clear have read",
+            "have read clear",
+            "have clearly read"
+          ],
+          "answer": "have clearly read",
+          "explain": "句子副词放在 have 后面，而且主语 you 用 have。"
+        },
+        {
+          "id": "adverb-comments.g2.q3",
+          "stem": "He opened ___.",
+          "cn": "",
+          "options": [
+            "the slowly box",
+            "slow the box",
+            "the box slowly",
+            "slowly the box"
+          ],
+          "answer": "the box slowly",
+          "explain": "方式副词放在宾语后面。"
+        }
+      ],
+      "related": [
+        "频率副词"
+      ]
+    }
+  ]
+}

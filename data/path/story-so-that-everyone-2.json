@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "so-that-everyone.st2",
+  "unit": "so-that-everyone",
+  "title": "A Ramp for Mr Novak",
+  "titleCn": "给诺瓦克先生的坡道",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "novak",
+      "name": "Mr Novak"
+    },
+    {
+      "id": "gus",
+      "name": "Gus"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "There were five steps in front of the houses on Hill Row.",
+      "cn": "山坡巷的房子前面有五级台阶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Novak was eighty-four, and he had just got his first wheelchair.",
+      "cn": "诺瓦克先生八十四岁，刚有了他的第一把轮椅。"
+    },
+    {
+      "speaker": "novak",
+      "en": "These steps are so high that I haven't been outside for a month.",
+      "cn": "这台阶太高，我已经一个月没出门了。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Then we'll build a ramp so that you can get to the park.",
+      "cn": "那我们修一条坡道，这样您就能去公园了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Not everyone was pleased. Gus lived next door and loved his flower pots.",
+      "cn": "并不是人人都高兴。格斯住在隔壁，心疼他的花盆。"
+    },
+    {
+      "speaker": "gus",
+      "en": "You want me to move all my roses for the sake of one person?",
+      "cn": "就为了一个人，你要我把玫瑰全搬走？"
+    },
+    {
+      "speaker": "lena",
+      "en": "Only the ones by the wall, in order to make room for the wood.",
+      "cn": "只搬墙边那几盆，好腾地方放木料。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gus moved them, but he complained so loudly that the whole street heard.",
+      "cn": "格斯搬了，可他抱怨得太大声，整条街都听见了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The ramp was finished on Saturday, and Mr Novak rolled down it and waved like a king.",
+      "cn": "坡道星期六完工，诺瓦克先生坐着轮椅滑下来，像国王一样挥手。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday, a young father pushed a pram up it.",
+      "cn": "星期天，一位年轻爸爸推着婴儿车走了上去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, the postwoman used it, and then a student with a huge suitcase.",
+      "cn": "星期一，女邮递员用了它，接着是拖着大箱子的学生。"
+    },
+    {
+      "speaker": "gus",
+      "en": "Look at that! It's busier than the main road.",
+      "cn": "瞧瞧！这儿比大马路还热闹。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, one icy morning, Gus fell and hurt his knee.",
+      "cn": "后来，一个结冰的早晨，格斯摔了一跤，伤了膝盖。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The doctor gave him two sticks and told him not to climb any stairs.",
+      "cn": "医生给了他两根拐杖，叮嘱他不要爬楼梯。"
+    },
+    {
+      "speaker": "gus",
+      "en": "How am I going to get into my house now?",
+      "cn": "现在我可怎么进家门呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Novak was waiting at the bottom of the ramp with a smile.",
+      "cn": "诺瓦克先生正在坡道下面笑着等他。"
+    },
+    {
+      "speaker": "novak",
+      "en": "After you, Gus. It was designed for one person, remember?",
+      "cn": "您先请，格斯。这可是为一个人设计的，还记得吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gus went up slowly and said nothing until he reached the top.",
+      "cn": "格斯慢慢走上去，一直到顶都没说话。"
+    },
+    {
+      "speaker": "gus",
+      "en": "All right. But it needs something along the sides.",
+      "cn": "好吧。不过两边还缺点什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day there were roses all the way up, on both sides.",
+      "cn": "第二天，坡道两边一路都摆满了玫瑰。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "so-that-everyone.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "莱娜为什么想修坡道？",
+      "options": [
+        "So that Mr Novak can go out.",
+        "In order to sell her house.",
+        "So that cars can park there."
+      ],
+      "answer": "So that Mr Novak can go out.",
+      "explain": "她说 so that you can get to the park。"
+    },
+    {
+      "id": "so-that-everyone.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "格斯没搬，还悄悄地抱怨，街上没人听见。",
+        "格斯搬了，可他抱怨得太大声，整条街都听见了。",
+        "格斯搬了，还高兴得大喊，整条街都听见了。"
+      ],
+      "answer": "格斯搬了，可他抱怨得太大声，整条街都听见了。",
+      "hideLine": 8,
+      "explain": "so loudly that 是“大声得……”，complained 是“抱怨”。"
+    },
+    {
+      "id": "so-that-everyone.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "坡道建好后发生了什么？",
+      "options": [
+        "Nobody used it at first.",
+        "Gus put his roses on it.",
+        "Many different people used it."
+      ],
+      "answer": "Many different people used it.",
+      "explain": "婴儿车、邮递员、带箱子的学生都在用。"
+    },
+    {
+      "id": "so-that-everyone.st2.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "now?",
+        "into",
+        "going",
+        "How",
+        "house",
+        "get",
+        "I",
+        "my",
+        "to",
+        "am"
+      ],
+      "answers": [
+        "How am I going to get into my house now?"
+      ],
+      "hideLine": 15,
+      "explain": "特殊疑问句：How + am I going to + 动词原形，now 放在句末。"
+    },
+    {
+      "id": "so-that-everyone.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "结尾的玫瑰说明了什么？",
+      "options": [
+        "Gus wanted to sell flowers.",
+        "Gus had changed his mind.",
+        "Mr Novak had bought a garden."
+      ],
+      "answer": "Gus had changed his mind.",
+      "explain": "格斯起初不愿搬花，后来主动用花装点坡道。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ramp",
+      "cn": "坡道"
+    },
+    {
+      "word": "wheelchair",
+      "cn": "轮椅"
+    },
+    {
+      "word": "for the sake of",
+      "cn": "为了……的缘故"
+    },
+    {
+      "word": "complain",
+      "cn": "抱怨"
+    },
+    {
+      "word": "pram",
+      "cn": "婴儿车"
+    },
+    {
+      "word": "icy",
+      "cn": "结冰的"
+    },
+    {
+      "word": "stick",
+      "cn": "拐杖"
+    }
+  ]
+}

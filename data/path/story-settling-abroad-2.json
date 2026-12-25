@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "settling-abroad.st2",
+  "unit": "settling-abroad",
+  "title": "The Noise of Mill Street",
+  "titleCn": "磨坊街的声音",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "helen",
+      "name": "Helen"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Helen lived above a fish shop on Mill Street, and she hated the noise.",
+      "cn": "海伦住在磨坊街一家鱼店的楼上，她讨厌那里的吵闹。"
+    },
+    {
+      "speaker": "helen",
+      "en": "Listen to that! The drums, the baby, and Omar is singing again!",
+      "cn": "你听听！鼓声、孩子哭，奥马尔又在唱歌！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar sold fish downstairs, and he sang about every fish.",
+      "cn": "奥马尔在楼下卖鱼，每一种鱼他都有歌唱。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Fresh sardines! They're small, but they love you!",
+      "cn": "新鲜沙丁鱼！个头虽小，可它们爱你！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Helen wrote twelve complaints. Then she found a quiet flat on a hill.",
+      "cn": "海伦写了十二封投诉信，后来在山上找到一套安静的公寓。"
+    },
+    {
+      "speaker": "helen",
+      "en": "At last! I'm looking forward to sleeping for a week.",
+      "cn": "终于！我就盼着睡上一个星期。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the first night, there was no sound at all.",
+      "cn": "第一晚，一点声音也没有。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Helen lay in bed and listened to her own heart.",
+      "cn": "海伦躺在床上，听着自己的心跳。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the fifth night, she was exhausted. She couldn't sleep.",
+      "cn": "到第五晚，她疲惫不堪，怎么也睡不着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She took a bus to Mill Street with a small recorder under her coat.",
+      "cn": "她把一个小录音机藏在大衣里，坐公交去了磨坊街。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She stood near the fish shop for an hour and recorded everything.",
+      "cn": "她在鱼店旁站了一个小时，把一切都录了下来。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Hey! Is that the lady with the twelve letters?",
+      "cn": "嘿！那不是写了十二封信的女士吗？"
+    },
+    {
+      "speaker": "helen",
+      "en": "No. I mean, yes. I was just passing.",
+      "cn": "不是。我是说，是的，我只是路过。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night, she played the recording and slept like a baby.",
+      "cn": "那天晚上，她放着录音，睡得像个婴儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A week later, someone knocked on her door. It was her new neighbour.",
+      "cn": "一周后，有人敲门，是她的新邻居。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He looked tired and angry, and he had a letter in his hand.",
+      "cn": "他一脸疲惫和怒气，手里拿着一封信。"
+    },
+    {
+      "speaker": "helen",
+      "en": "Oh dear. Is it about the noise?",
+      "cn": "哎呀，是因为噪音吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Helen read his complaint and started to laugh.",
+      "cn": "海伦读了他的投诉信，然后笑了起来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, a van stopped outside the fish shop on Mill Street.",
+      "cn": "星期六，一辆搬家车停在了磨坊街的鱼店门口。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Fresh sardines! And look, our Helen is back!",
+      "cn": "新鲜沙丁鱼！快看，我们的海伦回来了！"
+    },
+    {
+      "speaker": "helen",
+      "en": "Sing louder, Omar. I can't hear you from upstairs.",
+      "cn": "大声点唱，奥马尔，我在楼上听不见。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "settling-abroad.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "海伦为什么搬家？",
+      "options": [
+        "Her flat was too small.",
+        "The street was too noisy.",
+        "The fish smelled bad."
+      ],
+      "answer": "The street was too noisy.",
+      "explain": "第 1 行说 she hated the noise。"
+    },
+    {
+      "id": "settling-abroad.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "到第五晚，她听见歌声，睡不着。",
+        "到第五晚，她疲惫不堪，怎么也睡不着。",
+        "到第五晚，她睡得很香，不想起床。"
+      ],
+      "answer": "到第五晚，她疲惫不堪，怎么也睡不着。",
+      "hideLine": 9,
+      "explain": "exhausted 是“疲惫不堪”，couldn't sleep 是“睡不着”。"
+    },
+    {
+      "id": "settling-abroad.st2.c3",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "laugh.",
+        "his",
+        "started",
+        "Helen",
+        "complaint",
+        "to",
+        "and",
+        "read"
+      ],
+      "answers": [
+        "Helen read his complaint and started to laugh."
+      ],
+      "hideLine": 18,
+      "explain": "先读信（read），再笑（started to laugh），用 and 连接同一个人先后做的两件事。"
+    },
+    {
+      "id": "settling-abroad.st2.c4",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "海伦最后做了什么决定？",
+      "options": [
+        "She wrote a letter to Omar.",
+        "She moved back to Mill Street.",
+        "She bought a better recorder."
+      ],
+      "answer": "She moved back to Mill Street.",
+      "explain": "搬家车停在鱼店门口，奥马尔说 our Helen is back。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "complaint",
+      "cn": "投诉"
+    },
+    {
+      "word": "drum",
+      "cn": "鼓"
+    },
+    {
+      "word": "sardine",
+      "cn": "沙丁鱼"
+    },
+    {
+      "word": "recorder",
+      "cn": "录音机"
+    },
+    {
+      "word": "recording",
+      "cn": "录音"
+    },
+    {
+      "word": "upstairs",
+      "cn": "在楼上"
+    }
+  ]
+}

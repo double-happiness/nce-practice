@@ -1,0 +1,2013 @@
+{
+  "format": 1,
+  "id": "novel-by-a-machine",
+  "title": "机器写的小说",
+  "cefr": "B2",
+  "grammar": [
+    "复习 regard ... as / consider ...：Some regard it as a tool, and others consider it an author。",
+    "复习强调句 it is ... that / who：It is the reader who decides，把想强调的人或事放在 is 后面。"
+  ],
+  "words": [
+    {
+      "word": "generate",
+      "pos": "v.",
+      "cn": "生成",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "chatbot",
+      "pos": "n.",
+      "cn": "聊天机器人",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "imitate",
+      "pos": "v.",
+      "cn": "模仿",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "soulful",
+      "pos": "adj.",
+      "cn": "深情的；有灵魂的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "formulaic",
+      "pos": "adj.",
+      "cn": "公式化的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "generative",
+      "pos": "adj.",
+      "cn": "生成式的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "originate",
+      "pos": "v.",
+      "cn": "起源",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "human-like",
+      "pos": "adj.",
+      "cn": "像人一样的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "esteem",
+      "pos": "n.",
+      "cn": "尊重；敬重",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "authorship",
+      "pos": "n.",
+      "cn": "作者身份",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "revered",
+      "pos": "adj.",
+      "cn": "受尊崇的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "contemporary",
+      "pos": "adj.",
+      "cn": "当代的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "notorious",
+      "pos": "adj.",
+      "cn": "（因坏事）出了名的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "craftsmanship",
+      "pos": "n.",
+      "cn": "手艺；技艺",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "infamous",
+      "pos": "adj.",
+      "cn": "声名狼藉的",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "conservation",
+      "pos": "n.",
+      "cn": "保护",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "acclaimed",
+      "pos": "adj.",
+      "cn": "广受赞誉的",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "monument",
+      "pos": "n.",
+      "cn": "纪念碑；丰碑",
+      "level": 4,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "be written by a machine",
+      "cn": "由机器写成",
+      "level": 1
+    },
+    {
+      "en": "be considered a work of art",
+      "cn": "被视为艺术品",
+      "level": 3
+    },
+    {
+      "en": "it is the reader who decides",
+      "cn": "决定权在读者手里",
+      "level": 3
+    },
+    {
+      "en": "train it on millions of books",
+      "cn": "用几百万本书训练它",
+      "level": 2
+    },
+    {
+      "en": "lack a voice of its own",
+      "cn": "缺少自己的声音",
+      "level": 3
+    },
+    {
+      "en": "share the credit",
+      "cn": "分享功劳",
+      "level": 3
+    },
+    {
+      "en": "win a literary prize",
+      "cn": "获得文学奖",
+      "level": 1
+    },
+    {
+      "en": "tell the difference",
+      "cn": "分辨出区别",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "id": "novel-by-a-machine.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "This story was written by a machine.",
+      "cn": "这个故事是机器写的。",
+      "altEn": [
+        "A machine wrote this story.",
+        "This story has been written by a machine."
+      ],
+      "avoid": [],
+      "target": [
+        "be written by a machine"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "this",
+        "story",
+        "was",
+        "written",
+        "by",
+        "a",
+        "machine"
+      ],
+      "extraTiles": [
+        "wrote",
+        "from"
+      ],
+      "cloze": {
+        "stem": "This story was ___ by a machine.",
+        "answer": "written",
+        "distractors": [
+          "wrote",
+          "write",
+          "writing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "A chatbot wrote the first chapter overnight.",
+      "cn": "聊天机器人一夜之间写出了第一章。",
+      "altEn": [
+        "The first chapter was written overnight by a chatbot.",
+        "Overnight, a chatbot wrote the first chapter."
+      ],
+      "avoid": [],
+      "target": [
+        "chatbot"
+      ],
+      "reviewWords": [
+        "chatbot"
+      ],
+      "tiles": [
+        "a",
+        "chatbot",
+        "wrote",
+        "the",
+        "first",
+        "chapter",
+        "overnight"
+      ],
+      "extraTiles": [
+        "written",
+        "firstly"
+      ],
+      "cloze": {
+        "stem": "A chatbot ___ the first chapter overnight.",
+        "answer": "wrote",
+        "distractors": [
+          "written",
+          "writing",
+          "write"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Can you tell the difference between the two poems?",
+      "cn": "你能分辨出这两首诗的区别吗？",
+      "altEn": [
+        "Can you tell the two poems apart?",
+        "Are you able to tell the difference between the two poems?"
+      ],
+      "avoid": [],
+      "target": [
+        "tell the difference"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "can",
+        "you",
+        "tell",
+        "the",
+        "difference",
+        "between",
+        "the",
+        "two",
+        "poems"
+      ],
+      "extraTiles": [
+        "say",
+        "different"
+      ],
+      "cloze": {
+        "stem": "Can you ___ the difference between the two poems?",
+        "answer": "tell",
+        "distractors": [
+          "say",
+          "speak",
+          "talk"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The program can generate a page in two seconds.",
+      "cn": "这个程序两秒钟就能生成一页。",
+      "altEn": [
+        "The program can produce a page in two seconds.",
+        "In two seconds, the program can generate a page."
+      ],
+      "avoid": [],
+      "target": [
+        "generate"
+      ],
+      "reviewWords": [
+        "generate"
+      ],
+      "tiles": [
+        "the",
+        "program",
+        "can",
+        "generate",
+        "a",
+        "page",
+        "in",
+        "two",
+        "seconds"
+      ],
+      "extraTiles": [
+        "generation",
+        "second"
+      ],
+      "cloze": {
+        "stem": "The program can ___ a page in two seconds.",
+        "answer": "generate",
+        "distractors": [
+          "generated",
+          "generating",
+          "generation"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Parrots imitate sounds; they don't mean them.",
+      "cn": "鹦鹉模仿声音，但并没有那个意思。",
+      "altEn": [
+        "Parrots imitate sounds, but they don't mean them.",
+        "Parrots only imitate sounds; they don't mean them."
+      ],
+      "avoid": [],
+      "target": [
+        "imitate"
+      ],
+      "reviewWords": [
+        "imitate"
+      ],
+      "tiles": [
+        "parrots",
+        "imitate",
+        "sounds",
+        "they",
+        "don't",
+        "mean",
+        "them"
+      ],
+      "extraTiles": [
+        "imitation",
+        "meaning"
+      ],
+      "cloze": {
+        "stem": "Parrots ___ sounds; they don't mean them.",
+        "answer": "imitate",
+        "distractors": [
+          "imitation",
+          "imitates",
+          "imitating"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Her songs are slow, sad and soulful.",
+      "cn": "她的歌缓慢、忧伤，而且深情。",
+      "altEn": [
+        "Her songs are slow, sad and full of soul.",
+        "Her songs are slow, sad and full of feeling."
+      ],
+      "avoid": [],
+      "target": [
+        "soulful"
+      ],
+      "reviewWords": [
+        "soulful"
+      ],
+      "tiles": [
+        "her",
+        "songs",
+        "are",
+        "slow",
+        "sad",
+        "and",
+        "soulful"
+      ],
+      "extraTiles": [
+        "soul",
+        "slowly"
+      ],
+      "cloze": {
+        "stem": "Her songs are slow, sad and ___.",
+        "answer": "soulful",
+        "distractors": [
+          "soul",
+          "souls",
+          "soulfully"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The plot is so formulaic that I guessed the ending.",
+      "cn": "情节太公式化了，我猜到了结局。",
+      "altEn": [
+        "The plot is so formulaic that I could guess the ending.",
+        "It is such a formulaic plot that I guessed the ending."
+      ],
+      "avoid": [],
+      "target": [
+        "formulaic"
+      ],
+      "reviewWords": [
+        "formulaic"
+      ],
+      "tiles": [
+        "the",
+        "plot",
+        "is",
+        "so",
+        "formulaic",
+        "that",
+        "I",
+        "guessed",
+        "the",
+        "ending"
+      ],
+      "extraTiles": [
+        "such",
+        "formula"
+      ],
+      "cloze": {
+        "stem": "The plot is so ___ that I guessed the ending.",
+        "answer": "formulaic",
+        "distractors": [
+          "formula",
+          "formulas",
+          "formulate"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Where did this idea originate?",
+      "cn": "这个想法最初是从哪里来的？",
+      "altEn": [
+        "Where did this idea come from?",
+        "Where did this idea first come from?",
+        "Where does this idea come from?"
+      ],
+      "avoid": [],
+      "target": [
+        "originate"
+      ],
+      "reviewWords": [
+        "originate"
+      ],
+      "tiles": [
+        "where",
+        "did",
+        "this",
+        "idea",
+        "originate"
+      ],
+      "extraTiles": [
+        "originated",
+        "origin"
+      ],
+      "cloze": {
+        "stem": "Where did this idea ___?",
+        "answer": "originate",
+        "distractors": [
+          "original",
+          "originated",
+          "originates"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The voice on the phone sounded strangely human-like.",
+      "cn": "电话里的声音听起来出奇地像真人。",
+      "altEn": [
+        "The voice on the phone sounded oddly human-like.",
+        "Strangely, the voice on the phone sounded human-like."
+      ],
+      "avoid": [],
+      "target": [
+        "human-like"
+      ],
+      "reviewWords": [
+        "human-like"
+      ],
+      "tiles": [
+        "the",
+        "voice",
+        "on",
+        "the",
+        "phone",
+        "sounded",
+        "strangely",
+        "human-like"
+      ],
+      "extraTiles": [
+        "strange",
+        "sounding"
+      ],
+      "cloze": {
+        "stem": "The voice on the phone sounded ___ human-like.",
+        "answer": "strangely",
+        "distractors": [
+          "strange",
+          "stranger",
+          "strangeness"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "My teenage son hopes to win a literary prize one day.",
+      "cn": "我十几岁的儿子希望有一天能获得文学奖。",
+      "altEn": [
+        "My teenage son hopes that he will win a literary prize one day.",
+        "One day, my teenage son hopes to win a literary prize."
+      ],
+      "avoid": [],
+      "target": [
+        "win a literary prize"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "my",
+        "teenage",
+        "son",
+        "hopes",
+        "to",
+        "win",
+        "a",
+        "literary",
+        "prize",
+        "one",
+        "day"
+      ],
+      "extraTiles": [
+        "winning",
+        "literature"
+      ],
+      "cloze": {
+        "stem": "My teenage son hopes to ___ a literary prize one day.",
+        "answer": "win",
+        "distractors": [
+          "won",
+          "winning",
+          "wins"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "They trained it on millions of books.",
+      "cn": "他们用几百万本书训练了它。",
+      "altEn": [
+        "It was trained on millions of books.",
+        "They used millions of books to train it."
+      ],
+      "avoid": [],
+      "target": [
+        "train it on millions of books"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "they",
+        "trained",
+        "it",
+        "on",
+        "millions",
+        "of",
+        "books"
+      ],
+      "extraTiles": [
+        "million",
+        "training"
+      ],
+      "cloze": {
+        "stem": "They trained it ___ millions of books.",
+        "answer": "on",
+        "distractors": [
+          "of",
+          "at",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Nobody had asked the authors for permission.",
+      "cn": "没有人征求过作者的许可。",
+      "altEn": [
+        "No one had asked the authors for permission.",
+        "The authors had not been asked for permission."
+      ],
+      "avoid": [],
+      "target": [
+        "ask for permission"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "nobody",
+        "had",
+        "asked",
+        "the",
+        "authors",
+        "for",
+        "permission"
+      ],
+      "extraTiles": [
+        "permit",
+        "asking"
+      ],
+      "cloze": {
+        "stem": "Nobody had asked the authors for ___.",
+        "answer": "permission",
+        "distractors": [
+          "permit",
+          "permitted",
+          "permissive"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "Generative tools guess which word comes next.",
+      "cn": "生成式工具是在猜下一个词是什么。",
+      "altEn": [
+        "Generative tools guess the next word.",
+        "Generative tools guess what word comes next."
+      ],
+      "avoid": [],
+      "target": [
+        "generative"
+      ],
+      "reviewWords": [
+        "generative"
+      ],
+      "tiles": [
+        "Generative",
+        "tools",
+        "guess",
+        "which",
+        "word",
+        "comes",
+        "next"
+      ],
+      "extraTiles": [
+        "generation",
+        "come"
+      ],
+      "cloze": {
+        "stem": "___ tools guess which word comes next.",
+        "answer": "Generative",
+        "distractors": [
+          "Generate",
+          "Generation",
+          "Generates"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "It copied her style, right down to the jokes.",
+      "cn": "它模仿了她的风格，连笑话都学了去。",
+      "altEn": [
+        "It copied her style, even the jokes.",
+        "It imitated her style, right down to the jokes."
+      ],
+      "avoid": [],
+      "target": [
+        "style"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it",
+        "copied",
+        "her",
+        "style",
+        "right",
+        "down",
+        "to",
+        "the",
+        "jokes"
+      ],
+      "extraTiles": [
+        "copying",
+        "stylish"
+      ],
+      "cloze": {
+        "stem": "It ___ her style, right down to the jokes.",
+        "answer": "copied",
+        "distractors": [
+          "copy",
+          "copying",
+          "copier"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Contemporary novels were easier for it than old ones.",
+      "cn": "对它来说，当代小说比旧小说容易。",
+      "altEn": [
+        "Contemporary novels were easier for it than older ones.",
+        "It found contemporary novels easier than old ones."
+      ],
+      "avoid": [],
+      "target": [
+        "contemporary"
+      ],
+      "reviewWords": [
+        "contemporary"
+      ],
+      "tiles": [
+        "contemporary",
+        "novels",
+        "were",
+        "easier",
+        "for",
+        "it",
+        "than",
+        "old",
+        "ones"
+      ],
+      "extraTiles": [
+        "easily",
+        "then"
+      ],
+      "cloze": {
+        "stem": "Contemporary novels were ___ for it than old ones.",
+        "answer": "easier",
+        "distractors": [
+          "easy",
+          "easily",
+          "easiest"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The team fed it reports on wildlife conservation.",
+      "cn": "团队把野生动物保护方面的报告输入给它。",
+      "altEn": [
+        "It was fed reports on wildlife conservation by the team.",
+        "The team gave it reports on wildlife conservation."
+      ],
+      "avoid": [],
+      "target": [
+        "conservation"
+      ],
+      "reviewWords": [
+        "conservation"
+      ],
+      "tiles": [
+        "the",
+        "team",
+        "fed",
+        "it",
+        "reports",
+        "on",
+        "wildlife",
+        "conservation"
+      ],
+      "extraTiles": [
+        "feeding",
+        "conserve"
+      ],
+      "cloze": {
+        "stem": "The team ___ it reports on wildlife conservation.",
+        "answer": "fed",
+        "distractors": [
+          "feed",
+          "food",
+          "feeding"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Its mistakes were often funnier than its jokes.",
+      "cn": "它出的错常常比它讲的笑话还好笑。",
+      "altEn": [
+        "Its mistakes were often more amusing than its jokes.",
+        "Often, its mistakes were funnier than its jokes."
+      ],
+      "avoid": [],
+      "target": [
+        "mistake"
+      ],
+      "reviewWords": [
+        "mistake"
+      ],
+      "tiles": [
+        "its",
+        "mistakes",
+        "were",
+        "often",
+        "funnier",
+        "than",
+        "its",
+        "jokes"
+      ],
+      "extraTiles": [
+        "funny",
+        "then"
+      ],
+      "cloze": {
+        "stem": "Its mistakes were often funnier ___ its jokes.",
+        "answer": "than",
+        "distractors": [
+          "then",
+          "that",
+          "as"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "It was a tired editor who chose the best pages.",
+      "cn": "挑出最好那几页的，是一位疲惫的编辑。",
+      "altEn": [
+        "It was a tired editor that chose the best pages.",
+        "The best pages were chosen by a tired editor."
+      ],
+      "avoid": [],
+      "target": [
+        "it is...who"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it",
+        "was",
+        "a",
+        "tired",
+        "editor",
+        "who",
+        "chose",
+        "the",
+        "best",
+        "pages"
+      ],
+      "extraTiles": [
+        "whom",
+        "choose"
+      ],
+      "cloze": {
+        "stem": "It was a tired editor ___ chose the best pages.",
+        "answer": "who",
+        "distractors": [
+          "which",
+          "whom",
+          "what"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "What the machine produced first was a love letter to a bridge, repeated four hundred times.",
+      "cn": "机器最先写出来的，是一封写给一座桥的情书，重复了四百遍。",
+      "altEn": [
+        "The first thing the machine produced was a love letter to a bridge, repeated four hundred times.",
+        "What the machine produced first was a love letter to a bridge that was repeated four hundred times."
+      ],
+      "avoid": [],
+      "target": [
+        "what"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "what",
+        "the",
+        "machine",
+        "produced",
+        "first",
+        "was",
+        "a",
+        "love",
+        "letter",
+        "to",
+        "a",
+        "bridge",
+        "repeated",
+        "four",
+        "hundred",
+        "times"
+      ],
+      "extraTiles": [
+        "repeating",
+        "producing"
+      ],
+      "cloze": {
+        "stem": "What the machine produced first was a love letter to a bridge, ___ four hundred times.",
+        "answer": "repeated",
+        "distractors": [
+          "repeat",
+          "repeating",
+          "repeats"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Having read every book in the library, it still could not describe the smell of one.",
+      "cn": "它读遍了图书馆里的每一本书，却仍然说不出一本书的气味。",
+      "altEn": [
+        "Although it had read every book in the library, it still could not describe the smell of one.",
+        "Having read every book in the library, it still couldn't describe what one smelt like."
+      ],
+      "avoid": [],
+      "target": [
+        "having done"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "having",
+        "read",
+        "every",
+        "book",
+        "in",
+        "the",
+        "library",
+        "it",
+        "still",
+        "could",
+        "not",
+        "describe",
+        "the",
+        "smell",
+        "of",
+        "one"
+      ],
+      "extraTiles": [
+        "description",
+        "reading"
+      ],
+      "cloze": {
+        "stem": "Having read every book in the library, it still could not ___ the smell of one.",
+        "answer": "describe",
+        "distractors": [
+          "described",
+          "describing",
+          "description"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "It is the reader who decides what a book means.",
+      "cn": "一本书是什么意思，由读者决定。",
+      "altEn": [
+        "It is the reader that decides what a book means.",
+        "The reader decides what a book means."
+      ],
+      "avoid": [],
+      "target": [
+        "it is the reader who decides"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it",
+        "is",
+        "the",
+        "reader",
+        "who",
+        "decides",
+        "what",
+        "a",
+        "book",
+        "means"
+      ],
+      "extraTiles": [
+        "whom",
+        "meaning"
+      ],
+      "cloze": {
+        "stem": "It is the reader who ___ what a book means.",
+        "answer": "decides",
+        "distractors": [
+          "decide",
+          "deciding",
+          "decision"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Some regard the program as nothing more than a pen.",
+      "cn": "有些人认为这个程序不过是一支笔。",
+      "altEn": [
+        "Some people regard the program as nothing more than a pen.",
+        "Some see the program as nothing more than a pen."
+      ],
+      "avoid": [],
+      "target": [
+        "regard...as"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "some",
+        "regard",
+        "the",
+        "program",
+        "as",
+        "nothing",
+        "more",
+        "than",
+        "a",
+        "pen"
+      ],
+      "extraTiles": [
+        "for",
+        "then"
+      ],
+      "cloze": {
+        "stem": "Some regard the program ___ nothing more than a pen.",
+        "answer": "as",
+        "distractors": [
+          "like",
+          "for",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Others consider it the true author.",
+      "cn": "另一些人认为它才是真正的作者。",
+      "altEn": [
+        "Others consider it to be the true author.",
+        "Others believe it is the true author."
+      ],
+      "avoid": [],
+      "target": [
+        "consider"
+      ],
+      "reviewWords": [
+        "consider"
+      ],
+      "tiles": [
+        "others",
+        "consider",
+        "it",
+        "the",
+        "true",
+        "author"
+      ],
+      "extraTiles": [
+        "truth",
+        "considering"
+      ],
+      "cloze": {
+        "stem": "Others consider it the ___ author.",
+        "answer": "true",
+        "distractors": [
+          "truly",
+          "truth",
+          "truths"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "A photograph was not always considered a work of art.",
+      "cn": "照片并不是一直被视为艺术品的。",
+      "altEn": [
+        "Photographs were not always considered works of art.",
+        "A photograph was not always seen as a work of art."
+      ],
+      "avoid": [],
+      "target": [
+        "be considered a work of art"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "a",
+        "photograph",
+        "was",
+        "not",
+        "always",
+        "considered",
+        "a",
+        "work",
+        "of",
+        "art"
+      ],
+      "extraTiles": [
+        "thinking",
+        "considerate"
+      ],
+      "cloze": {
+        "stem": "A photograph was not always ___ a work of art.",
+        "answer": "considered",
+        "distractors": [
+          "consider",
+          "considering",
+          "considerate"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "If it wins, who should share the credit?",
+      "cn": "如果它获奖，功劳应该由谁分享？",
+      "altEn": [
+        "Who should share the credit if it wins?",
+        "If it wins, who ought to share the credit?"
+      ],
+      "avoid": [],
+      "target": [
+        "share the credit"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "if",
+        "it",
+        "wins",
+        "who",
+        "should",
+        "share",
+        "the",
+        "credit"
+      ],
+      "extraTiles": [
+        "whom",
+        "sharing"
+      ],
+      "cloze": {
+        "stem": "If it wins, who should share the ___?",
+        "answer": "credit",
+        "distractors": [
+          "creditor",
+          "credited",
+          "crediting"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "The prose is smooth but lacks a voice of its own.",
+      "cn": "文笔流畅，却缺少自己的声音。",
+      "altEn": [
+        "The prose is smooth, but it lacks a voice of its own.",
+        "The prose is smooth but has no voice of its own."
+      ],
+      "avoid": [],
+      "target": [
+        "lack a voice of its own"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "prose",
+        "is",
+        "smooth",
+        "but",
+        "lacks",
+        "a",
+        "voice",
+        "of",
+        "its",
+        "own"
+      ],
+      "extraTiles": [
+        "lacking",
+        "smoothly"
+      ],
+      "cloze": {
+        "stem": "The prose is smooth but ___ a voice of its own.",
+        "answer": "lacks",
+        "distractors": [
+          "lack",
+          "lacking",
+          "lackingly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Craftsmanship takes years, whereas a click takes no time.",
+      "cn": "练就一门手艺要好多年，而点一下鼠标不用花时间。",
+      "altEn": [
+        "Craftsmanship takes years, while a click takes no time.",
+        "It takes years to learn craftsmanship, whereas a click takes no time."
+      ],
+      "avoid": [],
+      "target": [
+        "craftsmanship"
+      ],
+      "reviewWords": [
+        "craftsmanship"
+      ],
+      "tiles": [
+        "craftsmanship",
+        "takes",
+        "years",
+        "whereas",
+        "a",
+        "click",
+        "takes",
+        "no",
+        "time"
+      ],
+      "extraTiles": [
+        "despite",
+        "crafting"
+      ],
+      "cloze": {
+        "stem": "Craftsmanship takes years, ___ a click takes no time.",
+        "answer": "whereas",
+        "distractors": [
+          "despite",
+          "during",
+          "unless"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The most revered poets also began by imitating someone else.",
+      "cn": "最受尊崇的诗人，起初也是从模仿别人开始的。",
+      "altEn": [
+        "Even the most revered poets began by imitating someone else.",
+        "The most revered poets also started out by imitating somebody else."
+      ],
+      "avoid": [],
+      "target": [
+        "revered",
+        "imitate"
+      ],
+      "reviewWords": [
+        "revered",
+        "imitate"
+      ],
+      "tiles": [
+        "the",
+        "most",
+        "revered",
+        "poets",
+        "also",
+        "began",
+        "by",
+        "imitating",
+        "someone",
+        "else"
+      ],
+      "extraTiles": [
+        "imitation",
+        "reverence"
+      ],
+      "cloze": {
+        "stem": "The most revered poets also began by ___ someone else.",
+        "answer": "imitating",
+        "distractors": [
+          "imitate",
+          "imitated",
+          "imitation"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "A notorious critic praised the book, unaware that no human being had written it.",
+      "cn": "一位臭名昭著的评论家称赞了这本书，却不知道它不是人写的。",
+      "altEn": [
+        "A notorious critic praised the book without knowing that no human being had written it.",
+        "Unaware that no human being had written it, a notorious critic praised the book."
+      ],
+      "avoid": [],
+      "target": [
+        "notorious"
+      ],
+      "reviewWords": [
+        "notorious"
+      ],
+      "tiles": [
+        "a",
+        "notorious",
+        "critic",
+        "praised",
+        "the",
+        "book",
+        "unaware",
+        "that",
+        "no",
+        "human",
+        "being",
+        "had",
+        "written",
+        "it"
+      ],
+      "extraTiles": [
+        "which",
+        "writing"
+      ],
+      "cloze": {
+        "stem": "A notorious critic praised the book, ___ that no human being had written it.",
+        "answer": "unaware",
+        "distractors": [
+          "unknown",
+          "awareness",
+          "ignore"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Authorship matters because somebody has to answer for what the book says.",
+      "cn": "作者身份很重要，因为总得有人为书里的话负责。",
+      "altEn": [
+        "Authorship matters because someone has to answer for what the book says.",
+        "Authorship is important because somebody has to answer for what the book says."
+      ],
+      "avoid": [],
+      "target": [
+        "authorship"
+      ],
+      "reviewWords": [
+        "authorship"
+      ],
+      "tiles": [
+        "authorship",
+        "matters",
+        "because",
+        "somebody",
+        "has",
+        "to",
+        "answer",
+        "for",
+        "what",
+        "the",
+        "book",
+        "says"
+      ],
+      "extraTiles": [
+        "author",
+        "despite"
+      ],
+      "cloze": {
+        "stem": "Authorship matters ___ somebody has to answer for what the book says.",
+        "answer": "because",
+        "distractors": [
+          "despite",
+          "unless",
+          "although"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "I held this novel in high esteem until page ninety.",
+      "cn": "读到第九十页之前，我对这部小说评价很高。",
+      "altEn": [
+        "Until page ninety, I held this novel in high esteem.",
+        "I had a high opinion of this novel until page ninety."
+      ],
+      "avoid": [],
+      "target": [
+        "esteem"
+      ],
+      "reviewWords": [
+        "esteem"
+      ],
+      "tiles": [
+        "I",
+        "held",
+        "this",
+        "novel",
+        "in",
+        "high",
+        "esteem",
+        "until",
+        "page",
+        "ninety"
+      ],
+      "extraTiles": [
+        "highly",
+        "holding"
+      ],
+      "cloze": {
+        "stem": "I ___ this novel in high esteem until page ninety.",
+        "answer": "held",
+        "distractors": [
+          "hold",
+          "holding",
+          "holds"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The hero never eats, sleeps or changes his mind.",
+      "cn": "主人公从不吃饭、不睡觉，也从不改变主意。",
+      "altEn": [
+        "The hero never eats, never sleeps and never changes his mind.",
+        "The hero doesn't ever eat, sleep or change his mind."
+      ],
+      "avoid": [],
+      "target": [
+        "hero"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "hero",
+        "never",
+        "eats",
+        "sleeps",
+        "or",
+        "changes",
+        "his",
+        "mind"
+      ],
+      "extraTiles": [
+        "change",
+        "eating"
+      ],
+      "cloze": {
+        "stem": "The hero never eats, sleeps or ___ his mind.",
+        "answer": "changes",
+        "distractors": [
+          "change",
+          "changing",
+          "changed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Its description of grief moved me to tears.",
+      "cn": "它对悲痛的描写让我落泪。",
+      "altEn": [
+        "I was moved to tears by its description of grief.",
+        "Its description of grief brought me to tears."
+      ],
+      "avoid": [],
+      "target": [
+        "description"
+      ],
+      "reviewWords": [
+        "description"
+      ],
+      "tiles": [
+        "its",
+        "description",
+        "of",
+        "grief",
+        "moved",
+        "me",
+        "to",
+        "tears"
+      ],
+      "extraTiles": [
+        "moving",
+        "describe"
+      ],
+      "cloze": {
+        "stem": "Its description of grief ___ me to tears.",
+        "answer": "moved",
+        "distractors": [
+          "move",
+          "moving",
+          "movement"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "I do not regard speed as a virtue in fiction.",
+      "cn": "我不认为写得快是小说的优点。",
+      "altEn": [
+        "I do not see speed as a virtue in fiction.",
+        "I do not consider speed a virtue in fiction."
+      ],
+      "avoid": [],
+      "target": [
+        "regard...as"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "do",
+        "not",
+        "regard",
+        "speed",
+        "as",
+        "a",
+        "virtue",
+        "in",
+        "fiction"
+      ],
+      "extraTiles": [
+        "speedy",
+        "regarding"
+      ],
+      "cloze": {
+        "stem": "I do not regard ___ as a virtue in fiction.",
+        "answer": "speed",
+        "distractors": [
+          "speedy",
+          "speedily",
+          "quickly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "The rules should say who, or what, may enter.",
+      "cn": "规则应当写明，什么人或什么东西可以参赛。",
+      "altEn": [
+        "The rules should state who, or what, may enter.",
+        "The rules ought to say who, or what, can enter."
+      ],
+      "avoid": [],
+      "target": [
+        "rule"
+      ],
+      "reviewWords": [
+        "rule"
+      ],
+      "tiles": [
+        "the",
+        "rules",
+        "should",
+        "say",
+        "who",
+        "or",
+        "what",
+        "may",
+        "enter"
+      ],
+      "extraTiles": [
+        "whom",
+        "entrance"
+      ],
+      "cloze": {
+        "stem": "The rules should say who, or what, may ___.",
+        "answer": "enter",
+        "distractors": [
+          "enters",
+          "entering",
+          "entrance"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We insist that every entry name its tools.",
+      "cn": "我们坚持要求每件参赛作品注明所用的工具。",
+      "altEn": [
+        "We insist that every entry should name its tools.",
+        "We insist that each entry name its tools.",
+        "We insist that every entry names its tools."
+      ],
+      "avoid": [],
+      "target": [
+        "insist that"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "insist",
+        "that",
+        "every",
+        "entry",
+        "name",
+        "its",
+        "tools"
+      ],
+      "extraTiles": [
+        "insisting",
+        "naming"
+      ],
+      "cloze": {
+        "stem": "We ___ that every entry name its tools.",
+        "answer": "insist",
+        "distractors": [
+          "insists",
+          "insisting",
+          "insistence"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "The infamous twist on the last page is hardly original.",
+      "cn": "最后一页那个恶名远扬的反转，谈不上有新意。",
+      "altEn": [
+        "The infamous twist on the last page isn't very original.",
+        "The infamous last-page twist is hardly original."
+      ],
+      "avoid": [],
+      "target": [
+        "infamous"
+      ],
+      "reviewWords": [
+        "infamous"
+      ],
+      "tiles": [
+        "the",
+        "infamous",
+        "twist",
+        "on",
+        "the",
+        "last",
+        "page",
+        "is",
+        "hardly",
+        "original"
+      ],
+      "extraTiles": [
+        "hard",
+        "origin"
+      ],
+      "cloze": {
+        "stem": "The infamous twist on the last page is ___ original.",
+        "answer": "hardly",
+        "distractors": [
+          "hard",
+          "harder",
+          "hardest"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Even acclaimed writers now admit to asking a chatbot for a better title.",
+      "cn": "如今，连广受赞誉的作家也承认，会请聊天机器人帮忙想个更好的书名。",
+      "altEn": [
+        "Even acclaimed writers now admit that they ask a chatbot for a better title.",
+        "Even acclaimed writers now admit asking a chatbot for a better title."
+      ],
+      "avoid": [],
+      "target": [
+        "acclaimed",
+        "chatbot"
+      ],
+      "reviewWords": [
+        "acclaimed",
+        "chatbot"
+      ],
+      "tiles": [
+        "even",
+        "acclaimed",
+        "writers",
+        "now",
+        "admit",
+        "to",
+        "asking",
+        "a",
+        "chatbot",
+        "for",
+        "a",
+        "better",
+        "title"
+      ],
+      "extraTiles": [
+        "acclaim",
+        "best"
+      ],
+      "cloze": {
+        "stem": "Even acclaimed writers now admit to ___ a chatbot for a better title.",
+        "answer": "asking",
+        "distractors": [
+          "ask",
+          "asked",
+          "asks"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "A great novel is a monument to one person's stubbornness, and I found no stubbornness here.",
+      "cn": "伟大的小说是一个人执拗精神的丰碑，而我在这里没有看到执拗。",
+      "altEn": [
+        "A great novel is a monument to one person's stubbornness, but I found no stubbornness here.",
+        "Great novels are monuments to one person's stubbornness, and I found no stubbornness here."
+      ],
+      "avoid": [],
+      "target": [
+        "monument"
+      ],
+      "reviewWords": [
+        "monument"
+      ],
+      "tiles": [
+        "a",
+        "great",
+        "novel",
+        "is",
+        "a",
+        "monument",
+        "to",
+        "one",
+        "person's",
+        "stubbornness",
+        "and",
+        "I",
+        "found",
+        "no",
+        "stubbornness",
+        "here"
+      ],
+      "extraTiles": [
+        "founded",
+        "stubborn"
+      ],
+      "cloze": {
+        "stem": "A great novel is a monument to one person's stubbornness, and I ___ no stubbornness here.",
+        "answer": "found",
+        "distractors": [
+          "find",
+          "finding",
+          "founded"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "novel-by-a-machine.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "I would give it a prize for engineering, not for literature.",
+      "cn": "我会给它颁工程奖，而不是文学奖。",
+      "altEn": [
+        "I'd give it an engineering prize, not a literary one.",
+        "I would give it a prize for engineering rather than for literature."
+      ],
+      "avoid": [],
+      "target": [
+        "win a literary prize"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "would",
+        "give",
+        "it",
+        "a",
+        "prize",
+        "for",
+        "engineering",
+        "not",
+        "for",
+        "literature"
+      ],
+      "extraTiles": [
+        "engineer",
+        "literary"
+      ],
+      "cloze": {
+        "stem": "I would give it a prize for ___, not for literature.",
+        "answer": "engineering",
+        "distractors": [
+          "engineer",
+          "engineered",
+          "engine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

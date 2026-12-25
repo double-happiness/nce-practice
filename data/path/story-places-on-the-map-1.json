@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "id": "places-on-the-map.st1",
+  "unit": "places-on-the-map",
+  "title": "The Island with Two Names",
+  "titleCn": "有两个名字的小岛",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "bruno",
+      "name": "Bruno"
+    },
+    {
+      "id": "officer1",
+      "name": "Captain Vell"
+    },
+    {
+      "id": "officer2",
+      "name": "Captain Osk"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Bruno lived on a tiny island between two countries.",
+      "cn": "布鲁诺住在两个国家之间的一座小岛上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had three goats, one boat and no neighbours.",
+      "cn": "他有三只山羊、一条船，没有邻居。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the map of the northern country, the island was called Vell Rock.",
+      "cn": "在北边那个国家的地图上，这座岛叫“维尔岩”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the map of the southern country, it was called Little Osk.",
+      "cn": "在南边那个国家的地图上，它叫“小奥斯克”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One foggy morning, two boats arrived at the same time.",
+      "cn": "一个大雾的早晨，两艘船同时到了。"
+    },
+    {
+      "speaker": "officer1",
+      "en": "Good morning, sir. Welcome to our territory.",
+      "cn": "早上好，先生。欢迎来到我们的领土。"
+    },
+    {
+      "speaker": "officer2",
+      "en": "Your territory? This island has belonged to us since 1790!",
+      "cn": "你们的领土？这座岛从 1790 年起就是我们的！"
+    },
+    {
+      "speaker": "officer1",
+      "en": "It is only two miles from our coast.",
+      "cn": "它离我们的海岸只有两英里。"
+    },
+    {
+      "speaker": "officer2",
+      "en": "And it is exactly two miles from ours!",
+      "cn": "离我们的海岸也正好两英里！"
+    },
+    {
+      "speaker": "bruno",
+      "en": "Would you like some coffee?",
+      "cn": "二位要喝点咖啡吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The captains sat down on opposite sides of the table and opened their maps.",
+      "cn": "两位船长在桌子两边坐下，摊开了各自的地图。"
+    },
+    {
+      "speaker": "officer1",
+      "en": "Tell us, Bruno. Which name do you use for this place?",
+      "cn": "布鲁诺，告诉我们，你管这地方叫什么？"
+    },
+    {
+      "speaker": "bruno",
+      "en": "Neither of them. I call it Tuesday.",
+      "cn": "哪个都不用。我叫它“星期二”。"
+    },
+    {
+      "speaker": "officer2",
+      "en": "Tuesday? Why?",
+      "cn": "星期二？为什么？"
+    },
+    {
+      "speaker": "bruno",
+      "en": "I arrived on a Tuesday. Nobody had told me the real name.",
+      "cn": "我是星期二到的。没人告诉过我它真正的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The captains laughed for the first time that morning.",
+      "cn": "那天早上，两位船长第一次笑了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The fog didn't lift, so they stayed for lunch, and then for dinner.",
+      "cn": "雾没有散，于是他们留下吃了午饭，又吃了晚饭。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By the evening they had finished the cheese and forgotten the border.",
+      "cn": "到了晚上，奶酪吃完了，边界也被他们忘到了脑后。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A month later, new maps were printed in both countries.",
+      "cn": "一个月后，两个国家都印了新地图。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bruno looked for his island and smiled.",
+      "cn": "布鲁诺找到自己的小岛，笑了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Under the two old names, in very small letters, there was a third one: Tuesday.",
+      "cn": "在两个旧名字下面，用很小的字印着第三个：星期二。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "places-on-the-map.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "这座岛为什么有两个名字？",
+      "options": [
+        "There are two islands.",
+        "Two countries gave it different names.",
+        "Bruno forgot the first name."
+      ],
+      "answer": "Two countries gave it different names.",
+      "explain": "南北两国的地图上写的名字不一样。"
+    },
+    {
+      "id": "places-on-the-map.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "二位要坐我的船吗？",
+        "二位要买只山羊吗？",
+        "二位要喝点咖啡吗？"
+      ],
+      "answer": "二位要喝点咖啡吗？",
+      "hideLine": 10,
+      "explain": "some coffee 是“一些咖啡”。"
+    },
+    {
+      "id": "places-on-the-map.st1.c3",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "had",
+        "real",
+        "name.",
+        "Nobody",
+        "told",
+        "the",
+        "me"
+      ],
+      "answers": [
+        "Nobody had told me the real name."
+      ],
+      "hideLine": 15,
+      "explain": "到达之前一直没人说过，用过去完成时 had told，后面接 me 和 the real name。"
+    },
+    {
+      "id": "places-on-the-map.st1.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "两位船长为什么留下来吃饭？",
+      "options": [
+        "Their boats were broken.",
+        "Bruno took their maps.",
+        "The fog didn't lift."
+      ],
+      "answer": "The fog didn't lift.",
+      "explain": "雾一直没散，他们没法开船。"
+    },
+    {
+      "id": "places-on-the-map.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "新地图上有什么变化？",
+      "options": [
+        "The two old names were removed.",
+        "Bruno's name for the island was added.",
+        "The island disappeared."
+      ],
+      "answer": "Bruno's name for the island was added.",
+      "explain": "旧名字还在，下面加上了布鲁诺起的 Tuesday。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "territory",
+      "cn": "领土"
+    },
+    {
+      "word": "belong to",
+      "cn": "属于"
+    },
+    {
+      "word": "captain",
+      "cn": "船长"
+    },
+    {
+      "word": "fog",
+      "cn": "雾"
+    },
+    {
+      "word": "border",
+      "cn": "边界"
+    },
+    {
+      "word": "opposite",
+      "cn": "对面的"
+    },
+    {
+      "word": "goat",
+      "cn": "山羊"
+    }
+  ]
+}

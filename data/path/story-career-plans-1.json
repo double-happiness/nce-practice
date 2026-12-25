@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "career-plans.st1",
+  "unit": "career-plans",
+  "title": "The Letter in Her Pocket",
+  "titleCn": "口袋里的信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "tara",
+      "name": "Tara"
+    },
+    {
+      "id": "dan",
+      "name": "Dan"
+    },
+    {
+      "id": "hall",
+      "name": "Mr Hall"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Tara had worked for the same travel company for nine years.",
+      "cn": "塔拉在同一家旅行公司工作了九年。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday morning, there was a letter of resignation in her pocket.",
+      "cn": "星期五早上，她口袋里装着一封辞职信。"
+    },
+    {
+      "speaker": "dan",
+      "en": "You look serious. Are you all right?",
+      "cn": "你看起来很严肃，没事吧？"
+    },
+    {
+      "speaker": "tara",
+      "en": "I'm seeing Mr Hall at eleven. I'm going to resign.",
+      "cn": "我约了十一点见霍尔先生。我打算辞职。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Resign? But who will answer all the difficult customers?",
+      "cn": "辞职？那谁来应付那些难缠的客人？"
+    },
+    {
+      "speaker": "tara",
+      "en": "Somebody else. I want to build something new, not answer the phone for ever.",
+      "cn": "别人吧。我想做点新东西，不想一辈子接电话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At five to eleven, she stood outside Mr Hall's office and took a deep breath.",
+      "cn": "十点五十五分，她站在霍尔先生办公室外，深吸了一口气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She was about to knock when the door opened.",
+      "cn": "她正要敲门，门开了。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Tara, perfect. Come with me. I'm about to speak to everyone.",
+      "cn": "塔拉，来得正好。跟我来，我马上要跟大家讲话。"
+    },
+    {
+      "speaker": "tara",
+      "en": "But I have a meeting with you, and I need to give you something.",
+      "cn": "可是我约了您见面，我有东西要交给您。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Later, later! It starts in one minute.",
+      "cn": "待会儿，待会儿！还有一分钟就开始了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The whole office was waiting by the window. Dan looked worried.",
+      "cn": "整个办公室的人都等在窗边。丹看上去很担心。"
+    },
+    {
+      "speaker": "hall",
+      "en": "Next month, we're opening a new department for walking holidays.",
+      "cn": "下个月，我们要开设一个徒步旅行的新部门。"
+    },
+    {
+      "speaker": "hall",
+      "en": "It will have six people, and the leader is standing next to me.",
+      "cn": "它会有六个人，负责人就站在我旁边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone clapped. Tara put her hand in her pocket and held the letter.",
+      "cn": "大家鼓起掌来。塔拉把手伸进口袋，握着那封信。"
+    },
+    {
+      "speaker": "tara",
+      "en": "Walking holidays? That was my idea. I wrote to you about it two years ago!",
+      "cn": "徒步旅行？那是我的主意，两年前我就给您写过信！"
+    },
+    {
+      "speaker": "hall",
+      "en": "I know. It took me two years to find the money. Now, what did you want to give me?",
+      "cn": "我知道。我花了两年才筹到钱。对了，你刚才想给我什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tara looked at the letter. Then she folded it into a small paper boat.",
+      "cn": "塔拉看了看那封信，然后把它折成了一只小纸船。"
+    },
+    {
+      "speaker": "tara",
+      "en": "Just this. It's for my new desk.",
+      "cn": "就是这个，放在我的新办公桌上的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Hall never asked why there was writing on the boat.",
+      "cn": "霍尔先生从来没问过，为什么那只船上有字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But every year, on the same day, he left a box of blue paper on her desk.",
+      "cn": "不过每年的这一天，他都会在她桌上放一盒蓝色的纸。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "career-plans.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "塔拉十一点打算做什么？",
+      "options": [
+        "Give up her job",
+        "Interview Dan",
+        "Ask for a holiday"
+      ],
+      "answer": "Give up her job",
+      "explain": "她说 I'm going to resign，即打算辞职。"
+    },
+    {
+      "id": "career-plans.st1.c2",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "She",
+        "knock",
+        "to",
+        "opened.",
+        "the",
+        "door",
+        "when",
+        "about",
+        "was"
+      ],
+      "answers": [
+        "She was about to knock when the door opened."
+      ],
+      "hideLine": 8,
+      "explain": "was about to 后面接动词原形，when 引出突然发生的事。"
+    },
+    {
+      "id": "career-plans.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "霍尔先生说的负责人是谁？",
+      "options": [
+        "Mr Hall himself",
+        "Dan",
+        "Tara"
+      ],
+      "answer": "Tara",
+      "explain": "塔拉是跟着他过来的，正站在他旁边。"
+    },
+    {
+      "id": "career-plans.st1.c4",
+      "afterLine": 18,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "塔拉看了看那封信，然后把它折成了一只小纸船。",
+        "塔拉把信交给他，然后离开了办公室。",
+        "塔拉看了看那封信，然后把它放回了口袋。"
+      ],
+      "answer": "塔拉看了看那封信，然后把它折成了一只小纸船。",
+      "hideLine": 18,
+      "explain": "folded it into a paper boat 是“把它折成纸船”。"
+    },
+    {
+      "id": "career-plans.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "从结尾可以看出什么？",
+      "options": [
+        "Mr Hall probably knew about the letter.",
+        "Tara left the company a year later.",
+        "Mr Hall wanted his money back."
+      ],
+      "answer": "Mr Hall probably knew about the letter.",
+      "explain": "他每年同一天送纸，说明他大概早就猜到那是一封辞职信。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "resignation",
+      "cn": "辞职"
+    },
+    {
+      "word": "department",
+      "cn": "部门"
+    },
+    {
+      "word": "leader",
+      "cn": "负责人"
+    },
+    {
+      "word": "fold",
+      "cn": "折叠"
+    },
+    {
+      "word": "deep breath",
+      "cn": "深呼吸"
+    },
+    {
+      "word": "probably",
+      "cn": "大概"
+    }
+  ]
+}

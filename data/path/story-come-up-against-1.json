@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "id": "come-up-against.st1",
+  "unit": "come-up-against",
+  "title": "Carrots with Character",
+  "titleCn": "有个性的胡萝卜",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mina",
+      "name": "Mina"
+    },
+    {
+      "id": "buyer",
+      "name": "Buyer"
+    },
+    {
+      "id": "boy",
+      "name": "Boy"
+    },
+    {
+      "id": "greta",
+      "name": "Greta"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mina's farm grew excellent carrots, but almost none of them were straight.",
+      "cn": "米娜的农场种出的胡萝卜味道极好，可几乎没有一根是直的。"
+    },
+    {
+      "speaker": "buyer",
+      "en": "This one has three legs. I can't put that in a supermarket.",
+      "cn": "这根长了三条腿。这我可没法放进超市。"
+    },
+    {
+      "speaker": "mina",
+      "en": "It tastes better than anything on your shelves.",
+      "cn": "它比你们货架上的任何东西都好吃。"
+    },
+    {
+      "speaker": "buyer",
+      "en": "Nobody tastes a carrot before they buy it, Mina. They look at it.",
+      "cn": "米娜，没人会先尝胡萝卜再买，大家看的是样子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He drove away, and two tonnes of twisted vegetables stayed in the barn.",
+      "cn": "他开车走了，两吨歪歪扭扭的蔬菜留在了谷仓里。"
+    },
+    {
+      "speaker": "greta",
+      "en": "We could feed them to the pigs again.",
+      "cn": "我们可以再拿去喂猪。"
+    },
+    {
+      "speaker": "mina",
+      "en": "The pigs are sick and tired of carrots.",
+      "cn": "猪都吃腻胡萝卜了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday she took a few boxes to the market and sold almost nothing.",
+      "cn": "星期六，她带了几箱去集市，几乎一根也没卖掉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then a small boy stopped and pointed at a carrot with a long, sad nose.",
+      "cn": "后来，一个小男孩停下脚步，指着一根长着长长的、忧伤的鼻子的胡萝卜。"
+    },
+    {
+      "speaker": "boy",
+      "en": "That's my headmaster.",
+      "cn": "那是我们校长。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His mother laughed so much that she bought it, and the one next to it.",
+      "cn": "他妈妈笑得不行，把它买了下来，连旁边那根也一起买了。"
+    },
+    {
+      "speaker": "mina",
+      "en": "Greta, have we got any labels? And a pen that works?",
+      "cn": "格蕾塔，我们有标签吗？还有能写的笔？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By noon every vegetable had a name and a short description.",
+      "cn": "到中午，每样蔬菜都有了名字和一小段介绍。"
+    },
+    {
+      "speaker": "greta",
+      "en": "\"Gerald. Has never worked in an office. Loves butter.\" Who's going to pay for this?",
+      "cn": "“杰拉尔德。从没坐过办公室。爱吃黄油。”谁会花钱买这个？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A queue formed. It went past the cheese stall and round the church.",
+      "cn": "人们排起了队，队伍越过奶酪摊，绕过了教堂。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Within a month, people were ordering carrots \"with character\" from three towns away.",
+      "cn": "不到一个月，连三个镇以外的人都来订购“有个性的”胡萝卜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One morning the buyer came back, with a smile and a contract.",
+      "cn": "一天早上，那位采购员回来了，带着笑容和一份合同。"
+    },
+    {
+      "speaker": "buyer",
+      "en": "We'd like five tonnes a week. The twisted ones, please.",
+      "cn": "我们想每周要五吨。要歪的那种。"
+    },
+    {
+      "speaker": "mina",
+      "en": "I'm afraid there's a problem. The weather has been perfect this year.",
+      "cn": "恐怕有个问题。今年的天气好极了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She opened the barn, and there they lay: five tonnes of beautifully straight carrots.",
+      "cn": "她打开谷仓，里面躺着五吨笔直漂亮的胡萝卜。"
+    },
+    {
+      "speaker": "buyer",
+      "en": "What on earth am I supposed to do with those?",
+      "cn": "这些东西叫我怎么办？"
+    },
+    {
+      "speaker": "mina",
+      "en": "Tell people the truth. They're shy.",
+      "cn": "跟大家说实话，就说它们害羞。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "come-up-against.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "采购员为什么不要这些胡萝卜？",
+      "options": [
+        "They look strange",
+        "They cost too much",
+        "They taste bad"
+      ],
+      "answer": "They look strange",
+      "explain": "他说胡萝卜长了三条腿，而顾客买东西看的是样子。"
+    },
+    {
+      "id": "come-up-against.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他妈妈笑了笑，把它放回去，拿了旁边那根。",
+        "他妈妈笑得不行，把它买了下来，连旁边那根也一起买了。",
+        "他妈妈气得不行，把它扔了，连旁边那根也扔了。"
+      ],
+      "answer": "他妈妈笑得不行，把它买了下来，连旁边那根也一起买了。",
+      "hideLine": 11,
+      "explain": "so much that she bought it 说明她笑到把胡萝卜买了下来。"
+    },
+    {
+      "id": "come-up-against.st1.c3",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "year.",
+        "has",
+        "been",
+        "this",
+        "weather",
+        "The",
+        "perfect"
+      ],
+      "answers": [
+        "The weather has been perfect this year."
+      ],
+      "hideLine": 19,
+      "explain": "用现在完成时 has been，说明今年到现在为止一直如此。"
+    },
+    {
+      "id": "come-up-against.st1.c4",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "最后的难题是什么？",
+      "options": [
+        "The buyer has lost the contract",
+        "The new carrots are too straight",
+        "The new carrots are too few"
+      ],
+      "answer": "The new carrots are too straight",
+      "explain": "采购员这回要歪的，可今年天气太好，胡萝卜全是直的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "twisted",
+      "cn": "歪扭的"
+    },
+    {
+      "word": "barn",
+      "cn": "谷仓"
+    },
+    {
+      "word": "tonne",
+      "cn": "吨"
+    },
+    {
+      "word": "headmaster",
+      "cn": "校长"
+    },
+    {
+      "word": "label",
+      "cn": "标签"
+    },
+    {
+      "word": "stall",
+      "cn": "摊位"
+    },
+    {
+      "word": "queue",
+      "cn": "队伍"
+    },
+    {
+      "word": "contract",
+      "cn": "合同"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "could-you-tell-me.st2",
+  "unit": "could-you-tell-me",
+  "title": "The Wrong Door",
+  "titleCn": "敲错的门",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "walter",
+      "name": "Walter"
+    },
+    {
+      "id": "boss",
+      "name": "Mrs Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora had a new job. She interviewed people about old music.",
+      "cn": "诺拉有了新工作：就老音乐采访别人。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Today you're going to meet Mr Hart at number 16. He once played in a famous band.",
+      "cn": "今天你要去16号见哈特先生。他曾经在一支有名的乐队里演奏。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was raining hard, and Nora couldn't read the numbers on the doors.",
+      "cn": "雨下得很大，诺拉看不清门上的号码。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She knocked, and an old man in slippers opened the door.",
+      "cn": "她敲了门，一位穿拖鞋的老人开了门。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Hello. I wonder if I could ask you some questions about music.",
+      "cn": "您好。不知道能不能问您几个关于音乐的问题？"
+    },
+    {
+      "speaker": "walter",
+      "en": "Music? Nobody has asked me about music for thirty years. Come in!",
+      "cn": "音乐？三十年没人问过我音乐的事了。请进！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Walter made tea and told her about small clubs and long bus journeys.",
+      "cn": "沃尔特泡了茶，给她讲起小俱乐部和漫长的巴士旅行。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Who wrote your most famous song?",
+      "cn": "您最有名的那首歌是谁写的？"
+    },
+    {
+      "speaker": "walter",
+      "en": "I did, but we lost it. A young singer took the only copy.",
+      "cn": "是我写的，可是弄丢了。一位年轻歌手拿走了唯一的一份。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Do you know what happened to him?",
+      "cn": "您知道他后来怎么样了吗？"
+    },
+    {
+      "speaker": "walter",
+      "en": "No. His name was Hart. He had a red guitar.",
+      "cn": "不知道。他姓哈特，有一把红吉他。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora looked at her questionnaire, and then at the old man.",
+      "cn": "诺拉看了看问卷，又看了看老人。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Excuse me, what number is this house?",
+      "cn": "请问，这是几号？"
+    },
+    {
+      "speaker": "walter",
+      "en": "It's 19. The 9 turned over years ago, so it looks like 16.",
+      "cn": "19号。那个9好多年前就倒过来了，所以看着像16。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora ran across the road in the rain and knocked at the real number 16.",
+      "cn": "诺拉冒雨跑过马路，敲响了真正的16号。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A man opened the door. There was a red guitar on the wall behind him.",
+      "cn": "一个男人开了门。他身后的墙上挂着一把红吉他。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Mr Hart, do you still have a song by a man called Walter?",
+      "cn": "哈特先生，您还留着一个叫沃尔特的人写的歌吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His face turned white. He took an old piece of paper out of a drawer.",
+      "cn": "他的脸一下白了，从抽屉里拿出一张旧纸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had looked for Walter for thirty years, and Walter lived across the road.",
+      "cn": "他找了沃尔特三十年，而沃尔特就住在马路对面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora didn't finish her questionnaire, but her boss loved the story.",
+      "cn": "诺拉没有做完问卷，但老板非常喜欢这个故事。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "could-you-tell-me.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "老人听到问题后是什么反应？",
+      "options": [
+        "He was happy to talk.",
+        "He asked her to come back later.",
+        "He was too busy to talk."
+      ],
+      "answer": "He was happy to talk.",
+      "explain": "他说三十年没人问过了，并马上请她进门。"
+    },
+    {
+      "id": "could-you-tell-me.st2.c2",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "him?",
+        "what",
+        "to",
+        "Do",
+        "happened",
+        "know",
+        "you"
+      ],
+      "answers": [
+        "Do you know what happened to him?"
+      ],
+      "hideLine": 10,
+      "explain": "what 作主语，后面直接接 happened。"
+    },
+    {
+      "id": "could-you-tell-me.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "诺拉为什么敲错了门？",
+      "options": [
+        "Mr Hart had moved house.",
+        "Her boss gave her the wrong number.",
+        "The 9 on the door was upside down."
+      ],
+      "answer": "The 9 on the door was upside down.",
+      "explain": "沃尔特说9倒过来了，看着像16。"
+    },
+    {
+      "id": "could-you-tell-me.st2.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "诺拉看到什么之后，问起了那首歌？",
+      "options": [
+        "A red guitar",
+        "An old bus",
+        "A pair of slippers"
+      ],
+      "answer": "A red guitar",
+      "explain": "沃尔特说过那位歌手有一把红吉他，她正好在墙上看到了。"
+    },
+    {
+      "id": "could-you-tell-me.st2.c5",
+      "afterLine": 20,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "诺拉没有做完问卷，但老板非常喜欢这个故事。",
+        "诺拉没有做完问卷，所以老板很生气。",
+        "诺拉做完了问卷，但老板不喜欢这个故事。"
+      ],
+      "answer": "诺拉没有做完问卷，但老板非常喜欢这个故事。",
+      "hideLine": 20,
+      "explain": "didn't finish 是“没做完”，loved 是“非常喜欢”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "band",
+      "cn": "乐队"
+    },
+    {
+      "word": "slippers",
+      "cn": "拖鞋"
+    },
+    {
+      "word": "copy",
+      "cn": "一份；副本"
+    },
+    {
+      "word": "turn over",
+      "cn": "翻过来"
+    },
+    {
+      "word": "drawer",
+      "cn": "抽屉"
+    },
+    {
+      "word": "upside down",
+      "cn": "上下颠倒"
+    }
+  ]
+}

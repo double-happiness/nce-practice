@@ -1,0 +1,2068 @@
+{
+  "format": 1,
+  "id": "charts-that-lie",
+  "title": "会骗人的图表",
+  "cefr": "B2",
+  "grammar": [
+    "复习近似与比较：twice as big、nowhere near、just under，用来说清差别到底有多大。",
+    "复习部分否定：not necessarily、not entirely、by no means，用来指出结论不一定成立。"
+  ],
+  "words": [
+    {
+      "word": "axis",
+      "pos": "n.",
+      "cn": "坐标轴",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "scale",
+      "pos": "n.",
+      "cn": "刻度；比例",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "skew",
+      "pos": "v.",
+      "cn": "使（结果）偏斜",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "cherry-pick",
+      "pos": "v.",
+      "cn": "只挑对自己有利的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "outlier",
+      "pos": "n.",
+      "cn": "异常值",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "graph",
+      "pos": "n.",
+      "cn": "曲线图；图表",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "deceptive",
+      "pos": "adj.",
+      "cn": "有欺骗性的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "truncate",
+      "pos": "v.",
+      "cn": "截短；截断",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "projection",
+      "pos": "n.",
+      "cn": "预测；推算",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "falsehood",
+      "pos": "n.",
+      "cn": "谎言；不实之词",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "pension",
+      "pos": "n.",
+      "cn": "养老金",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "folklore",
+      "pos": "n.",
+      "cn": "民间传说",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "threefold",
+      "pos": "adj./adv.",
+      "cn": "三倍的；增至三倍",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "sceptically",
+      "pos": "adv.",
+      "cn": "怀疑地",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "marginal",
+      "pos": "adj.",
+      "cn": "微小的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "disprove",
+      "pos": "v.",
+      "cn": "证明……是错的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "median",
+      "pos": "adj./n.",
+      "cn": "中位数的；中位数",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "pseudoscience",
+      "pos": "n.",
+      "cn": "伪科学",
+      "level": 3,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "cut off the axis",
+      "cn": "截掉坐标轴的一段",
+      "level": 2
+    },
+    {
+      "en": "not necessarily a big change",
+      "cn": "不一定是大变化",
+      "level": 3
+    },
+    {
+      "en": "look twice as big",
+      "cn": "看起来有两倍大",
+      "level": 2
+    },
+    {
+      "en": "leave out the bad years",
+      "cn": "略去不好的年份",
+      "level": 2
+    },
+    {
+      "en": "check the source",
+      "cn": "核查来源",
+      "level": 1
+    },
+    {
+      "en": "give a false impression",
+      "cn": "给人错误印象",
+      "level": 2
+    },
+    {
+      "en": "a tiny sample",
+      "cn": "极小的样本",
+      "level": 1
+    },
+    {
+      "en": "present the figures fairly",
+      "cn": "公正地呈现数据",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "charts-that-lie.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Always look at the scale before the line.",
+      "cn": "看曲线之前，一定要先看刻度。",
+      "altEn": [
+        "Always look at the scale before you look at the line.",
+        "Before the line, always look at the scale."
+      ],
+      "avoid": [],
+      "target": [
+        "scale"
+      ],
+      "reviewWords": [
+        "scale"
+      ],
+      "tiles": [
+        "always",
+        "look",
+        "at",
+        "the",
+        "scale",
+        "before",
+        "the",
+        "line"
+      ],
+      "extraTiles": [
+        "looking",
+        "ago"
+      ],
+      "cloze": {
+        "stem": "Always look at the scale ___ the line.",
+        "answer": "before",
+        "distractors": [
+          "ago",
+          "until",
+          "forward"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The graph has no title and no dates.",
+      "cn": "这张曲线图既没有标题，也没有日期。",
+      "altEn": [
+        "The graph has neither a title nor dates.",
+        "The graph has no title or dates.",
+        "The graph has no dates and no title.",
+        "There is no title and there are no dates on the graph."
+      ],
+      "avoid": [],
+      "target": [
+        "graph"
+      ],
+      "reviewWords": [
+        "graph"
+      ],
+      "tiles": [
+        "the",
+        "graph",
+        "has",
+        "no",
+        "title",
+        "and",
+        "no",
+        "dates"
+      ],
+      "extraTiles": [
+        "none",
+        "date"
+      ],
+      "cloze": {
+        "stem": "The ___ has no title and no dates.",
+        "answer": "graph",
+        "distractors": [
+          "graphic",
+          "graphs",
+          "graphically"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The vertical axis starts at ninety, not zero.",
+      "cn": "纵轴是从九十开始的，不是从零开始。",
+      "altEn": [
+        "The vertical axis begins at ninety, not zero.",
+        "The vertical axis starts at ninety rather than zero."
+      ],
+      "avoid": [],
+      "target": [
+        "axis"
+      ],
+      "reviewWords": [
+        "axis"
+      ],
+      "tiles": [
+        "the",
+        "vertical",
+        "axis",
+        "starts",
+        "at",
+        "ninety",
+        "not",
+        "zero"
+      ],
+      "extraTiles": [
+        "axes",
+        "starting"
+      ],
+      "cloze": {
+        "stem": "The vertical ___ starts at ninety, not zero.",
+        "answer": "axis",
+        "distractors": [
+          "axes",
+          "axle",
+          "acts"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "One outlier can skew the average of a small group.",
+      "cn": "一个异常值就能让小群体的平均数出现偏差。",
+      "altEn": [
+        "A single outlier can skew the average of a small group.",
+        "One outlier can skew a small group's average."
+      ],
+      "avoid": [],
+      "target": [
+        "skew",
+        "outlier"
+      ],
+      "reviewWords": [
+        "skew",
+        "outlier"
+      ],
+      "tiles": [
+        "one",
+        "outlier",
+        "can",
+        "skew",
+        "the",
+        "average",
+        "of",
+        "a",
+        "small",
+        "group"
+      ],
+      "extraTiles": [
+        "skewed",
+        "smaller"
+      ],
+      "cloze": {
+        "stem": "One outlier can ___ the average of a small group.",
+        "answer": "skew",
+        "distractors": [
+          "skewed",
+          "skewing",
+          "skews"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Nice colours can make weak evidence look strong.",
+      "cn": "漂亮的颜色能让薄弱的证据显得有力。",
+      "altEn": [
+        "Attractive colours can make weak evidence look strong.",
+        "Weak evidence can be made to look strong with nice colours."
+      ],
+      "avoid": [],
+      "target": [
+        "look"
+      ],
+      "reviewWords": [
+        "look"
+      ],
+      "tiles": [
+        "nice",
+        "colours",
+        "can",
+        "make",
+        "weak",
+        "evidence",
+        "look",
+        "strong"
+      ],
+      "extraTiles": [
+        "looks",
+        "strongly"
+      ],
+      "cloze": {
+        "stem": "Nice colours can make weak evidence ___ strong.",
+        "answer": "look",
+        "distractors": [
+          "to look",
+          "looked",
+          "looking"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "They asked nineteen people, which is a tiny sample.",
+      "cn": "他们只问了十九个人，样本太小了。",
+      "altEn": [
+        "They asked nineteen people, and that is a tiny sample.",
+        "They only asked nineteen people, which is a tiny sample."
+      ],
+      "avoid": [],
+      "target": [
+        "a tiny sample"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "they",
+        "asked",
+        "nineteen",
+        "people",
+        "which",
+        "is",
+        "a",
+        "tiny",
+        "sample"
+      ],
+      "extraTiles": [
+        "what",
+        "example"
+      ],
+      "cloze": {
+        "stem": "They asked nineteen people, ___ is a tiny sample.",
+        "answer": "which",
+        "distractors": [
+          "that",
+          "what",
+          "it"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Check the source before you share the picture.",
+      "cn": "转发图片之前，先核查来源。",
+      "altEn": [
+        "Before you share the picture, check the source.",
+        "Check the source before sharing the picture."
+      ],
+      "avoid": [],
+      "target": [
+        "check the source"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "check",
+        "the",
+        "source",
+        "before",
+        "you",
+        "share",
+        "the",
+        "picture"
+      ],
+      "extraTiles": [
+        "sauce",
+        "shared"
+      ],
+      "cloze": {
+        "stem": "Check the ___ before you share the picture.",
+        "answer": "source",
+        "distractors": [
+          "sauce",
+          "resource",
+          "sourced"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The advert was deceptive, though every number in it was correct.",
+      "cn": "这则广告有误导性，尽管里面每个数字都没错。",
+      "altEn": [
+        "Although every number in it was correct, the advert was deceptive.",
+        "The advert was deceptive, even though every number in it was correct."
+      ],
+      "avoid": [],
+      "target": [
+        "deceptive"
+      ],
+      "reviewWords": [
+        "deceptive"
+      ],
+      "tiles": [
+        "the",
+        "advert",
+        "was",
+        "deceptive",
+        "though",
+        "every",
+        "number",
+        "in",
+        "it",
+        "was",
+        "correct"
+      ],
+      "extraTiles": [
+        "deceive",
+        "despite"
+      ],
+      "cloze": {
+        "stem": "The advert was deceptive, ___ every number in it was correct.",
+        "answer": "though",
+        "distractors": [
+          "despite",
+          "during",
+          "without"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "If you truncate the axis, a small rise looks like a mountain.",
+      "cn": "如果截断坐标轴，小小的上升看起来就像一座山。",
+      "altEn": [
+        "A small rise looks like a mountain if you truncate the axis.",
+        "If you cut off the axis, a small rise looks like a mountain."
+      ],
+      "avoid": [],
+      "target": [
+        "axis",
+        "truncate"
+      ],
+      "reviewWords": [
+        "axis",
+        "truncate"
+      ],
+      "tiles": [
+        "if",
+        "you",
+        "truncate",
+        "the",
+        "axis",
+        "a",
+        "small",
+        "rise",
+        "looks",
+        "like",
+        "a",
+        "mountain"
+      ],
+      "extraTiles": [
+        "alike",
+        "looking"
+      ],
+      "cloze": {
+        "stem": "If you truncate the axis, a small rise looks ___ a mountain.",
+        "answer": "like",
+        "distractors": [
+          "as",
+          "alike",
+          "likely"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Politicians of every colour cherry-pick figures, and they rarely admit it when they are caught.",
+      "cn": "各党派的政客都会挑对自己有利的数字，被抓到时也很少承认。",
+      "altEn": [
+        "Politicians of every party cherry-pick figures, and they rarely admit it when they are caught.",
+        "Politicians of all colours cherry-pick figures, and they seldom admit it when they're caught."
+      ],
+      "avoid": [],
+      "target": [
+        "cherry-pick"
+      ],
+      "reviewWords": [
+        "cherry-pick"
+      ],
+      "tiles": [
+        "politicians",
+        "of",
+        "every",
+        "colour",
+        "cherry-pick",
+        "figures",
+        "and",
+        "they",
+        "rarely",
+        "admit",
+        "it",
+        "when",
+        "they",
+        "are",
+        "caught"
+      ],
+      "extraTiles": [
+        "catching",
+        "rare"
+      ],
+      "cloze": {
+        "stem": "Politicians of every colour cherry-pick figures, and they rarely admit it when they are ___.",
+        "answer": "caught",
+        "distractors": [
+          "catch",
+          "catching",
+          "catches"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Someone has cut off the bottom of the axis.",
+      "cn": "有人把坐标轴的底部截掉了。",
+      "altEn": [
+        "Somebody has cut off the bottom of the axis.",
+        "The bottom of the axis has been cut off."
+      ],
+      "avoid": [],
+      "target": [
+        "axis",
+        "cut off the axis"
+      ],
+      "reviewWords": [
+        "axis"
+      ],
+      "tiles": [
+        "someone",
+        "has",
+        "cut",
+        "off",
+        "the",
+        "bottom",
+        "of",
+        "the",
+        "axis"
+      ],
+      "extraTiles": [
+        "cutting",
+        "below"
+      ],
+      "cloze": {
+        "stem": "Someone has cut ___ the bottom of the axis.",
+        "answer": "off",
+        "distractors": [
+          "of",
+          "from",
+          "for"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The second coin looks twice as big as the first.",
+      "cn": "第二枚硬币看起来有第一枚的两倍大。",
+      "altEn": [
+        "The second coin looks twice the size of the first.",
+        "The second coin seems twice as big as the first."
+      ],
+      "avoid": [],
+      "target": [
+        "look twice as big"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "second",
+        "coin",
+        "looks",
+        "twice",
+        "as",
+        "big",
+        "as",
+        "the",
+        "first"
+      ],
+      "extraTiles": [
+        "bigger",
+        "than"
+      ],
+      "cloze": {
+        "stem": "The second coin looks twice as ___ as the first.",
+        "answer": "big",
+        "distractors": [
+          "bigger",
+          "biggest",
+          "bigness"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "They simply left out the bad years.",
+      "cn": "他们干脆略去了不好的年份。",
+      "altEn": [
+        "They just left out the bad years.",
+        "They simply left the bad years out."
+      ],
+      "avoid": [],
+      "target": [
+        "leave out the bad years"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "they",
+        "simply",
+        "left",
+        "out",
+        "the",
+        "bad",
+        "years"
+      ],
+      "extraTiles": [
+        "leaving",
+        "without"
+      ],
+      "cloze": {
+        "stem": "They simply left ___ the bad years.",
+        "answer": "out",
+        "distractors": [
+          "of",
+          "from",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "The headline gives a false impression of the study.",
+      "cn": "这个标题让人对那项研究产生错误印象。",
+      "altEn": [
+        "The headline gives people a false impression of the study.",
+        "The headline creates a false impression of the study."
+      ],
+      "avoid": [],
+      "target": [
+        "give a false impression"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "headline",
+        "gives",
+        "a",
+        "false",
+        "impression",
+        "of",
+        "the",
+        "study"
+      ],
+      "extraTiles": [
+        "falsehood",
+        "giving"
+      ],
+      "cloze": {
+        "stem": "The headline gives a ___ impression of the study.",
+        "answer": "false",
+        "distractors": [
+          "falsely",
+          "falsehood",
+          "falsify"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "The map colours empty land as if people lived there.",
+      "cn": "这张地图给无人区也涂上颜色，好像那里有人住似的。",
+      "altEn": [
+        "The map colours empty land as though people lived there.",
+        "This map colours empty land as if people lived there."
+      ],
+      "avoid": [],
+      "target": [
+        "if"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "map",
+        "colours",
+        "empty",
+        "land",
+        "as",
+        "if",
+        "people",
+        "lived",
+        "there"
+      ],
+      "extraTiles": [
+        "that",
+        "living"
+      ],
+      "cloze": {
+        "stem": "The map colours empty land as ___ people lived there.",
+        "answer": "if",
+        "distractors": [
+          "unless",
+          "whether",
+          "that"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Two lines rising together do not necessarily share a cause.",
+      "cn": "两条线一起上升，不一定有共同的原因。",
+      "altEn": [
+        "Two lines that rise together do not necessarily share a cause."
+      ],
+      "avoid": [],
+      "target": [
+        "necessarily"
+      ],
+      "reviewWords": [
+        "necessary"
+      ],
+      "tiles": [
+        "two",
+        "lines",
+        "rising",
+        "together",
+        "do",
+        "not",
+        "necessarily",
+        "share",
+        "a",
+        "cause"
+      ],
+      "extraTiles": [
+        "necessary",
+        "sharing"
+      ],
+      "cloze": {
+        "stem": "Two lines rising together do not ___ share a cause.",
+        "answer": "necessarily",
+        "distractors": [
+          "necessary",
+          "necessity",
+          "unnecessary"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Smokers were left out, which skewed the whole survey.",
+      "cn": "调查没有包括吸烟者，这使整个结果产生了偏差。",
+      "altEn": [
+        "Smokers were left out, and this skewed the whole survey.",
+        "Leaving out smokers skewed the whole survey."
+      ],
+      "avoid": [],
+      "target": [
+        "skew"
+      ],
+      "reviewWords": [
+        "skew"
+      ],
+      "tiles": [
+        "Smokers",
+        "were",
+        "left",
+        "out",
+        "which",
+        "skewed",
+        "the",
+        "whole",
+        "survey"
+      ],
+      "extraTiles": [
+        "leaves",
+        "what"
+      ],
+      "cloze": {
+        "stem": "Smokers were left out, ___ skewed the whole survey.",
+        "answer": "which",
+        "distractors": [
+          "that",
+          "what",
+          "whose"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "A threefold rise sounds alarming until you learn that it went from one case to three.",
+      "cn": "增加到三倍听起来很吓人，但其实只是从一例变成了三例。",
+      "altEn": [
+        "A threefold increase sounds alarming until you learn that it went from one case to three."
+      ],
+      "avoid": [],
+      "target": [
+        "threefold"
+      ],
+      "reviewWords": [
+        "threefold"
+      ],
+      "tiles": [
+        "a",
+        "threefold",
+        "rise",
+        "sounds",
+        "alarming",
+        "until",
+        "you",
+        "learn",
+        "that",
+        "it",
+        "went",
+        "from",
+        "one",
+        "case",
+        "to",
+        "three"
+      ],
+      "extraTiles": [
+        "alarmed",
+        "third"
+      ],
+      "cloze": {
+        "stem": "A threefold rise sounds ___ until you learn that it went from one case to three.",
+        "answer": "alarming",
+        "distractors": [
+          "alarmed",
+          "alarm",
+          "alarmingly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "By quoting the average rather than the median, the firm made its wages look far more generous.",
+      "cn": "公司引用平均数而不是中位数，让工资显得丰厚得多。",
+      "altEn": [
+        "By quoting the average instead of the median, the firm made its wages look far more generous."
+      ],
+      "avoid": [],
+      "target": [
+        "median"
+      ],
+      "reviewWords": [
+        "median"
+      ],
+      "tiles": [
+        "by",
+        "quoting",
+        "the",
+        "average",
+        "rather",
+        "than",
+        "the",
+        "median",
+        "the",
+        "firm",
+        "made",
+        "its",
+        "wages",
+        "look",
+        "far",
+        "more",
+        "generous"
+      ],
+      "extraTiles": [
+        "generously",
+        "quote"
+      ],
+      "cloze": {
+        "stem": "By ___ the average rather than the median, the firm made its wages look far more generous.",
+        "answer": "quoting",
+        "distractors": [
+          "quote",
+          "quoted",
+          "to quote"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Drawing the bars as barrels makes the larger one look enormous, since we notice area, not height.",
+      "cn": "把柱形画成油桶会让较大的那个显得巨大，因为我们注意的是面积而不是高度。",
+      "altEn": [
+        "Drawing the bars as barrels makes the larger one look enormous, because we notice area, not height."
+      ],
+      "avoid": [],
+      "target": [
+        "since"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "drawing",
+        "the",
+        "bars",
+        "as",
+        "barrels",
+        "makes",
+        "the",
+        "larger",
+        "one",
+        "look",
+        "enormous",
+        "since",
+        "we",
+        "notice",
+        "area",
+        "not",
+        "height"
+      ],
+      "extraTiles": [
+        "high",
+        "draw"
+      ],
+      "cloze": {
+        "stem": "Drawing the bars as barrels makes the larger one look enormous, ___ we notice area, not height.",
+        "answer": "since",
+        "distractors": [
+          "despite",
+          "during",
+          "unless"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Ask who paid for the survey.",
+      "cn": "问一问是谁出钱做的这项调查。",
+      "altEn": [
+        "Ask who funded the survey.",
+        "Find out who paid for the survey."
+      ],
+      "avoid": [],
+      "target": [
+        "paid"
+      ],
+      "reviewWords": [
+        "pay"
+      ],
+      "tiles": [
+        "ask",
+        "who",
+        "paid",
+        "for",
+        "the",
+        "survey"
+      ],
+      "extraTiles": [
+        "whom",
+        "paying"
+      ],
+      "cloze": {
+        "stem": "Ask who ___ for the survey.",
+        "answer": "paid",
+        "distractors": [
+          "pay",
+          "paying",
+          "payment"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "It is not necessarily a big change.",
+      "cn": "这不一定是个大变化。",
+      "altEn": [
+        "This is not necessarily a big change."
+      ],
+      "avoid": [],
+      "target": [
+        "not necessarily a big change"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it",
+        "is",
+        "not",
+        "necessarily",
+        "a",
+        "big",
+        "change"
+      ],
+      "extraTiles": [
+        "necessary",
+        "any"
+      ],
+      "cloze": {
+        "stem": "It is not ___ a big change.",
+        "answer": "necessarily",
+        "distractors": [
+          "necessary",
+          "necessity",
+          "needing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "The difference is marginal once you see the full scale.",
+      "cn": "一旦看到完整的刻度，差别其实很小。",
+      "altEn": [
+        "Once you see the full scale, the difference is marginal.",
+        "The difference is tiny once you see the full scale."
+      ],
+      "avoid": [],
+      "target": [
+        "scale",
+        "marginal"
+      ],
+      "reviewWords": [
+        "scale",
+        "marginal"
+      ],
+      "tiles": [
+        "the",
+        "difference",
+        "is",
+        "marginal",
+        "once",
+        "you",
+        "see",
+        "the",
+        "full",
+        "scale"
+      ],
+      "extraTiles": [
+        "margin",
+        "seeing"
+      ],
+      "cloze": {
+        "stem": "The difference is marginal ___ you see the full scale.",
+        "answer": "once",
+        "distractors": [
+          "despite",
+          "during",
+          "then"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Read the small print under the chart sceptically.",
+      "cn": "要带着怀疑的眼光读图表下方的小字。",
+      "altEn": [
+        "Read the small print below the chart sceptically.",
+        "Be sceptical when you read the small print under the chart."
+      ],
+      "avoid": [],
+      "target": [
+        "sceptically"
+      ],
+      "reviewWords": [
+        "sceptically"
+      ],
+      "tiles": [
+        "read",
+        "the",
+        "small",
+        "print",
+        "under",
+        "the",
+        "chart",
+        "sceptically"
+      ],
+      "extraTiles": [
+        "sceptic",
+        "printed"
+      ],
+      "cloze": {
+        "stem": "Read the small print under the chart ___.",
+        "answer": "sceptically",
+        "distractors": [
+          "sceptical",
+          "sceptic",
+          "scepticism"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Nobody has managed to disprove the figures so far.",
+      "cn": "到目前为止，还没有人能证明这些数字是错的。",
+      "altEn": [
+        "So far, nobody has managed to disprove the figures.",
+        "No one has managed to disprove the figures so far."
+      ],
+      "avoid": [],
+      "target": [
+        "disprove"
+      ],
+      "reviewWords": [
+        "disprove"
+      ],
+      "tiles": [
+        "nobody",
+        "has",
+        "managed",
+        "to",
+        "disprove",
+        "the",
+        "figures",
+        "so",
+        "far"
+      ],
+      "extraTiles": [
+        "disproving",
+        "anybody"
+      ],
+      "cloze": {
+        "stem": "Nobody has managed to ___ the figures so far.",
+        "answer": "disprove",
+        "distractors": [
+          "disproved",
+          "disproving",
+          "disapproval"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "A projection is not a promise, however confident it looks.",
+      "cn": "预测不是承诺，不管它看起来多有把握。",
+      "altEn": [
+        "However confident it looks, a projection is not a promise.",
+        "A projection isn't a promise, no matter how confident it looks."
+      ],
+      "avoid": [],
+      "target": [
+        "projection"
+      ],
+      "reviewWords": [
+        "projection"
+      ],
+      "tiles": [
+        "a",
+        "projection",
+        "is",
+        "not",
+        "a",
+        "promise",
+        "however",
+        "confident",
+        "it",
+        "looks"
+      ],
+      "extraTiles": [
+        "whatever",
+        "confidence"
+      ],
+      "cloze": {
+        "stem": "A projection is not a promise, ___ confident it looks.",
+        "answer": "however",
+        "distractors": [
+          "whatever",
+          "despite",
+          "although"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Half of what we hear about vitamins is folklore, not science.",
+      "cn": "关于维生素的说法，有一半是民间传说，不是科学。",
+      "altEn": [
+        "Half of what we hear about vitamins is folklore rather than science.",
+        "Half the things we hear about vitamins are folklore, not science."
+      ],
+      "avoid": [],
+      "target": [
+        "folklore"
+      ],
+      "reviewWords": [
+        "folklore"
+      ],
+      "tiles": [
+        "half",
+        "of",
+        "what",
+        "we",
+        "hear",
+        "about",
+        "vitamins",
+        "is",
+        "folklore",
+        "not",
+        "science"
+      ],
+      "extraTiles": [
+        "are",
+        "scientific"
+      ],
+      "cloze": {
+        "stem": "Half of what we hear about vitamins ___ folklore, not science.",
+        "answer": "is",
+        "distractors": [
+          "are",
+          "being",
+          "be"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Pseudoscience loves a graph, because a graph looks like proof.",
+      "cn": "伪科学最爱用曲线图，因为图看起来像证据。",
+      "altEn": [
+        "Pseudoscience loves graphs because graphs look like proof.",
+        "Pseudoscience loves a graph because it looks like proof."
+      ],
+      "avoid": [],
+      "target": [
+        "graph",
+        "pseudoscience"
+      ],
+      "reviewWords": [
+        "graph",
+        "pseudoscience"
+      ],
+      "tiles": [
+        "pseudoscience",
+        "loves",
+        "a",
+        "graph",
+        "because",
+        "a",
+        "graph",
+        "looks",
+        "like",
+        "proof"
+      ],
+      "extraTiles": [
+        "prove",
+        "alike"
+      ],
+      "cloze": {
+        "stem": "Pseudoscience loves a graph, ___ a graph looks like proof.",
+        "answer": "because",
+        "distractors": [
+          "despite",
+          "during",
+          "unless"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "When a chart shocks you, that is precisely the moment to slow down and count the zeros.",
+      "cn": "当一张图让你震惊时，恰恰是你该慢下来数一数有几个零的时候。",
+      "altEn": [
+        "When a chart shocks you, that's exactly the moment to slow down and count the zeros."
+      ],
+      "avoid": [],
+      "target": [
+        "precisely"
+      ],
+      "reviewWords": [
+        "precise"
+      ],
+      "tiles": [
+        "when",
+        "a",
+        "chart",
+        "shocks",
+        "you",
+        "that",
+        "is",
+        "precisely",
+        "the",
+        "moment",
+        "to",
+        "slow",
+        "down",
+        "and",
+        "count",
+        "the",
+        "zeros"
+      ],
+      "extraTiles": [
+        "precise",
+        "shocking"
+      ],
+      "cloze": {
+        "stem": "When a chart shocks you, that is ___ the moment to slow down and count the zeros.",
+        "answer": "precisely",
+        "distractors": [
+          "precise",
+          "precision",
+          "preciseness"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Before blaming the journalist, find out whether the mistake was already there in the original report.",
+      "cn": "责怪记者之前，先弄清楚原始报告里是不是本来就有这个错误。",
+      "altEn": [
+        "Find out whether the mistake was already there in the original report before blaming the journalist.",
+        "Before you blame the journalist, find out whether the mistake was already in the original report."
+      ],
+      "avoid": [],
+      "target": [
+        "whether"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "before",
+        "blaming",
+        "the",
+        "journalist",
+        "find",
+        "out",
+        "whether",
+        "the",
+        "mistake",
+        "was",
+        "already",
+        "there",
+        "in",
+        "the",
+        "original",
+        "report"
+      ],
+      "extraTiles": [
+        "blame",
+        "unless"
+      ],
+      "cloze": {
+        "stem": "Before blaming the journalist, find out ___ the mistake was already there in the original report.",
+        "answer": "whether",
+        "distractors": [
+          "unless",
+          "which",
+          "what"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Start the axis at zero and draw it again.",
+      "cn": "让坐标轴从零开始，再画一遍。",
+      "altEn": [
+        "Start the axis at zero and redraw it.",
+        "Draw it again with the axis starting at zero."
+      ],
+      "avoid": [],
+      "target": [
+        "axis"
+      ],
+      "reviewWords": [
+        "axis"
+      ],
+      "tiles": [
+        "start",
+        "the",
+        "axis",
+        "at",
+        "zero",
+        "and",
+        "draw",
+        "it",
+        "again"
+      ],
+      "extraTiles": [
+        "drawn",
+        "axes"
+      ],
+      "cloze": {
+        "stem": "Start the axis ___ zero and draw it again.",
+        "answer": "at",
+        "distractors": [
+          "on",
+          "in",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Put the missing years back in.",
+      "cn": "把缺少的年份补回去。",
+      "altEn": [
+        "Put back the missing years.",
+        "Add the missing years back in."
+      ],
+      "avoid": [],
+      "target": [
+        "missing"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "put",
+        "the",
+        "missing",
+        "years",
+        "back",
+        "in"
+      ],
+      "extraTiles": [
+        "miss",
+        "lose"
+      ],
+      "cloze": {
+        "stem": "Put the ___ years back in.",
+        "answer": "missing",
+        "distractors": [
+          "miss",
+          "misses",
+          "mist"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Please present the figures fairly this time.",
+      "cn": "这一次请公正地呈现数据。",
+      "altEn": [
+        "This time, please present the figures fairly.",
+        "Please present the figures fairly on this occasion."
+      ],
+      "avoid": [],
+      "target": [
+        "present the figures fairly"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "please",
+        "present",
+        "the",
+        "figures",
+        "fairly",
+        "this",
+        "time"
+      ],
+      "extraTiles": [
+        "fairness",
+        "presenting"
+      ],
+      "cloze": {
+        "stem": "Please present the figures ___ this time.",
+        "answer": "fairly",
+        "distractors": [
+          "fair",
+          "fairness",
+          "fairer"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Our pension fund grew slowly, but the poster suggests otherwise.",
+      "cn": "我们的养老基金增长缓慢，海报却给人相反的印象。",
+      "altEn": [
+        "Our pension fund grew slowly, but the poster gives a different impression.",
+        "Our pension fund grew slowly, yet the poster suggests otherwise."
+      ],
+      "avoid": [],
+      "target": [
+        "pension"
+      ],
+      "reviewWords": [
+        "pension"
+      ],
+      "tiles": [
+        "our",
+        "pension",
+        "fund",
+        "grew",
+        "slowly",
+        "but",
+        "the",
+        "poster",
+        "suggests",
+        "otherwise"
+      ],
+      "extraTiles": [
+        "other",
+        "slow"
+      ],
+      "cloze": {
+        "stem": "Our pension fund grew slowly, but the poster suggests ___.",
+        "answer": "otherwise",
+        "distractors": [
+          "other",
+          "unless",
+          "others"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "\"Sales soared\" should read \"sales rose by two per cent\".",
+      "cn": "“销量飙升”应该改成“销量增长了百分之二”。",
+      "altEn": [
+        "\"Sales soared\" should be changed to \"sales rose by two per cent\".",
+        "Instead of \"sales soared\", it should say \"sales rose by two per cent\"."
+      ],
+      "avoid": [],
+      "target": [
+        "read"
+      ],
+      "reviewWords": [
+        "read"
+      ],
+      "tiles": [
+        "sales",
+        "soared",
+        "should",
+        "read",
+        "sales",
+        "rose",
+        "by",
+        "two",
+        "per",
+        "cent"
+      ],
+      "extraTiles": [
+        "reading",
+        "raised"
+      ],
+      "cloze": {
+        "stem": "\"Sales soared\" should ___ \"sales rose by two per cent\".",
+        "answer": "read",
+        "distractors": [
+          "reading",
+          "reads",
+          "to read"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The revised caption is duller, but at least it is true.",
+      "cn": "修改后的图注没那么吸引人，但至少是真的。",
+      "altEn": [
+        "The revised caption is less exciting, but at least it's true.",
+        "The new caption is duller, but at least it is true."
+      ],
+      "avoid": [],
+      "target": [
+        "least"
+      ],
+      "reviewWords": [
+        "least"
+      ],
+      "tiles": [
+        "the",
+        "revised",
+        "caption",
+        "is",
+        "duller",
+        "but",
+        "at",
+        "least",
+        "it",
+        "is",
+        "true"
+      ],
+      "extraTiles": [
+        "truth",
+        "less"
+      ],
+      "cloze": {
+        "stem": "The revised caption is duller, but at ___ it is true.",
+        "answer": "least",
+        "distractors": [
+          "less",
+          "last",
+          "little"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We withdrew the poster rather than defend a falsehood.",
+      "cn": "我们撤下了海报，而不是为不实之词辩护。",
+      "altEn": [
+        "We withdrew the poster instead of defending a falsehood.",
+        "Rather than defend a falsehood, we withdrew the poster."
+      ],
+      "avoid": [],
+      "target": [
+        "falsehood"
+      ],
+      "reviewWords": [
+        "falsehood"
+      ],
+      "tiles": [
+        "we",
+        "withdrew",
+        "the",
+        "poster",
+        "rather",
+        "than",
+        "defend",
+        "a",
+        "falsehood"
+      ],
+      "extraTiles": [
+        "false",
+        "then"
+      ],
+      "cloze": {
+        "stem": "We withdrew the poster rather ___ defend a falsehood.",
+        "answer": "than",
+        "distractors": [
+          "then",
+          "that",
+          "as"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "An honest chart may look boring, but it is by no means useless.",
+      "cn": "诚实的图表也许显得乏味，但绝不是没有用。",
+      "altEn": [
+        "An honest chart may look dull, but it is by no means useless.",
+        "An honest chart might look boring, but it is by no means useless."
+      ],
+      "avoid": [],
+      "target": [
+        "means"
+      ],
+      "reviewWords": [
+        "means"
+      ],
+      "tiles": [
+        "an",
+        "honest",
+        "chart",
+        "may",
+        "look",
+        "boring",
+        "but",
+        "it",
+        "is",
+        "by",
+        "no",
+        "means",
+        "useless"
+      ],
+      "extraTiles": [
+        "mean",
+        "boredom"
+      ],
+      "cloze": {
+        "stem": "An honest chart may look boring, but it is by no ___ useless.",
+        "answer": "means",
+        "distractors": [
+          "mean",
+          "ways",
+          "meaning"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "The claim that crime has doubled is not entirely wrong, but it ignores the ten years before.",
+      "cn": "犯罪率翻倍的说法不完全错，但它忽略了之前的十年。",
+      "altEn": [
+        "The claim that crime has doubled isn't entirely wrong, but it ignores the previous ten years."
+      ],
+      "avoid": [],
+      "target": [
+        "entirely"
+      ],
+      "reviewWords": [
+        "entirely"
+      ],
+      "tiles": [
+        "the",
+        "claim",
+        "that",
+        "crime",
+        "has",
+        "doubled",
+        "is",
+        "not",
+        "entirely",
+        "wrong",
+        "but",
+        "it",
+        "ignores",
+        "the",
+        "ten",
+        "years",
+        "before"
+      ],
+      "extraTiles": [
+        "entire",
+        "which"
+      ],
+      "cloze": {
+        "stem": "The claim that crime has doubled is not ___ wrong, but it ignores the ten years before.",
+        "answer": "entirely",
+        "distractors": [
+          "entire",
+          "entirety",
+          "entireties"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "charts-that-lie.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "Had they shown all twelve months, readers would have seen an ordinary seasonal pattern rather than a crisis.",
+      "cn": "如果他们展示全部十二个月，读者看到的会是普通的季节规律，而不是危机。",
+      "altEn": [
+        "If they had shown all twelve months, readers would have seen an ordinary seasonal pattern rather than a crisis."
+      ],
+      "avoid": [],
+      "target": [
+        "seen"
+      ],
+      "reviewWords": [
+        "see"
+      ],
+      "tiles": [
+        "had",
+        "they",
+        "shown",
+        "all",
+        "twelve",
+        "months",
+        "readers",
+        "would",
+        "have",
+        "seen",
+        "an",
+        "ordinary",
+        "seasonal",
+        "pattern",
+        "rather",
+        "than",
+        "a",
+        "crisis"
+      ],
+      "extraTiles": [
+        "saw",
+        "when"
+      ],
+      "cloze": {
+        "stem": "Had they shown all twelve months, readers would have ___ an ordinary seasonal pattern rather than a crisis.",
+        "answer": "seen",
+        "distractors": [
+          "saw",
+          "see",
+          "seeing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

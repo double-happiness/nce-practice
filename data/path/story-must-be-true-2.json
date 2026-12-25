@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "id": "must-be-true.st2",
+  "unit": "must-be-true",
+  "title": "The Detective Club's First Case",
+  "titleCn": "侦探俱乐部的第一案",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "maya",
+      "name": "Maya"
+    },
+    {
+      "id": "owen",
+      "name": "Owen"
+    },
+    {
+      "id": "mrs-lane",
+      "name": "Mrs Lane"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The detective club had three members, one lamp and no cases.",
+      "cn": "侦探俱乐部有三名成员、一盏台灯，却没有案子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, one rainy evening, Maya found an envelope under the library door.",
+      "cn": "后来，一个下雨的晚上，玛雅在图书馆门下发现了一个信封。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Listen to this. \"I have hands but can't clap. Look behind me.\"",
+      "cn": "听听这个：“我有手，却不会拍。看看我后面。”"
+    },
+    {
+      "speaker": "owen",
+      "en": "It must be a clock! There's one above the fireplace.",
+      "cn": "一定是钟！壁炉上方就有一个。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind the clock was a second envelope with a harder puzzle.",
+      "cn": "钟后面是第二个信封，里面的谜题更难。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every Thursday brought another one, and the club soon had ten new members.",
+      "cn": "每个星期四都会来一道新题，俱乐部很快就多了十名新成员。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Forget the puzzles. Our first real case is this: who is writing them?",
+      "cn": "先别管谜题了。我们第一个真正的案子是：这些题是谁写的？"
+    },
+    {
+      "speaker": "owen",
+      "en": "The writer must have a key, because the envelopes come after closing time.",
+      "cn": "出题的人手里一定有钥匙，因为信封都是闭馆后才来的。"
+    },
+    {
+      "speaker": "mrs-lane",
+      "en": "It can't be me, dears. I go home at five to feed my parrot.",
+      "cn": "不可能是我呀，亲爱的。我五点就回家喂鹦鹉了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Lane, the librarian, smiled and went on stamping books.",
+      "cn": "图书管理员莱恩太太笑了笑，继续给书盖章。"
+    },
+    {
+      "speaker": "maya",
+      "en": "She has a convincing alibi. But look at the letter \"g\" on every page.",
+      "cn": "她的不在场证明很有说服力。不过，看看每页上的字母“g”。"
+    },
+    {
+      "speaker": "owen",
+      "en": "The tail is broken. It must be an old typewriter.",
+      "cn": "尾巴是断的，一定是一台老打字机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They searched the whole building and found the typewriter in the cellar.",
+      "cn": "他们把整栋楼搜了一遍，在地下室找到了那台打字机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was no dust on it, but there was one small green feather.",
+      "cn": "上面没有灰尘，却有一小根绿色的羽毛。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Who do we know with a parrot?",
+      "cn": "我们认识的人里，谁养了鹦鹉？"
+    },
+    {
+      "speaker": "mrs-lane",
+      "en": "Oh dear. You found me much faster than I expected.",
+      "cn": "哎呀，你们找到我可比我预想的快多了。"
+    },
+    {
+      "speaker": "owen",
+      "en": "But why did you do it, Mrs Lane?",
+      "cn": "可是您为什么要这么做呢，莱恩太太？"
+    },
+    {
+      "speaker": "mrs-lane",
+      "en": "The council wanted to close this room because nobody was using it.",
+      "cn": "市议会想关掉这个房间，因为一直没人用。"
+    },
+    {
+      "speaker": "mrs-lane",
+      "en": "Now thirteen people are here every Thursday, so they can't close it.",
+      "cn": "现在每个星期四都有十三个人来，他们就关不成了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the first page of her notebook, Maya wrote, \"Case solved. Do not tell the council.\"",
+      "cn": "玛雅在笔记本的第一页写道：“案件已破。别告诉市议会。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "must-be-true.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "信封里装的是什么？",
+      "options": [
+        "A bill for the lamp.",
+        "A puzzle to solve.",
+        "A letter from a new member."
+      ],
+      "answer": "A puzzle to solve.",
+      "explain": "“有手却不会拍”是一道谜语。"
+    },
+    {
+      "id": "must-be-true.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "先解开谜题吧。我们第一个真正的案子是：这些题藏在哪儿？",
+        "先别管谜题了。我们第一个真正的案子是：这些题是谁写的？",
+        "别忘了谜题。我们最后一个案子是：谁解开了它们？"
+      ],
+      "answer": "先别管谜题了。我们第一个真正的案子是：这些题是谁写的？",
+      "hideLine": 7,
+      "explain": "Forget 是“别管”，who is writing them 问的是出题人。"
+    },
+    {
+      "id": "must-be-true.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "欧文根据什么推断是老打字机？",
+      "options": [
+        "The paper smells old.",
+        "Mrs Lane told him.",
+        "The letter \"g\" has a broken tail."
+      ],
+      "answer": "The letter \"g\" has a broken tail.",
+      "explain": "每页上的 g 尾巴都是断的，说明出自同一台旧机器。"
+    },
+    {
+      "id": "must-be-true.st2.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "parrot?",
+        "know",
+        "Who",
+        "a",
+        "we",
+        "with",
+        "do"
+      ],
+      "answers": [
+        "Who do we know with a parrot?"
+      ],
+      "hideLine": 15,
+      "explain": "疑问句：Who + do we know，with a parrot 放在最后。"
+    },
+    {
+      "id": "must-be-true.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "莱恩太太为什么要写谜题？",
+      "options": [
+        "She wanted to keep the room open.",
+        "She wanted to sell her typewriter.",
+        "She wanted to find her parrot."
+      ],
+      "answer": "She wanted to keep the room open.",
+      "explain": "市议会因为没人用想关掉房间，谜题把人都吸引来了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "puzzle",
+      "cn": "谜题"
+    },
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "librarian",
+      "cn": "图书管理员"
+    },
+    {
+      "word": "alibi",
+      "cn": "不在场证明"
+    },
+    {
+      "word": "typewriter",
+      "cn": "打字机"
+    },
+    {
+      "word": "cellar",
+      "cn": "地下室"
+    },
+    {
+      "word": "feather",
+      "cn": "羽毛"
+    }
+  ]
+}

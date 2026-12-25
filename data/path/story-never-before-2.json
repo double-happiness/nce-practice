@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "never-before.st2",
+  "unit": "never-before",
+  "title": "Rain on a Tin Roof",
+  "titleCn": "铁皮屋顶上的雨",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ana",
+      "name": "Ana"
+    },
+    {
+      "id": "press",
+      "name": "A Journalist"
+    },
+    {
+      "id": "tom",
+      "name": "Uncle Tom"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ana had spent 340 days in orbit. She had seen more than five thousand sunrises.",
+      "cn": "安娜在轨道上待了340天，看过五千多次日出。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Up there, the machines never stopped humming. Not once had she heard silence, or rain.",
+      "cn": "在上面，机器的嗡嗡声从不停歇。她一次也没听到过寂静，或是雨声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The day after she landed, two hundred journalists were waiting.",
+      "cn": "着陆后的第二天，两百名记者在等着她。"
+    },
+    {
+      "speaker": "press",
+      "en": "What is the first thing you want to do? A big dinner? A party?",
+      "cn": "您第一件想做的事是什么？大吃一顿？开个派对？"
+    },
+    {
+      "speaker": "ana",
+      "en": "All I want is to hear rain on a tin roof.",
+      "cn": "我只想听雨落在铁皮屋顶上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone laughed. They thought she was joking. She was not.",
+      "cn": "大家都笑了，以为她在开玩笑。她不是。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The only tin roof she knew was on Uncle Tom's barn, in a valley far from the city.",
+      "cn": "她知道的唯一一处铁皮屋顶，在汤姆叔叔的谷仓上，那是远离城市的一个山谷。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She could hardly walk to the car. After a year without gravity, her legs felt like stone.",
+      "cn": "她几乎走不到车那里。一年没有重力，她的双腿重得像石头。"
+    },
+    {
+      "speaker": "tom",
+      "en": "You've come at a bad time, girl. It hasn't rained here since March.",
+      "cn": "孩子，你来得不巧。这儿从三月起就没下过雨。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Only then did Ana notice the brown fields and the empty river.",
+      "cn": "直到那时，安娜才注意到枯黄的田野和干涸的河。"
+    },
+    {
+      "speaker": "ana",
+      "en": "I flew over this valley every day, and I never saw it.",
+      "cn": "我每天都从这个山谷上空飞过，却从来没看见。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Things look pretty from up there, I suppose.",
+      "cn": "从上面看，什么都挺漂亮的吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She stayed. Each night she lay in the barn and listened to nothing.",
+      "cn": "她留了下来。每晚她都躺在谷仓里，什么也听不到。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the ninth night, she heard a soft tap on the roof. Then another, and another.",
+      "cn": "第九天晚上，她听见屋顶上轻轻一声“嗒”。接着又一声，再一声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She ran outside with her arms wide open. Her face stayed dry.",
+      "cn": "她张开双臂跑到外面。她的脸却是干的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Uncle Tom was standing on the roof with a watering can in his hand.",
+      "cn": "屋顶上站着汤姆叔叔，手里拿着一把洒水壶。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Well, you came a long way. I couldn't let you go home without it.",
+      "cn": "嗯，你大老远来的。我总不能让你没听到就回去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Never had anyone done anything so foolish or so kind for her.",
+      "cn": "从来没有人为她做过这么傻又这么好的事。"
+    },
+    {
+      "speaker": "ana",
+      "en": "Come down, you'll break your neck! And you're wasting water!",
+      "cn": "快下来，会摔断脖子的！而且你在浪费水！"
+    },
+    {
+      "speaker": "tom",
+      "en": "It's only yesterday's bath water. Listen, now it's getting heavier.",
+      "cn": "只是昨天的洗澡水。你听，现在越下越大了。"
+    },
+    {
+      "speaker": "ana",
+      "en": "Uncle Tom, your watering can is empty.",
+      "cn": "汤姆叔叔，你的洒水壶是空的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They both looked up. The first real drops were falling on the tin.",
+      "cn": "两人都抬起头。第一批真正的雨点正落在铁皮上。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "never-before.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "安娜第一件想做的事是什么？",
+      "options": [
+        "Listen to the rain",
+        "Have a big dinner",
+        "Go back to space"
+      ],
+      "answer": "Listen to the rain",
+      "explain": "她说只想听雨落在铁皮屋顶上。"
+    },
+    {
+      "id": "never-before.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "孩子，你来得不巧。这儿从三月起就没下过雨。",
+        "孩子，你来晚了。这儿的雨三月才停。",
+        "孩子，你来得正好。这儿三月份一直在下雨。"
+      ],
+      "answer": "孩子，你来得不巧。这儿从三月起就没下过雨。",
+      "hideLine": 9,
+      "explain": "since March 是“从三月起”，hasn't rained 是“没下过雨”。"
+    },
+    {
+      "id": "never-before.st2.c3",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "屋顶上的声音是怎么来的？",
+      "options": [
+        "Uncle Tom was pouring water.",
+        "It had started to rain.",
+        "Birds were walking on the roof."
+      ],
+      "answer": "Uncle Tom was pouring water.",
+      "explain": "汤姆叔叔拿着洒水壶站在屋顶上。"
+    },
+    {
+      "id": "never-before.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "anyone",
+        "so foolish",
+        "Never",
+        "or so kind",
+        "for her.",
+        "anything",
+        "had",
+        "done"
+      ],
+      "answers": [
+        "Never had anyone done anything so foolish or so kind for her."
+      ],
+      "hideLine": 18,
+      "explain": "never 在句首，had 提到主语 anyone 前面。"
+    },
+    {
+      "id": "never-before.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "最后发生了什么？",
+      "options": [
+        "Ana returned to the city.",
+        "It really began to rain.",
+        "Uncle Tom fell off the roof."
+      ],
+      "answer": "It really began to rain.",
+      "explain": "洒水壶已经空了，真正的雨点落了下来。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "orbit",
+      "cn": "轨道"
+    },
+    {
+      "word": "tin",
+      "cn": "铁皮"
+    },
+    {
+      "word": "barn",
+      "cn": "谷仓"
+    },
+    {
+      "word": "valley",
+      "cn": "山谷"
+    },
+    {
+      "word": "watering can",
+      "cn": "洒水壶"
+    },
+    {
+      "word": "tap",
+      "cn": "轻敲声"
+    }
+  ]
+}

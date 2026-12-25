@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "been-training.st2",
+  "unit": "been-training",
+  "title": "The Sitting Dance",
+  "titleCn": "坐着跳的舞",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mina",
+      "name": "Mina"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa"
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse Cole"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mina was a dancer, but she had injured her knee before the biggest show of the year.",
+      "cn": "米娜是一名舞者，可在全年最重要的演出之前，她的膝盖受了伤。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her grandfather had broken his hip in the same month.",
+      "cn": "同一个月里，她爷爷摔断了髋骨。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So every Tuesday they went to the same therapist and did the same slow exercises.",
+      "cn": "于是每周二，他们去找同一位治疗师，做同样缓慢的练习。"
+    },
+    {
+      "speaker": "nurse",
+      "en": "Lift your arms and breathe. Well done, Mr Rao.",
+      "cn": "抬起手臂，呼吸。做得好，拉奥先生。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "I have been lifting my arms for five weeks. It's the most boring thing in the world.",
+      "cn": "我抬手臂抬了五个星期了，这是世上最无聊的事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mina felt the same, but she didn't say it. She just looked at the floor.",
+      "cn": "米娜也有同感，但没有说出来，只是看着地板。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then an old song came on the radio, and Grandpa's left hand began to move.",
+      "cn": "这时收音机里响起一首老歌，爷爷的左手动了起来。"
+    },
+    {
+      "speaker": "mina",
+      "en": "Grandpa, do that again! Now add your right hand.",
+      "cn": "爷爷，再做一次！现在加上右手。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She pulled up a chair and copied him, and then she turned her head on the beat.",
+      "cn": "她拉过一把椅子跟着他做，然后随着节拍转了转头。"
+    },
+    {
+      "speaker": "nurse",
+      "en": "That isn't in the plan, but please don't stop.",
+      "cn": "计划里没有这个，不过请别停下。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, they practised every evening in the kitchen, on two wooden chairs.",
+      "cn": "从那以后，他们每天晚上都在厨房里练，坐在两把木椅子上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grandpa's shoulders got stronger, and Mina started to smile again.",
+      "cn": "爷爷的肩膀变得更有力，米娜也重新有了笑容。"
+    },
+    {
+      "speaker": "mina",
+      "en": "My knee won't be ready for the show, Grandpa.",
+      "cn": "爷爷，演出前我的膝盖好不了了。"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "Your knee? Who needs knees?",
+      "cn": "膝盖？谁需要膝盖？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the night of the show, the curtain opened on two chairs.",
+      "cn": "演出当晚，幕布拉开，台上放着两把椅子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A young woman and an old man sat down and danced for six minutes.",
+      "cn": "一位年轻女子和一位老人坐下来，跳了六分钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody moved. Then the whole theatre stood up.",
+      "cn": "没有人动。然后全场都站了起来。"
+    },
+    {
+      "speaker": "nurse",
+      "en": "Mr Rao, you have missed two exercise classes this month!",
+      "cn": "拉奥先生，这个月你缺了两次锻炼课！"
+    },
+    {
+      "speaker": "grandpa",
+      "en": "I'm sorry, but I have been busy. I'm a dancer now.",
+      "cn": "对不起，我最近一直很忙。我现在是舞者了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "been-training.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "爷爷觉得这些练习怎么样？",
+      "options": [
+        "He thinks they are fun.",
+        "He thinks they are too difficult.",
+        "He thinks they are boring."
+      ],
+      "answer": "He thinks they are boring.",
+      "explain": "他说这是 the most boring thing in the world。"
+    },
+    {
+      "id": "been-training.st2.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "hand.",
+        "add",
+        "right",
+        "your",
+        "Now"
+      ],
+      "answers": [
+        "Now add your right hand."
+      ],
+      "hideLine": 8,
+      "explain": "祈使句用动词原形 add 开头，后面接宾语。"
+    },
+    {
+      "id": "been-training.st2.c3",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "爷爷的肩膀变得更有力，米娜也重新有了笑容。",
+        "爷爷的肩膀还是很疼，不过米娜又开始跳舞了。",
+        "爷爷的膝盖变得更有力，米娜却不再笑了。"
+      ],
+      "answer": "爷爷的肩膀变得更有力，米娜也重新有了笑容。",
+      "hideLine": 12,
+      "explain": "shoulders 是“肩膀”，started to smile again 是“又开始笑了”。"
+    },
+    {
+      "id": "been-training.st2.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "演出那天晚上他们怎么跳舞？",
+      "options": [
+        "They danced on chairs.",
+        "Grandpa stood behind Mina.",
+        "Mina danced alone."
+      ],
+      "answer": "They danced on chairs.",
+      "explain": "台上有两把椅子，两人坐着跳了六分钟。"
+    },
+    {
+      "id": "been-training.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "爷爷为什么没去上锻炼课？",
+      "options": [
+        "He was busy with the dance.",
+        "He had hurt his hip again.",
+        "He didn't like the nurse."
+      ],
+      "answer": "He was busy with the dance.",
+      "explain": "他说自己一直很忙，因为现在是“舞者”了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "injure",
+      "cn": "使受伤"
+    },
+    {
+      "word": "hip",
+      "cn": "髋部"
+    },
+    {
+      "word": "therapist",
+      "cn": "治疗师"
+    },
+    {
+      "word": "beat",
+      "cn": "节拍"
+    },
+    {
+      "word": "curtain",
+      "cn": "幕布"
+    },
+    {
+      "word": "shoulder",
+      "cn": "肩膀"
+    },
+    {
+      "word": "theatre",
+      "cn": "剧院"
+    }
+  ]
+}

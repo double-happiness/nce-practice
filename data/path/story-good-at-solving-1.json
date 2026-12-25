@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "good-at-solving.st1",
+  "unit": "good-at-solving",
+  "title": "The Whistler",
+  "titleCn": "会吹口哨的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "owen",
+      "name": "Owen"
+    },
+    {
+      "id": "priya",
+      "name": "Priya"
+    },
+    {
+      "id": "greta",
+      "name": "Greta"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Greta was choosing volunteers for the mountain rescue team.",
+      "cn": "格蕾塔正在为山地救援队挑选志愿者。"
+    },
+    {
+      "speaker": "greta",
+      "en": "Your application is very short, Owen. What are you good at?",
+      "cn": "你的申请表很短啊，欧文。你擅长什么？"
+    },
+    {
+      "speaker": "owen",
+      "en": "Well, I'm reliable, and I'm keen on learning.",
+      "cn": "嗯，我靠得住，也很爱学习。"
+    },
+    {
+      "speaker": "greta",
+      "en": "And what does this last line say? Whistling?",
+      "cn": "那最后这一行写的是什么？吹口哨？"
+    },
+    {
+      "speaker": "owen",
+      "en": "I'm quite good at it. My dog can hear me from two miles away.",
+      "cn": "我挺拿手的。两英里外我的狗都能听见。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Priya, the most experienced climber, laughed without looking up.",
+      "cn": "经验最丰富的登山员普丽娅头也不抬地笑了。"
+    },
+    {
+      "speaker": "priya",
+      "en": "We need people who are capable of carrying a stretcher.",
+      "cn": "我们需要的是抬得动担架的人。"
+    },
+    {
+      "speaker": "greta",
+      "en": "Everyone can contribute something. Owen, you can make the tea.",
+      "cn": "每个人都能出点力。欧文，你可以负责泡茶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For three weeks, Owen was responsible for filling the flasks.",
+      "cn": "整整三个星期，欧文都负责灌保温壶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, one Saturday, thick fog came down over the mountain.",
+      "cn": "后来有个星期六，浓雾笼罩了整座山。"
+    },
+    {
+      "speaker": "greta",
+      "en": "Two walkers are lost, and the radios aren't working.",
+      "cn": "有两名徒步者迷路了，对讲机又不好使。"
+    },
+    {
+      "speaker": "priya",
+      "en": "I'll go. I know every path up there.",
+      "cn": "我去。上面的每条路我都熟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An hour later, the walkers came back alone. Priya was not with them.",
+      "cn": "一小时后，两名徒步者自己回来了。普丽娅却没和他们在一起。"
+    },
+    {
+      "speaker": "owen",
+      "en": "She can't see the path, but she can hear. Let me try something.",
+      "cn": "她看不见路，但听得见。让我试试。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Instead of running into the fog, he stood by the gate and whistled.",
+      "cn": "他没有冲进雾里，而是站在大门边吹起了口哨。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He whistled every ten seconds for forty minutes without stopping.",
+      "cn": "他每十秒吹一声，一连吹了四十分钟没停。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At last, a tall figure walked slowly out of the fog.",
+      "cn": "终于，一个高高的身影从雾中慢慢走了出来。"
+    },
+    {
+      "speaker": "priya",
+      "en": "I just followed that terrible tune. Who was it?",
+      "cn": "我就是跟着那难听的调子走的。是谁吹的？"
+    },
+    {
+      "speaker": "owen",
+      "en": "It was me. Do you want some tea?",
+      "cn": "是我。你要喝点茶吗？"
+    },
+    {
+      "speaker": "priya",
+      "en": "Yes, please. And then you can teach me to whistle.",
+      "cn": "要，谢谢。喝完你教我吹口哨吧。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "good-at-solving.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "欧文在申请表最后一行写了什么？",
+      "options": [
+        "He can whistle.",
+        "He can climb mountains.",
+        "He can train dogs."
+      ],
+      "answer": "He can whistle.",
+      "explain": "格蕾塔念出了最后一行：Whistling?"
+    },
+    {
+      "id": "good-at-solving.st1.c2",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Owen",
+        "three",
+        "responsible",
+        "the",
+        "for",
+        "filling",
+        "For",
+        "weeks,",
+        "flasks.",
+        "was"
+      ],
+      "answers": [
+        "For three weeks, Owen was responsible for filling the flasks."
+      ],
+      "hideLine": 9,
+      "explain": "be responsible for 后面用 -ing：filling the flasks。"
+    },
+    {
+      "id": "good-at-solving.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "现在谁还在雾里？",
+      "options": [
+        "Greta",
+        "the two walkers",
+        "Priya"
+      ],
+      "answer": "Priya",
+      "explain": "徒步者自己回来了，普丽娅没有和他们一起。"
+    },
+    {
+      "id": "good-at-solving.st1.c4",
+      "afterLine": 16,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他每十秒吹一声，一连吹了四十分钟没停。",
+        "他每十秒喊一声，一连喊了四十分钟没停。",
+        "他每四十秒吹一声，吹了十分钟就停了。"
+      ],
+      "answer": "他每十秒吹一声，一连吹了四十分钟没停。",
+      "hideLine": 16,
+      "explain": "every ten seconds 是“每十秒”，without stopping 是“没有停”。"
+    },
+    {
+      "id": "good-at-solving.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "普丽娅是怎么走出来的？",
+      "options": [
+        "By asking the walkers",
+        "By using her radio",
+        "By following the sound"
+      ],
+      "answer": "By following the sound",
+      "explain": "她说自己是跟着那个调子走的；对讲机当时不好使。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "whistle",
+      "cn": "吹口哨"
+    },
+    {
+      "word": "rescue",
+      "cn": "救援"
+    },
+    {
+      "word": "stretcher",
+      "cn": "担架"
+    },
+    {
+      "word": "flask",
+      "cn": "保温壶"
+    },
+    {
+      "word": "fog",
+      "cn": "雾"
+    },
+    {
+      "word": "figure",
+      "cn": "身影"
+    },
+    {
+      "word": "tune",
+      "cn": "曲调"
+    }
+  ]
+}

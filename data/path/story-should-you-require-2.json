@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "should-you-require.st2",
+  "unit": "should-you-require",
+  "title": "A Perfect Complaint",
+  "titleCn": "完美的投诉信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "boss",
+      "name": "Mr Finch"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Finch, manager of the Grand Hotel, received forty complaints a week and usually answered none of them.",
+      "cn": "格兰德酒店的经理芬奇先生每周收到四十封投诉信，通常一封也不回。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then a letter arrived in blue ink, from a guest called Ada Byrne.",
+      "cn": "后来来了一封用蓝墨水写的信，写信的客人叫埃达·伯恩。"
+    },
+    {
+      "speaker": "ada",
+      "en": "\"Dear Mr Finch, I am writing with regard to the duck in my bathroom.\"",
+      "cn": "“尊敬的芬奇先生：我写信是关于我浴室里的那只鸭子。”"
+    },
+    {
+      "speaker": "ada",
+      "en": "\"It was courteous and very clean. I cannot say the same of the towels.\"",
+      "cn": "“它很有礼貌，也非常干净。毛巾可就谈不上了。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Finch stopped drinking his coffee.",
+      "cn": "芬奇先生放下了手里的咖啡。"
+    },
+    {
+      "speaker": "ada",
+      "en": "\"Had I been told that breakfast was a rumour, I would have brought a sandwich.\"",
+      "cn": "“要是有人告诉我早餐只是个传说，我就会自带三明治了。”"
+    },
+    {
+      "speaker": "ada",
+      "en": "\"Should you require proof, I enclose one egg. Please do not open it indoors.\"",
+      "cn": "“如您需要证据，随信附上鸡蛋一枚。请勿在室内打开。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He looked at the small box beside the letter and moved it carefully to the balcony.",
+      "cn": "他看了看信旁边的小盒子，小心翼翼地把它挪到了阳台上。"
+    },
+    {
+      "speaker": "ada",
+      "en": "\"I do not ask for compensation. I ask only that somebody read this to the end.\"",
+      "cn": "“我不要求赔偿，只求有人能把这封信读完。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He did. Then he read it to the cook, the cleaners and the man who fixed the lift.",
+      "cn": "他读完了。然后他又念给厨师、清洁工和修电梯的人听。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They laughed, and then they went quiet, because every word of it was true.",
+      "cn": "大家先是笑，接着都不说话了，因为信里句句属实。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By Friday, there were new towels, real eggs and a small pond for the duck.",
+      "cn": "到了周五，酒店有了新毛巾、像样的鸡蛋，还给鸭子修了个小池塘。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Finch tried to write a reply. He tore up nine of them.",
+      "cn": "芬奇先生试着写回信，撕掉了九封。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The tenth said: \"Dear Ms Byrne, would you like a job?\"",
+      "cn": "第十封写着：“尊敬的伯恩女士，您愿意来工作吗？”"
+    },
+    {
+      "speaker": "ada",
+      "en": "I complained about you for two pages, and you want to hire me?",
+      "cn": "我用两页纸投诉你们，你却想雇我？"
+    },
+    {
+      "speaker": "boss",
+      "en": "You noticed everything, and you made us want to be better. I can't teach that.",
+      "cn": "您什么都注意到了，还让我们想变得更好。这种本事我教不了。"
+    },
+    {
+      "speaker": "ada",
+      "en": "What would I do all day?",
+      "cn": "那我整天做什么？"
+    },
+    {
+      "speaker": "boss",
+      "en": "You'd answer the other thirty-nine.",
+      "cn": "您来回复另外那三十九封。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada thought about it. She had been unemployed since March, though she had not mentioned it.",
+      "cn": "埃达想了想。她从三月起就没有工作了，只是信里没提。"
+    },
+    {
+      "speaker": "ada",
+      "en": "I have one condition. The duck stays.",
+      "cn": "我有一个条件，鸭子得留下。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A year later, the hotel received only two complaints a week.",
+      "cn": "一年后，酒店每周只收到两封投诉信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Both of them were from people who wanted a longer reply.",
+      "cn": "两封都来自嫌回信太短的人。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "should-you-require.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "埃达真正不满意的是什么？",
+      "options": [
+        "The dirty towels.",
+        "The colour of the ink.",
+        "The noisy duck."
+      ],
+      "answer": "The dirty towels.",
+      "explain": "她说鸭子很干净，毛巾却不能这么说，意思是毛巾脏。"
+    },
+    {
+      "id": "should-you-require.st2.c2",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "员工们为什么安静下来？",
+      "options": [
+        "They were afraid of the duck.",
+        "They knew that the letter was right.",
+        "They could not understand it."
+      ],
+      "answer": "They knew that the letter was right.",
+      "explain": "原因就在后半句：every word of it was true。"
+    },
+    {
+      "id": "should-you-require.st2.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "up",
+        "them.",
+        "nine",
+        "He",
+        "of",
+        "tore"
+      ],
+      "answers": [
+        "He tore up nine of them."
+      ],
+      "hideLine": 13,
+      "explain": "tear up 是“撕碎”，宾语较长时放在 up 后面。"
+    },
+    {
+      "id": "should-you-require.st2.c4",
+      "afterLine": 16,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "您什么都没注意到，却让我们变得更好。这种本事我教不了。",
+        "您什么都注意到了，还让我们感觉更糟。这种事我做不到。",
+        "您什么都注意到了，还让我们想变得更好。这种本事我教不了。"
+      ],
+      "answer": "您什么都注意到了，还让我们想变得更好。这种本事我教不了。",
+      "hideLine": 16,
+      "explain": "noticed everything 是“什么都注意到了”，want to be better 是“想变得更好”。"
+    },
+    {
+      "id": "should-you-require.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "最后两封投诉说明了什么？",
+      "options": [
+        "Guests enjoyed Ada's letters.",
+        "Ada had stopped answering.",
+        "The towels were dirty again."
+      ],
+      "answer": "Guests enjoyed Ada's letters.",
+      "explain": "客人投诉的是回信不够长，可见他们很爱读埃达的信。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "with regard to",
+      "cn": "关于"
+    },
+    {
+      "word": "rumour",
+      "cn": "传闻"
+    },
+    {
+      "word": "enclose",
+      "cn": "随信附上"
+    },
+    {
+      "word": "compensation",
+      "cn": "赔偿"
+    },
+    {
+      "word": "condition",
+      "cn": "条件"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "id": "moving-and-moved.st1",
+  "unit": "moving-and-moved",
+  "title": "Five Stars for a Dream",
+  "titleCn": "给梦打了五颗星",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "felix",
+      "name": "Felix"
+    },
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Felix Marsh was the most feared film critic in the city.",
+      "cn": "费利克斯·马什是全城最让人害怕的影评人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One rainy Tuesday, he went to see a slow, quiet film called Grey Water.",
+      "cn": "一个下雨的星期二，他去看一部节奏缓慢、安安静静的电影，片名叫《灰水》。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The seat was soft, the cinema was warm, and the plot was about a man painting a fence.",
+      "cn": "座椅很软，影院很暖和，剧情讲的是一个男人刷篱笆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When the lights came on, Felix was wide awake and deeply moved.",
+      "cn": "灯亮起来时，费利克斯十分清醒，而且深受感动。"
+    },
+    {
+      "speaker": "felix",
+      "en": "A masterpiece! I've never seen such a fascinating film.",
+      "cn": "杰作！我从没看过这么引人入胜的电影。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He ran back to the office and wrote for two hours without stopping.",
+      "cn": "他跑回办公室，一口气写了两个小时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, his editor, Nora, called him to her desk.",
+      "cn": "第二天早上，编辑诺拉把他叫到办公桌前。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Felix, I loved your review, especially the part about the flying piano.",
+      "cn": "费利克斯，我很喜欢你的影评，尤其是会飞的钢琴那段。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Yes, that scene left me speechless.",
+      "cn": "是啊，那场戏让我说不出话来。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I saw Grey Water last night. There was a fence, but there wasn't a piano.",
+      "cn": "我昨晚看了《灰水》。里面有篱笆，可没有钢琴。"
+    },
+    {
+      "speaker": "felix",
+      "en": "What about the old lady who danced with the whales?",
+      "cn": "那跟鲸鱼跳舞的老太太呢？"
+    },
+    {
+      "speaker": "nora",
+      "en": "There were no whales either. Felix, did you fall asleep?",
+      "cn": "也没有鲸鱼。费利克斯，你是不是睡着了？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Felix turned red. He remembered the soft seat and the warm air.",
+      "cn": "费利克斯脸红了。他想起了柔软的座椅和暖烘烘的空气。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Then I gave five stars to my own dream. It's so embarrassing!",
+      "cn": "这么说，我给自己的梦打了五颗星。太丢人了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was too late to change anything, because the newspaper was already in the shops.",
+      "cn": "已经来不及改了，因为报纸已经摆进了商店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening the cinema was full, and people were confused but polite.",
+      "cn": "当晚影院坐满了人，大家一头雾水，却都很礼貌。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the phone rang. It was Ruth Bell, the director of Grey Water.",
+      "cn": "这时电话响了。来电的是《灰水》的导演露丝·贝尔。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Ms Bell, I'm terribly sorry. I can explain the piano.",
+      "cn": "贝尔女士，非常抱歉。钢琴的事我可以解释。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Please don't be sorry. My film was boring, and everybody knew it.",
+      "cn": "请别道歉。我的电影很无聊，大家都知道。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "But your dream is wonderful, and I'd like to buy it.",
+      "cn": "可你的梦很精彩，我想把它买下来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A year later, The Flying Piano won three prizes, and the script was by Felix Marsh.",
+      "cn": "一年后，《会飞的钢琴》拿了三个奖，编剧是费利克斯·马什。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Only one critic gave it a bad review. He said it was so exciting that he couldn't sleep.",
+      "cn": "只有一位影评人给了差评。他说片子太刺激，害得他睡不着。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "moving-and-moved.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "看完电影，费利克斯是什么反应？",
+      "options": [
+        "He was bored and angry.",
+        "He was moved and impressed.",
+        "He was too tired to speak."
+      ],
+      "answer": "He was moved and impressed.",
+      "explain": "deeply moved 是“深受感动”，他还称它是杰作。"
+    },
+    {
+      "id": "moving-and-moved.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "是啊，那场戏让我说不出话来。",
+        "是啊，那场戏让我笑出声来。",
+        "是啊，那场戏让我睡着了。"
+      ],
+      "answer": "是啊，那场戏让我说不出话来。",
+      "hideLine": 9,
+      "explain": "left me speechless 是“让我说不出话来”。"
+    },
+    {
+      "id": "moving-and-moved.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "诺拉为什么觉得费利克斯睡着了？",
+      "options": [
+        "He arrived late at the office.",
+        "He described things that were not in the film.",
+        "He forgot the name of the film."
+      ],
+      "answer": "He described things that were not in the film.",
+      "explain": "钢琴和鲸鱼都不在电影里。"
+    },
+    {
+      "id": "moving-and-moved.st1.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "boring,",
+        "knew",
+        "it.",
+        "and",
+        "was",
+        "My",
+        "film",
+        "everybody"
+      ],
+      "answers": [
+        "My film was boring, and everybody knew it."
+      ],
+      "hideLine": 19,
+      "explain": "说电影让人觉得无聊，用 boring；后半句的 it 指这件事。"
+    },
+    {
+      "id": "moving-and-moved.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "那位影评人为什么给了差评？",
+      "options": [
+        "The film copied Grey Water.",
+        "The film kept him awake.",
+        "The film had no music."
+      ],
+      "answer": "The film kept him awake.",
+      "explain": "so exciting that he couldn't sleep：太刺激，睡不着。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "critic",
+      "cn": "影评人"
+    },
+    {
+      "word": "plot",
+      "cn": "剧情"
+    },
+    {
+      "word": "masterpiece",
+      "cn": "杰作"
+    },
+    {
+      "word": "review",
+      "cn": "影评"
+    },
+    {
+      "word": "speechless",
+      "cn": "说不出话的"
+    },
+    {
+      "word": "whale",
+      "cn": "鲸鱼"
+    },
+    {
+      "word": "fence",
+      "cn": "篱笆"
+    },
+    {
+      "word": "script",
+      "cn": "剧本"
+    }
+  ]
+}

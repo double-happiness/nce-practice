@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "id": "if-so-why-not.st1",
+  "unit": "if-so-why-not",
+  "title": "Not Bad, Not Bad",
+  "titleCn": "还行",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "walter",
+      "name": "Walter"
+    },
+    {
+      "id": "george",
+      "name": "George"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Walter and George had met at the same pub every Thursday for forty years.",
+      "cn": "四十年来，沃尔特和乔治每周四都在同一家酒吧见面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa, the new barmaid, noticed that they only ever used two words.",
+      "cn": "新来的酒保罗莎发现，他们俩从头到尾只说一个词。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Not bad?",
+      "cn": "还行？"
+    },
+    {
+      "speaker": "george",
+      "en": "Not bad.",
+      "cn": "还行。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That was how they asked about each other's week.",
+      "cn": "他们就是这样问候对方这一周过得怎么样的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "George put a photo of his new granddaughter on the table.",
+      "cn": "乔治把刚出生的孙女的照片放在桌上。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Not bad!",
+      "cn": "还行啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He said it so loudly that a dog under the next table woke up.",
+      "cn": "他说得太响，邻桌底下的一条狗都醒了。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Is that all you're going to say? She's beautiful!",
+      "cn": "您就说这么一句？她多漂亮啊！"
+    },
+    {
+      "speaker": "walter",
+      "en": "I did say so.",
+      "cn": "我说了呀。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa began to listen more carefully, and she counted twelve different tones.",
+      "cn": "罗莎开始仔细听，数出了十二种不同的语气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A slow one meant the football had gone badly, and a short one meant it was raining.",
+      "cn": "说得慢，是球赛输惨了；说得短，是外面在下雨。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, in October, George came in alone and sat down with two glasses.",
+      "cn": "后来到了十月，乔治独自进来，摆了两只杯子坐下。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Is Walter all right?",
+      "cn": "沃尔特还好吗？"
+    },
+    {
+      "speaker": "george",
+      "en": "Hospital. His heart. They're operating tonight.",
+      "cn": "住院了，心脏的问题。今晚动手术。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Then why aren't you with him?",
+      "cn": "那您怎么没陪着他？"
+    },
+    {
+      "speaker": "george",
+      "en": "He told me to go to the pub. He said somebody had to.",
+      "cn": "他叫我来酒吧。他说总得有个人来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At ten o'clock the phone behind the bar rang, and Rosa picked it up.",
+      "cn": "十点钟，吧台后面的电话响了，罗莎接了起来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The voice was weak, but she knew it at once, so she held the phone out to George.",
+      "cn": "那声音很虚弱，但她一下就听出来了，于是把电话递给乔治。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Not bad.",
+      "cn": "还行。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "George tried to answer, but for the first time in forty years he couldn't.",
+      "cn": "乔治想回一句，可四十年来头一回说不出话。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "He says you're a stubborn old fool, and he has missed you terribly.",
+      "cn": "他说您是个倔老头，还说他想您想得厉害。"
+    },
+    {
+      "speaker": "walter",
+      "en": "He said all that?",
+      "cn": "他说了那么多？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "No, but I've learned to read between the lines.",
+      "cn": "没有，不过我学会听言外之意了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-so-why-not.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "沃尔特和乔治用“Not bad”在做什么？",
+      "options": [
+        "Ordering another drink",
+        "Complaining about the beer",
+        "Asking about each other's week"
+      ],
+      "answer": "Asking about each other's week",
+      "explain": "旁白说，他们就是这样询问对方这一周的。"
+    },
+    {
+      "id": "if-so-why-not.st1.c2",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "so.",
+        "did",
+        "I",
+        "say"
+      ],
+      "answers": [
+        "I did say so."
+      ],
+      "hideLine": 10,
+      "explain": "did 加强语气，“我确实说了”；so 代替前面说过的内容。"
+    },
+    {
+      "id": "if-so-why-not.st1.c3",
+      "afterLine": 17,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他叫我来酒吧。他说总得有个人来。",
+        "他叫我去医院。他说总得有个人陪。",
+        "他叫我回家。他说酒吧里没有人。"
+      ],
+      "answer": "他叫我来酒吧。他说总得有个人来。",
+      "hideLine": 17,
+      "explain": "go to the pub 是“去酒吧”，somebody had to 后面省略了 go。"
+    },
+    {
+      "id": "if-so-why-not.st1.c4",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "乔治为什么没有回答？",
+      "options": [
+        "He was angry with Walter",
+        "The phone had stopped working",
+        "He was too moved to speak"
+      ],
+      "answer": "He was too moved to speak",
+      "explain": "听到老友平安，四十年来第一次说不出话，是因为太激动。"
+    },
+    {
+      "id": "if-so-why-not.st1.c5",
+      "afterLine": 24,
+      "kind": "choice",
+      "prompt": "乔治真的说了罗莎转述的那些话吗？",
+      "options": [
+        "No, she was repeating Walter's joke",
+        "No, she put his silence into words",
+        "Yes, he whispered them to her"
+      ],
+      "answer": "No, she put his silence into words",
+      "explain": "罗莎说 No，她是读懂了他的沉默，替他说了出来。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "barmaid",
+      "cn": "女酒保"
+    },
+    {
+      "word": "tone",
+      "cn": "语气"
+    },
+    {
+      "word": "granddaughter",
+      "cn": "孙女"
+    },
+    {
+      "word": "operate",
+      "cn": "动手术"
+    },
+    {
+      "word": "stubborn",
+      "cn": "倔强的"
+    },
+    {
+      "word": "terribly",
+      "cn": "非常"
+    }
+  ]
+}

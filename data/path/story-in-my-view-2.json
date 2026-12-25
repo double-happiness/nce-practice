@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "id": "in-my-view.st2",
+  "unit": "in-my-view",
+  "title": "One Quiet Boy",
+  "titleCn": "一个安静的男孩",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "head",
+      "name": "Mr Fox"
+    },
+    {
+      "id": "mum",
+      "name": "Mrs Reed"
+    },
+    {
+      "id": "dad",
+      "name": "Mr Khan"
+    },
+    {
+      "id": "tom",
+      "name": "Tom"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The parents' meeting began at six, and by seven everyone was shouting.",
+      "cn": "家长会六点开始，到七点，人人都在大声嚷嚷。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was only one question: how long should the lunch break be?",
+      "cn": "只有一个问题：午休应该多长？"
+    },
+    {
+      "speaker": "mum",
+      "en": "An hour, of course! It is essential to eat slowly.",
+      "cn": "当然是一小时！细嚼慢咽非常重要。"
+    },
+    {
+      "speaker": "dad",
+      "en": "I disagree. Thirty minutes is enough; furthermore, they could go home earlier.",
+      "cn": "我不同意。三十分钟就够了，而且他们还能早点回家。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Some children don't want to go home earlier!",
+      "cn": "有些孩子可不想早回家！"
+    },
+    {
+      "speaker": "head",
+      "en": "Please, everyone. Let's look at the pros and cons.",
+      "cn": "各位，请安静。我们来看看利弊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Fox drew two columns on the board and soon ran out of space.",
+      "cn": "福克斯先生在黑板上画了两栏，很快就写不下了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind the crowd, a boy called Tom was cleaning the tables.",
+      "cn": "人群后面，一个叫汤姆的男孩正在擦桌子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was his turn that week, and he wanted to go home.",
+      "cn": "那周轮到他值日，他想回家了。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Experts say that children need more lessons.",
+      "cn": "专家说，孩子需要上更多的课。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Which experts? In my view, they need more fresh air!",
+      "cn": "哪些专家？依我看，他们需要更多新鲜空气！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tom put down his cloth and raised his hand. Nobody noticed.",
+      "cn": "汤姆放下抹布，举起了手。没有人注意到。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So he climbed onto a chair.",
+      "cn": "于是他爬上了一把椅子。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Excuse me. Has anyone here ever stood in the lunch queue?",
+      "cn": "打扰一下。这里有人排过午饭的队吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At last, the shouting stopped.",
+      "cn": "嚷嚷声终于停了。"
+    },
+    {
+      "speaker": "head",
+      "en": "What do you mean, Tom?",
+      "cn": "你是什么意思，汤姆？"
+    },
+    {
+      "speaker": "tom",
+      "en": "We wait for thirty-five minutes. Then we eat in five.",
+      "cn": "我们要排三十五分钟的队，然后五分钟吃完。"
+    },
+    {
+      "speaker": "tom",
+      "en": "We don't need a longer lunch. We need a second queue.",
+      "cn": "我们不需要更长的午休，我们需要再开一条队。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Reed looked at Mr Khan. Mr Khan looked at the floor.",
+      "cn": "里德太太看看卡恩先生，卡恩先生看看地板。"
+    },
+    {
+      "speaker": "mum",
+      "en": "Therefore, the answer is...",
+      "cn": "所以，答案是……"
+    },
+    {
+      "speaker": "dad",
+      "en": "Another table and one more cook.",
+      "cn": "多一张桌子，再加一名厨师。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Fox wiped the whole board clean and wrote four words: \"Ask the children first.\"",
+      "cn": "福克斯先生把整块黑板擦干净，写下一行字：“先问问孩子。”"
+    },
+    {
+      "speaker": "tom",
+      "en": "Can I go home now? You're all standing on my clean floor.",
+      "cn": "我现在能回家了吗？你们都踩在我刚擦干净的地板上呢。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "in-my-view.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "家长们在争论什么？",
+      "options": [
+        "What the canteen should cook.",
+        "How long lunch should last.",
+        "When the meeting should end."
+      ],
+      "answer": "How long lunch should last.",
+      "explain": "唯一的问题是午休应该多长。"
+    },
+    {
+      "id": "in-my-view.st2.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "哪些孩子？依我看，他们需要更多新书！",
+        "哪些专家？依我看，他们需要更多考试！",
+        "哪些专家？依我看，他们需要更多新鲜空气！"
+      ],
+      "answer": "哪些专家？依我看，他们需要更多新鲜空气！",
+      "hideLine": 11,
+      "explain": "Which experts 是“哪些专家”，fresh air 是“新鲜空气”。"
+    },
+    {
+      "id": "in-my-view.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "汤姆为什么要爬上椅子？",
+      "options": [
+        "He was cleaning the lamp.",
+        "Nobody had noticed his raised hand.",
+        "He wanted to see the board better."
+      ],
+      "answer": "Nobody had noticed his raised hand.",
+      "explain": "他先举了手，但没有人注意到。"
+    },
+    {
+      "id": "in-my-view.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "need",
+        "a",
+        "second",
+        "We",
+        "queue."
+      ],
+      "answers": [
+        "We need a second queue."
+      ],
+      "hideLine": 18,
+      "explain": "need 后面直接接名词，a second queue 指再多一条队。"
+    },
+    {
+      "id": "in-my-view.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "这个故事说明了什么？",
+      "options": [
+        "Experts always know best.",
+        "It is wise to ask the people who are affected.",
+        "Lunch breaks should be much longer."
+      ],
+      "answer": "It is wise to ask the people who are affected.",
+      "explain": "真正排队的是学生，问他们一句就找到了答案。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "column",
+      "cn": "栏；列"
+    },
+    {
+      "word": "canteen",
+      "cn": "食堂"
+    },
+    {
+      "word": "queue",
+      "cn": "队伍"
+    },
+    {
+      "word": "cloth",
+      "cn": "抹布"
+    },
+    {
+      "word": "climb",
+      "cn": "爬"
+    },
+    {
+      "word": "affected",
+      "cn": "受影响的"
+    }
+  ]
+}

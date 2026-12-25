@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "places-where",
+  "points": [
+    {
+      "id": "places-where.g1",
+      "title": "可以省掉的 that：the app I use",
+      "explain": "看关系词后面有没有自己的主语。the app that I use：后面有 I，that 是 use 的宾语，可以省。the app that helps me：后面直接是动词，that 是主语，不能省。中文说“我用的应用”，英语把“我用的”放到名词后面，也不再加 it。",
+      "pattern": "名词 +（that / which / who）+ 主语 + 动词",
+      "examples": [
+        {
+          "en": "The film we watched last night was very long.",
+          "cn": "我们昨晚看的电影很长。"
+        },
+        {
+          "en": "I still have the watch my father gave me.",
+          "cn": "我还留着父亲送我的手表。"
+        },
+        {
+          "en": "The woman you spoke to is our manager.",
+          "cn": "和你说话的那位女士是我们经理。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The book I bought it was cheap.",
+          "right": "The book I bought was cheap.",
+          "why": "the book 已经是 bought 的宾语，不能再加 it。"
+        },
+        {
+          "wrong": "I know a man speaks six languages.",
+          "right": "I know a man who speaks six languages.",
+          "why": "后面直接是动词 speaks，who 是主语，不能省。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "places-where.g1.q1",
+          "stem": "The cake ___ was delicious.",
+          "cn": "",
+          "options": [
+            "which you made it",
+            "you made it",
+            "made you it",
+            "you made"
+          ],
+          "answer": "you made",
+          "explain": "cake 就是 made 的宾语，后面不再加 it。"
+        },
+        {
+          "id": "places-where.g1.q2",
+          "stem": "I need a phone ___ takes good photos.",
+          "cn": "",
+          "options": [
+            "that",
+            "it",
+            "where",
+            "what"
+          ],
+          "answer": "that",
+          "explain": "后面是动词 takes，要有关系词作主语，用 that。"
+        },
+        {
+          "id": "places-where.g1.q3",
+          "stem": "The song ___ is from the 1970s.",
+          "cn": "",
+          "options": [
+            "we're listening",
+            "we're listening to it",
+            "we're listening to",
+            "listening we"
+          ],
+          "answer": "we're listening to",
+          "explain": "listen 要带 to，而且句尾不加 it。"
+        }
+      ],
+      "related": [
+        "定语从句"
+      ]
+    },
+    {
+      "id": "places-where.g2",
+      "title": "说明地点、时间和“谁的”：where / when / whose",
+      "explain": "where 和 when 后面接一个意思完整的句子，相当于 in that place、at that time。whose 后面紧跟名词，相当于 his、her、their。注意：地点后面不一定用 where，如果从句缺的是宾语或主语，要用 that / which 或省略。",
+      "pattern": "地点 + where + 句子；时间 + when + 句子；人或物 + whose + 名词 + ……",
+      "examples": [
+        {
+          "en": "That's the school where my parents met.",
+          "cn": "那就是我父母相识的学校。"
+        },
+        {
+          "en": "Summer is the season when we sell the most fans.",
+          "cn": "夏天是我们风扇卖得最好的季节。"
+        },
+        {
+          "en": "I have a friend whose brother is a pilot.",
+          "cn": "我有个朋友，他哥哥是飞行员。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This is the park which we play football.",
+          "right": "This is the park where we play football.",
+          "why": "we play football 意思完整，缺的是“在那里”，用 where。"
+        },
+        {
+          "wrong": "I met a man who his car was stolen.",
+          "right": "I met a man whose car was stolen.",
+          "why": "“他的车”用 whose car，不说 who his car。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "places-where.g2.q1",
+          "stem": "This is the kitchen ___ my grandmother taught me to cook.",
+          "cn": "",
+          "options": [
+            "whose",
+            "when",
+            "which",
+            "where"
+          ],
+          "answer": "where",
+          "explain": "从句意思完整，说明在什么地方，用 where。"
+        },
+        {
+          "id": "places-where.g2.q2",
+          "stem": "The girl ___ bike was stolen is crying.",
+          "cn": "",
+          "options": [
+            "whose",
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": "whose",
+          "explain": "“女孩的自行车”，后面紧跟名词 bike，用 whose。"
+        },
+        {
+          "id": "places-where.g2.q3",
+          "stem": "Do you remember the evening ___ we got lost?",
+          "cn": "",
+          "options": [
+            "whose",
+            "which",
+            "when",
+            "where"
+          ],
+          "answer": "when",
+          "explain": "the evening 是时间，从句意思完整，用 when。"
+        }
+      ],
+      "related": [
+        "定语从句"
+      ]
+    },
+    {
+      "id": "places-where.g3",
+      "title": "把介词留在句尾：the site I was looking for",
+      "explain": "look for、talk about、live with 这类搭配，变成定语从句时，介词留在原处，常常落在句尾。中文没有这个介词，所以很容易漏。口语里几乎都这样说；the site for which I was looking 很正式，认识即可。",
+      "pattern": "名词 + 主语 + 动词 + 介词",
+      "examples": [
+        {
+          "en": "These are the friends I travel with.",
+          "cn": "这些是和我一起旅行的朋友。"
+        },
+        {
+          "en": "Is this the bus you were waiting for?",
+          "cn": "这是你在等的那班公交车吗？"
+        },
+        {
+          "en": "The hotel we stayed at had no lift.",
+          "cn": "我们住的那家酒店没有电梯。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "That's the house I live.",
+          "right": "That's the house I live in.",
+          "why": "live 是“住在……里”，in 不能丢。"
+        },
+        {
+          "wrong": "She's the teacher I told you about her.",
+          "right": "She's the teacher I told you about.",
+          "why": "the teacher 就是 about 的宾语，不再加 her。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "places-where.g3.q1",
+          "stem": "The chair he is sitting ___ is broken.",
+          "cn": "",
+          "options": [
+            "at him",
+            "in it",
+            "on",
+            "on it"
+          ],
+          "answer": "on",
+          "explain": "sit on the chair，介词 on 留在后面，不再加 it。"
+        },
+        {
+          "id": "places-where.g3.q2",
+          "stem": "Who was the man you were talking ___?",
+          "cn": "",
+          "options": [
+            "to",
+            "to him",
+            "at him",
+            "him"
+          ],
+          "answer": "to",
+          "explain": "talk to somebody，to 不能丢，也不加 him。"
+        },
+        {
+          "id": "places-where.g3.q3",
+          "stem": "This is the job I've always dreamed ___.",
+          "cn": "",
+          "options": [
+            "on it",
+            "it",
+            "of",
+            "of it"
+          ],
+          "answer": "of",
+          "explain": "dream of 是固定搭配，of 留在句尾。"
+        }
+      ],
+      "related": [
+        "定语从句",
+        "动词介词搭配"
+      ]
+    }
+  ]
+}

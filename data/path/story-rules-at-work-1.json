@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "rules-at-work.st1",
+  "unit": "rules-at-work",
+  "title": "The New Guard",
+  "titleCn": "新来的保安",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    },
+    {
+      "id": "stone",
+      "name": "Mrs Stone"
+    },
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "visitor",
+      "name": "Man in a grey coat"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It was Oscar's first morning as a security guard.",
+      "cn": "这是奥斯卡当保安的第一个早晨。"
+    },
+    {
+      "speaker": "ella",
+      "en": "The rule is simple. Nobody is allowed to go up without a badge.",
+      "cn": "规定很简单：没有工作证，谁也不许上楼。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Nobody? Not even the managers?",
+      "cn": "谁都不行？连经理也不行？"
+    },
+    {
+      "speaker": "ella",
+      "en": "Nobody. People without a badge have to sign the visitors' book.",
+      "cn": "谁都不行。没带证件的人必须在访客登记簿上签名。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At half past eight, a woman in running shoes walked quickly to the lift.",
+      "cn": "八点半，一位穿跑鞋的女士快步走向电梯。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Excuse me, madam. Could I see your badge?",
+      "cn": "打扰一下，女士。能看一下您的工作证吗？"
+    },
+    {
+      "speaker": "stone",
+      "en": "Oh dear, I left it on the kitchen table. I'm late for a meeting.",
+      "cn": "哎呀，我忘在厨房桌子上了。我开会要迟到了。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "I'm sorry, but you're supposed to sign in here.",
+      "cn": "很抱歉，按规定您要在这里登记。"
+    },
+    {
+      "speaker": "stone",
+      "en": "Do you know who I am?",
+      "cn": "你知道我是谁吗？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "No, madam, so I really need your name.",
+      "cn": "不知道，女士，所以我才需要您的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The hall went quiet. Ella's face turned red.",
+      "cn": "大厅安静下来，埃拉的脸红了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The woman wrote \"Helen Stone\" and, in the next box, \"President\".",
+      "cn": "那位女士写下“海伦·斯通”，又在下一栏写了“总裁”。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Thank you, Mrs Stone. You needn't sign out if you bring your badge back.",
+      "cn": "谢谢您，斯通女士。如果您把工作证取来，就不必签离了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At that moment, a man in a grey coat was walking past them to the stairs.",
+      "cn": "就在这时，一个穿灰外套的男人正从他们旁边走向楼梯。"
+    },
+    {
+      "speaker": "visitor",
+      "en": "Good morning! I work with Mrs Stone. She knows me well.",
+      "cn": "早上好！我和斯通女士一起工作，她跟我很熟。"
+    },
+    {
+      "speaker": "stone",
+      "en": "That's strange. I have never seen you before.",
+      "cn": "真奇怪，我从来没见过你。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man ran out of the door and dropped a bag with two laptops in it.",
+      "cn": "那人冲出门去，掉下一个装着两台笔记本电脑的包。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Those are from the second floor!",
+      "cn": "那是三楼的电脑！"
+    },
+    {
+      "speaker": "stone",
+      "en": "Oscar, yesterday I had to choose between you and a machine at the door.",
+      "cn": "奥斯卡，昨天我得在你和一台门禁机之间作选择。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "And what did you decide, madam?",
+      "cn": "那您是怎么决定的，女士？"
+    },
+    {
+      "speaker": "stone",
+      "en": "I chose the machine, but I've just changed my mind.",
+      "cn": "我选了机器，不过我刚刚改了主意。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "rules-at-work.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "没带工作证的人要怎么做？",
+      "options": [
+        "Call a manager",
+        "Sign the visitors' book",
+        "Go home for the badge"
+      ],
+      "answer": "Sign the visitors' book",
+      "explain": "埃拉说要在访客登记簿上签名。"
+    },
+    {
+      "id": "rules-at-work.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "but",
+        "sign",
+        "in",
+        "to",
+        "here.",
+        "I'm",
+        "you're",
+        "supposed",
+        "sorry,"
+      ],
+      "answers": [
+        "I'm sorry, but you're supposed to sign in here."
+      ],
+      "hideLine": 8,
+      "explain": "be supposed to 后面接动词原形 sign。"
+    },
+    {
+      "id": "rules-at-work.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "这位女士是什么人？",
+      "options": [
+        "A delivery driver",
+        "The head of the company",
+        "A new guard"
+      ],
+      "answer": "The head of the company",
+      "explain": "她在登记簿上写了 President，即公司总裁。"
+    },
+    {
+      "id": "rules-at-work.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "从哪里能看出那个男人在说谎？",
+      "options": [
+        "Mrs Stone didn't know him.",
+        "He signed the wrong book.",
+        "He forgot his coat."
+      ],
+      "answer": "Mrs Stone didn't know him.",
+      "explain": "他说斯通女士跟他很熟，可她从来没见过他。"
+    },
+    {
+      "id": "rules-at-work.st1.c5",
+      "afterLine": 21,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我选了你，而且不会改变主意。",
+        "我选了机器，但它刚刚坏了。",
+        "我选了机器，不过我刚刚改了主意。"
+      ],
+      "answer": "我选了机器，不过我刚刚改了主意。",
+      "hideLine": 21,
+      "explain": "chose the machine 是“选了机器”，changed my mind 是“改主意”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "guard",
+      "cn": "保安"
+    },
+    {
+      "word": "badge",
+      "cn": "工作证"
+    },
+    {
+      "word": "sign in",
+      "cn": "登记；签到"
+    },
+    {
+      "word": "president",
+      "cn": "总裁"
+    },
+    {
+      "word": "be late for",
+      "cn": "迟到"
+    },
+    {
+      "word": "change my mind",
+      "cn": "改变主意"
+    }
+  ]
+}

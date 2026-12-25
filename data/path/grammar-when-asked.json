@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "unit": "when-asked",
+  "points": [
+    {
+      "id": "when-asked.g1",
+      "title": "省掉主语和 be：when asked, while waiting",
+      "explain": "时间、条件、让步从句的主语如果和主句一样，动词又带 be，就可以把“主语 + be”一起省掉。When she was asked, she smiled 变成 When asked, she smiled。剩下的部分可以是过去分词（被动）、-ing（主动）、形容词或介词短语，例如 although tired、while on holiday。",
+      "pattern": "when / while / if / although + -ing / 过去分词 / 形容词 / 介词短语",
+      "examples": [
+        {
+          "en": "When heated, the metal changes colour.",
+          "cn": "这种金属受热时会变色。"
+        },
+        {
+          "en": "While cooking dinner, I listened to the news.",
+          "cn": "我一边做晚饭，一边听新闻。"
+        },
+        {
+          "en": "Although expensive, the shoes lasted ten years.",
+          "cn": "这双鞋虽然贵，却穿了十年。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "When asking for his name, he said nothing.",
+          "right": "When asked for his name, he said nothing.",
+          "why": "他是被人问，用过去分词 asked。"
+        },
+        {
+          "wrong": "During waiting for you, I read the menu.",
+          "right": "While waiting for you, I read the menu.",
+          "why": "during 是介词，后面接名词；接 -ing 用 while。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "when-asked.g1.q1",
+          "stem": "When ___ with cream, this soup is delicious.",
+          "cn": "",
+          "options": [
+            "serves",
+            "served",
+            "serving",
+            "serve"
+          ],
+          "answer": "served",
+          "explain": "汤是被端上来的，用过去分词 served。"
+        },
+        {
+          "id": "when-asked.g1.q2",
+          "stem": "While ___ the stairs, he found an old coin.",
+          "cn": "",
+          "options": [
+            "clean",
+            "cleaned",
+            "cleans",
+            "cleaning"
+          ],
+          "answer": "cleaning",
+          "explain": "他主动打扫，用 -ing。"
+        },
+        {
+          "id": "when-asked.g1.q3",
+          "stem": "___ ill, she went to work.",
+          "cn": "",
+          "options": [
+            "Despite",
+            "In spite",
+            "Although",
+            "During"
+          ],
+          "answer": "Although",
+          "explain": "后面是形容词 ill，用 although；despite 后面要接名词或 -ing。"
+        }
+      ],
+      "related": [
+        "状语从句",
+        "时间状语从句",
+        "非谓语动词(分词)"
+      ]
+    },
+    {
+      "id": "when-asked.g2",
+      "title": "省掉的是谁？必须和主句主语一致",
+      "explain": "省略之后，读者会自动把主句的主语补回去。While waiting for the bus, my phone rang 读起来就成了“我的手机在等车”。主语不同时不能省，要写出完整从句：While I was waiting for the bus, my phone rang。写完可以把主句主语放回从句检查一遍。",
+      "pattern": "While / When (I was) …, I …（主语相同才能省）",
+      "examples": [
+        {
+          "en": "While driving home, she hit a tree.",
+          "cn": "她开车回家时撞上了一棵树。"
+        },
+        {
+          "en": "While she was driving home, a tree fell on the road.",
+          "cn": "她开车回家时，一棵树倒在了路上。"
+        },
+        {
+          "en": "When closed, the box looks empty.",
+          "cn": "盒子盖上的时候，看起来是空的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "When crossing the road, a car nearly hit me.",
+          "right": "When I was crossing the road, a car nearly hit me.",
+          "why": "过马路的是我，不是车，主语不同不能省。"
+        },
+        {
+          "wrong": "Although tired, the work was finished by her.",
+          "right": "Although tired, she finished the work.",
+          "why": "累的是她，主句主语也要用 she。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "when-asked.g2.q1",
+          "stem": "While walking in the park, ___.",
+          "cn": "",
+          "options": [
+            "my keys were lost",
+            "a dog bit me",
+            "it started to rain",
+            "I lost my keys"
+          ],
+          "answer": "I lost my keys",
+          "explain": "散步的是“我”，主句主语必须是 I。"
+        },
+        {
+          "id": "when-asked.g2.q2",
+          "stem": "When ___, the phone turns itself off.",
+          "cn": "",
+          "options": [
+            "it drop",
+            "I drop it was",
+            "dropping by me",
+            "dropped"
+          ],
+          "answer": "dropped",
+          "explain": "手机被摔，主句主语是 the phone，省略后只留过去分词 dropped。"
+        },
+        {
+          "id": "when-asked.g2.q3",
+          "stem": "___, my mother called me.",
+          "cn": "我正在做饭，妈妈给我打来了电话。",
+          "options": [
+            "When cooking",
+            "While I was cooking",
+            "While cooking dinner for her",
+            "While in my kitchen cooking"
+          ],
+          "answer": "While I was cooking",
+          "explain": "做饭的是我，打电话的是妈妈，主语不同，从句要写完整。"
+        }
+      ],
+      "related": [
+        "状语从句",
+        "非谓语动词(分词)"
+      ]
+    },
+    {
+      "id": "when-asked.g3",
+      "title": "固定的短说法：if possible, once completed, unless otherwise stated",
+      "explain": "if、where、as、once、unless 后面也可以这样省，很多已经成了固定说法，常见于通知、说明和邮件：if possible、if necessary、where possible、as expected、once completed、unless otherwise stated。possible 前面省的是 it is；once 和 unless 后面常接过去分词，表示被动。",
+      "pattern": "if / where + possible、necessary；once / unless + 过去分词；as + expected、planned",
+      "examples": [
+        {
+          "en": "Please pay in cash if possible.",
+          "cn": "如果可以，请付现金。"
+        },
+        {
+          "en": "Once opened, the milk must be kept cold.",
+          "cn": "牛奶一旦开封，必须冷藏。"
+        },
+        {
+          "en": "The bridge opened in May, as planned.",
+          "cn": "大桥按计划在五月开通。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Come early if it possible.",
+          "right": "Come early if possible.",
+          "why": "要么说完整的 if it is possible，要么把 it is 都省掉。"
+        },
+        {
+          "wrong": "Once signing, the contract cannot be changed.",
+          "right": "Once signed, the contract cannot be changed.",
+          "why": "合同是被签的，用过去分词 signed。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "when-asked.g3.q1",
+          "stem": "Do not speak unless ___ to.",
+          "cn": "",
+          "options": [
+            "speaking",
+            "speak",
+            "spoke",
+            "spoken"
+          ],
+          "answer": "spoken",
+          "explain": "意思是“除非有人跟你说话”，是被动，用 spoken。"
+        },
+        {
+          "id": "when-asked.g3.q2",
+          "stem": "The train arrived two hours late, ___ expected.",
+          "cn": "",
+          "options": [
+            "than",
+            "like",
+            "so",
+            "as"
+          ],
+          "answer": "as",
+          "explain": "“不出所料”是 as expected，省掉了 it was。"
+        },
+        {
+          "id": "when-asked.g3.q3",
+          "stem": "If ___, take a taxi and keep the receipt.",
+          "cn": "",
+          "options": [
+            "necessity",
+            "necessarily",
+            "it necessary",
+            "necessary"
+          ],
+          "answer": "necessary",
+          "explain": "if (it is) necessary 省略后只留形容词。"
+        }
+      ],
+      "related": [
+        "状语从句",
+        "条件句"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "if-i-were-you.st2",
+  "unit": "if-i-were-you",
+  "title": "Invisible on Tuesday",
+  "titleCn": "隐身的星期二",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "felix",
+      "name": "Felix"
+    },
+    {
+      "id": "cat",
+      "name": "Cat"
+    },
+    {
+      "id": "dana",
+      "name": "Dana"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Felix worked in a big, busy office. He often had the same dream.",
+      "cn": "费利克斯在一间又大又忙的办公室上班。他常做同一个白日梦。"
+    },
+    {
+      "speaker": "felix",
+      "en": "If I were invisible, I would have so much fun!",
+      "cn": "如果我能隐身，那该多好玩啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday night, a black cat sat down outside his window.",
+      "cn": "星期一晚上，一只黑猫坐在了他的窗外。"
+    },
+    {
+      "speaker": "cat",
+      "en": "You can have your wish, but only for one day.",
+      "cn": "你的愿望可以实现，不过只有一天。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, Felix looked in the mirror and saw only the wall.",
+      "cn": "第二天早上，费利克斯照镜子，只看到了墙。"
+    },
+    {
+      "speaker": "felix",
+      "en": "It worked! Today I will hear everybody's secrets.",
+      "cn": "成功了！今天我要听遍每个人的秘密。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He walked into the office, and nobody said good morning.",
+      "cn": "他走进办公室，没有人说早上好。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Of course. They can't see me.",
+      "cn": "当然了，他们看不见我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He sat in a meeting for an hour. Nobody asked for his opinion.",
+      "cn": "他开了一个小时的会，没有人问他的意见。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At lunch, he sat next to Dana, but she just read her book.",
+      "cn": "午饭时他坐在达娜旁边，但她只顾看书。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By five o'clock, he knew no secrets, and he felt strange.",
+      "cn": "到了五点，他一个秘密也没听到，心里怪怪的。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Nobody has looked for me. Has anybody noticed at all?",
+      "cn": "没有人找过我。到底有没有人注意到？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night, the cat came back.",
+      "cn": "那天晚上，猫又来了。"
+    },
+    {
+      "speaker": "cat",
+      "en": "Well? How was your special day?",
+      "cn": "怎么样？你这特别的一天过得如何？"
+    },
+    {
+      "speaker": "felix",
+      "en": "It was just like every other day. That's the problem.",
+      "cn": "跟平时每一天都一样。问题就在这里。"
+    },
+    {
+      "speaker": "cat",
+      "en": "If I were you, I'd say good morning first.",
+      "cn": "我要是你，我会先跟别人说早上好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Wednesday, Felix took a deep breath at the office door.",
+      "cn": "星期三，费利克斯在办公室门口深吸了一口气。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Good morning, Dana! Is that book any good?",
+      "cn": "早上好，达娜！那本书好看吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dana looked up and smiled.",
+      "cn": "达娜抬起头，笑了。"
+    },
+    {
+      "speaker": "dana",
+      "en": "It's wonderful. Hey, I looked for you yesterday! Where were you?",
+      "cn": "好看极了。对了，我昨天找你来着！你去哪儿了？"
+    },
+    {
+      "speaker": "felix",
+      "en": "Oh, I was here. But I think today will be better.",
+      "cn": "哦，我在啊。不过我想今天会更好。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "if-i-were-you.st2.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你的愿望可以实现，不过只有一天。",
+        "你有很多愿望，不过今天只能选一个。",
+        "你可以许一个愿望，但要等一天。"
+      ],
+      "answer": "你的愿望可以实现，不过只有一天。",
+      "hideLine": 4,
+      "explain": "only for one day 是“只有一天”。"
+    },
+    {
+      "id": "if-i-were-you.st2.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "费利克斯觉得为什么没人跟他打招呼？",
+      "options": [
+        "Because he is invisible",
+        "Because he is late",
+        "Because they are angry"
+      ],
+      "answer": "Because he is invisible",
+      "explain": "他说 They can't see me，因为他隐身了。"
+    },
+    {
+      "id": "if-i-were-you.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "费利克斯为什么不高兴？",
+      "options": [
+        "His day was the same as usual",
+        "The cat was late",
+        "He heard a terrible secret"
+      ],
+      "answer": "His day was the same as usual",
+      "explain": "他说这天和其他每一天一样，说明平时也没人注意他。"
+    },
+    {
+      "id": "if-i-were-you.st2.c4",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "looked",
+        "you",
+        "for",
+        "yesterday!",
+        "I"
+      ],
+      "answers": [
+        "I looked for you yesterday!"
+      ],
+      "hideLine": 20,
+      "explain": "look for 是“寻找”，时间词 yesterday 放在句尾。"
+    },
+    {
+      "id": "if-i-were-you.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "达娜的话说明了什么？",
+      "options": [
+        "Dana saw the cat",
+        "Somebody did look for Felix",
+        "Dana hates her book"
+      ],
+      "answer": "Somebody did look for Felix",
+      "explain": "她说 I looked for you yesterday，说明昨天其实有人找过他。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "invisible",
+      "cn": "隐形的"
+    },
+    {
+      "word": "wish",
+      "cn": "愿望"
+    },
+    {
+      "word": "mirror",
+      "cn": "镜子"
+    },
+    {
+      "word": "secret",
+      "cn": "秘密"
+    },
+    {
+      "word": "notice",
+      "cn": "注意到"
+    },
+    {
+      "word": "take a deep breath",
+      "cn": "深吸一口气"
+    }
+  ]
+}

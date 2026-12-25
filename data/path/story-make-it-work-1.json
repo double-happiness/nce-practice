@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "make-it-work.st1",
+  "unit": "make-it-work",
+  "title": "The Tea Between Them",
+  "titleCn": "两派之间的茶",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "marcus",
+      "name": "Marcus"
+    },
+    {
+      "id": "ines",
+      "name": "Ines"
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Marcus and Ines were designing a playground together, but they had stopped talking.",
+      "cn": "马库斯和伊内丝正在一起设计一个游乐场，可他们已经不说话了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marcus's side wanted a tower. Ines's side wanted a garden.",
+      "cn": "马库斯那一派想要一座塔，伊内丝那一派想要一个花园。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "Tell Ines that children need to climb.",
+      "cn": "告诉伊内丝，孩子们需要攀爬。"
+    },
+    {
+      "speaker": "ines",
+      "en": "Tell Marcus that children need some shade.",
+      "cn": "告诉马库斯，孩子们需要阴凉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Between them sat Ruth. She was the quietest person in the office.",
+      "cn": "露丝坐在他们中间。她是办公室里最安静的人。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "Ruth, you never give an opinion. Could you just make the tea?",
+      "cn": "露丝，你从来不发表意见。你就泡泡茶行吗？"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Of course. How do you like it?",
+      "cn": "当然可以。你想怎么喝？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every afternoon at three, Ruth put one teapot on each side of the room.",
+      "cn": "每天下午三点，露丝在房间两边各放一把茶壶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, on Thursday, she put only one pot in the middle.",
+      "cn": "到了星期四，她只在中间放了一把茶壶。"
+    },
+    {
+      "speaker": "ines",
+      "en": "Where's our teapot, Ruth?",
+      "cn": "露丝，我们的茶壶呢？"
+    },
+    {
+      "speaker": "ruth",
+      "en": "I'm so sorry. I'm afraid it broke, so you'll have to share this one.",
+      "cn": "真对不起，它恐怕是摔坏了，你们只好共用这一把。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marcus reached for the pot at the same time as Ines.",
+      "cn": "马库斯和伊内丝同时伸手去拿茶壶。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "After you.",
+      "cn": "你先请。"
+    },
+    {
+      "speaker": "ines",
+      "en": "Thank you. Is that your tower? It looks like a tree.",
+      "cn": "谢谢。那是你设计的塔？看着像棵树。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marcus looked at his drawing for a long time.",
+      "cn": "马库斯盯着自己的图看了很久。"
+    },
+    {
+      "speaker": "marcus",
+      "en": "A tree. We could make it a tree, with a real garden around the bottom!",
+      "cn": "一棵树。我们可以把它做成树，下面围一圈真正的花园！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By five o'clock, both sides were drawing on the same sheet of paper.",
+      "cn": "到五点时，两派人已经在同一张纸上画图了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, Ines went into the kitchen to wash the cups.",
+      "cn": "那天傍晚，伊内丝去厨房洗杯子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The second teapot was in the cupboard, and there was nothing wrong with it.",
+      "cn": "第二把茶壶就在柜子里，好好的，一点没坏。"
+    },
+    {
+      "speaker": "ines",
+      "en": "Ruth! You said it was broken.",
+      "cn": "露丝！你说它坏了的。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Something was broken, but it wasn't the teapot.",
+      "cn": "是有东西坏了，不过不是茶壶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ines closed the cupboard and never told anyone.",
+      "cn": "伊内丝关上柜门，从没告诉任何人。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "make-it-work.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "这两个人是怎么沟通的？",
+      "options": [
+        "face to face",
+        "through other people",
+        "by phone"
+      ],
+      "answer": "through other people",
+      "explain": "他们都说“告诉某某”，说明在让别人传话。"
+    },
+    {
+      "id": "make-it-work.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "每天下午三点，露丝在房间中间放一把茶壶。",
+        "每天下午两点，露丝给每个人倒一杯茶。",
+        "每天下午三点，露丝在房间两边各放一把茶壶。"
+      ],
+      "answer": "每天下午三点，露丝在房间两边各放一把茶壶。",
+      "hideLine": 8,
+      "explain": "one teapot on each side 是“两边各一把茶壶”。"
+    },
+    {
+      "id": "make-it-work.st1.c3",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "新设计是怎么来的？",
+      "options": [
+        "Ruth drew a new plan.",
+        "Marcus copied another playground.",
+        "Ines said the tower looked like a tree."
+      ],
+      "answer": "Ines said the tower looked like a tree.",
+      "explain": "伊内丝说塔看着像树，马库斯由此有了新点子。"
+    },
+    {
+      "id": "make-it-work.st1.c4",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "露丝为什么把第二把茶壶收起来？",
+      "options": [
+        "to stop people drinking tea",
+        "to get both sides to meet",
+        "to save some tea"
+      ],
+      "answer": "to get both sides to meet",
+      "explain": "只剩一把茶壶，两派就得走到一起，重新说话。"
+    },
+    {
+      "id": "make-it-work.st1.c5",
+      "afterLine": 22,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "cupboard",
+        "Ines",
+        "told",
+        "the",
+        "anyone.",
+        "never",
+        "closed",
+        "and"
+      ],
+      "answers": [
+        "Ines closed the cupboard and never told anyone."
+      ],
+      "hideLine": 22,
+      "explain": "and 连接两个动作：先 closed，再 never told。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "playground",
+      "cn": "游乐场"
+    },
+    {
+      "word": "shade",
+      "cn": "阴凉"
+    },
+    {
+      "word": "teapot",
+      "cn": "茶壶"
+    },
+    {
+      "word": "sheet",
+      "cn": "一张（纸）"
+    },
+    {
+      "word": "cupboard",
+      "cn": "柜子"
+    },
+    {
+      "word": "opinion",
+      "cn": "意见"
+    }
+  ]
+}

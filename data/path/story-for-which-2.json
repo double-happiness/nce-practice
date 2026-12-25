@@ -1,0 +1,254 @@
+{
+  "format": 1,
+  "id": "for-which.st2",
+  "unit": "for-which",
+  "title": "Side Effect Number Nine",
+  "titleCn": "第九种副作用",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lin",
+      "name": "Dr Lin"
+    },
+    {
+      "id": "george",
+      "name": "George"
+    },
+    {
+      "id": "petra",
+      "name": "Petra"
+    },
+    {
+      "id": "boss",
+      "name": "Mr Vance"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The new tablets were meant for people suffering from chronic knee pain.",
+      "cn": "这种新药片是给慢性膝盖疼的人用的。"
+    },
+    {
+      "speaker": "lin",
+      "en": "Good morning, George. How are your knees this week?",
+      "cn": "早上好，乔治。这周膝盖怎么样？"
+    },
+    {
+      "speaker": "george",
+      "en": "Much better, doctor, much better, better than they've been for years!",
+      "cn": "好多了，医生，好多了，多少年没这么好过！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He sang it. He sang every word, in a deep and rather beautiful voice.",
+      "cn": "他是唱出来的。每个字都是唱的，嗓音低沉，还挺好听。"
+    },
+    {
+      "speaker": "lin",
+      "en": "George, why are you singing?",
+      "cn": "乔治，你为什么在唱歌？"
+    },
+    {
+      "speaker": "george",
+      "en": "I have no idea. It started on Tuesday, in the bank, which was embarrassing.",
+      "cn": "不知道。星期二在银行里开始的，真叫人难为情。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twenty people were taking the drug, eighteen of whom had begun to sing.",
+      "cn": "有二十个人在服这种药，其中十八个开始唱歌。"
+    },
+    {
+      "speaker": "lin",
+      "en": "There are eight side effects on the list, and none of them is music.",
+      "cn": "清单上有八种副作用，没有一种是唱歌。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Stop the trial at once. We can't sell a drug that turns people into opera singers.",
+      "cn": "马上停止试验。我们不能卖一种把人变成歌剧演员的药。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dr Lin asked the patients to return their tablets, but not one of them did.",
+      "cn": "林医生请病人把药退回来，可是一个人也没退。"
+    },
+    {
+      "speaker": "petra",
+      "en": "You can have my knees back, doctor, but you're not having the songs.",
+      "cn": "医生，膝盖你可以收回去，歌可不行。"
+    },
+    {
+      "speaker": "lin",
+      "en": "Petra, you once told me you hated singing.",
+      "cn": "佩特拉，你以前跟我说过你讨厌唱歌。"
+    },
+    {
+      "speaker": "petra",
+      "en": "I was told at school that I had an awful voice, so I stopped for fifty years.",
+      "cn": "上学时有人说我嗓子难听，我就五十年没再唱过。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The patients had started meeting in the car park on Thursday evenings.",
+      "cn": "病人们已经开始每周四晚上在停车场碰头了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Vance drove there to collect the tablets himself, and he heard them before he saw them.",
+      "cn": "万斯先生亲自开车去收药，还没看到人，就先听见了歌声。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Which of you is George? Your last blood test was very strange.",
+      "cn": "你们哪位是乔治？你上次的验血结果很奇怪。"
+    },
+    {
+      "speaker": "george",
+      "en": "Strange in what way?",
+      "cn": "怎么个奇怪法？"
+    },
+    {
+      "speaker": "boss",
+      "en": "There was no drug in your blood at all. When did you take your last tablet?",
+      "cn": "你血液里根本没有药。你最后一次吃药是什么时候？"
+    },
+    {
+      "speaker": "george",
+      "en": "Three weeks ago. I kept forgetting, to be fair.",
+      "cn": "三个星期前。说实话，我老是忘。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One by one, the others admitted that they had stopped taking theirs as well.",
+      "cn": "其他人也一个接一个地承认，自己早就不吃了。"
+    },
+    {
+      "speaker": "lin",
+      "en": "So the drug only gave you permission. The singing was yours.",
+      "cn": "这么说，药只是给了你们一个理由。唱歌的本事本来就是你们自己的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The tablets were never sold, but the choir now has sixty members, some of whom have perfect knees.",
+      "cn": "那种药一直没有上市，不过合唱团现在有六十名成员，其中有些人膝盖好得很。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Vance sings at the back, and nobody has asked him what he is taking.",
+      "cn": "万斯先生站在后排唱，没有人问过他在吃什么药。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "for-which.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "乔治什么时候开始唱歌的？",
+      "options": [
+        "That morning, at the clinic",
+        "On Tuesday, in a bank",
+        "On Monday, at home"
+      ],
+      "answer": "On Tuesday, in a bank",
+      "explain": "他说 It started on Tuesday, in the bank。"
+    },
+    {
+      "id": "for-which.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "继续做试验。我们可以卖一种让人学会唱歌的药。",
+        "马上停止试验。我们不能卖一种把人变成歌剧演员的药。",
+        "马上停止试验。我们不能卖一种让人唱不了歌的药。"
+      ],
+      "answer": "马上停止试验。我们不能卖一种把人变成歌剧演员的药。",
+      "hideLine": 9,
+      "explain": "Stop the trial at once 是“马上停止试验”，turns people into 是“把人变成”。"
+    },
+    {
+      "id": "for-which.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "万斯先生去停车场做什么？",
+      "options": [
+        "To check on his car",
+        "To collect the tablets",
+        "To join the singing"
+      ],
+      "answer": "To collect the tablets",
+      "explain": "原句 to collect the tablets himself。"
+    },
+    {
+      "id": "for-which.st2.c4",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "last",
+        "take",
+        "you",
+        "did",
+        "your",
+        "When",
+        "tablet?"
+      ],
+      "answers": [
+        "When did you take your last tablet?"
+      ],
+      "hideLine": 18,
+      "explain": "问过去的时间用 When did you + 动词原形。"
+    },
+    {
+      "id": "for-which.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "病人唱歌的真正原因是什么？",
+      "options": [
+        "They only needed an excuse to sing.",
+        "The drug damaged their voices.",
+        "Dr Lin had taught them songs."
+      ],
+      "answer": "They only needed an excuse to sing.",
+      "explain": "他们早就停了药还在唱，林医生说药只是给了他们一个理由。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "chronic",
+      "cn": "慢性的"
+    },
+    {
+      "word": "side effect",
+      "cn": "副作用"
+    },
+    {
+      "word": "trial",
+      "cn": "试验"
+    },
+    {
+      "word": "opera",
+      "cn": "歌剧"
+    },
+    {
+      "word": "permission",
+      "cn": "许可"
+    },
+    {
+      "word": "choir",
+      "cn": "合唱团"
+    },
+    {
+      "word": "admit",
+      "cn": "承认"
+    },
+    {
+      "word": "embarrassing",
+      "cn": "令人难为情的"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "unit": "unless-otherwise",
+  "points": [
+    {
+      "id": "unless-otherwise.g1",
+      "title": "unless：除非、如果不",
+      "explain": "unless 就是 if...not，意思是“除非；如果不”。它自己已经带有否定，后面用肯定形式，不再加 not。说将来的事时，unless 后面用一般现在时，主句用 will。放在句首时，两部分之间加逗号。",
+      "pattern": "主句 + unless + 主语 + 一般现在时",
+      "examples": [
+        {
+          "en": "I'll go for a run unless it snows.",
+          "cn": "除非下雪，否则我会去跑步。"
+        },
+        {
+          "en": "Unless we book today, there won't be any seats.",
+          "cn": "今天不订，就没有座位了。"
+        },
+        {
+          "en": "He doesn't speak unless you ask him something.",
+          "cn": "你不问他，他就不说话。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "We'll be late unless we don't leave now.",
+          "right": "We'll be late unless we leave now.",
+          "why": "unless 已经表示“如果不”，再加 don't 意思就反了。"
+        },
+        {
+          "wrong": "Unless he will call, I'll go alone.",
+          "right": "Unless he calls, I'll go alone.",
+          "why": "unless 后面和 if 一样，用一般现在时表示将来。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "unless-otherwise.g1.q1",
+          "stem": "The baby won't sleep ___ you sing to her.",
+          "cn": "你不给她唱歌，宝宝就不睡。",
+          "options": [
+            "because",
+            "unless",
+            "and",
+            "if"
+          ],
+          "answer": "unless",
+          "explain": "唱了才睡，不唱就不睡，用 unless。"
+        },
+        {
+          "id": "unless-otherwise.g1.q2",
+          "stem": "Unless the bus ___ soon, I'll walk.",
+          "cn": "公交车再不来，我就走路了。",
+          "options": [
+            "came",
+            "will come",
+            "comes",
+            "doesn't come"
+          ],
+          "answer": "comes",
+          "explain": "unless 后面用肯定的一般现在时。"
+        },
+        {
+          "id": "unless-otherwise.g1.q3",
+          "stem": "You can't drive this car unless you ___ over twenty-one.",
+          "cn": "除非你满二十一岁，否则不能开这辆车。",
+          "options": [
+            "aren't",
+            "be",
+            "will be",
+            "are"
+          ],
+          "answer": "are",
+          "explain": "unless 自带否定，后面用肯定形式 are。"
+        }
+      ],
+      "related": [
+        "条件句",
+        "连词"
+      ]
+    },
+    {
+      "id": "unless-otherwise.g2",
+      "title": "otherwise / or else：否则",
+      "explain": "两个词都是“否则”，先说该做什么，再说不做的后果。otherwise 书面和口语都能用，也可以另起一句：Otherwise, ... ；or else 更口语，语气更重，有时像警告。注意它们不能像 unless 那样放在条件前面。",
+      "pattern": "建议或事实, otherwise / or else + 不这样的后果",
+      "examples": [
+        {
+          "en": "Wear gloves, otherwise your hands will freeze.",
+          "cn": "戴上手套，否则手会冻僵。"
+        },
+        {
+          "en": "We must finish today, or else we'll lose the customer.",
+          "cn": "我们今天必须做完，否则会失去这个客户。"
+        },
+        {
+          "en": "Write it down. Otherwise, you'll forget.",
+          "cn": "写下来，不然你会忘的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Otherwise you run, you'll be late.",
+          "right": "Unless you run, you'll be late.",
+          "why": "otherwise 后面接后果；“除非你跑”要用 unless。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "unless-otherwise.g2.q1",
+          "stem": "Save your work, ___ you may lose it.",
+          "cn": "保存好文件，不然可能会丢。",
+          "options": [
+            "until",
+            "otherwise",
+            "unless",
+            "if"
+          ],
+          "answer": "otherwise",
+          "explain": "后面是不保存的后果，用 otherwise。"
+        },
+        {
+          "id": "unless-otherwise.g2.q2",
+          "stem": "Be polite, or ___ he won't help you.",
+          "cn": "客气点，要不然他不会帮你。",
+          "options": [
+            "then",
+            "more",
+            "else",
+            "other"
+          ],
+          "answer": "else",
+          "explain": "固定说法是 or else。"
+        },
+        {
+          "id": "unless-otherwise.g2.q3",
+          "stem": "I need glasses. ___, I can't read the menu.",
+          "cn": "我需要眼镜，否则看不清菜单。",
+          "options": [
+            "Otherwise",
+            "Because",
+            "Unless",
+            "If"
+          ],
+          "answer": "Otherwise",
+          "explain": "另起一句说“否则”，用 Otherwise 加逗号。"
+        }
+      ],
+      "related": [
+        "连词"
+      ]
+    },
+    {
+      "id": "unless-otherwise.g3",
+      "title": "祈使句 + or / and",
+      "explain": "先用祈使句告诉对方做什么，再说结果。or 是“不然就”，后面接不想要的结果；and 是“那么就”，后面接好的结果。结果部分一般用 will。这个句型和 if 句意思相同，但更短，更像口头提醒。",
+      "pattern": "动词原形…, or + 坏结果；动词原形…, and + 好结果",
+      "examples": [
+        {
+          "en": "Eat something, or you'll feel ill.",
+          "cn": "吃点东西，不然你会不舒服。"
+        },
+        {
+          "en": "Turn left here, and you'll see the bank.",
+          "cn": "在这里左转，就能看到银行。"
+        },
+        {
+          "en": "Don't move, or the bird will fly away.",
+          "cn": "别动，不然鸟会飞走的。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "If you hurry up, or we'll be late.",
+          "right": "Hurry up, or we'll be late.",
+          "why": "有 or 的句型前半句用祈使句，不加 if。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "unless-otherwise.g3.q1",
+          "stem": "Talk quietly, ___ you'll wake the baby.",
+          "cn": "小声说话，不然会吵醒宝宝。",
+          "options": [
+            "and",
+            "or",
+            "unless",
+            "so"
+          ],
+          "answer": "or",
+          "explain": "吵醒宝宝是不想要的结果，用 or。"
+        },
+        {
+          "id": "unless-otherwise.g3.q2",
+          "stem": "Press this button, ___ the door will open.",
+          "cn": "按这个按钮，门就会开。",
+          "options": [
+            "and",
+            "or",
+            "unless",
+            "but"
+          ],
+          "answer": "and",
+          "explain": "门打开是按按钮带来的结果，用 and。"
+        },
+        {
+          "id": "unless-otherwise.g3.q3",
+          "stem": "___ your coat on, or you'll catch a cold.",
+          "cn": "穿上外套，不然会感冒。",
+          "options": [
+            "Puts",
+            "To put",
+            "Put",
+            "Putting"
+          ],
+          "answer": "Put",
+          "explain": "前半句是祈使句，用动词原形开头。"
+        }
+      ],
+      "related": [
+        "祈使句"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "he-asked-whether",
+  "points": [
+    {
+      "id": "he-asked-whether.g1",
+      "title": "转述“是不是”的问题：if / whether",
+      "explain": "Do you...? Are you...? 这类问题转述时用 if 或 whether，相当于中文的“是否、有没有”。后面用正常语序：主语在前，动词在后，不再用 do、does、did。动词照样往过去推一步，句末也不用问号。",
+      "pattern": "asked + (某人) + if / whether + 主语 + 动词",
+      "examples": [
+        {
+          "en": "\"Do you smoke?\" He asked if I smoked.",
+          "cn": "“你抽烟吗？”他问我抽不抽烟。"
+        },
+        {
+          "en": "\"Are you free?\" She asked me whether I was free.",
+          "cn": "“你有空吗？”她问我有没有空。"
+        },
+        {
+          "en": "\"Can we park here?\" They asked if they could park there.",
+          "cn": "“我们能在这里停车吗？”他们问能不能在那里停车。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She asked did I like fish.",
+          "right": "She asked if I liked fish.",
+          "why": "转述时去掉 did，加上 if，动词变成 liked。"
+        },
+        {
+          "wrong": "He asked that I was ready.",
+          "right": "He asked whether I was ready.",
+          "why": "问“是不是”用 whether 或 if，不用 that。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "he-asked-whether.g1.q1",
+          "stem": "The driver asked ___ I had a map.",
+          "cn": "司机问我有没有地图。",
+          "options": [
+            "that",
+            "what",
+            "if",
+            "did"
+          ],
+          "answer": "if",
+          "explain": "原话是 Do you have a map?，转述用 if。"
+        },
+        {
+          "id": "he-asked-whether.g1.q2",
+          "stem": "\"Is it raining?\" She asked whether ___ raining.",
+          "cn": "她问是不是在下雨。",
+          "options": [
+            "did it",
+            "it was",
+            "is it",
+            "was it"
+          ],
+          "answer": "it was",
+          "explain": "转述时用正常语序，主语 it 在前。"
+        },
+        {
+          "id": "he-asked-whether.g1.q3",
+          "stem": "Mum asked if I ___ hungry.",
+          "cn": "妈妈问我饿不饿。",
+          "options": [
+            "did",
+            "was",
+            "am being",
+            "do"
+          ],
+          "answer": "was",
+          "explain": "原话是 Are you hungry?，am / are 变 was。"
+        }
+      ],
+      "related": [
+        "间接引语",
+        "间接疑问句"
+      ]
+    },
+    {
+      "id": "he-asked-whether.g2",
+      "title": "转述“什么、哪里、为什么”的问题",
+      "explain": "原话里有疑问词，就保留疑问词，不加 if。后面同样用正常语序，去掉 do、does、did。代词也要换：对方说的 you，转述时成了 I 或 me；my 变成 his 或 her。如果疑问词本身就是主语，语序不变：Who called? → He asked who had called.",
+      "pattern": "asked + (某人) + what / where / why / how... + 主语 + 动词",
+      "examples": [
+        {
+          "en": "\"Where do you work?\" He asked where I worked.",
+          "cn": "“你在哪里工作？”他问我在哪里工作。"
+        },
+        {
+          "en": "\"What is your name?\" She asked what my name was.",
+          "cn": "“你叫什么名字？”她问我叫什么。"
+        },
+        {
+          "en": "\"Why did you laugh?\" They asked me why I had laughed.",
+          "cn": "“你为什么笑？”他们问我为什么笑。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He asked me where did I live.",
+          "right": "He asked me where I lived.",
+          "why": "转述时没有 did，动词自己变成过去式。"
+        },
+        {
+          "wrong": "She asked what was my job.",
+          "right": "She asked what my job was.",
+          "why": "转述时主语 my job 放在 was 前面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "he-asked-whether.g2.q1",
+          "stem": "\"When does it start?\" I asked when it ___.",
+          "cn": "我问什么时候开始。",
+          "options": [
+            "started",
+            "does start",
+            "did start",
+            "starting"
+          ],
+          "answer": "started",
+          "explain": "去掉 does，动词变成 started。"
+        },
+        {
+          "id": "he-asked-whether.g2.q2",
+          "stem": "\"Where are my shoes?\" Ben asked where ___ shoes were.",
+          "cn": "本问他的鞋在哪里。",
+          "options": [
+            "your",
+            "his",
+            "he's",
+            "my"
+          ],
+          "answer": "his",
+          "explain": "本说的 my，转述时变成 his。"
+        },
+        {
+          "id": "he-asked-whether.g2.q3",
+          "stem": "She asked how old ___.",
+          "cn": "她问我多大了。",
+          "options": [
+            "am I",
+            "was I",
+            "I was",
+            "did I"
+          ],
+          "answer": "I was",
+          "explain": "用正常语序，主语 I 在 was 前面。"
+        }
+      ],
+      "related": [
+        "间接引语",
+        "间接疑问句"
+      ]
+    },
+    {
+      "id": "he-asked-whether.g3",
+      "title": "转述请求和命令：tell / ask / order",
+      "explain": "转述“请你做”“你去做”，不用 that 从句，用“动词 + 人 + to do”。ask 是请求，tell 是吩咐，order 是命令。转述“别做”，把 not 放在 to 前面。注意 ask 有两种意思：asked me if 是问我，asked me to 是请我做。",
+      "pattern": "tell / ask / order + 某人 + (not) to do",
+      "examples": [
+        {
+          "en": "\"Please sit down.\" He asked us to sit down.",
+          "cn": "“请坐。”他请我们坐下。"
+        },
+        {
+          "en": "\"Wash your hands.\" Dad told me to wash my hands.",
+          "cn": "“去洗手。”爸爸叫我去洗手。"
+        },
+        {
+          "en": "\"Don't touch it.\" She told him not to touch it.",
+          "cn": "“别碰。”她叫他别碰。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He told me don't open it.",
+          "right": "He told me not to open it.",
+          "why": "“叫我别做”用 not to do，不用 don't。"
+        },
+        {
+          "wrong": "She said me to wait.",
+          "right": "She told me to wait.",
+          "why": "say 后面不能直接接人，也没有 say somebody to do。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "he-asked-whether.g3.q1",
+          "stem": "The teacher told us ___ late.",
+          "cn": "老师叫我们不要迟到。",
+          "options": [
+            "don't be",
+            "not be",
+            "not to be",
+            "to not"
+          ],
+          "answer": "not to be",
+          "explain": "转述“别……”用 not to + 动词原形。"
+        },
+        {
+          "id": "he-asked-whether.g3.q2",
+          "stem": "My neighbour asked me ___ her cat.",
+          "cn": "邻居请我喂她的猫。",
+          "options": [
+            "to feed",
+            "if feed",
+            "feeding",
+            "feed"
+          ],
+          "answer": "to feed",
+          "explain": "ask somebody to do 表示“请某人做”。"
+        },
+        {
+          "id": "he-asked-whether.g3.q3",
+          "stem": "The police ___ the crowd to move back.",
+          "cn": "警察命令人群后退。",
+          "options": [
+            "said",
+            "ordered",
+            "demanded",
+            "spoke"
+          ],
+          "answer": "ordered",
+          "explain": "order somebody to do 表示“命令某人做”；demand 后面不能接“人 + to do”。"
+        }
+      ],
+      "related": [
+        "间接引语",
+        "动词不定式"
+      ]
+    }
+  ]
+}

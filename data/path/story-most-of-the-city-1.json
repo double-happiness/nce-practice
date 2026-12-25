@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "most-of-the-city.st1",
+  "unit": "most-of-the-city",
+  "title": "Mr Average",
+  "titleCn": "平均先生",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dora",
+      "name": "Dora"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dora worked in the statistics office, and she knew the city by its numbers.",
+      "cn": "多拉在统计局工作，她是通过数字来认识这座城市的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The average resident was forty-one, had 1.8 children and drank three coffees a day.",
+      "cn": "平均居民四十一岁，有 1.8 个孩子，每天喝三杯咖啡。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Of course, nobody was exactly average, and that was the joke in the office.",
+      "cn": "当然，没有人真的处处平均，办公室里常拿这个开玩笑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then one Monday, the computer found him.",
+      "cn": "后来有个星期一，电脑找到了他。"
+    },
+    {
+      "speaker": "dora",
+      "en": "Hugo Webb, 12 Mill Road. Every single number is the same!",
+      "cn": "雨果·韦布，磨坊路 12 号。每一项数字都一模一样！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dora took the bus to Mill Road and knocked on a grey door.",
+      "cn": "多拉坐公交车来到磨坊路，敲了敲一扇灰色的门。"
+    },
+    {
+      "speaker": "dora",
+      "en": "Mr Webb, how many children have you got?",
+      "cn": "韦布先生，您有几个孩子？"
+    },
+    {
+      "speaker": "hugo",
+      "en": "One, and another one who arrives in the holidays.",
+      "cn": "一个，还有一个放假才来。"
+    },
+    {
+      "speaker": "dora",
+      "en": "That's almost 1.8! You're the average resident of this city.",
+      "cn": "差不多就是 1.8！您就是这座城市的平均居民。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "How exciting. I'm moving out on Friday.",
+      "cn": "真令人激动。我星期五就搬走了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dora stared at the boxes behind him. If he left, all of her numbers would change.",
+      "cn": "多拉盯着他身后的箱子。他要是走了，她所有的数字都会变。"
+    },
+    {
+      "speaker": "dora",
+      "en": "You can't leave! Most of my numbers are based on you.",
+      "cn": "您不能走！我的大多数数据都是以您为准的。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Nobody has ever needed me before. None of my neighbours even know my name.",
+      "cn": "以前从没人需要过我。我的邻居连我叫什么都不知道。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dora thought for a moment, and then she knocked on every door in the street.",
+      "cn": "多拉想了一会儿，然后敲遍了整条街的门。"
+    },
+    {
+      "speaker": "dora",
+      "en": "Excuse me, would you like to meet the most average man in the city?",
+      "cn": "打扰一下，您想见见全市最普通的人吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By six o'clock, a number of people were standing in Hugo's kitchen.",
+      "cn": "到六点，雨果的厨房里已经站了不少人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Each of them had brought something, and one of them had brought a trumpet.",
+      "cn": "每个人都带了点东西，其中一位带了把小号。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "I've lived here for nine years, and this is my first party.",
+      "cn": "我在这儿住了九年，这是我的第一次聚会。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, Hugo unpacked his boxes and learnt to play the trumpet.",
+      "cn": "星期五，雨果把箱子里的东西又拿了出来，还学起了小号。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By winter he had forty friends and no free evenings, and he drank nine coffees a day.",
+      "cn": "到了冬天，他有了四十个朋友，没有一晚闲着，每天喝九杯咖啡。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dora looked at the new numbers and smiled, because he wasn't average at all.",
+      "cn": "多拉看着新的数字笑了，因为他一点也不平均了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "most-of-the-city.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "电脑发现了什么？",
+      "options": [
+        "A man who has no children",
+        "A man who matches every average",
+        "A mistake in the survey"
+      ],
+      "answer": "A man who matches every average",
+      "explain": "Every single number is the same：每一项都和平均值相同。"
+    },
+    {
+      "id": "most-of-the-city.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "真令人激动。我星期五就搬走了。",
+        "真有意思。我星期五休息。",
+        "真遗憾。我星期五才能搬来。"
+      ],
+      "answer": "真令人激动。我星期五就搬走了。",
+      "hideLine": 10,
+      "explain": "moving out on Friday 是“星期五搬走”。"
+    },
+    {
+      "id": "most-of-the-city.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "雨果为什么觉得搬走也无所谓？",
+      "options": [
+        "He hates the traffic.",
+        "He feels that nobody notices him.",
+        "He has found a better job."
+      ],
+      "answer": "He feels that nobody notices him.",
+      "explain": "他说从没人需要过他，邻居也不知道他的名字。"
+    },
+    {
+      "id": "most-of-the-city.st1.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "here",
+        "lived",
+        "is",
+        "and",
+        "party.",
+        "this",
+        "for",
+        "first",
+        "I've",
+        "my",
+        "years,",
+        "nine"
+      ],
+      "answers": [
+        "I've lived here for nine years, and this is my first party."
+      ],
+      "hideLine": 18,
+      "explain": "现在完成时 + for nine years，表示一直住到现在。"
+    },
+    {
+      "id": "most-of-the-city.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "故事结尾，雨果有什么变化？",
+      "options": [
+        "He has moved to another city.",
+        "He works with Dora.",
+        "He is no longer average."
+      ],
+      "answer": "He is no longer average.",
+      "explain": "他朋友多、咖啡喝得多，已经不是“平均居民”了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "statistics",
+      "cn": "统计"
+    },
+    {
+      "word": "average",
+      "cn": "平均的"
+    },
+    {
+      "word": "resident",
+      "cn": "居民"
+    },
+    {
+      "word": "knock",
+      "cn": "敲门"
+    },
+    {
+      "word": "stare",
+      "cn": "盯着看"
+    },
+    {
+      "word": "unpack",
+      "cn": "打开行李"
+    },
+    {
+      "word": "trumpet",
+      "cn": "小号"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "id": "have-it-done.st1",
+  "unit": "have-it-done",
+  "title": "The Door in the Wall",
+  "titleCn": "墙里的门",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "gina",
+      "name": "Gina"
+    },
+    {
+      "id": "rob",
+      "name": "Rob"
+    },
+    {
+      "id": "mr-okafor",
+      "name": "Mr Okafor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Gina was having her kitchen renovated, and the old wall needed to be demolished.",
+      "cn": "吉娜正在请人翻修厨房，那面旧墙需要拆掉。"
+    },
+    {
+      "speaker": "rob",
+      "en": "Stand back, please. This one is falling apart already.",
+      "cn": "请往后站。这面墙本来就快散架了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rob hit the wall three times, and the tiles fell to the floor.",
+      "cn": "罗布敲了三下，瓷砖掉了一地。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind them was a green door with a brass handle.",
+      "cn": "瓷砖后面是一扇绿色的门，带着黄铜把手。"
+    },
+    {
+      "speaker": "gina",
+      "en": "I've lived here for nine years. Nobody told me about a door!",
+      "cn": "我在这儿住了九年，从没人跟我提过有扇门！"
+    },
+    {
+      "speaker": "rob",
+      "en": "Shall I have it taken away?",
+      "cn": "要我找人把它拆走吗？"
+    },
+    {
+      "speaker": "gina",
+      "en": "Wait. Let me knock first.",
+      "cn": "等等，让我先敲敲门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She knocked. After a moment, somebody knocked back.",
+      "cn": "她敲了敲门。过了一会儿，有人从那边敲了回来。"
+    },
+    {
+      "speaker": "mr-okafor",
+      "en": "Hello? Is that the wall talking?",
+      "cn": "喂？是墙在说话吗？"
+    },
+    {
+      "speaker": "gina",
+      "en": "Mr Okafor? It's Gina, from number twelve!",
+      "cn": "奥卡福先生？我是十二号的吉娜！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The key was still in the lock on his side, behind a bookcase.",
+      "cn": "钥匙还插在他那一侧的锁里，就在书柜后面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The door opened slowly, and they stood there in their slippers.",
+      "cn": "门慢慢开了，两人穿着拖鞋站在那里。"
+    },
+    {
+      "speaker": "mr-okafor",
+      "en": "My wife had this door put in for your aunt. They cooked together every Sunday.",
+      "cn": "这扇门是我妻子为你姨妈请人装的。她们每个星期天都一起做饭。"
+    },
+    {
+      "speaker": "gina",
+      "en": "Why was it covered up?",
+      "cn": "那为什么要把它封起来？"
+    },
+    {
+      "speaker": "mr-okafor",
+      "en": "They argued about a soup recipe, and neither of them would say sorry.",
+      "cn": "她们为一个汤的做法吵了一架，谁也不肯道歉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Gina looked at the plans for her new kitchen. There was a fridge in front of that wall.",
+      "cn": "吉娜看了看新厨房的图纸，那面墙前面要放冰箱。"
+    },
+    {
+      "speaker": "rob",
+      "en": "So, do you want the door covered again?",
+      "cn": "那么，要把门重新封上吗？"
+    },
+    {
+      "speaker": "gina",
+      "en": "No. It only needs painting. Please move the fridge.",
+      "cn": "不用，刷刷漆就行。请把冰箱挪个地方。"
+    },
+    {
+      "speaker": "rob",
+      "en": "That will put us over budget.",
+      "cn": "那样就超预算了。"
+    },
+    {
+      "speaker": "mr-okafor",
+      "en": "I'll pay for the paint, if somebody can teach me to make soup.",
+      "cn": "要是有人能教我做汤，油漆钱我来出。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A month later, two families cooked in one kitchen, and nobody argued about the salt.",
+      "cn": "一个月后，两家人在同一间厨房里做饭，谁也没有为盐放多少而争吵。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "have-it-done.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "他们在墙后发现了什么？",
+      "options": [
+        "a box of tiles",
+        "a broken pipe",
+        "a green door"
+      ],
+      "answer": "a green door",
+      "explain": "瓷砖掉下来以后，露出了一扇带黄铜把手的绿门。"
+    },
+    {
+      "id": "have-it-done.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她打开了门。过了一会儿，有人走了进来。",
+        "她敲了敲门。过了一会儿，有人从那边敲了回来。",
+        "她敲了敲门。等了很久，都没有人回应。"
+      ],
+      "answer": "她敲了敲门。过了一会儿，有人从那边敲了回来。",
+      "hideLine": 8,
+      "explain": "knocked back 是“也敲了敲作为回应”。"
+    },
+    {
+      "id": "have-it-done.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "门为什么被封上了？",
+      "options": [
+        "The landlord didn't approve it.",
+        "Two friends had an argument.",
+        "The lock was broken."
+      ],
+      "answer": "Two friends had an argument.",
+      "explain": "两位好友为汤的做法吵架，谁也不肯道歉。"
+    },
+    {
+      "id": "have-it-done.st1.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "over",
+        "That",
+        "us",
+        "put",
+        "budget.",
+        "will"
+      ],
+      "answers": [
+        "That will put us over budget."
+      ],
+      "hideLine": 19,
+      "explain": "put us over budget 是“使我们超出预算”。"
+    },
+    {
+      "id": "have-it-done.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "吉娜最后怎么处理那扇门？",
+      "options": [
+        "She had it taken away.",
+        "She kept it and had it painted.",
+        "She put a fridge in front of it."
+      ],
+      "answer": "She kept it and had it painted.",
+      "explain": "她说 It only needs painting，还让人挪走了冰箱。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "brass",
+      "cn": "黄铜"
+    },
+    {
+      "word": "handle",
+      "cn": "把手"
+    },
+    {
+      "word": "knock",
+      "cn": "敲门"
+    },
+    {
+      "word": "bookcase",
+      "cn": "书柜"
+    },
+    {
+      "word": "slippers",
+      "cn": "拖鞋"
+    },
+    {
+      "word": "argue",
+      "cn": "争吵"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "i-wish-i-could.st2",
+  "unit": "i-wish-i-could",
+  "title": "The Wishing Wall",
+  "titleCn": "许愿墙",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "tess",
+      "name": "Tess"
+    },
+    {
+      "id": "joe",
+      "name": "Joe"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "There was a wall in the hospital corridor where people could pin their wishes.",
+      "cn": "医院走廊里有一面墙，人们可以把愿望钉在上面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tess cleaned that corridor every evening, and she read every card.",
+      "cn": "泰丝每天傍晚打扫这条走廊，每张卡片她都会读。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In September, she noticed one in large green letters.",
+      "cn": "九月，她注意到一张用大大的绿色字母写的卡片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"I wish I could climb a mountain,\" it said.",
+      "cn": "上面写着：“真希望我能爬一座山。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next week, the same green pen had written, \"I wish I could walk to the park.\"",
+      "cn": "第二周，同一支绿笔又写道：“真希望我能走到公园。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then came, \"I wish I could sit by the window.\"",
+      "cn": "接着是：“真希望我能坐在窗边。”"
+    },
+    {
+      "speaker": "tess",
+      "en": "Joe, who writes the green ones? They worry me.",
+      "cn": "乔，绿色的那些是谁写的？我有点担心。"
+    },
+    {
+      "speaker": "joe",
+      "en": "You know I can't tell you that. I'm a nurse, not a newspaper.",
+      "cn": "你知道我不能说的。我是护士，又不是报纸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night, Tess took a card and wrote, \"Which window would you like?\"",
+      "cn": "那天晚上，泰丝拿了一张卡片，写道：“你想要哪扇窗？”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The answer was tiny. \"Any window with a tree.\"",
+      "cn": "回答的字很小：“哪扇都行，只要有棵树。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was no tree outside any window in the building. Tess checked.",
+      "cn": "整栋楼没有一扇窗外有树。泰丝都查过了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So she borrowed a ladder, and her son brought his paints.",
+      "cn": "于是她借来梯子，她儿子带来了颜料。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By morning, a great green tree covered the wall opposite Ward Six.",
+      "cn": "到了早上，六号病房对面的墙上出现了一棵绿色的大树。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Tess! You should have asked permission! The manager is on his way.",
+      "cn": "泰丝！你该先申请的！经理正往这边来呢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The manager looked at the tree for a long time and said only, \"It needs birds.\"",
+      "cn": "经理看了那棵树很久，只说了一句：“还缺几只鸟。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, there were no green cards for a month. Tess was afraid to ask why.",
+      "cn": "那以后，一个月都没有绿色卡片。泰丝不敢问原因。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening, she found the smallest card on the wall.",
+      "cn": "一天傍晚，她在墙上发现了一张最小的卡片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It had only two words in green: \"Thank you.\"",
+      "cn": "上面只有两个绿色的字：“谢谢。”"
+    },
+    {
+      "speaker": "tess",
+      "en": "Joe, please. Just tell me one thing. Is it a sad card?",
+      "cn": "乔，求你了，就告诉我一件事。这是张让人难过的卡片吗？"
+    },
+    {
+      "speaker": "joe",
+      "en": "Look on the back.",
+      "cn": "你看看背面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the back was a photograph of a girl on top of a very small hill.",
+      "cn": "背面是一张照片：一个女孩站在一座很小的山坡顶上。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "i-wish-i-could.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "绿色卡片上的愿望有什么变化？",
+      "options": [
+        "They were getting longer.",
+        "They were getting happier.",
+        "They were getting smaller."
+      ],
+      "answer": "They were getting smaller.",
+      "explain": "从爬山到走到公园，再到坐在窗边，愿望越来越小。"
+    },
+    {
+      "id": "i-wish-i-could.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "回答的字很小：“没有树的窗户就行。”",
+        "回答的字很大：“哪扇都行，只要有阳光。”",
+        "回答的字很小：“哪扇都行，只要有棵树。”"
+      ],
+      "answer": "回答的字很小：“哪扇都行，只要有棵树。”",
+      "hideLine": 10,
+      "explain": "tiny 是“很小”，with a tree 是“有一棵树”。"
+    },
+    {
+      "id": "i-wish-i-could.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "泰丝做了什么？",
+      "options": [
+        "She painted a tree with her son.",
+        "She moved a patient to another room.",
+        "She planted a tree in the car park."
+      ],
+      "answer": "She painted a tree with her son.",
+      "explain": "她借了梯子，儿子带来颜料，第二天墙上就有了一棵大树。"
+    },
+    {
+      "id": "i-wish-i-could.st2.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "evening,",
+        "the smallest card",
+        "she",
+        "the wall.",
+        "found",
+        "One",
+        "on"
+      ],
+      "answers": [
+        "One evening, she found the smallest card on the wall."
+      ],
+      "hideLine": 17,
+      "explain": "时间短语 One evening 放句首，后面是主语 she 和动词 found。"
+    },
+    {
+      "id": "i-wish-i-could.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "故事结尾的照片说明了什么？",
+      "options": [
+        "The girl was angry with Tess.",
+        "The girl was well enough to climb a hill.",
+        "The girl wanted another window."
+      ],
+      "answer": "The girl was well enough to climb a hill.",
+      "explain": "照片里女孩站在小山坡顶上，说明她身体已经好转，能爬小山了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "corridor",
+      "cn": "走廊"
+    },
+    {
+      "word": "pin",
+      "cn": "用图钉钉住"
+    },
+    {
+      "word": "ward",
+      "cn": "病房"
+    },
+    {
+      "word": "ladder",
+      "cn": "梯子"
+    },
+    {
+      "word": "permission",
+      "cn": "许可"
+    }
+  ]
+}

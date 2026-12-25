@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "should-you-require.st1",
+  "unit": "should-you-require",
+  "title": "Please Do Not Come",
+  "titleCn": "请先不要来",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Marta"
+    },
+    {
+      "id": "joss",
+      "name": "Joss"
+    },
+    {
+      "id": "visitor",
+      "name": "Visitor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Every summer, the island of Little Orrin sank a little under the weight of its visitors.",
+      "cn": "每年夏天，小奥林岛都被游客压得仿佛下沉了一点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marta ran the post office. Joss ran the ferry, the only shop and most of the arguments.",
+      "cn": "玛尔塔管邮局。乔斯管渡轮、唯一的商店，以及岛上大部分的争吵。"
+    },
+    {
+      "speaker": "joss",
+      "en": "Last week, someone had a picnic in my bath.",
+      "cn": "上星期，有人在我的浴缸里野餐。"
+    },
+    {
+      "speaker": "marta",
+      "en": "Then let's write to them, politely.",
+      "cn": "那我们就给他们写信吧，客气一点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They posted a formal letter to everybody who had booked for July.",
+      "cn": "他们给所有预订了七月行程的人寄出了一封正式信函。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Dear Visitor, we are writing to request that you do not come at present.\"",
+      "cn": "“尊敬的游客：我们写信是想请您暂时不要前来。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Our seabirds are tired, and so are we. Should you require a beach, we recommend several others.\"",
+      "cn": "“我们的海鸟累了，我们也累了。如您需要海滩，我们可以推荐别处的几个。”"
+    },
+    {
+      "speaker": "marta",
+      "en": "Was it courteous enough?",
+      "cn": "这样够礼貌吗？"
+    },
+    {
+      "speaker": "joss",
+      "en": "It was beautiful. I nearly cancelled my own trip, and I live here.",
+      "cn": "写得太美了。我差点取消了自己的行程，可我就住在这儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Within a week, a photograph of the letter had been shared two million times.",
+      "cn": "不到一周，这封信的照片就被转发了两百万次。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "People loved an island that did not want them.",
+      "cn": "人们爱上了一座不欢迎他们的岛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The phone rang all day, and the ferry was full until October.",
+      "cn": "电话响了一整天，渡轮的票一直订到了十月。"
+    },
+    {
+      "speaker": "joss",
+      "en": "Had we known this earlier, we would have been rude years ago.",
+      "cn": "要是早知道会这样，我们好多年前就该粗鲁一点了。"
+    },
+    {
+      "speaker": "marta",
+      "en": "We weren't rude. That was the problem.",
+      "cn": "我们并不粗鲁，问题就出在这儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Marta sat down and wrote a second letter.",
+      "cn": "于是玛尔塔坐下来，写了第二封信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Dear Visitor, you are most welcome. On arrival, you will be given a paintbrush.\"",
+      "cn": "“尊敬的游客：热烈欢迎您。抵达时，您将领到一把油漆刷。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"Fences are painted from nine to four. Lunch is soup. Seabirds must not be spoken to.\"",
+      "cn": "“九点到四点刷围栏。午餐是汤。请勿与海鸟交谈。”"
+    },
+    {
+      "speaker": "joss",
+      "en": "Nobody will come for that!",
+      "cn": "没人会为这个来的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Most of them did not. Forty did.",
+      "cn": "大多数人确实没来。来了四十个。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They painted every fence on the island and washed their own bowls.",
+      "cn": "他们刷完了岛上所有的围栏，还自己洗了碗。"
+    },
+    {
+      "speaker": "visitor",
+      "en": "I'd like to book for next year, please. I missed a bit behind the church.",
+      "cn": "我想预订明年的。教堂后面有一小块我漏刷了。"
+    },
+    {
+      "speaker": "marta",
+      "en": "We look forward to it.",
+      "cn": "我们很期待。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "And for the first time in ten summers, she actually meant it.",
+      "cn": "十个夏天以来，她头一回说的是真心话。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "should-you-require.st1.c1",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "岛民写信的目的是什么？",
+      "options": [
+        "To sell more ferry tickets.",
+        "To ask visitors to stay away for now.",
+        "To invite people to watch the seabirds."
+      ],
+      "answer": "To ask visitors to stay away for now.",
+      "explain": "信里说 request that you do not come at present，请他们暂时别来。"
+    },
+    {
+      "id": "should-you-require.st1.c2",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "them.",
+        "want",
+        "not",
+        "that",
+        "loved",
+        "island",
+        "People",
+        "did",
+        "an"
+      ],
+      "answers": [
+        "People loved an island that did not want them."
+      ],
+      "hideLine": 11,
+      "explain": "that did not want them 是定语从句，修饰 an island。"
+    },
+    {
+      "id": "should-you-require.st1.c3",
+      "afterLine": 14,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我们并不出名，问题就出在这儿。",
+        "我们并不粗鲁，问题就出在这儿。",
+        "我们太粗鲁了，这就是问题。"
+      ],
+      "answer": "我们并不粗鲁，问题就出在这儿。",
+      "hideLine": 14,
+      "explain": "weren't rude 是“并不粗鲁”，正因为太礼貌才出了名。"
+    },
+    {
+      "id": "should-you-require.st1.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "第二封信为什么有效？",
+      "options": [
+        "It promised free boat trips.",
+        "It was ruder than the first one.",
+        "It put off people who only wanted a holiday."
+      ],
+      "answer": "It put off people who only wanted a holiday.",
+      "explain": "要刷围栏、只有汤喝，只想度假的人就不来了，只剩四十个愿意帮忙的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "courteous",
+      "cn": "有礼貌的"
+    },
+    {
+      "word": "at present",
+      "cn": "目前"
+    },
+    {
+      "word": "ferry",
+      "cn": "渡轮"
+    },
+    {
+      "word": "paintbrush",
+      "cn": "油漆刷"
+    },
+    {
+      "word": "fence",
+      "cn": "围栏"
+    }
+  ]
+}

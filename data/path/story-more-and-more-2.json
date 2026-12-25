@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "id": "more-and-more.st2",
+  "unit": "more-and-more",
+  "title": "Two Shops, One Street",
+  "titleCn": "一条街，两家店",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hugo",
+      "name": "Hugo"
+    },
+    {
+      "id": "bea",
+      "name": "Bea"
+    },
+    {
+      "id": "post",
+      "name": "Postman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Hugo sold kettles on the left side of Mill Street. Bea sold them on the right.",
+      "cn": "雨果在磨坊街左边卖水壶，贝娅在右边卖。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They had never spoken, but each read the other's window every morning.",
+      "cn": "两人从没说过话，但每天早上都会看对方的橱窗。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Twenty pounds? I'll sell mine for eighteen.",
+      "cn": "二十英镑？那我的卖十八。"
+    },
+    {
+      "speaker": "bea",
+      "en": "Eighteen? Then mine are fifteen, with a free cup.",
+      "cn": "十八？那我的十五，还送一个杯子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Prices fell faster and faster, and the street became more and more crowded.",
+      "cn": "价格降得越来越快，街上也越来越挤。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By Friday, a kettle cost less than a sandwich.",
+      "cn": "到了星期五，一把水壶比一个三明治还便宜。"
+    },
+    {
+      "speaker": "post",
+      "en": "You're both selling below cost. Nobody can make a profit like that!",
+      "cn": "你们俩都在亏本卖，这样谁也赚不到钱！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "The sooner she closes, the better.",
+      "cn": "她越早关门越好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The postman gave him a letter, but it had the wrong address.",
+      "cn": "邮递员递给他一封信，可是地址写错了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was for \"Bea Marsh, of the old firm Marsh and Webb\".",
+      "cn": "收信人写的是“老字号马什与韦布公司的贝娅·马什”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hugo went pale.",
+      "cn": "雨果的脸一下子白了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was the Webb in that name.",
+      "cn": "名字里的“韦布”就是他。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Twenty years ago I started a firm with a B. Marsh, but we only wrote letters.",
+      "cn": "二十年前，我和一位 B. 马什合开过公司，不过我们只通过信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He crossed the street for the first time and knocked on her door.",
+      "cn": "他第一次走过这条街，敲响了她的门。"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Are you the Marsh who moved to Canada and stopped writing?",
+      "cn": "您就是那位搬去加拿大、后来不再来信的马什吗？"
+    },
+    {
+      "speaker": "bea",
+      "en": "I never stopped! You moved house and didn't tell me, Mr Webb.",
+      "cn": "我可没停过！是您搬了家没告诉我，韦布先生。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They looked at the two windows full of very cheap kettles, and began to laugh.",
+      "cn": "他们看着两个橱窗里便宜得离谱的水壶，笑了起来。"
+    },
+    {
+      "speaker": "bea",
+      "en": "We've been fighting for a month, and we were partners the whole time!",
+      "cn": "我们斗了一个月，原来一直是合伙人！"
+    },
+    {
+      "speaker": "hugo",
+      "en": "Then let's stop before we give away the teapots too.",
+      "cn": "那就快停手吧，不然连茶壶都要白送了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning there was one sign across both windows: \"Marsh and Webb. Normal prices.\"",
+      "cn": "第二天早上，两个橱窗上横着同一块招牌：“马什与韦布。正常价格。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The customers were slightly disappointed, but the owners slept much better.",
+      "cn": "顾客们有点失望，两位店主却睡得香多了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "more-and-more.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "两家店在做什么？",
+      "options": [
+        "They are sharing customers.",
+        "They are moving to a new street.",
+        "They are cutting their prices."
+      ],
+      "answer": "They are cutting their prices.",
+      "explain": "从二十降到十八，再降到十五，两家在比着降价。"
+    },
+    {
+      "id": "more-and-more.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她越早开门越好。",
+        "她越早关门越好。",
+        "她的店关得太早了。"
+      ],
+      "answer": "她越早关门越好。",
+      "hideLine": 8,
+      "explain": "The sooner..., the better 是“越早越好”，closes 是“关门”。"
+    },
+    {
+      "id": "more-and-more.st2.c3",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "name.",
+        "Webb",
+        "He",
+        "that",
+        "the",
+        "in",
+        "was"
+      ],
+      "answers": [
+        "He was the Webb in that name."
+      ],
+      "hideLine": 12,
+      "explain": "He 作主语，was 后面接 the Webb，in that name 放在最后。"
+    },
+    {
+      "id": "more-and-more.st2.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "两人当年为什么失去了联系？",
+      "options": [
+        "Hugo changed his address.",
+        "Bea forgot his name.",
+        "The firm lost all its money."
+      ],
+      "answer": "Hugo changed his address.",
+      "explain": "贝娅说 You moved house and didn't tell me。"
+    },
+    {
+      "id": "more-and-more.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "最后怎么样了？",
+      "options": [
+        "Both shops closed.",
+        "They joined their shops together.",
+        "Bea went back to Canada."
+      ],
+      "answer": "They joined their shops together.",
+      "explain": "两个橱窗共用一块招牌，说明两家店合到了一起。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kettle",
+      "cn": "水壶"
+    },
+    {
+      "word": "below cost",
+      "cn": "低于成本"
+    },
+    {
+      "word": "make a profit",
+      "cn": "盈利"
+    },
+    {
+      "word": "firm",
+      "cn": "公司；商行"
+    },
+    {
+      "word": "pale",
+      "cn": "苍白的"
+    },
+    {
+      "word": "partner",
+      "cn": "合伙人"
+    },
+    {
+      "word": "give away",
+      "cn": "白送；赠送"
+    }
+  ]
+}

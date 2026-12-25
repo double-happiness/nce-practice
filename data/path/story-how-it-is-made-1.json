@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "id": "how-it-is-made.st1",
+  "unit": "how-it-is-made",
+  "title": "One Screw Too Many",
+  "titleCn": "多出来的一颗螺丝",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "yusuf",
+      "name": "Yusuf"
+    },
+    {
+      "id": "marge",
+      "name": "Marge"
+    },
+    {
+      "id": "pete",
+      "name": "Pete"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Every evening, one screw was left on the floor of the clock factory.",
+      "cn": "每天傍晚，钟表厂的地上都会剩下一颗螺丝。"
+    },
+    {
+      "speaker": "yusuf",
+      "en": "Here's another one. That's the fifth this week.",
+      "cn": "又是一颗，这是本周第五颗了。"
+    },
+    {
+      "speaker": "marge",
+      "en": "Every clock is checked by two people. Nothing is missing.",
+      "cn": "每只钟都有两个人检查，没有少东西。"
+    },
+    {
+      "speaker": "yusuf",
+      "en": "But a screw has been left out of something.",
+      "cn": "可是总有什么东西少装了一颗螺丝。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Marge, the manager, had the whole line stop for an hour.",
+      "cn": "经理玛吉让整条生产线停了一个小时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The robots were tested, and forty clocks were opened.",
+      "cn": "机器人经过了测试，四十只钟也被拆开了。"
+    },
+    {
+      "speaker": "marge",
+      "en": "All perfect. Maybe the screws are being dropped by the delivery driver.",
+      "cn": "全都没问题。也许螺丝是送货司机掉的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Yusuf wasn't sure. He stayed after work and hid behind some boxes.",
+      "cn": "优素福不太相信。下班后他留下来，躲在几个箱子后面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six o'clock, the lights were turned off, and a bell rang.",
+      "cn": "六点钟，灯关了，一阵铃声响起。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was the old alarm clock on Marge's shelf.",
+      "cn": "是玛吉架子上的那只旧闹钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The clock shook, jumped twice, and dropped a tiny screw.",
+      "cn": "闹钟抖了抖，跳了两下，掉出一颗小小的螺丝。"
+    },
+    {
+      "speaker": "yusuf",
+      "en": "So it was you!",
+      "cn": "原来是你！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, he put the clock on the manager's desk.",
+      "cn": "第二天早上，他把闹钟放到了经理的桌上。"
+    },
+    {
+      "speaker": "yusuf",
+      "en": "This was made here thirty-eight years ago, and it was never finished properly.",
+      "cn": "这是三十八年前在这里做的，一直没有装好。"
+    },
+    {
+      "speaker": "marge",
+      "en": "I made that clock on my first day. Pete said it couldn't be sold.",
+      "cn": "那只钟是我上班第一天做的。皮特说它卖不出去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pete, the oldest worker, laughed from the back of the room.",
+      "cn": "最年长的工人皮特在屋子后面笑了起来。"
+    },
+    {
+      "speaker": "pete",
+      "en": "Its back has never been closed, so I put a spare screw in every morning.",
+      "cn": "它的后盖一直没合上，所以我每天早上都塞一颗备用螺丝进去。"
+    },
+    {
+      "speaker": "marge",
+      "en": "For thirty-eight years? Why didn't you tell me?",
+      "cn": "三十八年了？你怎么不告诉我？"
+    },
+    {
+      "speaker": "pete",
+      "en": "You looked so proud of it.",
+      "cn": "你看上去那么为它骄傲。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That afternoon, the clock was finally repaired, with one very long screw.",
+      "cn": "那天下午，闹钟终于修好了，用的是一颗特别长的螺丝。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "how-it-is-made.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "玛吉为什么不相信钟有问题？",
+      "options": [
+        "Every clock is checked by two people.",
+        "The screws are too small.",
+        "The clocks are made by robots."
+      ],
+      "answer": "Every clock is checked by two people.",
+      "explain": "她说每只钟都由两个人检查过，什么也没少。"
+    },
+    {
+      "id": "how-it-is-made.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "六点钟，灯关了，一阵铃声响起。",
+        "七点钟，灯关了，电话响了起来。",
+        "六点钟，灯亮了，铃声停了下来。"
+      ],
+      "answer": "六点钟，灯关了，一阵铃声响起。",
+      "hideLine": 9,
+      "explain": "turned off 是“关掉”，a bell rang 是“铃响了”。"
+    },
+    {
+      "id": "how-it-is-made.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "螺丝是从哪儿掉下来的？",
+      "options": [
+        "from Marge's alarm clock",
+        "from the driver's pocket",
+        "from a robot"
+      ],
+      "answer": "from Marge's alarm clock",
+      "explain": "旧闹钟一响就抖，抖掉了一颗螺丝。"
+    },
+    {
+      "id": "how-it-is-made.st1.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "so",
+        "of",
+        "proud",
+        "looked",
+        "You",
+        "it."
+      ],
+      "answers": [
+        "You looked so proud of it."
+      ],
+      "hideLine": 19,
+      "explain": "proud of 是固定搭配，so 放在形容词 proud 前面。"
+    },
+    {
+      "id": "how-it-is-made.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "皮特为什么每天都放一颗螺丝？",
+      "options": [
+        "He wanted to break the clock.",
+        "The clock's back wouldn't stay closed.",
+        "Marge had asked him to do it."
+      ],
+      "answer": "The clock's back wouldn't stay closed.",
+      "explain": "后盖一直合不上，皮特每天补一颗，却没告诉玛吉。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "screw",
+      "cn": "螺丝"
+    },
+    {
+      "word": "factory",
+      "cn": "工厂"
+    },
+    {
+      "word": "delivery",
+      "cn": "送货"
+    },
+    {
+      "word": "alarm clock",
+      "cn": "闹钟"
+    },
+    {
+      "word": "spare",
+      "cn": "备用的"
+    },
+    {
+      "word": "properly",
+      "cn": "妥当地"
+    }
+  ]
+}

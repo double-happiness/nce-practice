@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "who-changed-things.st2",
+  "unit": "who-changed-things",
+  "title": "The Desk with the Short Leg",
+  "titleCn": "短了一条腿的书桌",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "guide",
+      "name": "Guide"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    },
+    {
+      "id": "director",
+      "name": "Director"
+    },
+    {
+      "id": "girl",
+      "name": "Girl"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The old writer's house, which was now a museum, had one great treasure.",
+      "cn": "老作家的故居如今是博物馆，里面有一件珍宝。"
+    },
+    {
+      "speaker": "guide",
+      "en": "This is the desk where he wrote his last novel. Please don't touch it.",
+      "cn": "这就是他写最后一部小说的书桌，请勿触摸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sam, who cleaned the museum at night, knew the desk better than anyone.",
+      "cn": "夜里打扫博物馆的萨姆，比谁都了解这张书桌。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One leg was short, so somebody had put a pile of old paper under it.",
+      "cn": "桌子有条腿短了一截，有人在下面垫了一沓旧纸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One winter night, Sam's lamp fell, and he saw writing on the paper.",
+      "cn": "一个冬夜，萨姆的灯掉到地上，他看见纸上有字。"
+    },
+    {
+      "speaker": "sam",
+      "en": "\"Chapter Twelve.\" But the novel has only eleven chapters.",
+      "cn": "“第十二章。”可那部小说只有十一章啊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He read it on the floor until the sun came up.",
+      "cn": "他坐在地板上，一直读到太阳升起。"
+    },
+    {
+      "speaker": "sam",
+      "en": "Sir, I think the real treasure is under the desk.",
+      "cn": "先生，我觉得真正的宝贝在桌子底下。"
+    },
+    {
+      "speaker": "director",
+      "en": "Under it? Sam, that's just waste paper. Please finish the windows.",
+      "cn": "桌子底下？萨姆，那只是废纸。请把窗户擦完。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sam wasn't an expert, which meant that nobody listened to him.",
+      "cn": "萨姆不是专家，这意味着没人听他的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He wanted to take the pages home, but he didn't. He waited.",
+      "cn": "他很想把那些纸带回家，但还是忍住了。他在等。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In spring a school group came, and a small girl lay down on the floor.",
+      "cn": "春天来了一群学生，一个小女孩趴到了地上。"
+    },
+    {
+      "speaker": "girl",
+      "en": "Why is there a story under this desk?",
+      "cn": "这张桌子下面怎么有个故事呀？"
+    },
+    {
+      "speaker": "guide",
+      "en": "Please get up! There's nothing down there.",
+      "cn": "请起来！下面什么都没有。"
+    },
+    {
+      "speaker": "girl",
+      "en": "It says, \"The desk was never important. She kept the truth under it.\"",
+      "cn": "上面写着：“书桌从来都不重要。她把真相藏在了桌子下面。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The room became very quiet. Even the director got down on his knees.",
+      "cn": "屋子里一下子安静了，连馆长都跪了下来。"
+    },
+    {
+      "speaker": "director",
+      "en": "Sam, how long have you known about this?",
+      "cn": "萨姆，这事你知道多久了？"
+    },
+    {
+      "speaker": "sam",
+      "en": "Since November. I told you, sir, while I was cleaning the windows.",
+      "cn": "从十一月就知道了。先生，我擦窗户的时候告诉过您。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today the pages lie under glass, and thousands of people visit them.",
+      "cn": "如今那些手稿放在玻璃柜里，成千上万人前来参观。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Next to them there is a card: \"Found by Sam Ortiz, who looked down.\"",
+      "cn": "旁边有张卡片：“发现者：萨姆·奥尔蒂斯，他低头看了一眼。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The desk is still there too, but now it stands on a book about cleaning.",
+      "cn": "那张书桌也还在，不过现在垫着一本讲清洁的书。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "who-changed-things.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "萨姆为什么觉得奇怪？",
+      "options": [
+        "The published book has no Chapter Twelve.",
+        "The paper was completely new.",
+        "The lamp was broken."
+      ],
+      "answer": "The published book has no Chapter Twelve.",
+      "explain": "出版的小说只有十一章，纸上却写着第十二章。"
+    },
+    {
+      "id": "who-changed-things.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "桌子底下？萨姆，那可是真手稿。请把门关上。",
+        "桌子底下？萨姆，那只是废纸。请把窗户擦完。",
+        "桌子上面？萨姆，那只是旧地图。请把窗户打开。"
+      ],
+      "answer": "桌子底下？萨姆，那只是废纸。请把窗户擦完。",
+      "hideLine": 9,
+      "explain": "waste paper 是“废纸”，finish the windows 指把窗户擦完。"
+    },
+    {
+      "id": "who-changed-things.st2.c3",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "听完女孩读的话，馆长是什么反应？",
+      "options": [
+        "He asked the girl to leave.",
+        "He finally looked at the papers.",
+        "He called the police."
+      ],
+      "answer": "He finally looked at the papers.",
+      "explain": "连馆长也跪下来看，说明他终于重视那些纸了。"
+    },
+    {
+      "id": "who-changed-things.st2.c4",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "who",
+        "Found",
+        "by Sam Ortiz,",
+        "looked down."
+      ],
+      "answers": [
+        "Found by Sam Ortiz, who looked down."
+      ],
+      "hideLine": 20,
+      "explain": "先说被谁发现，再用逗号加 who 补充说明这个人。"
+    },
+    {
+      "id": "who-changed-things.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "现在书桌的短腿下面垫着什么？",
+      "options": [
+        "The last chapter",
+        "A book about cleaning",
+        "A pile of money"
+      ],
+      "answer": "A book about cleaning",
+      "explain": "最后一行说桌子垫着一本讲清洁的书。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "treasure",
+      "cn": "珍宝"
+    },
+    {
+      "word": "novel",
+      "cn": "小说"
+    },
+    {
+      "word": "pile",
+      "cn": "一沓；一堆"
+    },
+    {
+      "word": "chapter",
+      "cn": "章"
+    },
+    {
+      "word": "waste paper",
+      "cn": "废纸"
+    },
+    {
+      "word": "expert",
+      "cn": "专家"
+    },
+    {
+      "word": "director",
+      "cn": "馆长"
+    }
+  ]
+}

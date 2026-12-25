@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "id": "pace-of-life.st2",
+  "unit": "pace-of-life",
+  "title": "The Man in the Queue",
+  "titleCn": "替人排队的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Oscar was always in a rush, and he hated queues.",
+      "cn": "奥斯卡总是匆匆忙忙，他讨厌排队。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One day he found an advert online: \"I wait, you relax.\"",
+      "cn": "有一天，他在网上看到一则广告：“我来等，你放松。”"
+    },
+    {
+      "speaker": "oscar",
+      "en": "This is perfect. I can save five hours a week!",
+      "cn": "太好了，我一周能省下五个小时！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Ben started to queue for him at the bakery, the bank and the post office.",
+      "cn": "于是，本开始替他在面包店、银行和邮局排队。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In his spare time, Oscar did more work.",
+      "cn": "省下来的时间，奥斯卡用来干更多的活。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After a month, he was richer, but he was also exhausted.",
+      "cn": "一个月后，他钱多了，人也累垮了。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Ben, here's your money. How was the bakery today?",
+      "cn": "本，这是你的钱。今天面包店怎么样？"
+    },
+    {
+      "speaker": "ben",
+      "en": "Great! Rosa's daughter passed her driving test.",
+      "cn": "好极了！罗莎的女儿考过驾照了。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Who is Rosa?",
+      "cn": "罗莎是谁？"
+    },
+    {
+      "speaker": "ben",
+      "en": "She stands behind you every Saturday. Well, now she stands behind me.",
+      "cn": "每周六排在你后面的那位。哦，现在是排在我后面了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Oscar suddenly remembered an old lady with a red bag and funny jokes.",
+      "cn": "奥斯卡忽然想起一位拎着红包、爱讲笑话的老太太。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Does she still tell the joke about the fish?",
+      "cn": "她还讲那个关于鱼的笑话吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "She has a new one now. It's about a man who never waits.",
+      "cn": "她现在有新笑话了，讲的是一个从来不排队的人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That Saturday, Oscar got up early and walked to the bakery.",
+      "cn": "那个星期六，奥斯卡早早起床，走去了面包店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The queue was very long, and Ben was already in it.",
+      "cn": "队伍很长，本已经在队里了。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Are you checking my work?",
+      "cn": "你是来检查我工作的？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "No. You can go home, Ben. I'm paying you to take a holiday.",
+      "cn": "不是。你可以回家了，本。我出钱让你放个假。"
+    },
+    {
+      "speaker": "ben",
+      "en": "But I like it here! I'm not going to lose my place.",
+      "cn": "可我喜欢这儿！我才不让出我的位置呢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Oscar went to the back of the queue, and Rosa turned around.",
+      "cn": "于是奥斯卡走到队尾，罗莎转过身来。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Hello, stranger! Have you got twenty minutes?",
+      "cn": "你好啊，稀客！有二十分钟吗？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "For the first time this year, yes.",
+      "cn": "今年头一回，有。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "pace-of-life.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "奥斯卡用省下来的时间做什么？",
+      "options": [
+        "He sleeps more.",
+        "He sees his friends.",
+        "He works more."
+      ],
+      "answer": "He works more.",
+      "explain": "旁白说他 did more work，并没有休息。"
+    },
+    {
+      "id": "pace-of-life.st2.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "罗莎是谁？",
+      "options": [
+        "A driving teacher",
+        "Oscar's manager",
+        "A woman from the bakery queue"
+      ],
+      "answer": "A woman from the bakery queue",
+      "explain": "本说她每周六都排在后面，是一起排队的人。"
+    },
+    {
+      "id": "pace-of-life.st2.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她忘了那个笑话，讲的是一个从来不迟到的人。",
+        "她现在有新笑话了，讲的是一个从来不排队的人。",
+        "她现在有新笑话了，讲的是一个总在排队的人。"
+      ],
+      "answer": "她现在有新笑话了，讲的是一个从来不排队的人。",
+      "hideLine": 13,
+      "explain": "a new one 指新笑话；never waits 是“从来不等”。"
+    },
+    {
+      "id": "pace-of-life.st2.c4",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "故事最后，奥斯卡的变化是什么？",
+      "options": [
+        "He wants a faster bakery.",
+        "He is happy to wait and talk.",
+        "He is looking for a new helper."
+      ],
+      "answer": "He is happy to wait and talk.",
+      "explain": "他主动排到队尾，愿意花二十分钟听罗莎聊天。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "queue",
+      "cn": "排队；队伍"
+    },
+    {
+      "word": "advert",
+      "cn": "广告"
+    },
+    {
+      "word": "relax",
+      "cn": "放松"
+    },
+    {
+      "word": "joke",
+      "cn": "笑话"
+    },
+    {
+      "word": "stranger",
+      "cn": "陌生人；稀客"
+    }
+  ]
+}

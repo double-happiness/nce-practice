@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "so-do-i.st1",
+  "unit": "so-do-i",
+  "title": "The Wrong Results",
+  "titleCn": "拿错的结果",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "maya",
+      "name": "Maya"
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Maya and Ruth had been best friends since primary school.",
+      "cn": "玛雅和露丝从小学起就是最好的朋友。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One rainy Saturday, they did a personality test at a science fair.",
+      "cn": "一个下雨的星期六，她们在科学展上做了一次性格测试。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A machine asked them forty questions and printed two cards.",
+      "cn": "一台机器问了她们四十个问题，然后打印出两张卡片。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Mine says that I'm shy, careful and quiet. Me?",
+      "cn": "我这张说我害羞、谨慎、安静。我？"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Mine says that I'm loud, funny and never on time.",
+      "cn": "我这张说我嗓门大、爱搞笑，还从不准时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Under the words, there was a line in red: \"You two should not be friends.\"",
+      "cn": "这些字下面有一行红字：“你们俩不适合做朋友。”"
+    },
+    {
+      "speaker": "maya",
+      "en": "That's silly. We have never fallen out.",
+      "cn": "真荒唐，我们从来没闹翻过。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Neither of us has ever been angry for more than an hour.",
+      "cn": "我们俩谁生气都没超过一个小时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But on the bus home, both of them were strangely polite.",
+      "cn": "可在回家的公交车上，两个人都客气得有些奇怪。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Am I too quiet for you? You can tell me.",
+      "cn": "你是不是觉得我太安静了？你直说好了。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Quiet? You sang on this bus yesterday!",
+      "cn": "安静？你昨天还在这趟车上唱歌呢！"
+    },
+    {
+      "speaker": "maya",
+      "en": "Well, you are always on time. You arrive before the doors open.",
+      "cn": "再说，你总是很准时，门还没开你就到了。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "So the machine knows nothing about me.",
+      "cn": "所以那台机器一点也不了解我。"
+    },
+    {
+      "speaker": "maya",
+      "en": "And it knows nothing about me either.",
+      "cn": "它对我也一点都不了解。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruth looked at her card again and turned it over.",
+      "cn": "露丝又看了看自己的卡片，把它翻了过来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the back there was a name, in very small letters: Maya.",
+      "cn": "背面用很小的字写着一个名字：玛雅。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "You're holding my card, and I'm holding yours!",
+      "cn": "你拿的是我的卡，我拿的是你的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They laughed all the way to the next stop, and then Maya stopped laughing.",
+      "cn": "她们一路笑到下一站，接着玛雅不笑了。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Wait. The cards are right now, but the red line is on both of them.",
+      "cn": "等等，现在卡片对上了，可两张上都有那行红字。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Good. Then it's official. We have been doing it wrong for twenty years.",
+      "cn": "好啊，那就是正式认定了：这二十年，我们一直都做错了。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Same time next Saturday?",
+      "cn": "下周六老时间？"
+    },
+    {
+      "speaker": "ruth",
+      "en": "I'll be early. You'll be late.",
+      "cn": "我会早到，你会迟到。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "so-do-i.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "红字那行是什么意思？",
+      "options": [
+        "The test is broken.",
+        "The two women are sisters.",
+        "The two women don't suit each other."
+      ],
+      "answer": "The two women don't suit each other.",
+      "explain": "should not be friends 是说两人不适合做朋友。"
+    },
+    {
+      "id": "so-do-i.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "安静？你昨天还在这趟车上唱歌呢！",
+        "太吵了？你明天别在车上唱歌！",
+        "安静？你昨天在这趟车上睡着了！"
+      ],
+      "answer": "安静？你昨天还在这趟车上唱歌呢！",
+      "hideLine": 11,
+      "explain": "sang 是 sing 的过去式，“唱歌”；yesterday 是昨天。"
+    },
+    {
+      "id": "so-do-i.st1.c3",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "knows",
+        "And",
+        "me",
+        "it",
+        "nothing",
+        "either.",
+        "about"
+      ],
+      "answers": [
+        "And it knows nothing about me either."
+      ],
+      "hideLine": 14,
+      "explain": "句子意思是否定的，“也”用 either，放在句尾。"
+    },
+    {
+      "id": "so-do-i.st1.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "换回卡片以后，玛雅发现了什么问题？",
+      "options": [
+        "The cards are empty.",
+        "The red line is still on both cards.",
+        "Her name is wrong."
+      ],
+      "answer": "The red line is still on both cards.",
+      "explain": "两张卡上都写着“你们俩不适合做朋友”。"
+    },
+    {
+      "id": "so-do-i.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "故事结尾，两个人的关系怎么样？",
+      "options": [
+        "They are still good friends.",
+        "They have decided to stop meeting.",
+        "They are angry with the machine."
+      ],
+      "answer": "They are still good friends.",
+      "explain": "两人不理会测试结果，约好下周六照常见面。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "personality",
+      "cn": "性格"
+    },
+    {
+      "word": "fair",
+      "cn": "展会"
+    },
+    {
+      "word": "fall out",
+      "cn": "闹翻"
+    },
+    {
+      "word": "polite",
+      "cn": "客气的"
+    },
+    {
+      "word": "official",
+      "cn": "正式的"
+    },
+    {
+      "word": "turn over",
+      "cn": "翻过来"
+    },
+    {
+      "word": "on time",
+      "cn": "准时"
+    }
+  ]
+}

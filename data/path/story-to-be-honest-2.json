@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "to-be-honest.st2",
+  "unit": "to-be-honest",
+  "title": "Two Pots of Soup",
+  "titleCn": "两锅汤",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "bruno",
+      "name": "Bruno"
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia"
+    },
+    {
+      "id": "envoy",
+      "name": "Mediator"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The peace talks were held in a mountain hotel with one very small kitchen.",
+      "cn": "和谈在一家山中旅馆举行，那里只有一间很小的厨房。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Each side had brought its own cook, because neither trusted the other's food.",
+      "cn": "双方都带了自己的厨师，因为谁也信不过对方的饭菜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By the fourth day, the only shouting came from downstairs.",
+      "cn": "到了第四天，唯一的叫喊声是从楼下传来的。"
+    },
+    {
+      "speaker": "sofia",
+      "en": "You put lemon in bean soup? My grandmother would cry!",
+      "cn": "你往豆汤里放柠檬？我奶奶会哭的！"
+    },
+    {
+      "speaker": "bruno",
+      "en": "My grandmother invented that soup!",
+      "cn": "这汤就是我奶奶发明的！"
+    },
+    {
+      "speaker": "envoy",
+      "en": "Would you mind keeping your voices down? We're trying to stop a war.",
+      "cn": "二位能小声点吗？我们正在努力阻止一场战争。"
+    },
+    {
+      "speaker": "bruno",
+      "en": "This is more important. She says the soup comes from her side of the river.",
+      "cn": "这个更重要。她说这汤是河那边传来的。"
+    },
+    {
+      "speaker": "sofia",
+      "en": "Because it does! It's called Saint Vera's soup, after our village.",
+      "cn": "因为本来就是！它叫圣维拉汤，用的是我们村的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bruno put down his spoon very slowly.",
+      "cn": "布鲁诺慢慢地放下了勺子。"
+    },
+    {
+      "speaker": "bruno",
+      "en": "My grandmother was born in Saint Vera. She crossed the river when the bridge was still there.",
+      "cn": "我奶奶就出生在圣维拉。桥还在的时候，她过河来了这边。"
+    },
+    {
+      "speaker": "sofia",
+      "en": "What was her name?",
+      "cn": "她叫什么名字？"
+    },
+    {
+      "speaker": "bruno",
+      "en": "Ada Fenn. She left a sister behind.",
+      "cn": "阿达·芬恩。她有个妹妹留在了那边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sofia sat down on a sack of onions.",
+      "cn": "索菲亚一屁股坐在一袋洋葱上。"
+    },
+    {
+      "speaker": "sofia",
+      "en": "My grandmother had a sister called Ada. She set a plate for her every New Year.",
+      "cn": "我奶奶有个姐姐叫阿达。每年过年，她都会给姐姐摆一副碗筷。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The mediator, who had come back to complain again, stood quietly in the doorway.",
+      "cn": "调解人本来又要来抱怨，这时静静地站在门口。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening he asked for one pot of soup instead of two.",
+      "cn": "那天晚上，他只要了一锅汤，而不是两锅。"
+    },
+    {
+      "speaker": "envoy",
+      "en": "Before we begin, I was wondering if our cooks could say a few words.",
+      "cn": "开始之前，不知能不能请我们的两位厨师说几句话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Bruno told the story of Ada, and Sofia told the story of the empty plate.",
+      "cn": "布鲁诺讲了阿达的故事，索菲亚讲了那只空盘子的故事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody touched the papers on the table. A general asked for more bread.",
+      "cn": "没人去碰桌上的文件。一位将军又要了些面包。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, both sides agreed on the first point: the bridge would be rebuilt.",
+      "cn": "第二天早上，双方就第一条达成一致：重修那座桥。"
+    },
+    {
+      "speaker": "envoy",
+      "en": "And the lemon? The generals would like to know.",
+      "cn": "那柠檬呢？将军们很想知道。"
+    },
+    {
+      "speaker": "sofia",
+      "en": "That is still under negotiation.",
+      "cn": "这一条还在谈判中。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "to-be-honest.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "两位厨师在吵什么？",
+      "options": [
+        "Who should clean the kitchen",
+        "What time to serve lunch",
+        "How a soup should be made"
+      ],
+      "answer": "How a soup should be made",
+      "explain": "一个说不该放柠檬，一个说汤是自己奶奶发明的，争的是做法和来历。"
+    },
+    {
+      "id": "to-be-honest.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我奶奶嫁到了圣维拉。桥是她出嫁那年修的。",
+        "我奶奶从没去过圣维拉。她过河时桥已经断了。",
+        "我奶奶就出生在圣维拉。桥还在的时候，她过河来了这边。"
+      ],
+      "answer": "我奶奶就出生在圣维拉。桥还在的时候，她过河来了这边。",
+      "hideLine": 10,
+      "explain": "when the bridge was still there 是“桥还在的时候”。"
+    },
+    {
+      "id": "to-be-honest.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "索菲亚为什么突然坐了下来？",
+      "options": [
+        "She was tired of cooking",
+        "She realised that they were family",
+        "She had burnt the soup"
+      ],
+      "answer": "She realised that they were family",
+      "explain": "两人的奶奶是亲姐妹，所以他们是亲戚。"
+    },
+    {
+      "id": "to-be-honest.st2.c4",
+      "afterLine": 19,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "general",
+        "asked for",
+        "A",
+        "more bread."
+      ],
+      "answers": [
+        "A general asked for more bread."
+      ],
+      "hideLine": 19,
+      "explain": "ask for 是“要，请求得到”，more 放在名词前。"
+    },
+    {
+      "id": "to-be-honest.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "索菲亚最后一句话说明什么？",
+      "options": [
+        "The war will start again",
+        "The cooks still disagree about the lemon",
+        "The soup is off the menu"
+      ],
+      "answer": "The cooks still disagree about the lemon",
+      "explain": "still under negotiation 用外交口吻开玩笑，说柠檬该不该放还没谈拢。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "cook",
+      "cn": "厨师"
+    },
+    {
+      "word": "bean",
+      "cn": "豆子"
+    },
+    {
+      "word": "sack",
+      "cn": "大袋子"
+    },
+    {
+      "word": "doorway",
+      "cn": "门口"
+    },
+    {
+      "word": "mediator",
+      "cn": "调解人"
+    },
+    {
+      "word": "general",
+      "cn": "将军"
+    },
+    {
+      "word": "rebuild",
+      "cn": "重建"
+    }
+  ]
+}

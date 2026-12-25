@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "unit": "although-its-healthy",
+  "points": [
+    {
+      "id": "although-its-healthy.g1",
+      "title": "虽然……：although / even though / though",
+      "explain": "三个词都表示“虽然”，后面接完整句子，可放句首，也可放句中。even though 语气最强，though 最口语。中文说“虽然……但是……”，英语只选一个：用了 although，就不再用 but。放在句首时，两部分之间加逗号。",
+      "pattern": "Although / Even though / Though + 句子, 主句；主句 + although / though + 句子",
+      "examples": [
+        {
+          "en": "Although the rice was cold, everyone finished it.",
+          "cn": "虽然米饭凉了，大家还是吃完了。"
+        },
+        {
+          "en": "Even though I set two alarms, I woke up late.",
+          "cn": "尽管我定了两个闹钟，还是起晚了。"
+        },
+        {
+          "en": "The café is always busy, though the coffee is terrible.",
+          "cn": "那家咖啡馆总是很忙，虽然咖啡很难喝。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Although it was late, but we kept cooking.",
+          "right": "Although it was late, we kept cooking.",
+          "why": "although 和 but 只用一个，不能像中文那样成对出现。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "although-its-healthy.g1.q1",
+          "stem": "___ the fish was expensive, it wasn't fresh.",
+          "cn": "",
+          "options": [
+            "But",
+            "Despite",
+            "However",
+            "Although"
+          ],
+          "answer": "Although",
+          "explain": "后面 the fish was expensive 是完整句子，用 although。"
+        },
+        {
+          "id": "although-its-healthy.g1.q2",
+          "stem": "She ate the whole cake ___ she wasn't hungry.",
+          "cn": "",
+          "options": [
+            "despite",
+            "because of",
+            "even though",
+            "in spite of"
+          ],
+          "answer": "even though",
+          "explain": "后面是句子 she wasn't hungry，despite 和 in spite of 只能接名词或 -ing。"
+        },
+        {
+          "id": "although-its-healthy.g1.q3",
+          "stem": "Although the kitchen is tiny, ___ cook here every day.",
+          "cn": "",
+          "options": [
+            "so we",
+            "but we",
+            "however we",
+            "we"
+          ],
+          "answer": "we",
+          "explain": "前面已有 although，主句直接开始，不加 but。"
+        }
+      ],
+      "related": [
+        "让步状语",
+        "连词"
+      ]
+    },
+    {
+      "id": "although-its-healthy.g2",
+      "title": "尽管……：despite / in spite of",
+      "explain": "意思和 although 一样，但后面只能接名词、代词或动词 -ing，不能直接接“主语 + 动词”。despite 是一个词，后面没有 of；in spite of 是三个词，of 不能丢。想接句子时，改用 although。",
+      "pattern": "Despite / In spite of + 名词 / 动词-ing, 主句",
+      "examples": [
+        {
+          "en": "Despite the rain, the food market was packed.",
+          "cn": "尽管下着雨，美食市集还是挤满了人。"
+        },
+        {
+          "en": "In spite of feeling ill, he made dinner for us.",
+          "cn": "尽管不舒服，他还是给我们做了晚饭。"
+        },
+        {
+          "en": "She stays slim despite her love of chocolate.",
+          "cn": "尽管爱吃巧克力，她还是很苗条。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Despite of the smell, the cheese is delicious.",
+          "right": "Despite the smell, the cheese is delicious.",
+          "why": "despite 后面不加 of，加 of 的是 in spite of。"
+        },
+        {
+          "wrong": "Despite he was tired, he cooked.",
+          "right": "Although he was tired, he cooked.",
+          "why": "he was tired 是句子，要用 although。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "although-its-healthy.g2.q1",
+          "stem": "___ the long queue, we decided to wait.",
+          "cn": "",
+          "options": [
+            "Despite",
+            "Because",
+            "Even though",
+            "Although"
+          ],
+          "answer": "Despite",
+          "explain": "the long queue 是名词短语，不是句子，用 despite。"
+        },
+        {
+          "id": "although-its-healthy.g2.q2",
+          "stem": "In spite of ___ no money, they opened a restaurant.",
+          "cn": "",
+          "options": [
+            "they had",
+            "had",
+            "have",
+            "having"
+          ],
+          "answer": "having",
+          "explain": "in spite of 后面的动词用 -ing 形式。"
+        },
+        {
+          "id": "although-its-healthy.g2.q3",
+          "stem": "He went to work in spite ___ his cold.",
+          "cn": "",
+          "options": [
+            "with",
+            "of",
+            "to",
+            "for"
+          ],
+          "answer": "of",
+          "explain": "固定搭配是 in spite of。"
+        }
+      ],
+      "related": [
+        "despite",
+        "in spite of",
+        "让步状语"
+      ]
+    },
+    {
+      "id": "although-its-healthy.g3",
+      "title": "转折与对比：however / while",
+      "explain": "however 是副词，意思是“然而”，不能只靠逗号连接两个句子：前面用句号，后面加逗号。while 是连词，意思是“而”，把两种情况放在一起比，中间用逗号就行。口语里转折更常用 but。",
+      "pattern": "句子. However, 句子；句子, while + 句子",
+      "examples": [
+        {
+          "en": "The menu looks great. However, there is nothing for vegans.",
+          "cn": "菜单看起来很棒，然而没有纯素食者能吃的。"
+        },
+        {
+          "en": "My father likes strong tea, while my mother only drinks water.",
+          "cn": "我爸爱喝浓茶，而我妈只喝水。"
+        },
+        {
+          "en": "Tinned soup is quick. However, it often contains a lot of salt.",
+          "cn": "罐头汤很方便，不过往往含盐很多。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like fish, however, my wife hates it.",
+          "right": "I like fish. However, my wife hates it.",
+          "why": "however 不能用逗号连接两个句子，前面要断句。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "although-its-healthy.g3.q1",
+          "stem": "Frozen vegetables are cheap. ___, they are just as healthy as fresh ones.",
+          "cn": "",
+          "options": [
+            "Despite",
+            "However",
+            "While",
+            "Although"
+          ],
+          "answer": "However",
+          "explain": "独立成句，后面有逗号，用 however。"
+        },
+        {
+          "id": "although-its-healthy.g3.q2",
+          "stem": "The north eats noodles, ___ the south eats rice.",
+          "cn": "",
+          "options": [
+            "despite",
+            "however",
+            "in spite of",
+            "while"
+          ],
+          "answer": "while",
+          "explain": "用逗号连接两个句子并作对比，用连词 while。"
+        },
+        {
+          "id": "although-its-healthy.g3.q3",
+          "stem": "I enjoy cooking. However, ___ washing up.",
+          "cn": "",
+          "options": [
+            "but I hate",
+            "hating",
+            "hate",
+            "I hate"
+          ],
+          "answer": "I hate",
+          "explain": "however 后面是一个新的完整句子，不再加 but。"
+        }
+      ],
+      "related": [
+        "对比结构",
+        "连词"
+      ]
+    }
+  ]
+}

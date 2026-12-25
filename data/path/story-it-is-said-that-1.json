@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "id": "it-is-said-that.st1",
+  "unit": "it-is-said-that",
+  "title": "The Village That Never Got Old",
+  "titleCn": "那个不会变老的村子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "iris",
+      "name": "Iris"
+    },
+    {
+      "id": "mayor",
+      "name": "Mayor Pell"
+    },
+    {
+      "id": "walter",
+      "name": "Walter"
+    },
+    {
+      "id": "visitor",
+      "name": "Visitor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Iris ran a tiny news website, and nobody ever read it.",
+      "cn": "艾里斯经营着一个小小的新闻网站，从来没有人看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One slow afternoon she wrote: \"The people of Low Barton are said to live to a hundred and ten.\"",
+      "cn": "一个无聊的下午，她写道：“据说洛巴顿村的人能活到一百一十岁。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She had never been there. By the weekend, the story had been shared half a million times.",
+      "cn": "她从没去过那里。到了周末，这篇报道已经被转发了五十万次。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday morning, two coaches full of tourists stopped in Low Barton.",
+      "cn": "星期一早上，两辆坐满游客的大巴停在了洛巴顿村。"
+    },
+    {
+      "speaker": "visitor",
+      "en": "It is believed that you all swim in the river at dawn. Is that true?",
+      "cn": "听说你们大家天一亮就下河游泳，是真的吗？"
+    },
+    {
+      "speaker": "walter",
+      "en": "At dawn? I'm usually asleep in front of the television at dawn.",
+      "cn": "天一亮？天亮的时候我一般还在电视机前睡着呢。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "He's joking! Of course we swim. We also walk up the hill before breakfast.",
+      "cn": "他在开玩笑！我们当然游泳，早饭前还要爬山呢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The visitors bought every sandwich in the shop. The mayor could not stop smiling.",
+      "cn": "游客们买光了店里所有的三明治。村长笑得合不拢嘴。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "Listen, everyone. Tomorrow at six, we are all going to climb that hill.",
+      "cn": "大家听着，明天六点，我们全都去爬那座山。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Six in the morning? I'm seventy-four, not a hundred and ten!",
+      "cn": "早上六点？我才七十四，又不是一百一十！"
+    },
+    {
+      "speaker": "mayor",
+      "en": "Then act older, Walter. And look healthy!",
+      "cn": "那就演得老一点，沃尔特，还要显得健康！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So they climbed. At first, they had to sit down every few minutes.",
+      "cn": "于是他们去爬山。起初，他们每隔几分钟就得坐下来歇一歇。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the tourists kept coming, so the villagers kept climbing, swimming and eating vegetables.",
+      "cn": "但游客不断地来，村民们也就不断地爬山、游泳、吃蔬菜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Half a year later, Iris finally felt guilty. She drove to Low Barton to tell the truth.",
+      "cn": "半年后，艾里斯终于觉得内疚了。她开车去洛巴顿村，想说出真相。"
+    },
+    {
+      "speaker": "iris",
+      "en": "I'm so sorry. The whole story was fabricated, and I'm the one who wrote it.",
+      "cn": "真对不起。那篇报道完全是编的，就是我写的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Walter ran down the hill to meet her. He was not even out of breath.",
+      "cn": "沃尔特从山上跑下来迎接她，连气都没喘。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Fabricated? My doctor says I have the heart of a man of fifty!",
+      "cn": "编的？我的医生说，我的心脏跟五十岁的人一样！"
+    },
+    {
+      "speaker": "mayor",
+      "en": "Please don't tell anyone, Iris. Nobody here has been ill since April.",
+      "cn": "求你别告诉任何人，艾里斯。从四月到现在，这里没有一个人生过病。"
+    },
+    {
+      "speaker": "iris",
+      "en": "But I have to correct it. I want my website to be credible.",
+      "cn": "可我必须更正。我希望我的网站是可信的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night she changed only one line of the story.",
+      "cn": "那天晚上，她只改了报道里的一句话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It now said: \"The people of Low Barton are said to live to a hundred and ten. They are working on it.\"",
+      "cn": "现在那句话是：“据说洛巴顿村的人能活到一百一十岁。他们正在为此努力。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "it-is-said-that.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "艾里斯的报道有什么问题？",
+      "options": [
+        "She had copied it from a book.",
+        "She had written it for her neighbours.",
+        "She had not checked it."
+      ],
+      "answer": "She had not checked it.",
+      "explain": "她从没去过那个村子，也没有核实，就写了“据说”。"
+    },
+    {
+      "id": "it-is-said-that.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "游客们买光了店里所有的三明治。村长笑得合不拢嘴。",
+        "游客们在店里吃了三明治。村长忍不住哭了起来。",
+        "游客们卖掉了所有的三明治。村长没有笑。"
+      ],
+      "answer": "游客们买光了店里所有的三明治。村长笑得合不拢嘴。",
+      "hideLine": 8,
+      "explain": "bought every sandwich 是“把三明治全买了”，could not stop smiling 是“笑个不停”。"
+    },
+    {
+      "id": "it-is-said-that.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "村民们为什么开始锻炼？",
+      "options": [
+        "To make the story look true",
+        "To win a prize",
+        "To follow a doctor's advice"
+      ],
+      "answer": "To make the story look true",
+      "explain": "他们是为了配合那篇报道，让游客相信。"
+    },
+    {
+      "id": "it-is-said-that.st1.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I",
+        "the heart",
+        "of",
+        "have",
+        "a man",
+        "My doctor",
+        "of fifty!",
+        "says"
+      ],
+      "answers": [
+        "My doctor says I have the heart of a man of fifty!"
+      ],
+      "hideLine": 17,
+      "explain": "says 后面接从句 I have …，the heart of a man of fifty 意思是“五十岁的人的心脏”。"
+    },
+    {
+      "id": "it-is-said-that.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "艾里斯最后做了什么？",
+      "options": [
+        "She moved to Low Barton.",
+        "She removed the whole story.",
+        "She made the story more honest."
+      ],
+      "answer": "She made the story more honest.",
+      "explain": "她加了一句“他们正在为此努力”，既没有删掉报道，又说了实话。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "coach",
+      "cn": "长途大巴"
+    },
+    {
+      "word": "dawn",
+      "cn": "黎明"
+    },
+    {
+      "word": "villager",
+      "cn": "村民"
+    },
+    {
+      "word": "guilty",
+      "cn": "内疚的"
+    },
+    {
+      "word": "out of breath",
+      "cn": "气喘吁吁"
+    },
+    {
+      "word": "fabricate",
+      "cn": "编造"
+    },
+    {
+      "word": "credible",
+      "cn": "可信的"
+    }
+  ]
+}

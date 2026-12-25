@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "id": "fewer-babies.st1",
+  "unit": "fewer-babies",
+  "title": "The Midwife's Notebooks",
+  "titleCn": "助产士的笔记本",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "agnes",
+      "name": "Agnes"
+    },
+    {
+      "id": "colin",
+      "name": "Colin"
+    },
+    {
+      "id": "mayor",
+      "name": "Mayor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Agnes was the last midwife in the village, and Friday was her last day.",
+      "cn": "阿格尼丝是村里最后一位助产士，星期五是她最后一天上班。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "No baby had been born there for three years, so nobody was going to replace her.",
+      "cn": "村里已经三年没有孩子出生了，所以不会再有人接替她。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On her last morning, a young man called Colin came to collect the medical records.",
+      "cn": "最后那天早上，一个叫科林的年轻人来收医疗档案。"
+    },
+    {
+      "speaker": "colin",
+      "en": "Is this everything? I was told there would be a computer.",
+      "cn": "就这些吗？他们告诉我会有一台电脑。"
+    },
+    {
+      "speaker": "agnes",
+      "en": "There are forty-one notebooks. They have never needed charging.",
+      "cn": "这里有四十一个笔记本。它们从来不用充电。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Colin opened one. Every page had a date, a weight, and a short remark in pencil.",
+      "cn": "科林翻开一本。每一页都有日期、体重，还有用铅笔写的一句短评。"
+    },
+    {
+      "speaker": "colin",
+      "en": "\"Loud. Will probably go into politics.\" Who was that?",
+      "cn": "“嗓门大，以后多半会从政。”这是谁？"
+    },
+    {
+      "speaker": "agnes",
+      "en": "That was our mayor. I'm rarely wrong.",
+      "cn": "那是我们村长。我很少看错。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They began to count. Of the two hundred and twelve people in the village, she had delivered a hundred and ninety.",
+      "cn": "他们数了起来。全村二百一十二人，有一百九十人是她接生的。"
+    },
+    {
+      "speaker": "colin",
+      "en": "That's roughly nine in ten! What about the others?",
+      "cn": "差不多十个里有九个！其他人呢？"
+    },
+    {
+      "speaker": "agnes",
+      "en": "Most of them married in. The baker is from the city, but we forgive him.",
+      "cn": "大多是嫁过来或娶过来的。面包师是城里人，不过我们不跟他计较。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Colin turned more pages. Then he stopped at a stormy night in February.",
+      "cn": "科林继续往后翻，然后停在了二月的一个暴风雨之夜。"
+    },
+    {
+      "speaker": "colin",
+      "en": "\"Born on the ferry, halfway across. No name yet. The mother was only passing through.\"",
+      "cn": "“生在渡船上，正好在半路。还没有取名。母亲只是路过。”"
+    },
+    {
+      "speaker": "agnes",
+      "en": "I remember that one. He was so quiet that I sang to him to check he was listening.",
+      "cn": "那个孩子我记得。他太安静了，我就给他唱歌，看他是不是在听。"
+    },
+    {
+      "speaker": "colin",
+      "en": "My mother always told me I was born at sea. I thought she was joking.",
+      "cn": "我母亲总说我是在海上出生的。我还以为她在开玩笑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Agnes put on her glasses and looked at him for a long time.",
+      "cn": "阿格尼丝戴上眼镜，久久地看着他。"
+    },
+    {
+      "speaker": "agnes",
+      "en": "What is your birthday?",
+      "cn": "你的生日是哪天？"
+    },
+    {
+      "speaker": "colin",
+      "en": "The ninth of February.",
+      "cn": "二月九日。"
+    },
+    {
+      "speaker": "agnes",
+      "en": "Then that makes a hundred and ninety-one. You have grown.",
+      "cn": "那就是一百九十一个了。你长大了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six o'clock, there was a knock at the door. The whole village was standing in the lane with candles.",
+      "cn": "六点钟，有人敲门。全村人都举着蜡烛站在小路上。"
+    },
+    {
+      "speaker": "mayor",
+      "en": "You were the first person to see most of us, Agnes. We thought we should all come and say thank you.",
+      "cn": "阿格尼丝，我们大多数人来到世上，第一个见到的就是你。我们觉得应该一起来道声谢。"
+    },
+    {
+      "speaker": "agnes",
+      "en": "You were much smaller then, and nobody said thank you.",
+      "cn": "你们那时小多了，而且谁也没说谢谢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Colin left without the notebooks. In his report, he wrote that they were still in use.",
+      "cn": "科林没有带走那些笔记本。他在报告里写道：这些本子仍在使用中。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "fewer-babies.st1.c1",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这里有四十一个笔记本。它们从来不用充电。",
+        "这里有十四个笔记本。它们从来没人看过。",
+        "这里有四十一台电脑。它们都没有充电。"
+      ],
+      "answer": "这里有四十一个笔记本。它们从来不用充电。",
+      "hideLine": 5,
+      "explain": "forty-one 是四十一；never needed charging 是“从来不用充电”。"
+    },
+    {
+      "id": "fewer-babies.st1.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "村里的人大多有什么共同点？",
+      "options": [
+        "Agnes helped to deliver them.",
+        "They all work in the hospital.",
+        "They have moved away."
+      ],
+      "answer": "Agnes helped to deliver them.",
+      "explain": "二百一十二人中，有一百九十人是阿格尼丝接生的。"
+    },
+    {
+      "id": "fewer-babies.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "科林发现了什么？",
+      "options": [
+        "Agnes had lost a page.",
+        "He was the baby on the ferry.",
+        "His mother used to be a midwife."
+      ],
+      "answer": "He was the baby on the ferry.",
+      "explain": "他母亲说他生在海上，和记录中生在渡船上的婴儿正好吻合。"
+    },
+    {
+      "id": "fewer-babies.st1.c4",
+      "afterLine": 22,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "were",
+        "said",
+        "nobody",
+        "smaller",
+        "thank",
+        "you.",
+        "then,",
+        "and",
+        "much",
+        "You"
+      ],
+      "answers": [
+        "You were much smaller then, and nobody said thank you."
+      ],
+      "hideLine": 22,
+      "explain": "比较级 smaller 前用 much 加强，时间 then 跟在后面，再用 and 连接第二个分句。"
+    },
+    {
+      "id": "fewer-babies.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "科林为什么那样写报告？",
+      "options": [
+        "So that he could get a new job.",
+        "Because he had not read them.",
+        "So that Agnes could keep the notebooks."
+      ],
+      "answer": "So that Agnes could keep the notebooks.",
+      "explain": "写成“仍在使用”，档案就不必收走，本子可以留给阿格尼丝。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "midwife",
+      "cn": "助产士"
+    },
+    {
+      "word": "notebook",
+      "cn": "笔记本"
+    },
+    {
+      "word": "deliver",
+      "cn": "接生"
+    },
+    {
+      "word": "ferry",
+      "cn": "渡船"
+    },
+    {
+      "word": "stormy",
+      "cn": "暴风雨的"
+    }
+  ]
+}

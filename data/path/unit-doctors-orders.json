@@ -1,0 +1,1999 @@
+{
+  "format": 1,
+  "id": "doctors-orders",
+  "title": "医生是这么交代的",
+  "cefr": "B1",
+  "grammar": [
+    "复习转述嘱咐：The doctor told me to rest / told me not to drive.",
+    "复习转述问题：He asked if I smoked / asked how long I had been ill."
+  ],
+  "words": [
+    {
+      "word": "dosage",
+      "pos": "n.",
+      "cn": "（药的）剂量",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "syrup",
+      "pos": "n.",
+      "cn": "糖浆",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "check-up",
+      "pos": "n.",
+      "cn": "体检",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "surgery",
+      "pos": "n.",
+      "cn": "手术",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "heal",
+      "pos": "v.",
+      "cn": "愈合",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "painkiller",
+      "pos": "n.",
+      "cn": "止痛药",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "swallow",
+      "pos": "v.",
+      "cn": "吞咽",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "specialist",
+      "pos": "n.",
+      "cn": "专科医生",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "plaster",
+      "pos": "n.",
+      "cn": "创可贴",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "ointment",
+      "pos": "n.",
+      "cn": "药膏",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "interviewee",
+      "pos": "n.",
+      "cn": "面试者",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "head",
+      "pos": "n.",
+      "cn": "头",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "strength",
+      "pos": "n.",
+      "cn": "优点；力量",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "hand",
+      "pos": "n.",
+      "cn": "手",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "weakness",
+      "pos": "n.",
+      "cn": "弱点",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "arm",
+      "pos": "n.",
+      "cn": "胳膊",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "recommend",
+      "pos": "v.",
+      "cn": "推荐",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "leg",
+      "pos": "n.",
+      "cn": "腿",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "reference",
+      "pos": "n.",
+      "cn": "推荐信；推荐人",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "foot",
+      "pos": "n.",
+      "cn": "脚",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "told me to cut down on salt",
+      "cn": "叫我少吃盐",
+      "level": 3
+    },
+    {
+      "en": "asked if I smoked",
+      "cn": "问我抽不抽烟",
+      "level": 2
+    },
+    {
+      "en": "twice a day after meals",
+      "cn": "一天两次，饭后服用",
+      "level": 3
+    },
+    {
+      "en": "not to drive",
+      "cn": "不要开车",
+      "level": 3
+    },
+    {
+      "en": "have a check-up",
+      "cn": "做体检",
+      "level": 1
+    },
+    {
+      "en": "be referred to a specialist",
+      "cn": "被转诊给专科医生",
+      "level": 3
+    },
+    {
+      "en": "take the full course",
+      "cn": "吃完整个疗程的药",
+      "level": 3
+    },
+    {
+      "en": "come back in a week",
+      "cn": "一周后复诊",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "doctors-orders.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My throat hurts every time I swallow.",
+      "cn": "我每次吞咽嗓子都疼。",
+      "altEn": [
+        "Every time I swallow, my throat hurts."
+      ],
+      "avoid": [],
+      "target": [
+        "swallow"
+      ],
+      "reviewWords": [
+        "swallow"
+      ],
+      "tiles": [
+        "my",
+        "throat",
+        "hurts",
+        "every",
+        "time",
+        "I",
+        "swallow"
+      ],
+      "extraTiles": [
+        "hurt",
+        "swallows"
+      ],
+      "cloze": {
+        "stem": "My throat hurts every time I ___.",
+        "answer": "swallow",
+        "distractors": [
+          "swallows",
+          "swallowing",
+          "to swallow"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "You only need a plaster, not an operation.",
+      "cn": "你只需要一片创可贴，不用动手术。",
+      "altEn": [
+        "You just need a plaster, not an operation.",
+        "You only need a plaster, not surgery."
+      ],
+      "avoid": [],
+      "target": [
+        "plaster"
+      ],
+      "reviewWords": [
+        "plaster"
+      ],
+      "tiles": [
+        "you",
+        "only",
+        "need",
+        "a",
+        "plaster",
+        "not",
+        "an",
+        "operation"
+      ],
+      "extraTiles": [
+        "surgery",
+        "no"
+      ],
+      "cloze": {
+        "stem": "You only need ___ plaster, not an operation.",
+        "answer": "a",
+        "distractors": [
+          "an",
+          "any",
+          "two"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My left foot is bigger than my right one.",
+      "cn": "我的左脚比右脚大。",
+      "altEn": [
+        "My left foot is bigger than my right foot."
+      ],
+      "avoid": [],
+      "target": [
+        "foot"
+      ],
+      "reviewWords": [
+        "foot"
+      ],
+      "tiles": [
+        "my",
+        "left",
+        "foot",
+        "is",
+        "bigger",
+        "than",
+        "my",
+        "right",
+        "one"
+      ],
+      "extraTiles": [
+        "feet",
+        "most"
+      ],
+      "cloze": {
+        "stem": "My left ___ is bigger than my right one.",
+        "answer": "foot",
+        "distractors": [
+          "feet",
+          "foots",
+          "footed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "This cough syrup tastes like cherries.",
+      "cn": "这种止咳糖浆是樱桃味的。",
+      "altEn": [
+        "This cough syrup tastes of cherries.",
+        "This cough medicine tastes like cherries."
+      ],
+      "avoid": [],
+      "target": [
+        "syrup"
+      ],
+      "reviewWords": [
+        "syrup"
+      ],
+      "tiles": [
+        "this",
+        "cough",
+        "syrup",
+        "tastes",
+        "like",
+        "cherries"
+      ],
+      "extraTiles": [
+        "taste",
+        "as"
+      ],
+      "cloze": {
+        "stem": "This cough syrup ___ like cherries.",
+        "answer": "tastes",
+        "distractors": [
+          "taste",
+          "tasting",
+          "tasty"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The cut on her arm is healing nicely.",
+      "cn": "她胳膊上的伤口愈合得很好。",
+      "altEn": [
+        "The cut on her arm is healing well.",
+        "The wound on her arm is healing nicely."
+      ],
+      "avoid": [],
+      "target": [
+        "heal",
+        "arm"
+      ],
+      "reviewWords": [
+        "heal",
+        "arm"
+      ],
+      "tiles": [
+        "the",
+        "cut",
+        "on",
+        "her",
+        "arm",
+        "is",
+        "healing",
+        "nicely"
+      ],
+      "extraTiles": [
+        "good",
+        "heals"
+      ],
+      "cloze": {
+        "stem": "The cut on her arm is ___ nicely.",
+        "answer": "healing",
+        "distractors": [
+          "heal",
+          "heals",
+          "health"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Read the dosage on the bottle first.",
+      "cn": "先看瓶子上写的剂量。",
+      "altEn": [
+        "First, read the dosage on the bottle."
+      ],
+      "avoid": [],
+      "target": [
+        "dosage"
+      ],
+      "reviewWords": [
+        "dosage"
+      ],
+      "tiles": [
+        "read",
+        "the",
+        "dosage",
+        "on",
+        "the",
+        "bottle",
+        "first"
+      ],
+      "extraTiles": [
+        "at",
+        "reading"
+      ],
+      "cloze": {
+        "stem": "Read the dosage ___ the bottle first.",
+        "answer": "on",
+        "distractors": [
+          "at",
+          "to",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "He hit his head on the kitchen cupboard.",
+      "cn": "他的头撞到了厨房的橱柜。",
+      "altEn": [
+        "He banged his head on the kitchen cupboard."
+      ],
+      "avoid": [],
+      "target": [
+        "head"
+      ],
+      "reviewWords": [
+        "head"
+      ],
+      "tiles": [
+        "he",
+        "hit",
+        "his",
+        "head",
+        "on",
+        "the",
+        "kitchen",
+        "cupboard"
+      ],
+      "extraTiles": [
+        "him",
+        "hitting"
+      ],
+      "cloze": {
+        "stem": "He hit ___ head on the kitchen cupboard.",
+        "answer": "his",
+        "distractors": [
+          "him",
+          "he",
+          "himself"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Grandpa has more strength in his legs now.",
+      "cn": "爷爷的腿现在更有力气了。",
+      "altEn": [
+        "Now Grandpa has more strength in his legs."
+      ],
+      "avoid": [],
+      "target": [
+        "strength",
+        "leg"
+      ],
+      "reviewWords": [
+        "strength",
+        "leg"
+      ],
+      "tiles": [
+        "grandpa",
+        "has",
+        "more",
+        "strength",
+        "in",
+        "his",
+        "legs",
+        "now"
+      ],
+      "extraTiles": [
+        "strong",
+        "most"
+      ],
+      "cloze": {
+        "stem": "Grandpa has more ___ in his legs now.",
+        "answer": "strength",
+        "distractors": [
+          "strong",
+          "stronger",
+          "strongly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I have a check-up every autumn.",
+      "cn": "我每年秋天做一次体检。",
+      "altEn": [
+        "Every autumn, I have a check-up.",
+        "I go for a check-up every autumn."
+      ],
+      "avoid": [],
+      "target": [
+        "check-up",
+        "have a check-up"
+      ],
+      "reviewWords": [
+        "check-up"
+      ],
+      "tiles": [
+        "I",
+        "have",
+        "a",
+        "check-up",
+        "every",
+        "autumn"
+      ],
+      "extraTiles": [
+        "all",
+        "has"
+      ],
+      "cloze": {
+        "stem": "I ___ a check-up every autumn.",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "to have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Rub some ointment on your hands at night.",
+      "cn": "晚上在手上抹点药膏。",
+      "altEn": [
+        "At night, rub some ointment on your hands.",
+        "Put some ointment on your hands at night."
+      ],
+      "avoid": [],
+      "target": [
+        "ointment",
+        "hand"
+      ],
+      "reviewWords": [
+        "ointment",
+        "hand"
+      ],
+      "tiles": [
+        "rub",
+        "some",
+        "ointment",
+        "on",
+        "your",
+        "hands",
+        "at",
+        "night"
+      ],
+      "extraTiles": [
+        "in",
+        "rubbing"
+      ],
+      "cloze": {
+        "stem": "___ some ointment on your hands at night.",
+        "answer": "Rub",
+        "distractors": [
+          "Rubs",
+          "Rubbing",
+          "Rubbed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The doctor asked if I smoked.",
+      "cn": "医生问我抽不抽烟。",
+      "altEn": [
+        "The doctor asked whether I smoked.",
+        "The doctor asked me if I smoked.",
+        "The doctor asked me whether I smoked."
+      ],
+      "avoid": [],
+      "target": [
+        "asked if I smoked"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "doctor",
+        "asked",
+        "if",
+        "I",
+        "smoked"
+      ],
+      "extraTiles": [
+        "did",
+        "smoking"
+      ],
+      "cloze": {
+        "stem": "The doctor asked ___ I smoked.",
+        "answer": "if",
+        "distractors": [
+          "that",
+          "what",
+          "did"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "She asked how long I had had the pain.",
+      "cn": "她问我疼了多久了。",
+      "altEn": [
+        "She asked me how long I had had the pain.",
+        "She asked how long I'd been in pain.",
+        "She asked me how long I'd been in pain."
+      ],
+      "avoid": [],
+      "target": [
+        "long"
+      ],
+      "reviewWords": [
+        "long"
+      ],
+      "tiles": [
+        "she",
+        "asked",
+        "how",
+        "long",
+        "I",
+        "had",
+        "had",
+        "the",
+        "pain"
+      ],
+      "extraTiles": [
+        "did",
+        "much"
+      ],
+      "cloze": {
+        "stem": "She asked how ___ I had had the pain.",
+        "answer": "long",
+        "distractors": [
+          "much",
+          "many",
+          "far"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "He asked me where it hurt the most.",
+      "cn": "他问我哪里最疼。",
+      "altEn": [
+        "He asked where it hurt the most.",
+        "He asked me where it hurt most.",
+        "He asked where it hurt most."
+      ],
+      "avoid": [],
+      "target": [
+        "where"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "he",
+        "asked",
+        "me",
+        "where",
+        "it",
+        "hurt",
+        "the",
+        "most"
+      ],
+      "extraTiles": [
+        "did",
+        "hurting"
+      ],
+      "cloze": {
+        "stem": "He asked me ___ it hurt the most.",
+        "answer": "where",
+        "distractors": [
+          "that",
+          "who",
+          "whose"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "The nurse asked whether I was allergic to anything.",
+      "cn": "护士问我有没有对什么东西过敏。",
+      "altEn": [
+        "The nurse asked if I was allergic to anything.",
+        "The nurse asked me whether I was allergic to anything.",
+        "The nurse asked me if I was allergic to anything."
+      ],
+      "avoid": [],
+      "target": [
+        "to"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "nurse",
+        "asked",
+        "whether",
+        "I",
+        "was",
+        "allergic",
+        "to",
+        "anything"
+      ],
+      "extraTiles": [
+        "did",
+        "of"
+      ],
+      "cloze": {
+        "stem": "The nurse asked whether I was allergic ___ anything.",
+        "answer": "to",
+        "distractors": [
+          "with",
+          "of",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "She wanted to know what I had eaten.",
+      "cn": "她想知道我吃了什么。",
+      "altEn": [
+        "She asked what I had eaten.",
+        "She wanted to know what I'd eaten."
+      ],
+      "avoid": [],
+      "target": [
+        "what"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "she",
+        "wanted",
+        "to",
+        "know",
+        "what",
+        "I",
+        "had",
+        "eaten"
+      ],
+      "extraTiles": [
+        "did",
+        "ate"
+      ],
+      "cloze": {
+        "stem": "She wanted to know ___ I had eaten.",
+        "answer": "what",
+        "distractors": [
+          "that",
+          "because",
+          "so"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "He asked if anyone in my family had a weak heart.",
+      "cn": "他问我家里有没有人心脏不好。",
+      "altEn": [
+        "He asked whether anyone in my family had a weak heart.",
+        "He asked if anybody in my family had a weak heart.",
+        "He asked me if anyone in my family had a weak heart.",
+        "He asked me whether anyone in my family had a weak heart."
+      ],
+      "avoid": [],
+      "target": [
+        "weak"
+      ],
+      "reviewWords": [
+        "weak"
+      ],
+      "tiles": [
+        "he",
+        "asked",
+        "if",
+        "anyone",
+        "in",
+        "my",
+        "family",
+        "had",
+        "a",
+        "weak",
+        "heart"
+      ],
+      "extraTiles": [
+        "did",
+        "weakness"
+      ],
+      "cloze": {
+        "stem": "He asked if anyone in my family had a ___ heart.",
+        "answer": "weak",
+        "distractors": [
+          "weakly",
+          "weakness",
+          "weaken"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The dentist asked me when I had last slept well.",
+      "cn": "牙医问我上一次睡好觉是什么时候。",
+      "altEn": [
+        "The dentist asked when I had last slept well.",
+        "The dentist asked me when I had last had a good night's sleep."
+      ],
+      "avoid": [],
+      "target": [
+        "slept"
+      ],
+      "reviewWords": [
+        "sleep"
+      ],
+      "tiles": [
+        "the",
+        "dentist",
+        "asked",
+        "me",
+        "when",
+        "I",
+        "had",
+        "last",
+        "slept",
+        "well"
+      ],
+      "extraTiles": [
+        "did",
+        "sleep"
+      ],
+      "cloze": {
+        "stem": "The dentist asked me when I had last ___ well.",
+        "answer": "slept",
+        "distractors": [
+          "sleep",
+          "sleeping",
+          "sleeps"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "I told him I could move my fingers, but not my arm.",
+      "cn": "我告诉他，我手指能动，但胳膊动不了。",
+      "altEn": [
+        "I told him that I could move my fingers, but not my arm."
+      ],
+      "avoid": [],
+      "target": [
+        "arm"
+      ],
+      "reviewWords": [
+        "arm"
+      ],
+      "tiles": [
+        "I",
+        "told",
+        "him",
+        "I",
+        "could",
+        "move",
+        "my",
+        "fingers",
+        "but",
+        "not",
+        "my",
+        "arm"
+      ],
+      "extraTiles": [
+        "said",
+        "don't"
+      ],
+      "cloze": {
+        "stem": "I ___ him I could move my fingers, but not my arm.",
+        "answer": "told",
+        "distractors": [
+          "said",
+          "spoke",
+          "said to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "She asked if the painkillers were working.",
+      "cn": "她问止痛药有没有效果。",
+      "altEn": [
+        "She asked whether the painkillers were working.",
+        "She asked me if the painkillers were working.",
+        "She asked me whether the painkillers were working."
+      ],
+      "avoid": [],
+      "target": [
+        "painkiller"
+      ],
+      "reviewWords": [
+        "painkiller"
+      ],
+      "tiles": [
+        "she",
+        "asked",
+        "if",
+        "the",
+        "painkillers",
+        "were",
+        "working"
+      ],
+      "extraTiles": [
+        "did",
+        "was"
+      ],
+      "cloze": {
+        "stem": "She asked if the painkillers ___ working.",
+        "answer": "were",
+        "distractors": [
+          "was",
+          "did",
+          "have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "He never asked whether I was scared of needles.",
+      "cn": "他根本没问我怕不怕打针。",
+      "altEn": [
+        "He never asked if I was scared of needles.",
+        "He didn't ask whether I was scared of needles.",
+        "He never asked me if I was scared of needles.",
+        "He never asked me whether I was scared of needles."
+      ],
+      "avoid": [],
+      "target": [
+        "of"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "he",
+        "never",
+        "asked",
+        "whether",
+        "I",
+        "was",
+        "scared",
+        "of",
+        "needles"
+      ],
+      "extraTiles": [
+        "did",
+        "from"
+      ],
+      "cloze": {
+        "stem": "He never asked whether I was scared ___ needles.",
+        "answer": "of",
+        "distractors": [
+          "with",
+          "at",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "He told me to cut down on salt.",
+      "cn": "他叫我少吃盐。",
+      "altEn": [
+        "He said that I should cut down on salt.",
+        "He told me to eat less salt."
+      ],
+      "avoid": [],
+      "target": [
+        "told me to cut down on salt"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "he",
+        "told",
+        "me",
+        "to",
+        "cut",
+        "down",
+        "on",
+        "salt"
+      ],
+      "extraTiles": [
+        "said",
+        "cutting"
+      ],
+      "cloze": {
+        "stem": "He told me ___ down on salt.",
+        "answer": "to cut",
+        "distractors": [
+          "cut",
+          "cutting",
+          "cuts"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s02",
+      "level": 3,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The doctor told Dad not to drive for a week.",
+      "cn": "医生叫爸爸一周内不要开车。",
+      "altEn": [
+        "The doctor told Dad that he shouldn't drive for a week."
+      ],
+      "avoid": [],
+      "target": [
+        "not to drive"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "doctor",
+        "told",
+        "Dad",
+        "not",
+        "to",
+        "drive",
+        "for",
+        "a",
+        "week"
+      ],
+      "extraTiles": [
+        "don't",
+        "said"
+      ],
+      "cloze": {
+        "stem": "The doctor told Dad ___ to drive for a week.",
+        "answer": "not",
+        "distractors": [
+          "don't",
+          "no",
+          "doesn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Take one tablet twice a day after meals.",
+      "cn": "每次一片，一天两次，饭后服用。",
+      "altEn": [
+        "Take one tablet after meals twice a day."
+      ],
+      "avoid": [],
+      "target": [
+        "twice a day after meals"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "take",
+        "one",
+        "tablet",
+        "twice",
+        "a",
+        "day",
+        "after",
+        "meals"
+      ],
+      "extraTiles": [
+        "two",
+        "eating"
+      ],
+      "cloze": {
+        "stem": "Take one tablet ___ a day after meals.",
+        "answer": "twice",
+        "distractors": [
+          "two",
+          "second",
+          "double"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s04",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "She told me to take the full course, even on good days.",
+      "cn": "她叫我把整个疗程的药吃完，感觉好的日子也要吃。",
+      "altEn": [
+        "She told me to finish the full course, even on good days."
+      ],
+      "avoid": [],
+      "target": [
+        "take the full course"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "she",
+        "told",
+        "me",
+        "to",
+        "take",
+        "the",
+        "full",
+        "course",
+        "even",
+        "on",
+        "good",
+        "days"
+      ],
+      "extraTiles": [
+        "said",
+        "fully"
+      ],
+      "cloze": {
+        "stem": "She told me to take the ___ course, even on good days.",
+        "answer": "full",
+        "distractors": [
+          "fully",
+          "fill",
+          "filled"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "The nurse asked me to roll up my sleeve.",
+      "cn": "护士请我把袖子卷起来。",
+      "altEn": [
+        "The nurse asked me to roll my sleeve up."
+      ],
+      "avoid": [],
+      "target": [
+        "up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "nurse",
+        "asked",
+        "me",
+        "to",
+        "roll",
+        "up",
+        "my",
+        "sleeve"
+      ],
+      "extraTiles": [
+        "rolling",
+        "said"
+      ],
+      "cloze": {
+        "stem": "The nurse asked me to roll ___ my sleeve.",
+        "answer": "up",
+        "distractors": [
+          "off",
+          "away",
+          "out"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "They told her not to eat anything before the surgery.",
+      "cn": "他们叫她手术前什么都别吃。",
+      "altEn": [
+        "They told her not to eat anything before surgery.",
+        "They told her to eat nothing before the surgery."
+      ],
+      "avoid": [],
+      "target": [
+        "surgery"
+      ],
+      "reviewWords": [
+        "surgery"
+      ],
+      "tiles": [
+        "they",
+        "told",
+        "her",
+        "not",
+        "to",
+        "eat",
+        "anything",
+        "before",
+        "the",
+        "surgery"
+      ],
+      "extraTiles": [
+        "don't",
+        "nothing"
+      ],
+      "cloze": {
+        "stem": "They told her not to eat ___ before the surgery.",
+        "answer": "anything",
+        "distractors": [
+          "nothing",
+          "something",
+          "none"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "My aunt was referred to a skin specialist.",
+      "cn": "我姑妈被转诊给一位皮肤科专家。",
+      "altEn": [
+        "My aunt was referred to a specialist in skin problems."
+      ],
+      "avoid": [],
+      "target": [
+        "specialist",
+        "be referred to a specialist"
+      ],
+      "reviewWords": [
+        "specialist"
+      ],
+      "tiles": [
+        "my",
+        "aunt",
+        "was",
+        "referred",
+        "to",
+        "a",
+        "skin",
+        "specialist"
+      ],
+      "extraTiles": [
+        "for",
+        "refer"
+      ],
+      "cloze": {
+        "stem": "My aunt was ___ to a skin specialist.",
+        "answer": "referred",
+        "distractors": [
+          "refer",
+          "referring",
+          "refers"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "He recommended a soft pillow and an early night.",
+      "cn": "他推荐我用软枕头，并且早点睡。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "recommend"
+      ],
+      "reviewWords": [
+        "recommend"
+      ],
+      "tiles": [
+        "he",
+        "recommended",
+        "a",
+        "soft",
+        "pillow",
+        "and",
+        "an",
+        "early",
+        "night"
+      ],
+      "extraTiles": [
+        "softly",
+        "to"
+      ],
+      "cloze": {
+        "stem": "He recommended a soft pillow and an ___ night.",
+        "answer": "early",
+        "distractors": [
+          "earlier",
+          "earliest",
+          "earliness"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The doctor told him to come back in a week.",
+      "cn": "医生叫他一周后回来复诊。",
+      "altEn": [
+        "The doctor asked him to come back in a week.",
+        "The doctor told him to come back a week later."
+      ],
+      "avoid": [],
+      "target": [
+        "come back in a week"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "doctor",
+        "told",
+        "him",
+        "to",
+        "come",
+        "back",
+        "in",
+        "a",
+        "week"
+      ],
+      "extraTiles": [
+        "said",
+        "since"
+      ],
+      "cloze": {
+        "stem": "The doctor told him to come back ___ a week.",
+        "answer": "in",
+        "distractors": [
+          "at",
+          "on",
+          "by the"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "She told us to keep his leg up on a chair.",
+      "cn": "她叫我们把他的腿抬高放在椅子上。",
+      "altEn": [
+        "She told us to keep his leg raised on a chair."
+      ],
+      "avoid": [],
+      "target": [
+        "leg"
+      ],
+      "reviewWords": [
+        "leg"
+      ],
+      "tiles": [
+        "she",
+        "told",
+        "us",
+        "to",
+        "keep",
+        "his",
+        "leg",
+        "up",
+        "on",
+        "a",
+        "chair"
+      ],
+      "extraTiles": [
+        "said",
+        "keeping"
+      ],
+      "cloze": {
+        "stem": "She told us ___ his leg up on a chair.",
+        "answer": "to keep",
+        "distractors": [
+          "keep",
+          "keeping",
+          "kept"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Mum, don't forget the ointment on the shelf.",
+      "cn": "妈，别忘了架子上的药膏。",
+      "altEn": [
+        "Mum, remember the ointment on the shelf."
+      ],
+      "avoid": [],
+      "target": [
+        "ointment"
+      ],
+      "reviewWords": [
+        "ointment"
+      ],
+      "tiles": [
+        "mum",
+        "don't",
+        "forget",
+        "the",
+        "ointment",
+        "on",
+        "the",
+        "shelf"
+      ],
+      "extraTiles": [
+        "not",
+        "forgetting"
+      ],
+      "cloze": {
+        "stem": "Mum, don't ___ the ointment on the shelf.",
+        "answer": "forget",
+        "distractors": [
+          "to forget",
+          "forgetting",
+          "forgot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Your blue pills are for the morning, not bedtime.",
+      "cn": "你的蓝色药片是早上吃的，不是睡前吃的。",
+      "altEn": [
+        "The blue pills are for the morning, not for bedtime."
+      ],
+      "avoid": [],
+      "target": [
+        "for"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "your",
+        "blue",
+        "pills",
+        "are",
+        "for",
+        "the",
+        "morning",
+        "not",
+        "bedtime"
+      ],
+      "extraTiles": [
+        "no",
+        "to"
+      ],
+      "cloze": {
+        "stem": "Your blue pills are ___ the morning, not bedtime.",
+        "answer": "for",
+        "distractors": [
+          "to",
+          "of",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "If the pain gets worse, call this number.",
+      "cn": "如果疼得更厉害，就打这个电话。",
+      "altEn": [
+        "Call this number if the pain gets worse."
+      ],
+      "avoid": [],
+      "target": [
+        "worse"
+      ],
+      "reviewWords": [
+        "worse"
+      ],
+      "tiles": [
+        "if",
+        "the",
+        "pain",
+        "gets",
+        "worse",
+        "call",
+        "this",
+        "number"
+      ],
+      "extraTiles": [
+        "badly",
+        "calling"
+      ],
+      "cloze": {
+        "stem": "If the pain gets ___, call this number.",
+        "answer": "worse",
+        "distractors": [
+          "worst",
+          "badly",
+          "worsen"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "No coffee until Thursday, and that's an order.",
+      "cn": "星期四之前不许喝咖啡，这是命令。",
+      "altEn": [
+        "You can't have any coffee until Thursday, and that's an order."
+      ],
+      "avoid": [],
+      "target": [
+        "until"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "no",
+        "coffee",
+        "until",
+        "Thursday",
+        "and",
+        "that's",
+        "an",
+        "order"
+      ],
+      "extraTiles": [
+        "by",
+        "a"
+      ],
+      "cloze": {
+        "stem": "No coffee ___ Thursday, and that's an order.",
+        "answer": "until",
+        "distractors": [
+          "by",
+          "since",
+          "during"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The specialist said that your heart was as strong as a horse's.",
+      "cn": "专家说你的心脏跟马一样强壮。",
+      "altEn": [
+        "The specialist said your heart was as strong as a horse's."
+      ],
+      "avoid": [],
+      "target": [
+        "specialist"
+      ],
+      "reviewWords": [
+        "specialist"
+      ],
+      "tiles": [
+        "the",
+        "specialist",
+        "said",
+        "that",
+        "your",
+        "heart",
+        "was",
+        "as",
+        "strong",
+        "as",
+        "a",
+        "horse's"
+      ],
+      "extraTiles": [
+        "than",
+        "told"
+      ],
+      "cloze": {
+        "stem": "The specialist said that your heart was as ___ as a horse's.",
+        "answer": "strong",
+        "distractors": [
+          "strongly",
+          "stronger",
+          "strength"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "I was more nervous than an interviewee before the operation.",
+      "cn": "手术前，我比去面试的人还紧张。",
+      "altEn": [
+        "Before the operation, I was more nervous than an interviewee."
+      ],
+      "avoid": [],
+      "target": [
+        "interviewee"
+      ],
+      "reviewWords": [
+        "interviewee"
+      ],
+      "tiles": [
+        "I",
+        "was",
+        "more",
+        "nervous",
+        "than",
+        "an",
+        "interviewee",
+        "before",
+        "the",
+        "operation"
+      ],
+      "extraTiles": [
+        "most",
+        "then"
+      ],
+      "cloze": {
+        "stem": "I was more ___ than an interviewee before the operation.",
+        "answer": "nervous",
+        "distractors": [
+          "nervously",
+          "nerves",
+          "nerve"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "My weakness is chocolate, so please hide it.",
+      "cn": "我抵挡不了巧克力，请把它藏起来。",
+      "altEn": [
+        "Chocolate is my weakness, so please hide it."
+      ],
+      "avoid": [],
+      "target": [
+        "weakness"
+      ],
+      "reviewWords": [
+        "weakness"
+      ],
+      "tiles": [
+        "my",
+        "weakness",
+        "is",
+        "chocolate",
+        "so",
+        "please",
+        "hide",
+        "it"
+      ],
+      "extraTiles": [
+        "weak",
+        "because"
+      ],
+      "cloze": {
+        "stem": "My ___ is chocolate, so please hide it.",
+        "answer": "weakness",
+        "distractors": [
+          "weak",
+          "weaker",
+          "weakly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "My old doctor wrote a reference for the new clinic.",
+      "cn": "我以前的医生给新诊所写了一封推荐信。",
+      "altEn": [
+        "My old doctor wrote the new clinic a reference."
+      ],
+      "avoid": [],
+      "target": [
+        "reference"
+      ],
+      "reviewWords": [
+        "reference"
+      ],
+      "tiles": [
+        "my",
+        "old",
+        "doctor",
+        "wrote",
+        "a",
+        "reference",
+        "for",
+        "the",
+        "new",
+        "clinic"
+      ],
+      "extraTiles": [
+        "writing",
+        "refer"
+      ],
+      "cloze": {
+        "stem": "My old doctor ___ a reference for the new clinic.",
+        "answer": "wrote",
+        "distractors": [
+          "written",
+          "writing",
+          "write"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "The soup is in the fridge, and I'll be back by six.",
+      "cn": "汤在冰箱里，我六点前回来。",
+      "altEn": [
+        "The soup's in the fridge, and I'll be back by six.",
+        "The soup is in the fridge, and I'll be home by six.",
+        "The soup is in the fridge, and I'll be back before six."
+      ],
+      "avoid": [],
+      "target": [
+        "by"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "soup",
+        "is",
+        "in",
+        "the",
+        "fridge",
+        "and",
+        "I'll",
+        "be",
+        "back",
+        "by",
+        "six"
+      ],
+      "extraTiles": [
+        "until",
+        "been"
+      ],
+      "cloze": {
+        "stem": "The soup is in the fridge, and I'll be back ___ six.",
+        "answer": "by",
+        "distractors": [
+          "until",
+          "since",
+          "for"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "doctors-orders.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Rest is the best medicine, but the ice cream is for you too.",
+      "cn": "休息是最好的药，不过冰淇淋也是给你的。",
+      "altEn": [
+        "Rest is the best medicine, but the ice cream is also for you."
+      ],
+      "avoid": [],
+      "target": [
+        "best"
+      ],
+      "reviewWords": [
+        "best"
+      ],
+      "tiles": [
+        "rest",
+        "is",
+        "the",
+        "best",
+        "medicine",
+        "but",
+        "the",
+        "ice",
+        "cream",
+        "is",
+        "for",
+        "you",
+        "too"
+      ],
+      "extraTiles": [
+        "better",
+        "because"
+      ],
+      "cloze": {
+        "stem": "Rest is the ___ medicine, but the ice cream is for you too.",
+        "answer": "best",
+        "distractors": [
+          "better",
+          "good",
+          "well"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2075 @@
+{
+  "format": 1,
+  "id": "fast-delivery-cost",
+  "title": "次日达的代价",
+  "cefr": "B2",
+  "grammar": [
+    "复习 thereby / result in / lead to：说清“快”背后的代价。",
+    "复习 although / while / however：承认便利，再指出问题。",
+    "复习 suggest / recommend 和 provided that：给平台提建议。"
+  ],
+  "words": [
+    {
+      "word": "warehouse",
+      "pos": "n.",
+      "cn": "仓库",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "last-mile",
+      "pos": "adj.",
+      "cn": "最后一公里的（配送）",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "logistics",
+      "pos": "n.",
+      "cn": "物流",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "congest",
+      "pos": "v.",
+      "cn": "使拥堵",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "same-day",
+      "pos": "adj.",
+      "cn": "当日的；当天送达的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bulk",
+      "pos": "n.",
+      "cn": "大批；大宗",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "externality",
+      "pos": "n.",
+      "cn": "外部影响；外部成本",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "consolidate",
+      "pos": "v.",
+      "cn": "合并；整合",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "turbine",
+      "pos": "n.",
+      "cn": "涡轮机；风力发电机",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "e-commerce",
+      "pos": "n.",
+      "cn": "电子商务",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "grid",
+      "pos": "n.",
+      "cn": "电网",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "returnable",
+      "pos": "adj.",
+      "cn": "可退还的；可回收重复使用的",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "reliance",
+      "pos": "n.",
+      "cn": "依赖",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "retailer",
+      "pos": "n.",
+      "cn": "零售商",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "scarcity",
+      "pos": "n.",
+      "cn": "短缺；稀缺",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "wishlist",
+      "pos": "n.",
+      "cn": "心愿单",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "alleviate",
+      "pos": "v.",
+      "cn": "缓解",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "courier",
+      "pos": "n.",
+      "cn": "快递员",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "come at a cost",
+      "cn": "是有代价的",
+      "level": 2
+    },
+    {
+      "en": "deliver within hours",
+      "cn": "几小时内送达",
+      "level": 1
+    },
+    {
+      "en": "result in half-empty vans",
+      "cn": "造成货车半空行驶",
+      "level": 2
+    },
+    {
+      "en": "be under constant time pressure",
+      "cn": "一直承受时间压力",
+      "level": 2
+    },
+    {
+      "en": "choose a slower option",
+      "cn": "选择慢一点的配送",
+      "level": 4
+    },
+    {
+      "en": "the hidden cost of convenience",
+      "cn": "便利的隐性成本",
+      "level": 2
+    },
+    {
+      "en": "add to traffic",
+      "cn": "加重交通负担",
+      "level": 2
+    },
+    {
+      "en": "combine several orders",
+      "cn": "合并几个订单",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "fast-delivery-cost.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The warehouse never closes, not even on Christmas Day.",
+      "cn": "那个仓库从不关门，连圣诞节也不例外。",
+      "altEn": [
+        "The warehouse never closes, even on Christmas Day.",
+        "The warehouse is always open, even on Christmas Day."
+      ],
+      "avoid": [],
+      "target": [
+        "warehouse"
+      ],
+      "reviewWords": [
+        "warehouse"
+      ],
+      "tiles": [
+        "the",
+        "warehouse",
+        "never",
+        "closes",
+        "not",
+        "even",
+        "on",
+        "Christmas",
+        "Day"
+      ],
+      "extraTiles": [
+        "close",
+        "evenly"
+      ],
+      "cloze": {
+        "stem": "The warehouse never closes, not ___ on Christmas Day.",
+        "answer": "even",
+        "distractors": [
+          "yet",
+          "evenly",
+          "evening"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Our courier knows every dog on the street.",
+      "cn": "我们的快递员认识这条街上的每一只狗。",
+      "altEn": [
+        "Our courier knows all the dogs on the street.",
+        "Our courier knows every dog in the street."
+      ],
+      "avoid": [],
+      "target": [
+        "courier"
+      ],
+      "reviewWords": [
+        "courier"
+      ],
+      "tiles": [
+        "our",
+        "courier",
+        "knows",
+        "every",
+        "dog",
+        "on",
+        "the",
+        "street"
+      ],
+      "extraTiles": [
+        "dogs",
+        "know"
+      ],
+      "cloze": {
+        "stem": "Our courier ___ every dog on the street.",
+        "answer": "knows",
+        "distractors": [
+          "know",
+          "knowing",
+          "to know"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I ordered a kettle at nine and had tea by noon.",
+      "cn": "我九点下单买水壶，中午就喝上茶了。",
+      "altEn": [
+        "I ordered a kettle at nine and was drinking tea by noon.",
+        "I ordered a kettle at nine, and by noon I had tea."
+      ],
+      "avoid": [],
+      "target": [
+        "ordered"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "ordered",
+        "a",
+        "kettle",
+        "at",
+        "nine",
+        "and",
+        "had",
+        "tea",
+        "by",
+        "noon"
+      ],
+      "extraTiles": [
+        "ordering",
+        "order"
+      ],
+      "cloze": {
+        "stem": "I ___ a kettle at nine and had tea by noon.",
+        "answer": "ordered",
+        "distractors": [
+          "order",
+          "orders",
+          "ordering"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Small retailers can't afford to deliver within hours.",
+      "cn": "小零售商负担不起几小时内送达。",
+      "altEn": [
+        "Small retailers can't afford delivery within hours.",
+        "Small retailers can't afford to deliver within a few hours."
+      ],
+      "avoid": [],
+      "target": [
+        "retailer",
+        "deliver within hours"
+      ],
+      "reviewWords": [
+        "retailer"
+      ],
+      "tiles": [
+        "small",
+        "retailers",
+        "can't",
+        "afford",
+        "to",
+        "deliver",
+        "within",
+        "hours"
+      ],
+      "extraTiles": [
+        "affordable",
+        "during"
+      ],
+      "cloze": {
+        "stem": "Small retailers can't ___ to deliver within hours.",
+        "answer": "afford",
+        "distractors": [
+          "affordable",
+          "affording",
+          "afforded"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "She studied logistics because she loves maps and lists.",
+      "cn": "她学物流，是因为她喜欢地图和清单。",
+      "altEn": [
+        "She studied logistics because she loves lists and maps.",
+        "Because she loves maps and lists, she studied logistics."
+      ],
+      "avoid": [],
+      "target": [
+        "logistics"
+      ],
+      "reviewWords": [
+        "logistics"
+      ],
+      "tiles": [
+        "she",
+        "studied",
+        "logistics",
+        "because",
+        "she",
+        "loves",
+        "maps",
+        "and",
+        "lists"
+      ],
+      "extraTiles": [
+        "study",
+        "due"
+      ],
+      "cloze": {
+        "stem": "She ___ logistics because she loves maps and lists.",
+        "answer": "studied",
+        "distractors": [
+          "study",
+          "studying",
+          "to study"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Same-day delivery costs extra, except for members.",
+      "cn": "当日达要另外收费，会员除外。",
+      "altEn": [
+        "Same-day delivery costs extra unless you're a member.",
+        "Same-day delivery is extra, except for members."
+      ],
+      "avoid": [],
+      "target": [
+        "same-day"
+      ],
+      "reviewWords": [
+        "same-day"
+      ],
+      "tiles": [
+        "Same-day",
+        "delivery",
+        "costs",
+        "extra",
+        "except",
+        "for",
+        "members"
+      ],
+      "extraTiles": [
+        "costly",
+        "besides"
+      ],
+      "cloze": {
+        "stem": "Same-day delivery ___ extra, except for members.",
+        "answer": "costs",
+        "distractors": [
+          "cost",
+          "costing",
+          "costly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "My wishlist has forty things on it, and I need two.",
+      "cn": "我的心愿单上有四十样东西，真正需要的只有两样。",
+      "altEn": [
+        "There are forty things on my wishlist, and I need two.",
+        "My wishlist has forty things on it, but I only need two of them."
+      ],
+      "avoid": [],
+      "target": [
+        "wishlist"
+      ],
+      "reviewWords": [
+        "wishlist"
+      ],
+      "tiles": [
+        "my",
+        "wishlist",
+        "has",
+        "forty",
+        "things",
+        "on",
+        "it",
+        "and",
+        "I",
+        "need",
+        "two"
+      ],
+      "extraTiles": [
+        "needs",
+        "much"
+      ],
+      "cloze": {
+        "stem": "My wishlist has forty ___ on it, and I need two.",
+        "answer": "things",
+        "distractors": [
+          "thing",
+          "some",
+          "thing's"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "E-commerce has emptied half the shops in our high street.",
+      "cn": "电子商务让我们主街上一半的店铺空了。",
+      "altEn": [
+        "E-commerce has emptied half of the shops in our high street.",
+        "Half the shops in our high street are empty because of e-commerce."
+      ],
+      "avoid": [],
+      "target": [
+        "e-commerce"
+      ],
+      "reviewWords": [
+        "e-commerce"
+      ],
+      "tiles": [
+        "e-commerce",
+        "has",
+        "emptied",
+        "half",
+        "the",
+        "shops",
+        "in",
+        "our",
+        "high",
+        "street"
+      ],
+      "extraTiles": [
+        "empty",
+        "by"
+      ],
+      "cloze": {
+        "stem": "E-commerce has ___ half the shops in our high street.",
+        "answer": "emptied",
+        "distractors": [
+          "empty",
+          "emptying",
+          "empties"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The last mile is short, but it's the most expensive part of the journey.",
+      "cn": "最后一公里虽短，却是整个运输过程中最贵的一段。",
+      "altEn": [
+        "The last mile is short, but it is the most expensive part of the trip.",
+        "Although the last mile is short, it's the most expensive part of the journey."
+      ],
+      "avoid": [],
+      "target": [
+        "last mile"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "last",
+        "mile",
+        "is",
+        "short",
+        "but",
+        "it's",
+        "the",
+        "most",
+        "expensive",
+        "part",
+        "of",
+        "the",
+        "journey"
+      ],
+      "extraTiles": [
+        "more",
+        "despite"
+      ],
+      "cloze": {
+        "stem": "The last mile is short, but it's the ___ expensive part of the journey.",
+        "answer": "most",
+        "distractors": [
+          "more",
+          "much",
+          "almost"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Buying rice in bulk saves money, provided that you have somewhere to keep it.",
+      "cn": "大批买米能省钱，前提是你有地方放。",
+      "altEn": [
+        "Buying rice in bulk saves money, as long as you have somewhere to keep it.",
+        "You save money by buying rice in bulk, provided that you have somewhere to keep it.",
+        "Buying rice in bulk saves money, provided you have somewhere to keep it."
+      ],
+      "avoid": [],
+      "target": [
+        "bulk"
+      ],
+      "reviewWords": [
+        "bulk"
+      ],
+      "tiles": [
+        "buying",
+        "rice",
+        "in",
+        "bulk",
+        "saves",
+        "money",
+        "provided",
+        "that",
+        "you",
+        "have",
+        "somewhere",
+        "to",
+        "keep",
+        "it"
+      ],
+      "extraTiles": [
+        "save",
+        "unless"
+      ],
+      "cloze": {
+        "stem": "Buying rice in bulk ___ money, provided that you have somewhere to keep it.",
+        "answer": "saves",
+        "distractors": [
+          "save",
+          "saving",
+          "to save"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Next-day delivery comes at a cost.",
+      "cn": "次日达是有代价的。",
+      "altEn": [
+        "There is a cost to next-day delivery.",
+        "Next-day delivery has its price."
+      ],
+      "avoid": [],
+      "target": [
+        "come at a cost"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "next-day",
+        "delivery",
+        "comes",
+        "at",
+        "a",
+        "cost"
+      ],
+      "extraTiles": [
+        "come",
+        "by"
+      ],
+      "cloze": {
+        "stem": "Next-day delivery ___ at a cost.",
+        "answer": "comes",
+        "distractors": [
+          "come",
+          "coming",
+          "to come"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Tight deadlines result in half-empty vans.",
+      "cn": "时限太紧，导致货车半空着跑。",
+      "altEn": [
+        "Tight deadlines lead to half-empty vans.",
+        "Half-empty vans are the result of tight deadlines.",
+        "Tight deadlines cause half-empty vans."
+      ],
+      "avoid": [],
+      "target": [
+        "result in half-empty vans"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "tight",
+        "deadlines",
+        "result",
+        "in",
+        "half-empty",
+        "vans"
+      ],
+      "extraTiles": [
+        "from",
+        "tightly"
+      ],
+      "cloze": {
+        "stem": "Tight deadlines result ___ half-empty vans.",
+        "answer": "in",
+        "distractors": [
+          "from",
+          "to",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "Double-parked vans congest the narrow streets near the market.",
+      "cn": "违规并排停放的货车把市场附近的窄街堵得水泄不通。",
+      "altEn": [
+        "Double-parked vans congest the narrow streets around the market.",
+        "The narrow streets near the market are congested by double-parked vans."
+      ],
+      "avoid": [],
+      "target": [
+        "congest"
+      ],
+      "reviewWords": [
+        "congest"
+      ],
+      "tiles": [
+        "Double-parked",
+        "vans",
+        "congest",
+        "the",
+        "narrow",
+        "streets",
+        "near",
+        "the",
+        "market"
+      ],
+      "extraTiles": [
+        "congestion",
+        "narrowly"
+      ],
+      "cloze": {
+        "stem": "Double-parked vans ___ the narrow streets near the market.",
+        "answer": "congest",
+        "distractors": [
+          "congestion",
+          "congesting",
+          "congests"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Every failed delivery adds to traffic and to tempers.",
+      "cn": "每次投递失败，都会加重交通负担，也让人更烦躁。",
+      "altEn": [
+        "Every failed delivery adds to the traffic and to people's tempers.",
+        "Each failed delivery adds to traffic and to tempers."
+      ],
+      "avoid": [],
+      "target": [
+        "add to traffic"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "every",
+        "failed",
+        "delivery",
+        "adds",
+        "to",
+        "traffic",
+        "and",
+        "to",
+        "tempers"
+      ],
+      "extraTiles": [
+        "add",
+        "failing"
+      ],
+      "cloze": {
+        "stem": "Every failed delivery ___ to traffic and to tempers.",
+        "answer": "adds",
+        "distractors": [
+          "add",
+          "adding",
+          "to add"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Couriers are under constant time pressure, so many skip lunch.",
+      "cn": "快递员一直承受着时间压力，所以很多人不吃午饭。",
+      "altEn": [
+        "Couriers are under constant time pressure, and so many of them skip lunch.",
+        "Because couriers are under constant time pressure, many skip lunch."
+      ],
+      "avoid": [],
+      "target": [
+        "courier",
+        "be under constant time pressure"
+      ],
+      "reviewWords": [
+        "courier"
+      ],
+      "tiles": [
+        "couriers",
+        "are",
+        "under",
+        "constant",
+        "time",
+        "pressure",
+        "so",
+        "many",
+        "skip",
+        "lunch"
+      ],
+      "extraTiles": [
+        "below",
+        "constantly"
+      ],
+      "cloze": {
+        "stem": "Couriers are ___ constant time pressure, so many skip lunch.",
+        "answer": "under",
+        "distractors": [
+          "below",
+          "beneath",
+          "among"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Cardboard is cheap, whereas getting rid of it isn't.",
+      "cn": "纸箱很便宜，处理纸箱却不便宜。",
+      "altEn": [
+        "Cardboard is cheap, while getting rid of it isn't.",
+        "Cardboard is cheap, but getting rid of it isn't."
+      ],
+      "avoid": [],
+      "target": [
+        "whereas"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "cardboard",
+        "is",
+        "cheap",
+        "whereas",
+        "getting",
+        "rid",
+        "of",
+        "it",
+        "isn't"
+      ],
+      "extraTiles": [
+        "despite",
+        "get"
+      ],
+      "cloze": {
+        "stem": "Cardboard is cheap, ___ getting rid of it isn't.",
+        "answer": "whereas",
+        "distractors": [
+          "despite",
+          "because of",
+          "in spite of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "One in five parcels in my building goes straight back, often unopened.",
+      "cn": "我们楼里每五个包裹就有一个直接退回，常常连拆都没拆。",
+      "altEn": [
+        "In my building, one in five parcels goes straight back, often unopened.",
+        "One parcel in five in my building goes straight back, often without being opened."
+      ],
+      "avoid": [],
+      "target": [
+        "straight"
+      ],
+      "reviewWords": [
+        "straight"
+      ],
+      "tiles": [
+        "one",
+        "in",
+        "five",
+        "parcels",
+        "in",
+        "my",
+        "building",
+        "goes",
+        "straight",
+        "back",
+        "often",
+        "unopened"
+      ],
+      "extraTiles": [
+        "go",
+        "straightly"
+      ],
+      "cloze": {
+        "stem": "One in five parcels in my building goes ___ back, often unopened.",
+        "answer": "straight",
+        "distractors": [
+          "straighten",
+          "straightness",
+          "straightly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Nobody on the website mentions the hidden cost of convenience.",
+      "cn": "网站上没有人提到便利的隐性成本。",
+      "altEn": [
+        "No one on the website mentions the hidden cost of convenience.",
+        "The hidden cost of convenience isn't mentioned by anyone on the website."
+      ],
+      "avoid": [],
+      "target": [
+        "the hidden cost of convenience"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "nobody",
+        "on",
+        "the",
+        "website",
+        "mentions",
+        "the",
+        "hidden",
+        "cost",
+        "of",
+        "convenience"
+      ],
+      "extraTiles": [
+        "hid",
+        "mention"
+      ],
+      "cloze": {
+        "stem": "Nobody on the website mentions the ___ cost of convenience.",
+        "answer": "hidden",
+        "distractors": [
+          "hide",
+          "hid",
+          "hiding"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Economists call it an externality: someone who never bought the shoes still breathes the fumes.",
+      "cn": "经济学家称之为外部成本：没买那双鞋的人也得吸尾气。",
+      "altEn": [
+        "Economists call this an externality: someone who never bought the shoes still breathes the fumes.",
+        "Economists call it an externality: people who never bought the shoes still breathe the fumes."
+      ],
+      "avoid": [],
+      "target": [
+        "externality"
+      ],
+      "reviewWords": [
+        "externality"
+      ],
+      "tiles": [
+        "economists",
+        "call",
+        "it",
+        "an",
+        "externality",
+        "someone",
+        "who",
+        "never",
+        "bought",
+        "the",
+        "shoes",
+        "still",
+        "breathes",
+        "the",
+        "fumes"
+      ],
+      "extraTiles": [
+        "whose",
+        "breath"
+      ],
+      "cloze": {
+        "stem": "Economists call it an externality: someone who never bought the shoes still ___ the fumes.",
+        "answer": "breathes",
+        "distractors": [
+          "breathe",
+          "breath",
+          "breathing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The robots work through the night, thereby increasing the warehouse's reliance on the local grid.",
+      "cn": "机器人通宵工作，从而加大了仓库对当地电网的依赖。",
+      "altEn": [
+        "The robots work through the night, thus increasing the warehouse's reliance on the local grid.",
+        "The robots work all night, thereby increasing the warehouse's reliance on the local grid."
+      ],
+      "avoid": [],
+      "target": [
+        "reliance",
+        "grid"
+      ],
+      "reviewWords": [
+        "reliance",
+        "grid"
+      ],
+      "tiles": [
+        "the",
+        "robots",
+        "work",
+        "through",
+        "the",
+        "night",
+        "thereby",
+        "increasing",
+        "the",
+        "warehouse's",
+        "reliance",
+        "on",
+        "the",
+        "local",
+        "grid"
+      ],
+      "extraTiles": [
+        "rely",
+        "increase"
+      ],
+      "cloze": {
+        "stem": "The robots work through the night, thereby increasing the warehouse's ___ on the local grid.",
+        "answer": "reliance",
+        "distractors": [
+          "rely",
+          "reliable",
+          "relied"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Who should pay for all this speed?",
+      "cn": "这一切的“快”，该由谁来买单？",
+      "altEn": [
+        "Who should pay for all of this speed?",
+        "Who ought to pay for all this speed?"
+      ],
+      "avoid": [],
+      "target": [
+        "pay"
+      ],
+      "reviewWords": [
+        "pay"
+      ],
+      "tiles": [
+        "who",
+        "should",
+        "pay",
+        "for",
+        "all",
+        "this",
+        "speed"
+      ],
+      "extraTiles": [
+        "paying",
+        "speedy"
+      ],
+      "cloze": {
+        "stem": "Who should ___ for all this speed?",
+        "answer": "pay",
+        "distractors": [
+          "paid",
+          "paying",
+          "pays"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Shoppers blame the platforms, and the platforms point at the shoppers.",
+      "cn": "购物者怪平台，平台又把手指向购物者。",
+      "altEn": [
+        "Shoppers blame the platforms, while the platforms point at the shoppers.",
+        "The shoppers blame the platforms, and the platforms point at the shoppers."
+      ],
+      "avoid": [],
+      "target": [
+        "blame"
+      ],
+      "reviewWords": [
+        "blame"
+      ],
+      "tiles": [
+        "shoppers",
+        "blame",
+        "the",
+        "platforms",
+        "and",
+        "the",
+        "platforms",
+        "point",
+        "at",
+        "the",
+        "shoppers"
+      ],
+      "extraTiles": [
+        "blaming",
+        "for"
+      ],
+      "cloze": {
+        "stem": "Shoppers ___ the platforms, and the platforms point at the shoppers.",
+        "answer": "blame",
+        "distractors": [
+          "blames",
+          "blaming",
+          "to blame"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "I clicked \"tomorrow\" without needing it tomorrow.",
+      "cn": "我点了“明天送达”，其实明天并不需要。",
+      "altEn": [
+        "I clicked \"tomorrow\", although I didn't need it tomorrow.",
+        "I clicked \"tomorrow\" even though I didn't need it tomorrow."
+      ],
+      "avoid": [],
+      "target": [
+        "needing"
+      ],
+      "reviewWords": [
+        "need"
+      ],
+      "tiles": [
+        "I",
+        "clicked",
+        "tomorrow",
+        "without",
+        "needing",
+        "it",
+        "tomorrow"
+      ],
+      "extraTiles": [
+        "need",
+        "clicking"
+      ],
+      "cloze": {
+        "stem": "I clicked \"tomorrow\" without ___ it tomorrow.",
+        "answer": "needing",
+        "distractors": [
+          "need",
+          "needed",
+          "to need"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "A free service is rarely free for everyone.",
+      "cn": "免费的服务很少对每个人都是免费的。",
+      "altEn": [
+        "Free services are rarely free for everyone.",
+        "A free service is seldom free for everybody."
+      ],
+      "avoid": [],
+      "target": [
+        "rarely"
+      ],
+      "reviewWords": [
+        "rarely"
+      ],
+      "tiles": [
+        "a",
+        "free",
+        "service",
+        "is",
+        "rarely",
+        "free",
+        "for",
+        "everyone"
+      ],
+      "extraTiles": [
+        "freely",
+        "rare"
+      ],
+      "cloze": {
+        "stem": "A free service is ___ free for everyone.",
+        "answer": "rarely",
+        "distractors": [
+          "rare",
+          "rarity",
+          "rareness"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "However late he is, my driver isn't allowed to run.",
+      "cn": "不管多晚，我那位司机都不准跑着送。",
+      "altEn": [
+        "No matter how late he is, my driver isn't allowed to run.",
+        "My driver isn't allowed to run, however late he is."
+      ],
+      "avoid": [],
+      "target": [
+        "However"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "however",
+        "late",
+        "he",
+        "is",
+        "my",
+        "driver",
+        "isn't",
+        "allowed",
+        "to",
+        "run"
+      ],
+      "extraTiles": [
+        "whatever",
+        "lately"
+      ],
+      "cloze": {
+        "stem": "___ late he is, my driver isn't allowed to run.",
+        "answer": "However",
+        "distractors": [
+          "Whatever",
+          "Although",
+          "Despite"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Although the vans are electric, the tyres and the traffic jams are the same as before.",
+      "cn": "货车虽然换成了电动的，轮胎磨损和堵车却和从前一样。",
+      "altEn": [
+        "The vans are electric, but the tyres and the traffic jams are the same as before.",
+        "Even though the vans are electric, the tyres and the traffic jams are the same as before."
+      ],
+      "avoid": [],
+      "target": [
+        "electric"
+      ],
+      "reviewWords": [
+        "electric"
+      ],
+      "tiles": [
+        "although",
+        "the",
+        "vans",
+        "are",
+        "electric",
+        "the",
+        "tyres",
+        "and",
+        "the",
+        "traffic",
+        "jams",
+        "are",
+        "the",
+        "same",
+        "as",
+        "before"
+      ],
+      "extraTiles": [
+        "despite",
+        "than"
+      ],
+      "cloze": {
+        "stem": "___ the vans are electric, the tyres and the traffic jams are the same as before.",
+        "answer": "Although",
+        "distractors": [
+          "Despite",
+          "However",
+          "Because of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "If drivers were paid hourly, they might stop at red lights.",
+      "cn": "如果司机按小时计薪，他们也许就会在红灯前停下来了。",
+      "altEn": [
+        "If drivers were paid by the hour, they might stop at red lights.",
+        "Drivers might stop at red lights if they were paid hourly."
+      ],
+      "avoid": [],
+      "target": [
+        "paid"
+      ],
+      "reviewWords": [
+        "pay"
+      ],
+      "tiles": [
+        "if",
+        "drivers",
+        "were",
+        "paid",
+        "hourly",
+        "they",
+        "might",
+        "stop",
+        "at",
+        "red",
+        "lights"
+      ],
+      "extraTiles": [
+        "will",
+        "pay"
+      ],
+      "cloze": {
+        "stem": "If drivers were ___ hourly, they might stop at red lights.",
+        "answer": "paid",
+        "distractors": [
+          "pay",
+          "paying",
+          "pays"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "The scarcity of drivers is the companies' own fault, given how they treat them.",
+      "cn": "考虑到公司对待司机的方式，司机短缺是它们自找的。",
+      "altEn": [
+        "Given how the companies treat them, the scarcity of drivers is their own fault.",
+        "The scarcity of drivers is the companies' own fault, considering how they treat them."
+      ],
+      "avoid": [],
+      "target": [
+        "scarcity"
+      ],
+      "reviewWords": [
+        "scarcity"
+      ],
+      "tiles": [
+        "the",
+        "scarcity",
+        "of",
+        "drivers",
+        "is",
+        "the",
+        "companies'",
+        "own",
+        "fault",
+        "given",
+        "how",
+        "they",
+        "treat",
+        "them"
+      ],
+      "extraTiles": [
+        "scarce",
+        "owner"
+      ],
+      "cloze": {
+        "stem": "The ___ of drivers is the companies' own fault, given how they treat them.",
+        "answer": "scarcity",
+        "distractors": [
+          "scarce",
+          "scarcely",
+          "scared"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Cities could charge vans that enter at rush hour, just as they charge for parking.",
+      "cn": "城市可以对高峰时段进城的货车收费，就像收停车费一样。",
+      "altEn": [
+        "Cities could charge vans entering at rush hour, just as they charge for parking.",
+        "Just as they charge for parking, cities could charge vans that enter at rush hour."
+      ],
+      "avoid": [],
+      "target": [
+        "enter"
+      ],
+      "reviewWords": [
+        "enter"
+      ],
+      "tiles": [
+        "cities",
+        "could",
+        "charge",
+        "vans",
+        "that",
+        "enter",
+        "at",
+        "rush",
+        "hour",
+        "just",
+        "as",
+        "they",
+        "charge",
+        "for",
+        "parking"
+      ],
+      "extraTiles": [
+        "who",
+        "entry"
+      ],
+      "cloze": {
+        "stem": "Cities could charge vans that ___ at rush hour, just as they charge for parking.",
+        "answer": "enter",
+        "distractors": [
+          "enters",
+          "entering",
+          "entrance"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "While customers want lower prices, few of them have ever asked what a low price leaves out.",
+      "cn": "顾客都想要低价，却很少有人问过低价里少算了什么。",
+      "altEn": [
+        "Although customers want lower prices, few of them have ever asked what a low price leaves out.",
+        "Customers want lower prices, but few of them have ever asked what a low price leaves out."
+      ],
+      "avoid": [],
+      "target": [
+        "few"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "while",
+        "customers",
+        "want",
+        "lower",
+        "prices",
+        "few",
+        "of",
+        "them",
+        "have",
+        "ever",
+        "asked",
+        "what",
+        "a",
+        "low",
+        "price",
+        "leaves",
+        "out"
+      ],
+      "extraTiles": [
+        "despite",
+        "little"
+      ],
+      "cloze": {
+        "stem": "While customers want lower prices, ___ of them have ever asked what a low price leaves out.",
+        "answer": "few",
+        "distractors": [
+          "little",
+          "a little",
+          "less"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Let customers choose a slower option at checkout.",
+      "cn": "让顾客结账时可以选择慢一点的配送。",
+      "altEn": [
+        "Allow customers to choose a slower option at checkout.",
+        "Let customers choose slower delivery at checkout."
+      ],
+      "avoid": [],
+      "target": [
+        "choose a slower option"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "let",
+        "customers",
+        "choose",
+        "a",
+        "slower",
+        "option",
+        "at",
+        "checkout"
+      ],
+      "extraTiles": [
+        "choosing",
+        "chose"
+      ],
+      "cloze": {
+        "stem": "Let customers ___ a slower option at checkout.",
+        "answer": "choose",
+        "distractors": [
+          "to choose",
+          "choosing",
+          "chose"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Better still, make slow delivery the normal choice.",
+      "cn": "更好的做法是，把慢速配送设为默认选项。",
+      "altEn": [
+        "Better still, make slow delivery the standard choice.",
+        "Even better, make slow delivery the normal choice."
+      ],
+      "avoid": [],
+      "target": [
+        "make"
+      ],
+      "reviewWords": [
+        "make"
+      ],
+      "tiles": [
+        "better",
+        "still",
+        "make",
+        "slow",
+        "delivery",
+        "the",
+        "normal",
+        "choice"
+      ],
+      "extraTiles": [
+        "slowly",
+        "making"
+      ],
+      "cloze": {
+        "stem": "Better still, ___ slow delivery the normal choice.",
+        "answer": "make",
+        "distractors": [
+          "making",
+          "made",
+          "makes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Combine several orders into one weekly box.",
+      "cn": "把几个订单合并成每周一箱。",
+      "altEn": [
+        "Put several orders together in one weekly box.",
+        "Combine several orders in one weekly box."
+      ],
+      "avoid": [],
+      "target": [
+        "combine several orders"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "combine",
+        "several",
+        "orders",
+        "into",
+        "one",
+        "weekly",
+        "box"
+      ],
+      "extraTiles": [
+        "combining",
+        "week"
+      ],
+      "cloze": {
+        "stem": "Combine several orders ___ one weekly box.",
+        "answer": "into",
+        "distractors": [
+          "onto",
+          "for",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Consolidated deliveries would alleviate traffic near schools.",
+      "cn": "合并配送能缓解学校附近的交通压力。",
+      "altEn": [
+        "Consolidating deliveries would alleviate traffic near schools.",
+        "Consolidated deliveries would ease traffic near schools."
+      ],
+      "avoid": [],
+      "target": [
+        "consolidate",
+        "alleviate"
+      ],
+      "reviewWords": [
+        "consolidate",
+        "alleviate"
+      ],
+      "tiles": [
+        "consolidated",
+        "deliveries",
+        "would",
+        "alleviate",
+        "traffic",
+        "near",
+        "schools"
+      ],
+      "extraTiles": [
+        "alleviation",
+        "nearly"
+      ],
+      "cloze": {
+        "stem": "Consolidated deliveries would ___ traffic near schools.",
+        "answer": "alleviate",
+        "distractors": [
+          "alleviated",
+          "alleviating",
+          "alleviation"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Returnable boxes work well, provided that someone collects them.",
+      "cn": "可回收的箱子很好用，前提是有人来收。",
+      "altEn": [
+        "Returnable boxes work well as long as someone collects them.",
+        "Returnable boxes work well, provided someone collects them."
+      ],
+      "avoid": [],
+      "target": [
+        "returnable"
+      ],
+      "reviewWords": [
+        "returnable"
+      ],
+      "tiles": [
+        "returnable",
+        "boxes",
+        "work",
+        "well",
+        "provided",
+        "that",
+        "someone",
+        "collects",
+        "them"
+      ],
+      "extraTiles": [
+        "unless",
+        "goodly"
+      ],
+      "cloze": {
+        "stem": "___ boxes work well, provided that someone collects them.",
+        "answer": "Returnable",
+        "distractors": [
+          "Return",
+          "Returns",
+          "Returnably"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We suggest paying couriers for waiting time as well.",
+      "cn": "我们建议等候时间也付给快递员报酬。",
+      "altEn": [
+        "We suggest that you pay couriers for waiting time as well.",
+        "We also suggest paying couriers for waiting time."
+      ],
+      "avoid": [],
+      "target": [
+        "courier"
+      ],
+      "reviewWords": [
+        "courier"
+      ],
+      "tiles": [
+        "we",
+        "suggest",
+        "paying",
+        "couriers",
+        "for",
+        "waiting",
+        "time",
+        "as",
+        "well"
+      ],
+      "extraTiles": [
+        "to",
+        "payment"
+      ],
+      "cloze": {
+        "stem": "We suggest ___ couriers for waiting time as well.",
+        "answer": "paying",
+        "distractors": [
+          "to pay",
+          "pay",
+          "paid"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s07",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Show people how many miles their parcel has travelled before they press \"return\".",
+      "cn": "在顾客点“退货”之前，告诉他们包裹走了多少英里。",
+      "altEn": [
+        "Before they press \"return\", show people how many miles their parcel has travelled.",
+        "Let people see how many miles their parcel has travelled before they press \"return\"."
+      ],
+      "avoid": [],
+      "target": [
+        "travelled"
+      ],
+      "reviewWords": [
+        "travel"
+      ],
+      "tiles": [
+        "show",
+        "people",
+        "how",
+        "many",
+        "miles",
+        "their",
+        "parcel",
+        "has",
+        "travelled",
+        "before",
+        "they",
+        "press",
+        "return"
+      ],
+      "extraTiles": [
+        "travelling",
+        "much"
+      ],
+      "cloze": {
+        "stem": "Show people how many miles their parcel has ___ before they press \"return\".",
+        "answer": "travelled",
+        "distractors": [
+          "travel",
+          "travelling",
+          "travels"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s08",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "A station locker would save a dozen last-mile trips a day.",
+      "cn": "在车站放一个储物柜，每天能省下十几趟末端配送。",
+      "altEn": [
+        "A locker at the station would save a dozen last-mile trips a day.",
+        "Every day, a station locker would save a dozen last-mile trips."
+      ],
+      "avoid": [],
+      "target": [
+        "last-mile"
+      ],
+      "reviewWords": [
+        "last-mile"
+      ],
+      "tiles": [
+        "a",
+        "station",
+        "locker",
+        "would",
+        "save",
+        "a",
+        "dozen",
+        "last-mile",
+        "trips",
+        "a",
+        "day"
+      ],
+      "extraTiles": [
+        "saving",
+        "dozens"
+      ],
+      "cloze": {
+        "stem": "A station locker would save a ___ last-mile trips a day.",
+        "answer": "dozen",
+        "distractors": [
+          "dozens",
+          "twelfth",
+          "dozenth"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Put turbines or solar panels on the warehouse roof so that the site makes its own power.",
+      "cn": "在仓库屋顶装上风机或太阳能板，让场地自己发电。",
+      "altEn": [
+        "Put turbines or solar panels on the roof of the warehouse so that the site makes its own power.",
+        "Install turbines or solar panels on the warehouse roof so that the site produces its own power."
+      ],
+      "avoid": [],
+      "target": [
+        "turbine",
+        "warehouse"
+      ],
+      "reviewWords": [
+        "turbine",
+        "warehouse"
+      ],
+      "tiles": [
+        "put",
+        "turbines",
+        "or",
+        "solar",
+        "panels",
+        "on",
+        "the",
+        "warehouse",
+        "roof",
+        "so",
+        "that",
+        "the",
+        "site",
+        "makes",
+        "its",
+        "own",
+        "power"
+      ],
+      "extraTiles": [
+        "it's",
+        "making"
+      ],
+      "cloze": {
+        "stem": "Put turbines or solar panels on the warehouse roof so that the site makes ___ own power.",
+        "answer": "its",
+        "distractors": [
+          "it's",
+          "it",
+          "itself"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "fast-delivery-cost.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "None of this requires new technology, only the courage to tell customers that Thursday is soon enough.",
+      "cn": "这些都不需要新技术，只需要有勇气告诉顾客：周四送到已经够快了。",
+      "altEn": [
+        "None of this needs new technology, only the courage to tell customers that Thursday is soon enough.",
+        "None of this requires new technology; it only requires the courage to tell customers that Thursday is soon enough."
+      ],
+      "avoid": [],
+      "target": [
+        "enough"
+      ],
+      "reviewWords": [
+        "enough"
+      ],
+      "tiles": [
+        "none",
+        "of",
+        "this",
+        "requires",
+        "new",
+        "technology",
+        "only",
+        "the",
+        "courage",
+        "to",
+        "tell",
+        "customers",
+        "that",
+        "Thursday",
+        "is",
+        "soon",
+        "enough"
+      ],
+      "extraTiles": [
+        "too",
+        "say"
+      ],
+      "cloze": {
+        "stem": "None of this requires new technology, only the courage to tell customers that Thursday is soon ___.",
+        "answer": "enough",
+        "distractors": [
+          "too",
+          "very",
+          "plenty"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "who-changed-things.st1",
+  "unit": "who-changed-things",
+  "title": "Thirty Letters",
+  "titleCn": "三十封信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "editor",
+      "name": "Editor"
+    },
+    {
+      "id": "teacher",
+      "name": "Mr Bell"
+    },
+    {
+      "id": "young",
+      "name": "Young Editor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On page 84 of the science book, there was a photo of a famous physicist.",
+      "cn": "科学课本第84页有一张著名物理学家的照片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Under it were five words: \"with his assistant, Miss Wilsen\".",
+      "cn": "照片下面写着：“与他的助手威尔森（Wilsen）小姐”。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Mr Bell, the assistant's name was Wilson, with an O. I've read about her.",
+      "cn": "贝尔老师，助手姓威尔逊，是字母 O。我读过她的事。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "It's only one letter, Ada. But you could write to the publisher.",
+      "cn": "就差一个字母，艾达。不过你可以给出版社写信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada, who was eleven, wrote her first letter that evening.",
+      "cn": "十一岁的艾达当晚就写了第一封信。"
+    },
+    {
+      "speaker": "editor",
+      "en": "\"Thank you for your letter. We are very busy.\"",
+      "cn": "“感谢来信。我们非常忙。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next year a new book came out, and the name was still wrong.",
+      "cn": "第二年新课本出版，名字还是错的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Ada wrote again, and again, one letter every September.",
+      "cn": "于是艾达又写，再写，每年九月一封。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She became a student, then a teacher, then the head of a school.",
+      "cn": "她上了大学，当了老师，后来成了校长。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Are you still fighting for that O?",
+      "cn": "你还在为那个 O 奋斗吗？"
+    },
+    {
+      "speaker": "ada",
+      "en": "Miss Wilson did half the work, which nobody mentions. The O is the least we can do.",
+      "cn": "一半的工作是威尔逊小姐做的，却没人提。改对那个 O 是我们最起码能做的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the thirtieth year, a different answer arrived.",
+      "cn": "第三十年，来了一封不一样的回信。"
+    },
+    {
+      "speaker": "young",
+      "en": "\"Dear Ms Grant, I have found twenty-nine letters in an old box.\"",
+      "cn": "“格兰特女士，您好。我在一个旧箱子里发现了二十九封信。”"
+    },
+    {
+      "speaker": "young",
+      "en": "\"I read them all in one night. Please come and see me.\"",
+      "cn": "“我一夜之间把它们全看完了。请来见我一面。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The young editor, whose desk was covered in papers, stood up at once.",
+      "cn": "年轻编辑桌上堆满了纸，他立刻站了起来。"
+    },
+    {
+      "speaker": "young",
+      "en": "We've corrected the name. But then I checked your facts.",
+      "cn": "名字我们改好了。不过后来我又核实了您说的情况。"
+    },
+    {
+      "speaker": "ada",
+      "en": "And were they wrong?",
+      "cn": "有错误吗？"
+    },
+    {
+      "speaker": "young",
+      "en": "No. You were right about everything, so one letter wasn't enough.",
+      "cn": "没有。您全说对了，所以只改一个字母不够。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opened the new book at page 84, and Ada put on her glasses.",
+      "cn": "他把新课本翻到第84页，艾达戴上了眼镜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a whole page about Dr Helen Wilson, a pioneer of modern physics.",
+      "cn": "整整一页都在介绍海伦·威尔逊博士，现代物理学的先驱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the bottom, in small letters, it said: \"With thanks to Ada Grent.\"",
+      "cn": "页面底部有一行小字：“感谢艾达·格伦特（Grent）。”"
+    },
+    {
+      "speaker": "ada",
+      "en": "Grant, with an A. Never mind. I have a pen.",
+      "cn": "是格兰特，字母 A。没关系，我带了笔。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "who-changed-things.st1.c1",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“感谢来信。我们非常忙。”",
+        "“感谢来信。我们很感兴趣。”",
+        "“感谢来信。我们马上就改。”"
+      ],
+      "answer": "“感谢来信。我们非常忙。”",
+      "hideLine": 6,
+      "explain": "We are very busy. 是“我们非常忙”，出版社没有答应改正。"
+    },
+    {
+      "id": "who-changed-things.st1.c2",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "艾达为什么这么在意一个字母？",
+      "options": [
+        "She wants to win a spelling prize.",
+        "She feels Miss Wilson was treated unfairly.",
+        "Miss Wilson is her grandmother."
+      ],
+      "answer": "She feels Miss Wilson was treated unfairly.",
+      "explain": "她说威尔逊小姐做了一半的工作，却没人提起。"
+    },
+    {
+      "id": "who-changed-things.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "年轻编辑发现了什么？",
+      "options": [
+        "A photo of Miss Wilson's family",
+        "Ada's earlier letters",
+        "A book by Mr Bell"
+      ],
+      "answer": "Ada's earlier letters",
+      "explain": "二十九封信正是艾达前些年寄出的。"
+    },
+    {
+      "id": "who-changed-things.st1.c4",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "新课本最大的变化是什么？",
+      "options": [
+        "The photo is now in colour.",
+        "Miss Wilson now has a page of her own.",
+        "The famous physicist has disappeared."
+      ],
+      "answer": "Miss Wilson now has a page of her own.",
+      "explain": "不只改了名字，还用一整页介绍了威尔逊博士。"
+    },
+    {
+      "id": "who-changed-things.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "艾达最后一句话是什么意思？",
+      "options": [
+        "She will write to the publisher again.",
+        "She wants to give the pen away.",
+        "She is too tired to go on."
+      ],
+      "answer": "She will write to the publisher again.",
+      "explain": "这次是她自己的姓拼错了，“我带了笔”说明她又要写信了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "assistant",
+      "cn": "助手"
+    },
+    {
+      "word": "publisher",
+      "cn": "出版社"
+    },
+    {
+      "word": "editor",
+      "cn": "编辑"
+    },
+    {
+      "word": "fight for",
+      "cn": "为……奋斗"
+    },
+    {
+      "word": "mention",
+      "cn": "提到"
+    },
+    {
+      "word": "correct",
+      "cn": "改正"
+    },
+    {
+      "word": "pioneer",
+      "cn": "先驱"
+    }
+  ]
+}

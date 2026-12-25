@@ -291,6 +291,41 @@
       "explain": "提问时 Are 提到 these 前面；your 放在 English books 之前。"
     },
     {
+      "id": "pl.colours-shapes.1",
+      "unit": "colours-shapes",
+      "kind": "order",
+      "cn": "你的新包是什么颜色的？",
+      "tiles": [
+        "colour",
+        "new",
+        "what",
+        "bag",
+        "your",
+        "is"
+      ],
+      "answers": [
+        "What colour is your new bag?"
+      ],
+      "skill": "What colour 疑问句语序",
+      "explain": "What colour 放在一起作疑问词，后面接 is + 主语；new 放在 bag 前。"
+    },
+    {
+      "id": "pl.whose-things.1",
+      "unit": "whose-things",
+      "kind": "cloze",
+      "stem": "This coat isn't ___. It's my brother's.",
+      "cn": "这件外套不是我的，是我哥哥的。",
+      "options": [
+        "I",
+        "my",
+        "mine",
+        "me"
+      ],
+      "answer": "mine",
+      "skill": "名词性物主代词",
+      "explain": "后面没有名词，表示“我的（外套）”用 mine；my 后面必须接名词。"
+    },
+    {
       "id": "pl.daily-routine.1",
       "unit": "daily-routine",
       "kind": "cloze",
@@ -388,6 +423,89 @@
       "explain": "语序是：疑问词 + does + 主语 + 动词原形。"
     },
     {
+      "id": "pl.how-often.1",
+      "unit": "how-often",
+      "kind": "listen",
+      "speak": "We eat out twice a month.",
+      "options": [
+        "我们每月在外面吃两次饭。",
+        "我们每周在外面吃两次饭。",
+        "我们每月在外面吃一次饭。",
+        "我们每月在外面吃三次饭。"
+      ],
+      "answer": "我们每月在外面吃两次饭。",
+      "skill": "频率表达",
+      "explain": "twice 是“两次”，a month 是“每月”。"
+    },
+    {
+      "id": "pl.how-often.2",
+      "unit": "how-often",
+      "kind": "order",
+      "cn": "你多久洗一次车？",
+      "tiles": [
+        "wash",
+        "you",
+        "car",
+        "often",
+        "how",
+        "do",
+        "your"
+      ],
+      "answers": [
+        "How often do you wash your car?"
+      ],
+      "skill": "How often 疑问句语序",
+      "explain": "语序是：How often + do + 主语 + 动词原形。"
+    },
+    {
+      "id": "pl.dates-birthdays.1",
+      "unit": "dates-birthdays",
+      "kind": "cloze",
+      "stem": "The shop is closed ___ Sunday afternoons.",
+      "cn": "这家店星期天下午不开门。",
+      "options": [
+        "on",
+        "to",
+        "at",
+        "in"
+      ],
+      "answer": "on",
+      "skill": "时间介词 on",
+      "explain": "单说“在下午”用 in the afternoon，但前面有星期几时用 on。"
+    },
+    {
+      "id": "pl.appearance-have-got.1",
+      "unit": "appearance-have-got",
+      "kind": "cloze",
+      "stem": "My cousin ___ got long dark hair.",
+      "cn": "我表妹留着长长的黑发。",
+      "options": [
+        "is",
+        "have",
+        "does",
+        "has"
+      ],
+      "answer": "has",
+      "skill": "have got 第三人称单数",
+      "explain": "My cousin 是第三人称单数，用 has got 表示“有、长着”。"
+    },
+    {
+      "id": "pl.likes-hobbies.1",
+      "unit": "likes-hobbies",
+      "kind": "cloze",
+      "stem": "I know Mr Brown, but my wife doesn't know ___.",
+      "cn": "我认识布朗先生，但我妻子不认识他。",
+      "options": [
+        "he",
+        "him",
+        "his",
+        "her"
+      ],
+      "answer": "him",
+      "skill": "宾格代词",
+      "explain": "放在动词 know 后面作宾语，“他”用 him；he 只能作主语。"
+    },
+    {
       "id": "pl.food-shopping.1",
       "unit": "food-shopping",
       "kind": "cloze",
@@ -483,6 +601,290 @@
       ],
       "skill": "How much 疑问句语序",
       "explain": "How much 要紧跟名词 bread，再接 do you want。"
+    },
+    {
+      "id": "pl.ordering-food.1",
+      "unit": "ordering-food",
+      "kind": "cloze",
+      "stem": "Would you like ___ a cup of tea?",
+      "cn": "你想喝杯茶吗？",
+      "options": [
+        "had",
+        "to have",
+        "having",
+        "have"
+      ],
+      "answer": "to have",
+      "skill": "would like to do",
+      "explain": "would like 后面接动词时要加 to：would like to have。"
+    },
+    {
+      "id": "pl.clothes-choices.1",
+      "unit": "clothes-choices",
+      "kind": "cloze",
+      "stem": "I don't like the red shoes. I want the black ___.",
+      "cn": "我不喜欢红色那双鞋，我想要黑色的。",
+      "options": [
+        "ones",
+        "one",
+        "shoe",
+        "them"
+      ],
+      "answer": "ones",
+      "skill": "one / ones 代替名词",
+      "explain": "代替复数名词 shoes 用 ones；one 只代替单数名词。"
+    },
+    {
+      "id": "pl.school-questions.1",
+      "unit": "school-questions",
+      "kind": "order",
+      "cn": "你为什么想学英语？",
+      "tiles": [
+        "English",
+        "to",
+        "do",
+        "learn",
+        "you",
+        "why",
+        "want"
+      ],
+      "answers": [
+        "Why do you want to learn English?"
+      ],
+      "skill": "why 疑问句语序",
+      "explain": "语序是：Why + do + 主语 + 动词原形；want 后接 to learn。"
+    },
+    {
+      "id": "pl.can-do-skills.1",
+      "unit": "can-do-skills",
+      "kind": "listen",
+      "speak": "My grandmother can't drive, but she can ride a bike.",
+      "options": [
+        "我奶奶开车和骑自行车都会。",
+        "我奶奶开车和骑自行车都不会。",
+        "我奶奶会开车，但不会骑自行车。",
+        "我奶奶不会开车，但会骑自行车。"
+      ],
+      "answer": "我奶奶不会开车，但会骑自行车。",
+      "skill": "can / can't 表能力",
+      "explain": "can't drive 是“不会开车”，can ride a bike 是“会骑自行车”。"
+    },
+    {
+      "id": "pl.can-do-skills.2",
+      "unit": "can-do-skills",
+      "kind": "order",
+      "cn": "你哥哥能游得很快吗？",
+      "tiles": [
+        "your",
+        "can",
+        "very",
+        "brother",
+        "fast",
+        "swim"
+      ],
+      "answers": [
+        "Can your brother swim very fast?"
+      ],
+      "skill": "can 疑问句与副词位置",
+      "explain": "提问时 Can 放在主语前；very fast 说明怎么游，放在 swim 后面。"
+    },
+    {
+      "id": "pl.jobs-workplaces.1",
+      "unit": "jobs-workplaces",
+      "kind": "cloze",
+      "stem": "My wife ___ work in an office. She works at home.",
+      "cn": "我妻子不在办公室上班，她在家工作。",
+      "options": [
+        "don't",
+        "not",
+        "isn't",
+        "doesn't"
+      ],
+      "answer": "doesn't",
+      "skill": "第三人称单数否定",
+      "explain": "主语 My wife 是第三人称单数，动词 work 前用 doesn't；isn't 后面不能接动词原形。"
+    },
+    {
+      "id": "pl.getting-to-work.1",
+      "unit": "getting-to-work",
+      "kind": "cloze",
+      "stem": "How long does it ___ to get to the airport?",
+      "cn": "去机场要多长时间？",
+      "options": [
+        "takes",
+        "is",
+        "take",
+        "taking"
+      ],
+      "answer": "take",
+      "skill": "How long does it take",
+      "explain": "问花多长时间用 How long does it take；有 does 时动词用原形。"
+    },
+    {
+      "id": "pl.polite-requests.1",
+      "unit": "polite-requests",
+      "kind": "cloze",
+      "stem": "Could you lend ___ an umbrella, please?",
+      "cn": "你能借我一把伞吗？",
+      "options": [
+        "I",
+        "to me",
+        "me",
+        "my"
+      ],
+      "answer": "me",
+      "skill": "动词 + 双宾语",
+      "explain": "lend 后面直接接人再接物：lend me an umbrella，me 前不加 to。"
+    },
+    {
+      "id": "pl.polite-requests.2",
+      "unit": "polite-requests",
+      "kind": "order",
+      "cn": "你能借我们几把椅子吗？",
+      "tiles": [
+        "chairs",
+        "some",
+        "could",
+        "lend",
+        "you",
+        "us"
+      ],
+      "answers": [
+        "Could you lend us some chairs?"
+      ],
+      "skill": "Could you 请求帮助",
+      "explain": "Could 提到主语前，后面接动词原形；lend 后面先接人（us），再接东西（some chairs）。"
+    },
+    {
+      "id": "pl.body-health.1",
+      "unit": "body-health",
+      "kind": "cloze",
+      "stem": "I'm very hot. I need ___ some water.",
+      "cn": "我很热，需要喝点水。",
+      "options": [
+        "to drink",
+        "drinks",
+        "drinking",
+        "drink"
+      ],
+      "answer": "to drink",
+      "skill": "need to do",
+      "explain": "need 后面接动词时用 to + 动词原形。"
+    },
+    {
+      "id": "pl.body-health.2",
+      "unit": "body-health",
+      "kind": "listen",
+      "speak": "My son has a headache, but he doesn't have a cold.",
+      "options": [
+        "我儿子头疼，也感冒了。",
+        "我儿子牙疼，但没有感冒。",
+        "我儿子头疼，但没有感冒。",
+        "我儿子感冒了，但头不疼。"
+      ],
+      "answer": "我儿子头疼，但没有感冒。",
+      "skill": "have a + 病痛名词",
+      "explain": "headache 是“头疼”，have a cold 是“感冒”，doesn't 表示没有。"
+    },
+    {
+      "id": "pl.reasons-and-results.1",
+      "unit": "reasons-and-results",
+      "kind": "listen",
+      "speak": "He's tired, so he doesn't want to go to the party.",
+      "options": [
+        "她累了，所以不想去参加聚会。",
+        "他累了，所以不想去参加聚会。",
+        "他累了，但还是想去参加聚会。",
+        "他病了，所以不想去参加聚会。"
+      ],
+      "answer": "他累了，所以不想去参加聚会。",
+      "skill": "so 表结果",
+      "explain": "tired 是“累”，so 引出结果“所以”，doesn't want to 是“不想”。"
+    },
+    {
+      "id": "pl.animals-nature.1",
+      "unit": "animals-nature",
+      "kind": "cloze",
+      "stem": "There are a lot of clouds, so we can't see ___ moon tonight.",
+      "cn": "云很多，我们今晚看不到月亮。",
+      "options": [
+        "an",
+        "the",
+        "a",
+        "one"
+      ],
+      "answer": "the",
+      "skill": "the 用于独一无二的事物",
+      "explain": "月亮只有一个，说话双方都知道是哪个，用 the moon。"
+    },
+    {
+      "id": "pl.invite-friends.1",
+      "unit": "invite-friends",
+      "kind": "listen",
+      "speak": "How about going to the cinema on Friday?",
+      "options": [
+        "我们周日去看电影怎么样？",
+        "我们周五去公园怎么样？",
+        "我们周五去看电影怎么样？",
+        "我们周五怎么去电影院？"
+      ],
+      "answer": "我们周五去看电影怎么样？",
+      "skill": "How about 提建议",
+      "explain": "How about + 动词 -ing 用来提建议，意思是“……怎么样”，不是问怎么去。"
+    },
+    {
+      "id": "pl.invite-friends.2",
+      "unit": "invite-friends",
+      "kind": "order",
+      "cn": "我们在我家吃午饭吧。",
+      "tiles": [
+        "lunch",
+        "let's",
+        "house",
+        "my",
+        "have",
+        "at"
+      ],
+      "answers": [
+        "Let's have lunch at my house."
+      ],
+      "skill": "Let's + 动词原形",
+      "explain": "Let's 放在句首，后面接动词原形 have，地点放在最后。"
+    },
+    {
+      "id": "pl.visiting-a-home.1",
+      "unit": "visiting-a-home",
+      "kind": "cloze",
+      "stem": "Let me ___ you with those bags.",
+      "cn": "我来帮你拿那些包。",
+      "options": [
+        "to help",
+        "helps",
+        "helping",
+        "help"
+      ],
+      "answer": "help",
+      "skill": "Let me + 动词原形",
+      "explain": "Let me 后面直接接动词原形，不加 to。"
+    },
+    {
+      "id": "pl.visiting-a-home.2",
+      "unit": "visiting-a-home",
+      "kind": "order",
+      "cn": "你想在里面等吗？",
+      "tiles": [
+        "you",
+        "would",
+        "to",
+        "inside",
+        "like",
+        "wait"
+      ],
+      "answers": [
+        "Would you like to wait inside?"
+      ],
+      "skill": "Would you like to 语序",
+      "explain": "Would 提到主语前，like 后面接 to + 动词原形。"
     }
   ]
 }

@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "id": "more-and-more.st1",
+  "unit": "more-and-more",
+  "title": "The Price of Soup",
+  "titleCn": "一碗汤的价钱",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "greta",
+      "name": "Greta"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas"
+    },
+    {
+      "id": "customer",
+      "name": "Customer"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Greta owned a small café with six tables and one good soup.",
+      "cn": "格蕾塔有一家小咖啡馆，六张桌子，一款好喝的汤。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One winter, onions became much more expensive, so she raised the price by a pound.",
+      "cn": "有一年冬天，洋葱贵了很多，她只好把汤涨了一英镑。"
+    },
+    {
+      "speaker": "greta",
+      "en": "We'll lose customers, Tomas. I'm sure of it.",
+      "cn": "我们会失去顾客的，托马斯，我敢肯定。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the next day, every table was full.",
+      "cn": "可是第二天，每张桌子都坐满了。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "Perhaps it's the cold weather. The colder it gets, the more soup people eat.",
+      "cn": "也许是天冷吧。天气越冷，大家喝汤越多。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Onions went up again, and Greta added another two pounds.",
+      "cn": "洋葱又涨价了，格蕾塔再加了两英镑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This time there was a queue outside, and it grew longer and longer.",
+      "cn": "这一次门外排起了队，而且越排越长。"
+    },
+    {
+      "speaker": "customer",
+      "en": "Seven pounds for soup? It must be something very special!",
+      "cn": "七英镑一碗汤？那一定很特别！"
+    },
+    {
+      "speaker": "tomas",
+      "en": "The higher the price, the happier they look. I don't understand people.",
+      "cn": "价格越高，他们看起来越开心。我真搞不懂人。"
+    },
+    {
+      "speaker": "greta",
+      "en": "It's the same soup! I feel as if I'm stealing from them.",
+      "cn": "还是同样的汤啊！我觉得自己像在偷他们的钱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night she couldn't sleep, and in the morning she changed the menu back.",
+      "cn": "那天夜里她睡不着，第二天早上就把菜单改了回去。"
+    },
+    {
+      "speaker": "greta",
+      "en": "Four pounds, the old price. Now I can look at myself in the mirror.",
+      "cn": "四英镑，原来的价钱。现在我照镜子也不心虚了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By one o'clock, only two people had come in.",
+      "cn": "到了一点钟，只进来了两个人。"
+    },
+    {
+      "speaker": "customer",
+      "en": "Four pounds? Yesterday it was seven. What's wrong with it?",
+      "cn": "四英镑？昨天还是七英镑呢。这汤出什么问题了？"
+    },
+    {
+      "speaker": "greta",
+      "en": "Nothing is wrong with it. Yesterday something was wrong with me!",
+      "cn": "汤没有问题，昨天是我有问题！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The customer frowned, put down the spoon and left.",
+      "cn": "那位顾客皱起眉头，放下勺子走了。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "So what now? Seven pounds again?",
+      "cn": "那现在怎么办？再改回七英镑？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Greta thought for a while, and then she wrote a new sign for the window.",
+      "cn": "格蕾塔想了一会儿，然后给橱窗写了一块新牌子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It said, \"Soup: four pounds. With the story of why it was seven: five pounds.\"",
+      "cn": "上面写着：“汤：四英镑。附赠它为什么卖过七英镑的故事：五英镑。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The café has been full ever since, and almost everyone pays five.",
+      "cn": "从那以后，咖啡馆天天客满，几乎人人都付五英镑。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "more-and-more.st1.c1",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "也许是天冷吧。天气越冷，大家喝汤越多。",
+        "也许是天冷吧。天气越冷，汤凉得越快。",
+        "也许是涨价了吧。汤越贵，大家喝得越少。"
+      ],
+      "answer": "也许是天冷吧。天气越冷，大家喝汤越多。",
+      "hideLine": 5,
+      "explain": "The colder..., the more... 是“越冷，喝汤越多”。"
+    },
+    {
+      "id": "more-and-more.st1.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "顾客为什么觉得这汤很特别？",
+      "options": [
+        "It has a new recipe.",
+        "It is quite expensive.",
+        "It is free on Mondays."
+      ],
+      "answer": "It is quite expensive.",
+      "explain": "顾客一听价钱就断定 It must be something very special。"
+    },
+    {
+      "id": "more-and-more.st1.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "had",
+        "only",
+        "By",
+        "in.",
+        "people",
+        "o'clock,",
+        "come",
+        "two",
+        "one"
+      ],
+      "answers": [
+        "By one o'clock, only two people had come in."
+      ],
+      "hideLine": 13,
+      "explain": "by one o'clock 后面用过去完成时 had come in。"
+    },
+    {
+      "id": "more-and-more.st1.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "降价以后发生了什么？",
+      "options": [
+        "The queue got longer.",
+        "Customers thought the soup was bad.",
+        "Tomas made a new soup."
+      ],
+      "answer": "Customers thought the soup was bad.",
+      "explain": "顾客问 What's wrong with it，然后放下勺子走了。"
+    },
+    {
+      "id": "more-and-more.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "多付的一英镑买到了什么？",
+      "options": [
+        "A bigger bowl.",
+        "Some bread.",
+        "A story."
+      ],
+      "answer": "A story.",
+      "explain": "牌子上写着，五英镑的汤附带一个故事。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "raise the price",
+      "cn": "涨价"
+    },
+    {
+      "word": "onion",
+      "cn": "洋葱"
+    },
+    {
+      "word": "queue",
+      "cn": "排队；队伍"
+    },
+    {
+      "word": "steal",
+      "cn": "偷"
+    },
+    {
+      "word": "frown",
+      "cn": "皱眉"
+    },
+    {
+      "word": "sign",
+      "cn": "牌子"
+    }
+  ]
+}

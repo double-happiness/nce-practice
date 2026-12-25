@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "id": "lend-a-hand.st1",
+  "unit": "lend-a-hand",
+  "title": "The Button Box",
+  "titleCn": "纽扣募捐箱",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "eddie",
+      "name": "Eddie"
+    },
+    {
+      "id": "man",
+      "name": "Man at the auction"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora and Eddie put a donation box outside the library for a month.",
+      "cn": "诺拉和埃迪在图书馆门口放了一个募捐箱，一放就是一个月。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They wanted to raise money for a family centre with a broken heater.",
+      "cn": "他们想为一家暖气坏了的家庭活动中心筹钱。"
+    },
+    {
+      "speaker": "nora",
+      "en": "It's so heavy! We must have hundreds of pounds in here.",
+      "cn": "好重啊！里面肯定有几百英镑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Eddie opened the box, and his smile disappeared.",
+      "cn": "埃迪打开箱子，笑容不见了。"
+    },
+    {
+      "speaker": "eddie",
+      "en": "Buttons. Nora, it's almost all buttons.",
+      "cn": "纽扣。诺拉，里面几乎全是纽扣。"
+    },
+    {
+      "speaker": "nora",
+      "en": "How much money is there?",
+      "cn": "里面有多少钱？"
+    },
+    {
+      "speaker": "eddie",
+      "en": "Eleven pounds forty. And one very old sweet.",
+      "cn": "十一英镑四十便士，还有一颗很旧的糖。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora picked up a green glass button and held it to the light.",
+      "cn": "诺拉拿起一颗绿色玻璃纽扣，对着光看。"
+    },
+    {
+      "speaker": "nora",
+      "en": "These are beautiful. Who would throw them away?",
+      "cn": "这些真漂亮。谁会把它们扔掉呢？"
+    },
+    {
+      "speaker": "eddie",
+      "en": "People who don't want to give money, that's who.",
+      "cn": "就是那些不想出钱的人呗。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Or people who don't have any. Don't get angry. Get a needle.",
+      "cn": "也可能是没有钱的人。别生气，去拿根针来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For six weeks, twelve volunteers sewed the buttons onto an old blue blanket.",
+      "cn": "六个星期里，十二位志愿者把纽扣缝到一条旧的蓝毯子上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Slowly, the buttons became a map of the town, with a silver river in the middle.",
+      "cn": "慢慢地，纽扣变成了一幅小镇地图，中间有一条银色的河。"
+    },
+    {
+      "speaker": "eddie",
+      "en": "My street is made of coat buttons!",
+      "cn": "我住的那条街是用大衣纽扣做的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They took the blanket to a charity auction in the town hall.",
+      "cn": "他们把毯子送到了市政厅的慈善拍卖会上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The price started at twenty pounds. Then two people refused to stop.",
+      "cn": "起价二十英镑，然后有两个人谁也不肯停。"
+    },
+    {
+      "speaker": "man",
+      "en": "Two thousand pounds!",
+      "cn": "两千英镑！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The room went silent, and Eddie forgot to close his mouth.",
+      "cn": "全场安静下来，埃迪惊得忘了合上嘴。"
+    },
+    {
+      "speaker": "nora",
+      "en": "May I ask why you wanted it so much?",
+      "cn": "我能问问您为什么这么想要它吗？"
+    },
+    {
+      "speaker": "man",
+      "en": "Look at the bridge. That green glass button came from my mother's wedding dress.",
+      "cn": "你看那座桥。那颗绿色玻璃纽扣是我母亲婚纱上的。"
+    },
+    {
+      "speaker": "man",
+      "en": "She had no money that day, so she gave you the best thing she had.",
+      "cn": "那天她没有钱，就把自己最好的东西给了你们。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next month, the box outside the library had a new sign: \"Buttons welcome.\"",
+      "cn": "第二个月，图书馆外的箱子上换了新牌子：“欢迎投纽扣。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "lend-a-hand.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "埃迪为什么笑不出来了？",
+      "options": [
+        "Somebody had stolen the box.",
+        "The box was full of buttons.",
+        "The box was too heavy to open."
+      ],
+      "answer": "The box was full of buttons.",
+      "explain": "他打开后发现里面几乎全是纽扣，不是钱。"
+    },
+    {
+      "id": "lend-a-hand.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "也可能是不想出钱的人。别难过，去拿支笔来。",
+        "也可能是没有钱的人。别生气，去拿根针来。",
+        "也可能是没有钱的人。别着急，去找个箱子来。"
+      ],
+      "answer": "也可能是没有钱的人。别生气，去拿根针来。",
+      "hideLine": 11,
+      "explain": "don't have any 指没有钱；needle 是“针”。"
+    },
+    {
+      "id": "lend-a-hand.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "志愿者用纽扣做成了什么？",
+      "options": [
+        "A new winter coat.",
+        "A map of the town.",
+        "A picture of the family centre."
+      ],
+      "answer": "A map of the town.",
+      "explain": "纽扣慢慢变成了一幅小镇地图。"
+    },
+    {
+      "id": "lend-a-hand.st1.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "forgot",
+        "his",
+        "mouth.",
+        "to",
+        "close",
+        "Eddie"
+      ],
+      "answers": [
+        "Eddie forgot to close his mouth."
+      ],
+      "hideLine": 18,
+      "explain": "忘了去做某事用 forget to do，所以是 forgot to close。"
+    },
+    {
+      "id": "lend-a-hand.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "那位男士为什么愿意出高价？",
+      "options": [
+        "One button had belonged to his mother.",
+        "He wanted to sell the blanket again.",
+        "He collected old maps."
+      ],
+      "answer": "One button had belonged to his mother.",
+      "explain": "桥上的绿色玻璃纽扣来自他母亲的婚纱。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "button",
+      "cn": "纽扣"
+    },
+    {
+      "word": "needle",
+      "cn": "针"
+    },
+    {
+      "word": "sew",
+      "cn": "缝"
+    },
+    {
+      "word": "auction",
+      "cn": "拍卖会"
+    },
+    {
+      "word": "blanket",
+      "cn": "毯子"
+    }
+  ]
+}

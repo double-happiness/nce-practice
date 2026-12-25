@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "unit": "travel-mishaps",
+  "points": [
+    {
+      "id": "travel-mishaps.g1",
+      "title": "背景用过去进行时，情节用一般过去时",
+      "explain": "讲经历像拍电影：先给背景画面，再让事情发生。“当时正在下雨、我们正在开车”用 was / were + -ing；“突然车坏了、有人敲门”用一般过去时。中文都可以不加标记，英语要分清哪个是正在持续的背景，哪个是推动故事的一步。",
+      "pattern": "主语 + was / were + 动词-ing（背景）+ when + 主语 + 动词过去式（事件）",
+      "examples": [
+        {
+          "en": "The sun was going down when we got lost.",
+          "cn": "我们迷路时，太阳正在下山。"
+        },
+        {
+          "en": "I was checking the map when the phone rang.",
+          "cn": "我正查地图，电话响了。"
+        },
+        {
+          "en": "She closed the window, picked up her bag and left.",
+          "cn": "她关上窗，拿起包就走了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "We drove home when a deer was jumping out.",
+          "right": "We were driving home when a deer jumped out.",
+          "why": "开车是背景，用进行时；鹿跳出来是突发事件，用过去式。"
+        },
+        {
+          "wrong": "He was opening the box and was finding a key.",
+          "right": "He opened the box and found a key.",
+          "why": "一步接一步的动作用一般过去时。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "travel-mishaps.g1.q1",
+          "stem": "We ___ along the beach when the storm began.",
+          "cn": "暴风雨开始时，我们正沿着海滩走。",
+          "options": [
+            "was walking",
+            "walk",
+            "were walking",
+            "are walking"
+          ],
+          "answer": "were walking",
+          "explain": "走路是背景动作，主语 we 用 were walking。"
+        },
+        {
+          "id": "travel-mishaps.g1.q2",
+          "stem": "I was cooking dinner when the lights ___ out.",
+          "cn": "我正做晚饭，灯灭了。",
+          "options": [
+            "going",
+            "went",
+            "gone",
+            "go"
+          ],
+          "answer": "went",
+          "explain": "灯灭是突然发生的一步，用过去式 went。"
+        },
+        {
+          "id": "travel-mishaps.g1.q3",
+          "stem": "Joe locked the car and ___ to the desk.",
+          "cn": "乔锁好车，走到了服务台。",
+          "options": [
+            "walk",
+            "walking",
+            "walks",
+            "walked"
+          ],
+          "answer": "walked",
+          "explain": "和 locked 是先后两步，都用过去式。"
+        }
+      ],
+      "related": [
+        "过去进行时",
+        "一般过去时",
+        "when/while 时间从句"
+      ]
+    },
+    {
+      "id": "travel-mishaps.g2",
+      "title": "at first / meanwhile / eventually：给故事排顺序",
+      "explain": "at first 说开头的情况，后面往往有变化；meanwhile 说“另一边同时在发生什么”；eventually 说经过一段时间或波折后“最终”怎样。at first 不等于 first：first 是“第一步”，at first 是“起初（后来不一样了）”。",
+      "pattern": "At first, ... / Meanwhile, ... / Eventually, ...",
+      "examples": [
+        {
+          "en": "At first, the dog was afraid of us.",
+          "cn": "起初那只狗很怕我们。"
+        },
+        {
+          "en": "Ann was buying tickets. Meanwhile, Bill was parking the car.",
+          "cn": "安在买票，与此同时比尔在停车。"
+        },
+        {
+          "en": "We waited for hours, and eventually a taxi came.",
+          "cn": "我们等了好几个小时，终于来了辆出租车。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "First, I hated the food, but later I loved it.",
+          "right": "At first, I hated the food, but later I loved it.",
+          "why": "后来有变化，说“起初”要用 at first。"
+        },
+        {
+          "wrong": "In the eventually, we found the hotel.",
+          "right": "Eventually, we found the hotel.",
+          "why": "eventually 是副词，前面不加 in the。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "travel-mishaps.g2.q1",
+          "stem": "___, the village looked empty, but then children ran out to meet us.",
+          "cn": "起初村子看着空无一人，后来孩子们跑出来迎接我们。",
+          "options": [
+            "Meanwhile",
+            "At last",
+            "Eventually",
+            "At first"
+          ],
+          "answer": "At first",
+          "explain": "后面 but then 说明情况变了，用 at first。"
+        },
+        {
+          "id": "travel-mishaps.g2.q2",
+          "stem": "Mum was looking for the key. ___, the baby was eating the map.",
+          "cn": "妈妈在找钥匙，与此同时宝宝在吃地图。",
+          "options": [
+            "First",
+            "At first",
+            "Eventually",
+            "Meanwhile"
+          ],
+          "answer": "Meanwhile",
+          "explain": "两件事同时进行，用 meanwhile。"
+        },
+        {
+          "id": "travel-mishaps.g2.q3",
+          "stem": "The engine failed five times, but ___ it started.",
+          "cn": "发动机熄火五次，但最终还是启动了。",
+          "options": [
+            "meanwhile",
+            "at first",
+            "eventually",
+            "event"
+          ],
+          "answer": "eventually",
+          "explain": "经过波折后的结果，用 eventually。"
+        }
+      ],
+      "related": [
+        "连接词",
+        "一般过去时"
+      ]
+    },
+    {
+      "id": "travel-mishaps.g3",
+      "title": "the moment + 从句：一……就……",
+      "explain": "the moment 在这里当连词用，意思和 as soon as 差不多，表示两件事几乎同时发生。后面直接接完整的句子，不再加 when。讲过去的事，两边通常都用一般过去时。从句放在前面时，中间加逗号。",
+      "pattern": "The moment + 主语 + 过去式, 主语 + 过去式",
+      "examples": [
+        {
+          "en": "The moment he sat down, the chair broke.",
+          "cn": "他一坐下，椅子就坏了。"
+        },
+        {
+          "en": "I knew the answer the moment I saw her face.",
+          "cn": "我一看见她的脸就知道答案了。"
+        },
+        {
+          "en": "The moment the bus stopped, everyone got off.",
+          "cn": "车一停，大家都下了车。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The moment when I arrived, and it started to rain.",
+          "right": "The moment I arrived, it started to rain.",
+          "why": "the moment 已经起连接作用，不再加 when 和 and。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "travel-mishaps.g3.q1",
+          "stem": "___ I heard the news, I called my parents.",
+          "cn": "我一听到消息就给父母打了电话。",
+          "options": [
+            "Moment",
+            "The moment",
+            "A moment",
+            "In moment"
+          ],
+          "answer": "The moment",
+          "explain": "固定说法是 the moment，后面接句子。"
+        },
+        {
+          "id": "travel-mishaps.g3.q2",
+          "stem": "The moment the film ended, the baby ___ up.",
+          "cn": "电影一结束，宝宝就醒了。",
+          "options": [
+            "woken",
+            "waking",
+            "wakes",
+            "woke"
+          ],
+          "answer": "woke",
+          "explain": "讲过去的事，两边都用过去式。"
+        },
+        {
+          "id": "travel-mishaps.g3.q3",
+          "stem": "The cat ran away the moment I ___ the door.",
+          "cn": "我一开门猫就跑了。",
+          "options": [
+            "opened",
+            "open",
+            "opens",
+            "opening"
+          ],
+          "answer": "opened",
+          "explain": "主句 ran 是过去式，从句也用过去式。"
+        }
+      ],
+      "related": [
+        "时间状语从句",
+        "一般过去时"
+      ]
+    }
+  ]
+}

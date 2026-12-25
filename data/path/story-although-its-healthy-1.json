@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "id": "although-its-healthy.st1",
+  "unit": "although-its-healthy",
+  "title": "Table Nine",
+  "titleCn": "九号桌",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "waiter",
+      "name": "Waiter"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Lena was a nutritionist, and her clients were a little afraid of her.",
+      "cn": "莉娜是一名营养师，她的客户都有点怕她。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every Monday she told Omar to cut out fried food.",
+      "cn": "每周一，她都叫奥马尔不要再吃油炸食品。"
+    },
+    {
+      "speaker": "omar",
+      "en": "It's hard, but I'm trying. I only dream about chips now.",
+      "cn": "很难，但我在努力。我现在只在梦里吃薯条。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Good. Eat a carrot when you wake up.",
+      "cn": "很好。醒来就吃根胡萝卜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Thursday evening, Omar was walking past a small café in the rain.",
+      "cn": "周四晚上，奥马尔冒着雨走过一家小咖啡馆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At table nine, behind a very large menu, somebody was eating chips.",
+      "cn": "九号桌有个人躲在一本很大的菜单后面吃薯条。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Although the menu hid her face, Omar knew that green umbrella.",
+      "cn": "虽然菜单挡住了脸，奥马尔却认得那把绿雨伞。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Good evening, Lena. Is that a carrot?",
+      "cn": "晚上好，莉娜。那是胡萝卜吗？"
+    },
+    {
+      "speaker": "lena",
+      "en": "Omar! It's... a very long, very yellow carrot.",
+      "cn": "奥马尔！这是……一根很长、很黄的胡萝卜。"
+    },
+    {
+      "speaker": "waiter",
+      "en": "Here is your second portion, madam. The usual sauce?",
+      "cn": "女士，您的第二份来了。还是平时那种酱？"
+    },
+    {
+      "speaker": "omar",
+      "en": "The usual sauce? How often do you come here?",
+      "cn": "平时那种酱？你多久来一次？"
+    },
+    {
+      "speaker": "lena",
+      "en": "Every Thursday. Please don't tell the others.",
+      "cn": "每周四。请别告诉其他人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar sat down. He wasn't angry; in fact, he looked relieved.",
+      "cn": "奥马尔坐了下来。他没有生气，反而像松了一口气。"
+    },
+    {
+      "speaker": "omar",
+      "en": "I have a secret too. I eat chips every night after your class.",
+      "cn": "我也有个秘密。上完你的课，我每晚都吃薯条。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Every night? Then my perfect diet has failed twice.",
+      "cn": "每天晚上？那我的完美饮食计划失败了两次。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Maybe perfect is the problem. Could I have chips once a week, like you?",
+      "cn": "也许问题就在“完美”上。我能像你一样，每周吃一次薯条吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lena took out a pen and turned the menu over.",
+      "cn": "莉娜拿出一支笔，把菜单翻了过来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They wrote a new plan: vegetables every day, chips on Thursdays, no lies.",
+      "cn": "他们写下新计划：天天吃蔬菜，周四吃薯条，不许撒谎。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Two months later, Omar had lost six kilos despite the chips.",
+      "cn": "两个月后，奥马尔虽然吃着薯条，却瘦了六公斤。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now all of Lena's clients meet on Thursdays, and table nine is too small.",
+      "cn": "现在莉娜的客户每周四都来聚会，九号桌已经坐不下了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "although-its-healthy.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "很好。睡觉前吃根胡萝卜。",
+        "很好。醒来就吃根胡萝卜。",
+        "很好。醒来就喝杯胡萝卜汁。"
+      ],
+      "answer": "很好。醒来就吃根胡萝卜。",
+      "hideLine": 4,
+      "explain": "when you wake up 是“醒来的时候”，eat a carrot 是“吃根胡萝卜”。"
+    },
+    {
+      "id": "although-its-healthy.st1.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "服务员的话说明了什么？",
+      "options": [
+        "Lena has never been here before.",
+        "Lena often eats chips here.",
+        "Lena ordered a salad."
+      ],
+      "answer": "Lena often eats chips here.",
+      "explain": "服务员说“平时那种酱”，还端来第二份，说明她是常客。"
+    },
+    {
+      "id": "although-its-healthy.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "奥马尔的秘密是什么？",
+      "options": [
+        "He works at the café.",
+        "He hasn't really stopped eating chips.",
+        "He is allergic to carrots."
+      ],
+      "answer": "He hasn't really stopped eating chips.",
+      "explain": "他说自己每晚都吃薯条，之前说“只在梦里吃”并不是真话。"
+    },
+    {
+      "id": "although-its-healthy.st1.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "新计划和以前的有什么不同？",
+      "options": [
+        "It cuts out vegetables.",
+        "It allows a small treat every week.",
+        "It is stricter than before."
+      ],
+      "answer": "It allows a small treat every week.",
+      "explain": "新计划每周四可以吃薯条，不再完全禁止。"
+    },
+    {
+      "id": "although-its-healthy.st1.c5",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "on Thursdays,",
+        "Now",
+        "all of",
+        "Lena's clients",
+        "and table nine",
+        "too small.",
+        "meet",
+        "is"
+      ],
+      "answers": [
+        "Now all of Lena's clients meet on Thursdays, and table nine is too small."
+      ],
+      "hideLine": 20,
+      "explain": "and 连接两个句子：前面说客户周四聚会，后面说桌子太小。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "nutritionist",
+      "cn": "营养师"
+    },
+    {
+      "word": "client",
+      "cn": "客户"
+    },
+    {
+      "word": "portion",
+      "cn": "一份"
+    },
+    {
+      "word": "usual",
+      "cn": "平时的；惯常的"
+    },
+    {
+      "word": "relieved",
+      "cn": "松了一口气的"
+    },
+    {
+      "word": "secret",
+      "cn": "秘密"
+    },
+    {
+      "word": "lie",
+      "cn": "谎话"
+    }
+  ]
+}

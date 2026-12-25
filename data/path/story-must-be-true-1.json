@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "must-be-true.st1",
+  "unit": "must-be-true",
+  "title": "The Case of the Missing Tarts",
+  "titleCn": "消失的水果塔",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "felix",
+      "name": "Felix"
+    },
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora baked twelve lemon tarts for the office and put them in the kitchen drawer.",
+      "cn": "诺拉为办公室烤了十二个柠檬塔，放进了厨房的抽屉里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Tuesday there were eleven. On Wednesday there were ten.",
+      "cn": "星期二还剩十一个，星期三只剩十个。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Somebody must be eating my tarts, one every single day.",
+      "cn": "一定有人在吃我的塔，每天都吃一个。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Don't look at me like that! I don't even like lemon.",
+      "cn": "别这么看着我！我连柠檬都不喜欢。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "That can't be true, Felix. You put lemon in your tea.",
+      "cn": "这不可能是真的，费利克斯。你喝茶都放柠檬。"
+    },
+    {
+      "speaker": "felix",
+      "en": "Well, you always stay late. That's suspicious too.",
+      "cn": "那你还总是留到很晚呢，这也很可疑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By Thursday, nobody was talking at lunch.",
+      "cn": "到了星期四，午饭时谁也不说话了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I don't want to jump to conclusions, so I've borrowed a camera.",
+      "cn": "我不想草率下结论，所以借来了一台摄像机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday morning, three puzzled people sat in front of the screen.",
+      "cn": "星期五早上，三个一头雾水的人坐到了屏幕前。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "It's midnight, and the kitchen is empty.",
+      "cn": "现在是半夜，厨房里空无一人。"
+    },
+    {
+      "speaker": "felix",
+      "en": "The drawer is opening by itself!",
+      "cn": "抽屉自己打开了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Slowly, the drawer slid out, stopped with a bang, and slid back in.",
+      "cn": "抽屉慢慢滑出来，砰的一声停住，又滑了回去。"
+    },
+    {
+      "speaker": "nora",
+      "en": "So there's no thief at all? Then where are my tarts?",
+      "cn": "这么说根本没有小偷？那我的塔去哪儿了？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy found a label under the drawer. It said, \"Opens daily at midnight for cleaning.\"",
+      "cn": "艾薇在抽屉下面发现了一张标签，上面写着：“每日午夜自动打开，以便清洁。”"
+    },
+    {
+      "speaker": "ivy",
+      "en": "It's a timer! Each time it stops, a tart must be falling off the back.",
+      "cn": "是定时器！每次它一停，肯定就有一个塔从后面掉下去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They pulled the drawer out, and there were the tarts, in a neat little pile.",
+      "cn": "他们把抽屉整个拉出来，那些塔就在后面，整整齐齐堆成一小堆。"
+    },
+    {
+      "speaker": "felix",
+      "en": "I'm innocent! I want an apology and a fresh tart.",
+      "cn": "我是清白的！我要一句道歉，外加一个新鲜的塔。"
+    },
+    {
+      "speaker": "nora",
+      "en": "You're right, and I'm sorry. I'll bake again tonight.",
+      "cn": "你说得对，对不起。我今晚再烤一次。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, Nora put twelve new tarts safely on the table. By ten o'clock, there were none.",
+      "cn": "星期一，诺拉把十二个新烤的塔稳稳当当放在桌上。到十点钟，一个也不剩了。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "This time, I'm afraid we're all guilty.",
+      "cn": "这一次，恐怕我们全都有罪。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "must-be-true.st1.c1",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "一定有人在吃我的塔，每天都吃一个。",
+        "一定有人在扔我的塔，每天都扔一个。",
+        "可能没人吃我的塔，一天比一天多。"
+      ],
+      "answer": "一定有人在吃我的塔，每天都吃一个。",
+      "hideLine": 3,
+      "explain": "must be eating 是“一定在吃”，one every single day 是“每天一个”。"
+    },
+    {
+      "id": "must-be-true.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "费利克斯为什么觉得艾薇可疑？",
+      "options": [
+        "She stays late at the office.",
+        "She likes lemon tea.",
+        "She baked the tarts."
+      ],
+      "answer": "She stays late at the office.",
+      "explain": "他说 you always stay late。喝茶放柠檬的是费利克斯自己。"
+    },
+    {
+      "id": "must-be-true.st1.c3",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "opening",
+        "The",
+        "itself!",
+        "is",
+        "by",
+        "drawer"
+      ],
+      "answers": [
+        "The drawer is opening by itself!"
+      ],
+      "hideLine": 11,
+      "explain": "现在进行时：主语 The drawer + is opening，by itself 放在后面。"
+    },
+    {
+      "id": "must-be-true.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "塔是怎么不见的？",
+      "options": [
+        "Felix ate them at midnight.",
+        "They fell behind the drawer.",
+        "The cleaner took them home."
+      ],
+      "answer": "They fell behind the drawer.",
+      "explain": "抽屉定时打开，停住时一震，塔就从后面掉了下去。"
+    },
+    {
+      "id": "must-be-true.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "最后艾薇为什么说大家都有罪？",
+      "options": [
+        "They broke the drawer.",
+        "They lost the camera.",
+        "They ate the new tarts together."
+      ],
+      "answer": "They ate the new tarts together.",
+      "explain": "新烤的塔放在桌上，十点就没了，We're all guilty 是说大家都吃了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "tart",
+      "cn": "水果塔"
+    },
+    {
+      "word": "drawer",
+      "cn": "抽屉"
+    },
+    {
+      "word": "suspicious",
+      "cn": "可疑的"
+    },
+    {
+      "word": "jump to conclusions",
+      "cn": "草率下结论"
+    },
+    {
+      "word": "timer",
+      "cn": "定时器"
+    },
+    {
+      "word": "innocent",
+      "cn": "清白的"
+    },
+    {
+      "word": "guilty",
+      "cn": "有罪的"
+    }
+  ]
+}

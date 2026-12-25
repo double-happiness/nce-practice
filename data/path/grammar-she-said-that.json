@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "unit": "she-said-that",
+  "points": [
+    {
+      "id": "she-said-that.g1",
+      "title": "转述时动词往过去推一步",
+      "explain": "转述时，从句的动词往过去推一步：am / is 变 was，have 变 had，一般过去变 had done，will 变 would，can 变 could。might、should 不变。说的事现在仍成立时，也可以不变。that 可以省略。",
+      "pattern": "say / tell 用过去式, that 从句里：现在 → 过去，will → would，can → could",
+      "examples": [
+        {
+          "en": "\"I am hungry.\" He said that he was hungry.",
+          "cn": "“我饿了。”他说他饿了。"
+        },
+        {
+          "en": "\"We will help.\" They said they would help.",
+          "cn": "“我们会帮忙的。”他们说会帮忙。"
+        },
+        {
+          "en": "\"I have finished.\" She said she had finished.",
+          "cn": "“我做完了。”她说她做完了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She said she will call me, but she didn't.",
+          "right": "She said she would call me, but she didn't.",
+          "why": "said 是过去说的，will 要变成 would。"
+        },
+        {
+          "wrong": "He said that I am ill, and he went home.",
+          "right": "He said that he was ill, and he went home.",
+          "why": "“我”是说话的他，转述时换成 he，am 换成 was。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "she-said-that.g1.q1",
+          "stem": "\"I can drive.\" Eva said she ___ drive.",
+          "cn": "伊娃说她会开车。",
+          "options": [
+            "can to",
+            "could",
+            "would to",
+            "is"
+          ],
+          "answer": "could",
+          "explain": "转述时 can 变成 could。"
+        },
+        {
+          "id": "she-said-that.g1.q2",
+          "stem": "\"I'm in the bath.\" Dan said that he ___ in the bath.",
+          "cn": "丹说他在洗澡。",
+          "options": [
+            "were",
+            "am",
+            "was",
+            "be"
+          ],
+          "answer": "was",
+          "explain": "am 往过去推一步，主语是 he，用 was。"
+        },
+        {
+          "id": "she-said-that.g1.q3",
+          "stem": "\"We have sold the car.\" They said they ___ the car.",
+          "cn": "他们说已经把车卖了。",
+          "options": [
+            "had sold",
+            "have been sold",
+            "had sell",
+            "has sold"
+          ],
+          "answer": "had sold",
+          "explain": "have sold 往过去推一步是 had sold。"
+        }
+      ],
+      "related": [
+        "间接引语"
+      ]
+    },
+    {
+      "id": "she-said-that.g2",
+      "title": "say 和 tell 怎么选",
+      "explain": "看后面有没有听话的人：tell 后面马上接人，say 后面直接接内容。say 后面要提听话人得加 to，但不如 told me 自然。tell a story、tell the truth、tell a lie 是固定搭配。",
+      "pattern": "say (that) + 内容；tell + 某人 + (that) + 内容",
+      "examples": [
+        {
+          "en": "She said that the soup was cold.",
+          "cn": "她说汤是凉的。"
+        },
+        {
+          "en": "She told the waiter that the soup was cold.",
+          "cn": "她告诉服务员汤是凉的。"
+        },
+        {
+          "en": "My uncle told me a funny story.",
+          "cn": "我叔叔给我讲了个好笑的故事。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He said me that he was busy.",
+          "right": "He told me that he was busy.",
+          "why": "后面有听话人 me，用 told。"
+        },
+        {
+          "wrong": "She told that she liked it.",
+          "right": "She said that she liked it.",
+          "why": "没有听话人，不能用 told。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "she-said-that.g2.q1",
+          "stem": "Kate ___ us that the shop was closed.",
+          "cn": "凯特告诉我们商店关门了。",
+          "options": [
+            "told",
+            "spoke",
+            "said",
+            "talked"
+          ],
+          "answer": "told",
+          "explain": "后面有 us，用 told。"
+        },
+        {
+          "id": "she-said-that.g2.q2",
+          "stem": "The man ___ that he was a doctor.",
+          "cn": "那个男人说他是医生。",
+          "options": [
+            "told to",
+            "spoke",
+            "told",
+            "said"
+          ],
+          "answer": "said",
+          "explain": "后面直接接内容，没有听话人，用 said。"
+        },
+        {
+          "id": "she-said-that.g2.q3",
+          "stem": "Please ___ me the truth.",
+          "cn": "请跟我说实话。",
+          "options": [
+            "say",
+            "speak",
+            "talk",
+            "tell"
+          ],
+          "answer": "tell",
+          "explain": "tell the truth 是固定搭配，后面还有 me。"
+        }
+      ],
+      "related": [
+        "间接引语"
+      ]
+    },
+    {
+      "id": "she-said-that.g3",
+      "title": "时间和地点也要换",
+      "explain": "隔一段时间再转述，“明天”已不是现在的明天，要换说法：tomorrow 变 the next day，next week 变 the following week，yesterday 变 the day before，this 变 that。当天就转述时可以不换。",
+      "pattern": "today → that day；tomorrow → the next day；yesterday → the day before；here → there",
+      "examples": [
+        {
+          "en": "He said he would pay me the next day.",
+          "cn": "他说第二天付钱给我。"
+        },
+        {
+          "en": "She said that she had seen him the day before.",
+          "cn": "她说她前一天见过他。"
+        },
+        {
+          "en": "They told us they were happy there.",
+          "cn": "他们告诉我们，他们在那里很开心。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Last month she said that she was leaving tomorrow.",
+          "right": "Last month she said that she was leaving the next day.",
+          "why": "上个月说的“明天”，现在要说 the next day。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "she-said-that.g3.q1",
+          "stem": "In May he said, \"I'll start next week.\" He said he would start ___ week.",
+          "cn": "他说他接下来那周开始。",
+          "options": [
+            "the following",
+            "this",
+            "last",
+            "next the"
+          ],
+          "answer": "the following",
+          "explain": "当时的 next week，后来转述成 the following week。"
+        },
+        {
+          "id": "she-said-that.g3.q2",
+          "stem": "\"I arrived yesterday.\" She said she had arrived the day ___.",
+          "cn": "她说她是前一天到的。",
+          "options": [
+            "ago",
+            "before",
+            "yesterday",
+            "last"
+          ],
+          "answer": "before",
+          "explain": "yesterday 转述成 the day before。"
+        },
+        {
+          "id": "she-said-that.g3.q3",
+          "stem": "Years ago he told me, \"I like it here.\" He told me he liked it ___.",
+          "cn": "他告诉我他喜欢那里。",
+          "options": [
+            "here",
+            "this",
+            "there",
+            "then"
+          ],
+          "answer": "there",
+          "explain": "说话的地方已经不在眼前，here 换成 there。"
+        }
+      ],
+      "related": [
+        "间接引语"
+      ]
+    }
+  ]
+}

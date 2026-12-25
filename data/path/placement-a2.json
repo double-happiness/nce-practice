@@ -293,6 +293,109 @@
       "explain": "语序是：疑问词 + did + 主语 + 动词原形。"
     },
     {
+      "id": "pl.what-was-it-like.1",
+      "unit": "what-was-it-like",
+      "kind": "order",
+      "cn": "当时很难找到酒店。",
+      "tiles": [
+        "difficult",
+        "find",
+        "was",
+        "it",
+        "to",
+        "hotel",
+        "a"
+      ],
+      "answers": [
+        "It was difficult to find a hotel."
+      ],
+      "skill": "It was + 形容词 + to do",
+      "explain": "语序是：It was + 形容词 + to + 动词原形。"
+    },
+    {
+      "id": "pl.bad-day.1",
+      "unit": "bad-day",
+      "kind": "listen",
+      "speak": "I left the house before it started to rain.",
+      "options": [
+        "下雨之前，我回到了家。",
+        "雨停之前，我离开了家。",
+        "下雨之后，我离开了家。",
+        "下雨之前，我离开了家。"
+      ],
+      "answer": "下雨之前，我离开了家。",
+      "skill": "before 时间从句",
+      "explain": "before 是“在……之前”，left the house 是“离开家”，started to rain 是“开始下雨”。"
+    },
+    {
+      "id": "pl.during-the-storm.1",
+      "unit": "during-the-storm",
+      "kind": "cloze",
+      "stem": "I ___ a shower when the doorbell rang.",
+      "cn": "门铃响的时候，我正在洗澡。",
+      "options": [
+        "am having",
+        "have",
+        "were having",
+        "was having"
+      ],
+      "answer": "was having",
+      "skill": "过去进行时",
+      "explain": "门铃响是过去的一刻，当时正在做的事用过去进行时；主语是 I，用 was。"
+    },
+    {
+      "id": "pl.how-long-it-lasted.1",
+      "unit": "how-long-it-lasted",
+      "kind": "cloze",
+      "stem": "We stayed in Rome ___ five days.",
+      "cn": "我们在罗马待了五天。",
+      "options": [
+        "since",
+        "for",
+        "while",
+        "during"
+      ],
+      "answer": "for",
+      "skill": "for / during 的区别",
+      "explain": "for + 一段时间表示持续多久；during 后面接某个时期，如 during the holiday。"
+    },
+    {
+      "id": "pl.used-to-childhood.1",
+      "unit": "used-to-childhood",
+      "kind": "cloze",
+      "stem": "My dad ___ smoke, but he stopped ten years ago.",
+      "cn": "我爸爸以前抽烟，但十年前戒了。",
+      "options": [
+        "used to",
+        "was used to",
+        "use to",
+        "uses to"
+      ],
+      "answer": "used to",
+      "skill": "used to do",
+      "explain": "说过去的习惯、现在没有了，用 used to + 动词原形；was used to 是“习惯于”，后面接 -ing。"
+    },
+    {
+      "id": "pl.do-it-myself.1",
+      "unit": "do-it-myself",
+      "kind": "order",
+      "cn": "厨房是你自己一个人刷的吗？",
+      "tiles": [
+        "the",
+        "yourself",
+        "kitchen",
+        "you",
+        "by",
+        "paint",
+        "did"
+      ],
+      "answers": [
+        "Did you paint the kitchen by yourself?"
+      ],
+      "skill": "by yourself 与过去时疑问句",
+      "explain": "Did 放在主语前，动词用原形；by yourself 表示“独自”，放在句末。"
+    },
+    {
       "id": "pl.plans-weather.1",
       "unit": "plans-weather",
       "kind": "cloze",
@@ -486,6 +589,207 @@
       ],
       "skill": "should 疑问句与比较级语序",
       "explain": "提问时 should 放在主语前；cheaper 放在 one 之前。"
+    },
+    {
+      "id": "pl.errands-purpose.1",
+      "unit": "errands-purpose",
+      "kind": "cloze",
+      "stem": "She wants me ___ her with the shopping.",
+      "cn": "她想让我帮她买东西。",
+      "options": [
+        "helped",
+        "helping",
+        "to help",
+        "help"
+      ],
+      "answer": "to help",
+      "skill": "want somebody to do",
+      "explain": "想让某人做某事是 want + 人 + to + 动词原形。"
+    },
+    {
+      "id": "pl.sharing-chores.1",
+      "unit": "sharing-chores",
+      "kind": "order",
+      "cn": "轮到谁打扫浴室了？",
+      "tiles": [
+        "is",
+        "clean",
+        "bathroom",
+        "to",
+        "turn",
+        "it",
+        "whose",
+        "the"
+      ],
+      "answers": [
+        "Whose turn is it to clean the bathroom?"
+      ],
+      "skill": "It's one's turn to do 疑问句",
+      "explain": "Whose turn 放在句首，后面接 is it，再接 to + 动词原形。"
+    },
+    {
+      "id": "pl.learning-new-things.1",
+      "unit": "learning-new-things",
+      "kind": "cloze",
+      "stem": "My son has finished ___ his room.",
+      "cn": "我儿子已经收拾完房间了。",
+      "options": [
+        "tidied",
+        "tidy",
+        "to tidy",
+        "tidying"
+      ],
+      "answer": "tidying",
+      "skill": "finish + -ing",
+      "explain": "finish 后面接动词时用 -ing 形式，不用 to do。"
+    },
+    {
+      "id": "pl.ever-tried.1",
+      "unit": "ever-tried",
+      "kind": "cloze",
+      "stem": "Have you ever ___ in the sea at night?",
+      "cn": "你有没有晚上在海里游过泳？",
+      "options": [
+        "swimming",
+        "swam",
+        "swum",
+        "swim"
+      ],
+      "answer": "swum",
+      "skill": "现在完成时的过去分词",
+      "explain": "Have you ever 后面用过去分词；swim 的过去式是 swam，过去分词是 swum。"
+    },
+    {
+      "id": "pl.just-already-yet.1",
+      "unit": "just-already-yet",
+      "kind": "listen",
+      "speak": "The guests have just arrived.",
+      "options": [
+        "客人们刚到。",
+        "客人们刚走。",
+        "客人们马上就到。",
+        "客人们还没到。"
+      ],
+      "answer": "客人们刚到。",
+      "skill": "现在完成时 + just",
+      "explain": "have just + 过去分词表示“刚刚做了”；arrive 是“到达”。"
+    },
+    {
+      "id": "pl.since-then.1",
+      "unit": "since-then",
+      "kind": "cloze",
+      "stem": "They have lived in this street ___ 2015.",
+      "cn": "他们从 2015 年起就住在这条街上。",
+      "options": [
+        "since",
+        "in",
+        "for",
+        "during"
+      ],
+      "answer": "since",
+      "skill": "since / for 的区别",
+      "explain": "后面是开始的时间点 2015 年，用 since；for 后面接一段时间。"
+    },
+    {
+      "id": "pl.since-then.2",
+      "unit": "since-then",
+      "kind": "order",
+      "cn": "你哥哥病了多久了？",
+      "tiles": [
+        "has",
+        "ill",
+        "your",
+        "how",
+        "been",
+        "long",
+        "brother"
+      ],
+      "answers": [
+        "How long has your brother been ill?"
+      ],
+      "skill": "How long + 现在完成时语序",
+      "explain": "语序是：How long + has + 主语 + been + 形容词。"
+    },
+    {
+      "id": "pl.local-news.1",
+      "unit": "local-news",
+      "kind": "listen",
+      "speak": "Dad has gone to the supermarket.",
+      "options": [
+        "爸爸去过超市，已经回来了。",
+        "爸爸去超市了，还没回来。",
+        "爸爸每天都去超市。",
+        "爸爸正准备去超市。"
+      ],
+      "answer": "爸爸去超市了，还没回来。",
+      "skill": "gone to 与 been to",
+      "explain": "has gone to 表示已经去了、人还没回来；去过又回来了用 has been to。"
+    },
+    {
+      "id": "pl.people-who-help.1",
+      "unit": "people-who-help",
+      "kind": "cloze",
+      "stem": "The man ___ lives next door is a pilot.",
+      "cn": "住在隔壁的那个男人是飞行员。",
+      "options": [
+        "which",
+        "who",
+        "he",
+        "what"
+      ],
+      "answer": "who",
+      "skill": "定语从句 who",
+      "explain": "先行词 The man 是人，从句缺主语，用 who；which 指物。"
+    },
+    {
+      "id": "pl.kind-of-thing.1",
+      "unit": "kind-of-thing",
+      "kind": "order",
+      "cn": "这个东西是做什么用的？",
+      "tiles": [
+        "for",
+        "this",
+        "used",
+        "is",
+        "what",
+        "thing"
+      ],
+      "answers": [
+        "What is this thing used for?"
+      ],
+      "skill": "used for 疑问句语序",
+      "explain": "问用途用 What is ... used for?，for 留在句末。"
+    },
+    {
+      "id": "pl.made-in-town.1",
+      "unit": "made-in-town",
+      "kind": "cloze",
+      "stem": "This cheese ___ on a farm near here.",
+      "cn": "这种奶酪是在附近的一个农场制作的。",
+      "options": [
+        "made",
+        "is making",
+        "makes",
+        "is made"
+      ],
+      "answer": "is made",
+      "skill": "一般现在时被动语态",
+      "explain": "奶酪是“被制作”的，用 be + 过去分词：is made。"
+    },
+    {
+      "id": "pl.i-think-that.1",
+      "unit": "i-think-that",
+      "kind": "listen",
+      "speak": "I don't think the shop is open today.",
+      "options": [
+        "我觉得这家店今天开门。",
+        "我觉得这家店明天不开门。",
+        "我不知道这家店今天开不开门。",
+        "我觉得这家店今天不开门。"
+      ],
+      "answer": "我觉得这家店今天不开门。",
+      "skill": "I don't think 的否定",
+      "explain": "I don't think 后面的内容按否定理解：我觉得“不……”；today 是“今天”。"
     }
   ]
 }

@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "id": "what-really-matters.st1",
+  "unit": "what-really-matters",
+  "title": "Under the Blue Sky",
+  "titleCn": "蓝天之下",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Ines"
+    },
+    {
+      "id": "bram",
+      "name": "Bram"
+    },
+    {
+      "id": "dir",
+      "name": "The Director"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The painting had hung in the town museum for two hundred years. It showed a girl under a blue sky.",
+      "cn": "这幅画在镇博物馆里挂了两百年，画的是蓝天下的一个女孩。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody knew who had painted it, but everybody loved it.",
+      "cn": "没人知道是谁画的，但人人都喜欢它。"
+    },
+    {
+      "speaker": "dir",
+      "en": "What I want is a painting that looks new, Ines. The minister is coming in May.",
+      "cn": "伊内丝，我要的是一幅焕然一新的画。部长五月要来。"
+    },
+    {
+      "speaker": "ines",
+      "en": "What it needs is time. The sky is covered with old, yellow varnish.",
+      "cn": "它需要的是时间。天空上盖着一层发黄的旧清漆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ines was the best restorer in the country. She worked slowly, one square centimetre at a time.",
+      "cn": "伊内丝是全国最好的修复师。她干得很慢，一次只处理一平方厘米。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her assistant, Bram, did not have her patience.",
+      "cn": "她的助手布拉姆可没有她那份耐心。"
+    },
+    {
+      "speaker": "bram",
+      "en": "Ines, there's something under the sky. I can see letters!",
+      "cn": "伊内丝，天空下面有东西。我看到字母了！"
+    },
+    {
+      "speaker": "ines",
+      "en": "It may well be the signature. That is what every museum dreams of.",
+      "cn": "很可能是签名。那是每家博物馆梦寐以求的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They worked through the night. It was at four in the morning that the last letter appeared.",
+      "cn": "他们干了一整夜。最后一个字母是在凌晨四点出现的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was not a signature. It said: Please do not restore me.",
+      "cn": "那不是签名。上面写着：请不要修复我。"
+    },
+    {
+      "speaker": "bram",
+      "en": "Who is speaking? The painter, or the girl?",
+      "cn": "是谁在说话？画家，还是那个女孩？"
+    },
+    {
+      "speaker": "ines",
+      "en": "What worries me more is that we have already cleaned half of her.",
+      "cn": "更让我担心的是，我们已经把她清理了一半。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ines looked at the girl again. On the dirty side, she was smiling. On the clean side, she was not.",
+      "cn": "伊内丝又看了看女孩。没清理的那半边，她在微笑；清理过的那半边，她没有笑。"
+    },
+    {
+      "speaker": "bram",
+      "en": "So the smile was only dirt?",
+      "cn": "所以那个微笑只是污垢？"
+    },
+    {
+      "speaker": "ines",
+      "en": "It was two hundred years of smoke, candles and visitors. It is time that made her smile.",
+      "cn": "是两百年的烟、蜡烛和参观者。让她微笑的是时间。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the morning, the director ran in, looking at his watch.",
+      "cn": "早上，馆长看着手表跑了进来。"
+    },
+    {
+      "speaker": "dir",
+      "en": "Why have you stopped? The minister will be here in a week!",
+      "cn": "你们怎么停下了？部长一周后就到！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ines handed him a magnifying glass. He read the words twice and sat down.",
+      "cn": "伊内丝递给他一个放大镜。他把那行字读了两遍，坐了下来。"
+    },
+    {
+      "speaker": "dir",
+      "en": "What are we going to tell people?",
+      "cn": "我们该怎么跟大家说？"
+    },
+    {
+      "speaker": "ines",
+      "en": "The truth. What makes this painting great is not the painter. It is everybody who has stood in front of it.",
+      "cn": "说实话。让这幅画伟大的不是画家，而是每一个曾站在它面前的人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So they left the girl exactly as she was, half smiling and half serious.",
+      "cn": "于是他们让女孩保持原样，一半微笑，一半严肃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The minister looked at her for a long time. Then he took off his glasses and cleaned only one side.",
+      "cn": "部长看了她很久，然后摘下眼镜，只擦了一边镜片。"
+    },
+    {
+      "speaker": "bram",
+      "en": "He does understand!",
+      "cn": "他真的懂了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "what-really-matters.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "馆长想要什么？",
+      "options": [
+        "A painting that looks new",
+        "More time for the work",
+        "A new picture of the minister"
+      ],
+      "answer": "A painting that looks new",
+      "explain": "馆长说 What I want is a painting that looks new。"
+    },
+    {
+      "id": "what-really-matters.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "那不是日期。上面写着：请不要碰我。",
+        "那是一个签名。上面写着：请把我修好。",
+        "那不是签名。上面写着：请不要修复我。"
+      ],
+      "answer": "那不是签名。上面写着：请不要修复我。",
+      "hideLine": 10,
+      "explain": "restore 是“修复”，do not restore me 是“不要修复我”。"
+    },
+    {
+      "id": "what-really-matters.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "清理过的那半边脸有什么不同？",
+      "options": [
+        "The eyes had changed colour.",
+        "The hair looked longer.",
+        "The smile had gone."
+      ],
+      "answer": "The smile had gone.",
+      "explain": "没清理的一边在微笑，清理过的一边没有笑。"
+    },
+    {
+      "id": "what-really-matters.st1.c4",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "is",
+        "It",
+        "everybody",
+        "has stood",
+        "who",
+        "in front of it."
+      ],
+      "answers": [
+        "It is everybody who has stood in front of it."
+      ],
+      "hideLine": 20,
+      "explain": "强调人时，It is 和 who 之间放要突出的人。"
+    },
+    {
+      "id": "what-really-matters.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "他们最后怎样处理这幅画？",
+      "options": [
+        "They painted the smile again.",
+        "They finished the restoration.",
+        "They left it half cleaned."
+      ],
+      "answer": "They left it half cleaned.",
+      "explain": "他们让女孩保持原样，一半微笑，一半严肃。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "restorer",
+      "cn": "修复师"
+    },
+    {
+      "word": "varnish",
+      "cn": "清漆"
+    },
+    {
+      "word": "signature",
+      "cn": "签名"
+    },
+    {
+      "word": "assistant",
+      "cn": "助手"
+    },
+    {
+      "word": "minister",
+      "cn": "部长"
+    },
+    {
+      "word": "magnifying glass",
+      "cn": "放大镜"
+    }
+  ]
+}

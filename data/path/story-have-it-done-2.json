@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "id": "have-it-done.st2",
+  "unit": "have-it-done",
+  "title": "The White House on Hill Road",
+  "titleCn": "希尔路上的白房子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "tessa",
+      "name": "Tessa"
+    },
+    {
+      "id": "milo",
+      "name": "Milo"
+    },
+    {
+      "id": "mrs-lund",
+      "name": "Mrs Lund"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Tessa was having her house painted white, and Milo was the best decorator in town.",
+      "cn": "特莎请人把房子刷成白色，米洛是镇上最好的粉刷工。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He finished at noon on Monday, and the house looked perfect.",
+      "cn": "星期一中午他完工了，房子看起来很完美。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six o'clock, Tessa rang him.",
+      "cn": "六点钟，特莎给他打了电话。"
+    },
+    {
+      "speaker": "tessa",
+      "en": "Milo, my house is pink. I asked for white.",
+      "cn": "米洛，我的房子是粉色的。我要的是白色。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Milo drove back early the next morning, but the walls were blue.",
+      "cn": "第二天一大早米洛开车赶回来，可墙是蓝色的。"
+    },
+    {
+      "speaker": "milo",
+      "en": "This is impossible. I only have one kind of paint!",
+      "cn": "这不可能。我只有一种油漆啊！"
+    },
+    {
+      "speaker": "tessa",
+      "en": "Then it needs repainting. I'm not paying this invoice.",
+      "cn": "那就得重刷。这张账单我不付。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Milo painted the whole house again. By noon, it was white.",
+      "cn": "于是米洛把整栋房子又刷了一遍。到了中午，房子是白的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By the evening, it had turned gold.",
+      "cn": "到了傍晚，它又变成了金色。"
+    },
+    {
+      "speaker": "milo",
+      "en": "I've had my paint tested. There's nothing wrong with it.",
+      "cn": "我请人检测过油漆，一点问题都没有。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Old Mrs Lund from across the road was watering her roses.",
+      "cn": "住在马路对面的伦德老太太正在给玫瑰浇水。"
+    },
+    {
+      "speaker": "mrs-lund",
+      "en": "Are you two still fighting? Come and sit on my bench.",
+      "cn": "你们俩还在吵？来我的长椅上坐坐。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They sat and watched. The sun went down behind the lake, and the walls turned pink again.",
+      "cn": "他们坐下来看着。太阳落到湖的后面，墙又变成了粉色。"
+    },
+    {
+      "speaker": "tessa",
+      "en": "It's the light! It comes off the water.",
+      "cn": "是光线！是从水面上反射过来的。"
+    },
+    {
+      "speaker": "mrs-lund",
+      "en": "The last owner had it painted grey. It was grey all day, poor thing.",
+      "cn": "前任房主请人刷成了灰色。可怜的房子，从早到晚都是灰的。"
+    },
+    {
+      "speaker": "milo",
+      "en": "I can come back tomorrow with grey paint, if you like.",
+      "cn": "您要是愿意，我明天可以带灰漆过来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tessa looked at the pink walls for a long time.",
+      "cn": "特莎久久地看着那面粉色的墙。"
+    },
+    {
+      "speaker": "tessa",
+      "en": "How much do I owe you for the painting?",
+      "cn": "粉刷的钱，我该付你多少？"
+    },
+    {
+      "speaker": "milo",
+      "en": "For white? Or for all the other colours?",
+      "cn": "白色的钱，还是所有其他颜色的钱？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She paid the invoice twice, and Milo bought a bench.",
+      "cn": "她付了两倍的钱，米洛则去买了一张长椅。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "have-it-done.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "米洛第二天早上看到墙是什么颜色？",
+      "options": [
+        "pink",
+        "blue",
+        "white"
+      ],
+      "answer": "blue",
+      "explain": "前一天傍晚是粉色，第二天一早却成了蓝色。"
+    },
+    {
+      "id": "have-it-done.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "到了早上，它又变成了灰色。",
+        "到了傍晚，金色全都掉光了。",
+        "到了傍晚，它又变成了金色。"
+      ],
+      "answer": "到了傍晚，它又变成了金色。",
+      "hideLine": 9,
+      "explain": "By the evening 是“到了傍晚”，turned gold 是“变成金色”。"
+    },
+    {
+      "id": "have-it-done.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "房子为什么会变色？",
+      "options": [
+        "The light changes during the day.",
+        "Mrs Lund painted it at night.",
+        "Milo used three kinds of paint."
+      ],
+      "answer": "The light changes during the day.",
+      "explain": "阳光从湖面反射到白墙上，不同时间颜色就不同。"
+    },
+    {
+      "id": "have-it-done.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "owe",
+        "How",
+        "painting?",
+        "for",
+        "do",
+        "much",
+        "you",
+        "I",
+        "the"
+      ],
+      "answers": [
+        "How much do I owe you for the painting?"
+      ],
+      "hideLine": 18,
+      "explain": "How much 放句首，后面用疑问语序 do I owe you。"
+    },
+    {
+      "id": "have-it-done.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "特莎最后为什么没有让米洛重刷？",
+      "options": [
+        "Milo refused to come back.",
+        "She loved the changing colours.",
+        "The grey paint was too expensive."
+      ],
+      "answer": "She loved the changing colours.",
+      "explain": "她看了很久，还付了双倍的钱，说明她喜欢上了变化的颜色。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "decorator",
+      "cn": "粉刷工"
+    },
+    {
+      "word": "invoice",
+      "cn": "账单"
+    },
+    {
+      "word": "repaint",
+      "cn": "重新粉刷"
+    },
+    {
+      "word": "bench",
+      "cn": "长椅"
+    },
+    {
+      "word": "owe",
+      "cn": "欠（钱）"
+    },
+    {
+      "word": "owner",
+      "cn": "房主"
+    }
+  ]
+}

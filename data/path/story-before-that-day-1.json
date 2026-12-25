@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "before-that-day.st1",
+  "unit": "before-that-day",
+  "title": "The Fake Portrait",
+  "titleCn": "假肖像",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "emma",
+      "name": "Emma"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "expert",
+      "name": "Dr Novak"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "When Great-aunt Vera died, Emma inherited a portrait of a lord.",
+      "cn": "薇拉姨婆去世后，埃玛继承了一幅勋爵的肖像画。"
+    },
+    {
+      "speaker": "dad",
+      "en": "He is our ancestor. Our family had a castle long before you were born!",
+      "cn": "他是我们的祖先。早在你出生之前，我们家可是有城堡的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For generations, the family had told everybody about Lord Hugo.",
+      "cn": "世世代代，这家人逢人便讲雨果勋爵的事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Emma was going to sell the painting, so she took it to an expert.",
+      "cn": "埃玛打算卖掉这幅画，就带它去见一位专家。"
+    },
+    {
+      "speaker": "expert",
+      "en": "I'm afraid this is a fake. It's only ninety years old.",
+      "cn": "恐怕这是假的，它才九十年历史。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Impossible! Look at his nose. That's my nose!",
+      "cn": "不可能！你看他的鼻子，那就是我的鼻子！"
+    },
+    {
+      "speaker": "expert",
+      "en": "One moment. There is something under the paint.",
+      "cn": "等一下，颜料下面有东西。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dr Novak cleaned one corner carefully, and a small hand appeared.",
+      "cn": "诺瓦克博士小心地清理了一角，露出一只小手。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Three weeks later, Lord Hugo had gone. Another picture had been under him.",
+      "cn": "三个星期后，雨果勋爵不见了。他下面原来还有另一幅画。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It showed a woman with a basket of fish and six laughing children.",
+      "cn": "画上是一个提着一篮鱼的女人，还有六个哈哈笑的孩子。"
+    },
+    {
+      "speaker": "expert",
+      "en": "There is a name here: Rosa Bell, fish seller, 1887.",
+      "cn": "这里有个名字：罗莎·贝尔，卖鱼人，1887年。"
+    },
+    {
+      "speaker": "emma",
+      "en": "Dad, Bell was Great-aunt Vera's name before she married!",
+      "cn": "爸爸，薇拉姨婆结婚前就姓贝尔！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Emma looked into the town archive and found the rest of the story.",
+      "cn": "埃玛去查了镇上的档案，找到了故事的其余部分。"
+    },
+    {
+      "speaker": "emma",
+      "en": "Rosa couldn't read, but she had bought a boat, then ten boats.",
+      "cn": "罗莎不识字，可她先买了一条船，后来有了十条船。"
+    },
+    {
+      "speaker": "emma",
+      "en": "She paid for the first school in this town.",
+      "cn": "镇上的第一所学校就是她出钱建的。"
+    },
+    {
+      "speaker": "dad",
+      "en": "So why did somebody paint a lord on top of her?",
+      "cn": "那为什么有人在她上面画了个勋爵？"
+    },
+    {
+      "speaker": "emma",
+      "en": "Her grandson had wanted to marry a rich girl. He was ashamed of the fish.",
+      "cn": "她的孙子想娶一位有钱人家的姑娘，他嫌卖鱼丢人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, Dad didn't speak for a long time.",
+      "cn": "听完这些，爸爸很久没有说话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he looked closely at the fish seller.",
+      "cn": "然后他凑近看了看那位卖鱼的女人。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Emma, look. She has my nose.",
+      "cn": "埃玛，你看，她的鼻子跟我一样。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They never sold the painting. It hangs in the school now.",
+      "cn": "他们没有卖掉那幅画，它如今挂在那所学校里。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "before-that-day.st1.c1",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "恐怕这是假的，它才九十年历史。",
+        "恐怕这很值钱，它才九十年历史。",
+        "恐怕这是真的，它有九百年历史。"
+      ],
+      "answer": "恐怕这是假的，它才九十年历史。",
+      "hideLine": 5,
+      "explain": "fake 是“假的”，only ninety years old 是“才九十年”。"
+    },
+    {
+      "id": "before-that-day.st1.c2",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "专家清理以后，发现了什么？",
+      "options": [
+        "Some gold paint",
+        "A hidden letter",
+        "Another picture"
+      ],
+      "answer": "Another picture",
+      "explain": "第 9 行说 Another picture had been under him。"
+    },
+    {
+      "id": "before-that-day.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "罗莎·贝尔是个什么样的人？",
+      "options": [
+        "A rich lady with a castle",
+        "A painter who had six boats",
+        "A fish seller who paid for a school"
+      ],
+      "answer": "A fish seller who paid for a school",
+      "explain": "她是卖鱼的，后来有了船队，还出钱建了学校。"
+    },
+    {
+      "id": "before-that-day.st1.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "time.",
+        "Dad",
+        "didn't",
+        "After",
+        "long",
+        "speak",
+        "that,",
+        "a",
+        "for"
+      ],
+      "answers": [
+        "After that, Dad didn't speak for a long time."
+      ],
+      "hideLine": 18,
+      "explain": "after that 放在句首；for a long time 放在动词后面，说持续多久。"
+    },
+    {
+      "id": "before-that-day.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "孙子为什么要让人盖住罗莎的画像？",
+      "options": [
+        "He needed money for a boat.",
+        "He was ashamed of her job.",
+        "He didn't like the painter."
+      ],
+      "answer": "He was ashamed of her job.",
+      "explain": "埃玛说 He was ashamed of the fish，他嫌奶奶卖鱼丢人。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "lord",
+      "cn": "勋爵"
+    },
+    {
+      "word": "castle",
+      "cn": "城堡"
+    },
+    {
+      "word": "be ashamed of",
+      "cn": "为……感到羞耻"
+    },
+    {
+      "word": "basket",
+      "cn": "篮子"
+    },
+    {
+      "word": "paint",
+      "cn": "颜料；绘画"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "night-train.st1",
+  "unit": "night-train",
+  "title": "Three Endings Before Dawn",
+  "titleCn": "天亮前的三个结局",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "man",
+      "name": "The man"
+    },
+    {
+      "id": "conductor",
+      "name": "The conductor"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The night train was leaving the suburbs when Lena found her compartment.",
+      "cn": "莉娜找到包厢时，夜班火车正驶出郊区。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An old man was sitting on the lower bunk with a notebook.",
+      "cn": "一位老人正坐在下铺，手里拿着笔记本。"
+    },
+    {
+      "speaker": "man",
+      "en": "Good evening. Do you like stories? I know one about a girl on a bridge.",
+      "cn": "晚上好。你喜欢听故事吗？我知道一个，讲的是桥上的女孩。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The lights went dim, and the wheels rattled softly.",
+      "cn": "灯光暗了下来，车轮轻轻地哐当作响。"
+    },
+    {
+      "speaker": "man",
+      "en": "One winter night, a girl found a letter on a bridge. It was for her.",
+      "cn": "一个冬夜，一个女孩在桥上捡到一封信，是写给她的。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Who wrote it?",
+      "cn": "谁写的？"
+    },
+    {
+      "speaker": "man",
+      "en": "Her brother. He was waiting on the other side, and they went home together.",
+      "cn": "她哥哥。他正在桥那头等她，他们一起回了家。"
+    },
+    {
+      "speaker": "lena",
+      "en": "That's lovely. Goodnight.",
+      "cn": "真温馨，晚安。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But at one o'clock, a voice woke her.",
+      "cn": "可是一点钟，有个声音把她吵醒了。"
+    },
+    {
+      "speaker": "man",
+      "en": "No, no. Her brother didn't write it. A thief did!",
+      "cn": "不对，不对。信不是她哥哥写的，是个小偷写的！"
+    },
+    {
+      "speaker": "lena",
+      "en": "What? Why?",
+      "cn": "什么？为什么？"
+    },
+    {
+      "speaker": "man",
+      "en": "While she was reading on the bridge, he was emptying her house.",
+      "cn": "她在桥上读信的时候，他正在搬空她的家。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lena couldn't sleep now. She locked her bag and stared at the ceiling.",
+      "cn": "莉娜睡不着了。她锁好包，盯着天花板。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At four o'clock, the man sat up again.",
+      "cn": "四点钟，老人又坐了起来。"
+    },
+    {
+      "speaker": "man",
+      "en": "Now I know! The girl wrote the letter herself, many years ago.",
+      "cn": "现在我知道了！信是女孩自己写的，在很多年以前。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Are you telling me a story, or are you ill?",
+      "cn": "您是在给我讲故事，还是病了？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The door opened, and the conductor came in with tea.",
+      "cn": "门开了，列车员端着茶走进来。"
+    },
+    {
+      "speaker": "conductor",
+      "en": "Good morning, Mr Hart! Did you finish your new film?",
+      "cn": "早上好，哈特先生！您的新电影写完了吗？"
+    },
+    {
+      "speaker": "man",
+      "en": "Almost. I write films, my dear. I test my endings on night trains.",
+      "cn": "差不多了。亲爱的，我是写电影的，我在夜车上试结局。"
+    },
+    {
+      "speaker": "lena",
+      "en": "And which one is the best?",
+      "cn": "那哪一个最好？"
+    },
+    {
+      "speaker": "man",
+      "en": "You tell me. After which one did you lock your bag?",
+      "cn": "你来告诉我吧。听完哪一个，你锁了包？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A year later, Lena went to the cinema. The thief was wonderful.",
+      "cn": "一年后，莉娜去了电影院。那个小偷演得真精彩。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "night-train.st1.c1",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "第一个结局里，信是谁写的？",
+      "options": [
+        "The girl's brother",
+        "The girl herself",
+        "A conductor"
+      ],
+      "answer": "The girl's brother",
+      "explain": "老人回答 Her brother。"
+    },
+    {
+      "id": "night-train.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不对，不对。信不是她哥哥写的，是个小偷写的！",
+        "不对，不对。她哥哥没看信，小偷看了！",
+        "不对，不对。信不是小偷写的，是她哥哥写的！"
+      ],
+      "answer": "不对，不对。信不是她哥哥写的，是个小偷写的！",
+      "hideLine": 10,
+      "explain": "A thief did 就是 A thief wrote it，“是小偷写的”。"
+    },
+    {
+      "id": "night-train.st1.c3",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "sat",
+        "the",
+        "man",
+        "o'clock,",
+        "four",
+        "up",
+        "At",
+        "again."
+      ],
+      "answers": [
+        "At four o'clock, the man sat up again."
+      ],
+      "hideLine": 14,
+      "explain": "时间放句首；sat up 是“坐起来”，again 放在最后。"
+    },
+    {
+      "id": "night-train.st1.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "老人为什么讲了三个结局？",
+      "options": [
+        "He wanted to frighten Lena.",
+        "He was testing endings for a film.",
+        "He couldn't remember the story."
+      ],
+      "answer": "He was testing endings for a film.",
+      "explain": "他说 I test my endings on night trains。"
+    },
+    {
+      "id": "night-train.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "电影最后用了哪个结局？",
+      "options": [
+        "The one with the brother",
+        "The one with the thief",
+        "The one with the old letter"
+      ],
+      "answer": "The one with the thief",
+      "explain": "莉娜在电影里看到了小偷，说明用的是第二个结局。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ending",
+      "cn": "结局"
+    },
+    {
+      "word": "thief",
+      "cn": "小偷"
+    },
+    {
+      "word": "notebook",
+      "cn": "笔记本"
+    },
+    {
+      "word": "ceiling",
+      "cn": "天花板"
+    },
+    {
+      "word": "test",
+      "cn": "试；测试"
+    },
+    {
+      "word": "frighten",
+      "cn": "吓唬"
+    }
+  ]
+}

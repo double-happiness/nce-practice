@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "in-my-view.st1",
+  "unit": "in-my-view",
+  "title": "Heads or Tails",
+  "titleCn": "正面还是反面",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hana",
+      "name": "Hana"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "teacher",
+      "name": "Mrs Doyle"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The school debate had one question: should exams be abolished?",
+      "cn": "校园辩论赛只有一个题目：应不应该取消考试？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hana hated exams. She had prepared for three weeks to argue against them.",
+      "cn": "哈娜讨厌考试。为了反对考试，她准备了三个星期。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben loved exams, mainly because he always came first.",
+      "cn": "本喜欢考试，主要因为他总考第一。"
+    },
+    {
+      "speaker": "hana",
+      "en": "In my view, this will be easy.",
+      "cn": "依我看，这场会很轻松。"
+    },
+    {
+      "speaker": "ben",
+      "en": "For me, certainly.",
+      "cn": "对我来说，当然。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Mrs Doyle walked onto the stage with a coin.",
+      "cn": "这时，多伊尔老师拿着一枚硬币走上台。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "This year we have a new rule. If it's tails, you change sides.",
+      "cn": "今年我们有一条新规则：如果是反面，你们就互换立场。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was tails.",
+      "cn": "结果是反面。"
+    },
+    {
+      "speaker": "hana",
+      "en": "But I don't believe in exams! It's impossible to defend them!",
+      "cn": "可我不认同考试！我没法替它辩护！"
+    },
+    {
+      "speaker": "teacher",
+      "en": "You have ten minutes. It is important to understand your opponents.",
+      "cn": "你们有十分钟。了解你的对手很重要。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hana stared at an empty page. Slowly, she began to write.",
+      "cn": "哈娜盯着空白的纸，慢慢地动起笔来。"
+    },
+    {
+      "speaker": "hana",
+      "en": "To begin with, my grandmother was poor, and nobody knew her name.",
+      "cn": "首先，我奶奶当年很穷，没有人知道她的名字。"
+    },
+    {
+      "speaker": "hana",
+      "en": "An exam didn't ask who her father was. As a result, she became a doctor.",
+      "cn": "考试不问她父亲是谁。结果，她成了一名医生。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The hall was very quiet when Ben stood up.",
+      "cn": "本站起来时，礼堂里非常安静。"
+    },
+    {
+      "speaker": "ben",
+      "en": "I always come first. Nevertheless, I forget everything a week later.",
+      "cn": "我总考第一。尽管如此，一周后我就全忘了。"
+    },
+    {
+      "speaker": "ben",
+      "en": "My brother fixes engines, but the school calls him a failure. Is that fair?",
+      "cn": "我哥哥会修发动机，学校却说他是个失败者。这公平吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Both teams got exactly the same score.",
+      "cn": "两队得分一模一样。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Before you go, tell me what you really think now.",
+      "cn": "走之前，告诉我你们现在真正的想法。"
+    },
+    {
+      "speaker": "hana",
+      "en": "I still don't like exams, but I'd like to keep one or two.",
+      "cn": "我还是不喜欢考试，不过我想留下一两场。"
+    },
+    {
+      "speaker": "ben",
+      "en": "And I'd like to lose a few.",
+      "cn": "我倒是想去掉几场。"
+    },
+    {
+      "speaker": "hana",
+      "en": "Did my speech really change your mind?",
+      "cn": "我的发言真的让你改变想法了吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "No, mine did.",
+      "cn": "不是，是我自己的发言改变的。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "in-my-view.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "比赛前，两个人各持什么观点？",
+      "options": [
+        "Hana was against exams, and Ben was for them.",
+        "They both liked exams.",
+        "They both hated exams."
+      ],
+      "answer": "Hana was against exams, and Ben was for them.",
+      "explain": "哈娜讨厌考试，本喜欢考试。"
+    },
+    {
+      "id": "in-my-view.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "可我没准备考试！我不可能及格！",
+        "可我不认同考试！我没法替它辩护！",
+        "可我很喜欢考试！我可以替它辩护！"
+      ],
+      "answer": "可我不认同考试！我没法替它辩护！",
+      "hideLine": 9,
+      "explain": "don't believe in 是不认同，defend 是辩护。"
+    },
+    {
+      "id": "in-my-view.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "哈娜用什么来支持考试？",
+      "options": [
+        "Her own exam results.",
+        "A book about famous doctors.",
+        "The story of her grandmother."
+      ],
+      "answer": "The story of her grandmother.",
+      "explain": "她讲了奶奶靠考试改变命运、当上医生的故事。"
+    },
+    {
+      "id": "in-my-view.st1.c4",
+      "afterLine": 20,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I'd",
+        "lose",
+        "to",
+        "And",
+        "few.",
+        "like",
+        "a"
+      ],
+      "answers": [
+        "And I'd like to lose a few."
+      ],
+      "hideLine": 20,
+      "explain": "would like to 后面用动词原形 lose。"
+    },
+    {
+      "id": "in-my-view.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "最后，本为什么改变了想法？",
+      "options": [
+        "Hana's team won the debate.",
+        "Mrs Doyle told him to do so.",
+        "His own arguments convinced him."
+      ],
+      "answer": "His own arguments convinced him.",
+      "explain": "mine 指 my speech，他被自己说的理由说服了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "coin",
+      "cn": "硬币"
+    },
+    {
+      "word": "heads or tails",
+      "cn": "正面还是反面"
+    },
+    {
+      "word": "defend",
+      "cn": "为……辩护"
+    },
+    {
+      "word": "opponent",
+      "cn": "对手"
+    },
+    {
+      "word": "engine",
+      "cn": "发动机"
+    },
+    {
+      "word": "failure",
+      "cn": "失败者"
+    }
+  ]
+}

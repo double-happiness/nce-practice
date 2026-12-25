@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "must-be-true",
+  "points": [
+    {
+      "id": "must-be-true.g1",
+      "title": "must 和 can't：一定是 / 不可能是",
+      "explain": "手里有依据、几乎可以肯定时，用 must + 动词原形，相当于“一定、准是”。反过来推断“不可能”，用 can't，不用 mustn't，因为 mustn't 的意思是“不准”。这是推测现在的情况，不是命令，所以句子里往往能看到证据。",
+      "pattern": "主语 + must / can't + 动词原形",
+      "examples": [
+        {
+          "en": "Your hands are freezing. You must be cold.",
+          "cn": "你的手冰凉，你一定很冷。"
+        },
+        {
+          "en": "That can't be Anna, because she's in Rome this week.",
+          "cn": "那不可能是安娜，她这周在罗马。"
+        },
+        {
+          "en": "The restaurant is full every night, so the food must be good.",
+          "cn": "那家餐馆每晚都客满，菜一定不错。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He mustn't be at home. The car isn't there.",
+          "right": "He can't be at home. The car isn't there.",
+          "why": "推断“不可能”用 can't；mustn't 表示禁止。"
+        },
+        {
+          "wrong": "She must to be tired.",
+          "right": "She must be tired.",
+          "why": "must 后面直接接动词原形，不加 to。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "must-be-true.g1.q1",
+          "stem": "He's wearing a uniform and carrying letters. He ___ be the postman.",
+          "cn": "他穿着制服，拿着信。",
+          "options": [
+            "must",
+            "can't",
+            "mustn't",
+            "has"
+          ],
+          "answer": "must",
+          "explain": "制服和信都是有力的证据，用 must 表示“一定”。"
+        },
+        {
+          "id": "must-be-true.g1.q2",
+          "stem": "This ___ be Leo's bag. His is blue, and this one is red.",
+          "cn": "他的是蓝色，这个是红色。",
+          "options": [
+            "must",
+            "can't",
+            "mustn't",
+            "is"
+          ],
+          "answer": "can't",
+          "explain": "颜色对不上，推断“不可能”，用 can't。"
+        },
+        {
+          "id": "must-be-true.g1.q3",
+          "stem": "You've worked for twelve hours. You must ___ exhausted.",
+          "cn": "你已经工作了十二个小时。",
+          "options": [
+            "are",
+            "being",
+            "to be",
+            "be"
+          ],
+          "answer": "be",
+          "explain": "must 后面用动词原形 be。"
+        }
+      ],
+      "related": [
+        "情态动词表推测",
+        "情态动词must"
+      ]
+    },
+    {
+      "id": "must-be-true.g2",
+      "title": "might 和 could：有可能，但没把握",
+      "explain": "只有一点线索、不敢肯定时，用 might 或 could + 动词原形，相当于“可能、说不定”。两者在这里意思差不多。要说“可能不”，用 might not；不要用 could not，因为它接近 can't，意思变成“不可能”。",
+      "pattern": "主语 + might / could (+ 动词原形)；否定：might not",
+      "examples": [
+        {
+          "en": "The noise could be the wind, or it could be a fox.",
+          "cn": "那声音可能是风，也可能是狐狸。"
+        },
+        {
+          "en": "He might know the answer, so let's ask him.",
+          "cn": "他说不定知道答案，我们问问他吧。"
+        },
+        {
+          "en": "She might not have a key.",
+          "cn": "她可能没有钥匙。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He maybe at the station.",
+          "right": "He might be at the station.",
+          "why": "maybe 是副词，不能当动词用；might be 才是“可能在”。"
+        },
+        {
+          "wrong": "I'm not sure, but it must be hers.",
+          "right": "I'm not sure, but it might be hers.",
+          "why": "既然没把握，就用 might 或 could，不用 must。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "must-be-true.g2.q1",
+          "stem": "I have no idea whose phone this is. It ___ be Ben's.",
+          "cn": "我不知道这是谁的手机。",
+          "options": [
+            "can't",
+            "must",
+            "might",
+            "mustn't"
+          ],
+          "answer": "might",
+          "explain": "前面说“不知道”，只能表示有可能。"
+        },
+        {
+          "id": "must-be-true.g2.q2",
+          "stem": "I'm not sure, but she ___ not like fish.",
+          "cn": "我不确定，不过她可能不喜欢吃鱼。",
+          "options": [
+            "might",
+            "must",
+            "is",
+            "has"
+          ],
+          "answer": "might",
+          "explain": "前面说“不确定”，“可能不喜欢”用 might not。"
+        },
+        {
+          "id": "must-be-true.g2.q3",
+          "stem": "The parcel might ___ in the garage.",
+          "cn": "包裹可能在车库里。",
+          "options": [
+            "is",
+            "being",
+            "been",
+            "be"
+          ],
+          "answer": "be",
+          "explain": "might 后面用动词原形。"
+        }
+      ],
+      "related": [
+        "情态动词表推测"
+      ]
+    },
+    {
+      "id": "must-be-true.g3",
+      "title": "推测正在发生的事：might be hiding",
+      "explain": "猜测对方此刻正在做什么，用“情态动词 + be + 动词-ing”。中文说“他可能在睡觉”，英语里的 be 不能丢。把握大用 must be doing，没把握用 might / could be doing，觉得不可能用 can't be doing。",
+      "pattern": "主语 + must / might / could / can't + be + 动词-ing",
+      "examples": [
+        {
+          "en": "Listen to that laughter. They must be having fun.",
+          "cn": "听那笑声，他们一定玩得很开心。"
+        },
+        {
+          "en": "Don't call him now. He might be driving.",
+          "cn": "现在别给他打电话，他可能在开车。"
+        },
+        {
+          "en": "She can't be working today. The office is shut.",
+          "cn": "她今天不可能在上班，办公室没开门。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He might sleeping.",
+          "right": "He might be sleeping.",
+          "why": "情态动词和 -ing 之间要有 be。"
+        },
+        {
+          "wrong": "They must be wait outside.",
+          "right": "They must be waiting outside.",
+          "why": "be 后面用动词-ing，表示正在等。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "must-be-true.g3.q1",
+          "stem": "The kitchen smells wonderful. Dad must be ___.",
+          "cn": "厨房里真香。",
+          "options": [
+            "cook",
+            "cooking",
+            "cooked",
+            "cooks"
+          ],
+          "answer": "cooking",
+          "explain": "推测此刻正在做饭，用 must be cooking。"
+        },
+        {
+          "id": "must-be-true.g3.q2",
+          "stem": "She isn't answering. She might ___ having a bath.",
+          "cn": "她没接电话。",
+          "options": [
+            "be",
+            "is",
+            "been",
+            "being"
+          ],
+          "answer": "be",
+          "explain": "might 后面用原形 be，再接 having。"
+        },
+        {
+          "id": "must-be-true.g3.q3",
+          "stem": "He ___ be playing football. He broke his leg last week.",
+          "cn": "他上周摔断了腿。",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "should"
+          ],
+          "answer": "can't",
+          "explain": "腿断了，不可能在踢球。"
+        }
+      ],
+      "related": [
+        "情态动词表推测",
+        "现在进行时"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "the-power-of-words.st1",
+  "unit": "the-power-of-words",
+  "title": "The Box with Nothing in It",
+  "titleCn": "什么都没有的盒子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    },
+    {
+      "id": "client",
+      "name": "Mr Pell"
+    },
+    {
+      "id": "boy",
+      "name": "Boy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Rosa wrote adverts for soap, shoes and, once, a brand of cat food she had tasted herself.",
+      "cn": "罗莎写过肥皂、鞋子的广告，有一次还写过她亲口尝过的猫粮。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One morning, a man called Mr Pell put a small white box on her desk.",
+      "cn": "一天早上，一个叫佩尔先生的人把一个白色小盒子放到了她桌上。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "It's empty.",
+      "cn": "里面是空的。"
+    },
+    {
+      "speaker": "client",
+      "en": "Exactly. My factory made ten thousand of them by mistake, and I need a slogan by Friday.",
+      "cn": "没错。我的工厂误产了一万个，我周五前需要一句广告语。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "You want me to sell people nothing?",
+      "cn": "您想让我把“什么都没有”卖给别人？"
+    },
+    {
+      "speaker": "client",
+      "en": "People buy nothing every day. They just don't know it.",
+      "cn": "人们每天都在买“什么都没有”，只是自己不知道。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa thought about it for two days. She refused to tell a single lie.",
+      "cn": "罗莎想了两天。她不肯说一句谎话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, a plain poster appeared in every bus shelter in the city.",
+      "cn": "周五，城里每个公交候车亭都出现了一张朴素的海报。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It said: \"At last, a box with nothing in it. No sugar. No screen. No promises.\"",
+      "cn": "上面写着：“终于有了一个什么都没有的盒子。无糖，无屏幕，无承诺。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By Monday, there was not one box left in the shops.",
+      "cn": "到了周一，店里一个盒子都不剩了。"
+    },
+    {
+      "speaker": "client",
+      "en": "You're a genius! What does it actually mean?",
+      "cn": "你真是天才！那句话到底是什么意思？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "It means exactly what it says. That's why nobody believes it.",
+      "cn": "字面是什么意思就是什么意思，正因为这样才没人信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Newspapers praised the box. One critic called it \"a brave metaphor for modern life\".",
+      "cn": "报纸对盒子大加赞扬。一位评论家称它是“现代生活的大胆隐喻”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A famous actor offered to endorse it, provided that he was sent a full one.",
+      "cn": "一位著名演员主动提出为它代言，条件是给他寄一个装满的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then a boy of about eight knocked on Rosa's door with a box in his hands.",
+      "cn": "后来，一个八岁左右的男孩捧着盒子敲开了罗莎的门。"
+    },
+    {
+      "speaker": "boy",
+      "en": "I'd like to complain. The poster isn't true.",
+      "cn": "我要投诉，海报说的不是真的。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "But it's empty, isn't it?",
+      "cn": "可它确实是空的，不是吗？"
+    },
+    {
+      "speaker": "boy",
+      "en": "It was. Then I put my grandad's watch in it, and three letters, and now it's the best box in the house.",
+      "cn": "本来是空的。后来我把爷爷的手表放进去，还有三封信，现在它是家里最好的盒子了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa looked at the watch for a long time.",
+      "cn": "罗莎盯着那块手表看了很久。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "May I change the slogan?",
+      "cn": "我可以改一下广告语吗？"
+    },
+    {
+      "speaker": "boy",
+      "en": "What's the new one?",
+      "cn": "新的是什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next week, the posters said only this: \"It isn't finished. Neither are you.\"",
+      "cn": "下一周，海报上只写着：“它还没有完成，你也没有。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Pell had to make another ten thousand, and this time it was on purpose.",
+      "cn": "佩尔先生不得不再生产一万个，这一次是有意的。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "the-power-of-words.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "佩尔先生为什么要卖空盒子？",
+      "options": [
+        "The cat food had all been eaten.",
+        "His factory had made them by mistake.",
+        "He wanted to test Rosa's honesty."
+      ],
+      "answer": "His factory had made them by mistake.",
+      "explain": "他说工厂误产了一万个空盒子。"
+    },
+    {
+      "id": "the-power-of-words.st1.c2",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "to",
+        "tell",
+        "lie.",
+        "She",
+        "single",
+        "refused",
+        "a"
+      ],
+      "answers": [
+        "She refused to tell a single lie."
+      ],
+      "hideLine": 7,
+      "explain": "refuse to do 表示“拒绝做某事”。"
+    },
+    {
+      "id": "the-power-of-words.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "那位演员的条件好笑在哪里？",
+      "options": [
+        "The box was too expensive for him.",
+        "He wanted to act in a cat food advert.",
+        "The box is supposed to be empty."
+      ],
+      "answer": "The box is supposed to be empty.",
+      "explain": "盒子的卖点就是空的，他却要一个“装满的”。"
+    },
+    {
+      "id": "the-power-of-words.st1.c4",
+      "afterLine": 18,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "本来是满的。后来我把爷爷的手表弄丢了，现在它是家里最旧的盒子了。",
+        "本来是空的。后来爷爷把手表和三封信拿走了，现在它又空了。",
+        "本来是空的。后来我把爷爷的手表放进去，还有三封信，现在它是家里最好的盒子了。"
+      ],
+      "answer": "本来是空的。后来我把爷爷的手表放进去，还有三封信，现在它是家里最好的盒子了。",
+      "hideLine": 18,
+      "explain": "put my grandad's watch in it 是“把爷爷的手表放进去”，the best box 是“最好的盒子”。"
+    },
+    {
+      "id": "the-power-of-words.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "男孩的话让罗莎明白了什么？",
+      "options": [
+        "The watch was worth a lot of money.",
+        "People give the box its value.",
+        "Honest adverts never work."
+      ],
+      "answer": "People give the box its value.",
+      "explain": "盒子因为男孩放进去的东西才变得珍贵，新广告语说的正是这一点。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "slogan",
+      "cn": "广告语"
+    },
+    {
+      "word": "bus shelter",
+      "cn": "公交候车亭"
+    },
+    {
+      "word": "metaphor",
+      "cn": "隐喻"
+    },
+    {
+      "word": "endorse",
+      "cn": "代言"
+    },
+    {
+      "word": "on purpose",
+      "cn": "故意；有意"
+    }
+  ]
+}

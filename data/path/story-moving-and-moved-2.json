@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "id": "moving-and-moved.st2",
+  "unit": "moving-and-moved",
+  "title": "The Wrong Film",
+  "titleCn": "放错的片子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    },
+    {
+      "id": "mina",
+      "name": "Mina"
+    },
+    {
+      "id": "lady",
+      "name": "Old lady"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Oscar Lind had spent six years on his film about the end of the world.",
+      "cn": "奥斯卡·林德花了六年拍他那部关于世界末日的电影。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the night of the premiere, he was so nervous that he hid behind a curtain.",
+      "cn": "首映当晚，他紧张得躲到了幕布后面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His assistant, Mina, took a silver box to the projector room.",
+      "cn": "助理米娜把一个银色盒子送到了放映室。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The lights went down, and four hundred people waited for the first explosion.",
+      "cn": "灯光暗了下来，四百位观众等着第一场爆炸。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Instead, a small boy in yellow boots appeared on the screen.",
+      "cn": "结果，银幕上出现了一个穿黄雨靴的小男孩。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Oh no! That's me! Mina, what was in that box?",
+      "cn": "糟了！那是我！米娜，那盒子里装的是什么？"
+    },
+    {
+      "speaker": "mina",
+      "en": "You told me to take the silver one from your desk.",
+      "cn": "你让我拿你桌上那个银色的。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "From my desk at work! That one is from my mother's cupboard.",
+      "cn": "是我办公室的桌子！那个是从我妈柜子里拿来的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the screen, the boy was teaching his grandfather to ride a bicycle.",
+      "cn": "银幕上，男孩正在教爷爷骑自行车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The old man fell into a hedge, and the whole cinema laughed.",
+      "cn": "老人摔进了树篱，全场都笑了。"
+    },
+    {
+      "speaker": "mina",
+      "en": "Shall I ask them to stop it?",
+      "cn": "要我去叫他们停下来吗？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Yes. No. Wait, this is the part with the letter.",
+      "cn": "停。不。等等，下面就是有信的那段。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The grandfather opened a letter from the boy and read it slowly, one word at a time.",
+      "cn": "爷爷打开男孩写的信，一个词一个词地慢慢读。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had never learnt to read as a child, so the boy had taught him that summer.",
+      "cn": "他小时候没学过认字，是男孩那年夏天教会他的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When the film ended, nobody moved, and Oscar closed his eyes.",
+      "cn": "片子放完，没有一个人动，奥斯卡闭上了眼睛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then four hundred people stood up and clapped for six minutes.",
+      "cn": "接着，四百人站起来，鼓掌鼓了六分钟。"
+    },
+    {
+      "speaker": "lady",
+      "en": "Young man, that was the most touching film I've seen in years.",
+      "cn": "年轻人，这是我这些年看过的最感人的电影。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Thank you, but it was a mistake. The real one has dragons.",
+      "cn": "谢谢，不过这是放错了。真正的那部有龙。"
+    },
+    {
+      "speaker": "lady",
+      "en": "Dragons? Then please don't show it to anyone.",
+      "cn": "龙？那请你别放给任何人看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Oscar laughed, went outside and phoned his mother.",
+      "cn": "奥斯卡笑了，走到外面，给妈妈打了电话。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Mum, who was holding the camera that summer?",
+      "cn": "妈，那年夏天是谁拿着摄像机拍的？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a short silence, and then she asked if she would be paid.",
+      "cn": "电话那头沉默了一下，然后她问，会不会给她发工资。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "moving-and-moved.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "观众本来以为会看到什么？",
+      "options": [
+        "A small boy",
+        "An explosion",
+        "A birthday party"
+      ],
+      "answer": "An explosion",
+      "explain": "waited for the first explosion：他们在等第一场爆炸。"
+    },
+    {
+      "id": "moving-and-moved.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "男孩掉进了水里，全场都安静了。",
+        "老人摔进了树篱，全场都笑了。",
+        "老人骑过了树篱，全场都鼓掌。"
+      ],
+      "answer": "老人摔进了树篱，全场都笑了。",
+      "hideLine": 10,
+      "explain": "fell into a hedge 是“摔进树篱”，laughed 是“笑了”。"
+    },
+    {
+      "id": "moving-and-moved.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "爷爷为什么读得那么慢？",
+      "options": [
+        "The letter was very old.",
+        "He had lost his glasses.",
+        "He had only just learnt to read."
+      ],
+      "answer": "He had only just learnt to read.",
+      "explain": "他小时候没学过认字，那年夏天男孩才教他。"
+    },
+    {
+      "id": "moving-and-moved.st2.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "seen",
+        "touching",
+        "man,",
+        "Young",
+        "years.",
+        "film",
+        "in",
+        "was",
+        "the",
+        "most",
+        "I've",
+        "that"
+      ],
+      "answers": [
+        "Young man, that was the most touching film I've seen in years."
+      ],
+      "hideLine": 17,
+      "explain": "最高级 the most touching 放在 film 前，后面的从句说明范围。"
+    },
+    {
+      "id": "moving-and-moved.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "真正拍下这部片子的人是谁？",
+      "options": [
+        "Oscar's mother",
+        "Mina",
+        "Oscar's grandfather"
+      ],
+      "answer": "Oscar's mother",
+      "explain": "奥斯卡问是谁拍的，妈妈反问会不会给她发工资，说明是她拍的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "premiere",
+      "cn": "首映"
+    },
+    {
+      "word": "explosion",
+      "cn": "爆炸"
+    },
+    {
+      "word": "hedge",
+      "cn": "树篱"
+    },
+    {
+      "word": "touching",
+      "cn": "感人的"
+    },
+    {
+      "word": "clap",
+      "cn": "鼓掌"
+    },
+    {
+      "word": "dragon",
+      "cn": "龙"
+    },
+    {
+      "word": "projector",
+      "cn": "放映机"
+    }
+  ]
+}

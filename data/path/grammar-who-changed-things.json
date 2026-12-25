@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "unit": "who-changed-things",
+  "points": [
+    {
+      "id": "who-changed-things.g1",
+      "title": "补充说明的从句：逗号 + who / which / whose / where",
+      "explain": "前面的人或物已经很清楚，从句只是多加一点信息，去掉也不影响理解，就用逗号隔开。读的时候，逗号处稍停。这种从句不能用 that，也不能省略 who、which。人名、地名等独一无二的名词后面，通常用这种形式。",
+      "pattern": "名词, who / which / whose / where + ……, 主句",
+      "examples": [
+        {
+          "en": "My dentist, who is over seventy, still cycles to work.",
+          "cn": "我的牙医七十多岁了，还骑车上班。"
+        },
+        {
+          "en": "Our car, which we bought in 2010, has never broken down.",
+          "cn": "我们的车是2010年买的，从没坏过。"
+        },
+        {
+          "en": "They live in Bath, where they run a small hotel.",
+          "cn": "他们住在巴斯，在那里经营一家小旅馆。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Paris, that is my home town, is always busy.",
+          "right": "Paris, which is my home town, is always busy.",
+          "why": "逗号后面不能用 that，指地方作主语用 which。"
+        },
+        {
+          "wrong": "My mother, is a nurse, works nights.",
+          "right": "My mother, who is a nurse, works nights.",
+          "why": "who 不能省略。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "who-changed-things.g1.q1",
+          "stem": "Mr Reed, ___ lives next door, is a composer.",
+          "cn": "",
+          "options": [
+            "which",
+            "who",
+            "that",
+            "whose"
+          ],
+          "answer": "who",
+          "explain": "指人作主语，前面有逗号，用 who，不用 that。"
+        },
+        {
+          "id": "who-changed-things.g1.q2",
+          "stem": "The old piano, ___ belonged to my aunt, is worth a lot.",
+          "cn": "",
+          "options": [
+            "who",
+            "which",
+            "it",
+            "that"
+          ],
+          "answer": "which",
+          "explain": "指物作主语，逗号后面用 which。"
+        },
+        {
+          "id": "who-changed-things.g1.q3",
+          "stem": "Ms Park, ___ son plays for the club, never misses a match.",
+          "cn": "",
+          "options": [
+            "that",
+            "who",
+            "whose",
+            "which"
+          ],
+          "answer": "whose",
+          "explain": "“她的儿子”，后面紧跟名词 son，用 whose。"
+        }
+      ],
+      "related": [
+        "定语从句(非限制性)",
+        "定语从句"
+      ]
+    },
+    {
+      "id": "who-changed-things.g2",
+      "title": "有没有逗号，意思不同",
+      "explain": "没有逗号的从句告诉我们“是哪一个”，去掉就不清楚。有逗号的从句只是补充。比较：My brother who lives in Rome（不止一个兄弟，说的是罗马那个）；My brother, who lives in Rome,（只有一个，顺便说他住罗马）。",
+      "pattern": "无逗号：说明是哪一个；有逗号：顺便补充",
+      "examples": [
+        {
+          "en": "The students who came late missed the test.",
+          "cn": "迟到的那些学生错过了考试。（只有迟到的）"
+        },
+        {
+          "en": "Our teacher, who came late, missed the start.",
+          "cn": "我们老师来晚了，错过了开头。（老师只有一位，顺便补充）"
+        },
+        {
+          "en": "The phone that I lost was a present.",
+          "cn": "我丢的那部手机是别人送的礼物。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "My father, that is retired, grows roses.",
+          "right": "My father, who is retired, grows roses.",
+          "why": "父亲只有一位，从句是补充信息，用逗号加 who。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "who-changed-things.g2.q1",
+          "stem": "I have three sisters. My sister ___ called last night.",
+          "cn": "",
+          "options": [
+            "lives in Oslo",
+            ", that lives in Oslo,",
+            "who lives in Oslo",
+            ", who lives in Oslo,"
+          ],
+          "answer": "who lives in Oslo",
+          "explain": "三个姐妹里的一个，要说明是哪个，不加逗号，也不能省 who。"
+        },
+        {
+          "id": "who-changed-things.g2.q2",
+          "stem": "The Moon, ___ has no air, is always silent.",
+          "cn": "",
+          "options": [
+            "which",
+            "where",
+            "that",
+            "who"
+          ],
+          "answer": "which",
+          "explain": "月亮只有一个，从句是补充，逗号后面用 which。"
+        },
+        {
+          "id": "who-changed-things.g2.q3",
+          "stem": "People ___ get up early enjoy the best light.",
+          "cn": "",
+          "options": [
+            ", that",
+            "who",
+            ", who",
+            "which"
+          ],
+          "answer": "who",
+          "explain": "说明是哪一类人，不加逗号，用 who。"
+        }
+      ],
+      "related": [
+        "定语从句(非限制性)",
+        "定语从句"
+      ]
+    },
+    {
+      "id": "who-changed-things.g3",
+      "title": "which 指整件事；用名词短语作介绍",
+      "explain": "逗号后面的 which 可以指前面整句话的内容，意思是“这（件事）”。which meant that 就是“这意味着”。介绍人物还有更短的办法：名字后面直接加名词短语，两边用逗号隔开，叫同位语，不需要 who is。",
+      "pattern": "句子, which + 动词；人名, a / the + 名词短语, 动词",
+      "examples": [
+        {
+          "en": "The lift was broken, which meant that we had to walk.",
+          "cn": "电梯坏了，这意味着我们得走楼梯。"
+        },
+        {
+          "en": "He forgot my birthday, which was not like him.",
+          "cn": "他忘了我的生日，这不像他的作风。"
+        },
+        {
+          "en": "Rosa Diaz, a young author, won the prize.",
+          "cn": "年轻作家罗莎·迪亚斯获得了这个奖。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He arrived late, it made her angry.",
+          "right": "He arrived late, which made her angry.",
+          "why": "逗号不能连接两个完整句子，用 which 指前面的事。"
+        },
+        {
+          "wrong": "Omar, is a chef, cooked for us.",
+          "right": "Omar, a chef, cooked for us.",
+          "why": "同位语里不用动词 is。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "who-changed-things.g3.q1",
+          "stem": "She sings in the shower, ___ annoys the neighbours.",
+          "cn": "",
+          "options": [
+            "that",
+            "what",
+            "it",
+            "which"
+          ],
+          "answer": "which",
+          "explain": "指“在浴室唱歌”这件事，逗号后面用 which。"
+        },
+        {
+          "id": "who-changed-things.g3.q2",
+          "stem": "Mr Chen, ___, opened the new library.",
+          "cn": "",
+          "options": [
+            "the mayor",
+            "he is the mayor",
+            "that is the mayor",
+            "is the mayor"
+          ],
+          "answer": "the mayor",
+          "explain": "两个逗号之间直接用名词短语作介绍。"
+        },
+        {
+          "id": "who-changed-things.g3.q3",
+          "stem": "The road was closed, which ___ that we had to turn back.",
+          "cn": "",
+          "options": [
+            "meaning",
+            "it meant",
+            "meant",
+            "was meant"
+          ],
+          "answer": "meant",
+          "explain": "which 作主语，后面接动词 meant。"
+        }
+      ],
+      "related": [
+        "同位语",
+        "定语从句(非限制性)"
+      ]
+    }
+  ]
+}

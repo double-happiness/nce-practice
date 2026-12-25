@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "unit": "pace-of-life",
+  "points": [
+    {
+      "id": "pace-of-life.g1",
+      "title": "现在的两种时态：长期习惯和眼下情况",
+      "explain": "长期的习惯、事实用一般现在时；此刻、这周、最近的临时情况，或正在发生的变化，用现在进行时。中文两种都可以只说“坐公交”，英语要先想清楚：是一直这样，还是这段时间才这样？usually、every day 多提示前者，this week、at the moment 多提示后者。",
+      "pattern": "主语 + 动词原形 / -s（长期）；主语 + am / is / are + -ing（临时、变化）",
+      "examples": [
+        {
+          "en": "Ella teaches maths at a primary school.",
+          "cn": "埃拉在一所小学教数学。"
+        },
+        {
+          "en": "She is teaching online this term.",
+          "cn": "她这学期在上网课。"
+        },
+        {
+          "en": "More people are choosing to work part-time.",
+          "cn": "选择做兼职的人正在增多。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I stay with my cousin this week.",
+          "right": "I'm staying with my cousin this week.",
+          "why": "只是这周暂住，不是长期，用进行时。"
+        },
+        {
+          "wrong": "Water is boiling at 100 degrees.",
+          "right": "Water boils at 100 degrees.",
+          "why": "科学事实一直成立，用一般现在时。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "pace-of-life.g1.q1",
+          "stem": "Our lift is broken, so we ___ the stairs this week.",
+          "cn": "电梯坏了，我们这周走楼梯。",
+          "options": [
+            "using",
+            "are using",
+            "uses",
+            "is using"
+          ],
+          "answer": "are using",
+          "explain": "this week 说明是临时情况，用现在进行时；主语 we 用 are。"
+        },
+        {
+          "id": "pace-of-life.g1.q2",
+          "stem": "Most shops here ___ at six every evening.",
+          "cn": "这里大多数商店每晚六点关门。",
+          "options": [
+            "closes",
+            "close",
+            "are closing",
+            "closing"
+          ],
+          "answer": "close",
+          "explain": "every evening 是固定规律，主语是复数，用 close。"
+        },
+        {
+          "id": "pace-of-life.g1.q3",
+          "stem": "The weather is ___ warmer day by day.",
+          "cn": "天气一天天变暖。",
+          "options": [
+            "get",
+            "getting",
+            "got",
+            "gets"
+          ],
+          "answer": "getting",
+          "explain": "正在发生的变化用 be + -ing。"
+        }
+      ],
+      "related": [
+        "一般现在时",
+        "现在进行时"
+      ]
+    },
+    {
+      "id": "pace-of-life.g2",
+      "title": "always + 进行时：老是这样，真烦人",
+      "explain": "“他老是迟到”可以说 He always arrives late，只是陈述事实；说成 He is always arriving late，就带上了“怎么又这样”的不满。constantly 也能这样用。注意 always 放在 be 动词后面、-ing 前面。说自己时，常常是在自嘲。",
+      "pattern": "主语 + am / is / are + always / constantly + 动词-ing",
+      "examples": [
+        {
+          "en": "He's always borrowing my charger.",
+          "cn": "他老是借我的充电器。"
+        },
+        {
+          "en": "I'm always losing my keys.",
+          "cn": "我总是丢钥匙。"
+        },
+        {
+          "en": "They are constantly changing the plan.",
+          "cn": "他们不停地改计划。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She always is losing her glasses.",
+          "right": "She is always losing her glasses.",
+          "why": "always 放在 is 后面。"
+        },
+        {
+          "wrong": "He is always leave the lights on.",
+          "right": "He is always leaving the lights on.",
+          "why": "前面有 is，后面的动词要用 -ing。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "pace-of-life.g2.q1",
+          "stem": "My flatmate is always ___ my milk!",
+          "cn": "我室友老喝我的牛奶！",
+          "options": [
+            "drink",
+            "drinking",
+            "drunk",
+            "drinks"
+          ],
+          "answer": "drinking",
+          "explain": "is always 后面接 -ing，表示不满。"
+        },
+        {
+          "id": "pace-of-life.g2.q2",
+          "stem": "You ___ always interrupting me.",
+          "cn": "你老是打断我。",
+          "options": [
+            "have",
+            "do",
+            "is",
+            "are"
+          ],
+          "answer": "are",
+          "explain": "后面是 interrupting，要用 be 动词；主语 you 用 are。"
+        },
+        {
+          "id": "pace-of-life.g2.q3",
+          "stem": "The printer is ___ breaking down.",
+          "cn": "打印机总是坏。",
+          "options": [
+            "constantly",
+            "constant",
+            "constancy",
+            "more constant"
+          ],
+          "answer": "constantly",
+          "explain": "修饰动词用副词 constantly。"
+        }
+      ],
+      "related": [
+        "现在进行时",
+        "频率副词"
+      ]
+    },
+    {
+      "id": "pace-of-life.g3",
+      "title": "think / have / see：意思不同，时态不同",
+      "explain": "think 作“认为”、have 作“拥有”、see 作“明白”时是状态，不用进行时。换成动作就可以用：be thinking about 是“在考虑”，be having lunch 是“在吃午饭”，be seeing somebody 是“约见某人”。",
+      "pattern": "think / have / see（状态）→ 一般现在时；be thinking of / having / seeing（动作）→ 现在进行时",
+      "examples": [
+        {
+          "en": "I think the plan is too expensive.",
+          "cn": "我觉得这个方案太贵了。"
+        },
+        {
+          "en": "We're thinking about a cheaper plan.",
+          "cn": "我们在考虑一个便宜些的方案。"
+        },
+        {
+          "en": "They are having lunch in the garden.",
+          "cn": "他们正在花园里吃午饭。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I am having two brothers.",
+          "right": "I have two brothers.",
+          "why": "“有兄弟”是状态，不用进行时。"
+        },
+        {
+          "wrong": "Are you thinking he is right?",
+          "right": "Do you think he is right?",
+          "why": "问看法时 think 是“认为”，用一般现在时。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "pace-of-life.g3.q1",
+          "stem": "Please call back later. We ___ dinner.",
+          "cn": "请晚点再打来，我们在吃晚饭。",
+          "options": [
+            "have",
+            "are having",
+            "having",
+            "has"
+          ],
+          "answer": "are having",
+          "explain": "吃饭是正在做的动作，可以用进行时。"
+        },
+        {
+          "id": "pace-of-life.g3.q2",
+          "stem": "Tina ___ a car, but she never drives it.",
+          "cn": "蒂娜有辆车，但从来不开。",
+          "options": [
+            "has",
+            "having",
+            "have",
+            "is having"
+          ],
+          "answer": "has",
+          "explain": "“拥有”是状态，用 has。"
+        },
+        {
+          "id": "pace-of-life.g3.q3",
+          "stem": "What are you ___ about?",
+          "cn": "你在想什么？",
+          "options": [
+            "think",
+            "thinks",
+            "thinking",
+            "thought"
+          ],
+          "answer": "thinking",
+          "explain": "think about 表示正在思考，用进行时。"
+        }
+      ],
+      "related": [
+        "一般现在时",
+        "现在进行时",
+        "时态"
+      ]
+    }
+  ]
+}

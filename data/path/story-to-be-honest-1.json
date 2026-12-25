@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "to-be-honest.st1",
+  "unit": "to-be-honest",
+  "title": "The Wrong Side of the Table",
+  "titleCn": "坐错了边",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "north",
+      "name": "Ms Arden"
+    },
+    {
+      "id": "south",
+      "name": "Mr Vale"
+    },
+    {
+      "id": "clerk",
+      "name": "Clerk"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The two delegations had not agreed on anything for nine days, not even the lunch menu.",
+      "cn": "两个代表团九天来没谈拢任何事，连午餐菜单都没有。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every morning Ms Arden sat on the left, and Mr Vale sat on the right.",
+      "cn": "每天早上，阿登女士坐左边，韦尔先生坐右边。"
+    },
+    {
+      "speaker": "north",
+      "en": "With all due respect, your last offer was an insult.",
+      "cn": "恕我直言，你们上次的提议是一种侮辱。"
+    },
+    {
+      "speaker": "south",
+      "en": "To be honest, so was your last speech.",
+      "cn": "说实话，您上次的发言也是。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At six in the evening, the lights went out.",
+      "cn": "傍晚六点，灯灭了。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "Please don't move! The whole valley has lost power.",
+      "cn": "请大家别动！整个山谷都停电了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Of course, everyone moved. Chairs fell, and somebody stepped on a sandwich.",
+      "cn": "当然，每个人都动了。椅子倒了，还有人踩到了三明治。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At last they all found seats, and for a while nobody spoke.",
+      "cn": "最后大家总算都找到了座位，好一会儿没人说话。"
+    },
+    {
+      "speaker": "south",
+      "en": "Would anyone mind if I took my shoes off?",
+      "cn": "有人介意我把鞋脱了吗？"
+    },
+    {
+      "speaker": "north",
+      "en": "Not at all. I took mine off an hour ago.",
+      "cn": "不介意。我一小时前就脱了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Someone laughed in the dark, and it was hard to tell who.",
+      "cn": "黑暗中有人笑了，听不出是谁。"
+    },
+    {
+      "speaker": "north",
+      "en": "I was wondering why you need the northern road so badly.",
+      "cn": "我一直想问，你们为什么那么需要北边那条路。"
+    },
+    {
+      "speaker": "south",
+      "en": "My mother lives at the end of it. So do nine thousand other mothers.",
+      "cn": "我母亲就住在路的尽头。还有另外九千位母亲也住在那儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Without faces, there was no one to hate. They talked about roads, then rivers, then schools.",
+      "cn": "看不见脸，也就没有可恨的人了。他们谈了路，又谈河，再谈学校。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "I've been taking notes by torchlight. Shall I read them back?",
+      "cn": "我一直打着手电做记录。要我念一遍吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He read out eleven points, and nobody objected to a single one.",
+      "cn": "他念了十一条，没有人对其中任何一条提出反对。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At five in the morning the lights came back on.",
+      "cn": "清晨五点，灯又亮了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ms Arden was sitting on the right, between two of Mr Vale's advisers.",
+      "cn": "阿登女士坐在右边，夹在韦尔先生的两位顾问中间。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Vale was on the left, wearing her scarf.",
+      "cn": "韦尔先生在左边，还围着她的围巾。"
+    },
+    {
+      "speaker": "north",
+      "en": "I believe you're in my chair.",
+      "cn": "我想您坐的是我的椅子。"
+    },
+    {
+      "speaker": "south",
+      "en": "Actually, it's rather comfortable. You can see the northern road from here.",
+      "cn": "其实还挺舒服的。从这儿能看见北边那条路。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They signed before breakfast, and neither of them asked to change places.",
+      "cn": "早餐前他们就签了字，谁也没要求换回座位。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "to-be-honest.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "会谈为什么被打断？",
+      "options": [
+        "Dinner was served early",
+        "There was a power cut",
+        "Someone left in anger"
+      ],
+      "answer": "There was a power cut",
+      "explain": "工作人员说整个山谷都停电了。"
+    },
+    {
+      "id": "to-be-honest.st1.c2",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我母亲负责修那条路。还有九千名工人也在修。",
+        "我母亲就住在路的尽头。还有另外九千位母亲也住在那儿。",
+        "我母亲搬走了。另外九千位母亲也搬走了。"
+      ],
+      "answer": "我母亲就住在路的尽头。还有另外九千位母亲也住在那儿。",
+      "hideLine": 13,
+      "explain": "So do nine thousand other mothers 指她们也都住在那儿。"
+    },
+    {
+      "id": "to-be-honest.st1.c3",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "objected to",
+        "and",
+        "a single one.",
+        "points,",
+        "eleven",
+        "He",
+        "nobody",
+        "read out"
+      ],
+      "answers": [
+        "He read out eleven points, and nobody objected to a single one."
+      ],
+      "hideLine": 16,
+      "explain": "object 后面接 to，not a single one 的意思由 nobody 表达。"
+    },
+    {
+      "id": "to-be-honest.st1.c4",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "灯亮之后，大家发现了什么？",
+      "options": [
+        "The clerk had left the room",
+        "They had been sitting on each other's side",
+        "The notes had disappeared"
+      ],
+      "answer": "They had been sitting on each other's side",
+      "explain": "阿登坐到了右边，韦尔坐到了左边，正好坐反了。"
+    },
+    {
+      "id": "to-be-honest.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "是什么让他们最终谈成了？",
+      "options": [
+        "One side gave up everything",
+        "The clerk wrote a secret plan",
+        "They talked without seeing each other as enemies"
+      ],
+      "answer": "They talked without seeing each other as enemies",
+      "explain": "摸黑时看不见脸，也就“没有可恨的人”，双方才真正交谈。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "delegation",
+      "cn": "代表团"
+    },
+    {
+      "word": "insult",
+      "cn": "侮辱"
+    },
+    {
+      "word": "valley",
+      "cn": "山谷"
+    },
+    {
+      "word": "torchlight",
+      "cn": "手电光"
+    },
+    {
+      "word": "object",
+      "cn": "反对"
+    },
+    {
+      "word": "adviser",
+      "cn": "顾问"
+    },
+    {
+      "word": "scarf",
+      "cn": "围巾"
+    }
+  ]
+}

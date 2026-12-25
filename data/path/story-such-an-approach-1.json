@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "id": "such-an-approach.st1",
+  "unit": "such-an-approach",
+  "title": "One Grain Missing",
+  "titleCn": "少了一粒",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ivo",
+      "name": "Ivo"
+    },
+    {
+      "id": "petra",
+      "name": "Dr Petra Lind"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ivo had guarded the seed bank for twenty years without ever touching a seed.",
+      "cn": "伊沃看守种子库二十年，从来没碰过一粒种子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the night before he retired, he opened drawer 814.",
+      "cn": "退休的前一晚，他打开了814号抽屉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The label said: \"Wheat. Unknown. Found in a clay jar. Do not plant.\"",
+      "cn": "标签上写着：“小麦。品种不明。发现于陶罐中。请勿种植。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There were fifty grains. In the morning, there were forty-nine.",
+      "cn": "抽屉里原本有五十粒。到了早上，只剩四十九粒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He planted it behind his cottage, between the onions and the washing line.",
+      "cn": "他把它种在小屋后面，就在洋葱和晾衣绳之间。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He expected nothing. Old seeds rarely wake up.",
+      "cn": "他没抱什么希望，老种子很少能醒过来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In May, something green came up. By July, it was taller than Ivo.",
+      "cn": "五月，冒出了一点绿芽。到七月，它已经长得比伊沃还高。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Its ears were almost black, and it smelt faintly of honey.",
+      "cn": "它的麦穗几乎是黑色的，还散发着淡淡的蜂蜜味。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That summer, a disease attacked the valley. Such a disaster had not been seen for generations.",
+      "cn": "那年夏天，一种病害席卷山谷，这样的灾难几代人都没见过。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Field after field of wheat turned grey. Ivo's single plant did not.",
+      "cn": "一片又一片麦田变成了灰色。伊沃那一株却没有。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He put on his old uniform and went to see Dr Lind, the director.",
+      "cn": "他穿上旧制服，去见主任林德博士。"
+    },
+    {
+      "speaker": "ivo",
+      "en": "I have come to report a theft.",
+      "cn": "我是来报案的，有东西被偷了。"
+    },
+    {
+      "speaker": "petra",
+      "en": "From us? Who would steal from a seed bank?",
+      "cn": "偷我们的？谁会偷种子库？"
+    },
+    {
+      "speaker": "ivo",
+      "en": "The guard.",
+      "cn": "看门的人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He laid three black ears of wheat on her desk. Dr Lind forgot to be angry.",
+      "cn": "他把三根黑色麦穗放在她桌上。林德博士都忘了生气。"
+    },
+    {
+      "speaker": "petra",
+      "en": "Do you realise what you have done?",
+      "cn": "您知道自己做了什么吗？"
+    },
+    {
+      "speaker": "ivo",
+      "en": "I broke the rule.",
+      "cn": "我违反了规定。"
+    },
+    {
+      "speaker": "petra",
+      "en": "You did. You also proved that it was a bad one.",
+      "cn": "是的，您违反了。您还证明了那是一条坏规定。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For sixty years, they had stored that wheat so carefully that nobody had learnt what it could do.",
+      "cn": "六十年来，他们把那种小麦保存得太小心，以致没人知道它有什么本事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next spring, seeds from his plant were given to twelve farms.",
+      "cn": "第二年春天，他那株麦子结的种子分给了十二个农场。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dr Lind changed the label on drawer 814 herself.",
+      "cn": "林德博士亲自换掉了814号抽屉的标签。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It now says: \"Ivo's Wheat. Known. Plant some every year.\"",
+      "cn": "现在上面写着：“伊沃小麦。品种已知。每年请种一些。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "And under that, in smaller letters: \"Ask first.\"",
+      "cn": "下面还有一行小字：“请先打声招呼。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "such-an-approach.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "从这几行可以推断出什么？",
+      "options": [
+        "Ivo had taken one grain.",
+        "The label was wrong.",
+        "Mice had eaten the wheat."
+      ],
+      "answer": "Ivo had taken one grain.",
+      "explain": "他前一晚打开了抽屉，早上就少了一粒。"
+    },
+    {
+      "id": "such-an-approach.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "rarely",
+        "up.",
+        "Old",
+        "seeds",
+        "wake"
+      ],
+      "answers": [
+        "Old seeds rarely wake up."
+      ],
+      "hideLine": 6,
+      "explain": "频率副词 rarely 放在主要动词 wake 前面。"
+    },
+    {
+      "id": "such-an-approach.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "伊沃来做什么？",
+      "options": [
+        "To complain about a neighbour.",
+        "To admit that he was the thief.",
+        "To ask for his old job back."
+      ],
+      "answer": "To admit that he was the thief.",
+      "explain": "他说小偷是 The guard，也就是他自己。"
+    },
+    {
+      "id": "such-an-approach.st1.c4",
+      "afterLine": 18,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，您没有。您只证明了那是一条好规定。",
+        "是的，您违反了。您还得再写一条新规定。",
+        "是的，您违反了。您还证明了那是一条坏规定。"
+      ],
+      "answer": "是的，您违反了。您还证明了那是一条坏规定。",
+      "hideLine": 18,
+      "explain": "You did 承认他违反了规定，proved that it was a bad one 是“证明那是条坏规定”。"
+    },
+    {
+      "id": "such-an-approach.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "新标签反映了什么变化？",
+      "options": [
+        "Seeds should be used as well as kept.",
+        "The wheat has been sold to Ivo.",
+        "Nobody may open the drawer again."
+      ],
+      "answer": "Seeds should be used as well as kept.",
+      "explain": "从 Do not plant 改成 Plant some every year，说明种子不仅要保存，也要种。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "seed bank",
+      "cn": "种子库"
+    },
+    {
+      "word": "grain",
+      "cn": "谷粒"
+    },
+    {
+      "word": "ear",
+      "cn": "麦穗"
+    },
+    {
+      "word": "disease",
+      "cn": "病害"
+    },
+    {
+      "word": "theft",
+      "cn": "盗窃"
+    }
+  ]
+}

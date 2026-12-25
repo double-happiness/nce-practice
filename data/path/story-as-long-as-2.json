@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "id": "as-long-as.st2",
+  "unit": "as-long-as",
+  "title": "The Lunchbox Champion",
+  "titleCn": "饭盒冠军",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "walter",
+      "name": "Walter"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mia's office was holding a competition: who could throw away the least plastic in a month?",
+      "cn": "米娅的办公室正在办一场比赛：谁能在一个月里扔掉最少的塑料？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everything had to go into a clear bag with your name on it.",
+      "cn": "扔掉的塑料都要装进写着自己名字的透明袋子。"
+    },
+    {
+      "speaker": "mia",
+      "en": "I'm going to win. I've bought six new boxes, four bottles and a special bag.",
+      "cn": "我赢定了。我买了六个新盒子、四个瓶子，还有一个专用袋。"
+    },
+    {
+      "speaker": "omar",
+      "en": "If you buy eleven new things, is that really less plastic?",
+      "cn": "你一口气买十一样新东西，塑料真的会变少吗？"
+    },
+    {
+      "speaker": "mia",
+      "en": "You'll see, Omar. You're just jealous of my boxes.",
+      "cn": "走着瞧，奥马尔。你就是嫉妒我的盒子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every new box came in plastic, so Mia's bag was half full on the first day.",
+      "cn": "每个新盒子都有塑料包装，所以第一天米娅的袋子就满了一半。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After two weeks, everyone's bag was getting fat, except one.",
+      "cn": "两周过去，大家的袋子都鼓了起来，只有一个例外。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Walter from the post room had a bag with nothing in it at all.",
+      "cn": "收发室的沃尔特，袋子里什么都没有。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Walter must be hiding his rubbish. I'm going to find out where.",
+      "cn": "沃尔特一定把垃圾藏起来了。我要查出来藏在哪儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At lunchtime she followed him to a bench behind the car park.",
+      "cn": "午饭时间，她跟着他走到停车场后面的一张长椅旁。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He took out an old metal lunchbox. The paint was gone and one corner was bent.",
+      "cn": "他拿出一只旧的金属饭盒。漆已经掉光，一个角也弯了。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Is that your secret? How old is that thing?",
+      "cn": "这就是你的秘密？那东西有多少年了？"
+    },
+    {
+      "speaker": "walter",
+      "en": "Forty years. My wife bought it for my first day at work.",
+      "cn": "四十年了。这是我第一天上班时，我妻子买的。"
+    },
+    {
+      "speaker": "walter",
+      "en": "She said, \"It will last as long as you look after it.\"",
+      "cn": "她说：“只要你好好爱惜，它就能一直用下去。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mia looked at the lunchbox, and then at the plastic fork in her hand.",
+      "cn": "米娅看看饭盒，又看看自己手里的塑料叉子。"
+    },
+    {
+      "speaker": "mia",
+      "en": "If I kept one box for forty years, I would forget where I bought it.",
+      "cn": "要是我一个盒子用四十年，我早就忘了在哪儿买的。"
+    },
+    {
+      "speaker": "walter",
+      "en": "You wouldn't forget who gave it to you.",
+      "cn": "但你不会忘记是谁送的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Walter won, of course. The prize was a brand-new plastic lunchbox.",
+      "cn": "冠军当然是沃尔特。奖品是一只崭新的塑料饭盒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He thanked everyone politely and gave it to Mia.",
+      "cn": "他礼貌地谢过大家，把它送给了米娅。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Look after it. I'll check it again in forty years.",
+      "cn": "好好爱惜它。四十年后我再来检查。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "as-long-as.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "米娅为比赛做了什么准备？",
+      "options": [
+        "She bought a lot of new containers.",
+        "She stopped eating lunch at work.",
+        "She borrowed some boxes from Omar."
+      ],
+      "answer": "She bought a lot of new containers.",
+      "explain": "她说自己买了六个盒子、四个瓶子和一个专用袋。"
+    },
+    {
+      "id": "as-long-as.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "沃尔特一定把垃圾藏起来了。我要查出来藏在哪儿。",
+        "沃尔特一定把饭盒弄丢了。我要帮他找回来。",
+        "沃尔特不可能藏垃圾。我要去问问他。"
+      ],
+      "answer": "沃尔特一定把垃圾藏起来了。我要查出来藏在哪儿。",
+      "hideLine": 9,
+      "explain": "must be hiding 表示很有把握的推测，“一定在藏”。"
+    },
+    {
+      "id": "as-long-as.st2.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "饭盒是谁买的？",
+      "options": [
+        "Walter's boss",
+        "Walter's wife",
+        "Walter himself"
+      ],
+      "answer": "Walter's wife",
+      "explain": "沃尔特说，是妻子为他第一天上班买的。"
+    },
+    {
+      "id": "as-long-as.st2.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "wouldn't",
+        "it",
+        "you.",
+        "who",
+        "to",
+        "You",
+        "forget",
+        "gave"
+      ],
+      "answers": [
+        "You wouldn't forget who gave it to you."
+      ],
+      "hideLine": 17,
+      "explain": "who gave it to you 是宾语从句，用陈述语序，放在 forget 后面。"
+    },
+    {
+      "id": "as-long-as.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "故事最后，沃尔特怎样处理奖品？",
+      "options": [
+        "He took it home to his wife.",
+        "He used it instead of his old one.",
+        "He gave it to Mia."
+      ],
+      "answer": "He gave it to Mia.",
+      "explain": "他谢过大家，把新饭盒送给了米娅。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "competition",
+      "cn": "比赛"
+    },
+    {
+      "word": "jealous",
+      "cn": "嫉妒的"
+    },
+    {
+      "word": "lunchbox",
+      "cn": "饭盒"
+    },
+    {
+      "word": "bent",
+      "cn": "弯了的"
+    },
+    {
+      "word": "brand-new",
+      "cn": "崭新的"
+    }
+  ]
+}

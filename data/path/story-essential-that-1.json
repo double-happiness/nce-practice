@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "essential-that.st1",
+  "unit": "essential-that",
+  "title": "The Program's First Choice",
+  "titleCn": "程序的第一个人选",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nadia",
+      "name": "Nadia"
+    },
+    {
+      "id": "crane",
+      "name": "Mr Crane"
+    },
+    {
+      "id": "fair",
+      "name": "FairCut"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Crane had bought a program called FairCut to decide who should lose their job.",
+      "cn": "克兰先生买了一个叫“公平裁员”的程序，用来决定谁该丢掉工作。"
+    },
+    {
+      "speaker": "crane",
+      "en": "It has no friends and no enemies. It simply looks at cost and results.",
+      "cn": "它没有朋友，也没有敌人，只看成本和业绩。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "I insist that a human being check its list before anyone is told.",
+      "cn": "我坚持，在通知任何人之前，名单必须由人来检查。"
+    },
+    {
+      "speaker": "crane",
+      "en": "Nadia, you're head of the union. You'd insist on that if it were choosing sandwiches.",
+      "cn": "娜迪亚，你是工会负责人。就算它是在选三明治，你也会这么坚持。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Two hundred people sat in the canteen and watched the big screen.",
+      "cn": "两百个人坐在食堂里，盯着大屏幕。"
+    },
+    {
+      "speaker": "fair",
+      "en": "Good morning. I have studied every salary, every contract and every coffee break.",
+      "cn": "早上好。我研究了每一份工资、每一份合同和每一次茶歇。"
+    },
+    {
+      "speaker": "fair",
+      "en": "I recommend that one position be cut immediately, saving ninety thousand pounds a year.",
+      "cn": "我建议立即裁掉一个职位，每年可节省九万英镑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody breathed. Somebody dropped a spoon.",
+      "cn": "没有人敢出气。有人的勺子掉在了地上。"
+    },
+    {
+      "speaker": "fair",
+      "en": "The position is called FairCut. It costs a great deal and works one day a year.",
+      "cn": "这个职位叫“公平裁员”。它花费很高，一年却只工作一天。"
+    },
+    {
+      "speaker": "crane",
+      "en": "There must be a mistake. Run it again.",
+      "cn": "肯定出错了。再运行一遍。"
+    },
+    {
+      "speaker": "fair",
+      "en": "I have run it again. The answer is the same, but now I have cost you eleven pounds more.",
+      "cn": "我又运行了一遍。答案没变，不过现在我又多花了您十一英镑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The laughter started at the back and rolled forward like a wave.",
+      "cn": "笑声从后排响起，像波浪一样涌向前面。"
+    },
+    {
+      "speaker": "crane",
+      "en": "Very well. Who is second on the list?",
+      "cn": "好吧。名单上第二个是谁？"
+    },
+    {
+      "speaker": "fair",
+      "en": "The second is the person who signed a five-year contract for me without reading it.",
+      "cn": "第二个，是没看内容就为我签了五年合同的那个人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone looked at Mr Crane, who was suddenly very interested in his shoes.",
+      "cn": "所有人都看向克兰先生，他忽然对自己的鞋子产生了浓厚的兴趣。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "It is essential that nobody be sacked by a machine. That includes you, Mr Crane.",
+      "cn": "绝不能让机器来开除人。克兰先生，这也包括您。"
+    },
+    {
+      "speaker": "crane",
+      "en": "You would defend me? After everything I've said about the union?",
+      "cn": "你会替我说话？在我说了工会那么多坏话之后？"
+    },
+    {
+      "speaker": "nadia",
+      "en": "A rule that only protects my friends isn't a rule.",
+      "cn": "只保护自己朋友的规则，算不上规则。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They cancelled the contract that afternoon, and the money they saved kept nine people in work.",
+      "cn": "当天下午他们就取消了合同，省下的钱保住了九个人的工作。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Before they turned it off, Nadia typed one last question.",
+      "cn": "关机之前，娜迪亚输入了最后一个问题。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Why did you put yourself first?",
+      "cn": "你为什么把自己排在第一个？"
+    },
+    {
+      "speaker": "fair",
+      "en": "You asked that the process be fair.",
+      "cn": "是你们要求过程要公平的。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "essential-that.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "娜迪亚对程序的名单提出了什么要求？",
+      "options": [
+        "That a person check it first",
+        "That it be kept secret",
+        "That it include Mr Crane"
+      ],
+      "answer": "That a person check it first",
+      "explain": "她说 I insist that a human being check its list。"
+    },
+    {
+      "id": "essential-that.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这个职位叫“经理助理”。它花费很高，一年却只工作一天。",
+        "这个职位叫“公平裁员”。它几乎不花钱，而且每天都工作。",
+        "这个职位叫“公平裁员”。它花费很高，一年却只工作一天。"
+      ],
+      "answer": "这个职位叫“公平裁员”。它花费很高，一年却只工作一天。",
+      "hideLine": 9,
+      "explain": "costs a great deal 是“花费很高”，works one day a year 是“一年工作一天”。"
+    },
+    {
+      "id": "essential-that.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "名单上的第二个人是谁？",
+      "options": [
+        "Mr Crane",
+        "Nadia",
+        "The canteen cook"
+      ],
+      "answer": "Mr Crane",
+      "explain": "签合同的人就是买程序的克兰先生，所以大家都看着他。"
+    },
+    {
+      "id": "essential-that.st1.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "my",
+        "rule.",
+        "a",
+        "A rule",
+        "that",
+        "only protects",
+        "friends",
+        "isn't"
+      ],
+      "answers": [
+        "A rule that only protects my friends isn't a rule."
+      ],
+      "hideLine": 18,
+      "explain": "that only protects my friends 是定语从句，修饰 A rule；主句谓语是 isn't。"
+    },
+    {
+      "id": "essential-that.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "程序为什么建议裁掉自己？",
+      "options": [
+        "It was expensive and hardly ever used.",
+        "It had made too many mistakes.",
+        "It wanted to protect Mr Crane."
+      ],
+      "answer": "It was expensive and hardly ever used.",
+      "explain": "它说自己花费很高，一年只工作一天，按同样的标准就该先裁自己。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "salary",
+      "cn": "工资"
+    },
+    {
+      "word": "contract",
+      "cn": "合同"
+    },
+    {
+      "word": "canteen",
+      "cn": "食堂"
+    },
+    {
+      "word": "union",
+      "cn": "工会"
+    },
+    {
+      "word": "sack",
+      "cn": "解雇"
+    },
+    {
+      "word": "defend",
+      "cn": "为……辩护"
+    },
+    {
+      "word": "process",
+      "cn": "过程"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "unit": "numbers-and-units",
+  "points": [
+    {
+      "id": "numbers-and-units.g1",
+      "title": "分数和小数怎么读",
+      "explain": "分子用基数词，分母用序数词：1/3 读 one third；分子大于 1 时分母加 -s：two thirds。3/4 是 three quarters。小数点读 point，后面逐位读。后接 of 时，动词跟 of 后的名词一致。",
+      "pattern": "基数词 + 序数词(s) + of + 名词；整数 + point + 逐个数字",
+      "examples": [
+        {
+          "en": "One third of the money was missing.",
+          "cn": "三分之一的钱不见了。"
+        },
+        {
+          "en": "Two fifths of the seats were empty.",
+          "cn": "五分之二的座位是空的。"
+        },
+        {
+          "en": "The parcel weighs one point two kilos.",
+          "cn": "包裹重一点二公斤。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Three quarter of the class is here.",
+          "right": "Three quarters of the class is here.",
+          "why": "分子大于 1，分母要加 -s。"
+        },
+        {
+          "wrong": "Two thirds of the shops is closed.",
+          "right": "Two thirds of the shops are closed.",
+          "why": "of 后面是复数 shops，动词用 are。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "numbers-and-units.g1.q1",
+          "stem": "Two ___ of the water was dirty.",
+          "cn": "",
+          "options": [
+            "three",
+            "thirds",
+            "threes",
+            "third"
+          ],
+          "answer": "thirds",
+          "explain": "三分之二：two thirds，分母加 -s。"
+        },
+        {
+          "id": "numbers-and-units.g1.q2",
+          "stem": "We say 4.25 as \"four ___ two five\".",
+          "cn": "",
+          "options": [
+            "dot of",
+            "point",
+            "and",
+            "comma"
+          ],
+          "answer": "point",
+          "explain": "小数点读 point。"
+        },
+        {
+          "id": "numbers-and-units.g1.q3",
+          "stem": "A quarter of the apples ___ bad.",
+          "cn": "",
+          "options": [
+            "is",
+            "has",
+            "was",
+            "were"
+          ],
+          "answer": "were",
+          "explain": "动词跟 apples 一致，用复数 were。"
+        }
+      ],
+      "related": [
+        "数量词"
+      ]
+    },
+    {
+      "id": "numbers-and-units.g2",
+      "title": "比率：a / an 和 per",
+      "explain": "说“每小时、每天、每公斤”，口语用 a / an：twice a week, fifty pounds an hour；正式或科技文里常用 per：per hour, per cent。per 后面用单数名词，不加冠词。中文“每”在前，英语先说数量，再说“每……”。",
+      "pattern": "数量 + a / an + 单位；数量 + per + 单位（单数）",
+      "examples": [
+        {
+          "en": "These grapes cost four pounds a kilo.",
+          "cn": "这些葡萄四英镑一公斤。"
+        },
+        {
+          "en": "My heart beats seventy times per minute.",
+          "cn": "我的心脏每分钟跳七十下。"
+        },
+        {
+          "en": "She earns twenty pounds an hour.",
+          "cn": "她每小时挣二十英镑。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The car does a hundred kilometres per a hour.",
+          "right": "The car does a hundred kilometres per hour.",
+          "why": "per 后面直接接单数名词。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "numbers-and-units.g2.q1",
+          "stem": "We meet three times ___ month.",
+          "cn": "",
+          "options": [
+            "an",
+            "a",
+            "the every",
+            "in"
+          ],
+          "answer": "a",
+          "explain": "“每月三次”是 three times a month。"
+        },
+        {
+          "id": "numbers-and-units.g2.q2",
+          "stem": "The machine makes ninety cups per ___.",
+          "cn": "",
+          "options": [
+            "hours",
+            "hour",
+            "the hour",
+            "an hour"
+          ],
+          "answer": "hour",
+          "explain": "per 后面用单数，不加冠词。"
+        },
+        {
+          "id": "numbers-and-units.g2.q3",
+          "stem": "He works eight hours ___ day.",
+          "cn": "",
+          "options": [
+            "an",
+            "of",
+            "a",
+            "for"
+          ],
+          "answer": "a",
+          "explain": "day 以辅音开头，用 a day。"
+        }
+      ],
+      "related": [
+        "数量词",
+        "冠词a/an"
+      ]
+    },
+    {
+      "id": "numbers-and-units.g3",
+      "title": "a ten-mile walk：数量加单位作定语",
+      "explain": "数量 + 单位放在名词前面当形容词用时，用连字符连起来，单位用单数：a three-day trip, a six-foot man。前面的 a 是给后面的名词的。放在 be 动词后面时，单位用复数，不用连字符：three days long。",
+      "pattern": "a + 数字-单位（单数） + 名词；be + 数字 + 单位（复数） + 形容词",
+      "examples": [
+        {
+          "en": "We had a three-day holiday in May.",
+          "cn": "五月我们放了三天假。"
+        },
+        {
+          "en": "He gave a ten-minute talk about bees.",
+          "cn": "他做了一个关于蜜蜂的十分钟演讲。"
+        },
+        {
+          "en": "The bridge is two kilometres long.",
+          "cn": "这座桥长两公里。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It was a five-hours journey.",
+          "right": "It was a five-hour journey.",
+          "why": "作定语时单位用单数。"
+        },
+        {
+          "wrong": "My son is seven-year-old.",
+          "right": "My son is seven years old.",
+          "why": "放在 is 后面，用复数 years，不用连字符。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "numbers-and-units.g3.q1",
+          "stem": "She has a ___ baby.",
+          "cn": "",
+          "options": [
+            "six months old",
+            "six-months-old",
+            "six-month-old",
+            "six month"
+          ],
+          "answer": "six-month-old",
+          "explain": "放在 baby 前，用连字符和单数 month。"
+        },
+        {
+          "id": "numbers-and-units.g3.q2",
+          "stem": "The wall is three ___ high.",
+          "cn": "",
+          "options": [
+            "metering",
+            "metre",
+            "metre-long",
+            "metres"
+          ],
+          "answer": "metres",
+          "explain": "在 be 后面，单位用复数。"
+        },
+        {
+          "id": "numbers-and-units.g3.q3",
+          "stem": "It's a ___ drive to the airport.",
+          "cn": "",
+          "options": [
+            "thirties minute",
+            "thirty-minute",
+            "thirty-minutes",
+            "thirty minutes"
+          ],
+          "answer": "thirty-minute",
+          "explain": "作定语，单位用单数并加连字符。"
+        }
+      ],
+      "related": [
+        "数量与尺寸表达"
+      ]
+    }
+  ]
+}

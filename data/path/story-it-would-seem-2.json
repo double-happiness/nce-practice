@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "id": "it-would-seem.st2",
+  "unit": "it-would-seem",
+  "title": "Take One Every Morning",
+  "titleCn": "每天早晨一粒",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "walter",
+      "name": "Walter"
+    },
+    {
+      "id": "okafor",
+      "name": "Dr Okafor"
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Walter had not slept properly since he retired. He was also prone to headaches.",
+      "cn": "沃尔特退休后就没睡过一个好觉，还容易头痛。"
+    },
+    {
+      "speaker": "walter",
+      "en": "I've tried everything, doctor. Nothing seems to work.",
+      "cn": "医生，我什么都试过了，似乎都不管用。"
+    },
+    {
+      "speaker": "okafor",
+      "en": "Then I'd like you to try these. Take one every morning, and walk to the park with it.",
+      "cn": "那我想让您试试这个。每天早上一粒，带着它走到公园再吃。"
+    },
+    {
+      "speaker": "walter",
+      "en": "To the park? Can't I take it in the kitchen?",
+      "cn": "走到公园？不能在厨房里吃吗？"
+    },
+    {
+      "speaker": "okafor",
+      "en": "It tends to work better in fresh air.",
+      "cn": "在新鲜空气里往往效果更好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The bottle had no label, only a note saying that the real one would follow by post.",
+      "cn": "药瓶上没有标签，只有一张便条，说正式的标签随后寄到。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After a week, Walter was sleeping six hours a night. After a month, his headaches had gone.",
+      "cn": "一周后，沃尔特每晚能睡六个小时。一个月后，他的头痛消失了。"
+    },
+    {
+      "speaker": "walter",
+      "en": "These pills are arguably the greatest invention since the wheel!",
+      "cn": "这些药片可以说是自轮子以来最伟大的发明！"
+    },
+    {
+      "speaker": "ruth",
+      "en": "You do look younger, Dad. What's in them?",
+      "cn": "爸，您看着真年轻了。里面是什么成分？"
+    },
+    {
+      "speaker": "walter",
+      "en": "Something very strong, presumably. I can feel it in my legs.",
+      "cn": "想必是很厉害的东西。我腿上都能感觉到。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the park he had met a man called Ivan, and they had started to play chess every day.",
+      "cn": "他在公园里认识了一个叫伊万的人，两人开始天天下棋。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then, one Friday, the label arrived. Walter put on his glasses and read it aloud.",
+      "cn": "后来，一个星期五，标签寄到了。沃尔特戴上眼镜，念了出来。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Contents: sugar. Active ingredient: Walter Briggs. Instructions: you can.",
+      "cn": "成分：糖。有效成分：沃尔特·布里格斯。用法：你可以的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was so angry that he walked to the clinic without his coat. It was three miles away.",
+      "cn": "他气得没穿外套就走去了诊所。那可有三英里远。"
+    },
+    {
+      "speaker": "walter",
+      "en": "You gave me sugar! You've made a fool of me!",
+      "cn": "您给我吃的是糖！您耍了我！"
+    },
+    {
+      "speaker": "okafor",
+      "en": "How did you get here, Mr Briggs?",
+      "cn": "布里格斯先生，您是怎么来的？"
+    },
+    {
+      "speaker": "walter",
+      "en": "I walked, of course. It only took me fifty minutes.",
+      "cn": "当然是走来的。只用了五十分钟。"
+    },
+    {
+      "speaker": "okafor",
+      "en": "In March, you appeared to have trouble with the stairs.",
+      "cn": "三月份的时候，您好像连上楼梯都吃力。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Walter opened his mouth, and then closed it again.",
+      "cn": "沃尔特张开嘴，又闭上了。"
+    },
+    {
+      "speaker": "okafor",
+      "en": "The pills did nothing. The walking, the chess and the fresh air may well have done the rest.",
+      "cn": "药片什么作用也没有。走路、下棋和新鲜空气，很可能才是真正起作用的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Walter thought about it for a long time. Finally, he put the empty bottle on the desk.",
+      "cn": "沃尔特想了很久。最后，他把空药瓶放到桌上。"
+    },
+    {
+      "speaker": "walter",
+      "en": "I'd like some more, please.",
+      "cn": "麻烦再给我开一些。"
+    },
+    {
+      "speaker": "okafor",
+      "en": "But you know it's only sugar now!",
+      "cn": "可您现在知道那只是糖了呀！"
+    },
+    {
+      "speaker": "walter",
+      "en": "They're not for me. Ivan's back is terrible, and he doesn't know he can.",
+      "cn": "不是给我的。伊万的背疼得厉害，他还不知道自己“可以”呢。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "it-would-seem.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "医生要沃尔特怎么吃药？",
+      "options": [
+        "Take it after a walk to the park",
+        "Take it in the kitchen before bed",
+        "Take it only when his head hurts"
+      ],
+      "answer": "Take it after a walk to the park",
+      "explain": "医生让他每天早上带着药走到公园再吃。"
+    },
+    {
+      "id": "it-would-seem.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这些药片可以说是自轮子以来最伟大的发明！",
+        "这些药片肯定比不上轮子这项发明！",
+        "这些药片说不定是用轮子做成的！"
+      ],
+      "answer": "这些药片可以说是自轮子以来最伟大的发明！",
+      "hideLine": 8,
+      "explain": "arguably 是“可以说”，since the wheel 是“自轮子以来”。"
+    },
+    {
+      "id": "it-would-seem.st2.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "药瓶里其实是什么？",
+      "options": [
+        "Strong sleeping pills",
+        "Sugar pills",
+        "Vitamins"
+      ],
+      "answer": "Sugar pills",
+      "explain": "标签上写着成分是糖，也就是安慰剂。"
+    },
+    {
+      "id": "it-would-seem.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "trouble",
+        "to have",
+        "the stairs.",
+        "In March,",
+        "with",
+        "appeared",
+        "you"
+      ],
+      "answers": [
+        "In March, you appeared to have trouble with the stairs."
+      ],
+      "hideLine": 18,
+      "explain": "appear 后面接 to do，have trouble with 是“在……上有困难”。"
+    },
+    {
+      "id": "it-would-seem.st2.c5",
+      "afterLine": 24,
+      "kind": "choice",
+      "prompt": "沃尔特为什么还要药片？",
+      "options": [
+        "He likes the taste of sugar.",
+        "He wants to help his friend.",
+        "He can't sleep again."
+      ],
+      "answer": "He wants to help his friend.",
+      "explain": "他说药不是给自己的，而是给背疼的伊万。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "headache",
+      "cn": "头痛"
+    },
+    {
+      "word": "label",
+      "cn": "标签"
+    },
+    {
+      "word": "ingredient",
+      "cn": "成分"
+    },
+    {
+      "word": "clinic",
+      "cn": "诊所"
+    },
+    {
+      "word": "chess",
+      "cn": "国际象棋"
+    },
+    {
+      "word": "pill",
+      "cn": "药片"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "never-before",
+  "points": [
+    {
+      "id": "never-before.g1",
+      "title": "否定词放句首：Never have I …",
+      "explain": "never、seldom、rarely、little、under no circumstances 等否定意味的词移到句首，后面要像问句一样倒装：助动词放在主语前。没有助动词就补 do、does、did，动词还原。hardly…when 和 no sooner…than 说“刚……就”，前半句常用 had done。这种句子正式，有感染力，日常聊天少用。",
+      "pattern": "否定词 + 助动词 / be + 主语 + 动词；Hardly had + 主语 + done + when …；No sooner had + 主语 + done + than …",
+      "examples": [
+        {
+          "en": "Seldom do we hear good news on a Monday.",
+          "cn": "我们很少在星期一听到好消息。"
+        },
+        {
+          "en": "Hardly had he sat down when the phone rang.",
+          "cn": "他刚坐下，电话就响了。"
+        },
+        {
+          "en": "Under no circumstances will they sell the farm.",
+          "cn": "他们无论如何都不会卖掉农场。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Never I have felt so small.",
+          "right": "Never have I felt so small.",
+          "why": "never 在句首，have 要放到主语 I 前面。"
+        },
+        {
+          "wrong": "No sooner had we left when it snowed.",
+          "right": "No sooner had we left than it snowed.",
+          "why": "sooner 是比较级，后面配 than；hardly 才配 when。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "never-before.g1.q1",
+          "stem": "Never ___ such a strange noise.",
+          "cn": "",
+          "options": [
+            "I heard",
+            "I have heard",
+            "have I heard",
+            "heard I"
+          ],
+          "answer": "have I heard",
+          "explain": "never 在句首，助动词 have 提到主语前。"
+        },
+        {
+          "id": "never-before.g1.q2",
+          "stem": "Rarely ___ he talk about his time in space.",
+          "cn": "",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "has"
+          ],
+          "answer": "does",
+          "explain": "talk 是原形，主语是 he，用 does。"
+        },
+        {
+          "id": "never-before.g1.q3",
+          "stem": "Hardly had we closed the door ___ the lights went out.",
+          "cn": "",
+          "options": [
+            "then",
+            "that",
+            "than",
+            "when"
+          ],
+          "answer": "when",
+          "explain": "hardly had … when … 是固定搭配。"
+        }
+      ],
+      "related": [
+        "倒装"
+      ]
+    },
+    {
+      "id": "never-before.g2",
+      "title": "不仅……而且……：Not only did they …, but they also …",
+      "explain": "Not only 放句首时，只有它后面的那半句倒装，but 后面照常用陈述语序。前半句没有助动词，就按时态补 do、does、did；有 be 就把 be 提前。also 放在后半句的动词前，也可以换成句末的 too 或 as well。",
+      "pattern": "Not only + 助动词 / be + 主语 + …, but + 主语 + also + 动词",
+      "examples": [
+        {
+          "en": "Not only did she win, but she also broke the record.",
+          "cn": "她不仅赢了，还打破了纪录。"
+        },
+        {
+          "en": "Not only is the suit heavy, but it is also hot.",
+          "cn": "这套宇航服不仅重，而且热。"
+        },
+        {
+          "en": "Not only can he fly planes, but he can also build them.",
+          "cn": "他不仅会开飞机，还会造飞机。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Not only he lost the map, but he also broke the radio.",
+          "right": "Not only did he lose the map, but he also broke the radio.",
+          "why": "not only 在句首要倒装，过去时补 did。"
+        },
+        {
+          "wrong": "Not only is it cheap, but is it also safe.",
+          "right": "Not only is it cheap, but it is also safe.",
+          "why": "but 后面不倒装。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "never-before.g2.q1",
+          "stem": "Not only ___ the rocket late, but it was also over budget.",
+          "cn": "",
+          "options": [
+            "was",
+            "had",
+            "did",
+            "is it"
+          ],
+          "answer": "was",
+          "explain": "late 是形容词，过去时用 was 提前。"
+        },
+        {
+          "id": "never-before.g2.q2",
+          "stem": "Not only did they find water, but ___ also found salt.",
+          "cn": "",
+          "options": [
+            "have they",
+            "were they",
+            "they",
+            "did they"
+          ],
+          "answer": "they",
+          "explain": "but 后面用陈述语序，不倒装。"
+        },
+        {
+          "id": "never-before.g2.q3",
+          "stem": "Not only does the robot walk, but it also ___.",
+          "cn": "",
+          "options": [
+            "talking",
+            "talks",
+            "does it talk",
+            "talk"
+          ],
+          "answer": "talks",
+          "explain": "后半句是正常语序，主语 it，用 talks。"
+        }
+      ],
+      "related": [
+        "倒装",
+        "并列结构"
+      ]
+    },
+    {
+      "id": "never-before.g3",
+      "title": "只有……才……：Only then did I …",
+      "explain": "only 加上时间、方式或条件放在句首，主句要倒装。注意倒装的是主句，only 后面从句的语序不变：Only when it was dark did we stop。如果 only 修饰的是主语，就不倒装：Only two people know。",
+      "pattern": "Only + 时间 / 方式 / 条件 + 助动词 / be + 主语 + 动词",
+      "examples": [
+        {
+          "en": "Only later did we understand the message.",
+          "cn": "后来我们才明白那条信息的意思。"
+        },
+        {
+          "en": "Only with a permit can you enter the site.",
+          "cn": "只有凭许可证才能进入现场。"
+        },
+        {
+          "en": "Only when the dust settled could they see the ship.",
+          "cn": "尘埃落定后，他们才看见飞船。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Only then I understood his plan.",
+          "right": "Only then did I understand his plan.",
+          "why": "only then 在句首，主句用 did 倒装。"
+        },
+        {
+          "wrong": "Only when did he call I felt safe.",
+          "right": "Only when he called did I feel safe.",
+          "why": "倒装的是主句，when 从句保持正常语序。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "never-before.g3.q1",
+          "stem": "Only after the meeting ___ the truth.",
+          "cn": "",
+          "options": [
+            "we learned",
+            "learned we",
+            "did we learn",
+            "we did learn"
+          ],
+          "answer": "did we learn",
+          "explain": "only 加时间在句首，主句倒装。"
+        },
+        {
+          "id": "never-before.g3.q2",
+          "stem": "Only by practising every day ___ you improve.",
+          "cn": "",
+          "options": [
+            "do be",
+            "are",
+            "have",
+            "will"
+          ],
+          "answer": "will",
+          "explain": "improve 是原形，前面用 will。"
+        },
+        {
+          "id": "never-before.g3.q3",
+          "stem": "Only three astronauts ___ on the station now.",
+          "cn": "",
+          "options": [
+            "have",
+            "are they",
+            "do",
+            "are"
+          ],
+          "answer": "are",
+          "explain": "only 修饰主语，不倒装，用 are。"
+        }
+      ],
+      "related": [
+        "倒装",
+        "状语从句"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "id": "they-warned-us.st2",
+  "unit": "they-warned-us",
+  "title": "The Man with the Notebook",
+  "titleCn": "记笔记的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "speaker",
+      "name": "Mr Stone"
+    },
+    {
+      "id": "wendy",
+      "name": "Wendy"
+    },
+    {
+      "id": "grey",
+      "name": "Man in a grey jumper"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Forty people came to the village hall for a talk about online scams.",
+      "cn": "四十个人来到村礼堂，听一场关于网络骗局的讲座。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The speaker wore a dark suit and a large police badge.",
+      "cn": "主讲人穿着深色西装，戴着一枚大大的警徽。"
+    },
+    {
+      "speaker": "speaker",
+      "en": "Good evening. My name is Inspector Stone, and I'm here to protect you.",
+      "cn": "晚上好。我是斯通督察，我是来保护大家的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the back row, a man in a grey jumper opened his notebook.",
+      "cn": "后排，一个穿灰毛衣的男人打开了笔记本。"
+    },
+    {
+      "speaker": "speaker",
+      "en": "First, never give your password to a stranger.",
+      "cn": "第一，绝不要把密码告诉陌生人。"
+    },
+    {
+      "speaker": "wendy",
+      "en": "That's very sensible.",
+      "cn": "这话很有道理。"
+    },
+    {
+      "speaker": "speaker",
+      "en": "Second, I advise you to move your savings to a safer account.",
+      "cn": "第二，我建议你们把存款转到更安全的账户。"
+    },
+    {
+      "speaker": "grey",
+      "en": "Excuse me. Which account would you recommend?",
+      "cn": "打扰一下，您推荐哪个账户？"
+    },
+    {
+      "speaker": "speaker",
+      "en": "The police have a special one. I'll pass round a form.",
+      "cn": "警方有一个专用账户。我来发一张表。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man in grey wrote quickly and turned the page.",
+      "cn": "灰毛衣男人飞快地写着，翻了一页。"
+    },
+    {
+      "speaker": "wendy",
+      "en": "You're writing a lot. Are you worried about your money?",
+      "cn": "您记了好多。您在担心自己的钱吗？"
+    },
+    {
+      "speaker": "grey",
+      "en": "No, I just like to spell everything correctly.",
+      "cn": "不是，我只是想把每个字都写对。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Wendy looked at the form. It asked for her card number and her password.",
+      "cn": "温迪看了看表格，上面要填卡号和密码。"
+    },
+    {
+      "speaker": "wendy",
+      "en": "Inspector, you warned us not to give our passwords to strangers.",
+      "cn": "督察，您刚提醒过我们不要把密码告诉陌生人。"
+    },
+    {
+      "speaker": "speaker",
+      "en": "Yes, but I'm not a stranger. We met ten minutes ago!",
+      "cn": "没错，可我不是陌生人啊。我们十分钟前就认识了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A few people laughed, but the speaker did not.",
+      "cn": "有几个人笑了，但主讲人没有笑。"
+    },
+    {
+      "speaker": "grey",
+      "en": "May I ask one more question? What's your badge number?",
+      "cn": "我能再问一个问题吗？您的警号是多少？"
+    },
+    {
+      "speaker": "speaker",
+      "en": "It's four, seven, one, two.",
+      "cn": "四七一二。"
+    },
+    {
+      "speaker": "grey",
+      "en": "How strange. That has been my number for nineteen years.",
+      "cn": "真奇怪。这个号码我用了十九年了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The hall went quiet while the man in grey took out a real badge.",
+      "cn": "礼堂安静下来，灰毛衣男人掏出了一枚真正的警徽。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Two officers were already standing at the door.",
+      "cn": "两名警察已经站在门口了。"
+    },
+    {
+      "speaker": "grey",
+      "en": "Well done, Mr Stone. That was the most useful talk I've ever heard.",
+      "cn": "讲得好，斯通先生。这是我听过最有用的一场讲座。"
+    },
+    {
+      "speaker": "wendy",
+      "en": "So who is going to give the real talk?",
+      "cn": "那真正的讲座由谁来讲呢？"
+    },
+    {
+      "speaker": "grey",
+      "en": "I think you've all just had it.",
+      "cn": "我想你们刚才已经听完了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "they-warned-us.st2.c1",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "主讲人想让听众做什么？",
+      "options": [
+        "Move their savings to a special account.",
+        "Change their passwords that evening.",
+        "Buy a new computer."
+      ],
+      "answer": "Move their savings to a special account.",
+      "explain": "他建议大家把存款转到一个“警方专用账户”。"
+    },
+    {
+      "id": "they-warned-us.st2.c2",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "是的，我只是想把所有的钱都存好。",
+        "不是，我只是喜欢把故事都讲对。",
+        "不是，我只是想把每个字都写对。"
+      ],
+      "answer": "不是，我只是想把每个字都写对。",
+      "hideLine": 12,
+      "explain": "spell everything correctly 是把每个词都拼写正确。"
+    },
+    {
+      "id": "they-warned-us.st2.c3",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "是什么让温迪起了疑心？",
+      "options": [
+        "The man in grey laughed at her.",
+        "The form asked for her password.",
+        "The speaker arrived late."
+      ],
+      "answer": "The form asked for her password.",
+      "explain": "主讲人刚说别把密码给陌生人，表格却要填密码。"
+    },
+    {
+      "id": "they-warned-us.st2.c4",
+      "afterLine": 23,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "going",
+        "the",
+        "So",
+        "give",
+        "is",
+        "talk?",
+        "who",
+        "to",
+        "real"
+      ],
+      "answers": [
+        "So who is going to give the real talk?"
+      ],
+      "hideLine": 23,
+      "explain": "who 在这里作主语，后面直接接 is going to，不用调换语序。"
+    },
+    {
+      "id": "they-warned-us.st2.c5",
+      "afterLine": 24,
+      "kind": "choice",
+      "prompt": "最后一句话是什么意思？",
+      "options": [
+        "Wendy had to give the talk herself.",
+        "They had learned the lesson by seeing a real scam.",
+        "The talk would start again next week."
+      ],
+      "answer": "They had learned the lesson by seeing a real scam.",
+      "explain": "大家亲眼看到了骗局，这本身就是最好的一课。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "badge",
+      "cn": "警徽；徽章"
+    },
+    {
+      "word": "inspector",
+      "cn": "督察"
+    },
+    {
+      "word": "jumper",
+      "cn": "毛衣"
+    },
+    {
+      "word": "savings",
+      "cn": "存款"
+    },
+    {
+      "word": "notebook",
+      "cn": "笔记本"
+    }
+  ]
+}

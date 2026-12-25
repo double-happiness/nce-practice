@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "should-you-require",
+  "points": [
+    {
+      "id": "should-you-require.g1",
+      "title": "省去 if 的倒装条件",
+      "explain": "去掉 if，把 should、had、were 提到主语前，语气更正式。Should you need… 等于 If you need…；Had we known… 等于 If we had known…；Were we to… 等于 If we were to…。if 和倒装不能同时出现。",
+      "pattern": "Should / Had / Were + 主语 + …, 主句",
+      "examples": [
+        {
+          "en": "Should you need a receipt, please ask at the desk.",
+          "cn": "如需收据，请向前台索取。"
+        },
+        {
+          "en": "Had they read the contract, they would not have signed it.",
+          "cn": "他们要是读过合同，就不会签字了。"
+        },
+        {
+          "en": "Were the bridge to close, the village would be cut off.",
+          "cn": "假如那座桥封闭，村子就会与外界隔绝。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "If should you need help, call us.",
+          "right": "Should you need help, call us.",
+          "why": "倒装已经代替了 if，两者只留一个。"
+        },
+        {
+          "wrong": "Had we knew the price, we would have left.",
+          "right": "Had we known the price, we would have left.",
+          "why": "这是过去完成时的倒装，had 后面用过去分词。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "should-you-require.g1.q1",
+          "stem": "___ you have any complaints, please contact the manager.",
+          "cn": "",
+          "options": [
+            "Were",
+            "Should",
+            "Had",
+            "Did"
+          ],
+          "answer": "Should",
+          "explain": "句子指将来可能发生的事，用 Should you have…。"
+        },
+        {
+          "id": "should-you-require.g1.q2",
+          "stem": "___ I known about the strike, I would have taken a taxi.",
+          "cn": "",
+          "options": [
+            "If",
+            "Had",
+            "Were",
+            "Should"
+          ],
+          "answer": "Had",
+          "explain": "主句是 would have taken，指过去，用 Had I known。"
+        },
+        {
+          "id": "should-you-require.g1.q3",
+          "stem": "___ the factory to close, two hundred people would lose their jobs.",
+          "cn": "",
+          "options": [
+            "Had",
+            "Were",
+            "Should",
+            "If"
+          ],
+          "answer": "Were",
+          "explain": "后面有 to close，用 Were + 主语 + to do。"
+        }
+      ],
+      "related": [
+        "倒装",
+        "虚拟条件句"
+      ]
+    },
+    {
+      "id": "should-you-require.g2",
+      "title": "正式与非正式：同一个意思两套说法",
+      "explain": "正式信函多用单个动词，不用口语里的短语动词和缩写。同一封信语体要一致：前面写 I am writing to inquire，后面就别写 Give me a shout。正式不等于复杂，说清楚最重要。",
+      "pattern": "start → commence；get → receive；tell → notify；about → regarding",
+      "examples": [
+        {
+          "en": "We regret to inform you that the tour has been cancelled.",
+          "cn": "很遗憾地通知您，该行程已取消。"
+        },
+        {
+          "en": "The course commences on 3 March.",
+          "cn": "课程于三月三日开始。"
+        },
+        {
+          "en": "Thank you for your letter regarding the broken lift.",
+          "cn": "感谢您就电梯故障一事来信。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Dear Sir, I wanna ask about the price.",
+          "right": "Dear Sir, I am writing to inquire about the price.",
+          "why": "正式信里不用 wanna 这类口语。"
+        },
+        {
+          "wrong": "We will notify to you next week.",
+          "right": "We will notify you next week.",
+          "why": "notify 直接接人，不加 to。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "should-you-require.g2.q1",
+          "stem": "Formal letter: We ___ you that the office will close on Friday.",
+          "cn": "",
+          "options": [
+            "wanna tell",
+            "wish to notify",
+            "wish notify",
+            "are gonna tell"
+          ],
+          "answer": "wish to notify",
+          "explain": "正式信用 wish to notify，不用口语缩写；wish 后面要有 to。"
+        },
+        {
+          "id": "should-you-require.g2.q2",
+          "stem": "I am writing with ___ to your advertisement of 6 June.",
+          "cn": "",
+          "options": [
+            "regarding",
+            "regards for",
+            "regard",
+            "regarded"
+          ],
+          "answer": "regard",
+          "explain": "with regard to 是固定的正式说法。"
+        },
+        {
+          "id": "should-you-require.g2.q3",
+          "stem": "Formal letter: I look forward to ___ from you.",
+          "cn": "",
+          "options": [
+            "hearing",
+            "heard",
+            "hear",
+            "be hearing"
+          ],
+          "answer": "hearing",
+          "explain": "look forward to 的 to 是介词，后面用 -ing。"
+        }
+      ],
+      "related": [
+        "词汇辨析"
+      ]
+    },
+    {
+      "id": "should-you-require.g3",
+      "title": "正式信函里的被动和名词化",
+      "explain": "正式信函常把“谁做的”放到后面或省掉，用被动说事情；也常把动词变成名词，如 when we receive 变成 on receipt of。语气显得客观、有距离。但责任人很重要时，不要用被动把它藏起来。",
+      "pattern": "A refund will be issued…；on receipt of + 名词",
+      "examples": [
+        {
+          "en": "Your application has been received.",
+          "cn": "您的申请已收到。"
+        },
+        {
+          "en": "Payment is required on receipt of the goods.",
+          "cn": "收到货物后须付款。"
+        },
+        {
+          "en": "All complaints will be dealt with within ten days.",
+          "cn": "所有投诉将在十日内处理。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Your letter has received.",
+          "right": "Your letter has been received.",
+          "why": "信是“被收到”，要用 has been received。"
+        },
+        {
+          "wrong": "On receive of your order, we will call you.",
+          "right": "On receipt of your order, we will call you.",
+          "why": "on 后面用名词 receipt，不用动词 receive。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "should-you-require.g3.q1",
+          "stem": "A full refund will be ___ within seven days.",
+          "cn": "",
+          "options": [
+            "to issue",
+            "issue",
+            "issued",
+            "issuing"
+          ],
+          "answer": "issued",
+          "explain": "will be 后面用过去分词构成被动。"
+        },
+        {
+          "id": "should-you-require.g3.q2",
+          "stem": "On ___ of your payment, we will send the tickets.",
+          "cn": "",
+          "options": [
+            "received",
+            "recipe",
+            "receipt",
+            "receive"
+          ],
+          "answer": "receipt",
+          "explain": "介词 on 后面用名词 receipt；recipe 是“菜谱”。"
+        },
+        {
+          "id": "should-you-require.g3.q3",
+          "stem": "Smoking is not ___ anywhere in the building.",
+          "cn": "",
+          "options": [
+            "permitted",
+            "permitting",
+            "permit",
+            "permission"
+          ],
+          "answer": "permitted",
+          "explain": "is not permitted 表示“不允许”，用被动。"
+        }
+      ],
+      "related": [
+        "被动语态",
+        "动名词复合结构"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "for-instance",
+  "points": [
+    {
+      "id": "for-instance.g1",
+      "title": "such as / like / for instance",
+      "explain": "三个都能举例，位置不同。such as 和 like 紧跟在总称后面，接名词或 -ing；like 更口语。for instance 等于 for example，可以引出整个句子，放句首、句中都行，前后用逗号。所以 such as 不能放在句首引出句子。例子没有列完，末尾也不用再加 and so on。",
+      "pattern": "总称 + such as / like + 名词 / -ing；For instance, + 句子",
+      "examples": [
+        {
+          "en": "She grows herbs such as mint and basil.",
+          "cn": "她种薄荷、罗勒这类香草。"
+        },
+        {
+          "en": "Habits like biting your nails are hard to break.",
+          "cn": "咬指甲这样的习惯很难改。"
+        },
+        {
+          "en": "Some birds never fly. For instance, penguins only swim.",
+          "cn": "有些鸟从来不飞，比如企鹅只会游泳。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Such as, you can walk to work.",
+          "right": "For instance, you can walk to work.",
+          "why": "引出整个句子用 For instance，不用 Such as。"
+        },
+        {
+          "wrong": "I like fruits, such as I like mangoes.",
+          "right": "I like fruit such as mangoes.",
+          "why": "such as 后面只接名词或 -ing，不接句子。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "for-instance.g1.q1",
+          "stem": "He plays several instruments, ___ the violin and the drums.",
+          "cn": "",
+          "options": [
+            "as",
+            "so as",
+            "such",
+            "such as"
+          ],
+          "answer": "such as",
+          "explain": "总称 instruments 后面列举，用 such as。"
+        },
+        {
+          "id": "for-instance.g1.q2",
+          "stem": "You can save water easily. ___, take shorter showers.",
+          "cn": "",
+          "options": [
+            "Example",
+            "For instance",
+            "Like",
+            "Such as"
+          ],
+          "answer": "For instance",
+          "explain": "后面是完整的句子，用 For instance。"
+        },
+        {
+          "id": "for-instance.g1.q3",
+          "stem": "I enjoy quiet hobbies such as ___.",
+          "cn": "",
+          "options": [
+            "paint",
+            "painted",
+            "painting",
+            "to paint"
+          ],
+          "answer": "painting",
+          "explain": "such as 后面的动词用 -ing。"
+        }
+      ],
+      "related": [
+        "连接词",
+        "动名词"
+      ]
+    },
+    {
+      "id": "for-instance.g2",
+      "title": "“尤其”：especially / in particular",
+      "explain": "especially 放在要强调的内容前面，后面可以接名词、介词短语或从句：especially at night。in particular 多放在被强调的词后面：one song in particular，也可以放在句首，用逗号隔开。注意 especially 一般不放在句首作“尤其是”，中文“尤其是我妈妈”要跟在前一句后面说。",
+      "pattern": "…, especially + 名词 / 介词短语 / 从句；名词 + in particular",
+      "examples": [
+        {
+          "en": "My feet hurt, especially when it rains.",
+          "cn": "我脚疼，尤其是下雨的时候。"
+        },
+        {
+          "en": "Everyone was kind, the nurses in particular.",
+          "cn": "大家都很好，特别是护士们。"
+        },
+        {
+          "en": "He is good with children, especially shy ones.",
+          "cn": "他很会和孩子相处，尤其是害羞的孩子。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Everyone laughed. Especially my mother laughed.",
+          "right": "Everyone laughed, especially my mother.",
+          "why": "especially 引出的内容接在前一句后面，不单独起句。"
+        },
+        {
+          "wrong": "I like this song particular.",
+          "right": "I like this song in particular.",
+          "why": "固定说法是 in particular，不能少 in。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "for-instance.g2.q1",
+          "stem": "The beach gets busy, ___ at weekends.",
+          "cn": "",
+          "options": [
+            "particular",
+            "in special",
+            "especially",
+            "special"
+          ],
+          "answer": "especially",
+          "explain": "修饰介词短语 at weekends，用副词 especially。"
+        },
+        {
+          "id": "for-instance.g2.q2",
+          "stem": "Are you looking for anything in ___?",
+          "cn": "",
+          "options": [
+            "especially",
+            "particular",
+            "particularly",
+            "special"
+          ],
+          "answer": "particular",
+          "explain": "in particular 是固定搭配。"
+        },
+        {
+          "id": "for-instance.g2.q3",
+          "stem": "I miss home, especially ___ I'm ill.",
+          "cn": "",
+          "options": [
+            "what",
+            "which",
+            "that",
+            "when"
+          ],
+          "answer": "when",
+          "explain": "especially 后面接时间从句，用 when。"
+        }
+      ],
+      "related": [
+        "连接词"
+      ]
+    },
+    {
+      "id": "for-instance.g3",
+      "title": "点明和换种说法：namely / that is",
+      "explain": "namely 表示“具体来说就是”，后面把刚才没说明的人或物全部点出来，不是举例。that is (to say) 表示“也就是说”，用来解释或说得更准确。such as 只举几个例子，namely 要把所有的都说出来。写法上，前面用逗号，that is 后面通常也加逗号。",
+      "pattern": "概括的说法, namely + 全部内容；…, that is (to say), + 解释",
+      "examples": [
+        {
+          "en": "Three students were late, namely Ann, Leo and Sam.",
+          "cn": "有三名学生迟到，就是安、利奥和萨姆。"
+        },
+        {
+          "en": "The museum is free, that is, you pay nothing to get in.",
+          "cn": "博物馆是免费的，也就是说进门不用付钱。"
+        },
+        {
+          "en": "He has one weakness, namely chocolate.",
+          "cn": "他有一个弱点，那就是巧克力。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have two sisters, such as Mary and Jane.",
+          "right": "I have two sisters, namely Mary and Jane.",
+          "why": "两个全说出来了，不是举例，用 namely。"
+        },
+        {
+          "wrong": "She is a vet, it is an animal doctor.",
+          "right": "She is a vet, that is, an animal doctor.",
+          "why": "解释前面的词用 that is，不用 it is。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "for-instance.g3.q1",
+          "stem": "We visited two countries, ___ Peru and Chile.",
+          "cn": "",
+          "options": [
+            "namely",
+            "for instance",
+            "such as",
+            "especially"
+          ],
+          "answer": "namely",
+          "explain": "two 的内容全部点出来了，用 namely，不是举例。"
+        },
+        {
+          "id": "for-instance.g3.q2",
+          "stem": "Please come at noon, ___, at twelve o'clock.",
+          "cn": "",
+          "options": [
+            "it is",
+            "such as",
+            "this is",
+            "that is"
+          ],
+          "answer": "that is",
+          "explain": "换一种说法解释 noon，用 that is。"
+        },
+        {
+          "id": "for-instance.g3.q3",
+          "stem": "Only one key opens this door, ___ the gold one.",
+          "cn": "",
+          "options": [
+            "name",
+            "named",
+            "such as",
+            "namely"
+          ],
+          "answer": "namely",
+          "explain": "唯一的一把点明了，用 namely。"
+        }
+      ],
+      "related": [
+        "同位语"
+      ]
+    }
+  ]
+}

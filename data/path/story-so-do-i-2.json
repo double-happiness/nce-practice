@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "so-do-i.st2",
+  "unit": "so-do-i",
+  "title": "Two Letters",
+  "titleCn": "两封信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "george",
+      "name": "George"
+    },
+    {
+      "id": "walter",
+      "name": "Walter"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "George and Walter were neighbours, and neither of them had ever said sorry.",
+      "cn": "乔治和沃尔特是邻居，两个人谁都没说过对不起。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In June they argued about a tree.",
+      "cn": "六月，他们为一棵树吵了起来。"
+    },
+    {
+      "speaker": "walter",
+      "en": "Your apples fall on my car!",
+      "cn": "你的苹果总砸在我车上！"
+    },
+    {
+      "speaker": "george",
+      "en": "And your car stands under my apples!",
+      "cn": "是你的车总停在我的苹果下面！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, they didn't speak for eleven weeks.",
+      "cn": "从那以后，他们十一个星期没说话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Both of them were lonely, and both of them were too stubborn to knock.",
+      "cn": "两人都很孤单，又都太固执，不肯去敲门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One night George sat down and wrote a letter. It took him three hours.",
+      "cn": "一天晚上，乔治坐下来写了封信，花了三个小时。"
+    },
+    {
+      "speaker": "george",
+      "en": "\"Dear Walter, I was selfish. Please forgive me.\"",
+      "cn": "“亲爱的沃尔特，是我自私，请原谅我。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the same night, on the other side of the wall, Walter was writing too.",
+      "cn": "同一个晚上，墙的另一边，沃尔特也在写信。"
+    },
+    {
+      "speaker": "walter",
+      "en": "\"Dear George, I like your apples. The car is ugly anyway.\"",
+      "cn": "“亲爱的乔治，我喜欢你的苹果。反正那辆车也很丑。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They posted their letters the next morning and waited.",
+      "cn": "第二天早上，他们把信寄出去，然后等着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nothing happened for four days, because the postman was new.",
+      "cn": "四天过去了，什么也没发生，因为邮递员是新来的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had put George's letter in George's box, and Walter's letter in Walter's box.",
+      "cn": "他把乔治的信放进了乔治的信箱，把沃尔特的信放进了沃尔特的信箱。"
+    },
+    {
+      "speaker": "george",
+      "en": "He sent it back! He didn't even open it!",
+      "cn": "他把信退回来了！连拆都没拆！"
+    },
+    {
+      "speaker": "walter",
+      "en": "He sent it back! What a stubborn old man!",
+      "cn": "他把信退回来了！真是个倔老头！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Both doors opened at the same moment, and both men held up a letter.",
+      "cn": "两扇门同时打开，两个人都举着一封信。"
+    },
+    {
+      "speaker": "george",
+      "en": "Why did you send this back?",
+      "cn": "你为什么把这个退回来？"
+    },
+    {
+      "speaker": "walter",
+      "en": "I didn't. Why did you send this one back?",
+      "cn": "我没有。你又为什么把这封退回来？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Each of them took the other's letter and read it slowly, twice.",
+      "cn": "他们各自拿过对方的信，慢慢地读了两遍。"
+    },
+    {
+      "speaker": "walter",
+      "en": "I will never say this again, George, so listen carefully.",
+      "cn": "乔治，这话我不会再说第二遍，你听好了。"
+    },
+    {
+      "speaker": "george",
+      "en": "Neither will I. Come in. I've made an apple pie.",
+      "cn": "我也不会。进来吧，我做了苹果派。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "so-do-i.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "两个人为什么吵架？",
+      "options": [
+        "Apples fell on Walter's car.",
+        "George sold his car.",
+        "Walter cut down the tree."
+      ],
+      "answer": "Apples fell on Walter's car.",
+      "explain": "乔治树上的苹果掉在沃尔特的车上。"
+    },
+    {
+      "id": "so-do-i.st2.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "me.",
+        "Please",
+        "forgive"
+      ],
+      "answers": [
+        "Please forgive me."
+      ],
+      "hideLine": 8,
+      "explain": "please 放在动词前，forgive 后面接宾语 me。"
+    },
+    {
+      "id": "so-do-i.st2.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "邮递员做错了什么？",
+      "options": [
+        "He opened the letters.",
+        "He lost both letters.",
+        "He gave each man his own letter."
+      ],
+      "answer": "He gave each man his own letter.",
+      "explain": "两封信都回到了写信人自己的信箱里。"
+    },
+    {
+      "id": "so-do-i.st2.c4",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他把信退回来了！真是个倔老头！",
+        "他把信撕掉了！真是个自私的老头！",
+        "他把信收下了！真是个好老头！"
+      ],
+      "answer": "他把信退回来了！真是个倔老头！",
+      "hideLine": 15,
+      "explain": "sent it back 是“退回来”，stubborn 是“固执的”。"
+    },
+    {
+      "id": "so-do-i.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "最后两个人怎么样了？",
+      "options": [
+        "They cut down the tree.",
+        "They wrote more letters.",
+        "They made up."
+      ],
+      "answer": "They made up.",
+      "explain": "读完对方的信，乔治请沃尔特进门吃苹果派，和好了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "argue",
+      "cn": "争吵"
+    },
+    {
+      "word": "stubborn",
+      "cn": "固执的"
+    },
+    {
+      "word": "selfish",
+      "cn": "自私的"
+    },
+    {
+      "word": "forgive",
+      "cn": "原谅"
+    },
+    {
+      "word": "post",
+      "cn": "邮寄"
+    },
+    {
+      "word": "lonely",
+      "cn": "孤单的"
+    },
+    {
+      "word": "send back",
+      "cn": "退回"
+    }
+  ]
+}

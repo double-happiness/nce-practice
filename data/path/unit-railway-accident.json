@@ -1,0 +1,1965 @@
+{
+  "format": 1,
+  "id": "railway-accident",
+  "title": "信号灯为什么没亮",
+  "cefr": "B2",
+  "grammar": [
+    "复习 must have done / can't have done：根据证据推断事故经过。",
+    "复习各时态被动语态：was evacuated / had been ignored / should be replaced。"
+  ],
+  "words": [
+    {
+      "word": "derail",
+      "pos": "v.",
+      "cn": "（使）出轨",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "fatigue",
+      "pos": "n.",
+      "cn": "疲劳",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "overcrowding",
+      "pos": "n.",
+      "cn": "过度拥挤",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "recur",
+      "pos": "v.",
+      "cn": "再次发生",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "sabotage",
+      "pos": "n.",
+      "cn": "蓄意破坏",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "investigator",
+      "pos": "n.",
+      "cn": "调查员",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "reconstruct",
+      "pos": "v.",
+      "cn": "重现；还原（经过）",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "first-aider",
+      "pos": "n.",
+      "cn": "急救员",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "collision",
+      "pos": "n.",
+      "cn": "碰撞",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "extinguisher",
+      "pos": "n.",
+      "cn": "灭火器",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "wreckage",
+      "pos": "n.",
+      "cn": "残骸",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "incident",
+      "pos": "n.",
+      "cn": "事件；事故",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "mechanical",
+      "pos": "adj.",
+      "cn": "机械的",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "evacuate",
+      "pos": "v.",
+      "cn": "疏散；撤离",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "negligence",
+      "pos": "n.",
+      "cn": "疏忽；过失",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "unsafe",
+      "pos": "adj.",
+      "cn": "不安全的",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "come off the rails",
+      "cn": "脱轨",
+      "level": 1
+    },
+    {
+      "en": "must have failed",
+      "cn": "一定是失灵了",
+      "level": 2
+    },
+    {
+      "en": "can't have seen the signal",
+      "cn": "不可能看到信号",
+      "level": 2
+    },
+    {
+      "en": "be treated for shock",
+      "cn": "因受惊接受治疗",
+      "level": 1
+    },
+    {
+      "en": "a series of small errors",
+      "cn": "一连串小失误",
+      "level": 3
+    },
+    {
+      "en": "ignore repeated warnings",
+      "cn": "无视多次警告",
+      "level": 3
+    },
+    {
+      "en": "make sure it never recurs",
+      "cn": "确保它不再发生",
+      "level": 4
+    },
+    {
+      "en": "the official report found",
+      "cn": "官方报告认定",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "railway-accident.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "A goods train derailed near the tunnel.",
+      "cn": "一列货运火车在隧道附近出轨了。",
+      "altEn": [
+        "A freight train derailed near the tunnel.",
+        "Near the tunnel, a goods train derailed."
+      ],
+      "avoid": [],
+      "target": [
+        "derail"
+      ],
+      "reviewWords": [
+        "derail"
+      ],
+      "tiles": [
+        "a",
+        "goods",
+        "train",
+        "derailed",
+        "near",
+        "the",
+        "tunnel"
+      ],
+      "extraTiles": [
+        "good",
+        "derailing"
+      ],
+      "cloze": {
+        "stem": "A goods train ___ near the tunnel.",
+        "answer": "derailed",
+        "distractors": [
+          "derailing",
+          "derail",
+          "derailment"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The last two carriages came off the rails.",
+      "cn": "最后两节车厢脱轨了。",
+      "altEn": [
+        "The last two carriages left the rails.",
+        "The two carriages at the back came off the rails."
+      ],
+      "avoid": [],
+      "target": [
+        "come off the rails"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "last",
+        "two",
+        "carriages",
+        "came",
+        "off",
+        "the",
+        "rails"
+      ],
+      "extraTiles": [
+        "come",
+        "latest"
+      ],
+      "cloze": {
+        "stem": "The last two carriages came ___ the rails.",
+        "answer": "off",
+        "distractors": [
+          "of",
+          "away",
+          "out"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Six passengers were treated for shock.",
+      "cn": "六名乘客因受惊接受了治疗。",
+      "altEn": [
+        "Doctors treated six passengers for shock.",
+        "Six passengers received treatment for shock."
+      ],
+      "avoid": [],
+      "target": [
+        "be treated for shock"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "six",
+        "passengers",
+        "were",
+        "treated",
+        "for",
+        "shock"
+      ],
+      "extraTiles": [
+        "treating",
+        "shocked"
+      ],
+      "cloze": {
+        "stem": "Six passengers were ___ for shock.",
+        "answer": "treated",
+        "distractors": [
+          "treating",
+          "treat",
+          "treats"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The green light never came on.",
+      "cn": "绿灯一直没有亮。",
+      "altEn": [
+        "The green light did not come on at all.",
+        "The green light never turned on."
+      ],
+      "avoid": [],
+      "target": [
+        "came"
+      ],
+      "reviewWords": [
+        "come"
+      ],
+      "tiles": [
+        "the",
+        "green",
+        "light",
+        "never",
+        "came",
+        "on"
+      ],
+      "extraTiles": [
+        "come",
+        "ever"
+      ],
+      "cloze": {
+        "stem": "The green light never ___ on.",
+        "answer": "came",
+        "distractors": [
+          "come",
+          "coming",
+          "been"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The guard grabbed a fire extinguisher.",
+      "cn": "列车员抓起了一个灭火器。",
+      "altEn": [
+        "The guard picked up a fire extinguisher quickly.",
+        "The guard seized a fire extinguisher."
+      ],
+      "avoid": [],
+      "target": [
+        "extinguisher"
+      ],
+      "reviewWords": [
+        "extinguisher"
+      ],
+      "tiles": [
+        "the",
+        "guard",
+        "grabbed",
+        "a",
+        "fire",
+        "extinguisher"
+      ],
+      "extraTiles": [
+        "grabbing",
+        "an"
+      ],
+      "cloze": {
+        "stem": "The guard ___ a fire extinguisher.",
+        "answer": "grabbed",
+        "distractors": [
+          "grabbing",
+          "grab",
+          "grabber"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "A first-aider was already on board.",
+      "cn": "车上已经有一名急救员。",
+      "altEn": [
+        "There was already a first-aider on board.",
+        "There was already a first-aider on the train."
+      ],
+      "avoid": [],
+      "target": [
+        "first-aider"
+      ],
+      "reviewWords": [
+        "first-aider"
+      ],
+      "tiles": [
+        "a",
+        "first-aider",
+        "was",
+        "already",
+        "on",
+        "board"
+      ],
+      "extraTiles": [
+        "were",
+        "in"
+      ],
+      "cloze": {
+        "stem": "A first-aider was already on ___.",
+        "answer": "board",
+        "distractors": [
+          "boarding",
+          "bored",
+          "broad"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The platform was unsafe because of overcrowding.",
+      "cn": "站台因过度拥挤而不安全。",
+      "altEn": [
+        "Because of overcrowding, the platform was unsafe.",
+        "The platform was unsafe because it was overcrowded."
+      ],
+      "avoid": [],
+      "target": [
+        "overcrowding",
+        "unsafe"
+      ],
+      "reviewWords": [
+        "overcrowding",
+        "unsafe"
+      ],
+      "tiles": [
+        "the",
+        "platform",
+        "was",
+        "unsafe",
+        "because",
+        "of",
+        "overcrowding"
+      ],
+      "extraTiles": [
+        "due",
+        "safety"
+      ],
+      "cloze": {
+        "stem": "The platform was unsafe because of ___.",
+        "answer": "overcrowding",
+        "distractors": [
+          "overcrowded",
+          "crowded",
+          "crowd"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Investigators arrived before sunrise.",
+      "cn": "调查员在日出之前就到了。",
+      "altEn": [
+        "The investigators got there before sunrise.",
+        "Before sunrise, investigators arrived."
+      ],
+      "avoid": [],
+      "target": [
+        "investigator"
+      ],
+      "reviewWords": [
+        "investigator"
+      ],
+      "tiles": [
+        "Investigators",
+        "arrived",
+        "before",
+        "sunrise"
+      ],
+      "extraTiles": [
+        "investigates",
+        "until"
+      ],
+      "cloze": {
+        "stem": "___ arrived before sunrise.",
+        "answer": "Investigators",
+        "distractors": [
+          "Investigates",
+          "Investigating",
+          "Investigate"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Trains have run safely here for decades.",
+      "cn": "几十年来，火车在这里一直安全运行。",
+      "altEn": [
+        "For decades, trains have run safely here.",
+        "Trains have been running safely here for decades."
+      ],
+      "avoid": [],
+      "target": [
+        "safely"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "trains",
+        "have",
+        "run",
+        "safely",
+        "here",
+        "for",
+        "decades"
+      ],
+      "extraTiles": [
+        "safe",
+        "since"
+      ],
+      "cloze": {
+        "stem": "Trains have run ___ here for decades.",
+        "answer": "safely",
+        "distractors": [
+          "safe",
+          "safety",
+          "safer"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Several rails had been replaced that week.",
+      "cn": "那一周有几段铁轨刚换过。",
+      "altEn": [
+        "Several rails had been changed that week.",
+        "That week, several rails had been replaced."
+      ],
+      "avoid": [],
+      "target": [
+        "replaced"
+      ],
+      "reviewWords": [
+        "replace"
+      ],
+      "tiles": [
+        "several",
+        "rails",
+        "had",
+        "been",
+        "replaced",
+        "that",
+        "week"
+      ],
+      "extraTiles": [
+        "has",
+        "replacing"
+      ],
+      "cloze": {
+        "stem": "Several rails had been ___ that week.",
+        "answer": "replaced",
+        "distractors": [
+          "replacing",
+          "replace",
+          "replaces"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "At ten past six, the signal must have failed.",
+      "cn": "六点十分，信号灯一定失灵了。",
+      "altEn": [
+        "The signal must have failed at ten past six.",
+        "At ten past six, the signal must have stopped working."
+      ],
+      "avoid": [],
+      "target": [
+        "must have failed"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "at",
+        "ten",
+        "past",
+        "six",
+        "the",
+        "signal",
+        "must",
+        "have",
+        "failed"
+      ],
+      "extraTiles": [
+        "failing",
+        "passed"
+      ],
+      "cloze": {
+        "stem": "At ten past six, the signal must have ___.",
+        "answer": "failed",
+        "distractors": [
+          "failing",
+          "fail",
+          "failure"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The driver can't have seen the signal through the smoke.",
+      "cn": "隔着浓烟，司机不可能看到信号。",
+      "altEn": [
+        "Through the smoke, the driver can't have seen the signal.",
+        "The driver couldn't have seen the signal through the smoke."
+      ],
+      "avoid": [],
+      "target": [
+        "can't have seen the signal"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "driver",
+        "can't",
+        "have",
+        "seen",
+        "the",
+        "signal",
+        "through",
+        "the",
+        "smoke"
+      ],
+      "extraTiles": [
+        "saw",
+        "mustn't"
+      ],
+      "cloze": {
+        "stem": "The driver can't have ___ the signal through the smoke.",
+        "answer": "seen",
+        "distractors": [
+          "saw",
+          "see",
+          "seeing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "Two minutes later, the emergency brakes were applied.",
+      "cn": "两分钟后，紧急刹车被启动了。",
+      "altEn": [
+        "The emergency brakes were applied two minutes later.",
+        "Two minutes later, someone applied the emergency brakes."
+      ],
+      "avoid": [],
+      "target": [
+        "applied"
+      ],
+      "reviewWords": [
+        "apply"
+      ],
+      "tiles": [
+        "two",
+        "minutes",
+        "later",
+        "the",
+        "emergency",
+        "brakes",
+        "were",
+        "applied"
+      ],
+      "extraTiles": [
+        "applying",
+        "latest"
+      ],
+      "cloze": {
+        "stem": "Two minutes later, the emergency brakes were ___.",
+        "answer": "applied",
+        "distractors": [
+          "applying",
+          "apply",
+          "applies"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "By then, the train had already passed the red light.",
+      "cn": "那时，列车已经越过了红灯。",
+      "altEn": [
+        "The train had already passed the red light by then.",
+        "By then, the train had already gone through a red light."
+      ],
+      "avoid": [],
+      "target": [
+        "passed"
+      ],
+      "reviewWords": [
+        "pass"
+      ],
+      "tiles": [
+        "by",
+        "then",
+        "the",
+        "train",
+        "had",
+        "already",
+        "passed",
+        "the",
+        "red",
+        "light"
+      ],
+      "extraTiles": [
+        "past",
+        "until"
+      ],
+      "cloze": {
+        "stem": "By then, the train had already ___ the red light.",
+        "answer": "passed",
+        "distractors": [
+          "passing",
+          "pass",
+          "past"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "All the passengers were evacuated within half an hour.",
+      "cn": "所有乘客在半小时内疏散完毕。",
+      "altEn": [
+        "Within half an hour, all the passengers were evacuated.",
+        "All of the passengers were evacuated within half an hour."
+      ],
+      "avoid": [],
+      "target": [
+        "evacuate"
+      ],
+      "reviewWords": [
+        "evacuate"
+      ],
+      "tiles": [
+        "all",
+        "the",
+        "passengers",
+        "were",
+        "evacuated",
+        "within",
+        "half",
+        "an",
+        "hour"
+      ],
+      "extraTiles": [
+        "evacuating",
+        "by"
+      ],
+      "cloze": {
+        "stem": "All the passengers were ___ within half an hour.",
+        "answer": "evacuated",
+        "distractors": [
+          "evacuating",
+          "evacuate",
+          "evacuates"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Someone must have opened the doors by hand.",
+      "cn": "一定是有人用手打开了车门。",
+      "altEn": [
+        "Somebody must have opened the doors by hand.",
+        "The doors must have been opened by hand."
+      ],
+      "avoid": [],
+      "target": [
+        "opened"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "someone",
+        "must",
+        "have",
+        "opened",
+        "the",
+        "doors",
+        "by",
+        "hand"
+      ],
+      "extraTiles": [
+        "hands",
+        "opening"
+      ],
+      "cloze": {
+        "stem": "Someone must have ___ the doors by hand.",
+        "answer": "opened",
+        "distractors": [
+          "opening",
+          "open",
+          "opens"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "The mobile network was down, so nobody could call for help.",
+      "cn": "手机网络中断了，所以没人能打电话求救。",
+      "altEn": [
+        "Nobody could call for help because the mobile network was down.",
+        "The mobile network was down, so no one could call for help."
+      ],
+      "avoid": [],
+      "target": [
+        "down"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "mobile",
+        "network",
+        "was",
+        "down",
+        "so",
+        "nobody",
+        "could",
+        "call",
+        "for",
+        "help"
+      ],
+      "extraTiles": [
+        "due",
+        "anybody"
+      ],
+      "cloze": {
+        "stem": "The mobile network was ___, so nobody could call for help.",
+        "answer": "down",
+        "distractors": [
+          "under",
+          "downward",
+          "beneath"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The collision was recorded by a camera on the bridge.",
+      "cn": "桥上的摄像头录下了碰撞过程。",
+      "altEn": [
+        "A camera on the bridge recorded the collision.",
+        "The collision was filmed by a camera on the bridge."
+      ],
+      "avoid": [],
+      "target": [
+        "collision"
+      ],
+      "reviewWords": [
+        "collision"
+      ],
+      "tiles": [
+        "the",
+        "collision",
+        "was",
+        "recorded",
+        "by",
+        "a",
+        "camera",
+        "on",
+        "the",
+        "bridge"
+      ],
+      "extraTiles": [
+        "recording",
+        "into"
+      ],
+      "cloze": {
+        "stem": "The collision was ___ by a camera on the bridge.",
+        "answer": "recorded",
+        "distractors": [
+          "recording",
+          "record",
+          "records"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The wreckage had to be lifted by two cranes.",
+      "cn": "残骸必须用两台起重机吊走。",
+      "altEn": [
+        "Two cranes were needed to lift the wreckage.",
+        "Two cranes had to lift the wreckage."
+      ],
+      "avoid": [],
+      "target": [
+        "wreckage"
+      ],
+      "reviewWords": [
+        "wreckage"
+      ],
+      "tiles": [
+        "the",
+        "wreckage",
+        "had",
+        "to",
+        "be",
+        "lifted",
+        "by",
+        "two",
+        "cranes"
+      ],
+      "extraTiles": [
+        "lifting",
+        "of"
+      ],
+      "cloze": {
+        "stem": "The wreckage had to be ___ by two cranes.",
+        "answer": "lifted",
+        "distractors": [
+          "lifting",
+          "lift",
+          "lifts"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The line was not reopened until the following Thursday.",
+      "cn": "直到下一个星期四，线路才重新开放。",
+      "altEn": [
+        "The line did not reopen until the following Thursday.",
+        "It was not until the following Thursday that the line was reopened."
+      ],
+      "avoid": [],
+      "target": [
+        "until"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "line",
+        "was",
+        "not",
+        "reopened",
+        "until",
+        "the",
+        "following",
+        "Thursday"
+      ],
+      "extraTiles": [
+        "unless",
+        "reopening"
+      ],
+      "cloze": {
+        "stem": "The line was not reopened ___ the following Thursday.",
+        "answer": "until",
+        "distractors": [
+          "since",
+          "unless",
+          "during"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "It was caused by a series of small errors.",
+      "cn": "事故是由一连串小失误造成的。",
+      "altEn": [
+        "A series of small errors caused it.",
+        "It was the result of a series of small errors."
+      ],
+      "avoid": [],
+      "target": [
+        "a series of small errors"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "it",
+        "was",
+        "caused",
+        "by",
+        "a",
+        "series",
+        "of",
+        "small",
+        "errors"
+      ],
+      "extraTiles": [
+        "serious",
+        "causing"
+      ],
+      "cloze": {
+        "stem": "It was ___ by a series of small errors.",
+        "answer": "caused",
+        "distractors": [
+          "causing",
+          "cause",
+          "causes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The manager had ignored repeated warnings about the wiring.",
+      "cn": "经理无视了多次有关线路的警告。",
+      "altEn": [
+        "The manager had ignored several warnings about the wiring.",
+        "Repeated warnings about the wiring had been ignored by the manager."
+      ],
+      "avoid": [],
+      "target": [
+        "ignore repeated warnings"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "manager",
+        "had",
+        "ignored",
+        "repeated",
+        "warnings",
+        "about",
+        "the",
+        "wiring"
+      ],
+      "extraTiles": [
+        "have",
+        "repeat"
+      ],
+      "cloze": {
+        "stem": "The manager had ignored ___ warnings about the wiring.",
+        "answer": "repeated",
+        "distractors": [
+          "repeating",
+          "repeat",
+          "repetition"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Fatigue is as dangerous as alcohol.",
+      "cn": "疲劳和酒精一样危险。",
+      "altEn": [
+        "Fatigue is just as dangerous as alcohol.",
+        "Being tired is as dangerous as drinking alcohol."
+      ],
+      "avoid": [],
+      "target": [
+        "fatigue"
+      ],
+      "reviewWords": [
+        "fatigue"
+      ],
+      "tiles": [
+        "fatigue",
+        "is",
+        "as",
+        "dangerous",
+        "as",
+        "alcohol"
+      ],
+      "extraTiles": [
+        "than",
+        "danger"
+      ],
+      "cloze": {
+        "stem": "Fatigue is as ___ as alcohol.",
+        "answer": "dangerous",
+        "distractors": [
+          "danger",
+          "dangerously",
+          "endangered"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "The operator had been on duty for fifteen hours.",
+      "cn": "操作员已经连续值班十五个小时。",
+      "altEn": [
+        "The operator had been working for fifteen hours.",
+        "The operator had been on duty for fifteen hours without a break."
+      ],
+      "avoid": [],
+      "target": [
+        "duty"
+      ],
+      "reviewWords": [
+        "duty"
+      ],
+      "tiles": [
+        "the",
+        "operator",
+        "had",
+        "been",
+        "on",
+        "duty",
+        "for",
+        "fifteen",
+        "hours"
+      ],
+      "extraTiles": [
+        "since",
+        "in"
+      ],
+      "cloze": {
+        "stem": "The operator had been on ___ for fifteen hours.",
+        "answer": "duty",
+        "distractors": [
+          "job",
+          "dutiful",
+          "obligation"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Mechanical failure was ruled out on the second day.",
+      "cn": "第二天，机械故障就被排除了。",
+      "altEn": [
+        "On the second day, mechanical failure was ruled out.",
+        "They ruled out mechanical failure on the second day."
+      ],
+      "avoid": [],
+      "target": [
+        "mechanical"
+      ],
+      "reviewWords": [
+        "mechanical"
+      ],
+      "tiles": [
+        "mechanical",
+        "failure",
+        "was",
+        "ruled",
+        "out",
+        "on",
+        "the",
+        "second",
+        "day"
+      ],
+      "extraTiles": [
+        "rule",
+        "off"
+      ],
+      "cloze": {
+        "stem": "Mechanical failure was ___ out on the second day.",
+        "answer": "ruled",
+        "distractors": [
+          "ruling",
+          "rule",
+          "rules"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "At first, the police suspected sabotage.",
+      "cn": "起初，警方怀疑是有人蓄意破坏。",
+      "altEn": [
+        "The police suspected sabotage at first.",
+        "At first, the police thought it was sabotage."
+      ],
+      "avoid": [],
+      "target": [
+        "sabotage"
+      ],
+      "reviewWords": [
+        "sabotage"
+      ],
+      "tiles": [
+        "at",
+        "first",
+        "the",
+        "police",
+        "suspected",
+        "sabotage"
+      ],
+      "extraTiles": [
+        "firstly",
+        "suspicious"
+      ],
+      "cloze": {
+        "stem": "At first, the police ___ sabotage.",
+        "answer": "suspected",
+        "distractors": [
+          "suspecting",
+          "suspicion",
+          "suspicious"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "A bird must have built its nest inside the signal box.",
+      "cn": "一定是有只鸟在信号箱里筑了巢。",
+      "altEn": [
+        "A bird must have made its nest inside the signal box.",
+        "There must have been a bird's nest inside the signal box."
+      ],
+      "avoid": [],
+      "target": [
+        "built"
+      ],
+      "reviewWords": [
+        "build"
+      ],
+      "tiles": [
+        "a",
+        "bird",
+        "must",
+        "have",
+        "built",
+        "its",
+        "nest",
+        "inside",
+        "the",
+        "signal",
+        "box"
+      ],
+      "extraTiles": [
+        "building",
+        "it's"
+      ],
+      "cloze": {
+        "stem": "A bird must have ___ its nest inside the signal box.",
+        "answer": "built",
+        "distractors": [
+          "building",
+          "build",
+          "builds"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The cable had been chewed through by mice.",
+      "cn": "电缆被老鼠咬断了。",
+      "altEn": [
+        "Mice had chewed through the cable.",
+        "Mice had bitten through the cable."
+      ],
+      "avoid": [],
+      "target": [
+        "chewed"
+      ],
+      "reviewWords": [
+        "chew"
+      ],
+      "tiles": [
+        "the",
+        "cable",
+        "had",
+        "been",
+        "chewed",
+        "through",
+        "by",
+        "mice"
+      ],
+      "extraTiles": [
+        "chewing",
+        "have"
+      ],
+      "cloze": {
+        "stem": "The cable had been ___ through by mice.",
+        "answer": "chewed",
+        "distractors": [
+          "chewing",
+          "chew",
+          "chews"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The official report found no evidence of negligence.",
+      "cn": "官方报告认定，没有证据表明存在疏忽。",
+      "altEn": [
+        "No evidence of negligence was found in the official report.",
+        "According to the official report, there was no evidence of negligence."
+      ],
+      "avoid": [],
+      "target": [
+        "negligence",
+        "the official report found"
+      ],
+      "reviewWords": [
+        "negligence"
+      ],
+      "tiles": [
+        "the",
+        "official",
+        "report",
+        "found",
+        "no",
+        "evidence",
+        "of",
+        "negligence"
+      ],
+      "extraTiles": [
+        "any",
+        "negligent"
+      ],
+      "cloze": {
+        "stem": "The official report found no ___ of negligence.",
+        "answer": "evidence",
+        "distractors": [
+          "evident",
+          "evidently",
+          "proven"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "If the alarm had worked, the incident would have been avoided.",
+      "cn": "要是警报正常工作，这起事故就能避免。",
+      "altEn": [
+        "The incident would have been avoided if the alarm had worked.",
+        "If the alarm had worked, the incident could have been avoided."
+      ],
+      "avoid": [],
+      "target": [
+        "incident"
+      ],
+      "reviewWords": [
+        "incident"
+      ],
+      "tiles": [
+        "if",
+        "the",
+        "alarm",
+        "had",
+        "worked",
+        "the",
+        "incident",
+        "would",
+        "have",
+        "been",
+        "avoided"
+      ],
+      "extraTiles": [
+        "has",
+        "avoiding"
+      ],
+      "cloze": {
+        "stem": "If the alarm had worked, the incident would have been ___.",
+        "answer": "avoided",
+        "distractors": [
+          "avoiding",
+          "avoid",
+          "avoids"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "All signals should be tested at least once a month.",
+      "cn": "所有信号灯每月至少应检测一次。",
+      "altEn": [
+        "Every signal should be tested at least once a month.",
+        "We should test all signals at least once a month."
+      ],
+      "avoid": [],
+      "target": [
+        "tested"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "all",
+        "signals",
+        "should",
+        "be",
+        "tested",
+        "at",
+        "least",
+        "once",
+        "a",
+        "month"
+      ],
+      "extraTiles": [
+        "less",
+        "testing"
+      ],
+      "cloze": {
+        "stem": "All signals should be ___ at least once a month.",
+        "answer": "tested",
+        "distractors": [
+          "testing",
+          "test",
+          "tests"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "No operator should be asked to work more than ten hours.",
+      "cn": "不应要求任何操作员工作超过十小时。",
+      "altEn": [
+        "Operators should not be asked to work more than ten hours.",
+        "No operator should have to work more than ten hours."
+      ],
+      "avoid": [],
+      "target": [
+        "asked"
+      ],
+      "reviewWords": [
+        "ask"
+      ],
+      "tiles": [
+        "no",
+        "operator",
+        "should",
+        "be",
+        "asked",
+        "to",
+        "work",
+        "more",
+        "than",
+        "ten",
+        "hours"
+      ],
+      "extraTiles": [
+        "asking",
+        "most"
+      ],
+      "cloze": {
+        "stem": "No operator should be ___ to work more than ten hours.",
+        "answer": "asked",
+        "distractors": [
+          "asking",
+          "ask",
+          "asks"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Old cables need to be replaced before winter.",
+      "cn": "旧电缆必须在冬天之前换掉。",
+      "altEn": [
+        "Old cables need replacing before winter.",
+        "Before winter, old cables need to be replaced."
+      ],
+      "avoid": [],
+      "target": [
+        "replaced"
+      ],
+      "reviewWords": [
+        "replace"
+      ],
+      "tiles": [
+        "old",
+        "cables",
+        "need",
+        "to",
+        "be",
+        "replaced",
+        "before",
+        "winter"
+      ],
+      "extraTiles": [
+        "needs",
+        "until"
+      ],
+      "cloze": {
+        "stem": "Old cables need to be ___ before winter.",
+        "answer": "replaced",
+        "distractors": [
+          "replacing",
+          "replace",
+          "replaces"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Staff must be trained to evacuate a train in the dark.",
+      "cn": "员工必须接受在黑暗中疏散列车的培训。",
+      "altEn": [
+        "Staff must be taught how to evacuate a train in the dark.",
+        "Staff have to be trained to evacuate a train in the dark."
+      ],
+      "avoid": [],
+      "target": [
+        "evacuate"
+      ],
+      "reviewWords": [
+        "evacuate"
+      ],
+      "tiles": [
+        "staff",
+        "must",
+        "be",
+        "trained",
+        "to",
+        "evacuate",
+        "a",
+        "train",
+        "in",
+        "the",
+        "dark"
+      ],
+      "extraTiles": [
+        "training",
+        "darkly"
+      ],
+      "cloze": {
+        "stem": "Staff must be ___ to evacuate a train in the dark.",
+        "answer": "trained",
+        "distractors": [
+          "training",
+          "train",
+          "trains"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Warnings should never be left unanswered.",
+      "cn": "绝不能对警告置之不理。",
+      "altEn": [
+        "Warnings should never be ignored.",
+        "Warnings must never be left unanswered."
+      ],
+      "avoid": [],
+      "target": [
+        "left"
+      ],
+      "reviewWords": [
+        "left"
+      ],
+      "tiles": [
+        "warnings",
+        "should",
+        "never",
+        "be",
+        "left",
+        "unanswered"
+      ],
+      "extraTiles": [
+        "ever",
+        "leave"
+      ],
+      "cloze": {
+        "stem": "Warnings should never be ___ unanswered.",
+        "answer": "left",
+        "distractors": [
+          "leaving",
+          "leave",
+          "leaves"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We must make sure that it never recurs.",
+      "cn": "我们必须确保这种事不再发生。",
+      "altEn": [
+        "We must make sure it never recurs.",
+        "We must make sure that it never happens again."
+      ],
+      "avoid": [],
+      "target": [
+        "recur",
+        "make sure it never recurs"
+      ],
+      "reviewWords": [
+        "recur"
+      ],
+      "tiles": [
+        "we",
+        "must",
+        "make",
+        "sure",
+        "that",
+        "it",
+        "never",
+        "recurs"
+      ],
+      "extraTiles": [
+        "recur",
+        "surely"
+      ],
+      "cloze": {
+        "stem": "We must make sure that it never ___.",
+        "answer": "recurs",
+        "distractors": [
+          "recurring",
+          "recur",
+          "recurrence"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "A clear timeline helps to reconstruct what happened.",
+      "cn": "清晰的时间线有助于还原事情经过。",
+      "altEn": [
+        "A clear timeline helps reconstruct what happened.",
+        "A clear timeline helps us to reconstruct what happened."
+      ],
+      "avoid": [],
+      "target": [
+        "reconstruct"
+      ],
+      "reviewWords": [
+        "reconstruct"
+      ],
+      "tiles": [
+        "a",
+        "clear",
+        "timeline",
+        "helps",
+        "to",
+        "reconstruct",
+        "what",
+        "happened"
+      ],
+      "extraTiles": [
+        "clearly",
+        "happen"
+      ],
+      "cloze": {
+        "stem": "A clear timeline helps to ___ what happened.",
+        "answer": "reconstruct",
+        "distractors": [
+          "reconstructed",
+          "reconstructing",
+          "reconstructs"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Passengers ought to be told where the emergency exits are.",
+      "cn": "应当告诉乘客紧急出口在哪里。",
+      "altEn": [
+        "Passengers should be told where the emergency exits are.",
+        "We ought to tell passengers where the emergency exits are."
+      ],
+      "avoid": [],
+      "target": [
+        "told"
+      ],
+      "reviewWords": [
+        "tell"
+      ],
+      "tiles": [
+        "passengers",
+        "ought",
+        "to",
+        "be",
+        "told",
+        "where",
+        "the",
+        "emergency",
+        "exits",
+        "are"
+      ],
+      "extraTiles": [
+        "telling",
+        "say"
+      ],
+      "cloze": {
+        "stem": "Passengers ought to be ___ where the emergency exits are.",
+        "answer": "told",
+        "distractors": [
+          "telling",
+          "tell",
+          "said"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "It would be cheaper to prevent accidents than to pay for them.",
+      "cn": "预防事故比为事故买单更省钱。",
+      "altEn": [
+        "Preventing accidents would be cheaper than paying for them.",
+        "It would cost less to prevent accidents than to pay for them."
+      ],
+      "avoid": [],
+      "target": [
+        "prevent"
+      ],
+      "reviewWords": [
+        "prevent"
+      ],
+      "tiles": [
+        "it",
+        "would",
+        "be",
+        "cheaper",
+        "to",
+        "prevent",
+        "accidents",
+        "than",
+        "to",
+        "pay",
+        "for",
+        "them"
+      ],
+      "extraTiles": [
+        "cheapest",
+        "then"
+      ],
+      "cloze": {
+        "stem": "It would be cheaper to ___ accidents than to pay for them.",
+        "answer": "prevent",
+        "distractors": [
+          "prevented",
+          "preventing",
+          "prevents"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "railway-accident.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "These changes will only work if they are properly funded.",
+      "cn": "这些改革只有得到充足资金才会奏效。",
+      "altEn": [
+        "These changes will work only if they are properly funded.",
+        "Only if they are properly funded will these changes work."
+      ],
+      "avoid": [],
+      "target": [
+        "properly"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "these",
+        "changes",
+        "will",
+        "only",
+        "work",
+        "if",
+        "they",
+        "are",
+        "properly",
+        "funded"
+      ],
+      "extraTiles": [
+        "proper",
+        "unless"
+      ],
+      "cloze": {
+        "stem": "These changes will only work if they are ___ funded.",
+        "answer": "properly",
+        "distractors": [
+          "proper",
+          "improper",
+          "property"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

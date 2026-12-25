@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "rules-at-work.st2",
+  "unit": "rules-at-work",
+  "title": "The Kitchen Window",
+  "titleCn": "厨房的窗户",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "frank",
+      "name": "Frank"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ruth was the new supervisor at a small boat factory by the sea.",
+      "cn": "露丝是海边一家小船厂的新主管。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was an old list of rules on the wall.",
+      "cn": "墙上有一张旧的规定清单。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"Rule nine. The kitchen window must stay closed at lunchtime.\" Why?",
+      "cn": "“第九条：午餐时间厨房的窗户必须关着。”为什么？"
+    },
+    {
+      "speaker": "ben",
+      "en": "Nobody knows. We've always followed it.",
+      "cn": "没人知道，我们一直都照做。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Is there anybody who remembers the reason?",
+      "cn": "有没有人还记得原因？"
+    },
+    {
+      "speaker": "ben",
+      "en": "Maybe Frank. But he has already retired, and he never answers his phone.",
+      "cn": "也许弗兰克记得，但他已经退休了，而且从来不接电话。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "It's thirty degrees in there! People ought to have some fresh air.",
+      "cn": "里面有三十度！大家应该透透气。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She took a pen and crossed out rule nine. Everybody clapped.",
+      "cn": "她拿起笔划掉了第九条。大家都鼓起掌来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day was hot, and the staff opened the window at noon.",
+      "cn": "第二天很热，中午员工们打开了窗户。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben put forty fish sandwiches on the table and went to call the others.",
+      "cn": "本把四十个鱼肉三明治放到桌上，然后去叫其他人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When they came back, the kitchen was full of seagulls.",
+      "cn": "他们回来时，厨房里全是海鸥。"
+    },
+    {
+      "speaker": "ben",
+      "en": "They're eating everything! One of them is in the sink!",
+      "cn": "它们把什么都吃了！还有一只在水槽里！"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Now I understand rule nine.",
+      "cn": "现在我明白第九条了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Just then, an old man with a stick appeared at the door. It was Frank.",
+      "cn": "就在这时，一位拄着拐杖的老人出现在门口。是弗兰克。"
+    },
+    {
+      "speaker": "frank",
+      "en": "I could hear those birds from my garden. Who opened the window?",
+      "cn": "我在自家花园里就听见那些鸟叫了。谁开的窗？"
+    },
+    {
+      "speaker": "ruth",
+      "en": "I did. Why didn't you write the reason next to the rule?",
+      "cn": "是我。您为什么不在规定旁边写上原因呢？"
+    },
+    {
+      "speaker": "frank",
+      "en": "I did. Look at the back of the list.",
+      "cn": "我写了。你看看清单的背面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruth turned the paper over. It said, \"Look out for the birds, you fools.\"",
+      "cn": "露丝把纸翻过来，上面写着：“当心鸟，傻瓜们。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That afternoon, she bought a net for the window and wrote a new rule.",
+      "cn": "那天下午，她给窗户买了一张网，又写了一条新规定。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "\"Rule one. Always turn the page.\"",
+      "cn": "“第一条：一定要翻到背面看看。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "rules-at-work.st2.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "关于第九条规定，员工们知道什么？",
+      "options": [
+        "They follow it, but don't know the reason.",
+        "They wrote it last week.",
+        "They have never seen it."
+      ],
+      "answer": "They follow it, but don't know the reason.",
+      "explain": "本说没人知道原因，但一直照做。"
+    },
+    {
+      "id": "rules-at-work.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她拿起笔划掉了第九条。大家都鼓起掌来。",
+        "她拿起笔划掉了第十条。没有人说话。",
+        "她拿起笔写下了第九条。大家都笑了。"
+      ],
+      "answer": "她拿起笔划掉了第九条。大家都鼓起掌来。",
+      "hideLine": 8,
+      "explain": "cross out 是“划掉”，clap 是“鼓掌”。"
+    },
+    {
+      "id": "rules-at-work.st2.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "大家回来时看到了什么？",
+      "options": [
+        "The sandwiches were too hot.",
+        "The window was broken.",
+        "Birds were eating the lunch."
+      ],
+      "answer": "Birds were eating the lunch.",
+      "explain": "厨房里全是海鸥，正在吃三明治。"
+    },
+    {
+      "id": "rules-at-work.st2.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "didn't",
+        "rule?",
+        "write",
+        "the",
+        "to",
+        "next",
+        "Why",
+        "you",
+        "reason",
+        "the"
+      ],
+      "answers": [
+        "Why didn't you write the reason next to the rule?"
+      ],
+      "hideLine": 16,
+      "explain": "why 后面接 didn't，再接主语 you 和动词原形 write。"
+    },
+    {
+      "id": "rules-at-work.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "露丝从这件事里学到了什么？",
+      "options": [
+        "Never eat fish at work.",
+        "Find the reason before you change a rule.",
+        "Close every window at night."
+      ],
+      "answer": "Find the reason before you change a rule.",
+      "explain": "原因就写在背面，她没看就取消了规定，所以新规定提醒大家先翻过来看。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "rule",
+      "cn": "规定"
+    },
+    {
+      "word": "cross out",
+      "cn": "划掉"
+    },
+    {
+      "word": "clap",
+      "cn": "鼓掌"
+    },
+    {
+      "word": "seagull",
+      "cn": "海鸥"
+    },
+    {
+      "word": "sink",
+      "cn": "水槽"
+    },
+    {
+      "word": "fool",
+      "cn": "傻瓜"
+    },
+    {
+      "word": "net",
+      "cn": "网"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "id": "so-that-everyone.st1",
+  "unit": "so-that-everyone",
+  "title": "The Blindfold Test",
+  "titleCn": "蒙眼测试",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    },
+    {
+      "id": "karl",
+      "name": "Karl"
+    },
+    {
+      "id": "mr-dent",
+      "name": "Mr Dent"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Rosa had won three prizes for her new doorbell.",
+      "cn": "罗莎设计的新门铃已经拿了三个奖。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "It has six buttons, so that it can play six different songs.",
+      "cn": "它有六个按钮，可以放六首不同的歌。"
+    },
+    {
+      "speaker": "karl",
+      "en": "It's beautiful. But is it easy to use for a blind person?",
+      "cn": "很漂亮。可是盲人用起来方便吗？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Of course! I designed it for everyone.",
+      "cn": "当然！我是为所有人设计的。"
+    },
+    {
+      "speaker": "karl",
+      "en": "Then try it yourself, with this scarf over your eyes.",
+      "cn": "那你自己试试，用这条围巾蒙上眼睛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa laughed, covered her eyes and walked out into the street.",
+      "cn": "罗莎笑着蒙上眼睛，走到了街上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She counted her steps, found a door and felt for the button.",
+      "cn": "她数着步子，找到一扇门，伸手去摸按钮。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was so small that she almost missed it.",
+      "cn": "按钮太小了，她差点没摸到。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "That's strange. I don't remember this song at all.",
+      "cn": "奇怪，我一点都不记得有这首曲子。"
+    },
+    {
+      "speaker": "mr-dent",
+      "en": "Good morning. Are you selling scarves?",
+      "cn": "早上好。您是卖围巾的吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa pulled off the scarf. She was standing at the wrong house.",
+      "cn": "罗莎一把扯下围巾。她站在了别人家门口。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I'm so sorry! I was testing my own doorbell, and I rang yours.",
+      "cn": "真对不起！我在测试自己设计的门铃，结果按了您家的。"
+    },
+    {
+      "speaker": "mr-dent",
+      "en": "Don't worry. I lost my sight ten years ago, so I've done that many times.",
+      "cn": "没关系。我十年前失明了，这种事我干过好多回。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rosa went red. Then she asked him to come and try her bell.",
+      "cn": "罗莎脸红了，接着她请他去试试自己的门铃。"
+    },
+    {
+      "speaker": "mr-dent",
+      "en": "Six buttons? I only want to ring the bell, not start a band.",
+      "cn": "六个按钮？我只想按个门铃，又不是要组乐队。"
+    },
+    {
+      "speaker": "karl",
+      "en": "He's right. What if there was just one big one?",
+      "cn": "他说得对。要是只留一个大按钮呢？"
+    },
+    {
+      "speaker": "mr-dent",
+      "en": "With a rough edge, so that my fingers can find it in the cold.",
+      "cn": "边缘要粗糙些，这样冷天里我的手指也能摸到。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They worked together all summer, and the new bell had no songs at all.",
+      "cn": "他们一起忙了整个夏天，新门铃一首歌也没有。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It didn't win any prizes, but every house on the street bought one.",
+      "cn": "它没有得奖，但街上每家每户都买了一个。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "It's such a simple bell that I can find it with my eyes shut.",
+      "cn": "这门铃简单到我闭着眼睛都能找到。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "so-that-everyone.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "卡尔要罗莎做什么？",
+      "options": [
+        "Choose a new song.",
+        "Test the doorbell without seeing.",
+        "Ask a blind person to help."
+      ],
+      "answer": "Test the doorbell without seeing.",
+      "explain": "with this scarf over your eyes 是用围巾蒙住眼睛。"
+    },
+    {
+      "id": "so-that-everyone.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "almost",
+        "small",
+        "It",
+        "it.",
+        "she",
+        "so",
+        "missed",
+        "that",
+        "was"
+      ],
+      "answers": [
+        "It was so small that she almost missed it."
+      ],
+      "hideLine": 8,
+      "explain": "so + 形容词 + that + 结果，small 放在 so 后面。"
+    },
+    {
+      "id": "so-that-everyone.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "曲子为什么听着陌生？",
+      "options": [
+        "Karl had changed the song.",
+        "The doorbell was broken.",
+        "It wasn't her doorbell."
+      ],
+      "answer": "It wasn't her doorbell.",
+      "explain": "She was standing at the wrong house，按的是别人家的门铃。"
+    },
+    {
+      "id": "so-that-everyone.st1.c4",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "六个按钮？我只想按个门铃，又不是要组乐队。",
+        "六个按钮？我只想组个乐队，不想按门铃。",
+        "六首歌？我只会敲门，不会唱歌。"
+      ],
+      "answer": "六个按钮？我只想按个门铃，又不是要组乐队。",
+      "hideLine": 15,
+      "explain": "only want to ring the bell 是“只想按门铃”，not start a band 是“不是要组乐队”。"
+    },
+    {
+      "id": "so-that-everyone.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "新门铃和原来的相比怎么样？",
+      "options": [
+        "It is simpler but more useful.",
+        "It is prettier but more expensive.",
+        "It plays more songs."
+      ],
+      "answer": "It is simpler but more useful.",
+      "explain": "新门铃没有歌，也没得奖，但家家都买了。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "doorbell",
+      "cn": "门铃"
+    },
+    {
+      "word": "scarf",
+      "cn": "围巾"
+    },
+    {
+      "word": "blind",
+      "cn": "失明的"
+    },
+    {
+      "word": "sight",
+      "cn": "视力"
+    },
+    {
+      "word": "rough",
+      "cn": "粗糙的"
+    },
+    {
+      "word": "edge",
+      "cn": "边缘"
+    }
+  ]
+}

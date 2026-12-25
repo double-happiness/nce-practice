@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "id": "places-where.st2",
+  "unit": "places-where",
+  "title": "Visitor Number Three",
+  "titleCn": "第三位访客",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "maya",
+      "name": "Maya"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "hill",
+      "name": "Mrs Hill"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Maya wrote a blog about the birds she saw from her window.",
+      "cn": "玛雅写博客，记录她从窗口看到的鸟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After two years, it had exactly three visitors.",
+      "cn": "两年过去了，访客不多不少，正好三位。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Number one is you, and number two is me.",
+      "cn": "第一位是你自己，第二位是我。"
+    },
+    {
+      "speaker": "maya",
+      "en": "I know. But who is number three?",
+      "cn": "我知道。可第三位是谁呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Number three used the name Red Pen, and always came on Sunday evening.",
+      "cn": "第三位的用户名叫“红笔”，总是星期天晚上来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Red Pen never said hello, but left short, strange comments.",
+      "cn": "“红笔”从不打招呼，只留下简短奇怪的评论。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Listen to this one. \"Comma after however.\"",
+      "cn": "你听这条：“however 后面加逗号。”"
+    },
+    {
+      "speaker": "ben",
+      "en": "Maybe it's a robot whose job is grammar.",
+      "cn": "也许是个专管语法的机器人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Maya lost her job, and for a month she wrote nothing.",
+      "cn": "后来玛雅丢了工作，整整一个月什么都没写。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the fourth Sunday, a longer comment appeared.",
+      "cn": "到了第四个星期天，出现了一条长一些的评论。"
+    },
+    {
+      "speaker": "maya",
+      "en": "\"Where are the birds? This is the only page I look forward to.\"",
+      "cn": "“鸟儿们去哪儿了？这是我唯一盼着看的网页。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Maya read it twice. Then she saw the last line.",
+      "cn": "玛雅读了两遍，然后看到了最后一行。"
+    },
+    {
+      "speaker": "maya",
+      "en": "\"You had the same habit in Year Six. You stopped just before the good part.\"",
+      "cn": "“你六年级时就有这个毛病，总在最精彩的地方前停下。”"
+    },
+    {
+      "speaker": "ben",
+      "en": "Year Six? So it's somebody who knew you at school.",
+      "cn": "六年级？那就是上学时认识你的人。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Mrs Hill! She was the teacher who gave me my first notebook.",
+      "cn": "希尔老师！我的第一个笔记本就是她送的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Maya found the address of a small house near the sea and took a train.",
+      "cn": "玛雅找到了海边一座小房子的地址，坐上了火车。"
+    },
+    {
+      "speaker": "hill",
+      "en": "You're late. I expected you after my second comment.",
+      "cn": "你来晚了。我以为你看到第二条评论就会来。"
+    },
+    {
+      "speaker": "maya",
+      "en": "Why didn't you tell me it was you?",
+      "cn": "您怎么不告诉我是您呢？"
+    },
+    {
+      "speaker": "hill",
+      "en": "You always wrote better when you didn't know I was reading.",
+      "cn": "不知道我在看的时候，你总是写得更好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night Maya wrote about a bird that flew home after twenty years.",
+      "cn": "那天晚上，玛雅写了一只二十年后飞回家的鸟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By morning the blog had four thousand visitors, and one short comment.",
+      "cn": "到早上，博客有了四千名访客，还有一条简短的评论。"
+    },
+    {
+      "speaker": "hill",
+      "en": "\"Good. Now finish it.\"",
+      "cn": "“不错。现在把它写完。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "places-where.st2.c1",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "“红笔”的评论有什么特点？",
+      "options": [
+        "They ask Maya for money.",
+        "They correct Maya's writing.",
+        "They describe rare birds."
+      ],
+      "answer": "They correct Maya's writing.",
+      "explain": "提醒 however 后面加逗号，是在改玛雅的文章。"
+    },
+    {
+      "id": "places-where.st2.c2",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“你六年级时就有这个毛病，总是忘了写标题。”",
+        "“你六年级时没有这个毛病，总能写到最精彩的地方。”",
+        "“你六年级时就有这个毛病，总在最精彩的地方前停下。”"
+      ],
+      "answer": "“你六年级时就有这个毛病，总在最精彩的地方前停下。”",
+      "hideLine": 13,
+      "explain": "the same habit 是“同样的毛病”，just before the good part 是“正好在精彩部分之前”。"
+    },
+    {
+      "id": "places-where.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "玛雅怎么猜到“红笔”是谁的？",
+      "options": [
+        "The comment mentioned Year Six.",
+        "Mrs Hill wrote her full name.",
+        "Ben recognised the photo."
+      ],
+      "answer": "The comment mentioned Year Six.",
+      "explain": "评论提到六年级，玛雅由此想到当年的老师。"
+    },
+    {
+      "id": "places-where.st2.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "希尔老师为什么不说出自己是谁？",
+      "options": [
+        "She thought Maya would write better that way.",
+        "She was angry with Maya.",
+        "She had forgotten Maya's name."
+      ],
+      "answer": "She thought Maya would write better that way.",
+      "explain": "她说玛雅不知道她在看时，写得更好。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "blog",
+      "cn": "博客"
+    },
+    {
+      "word": "visitor",
+      "cn": "访客"
+    },
+    {
+      "word": "comma",
+      "cn": "逗号"
+    },
+    {
+      "word": "comment",
+      "cn": "评论"
+    },
+    {
+      "word": "habit",
+      "cn": "习惯；毛病"
+    },
+    {
+      "word": "look forward to",
+      "cn": "盼望"
+    },
+    {
+      "word": "notebook",
+      "cn": "笔记本"
+    }
+  ]
+}

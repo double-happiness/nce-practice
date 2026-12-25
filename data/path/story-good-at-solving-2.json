@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "good-at-solving.st2",
+  "unit": "good-at-solving",
+  "title": "I Don't Understand",
+  "titleCn": "我不明白",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "frank",
+      "name": "Frank"
+    },
+    {
+      "id": "dana",
+      "name": "Dana"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The food bank had a serious problem. Every Friday, some boxes went missing.",
+      "cn": "食物银行遇到了大麻烦。每个星期五都有几箱东西不见。"
+    },
+    {
+      "speaker": "frank",
+      "en": "We've counted everything twice. Sixty boxes come in, but only fifty-four go out.",
+      "cn": "我们都数了两遍。进来六十箱，出去的却只有五十四箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Frank and Dana were skilled organisers. Lily was new, and it was her second day.",
+      "cn": "弗兰克和达娜都是组织工作的老手。莉莉是新来的，这才是她的第二天。"
+    },
+    {
+      "speaker": "dana",
+      "en": "Maybe the driver is careless about counting.",
+      "cn": "也许是司机数的时候不仔细。"
+    },
+    {
+      "speaker": "frank",
+      "en": "Or somebody is taking them without asking.",
+      "cn": "要不就是有人不说一声就拿走了。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Sorry, I don't understand the form. What does FR mean?",
+      "cn": "抱歉，这张表我看不懂。FR 是什么意思？"
+    },
+    {
+      "speaker": "frank",
+      "en": "It's simple. FR means fruit. Everyone knows that.",
+      "cn": "很简单，FR 就是水果。大家都知道。"
+    },
+    {
+      "speaker": "dana",
+      "en": "No, it doesn't. FR means fridge. I put those boxes in the big fridge.",
+      "cn": "不对啊，FR 是冰箱。我把那些箱子都放进大冰箱了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody said anything for a moment.",
+      "cn": "一时间谁也没说话。"
+    },
+    {
+      "speaker": "frank",
+      "en": "Which big fridge? We stopped using that one last year.",
+      "cn": "哪个大冰箱？那个我们去年就不用了。"
+    },
+    {
+      "speaker": "dana",
+      "en": "Nobody told me about that!",
+      "cn": "这事可没人告诉过我！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They all hurried downstairs and opened the old fridge.",
+      "cn": "他们都赶紧下楼，打开了那台旧冰箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Inside, they found six boxes of apples from that morning.",
+      "cn": "他们在里面找到了当天早上的六箱苹果。"
+    },
+    {
+      "speaker": "lily",
+      "en": "So nobody stole anything.",
+      "cn": "这么说，没有人偷东西。"
+    },
+    {
+      "speaker": "dana",
+      "en": "Last week's boxes were there too, and they smelt awful.",
+      "cn": "上星期的箱子也在，气味难闻极了。"
+    },
+    {
+      "speaker": "frank",
+      "en": "I'm sorry for blaming other people without checking.",
+      "cn": "对不起，我没核实就怪别人。"
+    },
+    {
+      "speaker": "lily",
+      "en": "I was embarrassed about asking such a basic question.",
+      "cn": "问这么基础的问题，我还觉得难为情呢。"
+    },
+    {
+      "speaker": "dana",
+      "en": "Please keep asking. We stopped doing that years ago.",
+      "cn": "请你继续问。我们好多年前就不再问了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, there was a new form on the wall. Every word was written in full.",
+      "cn": "第二天，墙上贴出了一张新表格，每个词都写全了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the bottom, Frank wrote, \"If you don't understand, you are probably helping.\"",
+      "cn": "弗兰克在最下面写道：“如果你看不懂，你很可能正在帮忙。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "good-at-solving.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "弗兰克怀疑什么？",
+      "options": [
+        "The boxes are too heavy.",
+        "Somebody is taking the boxes.",
+        "The driver is always late."
+      ],
+      "answer": "Somebody is taking the boxes.",
+      "explain": "他说可能有人 taking them without asking。"
+    },
+    {
+      "id": "good-at-solving.st2.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "达娜认为 FR 是什么意思？",
+      "options": [
+        "Friday",
+        "fruit",
+        "fridge"
+      ],
+      "answer": "fridge",
+      "explain": "弗兰克说是水果，达娜说是冰箱。"
+    },
+    {
+      "id": "good-at-solving.st2.c3",
+      "afterLine": 12,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他们都赶紧上楼，关上了那台旧冰箱。",
+        "他们都赶紧下楼，打开了那台旧冰箱。",
+        "他们慢慢走下楼，搬走了那台旧冰箱。"
+      ],
+      "answer": "他们都赶紧下楼，打开了那台旧冰箱。",
+      "hideLine": 12,
+      "explain": "downstairs 是“下楼”，opened 是“打开了”。"
+    },
+    {
+      "id": "good-at-solving.st2.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "people",
+        "checking.",
+        "blaming",
+        "without",
+        "for",
+        "I'm",
+        "sorry",
+        "other"
+      ],
+      "answers": [
+        "I'm sorry for blaming other people without checking."
+      ],
+      "hideLine": 16,
+      "explain": "sorry for 后面用 blaming；without checking 是“没有核实”。"
+    },
+    {
+      "id": "good-at-solving.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "箱子为什么会“不见”？",
+      "options": [
+        "A driver sold them.",
+        "Two people understood FR differently.",
+        "Lily lost the form."
+      ],
+      "answer": "Two people understood FR differently.",
+      "explain": "一个人以为是水果，另一个人以为是冰箱，箱子就放进了没人用的旧冰箱。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "food bank",
+      "cn": "食物银行（向困难者发放食物的机构）"
+    },
+    {
+      "word": "organiser",
+      "cn": "组织者"
+    },
+    {
+      "word": "careless",
+      "cn": "粗心的"
+    },
+    {
+      "word": "form",
+      "cn": "表格"
+    },
+    {
+      "word": "blame",
+      "cn": "责怪"
+    },
+    {
+      "word": "embarrassed",
+      "cn": "难为情的"
+    }
+  ]
+}

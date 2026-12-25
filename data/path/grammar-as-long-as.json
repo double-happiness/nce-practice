@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "as-long-as",
+  "points": [
+    {
+      "id": "as-long-as.g1",
+      "title": "三类条件句：先看这件事有多可能",
+      "explain": "一向如此的事，两边都用现在时（零条件）。将来有可能发生，if 后用现在时，主句用 will（第一条件）。只是假想、不太可能，if 后用过去式，主句用 would（第二条件）。中文都说“如果”，英语靠时态表明说话人觉得有多可能。",
+      "pattern": "If + 现在时, 现在时 / will + 动词原形；If + 过去式, would + 动词原形",
+      "examples": [
+        {
+          "en": "Ice melts if you leave it in the sun.",
+          "cn": "冰放在太阳底下就会化。"
+        },
+        {
+          "en": "If the bus is late, we'll walk to the station.",
+          "cn": "如果公交车晚点，我们就走去车站。"
+        },
+        {
+          "en": "If I spoke Italian, I would work in Rome.",
+          "cn": "如果我会说意大利语，我就去罗马工作。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "If the shop will close early, I will go now.",
+          "right": "If the shop closes early, I will go now.",
+          "why": "if 从句说将来的事，用现在时，不用 will。"
+        },
+        {
+          "wrong": "If I would have more time, I would volunteer.",
+          "right": "If I had more time, I would volunteer.",
+          "why": "第二条件句里 would 只放在主句，if 后面用过去式。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "as-long-as.g1.q1",
+          "stem": "If you mix blue and yellow, you ___ green.",
+          "cn": "蓝色和黄色混在一起就成了绿色。",
+          "options": [
+            "got",
+            "getting",
+            "would get",
+            "get"
+          ],
+          "answer": "get",
+          "explain": "说一向如此的事实，两边都用现在时。"
+        },
+        {
+          "id": "as-long-as.g1.q2",
+          "stem": "If the shop is open tomorrow, I ___ some milk.",
+          "cn": "明天店要是开门，我就买点牛奶。",
+          "options": [
+            "buying",
+            "bought",
+            "would buy",
+            "will buy"
+          ],
+          "answer": "will buy",
+          "explain": "明天店可能开门，用第一条件句，主句用 will。"
+        },
+        {
+          "id": "as-long-as.g1.q3",
+          "stem": "If I ___ a bird, I would fly over the sea.",
+          "cn": "我要是一只鸟，就飞过大海。",
+          "options": [
+            "am",
+            "were",
+            "be",
+            "will be"
+          ],
+          "answer": "were",
+          "explain": "不可能的假设用第二条件句，be 用 were。"
+        }
+      ],
+      "related": [
+        "条件句",
+        "虚拟条件句"
+      ]
+    },
+    {
+      "id": "as-long-as.g2",
+      "title": "unless、as long as、provided、in case",
+      "explain": "unless 等于 if...not，“除非”，本身已含否定，后面不再加 not。as long as 和 provided 都是“只要”，说出必须满足的条件，provided 较正式。in case 是“以防”，先做准备。这些词后面说将来的事，都用现在时。",
+      "pattern": "主句 + unless / as long as / provided / in case + 主语 + 现在时",
+      "examples": [
+        {
+          "en": "I can't hear you unless you speak up.",
+          "cn": "你不大声点我就听不见。"
+        },
+        {
+          "en": "You can stay here as long as you keep quiet.",
+          "cn": "只要你保持安静，就可以待在这里。"
+        },
+        {
+          "en": "Take a map in case your phone dies.",
+          "cn": "带张地图，以防手机没电。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The plants will die unless you don't water them.",
+          "right": "The plants will die unless you water them.",
+          "why": "unless 已经有“不”的意思，再加 don't 意思就反了。"
+        },
+        {
+          "wrong": "You can go out as long as you will finish your homework.",
+          "right": "You can go out as long as you finish your homework.",
+          "why": "as long as 后面用现在时表示将来。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "as-long-as.g2.q1",
+          "stem": "Nobody can use this lift ___ they have a key.",
+          "cn": "没有钥匙，谁也不能用这部电梯。",
+          "options": [
+            "because",
+            "in case",
+            "unless",
+            "so that"
+          ],
+          "answer": "unless",
+          "explain": "“除非有钥匙，否则不能用”，用 unless。"
+        },
+        {
+          "id": "as-long-as.g2.q2",
+          "stem": "I'll lend you the money as long as you ___ me back on Friday.",
+          "cn": "只要你周五还，我就借给你。",
+          "options": [
+            "paid",
+            "pay",
+            "will pay",
+            "paying"
+          ],
+          "answer": "pay",
+          "explain": "as long as 后面用现在时表示将来。"
+        },
+        {
+          "id": "as-long-as.g2.q3",
+          "stem": "I'll write down the address ___ I forget it.",
+          "cn": "我把地址写下来，以防忘记。",
+          "options": [
+            "in case",
+            "unless",
+            "as long as",
+            "provided"
+          ],
+          "answer": "in case",
+          "explain": "写下来是为了预防忘记，用 in case。"
+        }
+      ],
+      "related": [
+        "条件句",
+        "连词"
+      ]
+    },
+    {
+      "id": "as-long-as.g3",
+      "title": "祈使句 + and / or",
+      "explain": "先用动词原形叫人做一件事，再用 and 或 or 说结果。and 接好的结果，“这样就会……”；or 接不好的结果，“否则就……”。两种都可以改写成 if 句。中文常省掉连接词，英语不能省。",
+      "pattern": "动词原形 + ..., and / or + 主语 + will + 动词原形",
+      "examples": [
+        {
+          "en": "Work together, and we will finish by noon.",
+          "cn": "大家一起干，中午前就能完成。"
+        },
+        {
+          "en": "Hurry up, or we'll miss the last train.",
+          "cn": "快点，不然我们就赶不上末班车了。"
+        },
+        {
+          "en": "Don't touch that wire, or you'll get hurt.",
+          "cn": "别碰那根电线，否则会受伤。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Close the window, and you will catch a cold.",
+          "right": "Close the window, or you will catch a cold.",
+          "why": "“着凉”是不关窗的坏结果，用 or。"
+        },
+        {
+          "wrong": "If follow this road, and you will see the bridge.",
+          "right": "Follow this road, and you will see the bridge.",
+          "why": "祈使句直接用动词开头，不再加 if。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "as-long-as.g3.q1",
+          "stem": "Leave now, ___ you'll be late for work.",
+          "cn": "现在就走，不然上班要迟到了。",
+          "options": [
+            "but",
+            "or",
+            "and",
+            "so"
+          ],
+          "answer": "or",
+          "explain": "不走就会迟到，是坏结果，用 or。"
+        },
+        {
+          "id": "as-long-as.g3.q2",
+          "stem": "Turn the handle twice, ___ the gate will open.",
+          "cn": "把手转两下，大门就会开。",
+          "options": [
+            "and",
+            "or",
+            "if",
+            "unless"
+          ],
+          "answer": "and",
+          "explain": "门打开是转把手的结果，用 and。"
+        },
+        {
+          "id": "as-long-as.g3.q3",
+          "stem": "___ more water, and you'll feel better.",
+          "cn": "多喝点水，你会舒服些。",
+          "options": [
+            "Drink",
+            "Drinks",
+            "To drink",
+            "Drinking"
+          ],
+          "answer": "Drink",
+          "explain": "祈使句用动词原形开头。"
+        }
+      ],
+      "related": [
+        "祈使句",
+        "连词"
+      ]
+    }
+  ]
+}

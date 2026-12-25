@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "id": "travel-mishaps.st2",
+  "unit": "travel-mishaps",
+  "title": "The Sheep on the Mountain Road",
+  "titleCn": "山路上的羊",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "kate",
+      "name": "Kate"
+    },
+    {
+      "id": "dan",
+      "name": "Dan"
+    },
+    {
+      "id": "farmer",
+      "name": "The farmer"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Kate and Dan were driving over the mountains to a friend's birthday party.",
+      "cn": "凯特和丹正开车翻山，去参加朋友的生日聚会。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They were already late when they came round a corner.",
+      "cn": "他们转过一个弯时，已经迟到了。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Stop! There's a sheep in the road!",
+      "cn": "停车！路上有只羊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The sheep was standing in the middle and looking at them calmly.",
+      "cn": "那只羊站在路中间，平静地看着他们。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Hello, sheep. Can you move, please?",
+      "cn": "你好，羊。请让一让好吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dan shouted, sang and even danced. The sheep didn't move.",
+      "cn": "丹又喊又唱，还跳起了舞，羊一动不动。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Give it my sandwich.",
+      "cn": "把我的三明治给它。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The sheep ate the sandwich and stayed there.",
+      "cn": "羊吃掉了三明治，还是待在那里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One hour passed. Meanwhile, their friends were cutting the cake.",
+      "cn": "一个小时过去了。与此同时，朋友们正在切蛋糕。"
+    },
+    {
+      "speaker": "dan",
+      "en": "This is the worst day of the year. We're losing to a sheep!",
+      "cn": "这是今年最倒霉的一天，我们竟然输给了一只羊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After two hours, a farmer came down the hill and saw them.",
+      "cn": "两小时后，一位农民从山上走下来，看见了他们。"
+    },
+    {
+      "speaker": "farmer",
+      "en": "Is she bothering you? That's Betty. She never comes down here.",
+      "cn": "她给你们添麻烦了？这是贝蒂，她从来不到下面来。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Well, today she did, and we missed a party.",
+      "cn": "可她今天来了，我们错过了一场聚会。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The farmer called her, but Betty hesitated and looked up at the mountain.",
+      "cn": "农民叫她，可贝蒂犹豫着，抬头望向山上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Suddenly there was a noise like thunder.",
+      "cn": "突然传来一阵雷鸣般的响声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Huge rocks fell onto the road, only a hundred metres ahead.",
+      "cn": "巨大的石头砸在路上，就在前方一百米处。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody spoke. The dust slowly came down.",
+      "cn": "谁也没说话，尘土慢慢落了下来。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Betty, do you like chocolate cake?",
+      "cn": "贝蒂，你喜欢巧克力蛋糕吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The moment the rocks stopped, Betty walked off the road and ate some grass.",
+      "cn": "石头一停，贝蒂就走下公路，吃起草来。"
+    },
+    {
+      "speaker": "farmer",
+      "en": "Two hours for one sandwich. That's a good price.",
+      "cn": "一个三明治换两小时，这价钱很划算。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every year now, Betty gets a birthday card from Kate and Dan.",
+      "cn": "如今每一年，贝蒂都会收到凯特和丹寄来的生日贺卡。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "travel-mishaps.st2.c1",
+      "afterLine": 2,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "corner.",
+        "late",
+        "they",
+        "round",
+        "They",
+        "when",
+        "a",
+        "were",
+        "came",
+        "already"
+      ],
+      "answers": [
+        "They were already late when they came round a corner."
+      ],
+      "hideLine": 2,
+      "explain": "先说背景：已经迟到了；再用 when 引出转弯这件事。"
+    },
+    {
+      "id": "travel-mishaps.st2.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "羊吃了三明治以后怎么样了？",
+      "options": [
+        "It didn't leave.",
+        "It ran up the mountain.",
+        "It followed Dan."
+      ],
+      "answer": "It didn't leave.",
+      "explain": "第 8 行说它 stayed there，也就是没走。"
+    },
+    {
+      "id": "travel-mishaps.st2.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "可她今天来了，我们错过了一场聚会。",
+        "可她今天来了，我们办了一场聚会。",
+        "可她今天没来，我们错过了一场聚会。"
+      ],
+      "answer": "可她今天来了，我们错过了一场聚会。",
+      "hideLine": 13,
+      "explain": "today she did 接上一句，意思是“今天她来了”。"
+    },
+    {
+      "id": "travel-mishaps.st2.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "前方的路上发生了什么？",
+      "options": [
+        "Another car broke down.",
+        "A storm began.",
+        "Rocks fell from the mountain."
+      ],
+      "answer": "Rocks fell from the mountain.",
+      "explain": "雷声只是比喻，掉下来的是 huge rocks。"
+    },
+    {
+      "id": "travel-mishaps.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "凯特和丹为什么感谢贝蒂？",
+      "options": [
+        "She showed them a new road.",
+        "She found their sandwich.",
+        "She kept them away from the rocks."
+      ],
+      "answer": "She kept them away from the rocks.",
+      "explain": "羊挡路两小时，他们才没有开到落石的地方。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sheep",
+      "cn": "绵羊"
+    },
+    {
+      "word": "bother",
+      "cn": "打扰；烦扰"
+    },
+    {
+      "word": "thunder",
+      "cn": "雷声"
+    },
+    {
+      "word": "rock",
+      "cn": "岩石"
+    },
+    {
+      "word": "dust",
+      "cn": "尘土"
+    }
+  ]
+}

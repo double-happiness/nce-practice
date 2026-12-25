@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "i-wish-i-could.st1",
+  "unit": "i-wish-i-could",
+  "title": "Nobody at This Number",
+  "titleCn": "每晚十点的留言",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "voice",
+      "name": "Voice"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "After her father died, Ivy kept his old phone number in her contacts.",
+      "cn": "父亲去世后，艾薇一直把他的旧号码留在通讯录里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Every night at ten, she called it, and a machine asked her to leave a message.",
+      "cn": "每晚十点，她都会拨过去，机器会请她留言。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Hi, Dad. The boiler broke again. I wish you were here to shout at it.",
+      "cn": "嗨，爸。锅炉又坏了。真希望你在，好冲它吼两声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She told the phone things she told nobody else.",
+      "cn": "她对电话说的那些事，从没对别人讲过。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "I got the job, Dad. I wish I had told you how nervous I was.",
+      "cn": "爸，我得到那份工作了。我真该告诉你当时我有多紧张。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Everyone at work is kind, but I still eat lunch alone.",
+      "cn": "同事们都很好，可我还是一个人吃午饭。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One rainy night in March, she could hardly speak.",
+      "cn": "三月一个下雨的夜晚，她几乎说不出话来。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "I'm so lonely tonight. That's all. Goodnight.",
+      "cn": "今晚我好孤单。就这样吧。晚安。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She put the phone down. A minute later, it rang.",
+      "cn": "她放下电话。一分钟后，电话响了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The screen said \"Dad\". Ivy's heart almost stopped.",
+      "cn": "屏幕上显示着“爸爸”。艾薇的心跳差点停了。"
+    },
+    {
+      "speaker": "voice",
+      "en": "Me too.",
+      "cn": "我也是。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Who is this?",
+      "cn": "你是谁？"
+    },
+    {
+      "speaker": "voice",
+      "en": "I'm sorry. They gave me this number in January. I should have told you sooner.",
+      "cn": "对不起。一月份他们把这个号码分给了我，我该早点告诉你的。"
+    },
+    {
+      "speaker": "voice",
+      "en": "I'm seventy-four, and nobody ever calls me. I began to wait for ten o'clock.",
+      "cn": "我七十四岁了，从来没人给我打电话。我开始盼着每晚十点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy wanted to be angry, but she started to laugh, and then to cry.",
+      "cn": "艾薇本想生气，却笑了起来，接着又哭了。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "So you know about the boiler.",
+      "cn": "那锅炉的事你都知道了。"
+    },
+    {
+      "speaker": "voice",
+      "en": "I used to repair boilers. I've wished for weeks that I could help.",
+      "cn": "我以前就是修锅炉的。这几个星期，我一直盼着能帮上忙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, an old woman with a toolbox stood at Ivy's door.",
+      "cn": "星期六，一位提着工具箱的老太太站在艾薇家门口。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The boiler was fixed by noon, and they ate lunch together.",
+      "cn": "中午前锅炉就修好了，两人一起吃了午饭。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ivy still calls the number at ten, but now somebody always answers.",
+      "cn": "艾薇仍然每晚十点拨那个号码，只是现在总有人接了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "i-wish-i-could.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "艾薇为什么每晚打这个电话？",
+      "options": [
+        "She missed her father.",
+        "She was looking for a new flat.",
+        "She wanted someone to fix the boiler."
+      ],
+      "answer": "She missed her father.",
+      "explain": "那是她已故父亲的号码，她借留言跟父亲说话。"
+    },
+    {
+      "id": "i-wish-i-could.st1.c2",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "电话响的时候，艾薇为什么那么吃惊？",
+      "options": [
+        "She had thrown her phone away.",
+        "It was too late for phone calls.",
+        "The call came from her father's number."
+      ],
+      "answer": "The call came from her father's number.",
+      "explain": "屏幕显示“爸爸”，而父亲已经去世。"
+    },
+    {
+      "id": "i-wish-i-could.st1.c3",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "没关系。一月份你把这个号码给了我，我早就告诉你了。",
+        "对不起。一月份我弄丢了这个号码，我该早点去找。",
+        "对不起。一月份他们把这个号码分给了我，我该早点告诉你的。"
+      ],
+      "answer": "对不起。一月份他们把这个号码分给了我，我该早点告诉你的。",
+      "hideLine": 13,
+      "explain": "gave me this number 是“把号码分给我”，should have told 是“本该告诉”。"
+    },
+    {
+      "id": "i-wish-i-could.st1.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I",
+        "to",
+        "repair",
+        "boilers.",
+        "used"
+      ],
+      "answers": [
+        "I used to repair boilers."
+      ],
+      "hideLine": 17,
+      "explain": "used to + 动词原形，表示过去常做的事。"
+    },
+    {
+      "id": "i-wish-i-could.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "打电话来的人是谁？",
+      "options": [
+        "A friend from Ivy's office",
+        "A man from the phone company",
+        "An old woman who was lonely too"
+      ],
+      "answer": "An old woman who was lonely too",
+      "explain": "对方七十四岁，没人给她打电话，后来提着工具箱上门修好了锅炉。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "contacts",
+      "cn": "通讯录"
+    },
+    {
+      "word": "leave a message",
+      "cn": "留言"
+    },
+    {
+      "word": "boiler",
+      "cn": "锅炉"
+    },
+    {
+      "word": "toolbox",
+      "cn": "工具箱"
+    }
+  ]
+}

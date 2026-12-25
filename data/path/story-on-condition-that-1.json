@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "id": "on-condition-that.st1",
+  "unit": "on-condition-that",
+  "title": "The Missing Comma",
+  "titleCn": "漏掉的逗号",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dora",
+      "name": "Dora"
+    },
+    {
+      "id": "finn",
+      "name": "Finn"
+    },
+    {
+      "id": "lawyer",
+      "name": "Ms Okoro"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dora and Finn went into business with one oven, one van and one contract.",
+      "cn": "多拉和芬恩开始做生意时，只有一台烤箱、一辆货车和一份合同。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finn had drawn up the contract himself, on the back of a menu.",
+      "cn": "合同是芬恩自己起草的，写在一张菜单背面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For three years they sold pies and never looked at it again.",
+      "cn": "三年里他们一直卖馅饼，再也没看过那份合同。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then a big food company offered to buy them, and Dora said no.",
+      "cn": "后来一家大型食品公司提出收购，多拉不同意。"
+    },
+    {
+      "speaker": "finn",
+      "en": "You can't say no. According to clause four, the company belongs to me.",
+      "cn": "你没资格说不。按第四条，公司是我的。"
+    },
+    {
+      "speaker": "dora",
+      "en": "That's funny. According to clause four, it belongs to me.",
+      "cn": "真有意思。按第四条，公司是我的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They took the menu to a lawyer, who read it twice and began to smile.",
+      "cn": "他们把菜单拿给一位律师，她读了两遍，笑了起来。"
+    },
+    {
+      "speaker": "lawyer",
+      "en": "It says, \"The company belongs to Finn says Dora provided that she bakes.\"",
+      "cn": "上面写着：“公司属于芬恩说多拉前提是她负责烤。”"
+    },
+    {
+      "speaker": "lawyer",
+      "en": "There's a comma missing, and I can't tell you where it should go.",
+      "cn": "这里漏了一个逗号，至于该加在哪儿，我没法告诉你们。"
+    },
+    {
+      "speaker": "finn",
+      "en": "So, \"The company belongs to Finn, says Dora.\" It's obvious!",
+      "cn": "所以是“公司属于芬恩，多拉说”。这很明显嘛！"
+    },
+    {
+      "speaker": "dora",
+      "en": "Or, \"The company belongs to,\" Finn says, \"Dora.\" Also obvious!",
+      "cn": "也可以是：“公司属于，”芬恩说，“多拉。”同样很明显！"
+    },
+    {
+      "speaker": "lawyer",
+      "en": "You could go to court. Otherwise, you'll have to agree on everything.",
+      "cn": "你们可以上法庭。否则，凡事都得两个人都同意才行。"
+    },
+    {
+      "speaker": "dora",
+      "en": "How much would court cost?",
+      "cn": "打官司要花多少钱？"
+    },
+    {
+      "speaker": "lawyer",
+      "en": "Roughly one oven and one van.",
+      "cn": "差不多一台烤箱加一辆货车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So they went back to work, each believing that the other was only a guest.",
+      "cn": "于是他们回去继续干活，都觉得对方只是个客人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "As neither could sell without the other, they had to talk every single morning.",
+      "cn": "因为谁也不能单独卖掉公司，他们只好每天早上都商量。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They talked about flour, then about prices, and in the end about opening a second shop.",
+      "cn": "他们先谈面粉，再谈价格，最后谈起了开第二家店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ten years later they had nine shops, and the food company had gone bankrupt.",
+      "cn": "十年后，他们有了九家店，而那家食品公司已经破产了。"
+    },
+    {
+      "speaker": "finn",
+      "en": "You know, but for that comma, we would have split up years ago.",
+      "cn": "你知道吗，要不是那个逗号，我们好多年前就散伙了。"
+    },
+    {
+      "speaker": "dora",
+      "en": "I know. That's why I rubbed it out.",
+      "cn": "我知道。所以我才把它擦掉了。"
+    },
+    {
+      "speaker": "finn",
+      "en": "You did what? Where was it, then?",
+      "cn": "你干了什么？那它原来在哪儿？"
+    },
+    {
+      "speaker": "dora",
+      "en": "I'll tell you, on condition that you never ask me again.",
+      "cn": "我可以告诉你，条件是你以后再也别问了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finn thought about it, laughed, and hung the menu on the wall in a frame.",
+      "cn": "芬恩想了想，笑了，然后把那张菜单装进框里挂到了墙上。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "on-condition-that.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "多拉和芬恩为什么起了争执？",
+      "options": [
+        "The food company offered too little money.",
+        "Neither of them can find the contract.",
+        "They both think they own the company."
+      ],
+      "answer": "They both think they own the company.",
+      "explain": "两个人都引用第四条，都说公司是自己的。"
+    },
+    {
+      "id": "on-condition-that.st1.c2",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "you",
+        "where",
+        "and",
+        "comma",
+        "a",
+        "can't",
+        "missing,",
+        "I",
+        "tell",
+        "should",
+        "There's",
+        "it",
+        "go."
+      ],
+      "answers": [
+        "There's a comma missing, and I can't tell you where it should go."
+      ],
+      "hideLine": 9,
+      "explain": "间接疑问句 where it should go 用陈述语序，主语 it 在 should 前面。"
+    },
+    {
+      "id": "on-condition-that.st1.c3",
+      "afterLine": 14,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "比一台烤箱和一辆货车便宜得多。",
+        "差不多一台烤箱加一辆货车。",
+        "差不多两台烤箱的价钱。"
+      ],
+      "answer": "差不多一台烤箱加一辆货车。",
+      "hideLine": 14,
+      "explain": "roughly 是“大约”，one oven and one van 正好是他们的全部家当。"
+    },
+    {
+      "id": "on-condition-that.st1.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "十年后情况怎样？",
+      "options": [
+        "Finn had bought Dora's half.",
+        "They had sold the company at last.",
+        "Their business had grown a lot."
+      ],
+      "answer": "Their business had grown a lot.",
+      "explain": "他们有了九家店，反而是当初想收购他们的公司破产了。"
+    },
+    {
+      "id": "on-condition-that.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "那个逗号为什么不见了？",
+      "options": [
+        "Finn had never written one.",
+        "The lawyer had lost it.",
+        "Dora had removed it on purpose."
+      ],
+      "answer": "Dora had removed it on purpose.",
+      "explain": "多拉说 I rubbed it out，是她故意擦掉的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "comma",
+      "cn": "逗号"
+    },
+    {
+      "word": "clause",
+      "cn": "条款"
+    },
+    {
+      "word": "founder",
+      "cn": "创始人"
+    },
+    {
+      "word": "split up",
+      "cn": "散伙"
+    },
+    {
+      "word": "court",
+      "cn": "法庭"
+    },
+    {
+      "word": "frame",
+      "cn": "（用框）裱起来"
+    }
+  ]
+}

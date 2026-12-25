@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "sort-it-out.st2",
+  "unit": "sort-it-out",
+  "title": "One Old Station",
+  "titleCn": "一个老电台",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "kai",
+      "name": "Kai"
+    },
+    {
+      "id": "host",
+      "name": "Radio host"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It was raining, so Kai and his father were clearing out the garage.",
+      "cn": "下着雨，凯和爸爸在清理车库。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They hadn't talked much since Kai had left his job.",
+      "cn": "自从凯辞了工作，父子俩就没怎么说过话。"
+    },
+    {
+      "speaker": "dad",
+      "en": "What about this? Shall we throw it away?",
+      "cn": "这个呢？要不要扔掉？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was a wooden radio with a broken button and a thick coat of dust.",
+      "cn": "是一台木壳收音机，一个按钮坏了，积着厚厚的灰。"
+    },
+    {
+      "speaker": "kai",
+      "en": "Don't throw it away. I'll take it apart first.",
+      "cn": "别扔，我先把它拆开看看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He put the pieces on a towel in a neat line, and his father held the lamp.",
+      "cn": "他把零件整齐地摆在毛巾上，爸爸替他举着灯。"
+    },
+    {
+      "speaker": "dad",
+      "en": "You were always good at this. You repaired my watch when you were nine.",
+      "cn": "这种事你一直很拿手。你九岁就修好过我的手表。"
+    },
+    {
+      "speaker": "kai",
+      "en": "I didn't know that you remembered that.",
+      "cn": "我不知道您还记得那件事。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Two hours later, Kai put the last piece back and turned it on.",
+      "cn": "两小时后，凯装回最后一个零件，打开了开关。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a long noise, and then an old song filled the garage.",
+      "cn": "先是一长串杂音，接着，一首老歌在车库里响起。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He tried the other stations, but the radio could only find that one.",
+      "cn": "他试着调别的台，可这台收音机只能收到这一个。"
+    },
+    {
+      "speaker": "host",
+      "en": "This is Harbour Radio. We have been playing your favourites for fifty years.",
+      "cn": "这里是海港电台，五十年来，我们一直播放您喜爱的歌曲。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Harbour Radio! I thought that it had closed years ago.",
+      "cn": "海港电台！我还以为它多年前就停播了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His father sat down on a pile of boxes and closed his eyes.",
+      "cn": "爸爸在一堆箱子上坐下，闭上了眼睛。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Your mother and I danced to this song in this garage. We had no furniture then.",
+      "cn": "我和你妈妈就在这间车库里，跟着这首歌跳过舞。那时我们什么家具也没有。"
+    },
+    {
+      "speaker": "kai",
+      "en": "You never told me that you could dance.",
+      "cn": "您从没说过您会跳舞。"
+    },
+    {
+      "speaker": "dad",
+      "en": "I can't. She was very kind about it.",
+      "cn": "我不会跳，是她不嫌弃我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They sat there until dark and didn't sort out another box.",
+      "cn": "他们一直坐到天黑，再没整理一个箱子。"
+    },
+    {
+      "speaker": "host",
+      "en": "Before we close tonight, we have some news. We're looking for a repairman.",
+      "cn": "今晚结束之前，有个消息：我们正在找一位维修师傅。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad looked at Kai, and Kai looked at the radio.",
+      "cn": "爸爸看看凯，凯看看收音机。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Well? You have already repaired half of their audience.",
+      "cn": "怎么样？他们的听众你都修好一半了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "sort-it-out.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "凯想先对收音机做什么？",
+      "options": [
+        "Take it apart.",
+        "Throw it away.",
+        "Sell it."
+      ],
+      "answer": "Take it apart.",
+      "explain": "他说 I'll take it apart first，先拆开。"
+    },
+    {
+      "id": "sort-it-out.st2.c2",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "You",
+        "repaired",
+        "you",
+        "my",
+        "were",
+        "nine.",
+        "when",
+        "watch"
+      ],
+      "answers": [
+        "You repaired my watch when you were nine."
+      ],
+      "hideLine": 7,
+      "explain": "先说主句，再接 when 引导的时间从句；两部分都用过去时。"
+    },
+    {
+      "id": "sort-it-out.st2.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "爸爸听到电台名字时为什么吃惊？",
+      "options": [
+        "He used to hate it.",
+        "He thought that it had closed.",
+        "He had never heard of it."
+      ],
+      "answer": "He thought that it had closed.",
+      "explain": "他以为这个电台多年前就关了。"
+    },
+    {
+      "id": "sort-it-out.st2.c4",
+      "afterLine": 17,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我不会跳，她很生我的气。",
+        "我不会跳，是她不嫌弃我。",
+        "我会跳，她教得很好。"
+      ],
+      "answer": "我不会跳，是她不嫌弃我。",
+      "hideLine": 17,
+      "explain": "I can't 是“不会”；kind about it 是说她很宽容。"
+    },
+    {
+      "id": "sort-it-out.st2.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "故事结尾暗示凯可能会怎样？",
+      "options": [
+        "He may work for the radio station.",
+        "He may move to another town.",
+        "He may sell the radio."
+      ],
+      "answer": "He may work for the radio station.",
+      "explain": "电台正在找维修师傅，爸爸鼓励他去。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "clear out",
+      "cn": "清理；清空"
+    },
+    {
+      "word": "dust",
+      "cn": "灰尘"
+    },
+    {
+      "word": "take apart",
+      "cn": "拆开"
+    },
+    {
+      "word": "station",
+      "cn": "电台"
+    },
+    {
+      "word": "furniture",
+      "cn": "家具"
+    },
+    {
+      "word": "audience",
+      "cn": "听众"
+    },
+    {
+      "word": "repair",
+      "cn": "修理"
+    }
+  ]
+}

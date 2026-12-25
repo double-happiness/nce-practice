@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "id": "he-asked-whether.st1",
+  "unit": "he-asked-whether",
+  "title": "Grandma's Interview",
+  "titleCn": "奶奶的面试",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mei",
+      "name": "Mei"
+    },
+    {
+      "id": "gran",
+      "name": "Gran"
+    },
+    {
+      "id": "boss",
+      "name": "Mr Shaw"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mei came home from a job interview and threw her bag on the sofa.",
+      "cn": "梅面试完回到家，把包往沙发上一扔。"
+    },
+    {
+      "speaker": "gran",
+      "en": "How was it? Tell me everything.",
+      "cn": "怎么样？快都跟我说说。"
+    },
+    {
+      "speaker": "mei",
+      "en": "Terrible. First, he asked whether I worked well with difficult people.",
+      "cn": "糟透了。他先问我能不能和难相处的人好好共事。"
+    },
+    {
+      "speaker": "gran",
+      "en": "What did you say?",
+      "cn": "你怎么说的？"
+    },
+    {
+      "speaker": "mei",
+      "en": "I said yes. That was all.",
+      "cn": "我说能。就这些。"
+    },
+    {
+      "speaker": "gran",
+      "en": "I shared a kitchen with your grandfather's mother for ten years. That's a better answer!",
+      "cn": "我跟你爷爷的妈妈共用一个厨房用了十年。这个回答才好！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mei laughed and took off her shoes.",
+      "cn": "梅笑了，脱掉了鞋子。"
+    },
+    {
+      "speaker": "mei",
+      "en": "Then he asked what my greatest weakness was.",
+      "cn": "然后他问我最大的弱点是什么。"
+    },
+    {
+      "speaker": "gran",
+      "en": "Mine is biscuits. What did you tell him?",
+      "cn": "我的弱点是饼干。你跟他怎么说？"
+    },
+    {
+      "speaker": "mei",
+      "en": "I told him that I worked too hard. He almost fell asleep.",
+      "cn": "我说我工作太拼了。他差点睡着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At that moment, the phone rang. Gran was nearer, so she answered it.",
+      "cn": "就在这时，电话响了。奶奶离得近，就接了起来。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Good evening. This is Mr Shaw. I'd like to ask one more question.",
+      "cn": "晚上好，我是肖先生。我想再问一个问题。"
+    },
+    {
+      "speaker": "gran",
+      "en": "Of course. Go ahead.",
+      "cn": "当然，请问吧。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Why should we choose you?",
+      "cn": "我们为什么应该选您？"
+    },
+    {
+      "speaker": "gran",
+      "en": "Because I never give up, and I make people laugh.",
+      "cn": "因为我从不放弃，还能把人逗笑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mei jumped up and ran across the room.",
+      "cn": "梅跳起来，跑到了房间另一头。"
+    },
+    {
+      "speaker": "boss",
+      "en": "That's the best answer I have heard all week!",
+      "cn": "这是我这一周听到的最好的回答！"
+    },
+    {
+      "speaker": "gran",
+      "en": "Thank you. I'm seventy-eight. Now, would you like to speak to my granddaughter?",
+      "cn": "谢谢。我七十八岁了。那么，您要跟我孙女说话吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a long pause. Then Mr Shaw began to laugh.",
+      "cn": "电话那头停顿了好一会儿，然后肖先生笑了起来。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Please tell her to come on Monday. And ask her to bring you for lunch!",
+      "cn": "请让她星期一来上班。也请她带您来吃顿午饭！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "he-asked-whether.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "梅是怎么回答第一个问题的？",
+      "options": [
+        "She asked about the pay",
+        "She told a long story",
+        "She only said yes"
+      ],
+      "answer": "She only said yes",
+      "explain": "她说 I said yes. That was all，只答了一个词。"
+    },
+    {
+      "id": "he-asked-whether.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我的强项是做饼干。你问了他什么？",
+        "我的弱点是饼干。你跟他怎么说？",
+        "我最喜欢饼干。他跟你怎么说？"
+      ],
+      "answer": "我的弱点是饼干。你跟他怎么说？",
+      "hideLine": 9,
+      "explain": "前一句问的是 weakness（弱点），Mine 就是“我的弱点”。"
+    },
+    {
+      "id": "he-asked-whether.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "肖先生以为自己在跟谁说话？",
+      "options": [
+        "Another manager",
+        "Gran",
+        "Mei"
+      ],
+      "answer": "Mei",
+      "explain": "他问 Why should we choose you?，以为接电话的是来面试的梅。"
+    },
+    {
+      "id": "he-asked-whether.st1.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "best",
+        "I",
+        "the",
+        "That's",
+        "answer",
+        "all",
+        "have",
+        "week!",
+        "heard"
+      ],
+      "answers": [
+        "That's the best answer I have heard all week!"
+      ],
+      "hideLine": 17,
+      "explain": "“这一周听到的最好的回答”用最高级 the best answer，后面接 I have heard。"
+    },
+    {
+      "id": "he-asked-whether.st1.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "故事最后，梅得到了什么？",
+      "options": [
+        "A box of biscuits",
+        "A job",
+        "Another interview"
+      ],
+      "answer": "A job",
+      "explain": "肖先生请奶奶转告梅星期一去，也就是录用了她。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "interview",
+      "cn": "面试"
+    },
+    {
+      "word": "weakness",
+      "cn": "弱点"
+    },
+    {
+      "word": "share",
+      "cn": "共用"
+    },
+    {
+      "word": "pause",
+      "cn": "停顿"
+    },
+    {
+      "word": "granddaughter",
+      "cn": "孙女"
+    },
+    {
+      "word": "give up",
+      "cn": "放弃"
+    }
+  ]
+}

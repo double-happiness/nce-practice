@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "id": "what-makes-us-happy.st2",
+  "unit": "what-makes-us-happy",
+  "title": "The Wishing Assistant",
+  "titleCn": "替人许愿的助理",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "grey",
+      "name": "Mr Grey"
+    },
+    {
+      "id": "tom",
+      "name": "Tomas"
+    },
+    {
+      "id": "cook",
+      "name": "Bella"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mr Grey had so much money that he could no longer think of anything to want.",
+      "cn": "格雷先生钱太多了，多到再也想不出要什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So he put an advertisement in the paper: \"Wanted: someone to make wishes for me.\"",
+      "cn": "于是他在报上登了一则广告：“招聘：替我许愿的人。”"
+    },
+    {
+      "speaker": "grey",
+      "en": "The job is simple. Every morning you make a wish, and I pay for it.",
+      "cn": "工作很简单。每天早上你许一个愿，我来付钱。"
+    },
+    {
+      "speaker": "tom",
+      "en": "For you or for me, sir?",
+      "cn": "是替您许，还是替我自己许，先生？"
+    },
+    {
+      "speaker": "grey",
+      "en": "For me, of course. I find it impossible to do it myself.",
+      "cn": "当然是替我。我自己实在许不出来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the first day, Tomas wished for a boat, and it arrived before lunch.",
+      "cn": "第一天，托马斯许愿要一条船，午饭前船就到了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the second day it was a piano, and on the third, a tree full of oranges.",
+      "cn": "第二天是一架钢琴，第三天是一棵结满橙子的树。"
+    },
+    {
+      "speaker": "grey",
+      "en": "They are all very nice, but I feel exactly the same.",
+      "cn": "都挺好的，可我的感觉一点没变。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In the kitchen, Tomas asked the cook what Mr Grey had been like as a boy.",
+      "cn": "在厨房里，托马斯问厨娘，格雷先生小时候是什么样的。"
+    },
+    {
+      "speaker": "cook",
+      "en": "He saved for a whole year to buy a red kite. I have never seen anyone so happy.",
+      "cn": "他攒了整整一年钱，买了一只红风筝。我从没见过谁那么高兴。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Was it the kite that made him happy, or the year?",
+      "cn": "让他高兴的是那只风筝，还是那一年？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The cook put down her spoon and thought about it for some time.",
+      "cn": "厨娘放下勺子，想了好一会儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, Tomas came in without his notebook.",
+      "cn": "第二天早上，托马斯没带笔记本就进来了。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Today I wish to lose my job, sir.",
+      "cn": "先生，今天我的愿望是丢掉这份工作。"
+    },
+    {
+      "speaker": "grey",
+      "en": "That's ridiculous! Who would do the wishing?",
+      "cn": "太荒唐了！那谁来许愿呢？"
+    },
+    {
+      "speaker": "tom",
+      "en": "That is what I would like you to find out.",
+      "cn": "这正是我想让您弄明白的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Grey had promised to pay for every wish, and he always kept his word.",
+      "cn": "格雷先生答应过，每个愿望他都会兑现，而他向来说话算话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For a week he sat in the garden and wanted nothing. He was extremely bored.",
+      "cn": "整整一个星期，他坐在花园里，什么也不想要，无聊透了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the eighth day, he noticed that the orange tree was dying.",
+      "cn": "第八天，他发现那棵橙子树快要死了。"
+    },
+    {
+      "speaker": "grey",
+      "en": "Bella, how do you save a tree? No, don't call anybody. Just tell me how to do it.",
+      "cn": "贝拉，怎样才能救活一棵树？不，别叫人来。只要告诉我怎么做。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He carried water every day, read three books about soil, and ruined two good suits.",
+      "cn": "他每天提水，读了三本讲土壤的书，还弄坏了两套好西装。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In spring there was one small green leaf, and he ran all the way to Tomas's house.",
+      "cn": "春天，树上冒出了一片小小的绿叶，他一路跑到了托马斯家。"
+    },
+    {
+      "speaker": "grey",
+      "en": "I wished for it! I wished for it for five months, and nobody could buy it for me!",
+      "cn": "是我许的愿！我盼了五个月，这可是谁都没法替我买到的！"
+    },
+    {
+      "speaker": "tom",
+      "en": "Congratulations, sir. Would you like to come in? I was just making a kite.",
+      "cn": "恭喜您，先生。要不要进来坐坐？我正做风筝呢。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "what-makes-us-happy.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "格雷先生为什么要雇人许愿？",
+      "options": [
+        "He could not think of anything he wanted.",
+        "He was too busy to go shopping.",
+        "He wanted to test his servants."
+      ],
+      "answer": "He could not think of anything he wanted.",
+      "explain": "第一行说他再也想不出要什么。"
+    },
+    {
+      "id": "what-makes-us-happy.st2.c2",
+      "afterLine": 14,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "先生，今天我的愿望是换一份更好的工作。",
+        "先生，今天我的愿望是丢掉这份工作。",
+        "先生，今天我希望您能给我涨工资。"
+      ],
+      "answer": "先生，今天我的愿望是丢掉这份工作。",
+      "hideLine": 14,
+      "explain": "lose my job 是“丢掉工作”，不是换工作，也不是涨工资。"
+    },
+    {
+      "id": "what-makes-us-happy.st2.c3",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "第八天，格雷先生发现了什么？",
+      "options": [
+        "The orange tree was dying.",
+        "Tomas had returned.",
+        "The boat had disappeared."
+      ],
+      "answer": "The orange tree was dying.",
+      "explain": "原句 the orange tree was dying。"
+    },
+    {
+      "id": "what-makes-us-happy.st2.c4",
+      "afterLine": 24,
+      "kind": "choice",
+      "prompt": "那片绿叶为什么让格雷先生这么高兴？",
+      "options": [
+        "He had worked and waited for it himself.",
+        "Tomas had planted it as a present.",
+        "It was the most expensive leaf in the world."
+      ],
+      "answer": "He had worked and waited for it himself.",
+      "explain": "他亲自照料了五个月，这是钱买不到的，和小时候攒钱买风筝一样。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "advertisement",
+      "cn": "广告"
+    },
+    {
+      "word": "wish",
+      "cn": "愿望；许愿"
+    },
+    {
+      "word": "kite",
+      "cn": "风筝"
+    },
+    {
+      "word": "ridiculous",
+      "cn": "荒唐的"
+    },
+    {
+      "word": "keep one's word",
+      "cn": "信守诺言"
+    },
+    {
+      "word": "bored",
+      "cn": "无聊的"
+    },
+    {
+      "word": "soil",
+      "cn": "土壤"
+    },
+    {
+      "word": "ruin",
+      "cn": "毁坏"
+    }
+  ]
+}

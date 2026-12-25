@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "id": "however-hard-it-is.st1",
+  "unit": "however-hard-it-is",
+  "title": "How's Your Mother?",
+  "titleCn": "您母亲好吗？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "grace",
+      "name": "Grace"
+    },
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "visitor",
+      "name": "Head Office"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "BrightMart had nine hundred shops worldwide, and all of them looked exactly the same.",
+      "cn": "亮购超市在全世界有九百家店，每一家都一模一样。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When it came to the village of Aldermoor, Grace was made manager of branch nine hundred and one.",
+      "cn": "它开到奥尔德穆尔村时，格蕾丝当上了第九百零一家分店的经理。"
+    },
+    {
+      "speaker": "grace",
+      "en": "The rule is simple. However busy we are, each customer takes thirty seconds.",
+      "cn": "规定很简单。无论多忙，每位顾客只能用三十秒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the first morning, old Omar put one onion on the counter.",
+      "cn": "开业第一天早上，老奥马尔把一个洋葱放在柜台上。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Good morning. How's your mother?",
+      "cn": "早上好。你母亲好吗？"
+    },
+    {
+      "speaker": "grace",
+      "en": "My mother? She's... fine. That's forty pence, please.",
+      "cn": "我母亲？她……挺好的。一共四十便士。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Fine? Is that all? Does she sleep well?",
+      "cn": "挺好的？就这样？她睡得好吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Behind him, eleven people waited, nodding with interest.",
+      "cn": "他身后站着十一个人在等，都饶有兴趣地点着头。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grace smiled politely and pointed at the self-service tills.",
+      "cn": "格蕾丝礼貌地笑了笑，指了指自助收银机。"
+    },
+    {
+      "speaker": "omar",
+      "en": "That machine doesn't have a mother.",
+      "cn": "那机器可没有母亲。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Within a month, nobody came, despite the fact that the prices were the lowest for miles.",
+      "cn": "不到一个月，店里就没人来了，尽管这里的价格是方圆几英里内最低的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone walked two miles to a tiny shop, whose owner knew the name of every cow.",
+      "cn": "大家都宁可走两英里去一家小店，那家店主连每头牛的名字都知道。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Head Office sent a man in a grey suit to find out what was wrong.",
+      "cn": "总部派来一位穿灰西装的男士，调查问题出在哪里。"
+    },
+    {
+      "speaker": "visitor",
+      "en": "Whatever they want, we can sell it. Is it bread? Is it fish?",
+      "cn": "不管他们想要什么，我们都能卖。是面包？还是鱼？"
+    },
+    {
+      "speaker": "grace",
+      "en": "They want to be asked about their knees, sir.",
+      "cn": "先生，他们想有人问问他们膝盖好不好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He laughed until Omar came in, sat down on a box and looked at him kindly.",
+      "cn": "他哈哈大笑，直到奥马尔走进来，坐在一只箱子上，和善地看着他。"
+    },
+    {
+      "speaker": "omar",
+      "en": "You look tired, my friend. How's your mother?",
+      "cn": "朋友，你看起来很累。你母亲好吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man in the grey suit opened his mouth, and nothing came out.",
+      "cn": "穿灰西装的男士张了张嘴，什么也没说出来。"
+    },
+    {
+      "speaker": "visitor",
+      "en": "I don't know. I haven't rung her since Easter.",
+      "cn": "我不知道。复活节以后我就没给她打过电话。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Then buy the onion later. Ring her now.",
+      "cn": "那洋葱待会儿再买。现在就给她打电话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was on the phone for an hour, and Grace brought him a stool.",
+      "cn": "他打了一个小时电话，格蕾丝给他搬来一张凳子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Head Office changed one rule after that, though only for branch nine hundred and one.",
+      "cn": "那以后，总部改了一条规定，不过只适用于第九百零一家店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There are now six stools beside the till, and a kettle that is never cold.",
+      "cn": "现在收银台旁边放着六张凳子，还有一把永远热着的水壶。"
+    },
+    {
+      "speaker": "grace",
+      "en": "However long it takes, tell me about your knees.",
+      "cn": "不管要说多久，跟我讲讲你的膝盖吧。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "however-hard-it-is.st1.c1",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "奥马尔为什么迟迟不付钱？",
+      "options": [
+        "He thinks the onion is too expensive.",
+        "He expects a proper chat first.",
+        "He knows Grace's mother well."
+      ],
+      "answer": "He expects a proper chat first.",
+      "explain": "他一直在问候格蕾丝的母亲，想先好好聊几句。"
+    },
+    {
+      "id": "however-hard-it-is.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "一个月后店就关了，因为价格比别处高。",
+        "不到一个月，店里就没人来了，尽管这里的价格是方圆几英里内最低的。",
+        "店里挤满了人，因为这里的价格是附近最低的。"
+      ],
+      "answer": "不到一个月，店里就没人来了，尽管这里的价格是方圆几英里内最低的。",
+      "hideLine": 11,
+      "explain": "despite the fact that 引出让步：价格最低，却没人来。"
+    },
+    {
+      "id": "however-hard-it-is.st1.c3",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "听到奥马尔的问题，总部的人为什么愣住了？",
+      "options": [
+        "He didn't understand Omar's accent.",
+        "He realised he had neglected his mother.",
+        "He was angry about the question."
+      ],
+      "answer": "He realised he had neglected his mother.",
+      "explain": "他承认从复活节起就没给母亲打过电话。"
+    },
+    {
+      "id": "however-hard-it-is.st1.c4",
+      "afterLine": 24,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "about",
+        "it",
+        "takes,",
+        "knees.",
+        "me",
+        "However",
+        "your",
+        "long",
+        "tell"
+      ],
+      "answers": [
+        "However long it takes, tell me about your knees."
+      ],
+      "hideLine": 24,
+      "explain": "however 后面紧跟 long，再接主语 it 和动词 takes。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "chain",
+      "cn": "连锁店"
+    },
+    {
+      "word": "branch",
+      "cn": "分店"
+    },
+    {
+      "word": "efficient",
+      "cn": "高效的"
+    },
+    {
+      "word": "till",
+      "cn": "收银台"
+    },
+    {
+      "word": "chat",
+      "cn": "聊天"
+    },
+    {
+      "word": "head office",
+      "cn": "总部"
+    },
+    {
+      "word": "stool",
+      "cn": "凳子"
+    }
+  ]
+}

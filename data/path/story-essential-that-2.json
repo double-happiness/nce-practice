@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "id": "essential-that.st2",
+  "unit": "essential-that",
+  "title": "A Day Off for Robots",
+  "titleCn": "机器人放假",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "olga",
+      "name": "Olga"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    },
+    {
+      "id": "pike",
+      "name": "Mrs Pike"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The new robots at the biscuit factory never stopped, so the people beside them couldn't stop either.",
+      "cn": "饼干厂的新机器人从不停歇，旁边的工人也就没法停下来。"
+    },
+    {
+      "speaker": "sam",
+      "en": "Yesterday I ate my lunch while I was running.",
+      "cn": "昨天我是一边跑一边吃午饭的。"
+    },
+    {
+      "speaker": "olga",
+      "en": "We've asked for longer breaks four times. The answer is always no.",
+      "cn": "我们提过四次延长休息时间，得到的答复总是不行。"
+    },
+    {
+      "speaker": "sam",
+      "en": "What if we asked for something else? For somebody else, I mean.",
+      "cn": "要是我们提点别的要求呢？我是说，替别人提。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, Olga walked into the director's office with a one-page proposal.",
+      "cn": "星期五，奥尔加带着一页纸的提案走进了厂长办公室。"
+    },
+    {
+      "speaker": "olga",
+      "en": "The union demands that the robots be given twenty minutes of rest every three hours.",
+      "cn": "工会要求每三小时给机器人二十分钟的休息时间。"
+    },
+    {
+      "speaker": "pike",
+      "en": "Robots don't get tired, Olga.",
+      "cn": "机器人不会累，奥尔加。"
+    },
+    {
+      "speaker": "olga",
+      "en": "No, but they get hot. Three of them broke down last month, which cost you a whole weekend.",
+      "cn": "是不会累，但是会发热。上个月坏了三台，害您损失了整整一个周末。"
+    },
+    {
+      "speaker": "pike",
+      "en": "That's true. I had to throw away nine tons of burnt biscuits.",
+      "cn": "这倒是真的。我不得不扔掉九吨烤煳的饼干。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Pike was proud of her machines, and she had even given them names.",
+      "cn": "派克太太很为她的机器自豪，甚至还给它们起了名字。"
+    },
+    {
+      "speaker": "pike",
+      "en": "Poor Gerald did smell of smoke on Tuesday.",
+      "cn": "可怜的杰拉尔德，星期二身上确实有股烟味。"
+    },
+    {
+      "speaker": "olga",
+      "en": "Then I propose that Gerald have a proper rest. All of them, at the same time.",
+      "cn": "那我提议让杰拉尔德好好休息一下。所有机器人一起休息。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Pike signed. She did not ask what the workers would do while the machines were cooling.",
+      "cn": "派克太太签了字。她没有问机器散热的时候工人干什么。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday at eleven, the robots stopped, and for the first time in months the hall was silent.",
+      "cn": "星期一十一点，机器人停了下来，几个月来车间里第一次安静了。"
+    },
+    {
+      "speaker": "sam",
+      "en": "I can hear birds. Were there always birds?",
+      "cn": "我听见鸟叫了。这儿一直有鸟吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They drank tea sitting down. Somebody even finished a sentence.",
+      "cn": "他们坐着喝了茶。居然还有人把一句话说完整了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A week later, Mrs Pike came down with a sheet of numbers in her hand.",
+      "cn": "一周后，派克太太拿着一张数据表下来了。"
+    },
+    {
+      "speaker": "pike",
+      "en": "You tricked me. The machines don't need twenty minutes. The engineer says five would do.",
+      "cn": "你们骗了我。机器根本不需要二十分钟，工程师说五分钟就够了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The tea went cold in Olga's cup.",
+      "cn": "奥尔加杯子里的茶凉了。"
+    },
+    {
+      "speaker": "pike",
+      "en": "But not one box was dropped this week, and nobody called in sick.",
+      "cn": "不过这个星期一箱货都没摔，也没有一个人请病假。"
+    },
+    {
+      "speaker": "olga",
+      "en": "So the robots may keep their holiday?",
+      "cn": "这么说，机器人可以继续放假了？"
+    },
+    {
+      "speaker": "pike",
+      "en": "They may. And I insist that somebody make me a cup of tea.",
+      "cn": "可以。而且我坚持要有人给我泡杯茶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The sign on the wall still says: \"Quiet, please. Robots resting.\"",
+      "cn": "墙上的牌子至今还写着：“请安静，机器人正在休息。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "essential-that.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "奥尔加这次替谁提出了休息要求？",
+      "options": [
+        "The drivers",
+        "The robots",
+        "The director"
+      ],
+      "answer": "The robots",
+      "explain": "原句 demands that the robots be given twenty minutes of rest。"
+    },
+    {
+      "id": "essential-that.st2.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "可怜的杰拉尔德，星期二闻不到烟味。",
+        "可怜的杰拉尔德，星期二身上确实有股烟味。",
+        "可怜的杰拉尔德，星期二确实抽了烟。"
+      ],
+      "answer": "可怜的杰拉尔德，星期二身上确实有股烟味。",
+      "hideLine": 11,
+      "explain": "did smell 表示强调“确实有……气味”，smell of smoke 是“有烟味”。"
+    },
+    {
+      "id": "essential-that.st2.c3",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "机器人休息时，工人们做了什么？",
+      "options": [
+        "They sat down and drank tea.",
+        "They baked more biscuits.",
+        "They repaired Gerald."
+      ],
+      "answer": "They sat down and drank tea.",
+      "explain": "原句 They drank tea sitting down。"
+    },
+    {
+      "id": "essential-that.st2.c4",
+      "afterLine": 22,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "somebody",
+        "And",
+        "tea.",
+        "that",
+        "of",
+        "make",
+        "insist",
+        "I",
+        "cup",
+        "a",
+        "me"
+      ],
+      "answers": [
+        "And I insist that somebody make me a cup of tea."
+      ],
+      "hideLine": 22,
+      "explain": "insist that 后面用动词原形 make，不用 makes。"
+    },
+    {
+      "id": "essential-that.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "派克太太为什么同意保留二十分钟的休息？",
+      "options": [
+        "The workers did better after resting.",
+        "The engineer had demanded it.",
+        "The robots needed all that time."
+      ],
+      "answer": "The workers did better after resting.",
+      "explain": "工程师说机器只需要五分钟，但这一周没有摔货，也没有人请病假。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "proposal",
+      "cn": "提案"
+    },
+    {
+      "word": "break down",
+      "cn": "出故障"
+    },
+    {
+      "word": "burnt",
+      "cn": "烤煳的"
+    },
+    {
+      "word": "cool",
+      "cn": "冷却"
+    },
+    {
+      "word": "trick",
+      "cn": "欺骗"
+    },
+    {
+      "word": "call in sick",
+      "cn": "请病假"
+    },
+    {
+      "word": "rest",
+      "cn": "休息"
+    }
+  ]
+}

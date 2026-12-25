@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "id": "she-said-that.st2",
+  "unit": "she-said-that",
+  "title": "The Kind Messenger",
+  "titleCn": "好心的传话人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "kim",
+      "name": "Kim"
+    },
+    {
+      "id": "sue",
+      "name": "Sue"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora lived with two friends, Kim and Sue. One day Kim and Sue had an argument about a broken cup.",
+      "cn": "诺拉和两个朋友金、休住在一起。有一天，金和休为了一个打破的杯子吵了一架。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, they stopped talking to each other.",
+      "cn": "从那以后，她们就不跟对方说话了。"
+    },
+    {
+      "speaker": "kim",
+      "en": "Nora, tell Sue that her dirty plates are disgusting.",
+      "cn": "诺拉，告诉休，她的脏盘子恶心死了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora walked down the hall and knocked on Sue's door.",
+      "cn": "诺拉穿过走廊，敲了敲休的门。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Kim said that you were busy. She offered to wash your plates.",
+      "cn": "金说你很忙。她主动提出帮你洗盘子。"
+    },
+    {
+      "speaker": "sue",
+      "en": "Really? Well, tell her that her singing is awful.",
+      "cn": "真的？那你告诉她，她唱歌难听死了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora took a deep breath and walked back.",
+      "cn": "诺拉深吸一口气，又走了回去。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Sue said that she could hear you singing every morning.",
+      "cn": "休说她每天早上都能听见你唱歌。"
+    },
+    {
+      "speaker": "kim",
+      "en": "Oh. Did she like it?",
+      "cn": "哦。她喜欢吗？"
+    },
+    {
+      "speaker": "nora",
+      "en": "She told me that she had never heard anything like it.",
+      "cn": "她跟我说，她从没听过这样的歌声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This went on for a week. Kim washed the plates, and Sue bought Kim some tea for her throat.",
+      "cn": "这样过了一个星期。金洗了盘子，休给金买了润嗓子的茶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday, Nora came home and heard voices in the kitchen.",
+      "cn": "星期天，诺拉回到家，听见厨房里有说话声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Kim and Sue were laughing together.",
+      "cn": "金和休正在一起大笑。"
+    },
+    {
+      "speaker": "sue",
+      "en": "Nora, sit down. Kim says that she never offered to wash my plates.",
+      "cn": "诺拉，坐下。金说她从来没有主动要洗我的盘子。"
+    },
+    {
+      "speaker": "kim",
+      "en": "And Sue says that my singing is awful.",
+      "cn": "休还说我唱歌难听。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora's face went red.",
+      "cn": "诺拉的脸红了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I'm sorry. I may not be very accurate.",
+      "cn": "对不起，我传话可能不太准确。"
+    },
+    {
+      "speaker": "sue",
+      "en": "You're a terrible messenger. But you're a very good friend.",
+      "cn": "你是个糟糕的传话人，却是个很好的朋友。"
+    },
+    {
+      "speaker": "kim",
+      "en": "We both want to say thank you. That's word for word!",
+      "cn": "我们俩都想谢谢你。这可是一字不差！"
+    },
+    {
+      "speaker": "nora",
+      "en": "Good. Then I have some news too. I broke the cup.",
+      "cn": "太好了。那我也有件事要说。杯子是我打破的。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "she-said-that.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "诺拉是怎么传话的？",
+      "options": [
+        "She changed it into something kind",
+        "She repeated it word for word",
+        "She refused to pass it on"
+      ],
+      "answer": "She changed it into something kind",
+      "explain": "金说的是盘子恶心，诺拉却说成金愿意帮忙洗盘子。"
+    },
+    {
+      "id": "she-said-that.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她跟我说，她每天早上都想听这首歌。",
+        "她跟我说，她以前听过比这更好的。",
+        "她跟我说，她从没听过这样的歌声。"
+      ],
+      "answer": "她跟我说，她从没听过这样的歌声。",
+      "hideLine": 10,
+      "explain": "had never heard anything like it 字面是“从没听过这样的”，可以是夸，也可以不是。"
+    },
+    {
+      "id": "she-said-that.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "金和休发现了什么？",
+      "options": [
+        "Nora had changed their messages",
+        "Nora had broken the cup",
+        "Nora was moving out"
+      ],
+      "answer": "Nora had changed their messages",
+      "explain": "两个人一对话，发现原话和诺拉传的不一样。"
+    },
+    {
+      "id": "she-said-that.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "very",
+        "you're",
+        "good",
+        "a",
+        "But",
+        "friend."
+      ],
+      "answers": [
+        "But you're a very good friend."
+      ],
+      "hideLine": 18,
+      "explain": "a very good friend 的顺序是冠词、副词、形容词、名词。"
+    },
+    {
+      "id": "she-said-that.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "最后诺拉说出了什么秘密？",
+      "options": [
+        "She wanted to sing",
+        "She hated the tea",
+        "She had broken the cup"
+      ],
+      "answer": "She had broken the cup",
+      "explain": "最后一句她说 I broke the cup，两人吵架的起因原来是她。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "argument",
+      "cn": "争吵"
+    },
+    {
+      "word": "disgusting",
+      "cn": "恶心的"
+    },
+    {
+      "word": "offer",
+      "cn": "主动提出"
+    },
+    {
+      "word": "awful",
+      "cn": "糟糕的"
+    },
+    {
+      "word": "messenger",
+      "cn": "传话的人"
+    },
+    {
+      "word": "accurate",
+      "cn": "准确的"
+    }
+  ]
+}

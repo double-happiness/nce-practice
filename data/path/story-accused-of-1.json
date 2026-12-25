@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "id": "accused-of.st1",
+  "unit": "accused-of",
+  "title": "Take Your Time",
+  "titleCn": "请慢慢洗",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rafi",
+      "name": "Rafi"
+    },
+    {
+      "id": "judge",
+      "name": "Judge Marsh"
+    },
+    {
+      "id": "grant",
+      "name": "Mrs Grant"
+    },
+    {
+      "id": "off",
+      "name": "An Officer"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "One Sunday morning, the people of Dunmore woke up and found a whale on the wall of the old bank.",
+      "cn": "一个星期天早上，邓莫尔的居民醒来，发现老银行的墙上多了一头鲸鱼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was twenty metres long, blue and silver, and its eye seemed to follow you down the street.",
+      "cn": "它有二十米长，蓝银相间，眼睛好像会一路跟着你走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By noon, the police had arrested a nineteen-year-old called Rafi. There was blue paint in his hair.",
+      "cn": "到中午，警方逮捕了一个十九岁的年轻人，名叫拉菲。他头发上有蓝色颜料。"
+    },
+    {
+      "speaker": "judge",
+      "en": "You are charged with vandalism. Do you deny painting the wall?",
+      "cn": "你被控故意破坏公物。你否认在墙上画画吗？"
+    },
+    {
+      "speaker": "rafi",
+      "en": "No, I admit painting it. I'm only sorry about the tail. I ran out of silver.",
+      "cn": "不否认，我承认是我画的。我只为尾巴感到遗憾，银色用完了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Several people in the room laughed. The judge did not.",
+      "cn": "屋里有几个人笑了。法官没有笑。"
+    },
+    {
+      "speaker": "judge",
+      "en": "I sentence you to community service. You will wash the wall by hand until it is clean.",
+      "cn": "我判你做社区服务。你要亲手把那面墙洗干净。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, Rafi arrived with a bucket and a small brush. Mrs Grant from the bakery was waiting for him.",
+      "cn": "星期一，拉菲提着水桶和小刷子来了。面包店的格兰特太太在等他。"
+    },
+    {
+      "speaker": "grant",
+      "en": "That bank has been empty for ten years. Your whale is the first thing that has made me look up.",
+      "cn": "那家银行空了十年。你的鲸鱼是第一个让我抬起头来的东西。"
+    },
+    {
+      "speaker": "rafi",
+      "en": "I'm sorry, but I promised to obey the court.",
+      "cn": "很抱歉，可我答应过要服从法庭。"
+    },
+    {
+      "speaker": "grant",
+      "en": "Of course you did. I'm only asking you to wash slowly.",
+      "cn": "当然。我只是请你慢慢洗。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By Friday, eight thousand people had signed a letter to the judge. It did not ask her to forgive him.",
+      "cn": "到星期五，八千人在一封写给法官的信上签了名。信里并没有请她原谅拉菲。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It asked for one thing: that he should be allowed to take his time.",
+      "cn": "信里只有一个请求：允许他慢慢来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The judge read the letter twice. Then she checked the law. It said nothing about speed.",
+      "cn": "法官把信读了两遍，然后查了法律条文。里面没有提到速度。"
+    },
+    {
+      "speaker": "off",
+      "en": "Your Honour, at this rate he will need forty years.",
+      "cn": "法官大人，照这个速度，他得洗四十年。"
+    },
+    {
+      "speaker": "judge",
+      "en": "Then he had better start with the part nobody can see.",
+      "cn": "那他最好从谁也看不见的地方开始。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So Rafi washed one square centimetre a day, behind the drainpipe.",
+      "cn": "于是拉菲每天洗一平方厘米，就在排水管后面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tourists began to come. A café opened opposite the wall, and then a bookshop.",
+      "cn": "游客开始来了。墙对面开了一家咖啡馆，接着又开了一家书店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening, the judge stopped her car. On the ground beside Rafi's bucket stood a small tin of silver paint.",
+      "cn": "一天傍晚，法官停下了车。拉菲的水桶旁边，地上放着一小罐银色颜料。"
+    },
+    {
+      "speaker": "rafi",
+      "en": "I didn't bring that, I swear. It was here when I arrived.",
+      "cn": "我发誓那不是我带来的。我到的时候它就在这儿。"
+    },
+    {
+      "speaker": "judge",
+      "en": "I know. Finish the tail, and then go back to your washing.",
+      "cn": "我知道。把尾巴画完，然后接着洗你的墙。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "accused-of.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "拉菲对指控是什么态度？",
+      "options": [
+        "He admits it.",
+        "He blames a friend.",
+        "He denies it."
+      ],
+      "answer": "He admits it.",
+      "explain": "他说 I admit painting it。"
+    },
+    {
+      "id": "accused-of.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "当然。我只是请你洗快一点。",
+        "不行。我要你马上停下来。",
+        "当然。我只是请你慢慢洗。"
+      ],
+      "answer": "当然。我只是请你慢慢洗。",
+      "hideLine": 11,
+      "explain": "slowly 是“慢慢地”，ask somebody to do 是“请某人做”。"
+    },
+    {
+      "id": "accused-of.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "市民在信里请求什么？",
+      "options": [
+        "That Rafi can wash the wall slowly",
+        "That Rafi goes to prison",
+        "That the bank opens again"
+      ],
+      "answer": "That Rafi can wash the wall slowly",
+      "explain": "信里只请求允许他慢慢洗。"
+    },
+    {
+      "id": "accused-of.st1.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Rafi",
+        "one square centimetre",
+        "a day,",
+        "So",
+        "behind the drainpipe.",
+        "washed"
+      ],
+      "answers": [
+        "So Rafi washed one square centimetre a day, behind the drainpipe."
+      ],
+      "hideLine": 17,
+      "explain": "a day 表示“每天”，地点放在句末。"
+    },
+    {
+      "id": "accused-of.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "银色颜料很可能是谁放的？",
+      "options": [
+        "The officer",
+        "The judge",
+        "Mrs Grant's son"
+      ],
+      "answer": "The judge",
+      "explain": "拉菲说不是自己带的，法官却说“我知道”，还让他画完尾巴。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "whale",
+      "cn": "鲸鱼"
+    },
+    {
+      "word": "vandalism",
+      "cn": "故意破坏公物"
+    },
+    {
+      "word": "bucket",
+      "cn": "水桶"
+    },
+    {
+      "word": "brush",
+      "cn": "刷子"
+    },
+    {
+      "word": "drainpipe",
+      "cn": "排水管"
+    },
+    {
+      "word": "sign",
+      "cn": "签名"
+    }
+  ]
+}

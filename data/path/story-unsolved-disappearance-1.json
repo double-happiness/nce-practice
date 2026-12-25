@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "id": "unsolved-disappearance.st1",
+  "unit": "unsolved-disappearance",
+  "title": "Two Logbooks",
+  "titleCn": "两本航海日志",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "meg",
+      "name": "Meg"
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi"
+    },
+    {
+      "id": "reed",
+      "name": "Captain Reed"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "In 1887, Captain Reed found an empty ship in the North Atlantic.",
+      "cn": "1887 年，里德船长在北大西洋发现了一艘空船。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He wrote about it in his logbook that same night.",
+      "cn": "当天夜里，他就把这件事写进了航海日志。"
+    },
+    {
+      "speaker": "reed",
+      "en": "\"The Swallow was adrift. The table was laid as if the crew had just left.\"",
+      "cn": "“‘燕子号’在海上漂流。餐桌摆得就好像船员刚刚离开。”"
+    },
+    {
+      "speaker": "reed",
+      "en": "\"Nothing showed that they had been fighting. We searched for nine men and found only a cat.\"",
+      "cn": "“看不出他们打斗过。我们找九个人，却只找到一只猫。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "More than a century later, Meg and Ravi were working in a quiet museum.",
+      "cn": "一百多年后，梅格和拉维在一家安静的博物馆里工作。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "People have suggested pirates, a mutiny and even a sea monster.",
+      "cn": "人们猜测过海盗、哗变，甚至海怪。"
+    },
+    {
+      "speaker": "meg",
+      "en": "What does the logbook of the Swallow say?",
+      "cn": "“燕子号”自己的日志上怎么写？"
+    },
+    {
+      "speaker": "ravi",
+      "en": "Nothing useful. It stops the day before Reed found the ship.",
+      "cn": "没什么有用的。里德发现那艘船的前一天，日志就断了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Meg put the two logbooks next to each other under a lamp.",
+      "cn": "梅格把两本日志并排放在台灯下。"
+    },
+    {
+      "speaker": "meg",
+      "en": "Ravi, look at the letter \"g\" on this page. Now look at Reed's.",
+      "cn": "拉维，看这一页上的字母 g，再看里德写的。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "They're the same. The same hand must have written both books!",
+      "cn": "一模一样。这两本日志一定出自同一个人之手！"
+    },
+    {
+      "speaker": "meg",
+      "en": "But Reed can't have been on both ships.",
+      "cn": "可是里德不可能同时在两艘船上。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "Unless there were never two crews.",
+      "cn": "除非从来就没有两班船员。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They looked for the names of Reed's sailors. There were nine of them.",
+      "cn": "他们查了里德手下水手的名字，一共九个人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nine men had disappeared from the Swallow, and nine had arrived with Reed.",
+      "cn": "“燕子号”上失踪了九个人，而跟里德一起到岸的，也是九个人。"
+    },
+    {
+      "speaker": "meg",
+      "en": "They left one ship, climbed onto another and \"found\" the first one.",
+      "cn": "他们离开一艘船，登上另一艘，然后“发现”了前一艘。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "But why? The money had not been touched.",
+      "cn": "可这是为什么？钱并没有人动过。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Meg opened a box of old letters and read for an hour.",
+      "cn": "梅格打开一箱旧信，读了一个小时。"
+    },
+    {
+      "speaker": "meg",
+      "en": "Here. The owner of the Swallow never paid his crews. He owed them two years' wages.",
+      "cn": "找到了。“燕子号”的船主从不给船员发工资，欠了他们两年的薪水。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "And anyone who found an empty ship was given a large reward!",
+      "cn": "而发现空船的人能拿到一大笔奖金！"
+    },
+    {
+      "speaker": "meg",
+      "en": "It must have been almost exactly two years' pay.",
+      "cn": "那笔钱一定差不多正好是两年的工资。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ravi began to write a report. Then he stopped and looked at the last page.",
+      "cn": "拉维开始写报告。接着他停下来，看着最后一页。"
+    },
+    {
+      "speaker": "reed",
+      "en": "\"The cat has joined us. She is the only one who has not been paid.\"",
+      "cn": "“猫也加入了我们。只有它还没领到工钱。”"
+    }
+  ],
+  "checks": [
+    {
+      "id": "unsolved-disappearance.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "里德船长在空船上找到了什么？",
+      "options": [
+        "a cat",
+        "a broken table",
+        "nine sailors"
+      ],
+      "answer": "a cat",
+      "explain": "日志里说，他们找九名船员，只找到一只猫。"
+    },
+    {
+      "id": "unsolved-disappearance.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "一模一样。这两本日志一定出自同一个人之手！",
+        "一模一样。有人一定把两本日志都偷走了！",
+        "不一样。这两本日志不可能是同一个人写的！"
+      ],
+      "answer": "一模一样。这两本日志一定出自同一个人之手！",
+      "hideLine": 11,
+      "explain": "must have written 表示有把握的推断，the same hand 指同一个人的笔迹。"
+    },
+    {
+      "id": "unsolved-disappearance.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "两人从人数上发现了什么？",
+      "options": [
+        "The missing crew and Reed's crew were the same men.",
+        "Eighteen men had died in the storm.",
+        "Reed's ship had carried no sailors at all."
+      ],
+      "answer": "The missing crew and Reed's crew were the same men.",
+      "explain": "失踪的是九人，跟里德到岸的也是九人，加上笔迹相同，说明是同一批人。"
+    },
+    {
+      "id": "unsolved-disappearance.st1.c4",
+      "afterLine": 21,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "been",
+        "have",
+        "must",
+        "years'",
+        "almost",
+        "two",
+        "exactly",
+        "pay.",
+        "It"
+      ],
+      "answers": [
+        "It must have been almost exactly two years' pay."
+      ],
+      "hideLine": 21,
+      "explain": "must have been 是对过去的推断，almost exactly 修饰后面的数量 two years' pay。"
+    },
+    {
+      "id": "unsolved-disappearance.st1.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "船员们为什么要演这出戏？",
+      "options": [
+        "to win a race across the Atlantic",
+        "to get the wages they were owed",
+        "to escape from a group of pirates"
+      ],
+      "answer": "to get the wages they were owed",
+      "explain": "船主欠他们两年工资，而发现空船有一大笔奖金，数目差不多。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "logbook",
+      "cn": "航海日志"
+    },
+    {
+      "word": "Atlantic",
+      "cn": "大西洋"
+    },
+    {
+      "word": "crew",
+      "cn": "全体船员"
+    },
+    {
+      "word": "sea monster",
+      "cn": "海怪"
+    },
+    {
+      "word": "owe",
+      "cn": "欠"
+    },
+    {
+      "word": "wages",
+      "cn": "工资"
+    },
+    {
+      "word": "reward",
+      "cn": "奖金"
+    }
+  ]
+}

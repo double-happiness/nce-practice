@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "id": "he-asked-whether.st2",
+  "unit": "he-asked-whether",
+  "title": "The Red Button",
+  "titleCn": "红色按钮",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "pat",
+      "name": "Pat"
+    },
+    {
+      "id": "anna",
+      "name": "Anna"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It was Leo's first night at the ice cream factory.",
+      "cn": "这是利奥在冰淇淋工厂上班的第一个晚上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Anna, the manager, phoned at six. Leo was still putting on his boots, so Pat answered.",
+      "cn": "经理安娜六点打来电话。利奥还在穿靴子，就由帕特接了。"
+    },
+    {
+      "speaker": "pat",
+      "en": "That was Anna. She talked very fast.",
+      "cn": "是安娜打来的。她说得很快。"
+    },
+    {
+      "speaker": "leo",
+      "en": "What did she say? Did she ask about me?",
+      "cn": "她说什么了？问到我了吗？"
+    },
+    {
+      "speaker": "pat",
+      "en": "She asked if you had arrived. And she told you not to touch the red button.",
+      "cn": "她问你到了没有。还有，她叫你不要碰红色按钮。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pat went home, and Leo was alone with the machines.",
+      "cn": "帕特回家了，只剩利奥一个人守着机器。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He put a chair in front of the button and wrote a big sign.",
+      "cn": "他在按钮前面放了把椅子，还写了一块大牌子。"
+    },
+    {
+      "speaker": "leo",
+      "en": "\"Danger! Do not touch!\" Good. Nobody will press it now.",
+      "cn": "“危险！请勿触碰！”很好，现在谁也不会去按了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At midnight, he heard a strange sound. Something was dripping.",
+      "cn": "半夜，他听到一种奇怪的声音。有什么东西在往下滴。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then something cold and pink ran over his boots.",
+      "cn": "接着，又冷又粉的东西流过了他的靴子。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Oh no. That's strawberry!",
+      "cn": "糟了，是草莓味的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He climbed on the chair and phoned Anna.",
+      "cn": "他爬上椅子，给安娜打了电话。"
+    },
+    {
+      "speaker": "leo",
+      "en": "I'm sorry to wake you. There's ice cream everywhere!",
+      "cn": "抱歉把您吵醒了。到处都是冰淇淋！"
+    },
+    {
+      "speaker": "anna",
+      "en": "Did you press the red button at ten?",
+      "cn": "你十点的时候按红色按钮了吗？"
+    },
+    {
+      "speaker": "leo",
+      "en": "No! You told me not to touch it!",
+      "cn": "没有！您叫我不要碰它的！"
+    },
+    {
+      "speaker": "anna",
+      "en": "I didn't say that. I said, \"Tell him not to forget the red button!\"",
+      "cn": "我没那么说。我说的是：“叫他别忘了红色按钮！”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Leo looked at his beautiful sign and pressed the button. The machines stopped.",
+      "cn": "利奥看了看自己漂亮的牌子，按下了按钮。机器停了。"
+    },
+    {
+      "speaker": "leo",
+      "en": "It's fine now. But what should I do with all this ice cream?",
+      "cn": "现在没事了。可是这么多冰淇淋怎么办？"
+    },
+    {
+      "speaker": "anna",
+      "en": "Find a spoon, Leo. And next time, ask me yourself.",
+      "cn": "找把勺子吧，利奥。还有，下次你自己来问我。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "he-asked-whether.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "帕特转告利奥什么？",
+      "options": [
+        "To phone Anna at six",
+        "To press the red button",
+        "Not to touch the red button"
+      ],
+      "answer": "Not to touch the red button",
+      "explain": "帕特说 she told you not to touch the red button。"
+    },
+    {
+      "id": "he-asked-whether.st2.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“小心！地上很滑！”很好，现在谁也不会摔倒了。",
+        "“危险！请按这里！”很好，现在大家都能看见了。",
+        "“危险！请勿触碰！”很好，现在谁也不会去按了。"
+      ],
+      "answer": "“危险！请勿触碰！”很好，现在谁也不会去按了。",
+      "hideLine": 8,
+      "explain": "Do not touch 是“请勿触碰”，press it 是“按它”。"
+    },
+    {
+      "id": "he-asked-whether.st2.c3",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "it!",
+        "You",
+        "not",
+        "me",
+        "to touch",
+        "told"
+      ],
+      "answers": [
+        "You told me not to touch it!"
+      ],
+      "hideLine": 15,
+      "explain": "tell somebody not to do：not 放在 to 前面。"
+    },
+    {
+      "id": "he-asked-whether.st2.c4",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "安娜原来的意思是什么？",
+      "options": [
+        "Leo should press the button",
+        "Leo should hide the button",
+        "Leo should go home at ten"
+      ],
+      "answer": "Leo should press the button",
+      "explain": "她说 not to forget，意思是要记得去按。"
+    },
+    {
+      "id": "he-asked-whether.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "这次麻烦是怎么来的？",
+      "options": [
+        "Pat passed on the message wrongly",
+        "Anna forgot to phone",
+        "Leo fell asleep at work"
+      ],
+      "answer": "Pat passed on the message wrongly",
+      "explain": "“别忘了按钮”被帕特传成了“别碰按钮”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "press",
+      "cn": "按"
+    },
+    {
+      "word": "button",
+      "cn": "按钮"
+    },
+    {
+      "word": "sign",
+      "cn": "牌子"
+    },
+    {
+      "word": "drip",
+      "cn": "滴下"
+    },
+    {
+      "word": "spoon",
+      "cn": "勺子"
+    },
+    {
+      "word": "machine",
+      "cn": "机器"
+    }
+  ]
+}

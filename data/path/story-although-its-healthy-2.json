@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "although-its-healthy.st2",
+  "unit": "although-its-healthy",
+  "title": "Grandmother's Missing Line",
+  "titleCn": "外婆漏写的一行",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "paul",
+      "name": "Paul"
+    },
+    {
+      "id": "rose",
+      "name": "Aunt Rose"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nina found an old card inside her grandmother's cookbook.",
+      "cn": "妮娜在外婆的菜谱里发现了一张旧卡片。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the top it said: Family Health Soup. Never sell this recipe.",
+      "cn": "最上面写着：祖传健康汤，此方绝不出售。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Paul, look! This soup kept Grandma healthy until she was ninety-six.",
+      "cn": "保罗，快看！就是这汤让外婆健健康康活到了九十六岁。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Carrots, beans, ginger, water. Nina, that's just soup.",
+      "cn": "胡萝卜、豆子、姜、水。妮娜，这就是普通的汤啊。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Wait, the last line is dirty. \"And the most important thing is p...\"",
+      "cn": "等等，最后一行脏了。“最重要的是 p……”"
+    },
+    {
+      "speaker": "paul",
+      "en": "Pepper! It must be pepper.",
+      "cn": "胡椒！一定是胡椒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They added pepper, and then they added more. Paul cried for ten minutes.",
+      "cn": "他们加了胡椒，又加了更多。保罗流了十分钟眼泪。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Perhaps it's parsley. Or potatoes.",
+      "cn": "也许是欧芹，或者土豆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They tried everything that began with P, even though pineapple was a terrible idea.",
+      "cn": "凡是 P 开头的他们都试了，尽管菠萝是个糟糕的主意。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By Sunday the kitchen was a mess, and the soup still tasted of nothing.",
+      "cn": "到了星期天，厨房一团糟，汤还是没什么味道。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Aunt Rose arrived with a cake and smelled the air.",
+      "cn": "这时罗丝姨妈带着蛋糕来了，闻了闻空气里的味道。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Are you making the soup? How long has it been on the stove?",
+      "cn": "你们在煮那个汤？在炉子上煮多久了？"
+    },
+    {
+      "speaker": "paul",
+      "en": "Fifteen minutes. We're very hungry.",
+      "cn": "十五分钟。我们饿坏了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Aunt Rose laughed, turned down the heat and sat on the only clean chair.",
+      "cn": "罗丝姨妈笑了，把火调小，坐在唯一一把干净的椅子上。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Your grandmother cooked it for five hours. We sat here and talked.",
+      "cn": "你们外婆要煮五个小时。我们就坐在这儿聊天。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Five hours? What did you talk about?",
+      "cn": "五个小时？你们都聊些什么？"
+    },
+    {
+      "speaker": "rose",
+      "en": "Everything. She listened to every problem I had.",
+      "cn": "什么都聊。我有什么烦恼，她都听着。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So they waited. They told stories, ate the cake and forgot their phones.",
+      "cn": "于是他们等着。他们讲故事、吃蛋糕，把手机都忘了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At nine o'clock Nina tasted the soup, and her eyes grew wide.",
+      "cn": "九点钟，妮娜尝了一口汤，眼睛一下子睁大了。"
+    },
+    {
+      "speaker": "nina",
+      "en": "It's wonderful! But what was the word that began with P?",
+      "cn": "太好喝了！可那个 P 开头的词到底是什么？"
+    },
+    {
+      "speaker": "rose",
+      "en": "Patience, dear. She wrote it down because I never had any.",
+      "cn": "是“耐心”，亲爱的。她写下来，是因为我从来没有耐心。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "although-its-healthy.st2.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "胡萝卜、豆子、姜、水。妮娜，这汤太贵了。",
+        "胡萝卜、豆子、姜、水。妮娜，这就是普通的汤啊。",
+        "胡萝卜、土豆、姜、盐。妮娜，这就是普通的汤啊。"
+      ],
+      "answer": "胡萝卜、豆子、姜、水。妮娜，这就是普通的汤啊。",
+      "hideLine": 4,
+      "explain": "beans 是“豆子”，that's just soup 是“这就是普通的汤”。"
+    },
+    {
+      "id": "although-its-healthy.st2.c2",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "他们为什么放了菠萝？",
+      "options": [
+        "They were guessing the missing word.",
+        "The card told them to use it.",
+        "Aunt Rose loved it."
+      ],
+      "answer": "They were guessing the missing word.",
+      "explain": "卡片最后一行只看得清字母 p，他们在猜那个词。"
+    },
+    {
+      "id": "although-its-healthy.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "他们煮的汤和外婆的汤有什么不同？",
+      "options": [
+        "They forgot the water.",
+        "They didn't cook it for long enough.",
+        "They used the wrong beans."
+      ],
+      "answer": "They didn't cook it for long enough.",
+      "explain": "他们只煮了十五分钟，外婆要煮五个小时。"
+    },
+    {
+      "id": "although-its-healthy.st2.c4",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "最关键的“配料”是什么？",
+      "options": [
+        "Pepper",
+        "Patience",
+        "Pineapple"
+      ],
+      "answer": "Patience",
+      "explain": "罗丝姨妈说 P 开头的词是 patience，也就是“耐心”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "recipe",
+      "cn": "菜谱；配方"
+    },
+    {
+      "word": "ginger",
+      "cn": "姜"
+    },
+    {
+      "word": "pepper",
+      "cn": "胡椒"
+    },
+    {
+      "word": "parsley",
+      "cn": "欧芹"
+    },
+    {
+      "word": "stove",
+      "cn": "炉子"
+    },
+    {
+      "word": "turn down the heat",
+      "cn": "把火调小"
+    },
+    {
+      "word": "patience",
+      "cn": "耐心"
+    }
+  ]
+}

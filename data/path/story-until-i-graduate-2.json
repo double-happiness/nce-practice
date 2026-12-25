@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "until-i-graduate.st2",
+  "unit": "until-i-graduate",
+  "title": "The Man in the Back Row",
+  "titleCn": "最后一排的老人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "arthur",
+      "name": "Arthur"
+    },
+    {
+      "id": "ness",
+      "name": "Professor Ness"
+    },
+    {
+      "id": "girl",
+      "name": "Kim"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Every Tuesday, an old man sat in the back row of the history lecture.",
+      "cn": "每个星期二，历史课的最后一排都坐着一位老人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "His name was Arthur. He had cleaned the windows of the university for years.",
+      "cn": "他叫阿瑟，多年来一直给这所大学擦窗户。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One rainy day forty years ago, he had come in to listen, and he still came every week.",
+      "cn": "四十年前的一个雨天，他进来听了一会儿，直到现在还每周都来。"
+    },
+    {
+      "speaker": "girl",
+      "en": "Are you a professor? You always know the answers.",
+      "cn": "您是教授吗？您总是知道答案。"
+    },
+    {
+      "speaker": "arthur",
+      "en": "No, no. I'm not even a student. I just listen.",
+      "cn": "不是不是，我连学生都不是，只是来听听。"
+    },
+    {
+      "speaker": "girl",
+      "en": "Why don't you enrol?",
+      "cn": "您为什么不注册入学呢？"
+    },
+    {
+      "speaker": "arthur",
+      "en": "I left school at fourteen. They won't take me unless I have the right papers.",
+      "cn": "我十四岁就离开学校了。没有合适的证书，他们不会收我的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That term, Professor Ness was about to retire. She gave her last assignment.",
+      "cn": "那个学期，内斯教授即将退休。她布置了最后一次作业。"
+    },
+    {
+      "speaker": "ness",
+      "en": "Write about one ordinary person from the history of this town.",
+      "cn": "写一写这座小镇历史上的一个普通人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Arthur wrote twelve pages about the woman who had taught him to read.",
+      "cn": "阿瑟写了十二页，写的是教会他认字的那位女士。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He put them on the professor's desk when nobody was looking.",
+      "cn": "趁没人看见，他把它们放到了教授的桌上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next Tuesday, his seat in the back row had a sign on it: \"Reserved\".",
+      "cn": "下一个星期二，他在最后一排的座位上放着一块牌子：“已预留”。"
+    },
+    {
+      "speaker": "arthur",
+      "en": "I understand. I'm not supposed to be here.",
+      "cn": "我明白了，我本来就不该在这儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He picked up his coat and walked slowly to the door.",
+      "cn": "他拿起外套，慢慢朝门口走去。"
+    },
+    {
+      "speaker": "ness",
+      "en": "Arthur, wait! Look under the sign before you go.",
+      "cn": "阿瑟，等等！走之前先看看牌子下面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a white envelope with his full name on it.",
+      "cn": "牌子下面有一个白信封，上面写着他的全名。"
+    },
+    {
+      "speaker": "arthur",
+      "en": "\"We are pleased to offer you a place to study history.\" Is this a mistake?",
+      "cn": "“我们很高兴录取您学习历史。”是不是弄错了？"
+    },
+    {
+      "speaker": "ness",
+      "en": "No. I showed your essay to the whole faculty. Nobody asked about papers after that.",
+      "cn": "没有弄错。我把您的文章给全院的老师看了，之后就没有人再问证书的事了。"
+    },
+    {
+      "speaker": "girl",
+      "en": "So we'll graduate together!",
+      "cn": "那我们会一起毕业！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Arthur sat down again, but this time he chose the front row.",
+      "cn": "阿瑟又坐了下来，不过这一次，他选了第一排。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "until-i-graduate.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "阿瑟最初为什么会来到教室？",
+      "options": [
+        "He worked there as a window cleaner.",
+        "He was a history teacher.",
+        "He was looking for his son."
+      ],
+      "answer": "He worked there as a window cleaner.",
+      "explain": "他在大学擦窗户，一个雨天顺便进来听课。"
+    },
+    {
+      "id": "until-i-graduate.st2.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我四十岁才离开学校。没有合适的证书，他们不会收我的。",
+        "我十四岁就离开学校了。只要有钱，他们就会收我。",
+        "我十四岁就离开学校了。没有合适的证书，他们不会收我的。"
+      ],
+      "answer": "我十四岁就离开学校了。没有合适的证书，他们不会收我的。",
+      "hideLine": 7,
+      "explain": "fourteen 是十四；unless 是“除非”，没有证书就不收。"
+    },
+    {
+      "id": "until-i-graduate.st2.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "阿瑟写的是谁？",
+      "options": [
+        "The person who taught him to read",
+        "Professor Ness",
+        "A famous king"
+      ],
+      "answer": "The person who taught him to read",
+      "explain": "他写的是教会他认字的那位女士。"
+    },
+    {
+      "id": "until-i-graduate.st2.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "under",
+        "go.",
+        "you",
+        "Look",
+        "sign",
+        "the",
+        "before"
+      ],
+      "answers": [
+        "Look under the sign before you go."
+      ],
+      "hideLine": 15,
+      "explain": "before 引出时间，后面用一般现在时 go。"
+    },
+    {
+      "id": "until-i-graduate.st2.c5",
+      "afterLine": 20,
+      "kind": "choice",
+      "prompt": "结尾阿瑟为什么坐到了第一排？",
+      "options": [
+        "He was now a real student.",
+        "The back row was full.",
+        "He couldn't hear well."
+      ],
+      "answer": "He was now a real student.",
+      "explain": "他收到了录取通知，正式成了学生，不再需要躲在最后一排。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "row",
+      "cn": "排"
+    },
+    {
+      "word": "ordinary",
+      "cn": "普通的"
+    },
+    {
+      "word": "retire",
+      "cn": "退休"
+    },
+    {
+      "word": "reserved",
+      "cn": "已预留"
+    },
+    {
+      "word": "envelope",
+      "cn": "信封"
+    },
+    {
+      "word": "offer a place",
+      "cn": "录取"
+    }
+  ]
+}

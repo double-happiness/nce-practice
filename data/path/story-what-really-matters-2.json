@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "what-really-matters.st2",
+  "unit": "what-really-matters",
+  "title": "Two Halves of a Lion",
+  "titleCn": "两半石狮",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "vera",
+      "name": "Vera"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas"
+    },
+    {
+      "id": "boy",
+      "name": "The Boy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "For ninety years, two small countries had argued about a stone lion.",
+      "cn": "九十年来，两个小国一直为一头石狮争吵。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Vera's museum in the north had a lion. Tomas's museum in the south had one too.",
+      "cn": "北边薇拉的博物馆有一头石狮，南边托马斯的博物馆也有一头。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Each country said that its own lion was real and that the other was a copy.",
+      "cn": "两国都说自己的是真品，对方的是复制品。"
+    },
+    {
+      "speaker": "vera",
+      "en": "What matters is the truth. Bring your lion to the border, and we'll compare them.",
+      "cn": "重要的是真相。把你们的狮子运到边境来，我们比一比。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "With pleasure. It is your lion that will go home in shame.",
+      "cn": "乐意奉陪。灰溜溜回家的会是你们的狮子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They met on a bridge in the middle of a river, with two lorries and forty journalists.",
+      "cn": "他们在河中央的一座桥上碰头，带着两辆卡车和四十名记者。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The experts measured both lions. The stone was the same. The age was the same.",
+      "cn": "专家们测量了两头狮子。石料一样，年代也一样。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "Yours has a strange, flat side. That proves it is a cheap copy.",
+      "cn": "你们那头有一面平得奇怪。这证明它是廉价的复制品。"
+    },
+    {
+      "speaker": "vera",
+      "en": "Yours has a flat side too, on the left!",
+      "cn": "你们那头也有一面是平的，在左边！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody spoke. The journalists put down their cameras.",
+      "cn": "没有人说话。记者们放下了相机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was then that a boy at the front started to laugh.",
+      "cn": "就在那时，最前面的一个男孩笑了起来。"
+    },
+    {
+      "speaker": "boy",
+      "en": "They're not two lions. They're one lion! Push them together!",
+      "cn": "不是两头狮子，是一头！把它们推到一起！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Twelve people pushed. The flat sides met with a soft sound, like a door closing.",
+      "cn": "十二个人一起推。两个平面合拢时发出轻轻的一声，像关上一扇门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now there was one large lion. There was a line of old letters across its chest which nobody had been able to read before.",
+      "cn": "现在是一头大狮子了。它胸前有一行古老的文字，以前谁也没能读懂。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "We always thought our half was just decoration.",
+      "cn": "我们一直以为自己这半边只是装饰花纹。"
+    },
+    {
+      "speaker": "vera",
+      "en": "So did we. What does it say?",
+      "cn": "我们也是。上面写的是什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An old professor bent down and read it slowly.",
+      "cn": "一位老教授弯下腰，慢慢读了出来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "\"To mark the friendship of our two peoples. Do not divide.\"",
+      "cn": "“谨以此纪念我们两国人民的友谊。请勿分开。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Vera looked at Tomas. Ninety years of angry letters suddenly seemed very silly.",
+      "cn": "薇拉看着托马斯。九十年来那些愤怒的信件，突然显得十分可笑。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "So which museum should have it?",
+      "cn": "那该归哪家博物馆呢？"
+    },
+    {
+      "speaker": "vera",
+      "en": "Neither. What it needs is not a museum.",
+      "cn": "哪家都不归。它需要的不是博物馆。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The lion still stands in the middle of the bridge. The only thing they argue about now is who should wash it.",
+      "cn": "石狮至今仍立在桥中央。如今他们唯一争的，是该由谁来给它洗澡。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "what-really-matters.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "两个国家在争什么？",
+      "options": [
+        "Which lion is the real one",
+        "Where the border should be",
+        "Who should pay for the museum"
+      ],
+      "answer": "Which lion is the real one",
+      "explain": "两国都说自己的石狮是真品，对方的是复制品。"
+    },
+    {
+      "id": "what-really-matters.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你们那头有一面是弯的，在右边！",
+        "我们这头也有一面是平的，在左边！",
+        "你们那头也有一面是平的，在左边！"
+      ],
+      "answer": "你们那头也有一面是平的，在左边！",
+      "hideLine": 9,
+      "explain": "Yours 是“你们的”，flat 是“平的”，left 是“左边”。"
+    },
+    {
+      "id": "what-really-matters.st2.c3",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "was",
+        "started to laugh.",
+        "a boy",
+        "at the front",
+        "then",
+        "that",
+        "It"
+      ],
+      "answers": [
+        "It was then that a boy at the front started to laugh."
+      ],
+      "hideLine": 11,
+      "explain": "强调时间 then，后面用 that。"
+    },
+    {
+      "id": "what-really-matters.st2.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "这头石狮当初是为了什么而做的？",
+      "options": [
+        "To celebrate a friendship",
+        "To frighten an enemy",
+        "To mark the end of a river"
+      ],
+      "answer": "To celebrate a friendship",
+      "explain": "铭文说它是为纪念两国人民的友谊而做的。"
+    },
+    {
+      "id": "what-really-matters.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "石狮最后留在了哪里？",
+      "options": [
+        "At the professor's house",
+        "In Vera's museum",
+        "On the bridge"
+      ],
+      "answer": "On the bridge",
+      "explain": "最后一行说石狮仍立在桥中央。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "border",
+      "cn": "边境"
+    },
+    {
+      "word": "lorry",
+      "cn": "卡车"
+    },
+    {
+      "word": "journalist",
+      "cn": "记者"
+    },
+    {
+      "word": "decoration",
+      "cn": "装饰"
+    },
+    {
+      "word": "divide",
+      "cn": "分开"
+    },
+    {
+      "word": "shame",
+      "cn": "羞愧"
+    }
+  ]
+}

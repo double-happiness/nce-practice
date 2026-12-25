@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "id": "how-it-is-made.st2",
+  "unit": "how-it-is-made",
+  "title": "The Useless Glue",
+  "titleCn": "没用的胶水",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "hana",
+      "name": "Hana"
+    },
+    {
+      "id": "victor",
+      "name": "Victor"
+    },
+    {
+      "id": "joyce",
+      "name": "Joyce"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Hana had been asked to make the strongest glue in the world.",
+      "cn": "哈娜接到任务，要做出世界上最牢的胶水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After six months, sample 41 was tested in front of her boss.",
+      "cn": "六个月后，第 41 号样品当着老板的面接受了测试。"
+    },
+    {
+      "speaker": "victor",
+      "en": "Two pieces of steel have been stuck together. Now pull!",
+      "cn": "两块钢板已经粘在一起了。现在拉！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Four people pulled, but the two pieces couldn't be separated.",
+      "cn": "四个人一起拉，两块钢板也没能分开。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the steel was left near a hot oven, and by lunchtime it had fallen apart.",
+      "cn": "后来钢板被放在滚烫的烤炉旁边，到午饭时间就散开了。"
+    },
+    {
+      "speaker": "victor",
+      "en": "It lets go when it gets hot. This can't be sold, Hana.",
+      "cn": "一热就松开。这没法卖，哈娜。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hana put the jar at the back of a cupboard and started again.",
+      "cn": "哈娜把罐子放到柜子最里面，从头再来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In spring, Joyce from the repair shop came in with a box of broken phones.",
+      "cn": "春天，维修店的乔伊丝抱着一箱坏手机来了。"
+    },
+    {
+      "speaker": "joyce",
+      "en": "Each phone needs a new battery, but the backs have been glued on.",
+      "cn": "每部手机都要换电池，可后盖都用胶粘死了。"
+    },
+    {
+      "speaker": "joyce",
+      "en": "If we open them by force, the screens break.",
+      "cn": "要是硬撬开，屏幕就会碎。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hana looked at the phones, and then she looked at the cupboard.",
+      "cn": "哈娜看了看手机，又看了看柜子。"
+    },
+    {
+      "speaker": "hana",
+      "en": "Give me one phone, a hot towel and ten minutes.",
+      "cn": "给我一部手机、一条热毛巾和十分钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next day, a phone was put on Victor's desk.",
+      "cn": "第二天，一部手机放到了维克多的桌上。"
+    },
+    {
+      "speaker": "victor",
+      "en": "The back has been stuck on well. So what?",
+      "cn": "后盖粘得很牢。那又怎么样？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Hana laid the hot towel on it for a minute, and the back came off in her hand.",
+      "cn": "哈娜把热毛巾在上面敷了一分钟，后盖就落到了她手里。"
+    },
+    {
+      "speaker": "joyce",
+      "en": "Nothing is broken! Now the battery can be changed in two minutes.",
+      "cn": "一点都没坏！现在两分钟就能换好电池。"
+    },
+    {
+      "speaker": "victor",
+      "en": "Is this the useless one?",
+      "cn": "这就是那个没用的？"
+    },
+    {
+      "speaker": "hana",
+      "en": "You wanted glue that never lets go, but this one is polite.",
+      "cn": "您想要的是永远不松手的胶水，可这一款很有礼貌。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next year, the polite glue was patented, and thousands of old phones were repaired.",
+      "cn": "第二年，这种“有礼貌的胶水”申请了专利，成千上万部旧手机修好了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "how-it-is-made.st2.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "这种胶水有什么毛病？",
+      "options": [
+        "It smells terrible.",
+        "It lets go when it gets hot.",
+        "It takes too long to dry."
+      ],
+      "answer": "It lets go when it gets hot.",
+      "explain": "钢板放在烤炉旁边后散开了，维克多说它一热就松开。"
+    },
+    {
+      "id": "how-it-is-made.st2.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "要是慢慢打开，屏幕就不会碎。",
+        "要是硬撬开，电池就会坏。",
+        "要是硬撬开，屏幕就会碎。"
+      ],
+      "answer": "要是硬撬开，屏幕就会碎。",
+      "hideLine": 10,
+      "explain": "by force 是“用蛮力”，the screens break 是“屏幕会碎”。"
+    },
+    {
+      "id": "how-it-is-made.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "哈娜用的是哪种胶水？",
+      "options": [
+        "sample 41",
+        "a stronger new glue",
+        "glue from the repair shop"
+      ],
+      "answer": "sample 41",
+      "explain": "热毛巾一敷后盖就掉了，一热就松开正是第 41 号样品的特点。"
+    },
+    {
+      "id": "how-it-is-made.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "go,",
+        "but",
+        "is",
+        "wanted",
+        "this",
+        "glue",
+        "never",
+        "one",
+        "that",
+        "You",
+        "lets",
+        "polite."
+      ],
+      "answers": [
+        "You wanted glue that never lets go, but this one is polite."
+      ],
+      "hideLine": 18,
+      "explain": "that never lets go 说明是什么样的胶水。"
+    },
+    {
+      "id": "how-it-is-made.st2.c5",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "哈娜说胶水“有礼貌”是什么意思？",
+      "options": [
+        "It smells nice.",
+        "It is very cheap.",
+        "It lets go when you want it to."
+      ],
+      "answer": "It lets go when you want it to.",
+      "explain": "它平时粘得牢，用热毛巾一敷就“松手”，不会弄坏东西。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sample",
+      "cn": "样品"
+    },
+    {
+      "word": "steel",
+      "cn": "钢"
+    },
+    {
+      "word": "glue",
+      "cn": "胶水"
+    },
+    {
+      "word": "jar",
+      "cn": "罐子"
+    },
+    {
+      "word": "battery",
+      "cn": "电池"
+    },
+    {
+      "word": "by force",
+      "cn": "用蛮力"
+    },
+    {
+      "word": "patent",
+      "cn": "获得专利"
+    }
+  ]
+}

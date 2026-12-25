@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "isnt-it.st1",
+  "unit": "isnt-it",
+  "title": "The Lion's Fourth Leg",
+  "titleCn": "狮子的第四条腿",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ping",
+      "name": "Ping"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas"
+    },
+    {
+      "id": "elder",
+      "name": "Mr Lu"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Tomas got off the wrong bus in a mountain village on the last day of winter.",
+      "cn": "冬天的最后一天，托马斯坐错了车，在一个山村下了车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Red lanterns hung over the street, and somebody was shouting.",
+      "cn": "街上挂着红灯笼，有人在大喊。"
+    },
+    {
+      "speaker": "ping",
+      "en": "You're tall and you've got two legs, haven't you?",
+      "cn": "你个子高，还有两条腿，对吧？"
+    },
+    {
+      "speaker": "tomas",
+      "en": "Yes, I have. Why do you ask?",
+      "cn": "是啊。你问这个做什么？"
+    },
+    {
+      "speaker": "ping",
+      "en": "Our lion needs four legs, and my brother has just hurt one of his.",
+      "cn": "我们的狮子需要四条腿，我弟弟刚伤了一条。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Two minutes later, Tomas was under a heavy gold cloth, holding a stranger's belt.",
+      "cn": "两分钟后，托马斯钻在一块沉甸甸的金色布料下面，抓着一个陌生人的腰带。"
+    },
+    {
+      "speaker": "ping",
+      "en": "When I jump, you jump. It's easy, isn't it?",
+      "cn": "我跳，你就跳。很简单，对吧？"
+    },
+    {
+      "speaker": "tomas",
+      "en": "I can't see anything!",
+      "cn": "我什么都看不见！"
+    },
+    {
+      "speaker": "ping",
+      "en": "A lion's back legs never see anything. That's the tradition.",
+      "cn": "狮子的后腿从来都看不见。这是传统。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The drums started, and the lion ran straight into a noodle stall.",
+      "cn": "鼓声响起，狮子一头撞上了面摊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Noodles landed on its nose, and the whole village roared with laughter.",
+      "cn": "面条落在狮子鼻子上，全村人哄堂大笑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tomas thought that they were cheering, so he jumped even higher.",
+      "cn": "托马斯以为大家在喝彩，就跳得更高了。"
+    },
+    {
+      "speaker": "elder",
+      "en": "What a lion! It hasn't danced like that for fifty years.",
+      "cn": "好一头狮子！五十年没见它这样跳过了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Lu, the oldest man in the village, asked to meet the back legs.",
+      "cn": "村里年纪最大的卢先生要见见那两条后腿。"
+    },
+    {
+      "speaker": "elder",
+      "en": "You'll stay for dinner, won't you?",
+      "cn": "你会留下吃晚饭的，对吧？"
+    },
+    {
+      "speaker": "tomas",
+      "en": "Thank you, but my bus leaves at seven.",
+      "cn": "谢谢，可我的车七点就开了。"
+    },
+    {
+      "speaker": "elder",
+      "en": "Oh dear. Nobody told him about the bus, did they?",
+      "cn": "哎呀。没有人跟他说过车的事吧？"
+    },
+    {
+      "speaker": "ping",
+      "en": "There's only one bus a week. Let's eat first, shall we?",
+      "cn": "车一个星期才一班。我们先吃饭吧，好吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next week it snowed, and the week after that, somebody hid his shoes.",
+      "cn": "下一周下了雪，再下一周，有人把他的鞋藏了起来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By spring Tomas could cook noodles, play the drums and argue with Mr Lu.",
+      "cn": "到了春天，托马斯已经会煮面、会打鼓，还会跟卢先生拌嘴了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When the bus finally stopped for him, he was busy teaching a boy to be the back legs.",
+      "cn": "等到班车终于为他停下时，他正忙着教一个男孩当后腿。"
+    },
+    {
+      "speaker": "tomas",
+      "en": "You can come back next week, can't you?",
+      "cn": "你下星期还会再来的，对吧？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "isnt-it.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "萍为什么来找托马斯？",
+      "options": [
+        "He has lost his bus ticket.",
+        "A dancer has been injured.",
+        "She wants to sell him a lantern."
+      ],
+      "answer": "A dancer has been injured.",
+      "explain": "my brother has just hurt one of his (legs)：舞狮的人受伤了。"
+    },
+    {
+      "id": "isnt-it.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "狮子的眼睛从来不闭上。这是传说。",
+        "狮子的前腿从来不会累。这是规矩。",
+        "狮子的后腿从来都看不见。这是传统。"
+      ],
+      "answer": "狮子的后腿从来都看不见。这是传统。",
+      "hideLine": 9,
+      "explain": "back legs 是“后腿”，never see anything 是“从来看不见”。"
+    },
+    {
+      "id": "isnt-it.st1.c3",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "danced",
+        "for",
+        "It",
+        "years.",
+        "like",
+        "hasn't",
+        "that",
+        "fifty"
+      ],
+      "answers": [
+        "It hasn't danced like that for fifty years."
+      ],
+      "hideLine": 13,
+      "explain": "现在完成时 hasn't danced + for 五十年，表示一直到现在。"
+    },
+    {
+      "id": "isnt-it.st1.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "托马斯为什么走不了？",
+      "options": [
+        "His bus was hit by a stall.",
+        "The bus comes only once a week.",
+        "He has hurt his leg."
+      ],
+      "answer": "The bus comes only once a week.",
+      "explain": "萍说 There's only one bus a week。"
+    },
+    {
+      "id": "isnt-it.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "班车来接他时，托马斯做了什么？",
+      "options": [
+        "He told the driver to come back later.",
+        "He got on and said goodbye.",
+        "He asked the driver to dance with him."
+      ],
+      "answer": "He told the driver to come back later.",
+      "explain": "他对司机说下星期再来，说明他还不想走。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "lantern",
+      "cn": "灯笼"
+    },
+    {
+      "word": "tradition",
+      "cn": "传统"
+    },
+    {
+      "word": "stall",
+      "cn": "摊位"
+    },
+    {
+      "word": "roar with laughter",
+      "cn": "哄堂大笑"
+    },
+    {
+      "word": "belt",
+      "cn": "腰带"
+    },
+    {
+      "word": "drum",
+      "cn": "鼓"
+    },
+    {
+      "word": "argue",
+      "cn": "争论"
+    }
+  ]
+}

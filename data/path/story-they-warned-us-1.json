@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "id": "they-warned-us.st1",
+  "unit": "they-warned-us",
+  "title": "Good Evening, Grandson",
+  "titleCn": "晚上好，孙子",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rose",
+      "name": "Rose"
+    },
+    {
+      "id": "caller",
+      "name": "Caller"
+    },
+    {
+      "id": "officer",
+      "name": "Officer Lane"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Rose was seventy-nine and lived alone with a parrot.",
+      "cn": "罗丝七十九岁，和一只鹦鹉一起独自生活。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One rainy evening, her phone rang.",
+      "cn": "一个下雨的晚上，她的电话响了。"
+    },
+    {
+      "speaker": "caller",
+      "en": "Grandma? It's me. I've had an accident, and I need two thousand pounds.",
+      "cn": "奶奶？是我。我出了事故，需要两千英镑。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Oh dear! Is that you, Oliver?",
+      "cn": "天哪！是你吗，奥利弗？"
+    },
+    {
+      "speaker": "caller",
+      "en": "Yes, yes, it's Oliver. Please don't tell anyone.",
+      "cn": "对对，我是奥利弗。请别告诉任何人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Rose smiled at the parrot. Oliver was the parrot.",
+      "cn": "罗丝朝鹦鹉笑了笑。奥利弗是这只鹦鹉的名字。"
+    },
+    {
+      "speaker": "rose",
+      "en": "You sound hungry, dear. Have you eaten?",
+      "cn": "你听着像是饿了，亲爱的。吃饭了吗？"
+    },
+    {
+      "speaker": "caller",
+      "en": "What? No. Listen, the money is urgent.",
+      "cn": "什么？没有。听我说，钱很急。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Nothing is urgent on an empty stomach. What's in your fridge?",
+      "cn": "肚子空空的时候，没有什么事算急事。你冰箱里有什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The line went quiet for a long time.",
+      "cn": "电话那头沉默了很久。"
+    },
+    {
+      "speaker": "caller",
+      "en": "Two eggs. And half an onion.",
+      "cn": "两个鸡蛋，还有半个洋葱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She explained how to make a proper omelette, and he actually made it.",
+      "cn": "她讲了怎样做一份像样的煎蛋卷，他还真做了。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Now tell me, do you enjoy this job?",
+      "cn": "现在告诉我，你喜欢这份工作吗？"
+    },
+    {
+      "speaker": "caller",
+      "en": "No. Everyone shouts at me. You're the first person who has asked.",
+      "cn": "不喜欢。人人都冲我吼。您是第一个这么问的人。"
+    },
+    {
+      "speaker": "rose",
+      "en": "I suggest finding work that lets you sleep at night.",
+      "cn": "我建议你找份能让你睡得安稳的工作。"
+    },
+    {
+      "speaker": "caller",
+      "en": "I'm sorry. I was going to steal from you.",
+      "cn": "对不起。我本来是想骗您的钱。"
+    },
+    {
+      "speaker": "rose",
+      "en": "I know, dear. Oliver is a parrot.",
+      "cn": "我知道，亲爱的。奥利弗是只鹦鹉。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Two weeks later, Officer Lane knocked at her door.",
+      "cn": "两周后，莱恩警官敲响了她的门。"
+    },
+    {
+      "speaker": "officer",
+      "en": "A young man came to us and admitted working for a gang.",
+      "cn": "有个年轻人来找我们，承认自己为一个团伙做事。"
+    },
+    {
+      "speaker": "officer",
+      "en": "He gave us eleven names. He also asked me to bring you this.",
+      "cn": "他给了我们十一个名字，还托我把这个带给您。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was a photo of him in a chef's hat, holding a perfect omelette.",
+      "cn": "那是一张他戴着厨师帽的照片，手里端着一份完美的煎蛋卷。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "they-warned-us.st1.c1",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对对，我是奥利弗。请马上告诉大家。",
+        "不，我不是奥利弗。请别挂电话。",
+        "对对，我是奥利弗。请别告诉任何人。"
+      ],
+      "answer": "对对，我是奥利弗。请别告诉任何人。",
+      "hideLine": 5,
+      "explain": "Please don't tell anyone 是让她不要告诉任何人。"
+    },
+    {
+      "id": "they-warned-us.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "罗丝怎么知道对方在骗人？",
+      "options": [
+        "Oliver was the name of her parrot.",
+        "The caller spoke with a strange accent.",
+        "The police had already rung her."
+      ],
+      "answer": "Oliver was the name of her parrot.",
+      "explain": "奥利弗是她的鹦鹉，不是她的孙子。"
+    },
+    {
+      "id": "they-warned-us.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "打电话的人为什么愿意跟罗丝聊下去？",
+      "options": [
+        "She promised to send the money.",
+        "He was afraid of the police.",
+        "She was kind and asked about him."
+      ],
+      "answer": "She was kind and asked about him.",
+      "explain": "他说别人都冲他吼，只有罗丝关心他。"
+    },
+    {
+      "id": "they-warned-us.st1.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "finding",
+        "lets",
+        "night.",
+        "I",
+        "you",
+        "work",
+        "at",
+        "suggest",
+        "that",
+        "sleep"
+      ],
+      "answers": [
+        "I suggest finding work that lets you sleep at night."
+      ],
+      "hideLine": 15,
+      "explain": "suggest 后面的动词用 -ing：suggest finding；that 从句说明是什么样的工作。"
+    },
+    {
+      "id": "they-warned-us.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "从照片可以看出什么？",
+      "options": [
+        "He was still asking people for money.",
+        "He had bought Rose a parrot.",
+        "He had started working as a cook."
+      ],
+      "answer": "He had started working as a cook.",
+      "explain": "他戴着厨师帽、端着煎蛋卷，说明改行做了厨师。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "parrot",
+      "cn": "鹦鹉"
+    },
+    {
+      "word": "urgent",
+      "cn": "紧急的"
+    },
+    {
+      "word": "omelette",
+      "cn": "煎蛋卷"
+    },
+    {
+      "word": "onion",
+      "cn": "洋葱"
+    },
+    {
+      "word": "steal",
+      "cn": "偷；骗走"
+    },
+    {
+      "word": "gang",
+      "cn": "犯罪团伙"
+    }
+  ]
+}

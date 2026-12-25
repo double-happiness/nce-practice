@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "id": "could-you-tell-me.st1",
+  "unit": "could-you-tell-me",
+  "title": "The Friendliest Person in the Building",
+  "titleCn": "楼里最友善的人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "grey",
+      "name": "Mr Grey"
+    },
+    {
+      "id": "lena",
+      "name": "Lena"
+    },
+    {
+      "id": "theo",
+      "name": "Theo"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mia lived in a tall building with forty flats.",
+      "cn": "米娅住在一栋有四十户人家的高楼里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One Saturday, she carried out a survey for the building newsletter.",
+      "cn": "一个星期六，她为楼里的小报做了一次调查。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Good morning, Mr Grey. Could you tell me who the friendliest person in the building is?",
+      "cn": "早上好，格雷先生。您能告诉我楼里最友善的人是谁吗？"
+    },
+    {
+      "speaker": "grey",
+      "en": "That's easy. It's Lena on the third floor. She feeds my cat when I'm away.",
+      "cn": "这很简单，是四楼的莉娜。我不在家的时候，她替我喂猫。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mia walked up to the third floor and knocked.",
+      "cn": "米娅走上四楼，敲了敲门。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Me? No, no. It's Theo. He carries my shopping every week.",
+      "cn": "我？不不，是西奥。他每周都帮我提买的东西。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Theo was surprised, too.",
+      "cn": "西奥也很惊讶。"
+    },
+    {
+      "speaker": "theo",
+      "en": "I'm not the friendliest! Mr Grey repaired my bike for nothing.",
+      "cn": "我可不是最友善的！格雷先生免费帮我修好了自行车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By lunchtime, Mia had asked almost everyone, and they had all named somebody else.",
+      "cn": "到午饭时，米娅几乎问遍了所有人，每个人说的都是别人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Only one person was left. He was new, and he lived on the top floor.",
+      "cn": "只剩下一个人了。他刚搬来，住在顶楼。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Do you know who the friendliest person here is?",
+      "cn": "您知道这里最友善的人是谁吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man thought for a long time. Then he told her, and Mia went downstairs.",
+      "cn": "那个人想了很久，然后告诉了她。米娅下楼去了。"
+    },
+    {
+      "speaker": "theo",
+      "en": "You've met the new man! What did he say?",
+      "cn": "你见到新来的那位了！他说了什么？"
+    },
+    {
+      "speaker": "mia",
+      "en": "He said, \"The lift.\"",
+      "cn": "他说：“电梯。”"
+    },
+    {
+      "speaker": "grey",
+      "en": "The lift? Why?",
+      "cn": "电梯？为什么？"
+    },
+    {
+      "speaker": "mia",
+      "en": "He said, \"It always opens its door for me. Nobody else has done that yet.\"",
+      "cn": "他说：“它总是为我开门，别人还没有给我开过门。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everybody went quiet. Nobody had visited him since he moved in.",
+      "cn": "大家都沉默了。他搬来以后，还没有人去看过他。"
+    },
+    {
+      "speaker": "lena",
+      "en": "Who wants to take the lift with me? I've just made a cake.",
+      "cn": "谁想和我一起坐电梯上去？我刚做了个蛋糕。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That evening, twelve neighbours stood outside his door with food.",
+      "cn": "那天晚上，十二位邻居带着吃的站在他门口。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next survey had a clear winner, and the lift came second.",
+      "cn": "下一次调查有了明确的第一名，电梯排在第二。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "could-you-tell-me.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "格雷先生为什么选了莉娜？",
+      "options": [
+        "She looks after his cat.",
+        "She lives next door to him.",
+        "She writes the newsletter."
+      ],
+      "answer": "She looks after his cat.",
+      "explain": "他说自己不在家时，莉娜替他喂猫。"
+    },
+    {
+      "id": "could-you-tell-me.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我可不是最友善的！格雷先生免费帮我修好了自行车。",
+        "我可不是最友善的！格雷先生把自行车卖给了我。",
+        "我是最友善的！格雷先生免费帮我修好了自行车。"
+      ],
+      "answer": "我可不是最友善的！格雷先生免费帮我修好了自行车。",
+      "hideLine": 8,
+      "explain": "I'm not 是否定；for nothing 是“免费”。"
+    },
+    {
+      "id": "could-you-tell-me.st1.c3",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "新邻居推荐了谁？",
+      "options": [
+        "Nobody",
+        "The lift",
+        "Mr Grey"
+      ],
+      "answer": "The lift",
+      "explain": "米娅转告说，他的回答是 The lift。"
+    },
+    {
+      "id": "could-you-tell-me.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "听了新邻居的回答，大家为什么沉默了？",
+      "options": [
+        "The lift was broken.",
+        "They had not welcomed him.",
+        "They were angry with him."
+      ],
+      "answer": "They had not welcomed him.",
+      "explain": "他搬来后没有人去看过他，大家觉得不好意思。"
+    },
+    {
+      "id": "could-you-tell-me.st1.c5",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "me?",
+        "take",
+        "Who",
+        "with",
+        "lift",
+        "the",
+        "to",
+        "wants"
+      ],
+      "answers": [
+        "Who wants to take the lift with me?"
+      ],
+      "hideLine": 18,
+      "explain": "who 是主语，后面直接接动词 wants。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "friendly",
+      "cn": "友善的"
+    },
+    {
+      "word": "newsletter",
+      "cn": "小报；通讯"
+    },
+    {
+      "word": "feed",
+      "cn": "喂"
+    },
+    {
+      "word": "for nothing",
+      "cn": "免费"
+    },
+    {
+      "word": "name",
+      "cn": "说出……的名字"
+    },
+    {
+      "word": "lift",
+      "cn": "电梯"
+    }
+  ]
+}

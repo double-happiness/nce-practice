@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "id": "what-must-have-happened.st1",
+  "unit": "what-must-have-happened",
+  "title": "Forty Clocks",
+  "titleCn": "四十只钟",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "adil",
+      "name": "Adil"
+    },
+    {
+      "id": "kate",
+      "name": "Kate"
+    },
+    {
+      "id": "hall",
+      "name": "Mrs Hall"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "The ship had been lying on the sea floor for ninety years.",
+      "cn": "那艘船在海底躺了九十年。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When the divers finally went inside, they found clocks everywhere.",
+      "cn": "潜水员终于进到船里时，发现到处都是钟。"
+    },
+    {
+      "speaker": "adil",
+      "en": "Every clock has stopped at a different time, Kate.",
+      "cn": "凯特，每只钟停的时间都不一样。"
+    },
+    {
+      "speaker": "kate",
+      "en": "That makes no sense. The ship must have sunk in a few minutes.",
+      "cn": "这说不通。这艘船一定是几分钟内就沉了。"
+    },
+    {
+      "speaker": "adil",
+      "en": "This one says ten past two. That one says a quarter to nine.",
+      "cn": "这只是两点十分，那只是八点四十五分。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Somebody might have moved the hands. Or they might have been broken already.",
+      "cn": "也许有人拨动过指针，也可能它们早就坏了。"
+    },
+    {
+      "speaker": "adil",
+      "en": "Forty broken clocks on one ship? Who would pack forty broken clocks?",
+      "cn": "一艘船上有四十只坏钟？谁会带四十只坏钟？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For weeks, the newspapers speculated about thieves, spies and even ghosts.",
+      "cn": "好几个星期里，报纸纷纷猜测有小偷、间谍，甚至还有鬼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then an old woman named Mrs Hall came to the office with a photograph.",
+      "cn": "后来，一位姓霍尔的老太太带着一张照片来到了办公室。"
+    },
+    {
+      "speaker": "hall",
+      "en": "This is my father. He used to mend clocks. He was on that ship.",
+      "cn": "这是我父亲。他以前修钟表，他就在那艘船上。"
+    },
+    {
+      "speaker": "kate",
+      "en": "So the broken clocks must have belonged to his customers!",
+      "cn": "这么说，那些坏钟一定是他顾客的！"
+    },
+    {
+      "speaker": "hall",
+      "en": "Yes. He was taking them home to repair. But look at this one, in your picture.",
+      "cn": "对，他正要把它们带回家修。不过，看看你们照片里的这一只。"
+    },
+    {
+      "speaker": "adil",
+      "en": "The small silver one? It stopped at six minutes past four.",
+      "cn": "这只小银钟？它停在四点零六分。"
+    },
+    {
+      "speaker": "hall",
+      "en": "That one wasn't broken. It was my mother's, and he wound it every night.",
+      "cn": "那只没有坏。那是我母亲的，他每晚都给它上发条。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Then it must have stopped when the water reached it. The ship sank at six past four!",
+      "cn": "那它一定是进水时停的。船是四点零六分沉的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Kate checked the harbour records, and her face changed.",
+      "cn": "凯特查了港口的记录，脸色变了。"
+    },
+    {
+      "speaker": "kate",
+      "en": "Another ship passed that spot at four. Its captain swore that he had seen nothing.",
+      "cn": "四点钟有另一艘船经过那里。船长发誓说他什么也没看见。"
+    },
+    {
+      "speaker": "adil",
+      "en": "He can't have missed it. There must have been a collision.",
+      "cn": "他不可能没看见。一定是发生了碰撞。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On closer inspection, they found blue paint on the wreckage. The other ship was blue.",
+      "cn": "仔细检查后，他们在残骸上发现了蓝色油漆。另一艘船正是蓝色的。"
+    },
+    {
+      "speaker": "hall",
+      "en": "For ninety years, everyone said that my father's ship had simply been unlucky.",
+      "cn": "九十年来，大家都说我父亲的船只是运气不好。"
+    },
+    {
+      "speaker": "kate",
+      "en": "One clock told the truth, Mrs Hall. The only one that worked.",
+      "cn": "有一只钟说出了真相，霍尔太太，就是唯一没坏的那只。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They gave it back to her, and that night she wound it again.",
+      "cn": "他们把那只钟还给了她。那天晚上，她又给它上了发条。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "what-must-have-happened.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "是什么让凯特觉得奇怪？",
+      "options": [
+        "The divers had found no clocks at all.",
+        "The clocks had stopped at different times.",
+        "The ship was in the wrong place."
+      ],
+      "answer": "The clocks had stopped at different times.",
+      "explain": "船很快就沉了，按理说钟应该停在差不多的时间，但每只都不同。"
+    },
+    {
+      "id": "what-must-have-happened.st1.c2",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "belonged",
+        "broken",
+        "must",
+        "So",
+        "to",
+        "his",
+        "have",
+        "clocks",
+        "the",
+        "customers!"
+      ],
+      "answers": [
+        "So the broken clocks must have belonged to his customers!"
+      ],
+      "hideLine": 11,
+      "explain": "must have belonged to 表示对过去的肯定推断，So 引出结论。"
+    },
+    {
+      "id": "what-must-have-happened.st1.c3",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "那它一定是有人拨过。船是四点零六分启航的！",
+        "那它不可能是进水时停的。船是六点零四分沉的！",
+        "那它一定是进水时停的。船是四点零六分沉的！"
+      ],
+      "answer": "那它一定是进水时停的。船是四点零六分沉的！",
+      "hideLine": 15,
+      "explain": "must have stopped 是“一定是……停的”，six past four 是四点零六分。"
+    },
+    {
+      "id": "what-must-have-happened.st1.c4",
+      "afterLine": 19,
+      "kind": "choice",
+      "prompt": "哪一条证据说明发生过碰撞？",
+      "options": [
+        "a letter from the captain",
+        "the photograph of a spy",
+        "blue paint on the wreckage"
+      ],
+      "answer": "blue paint on the wreckage",
+      "explain": "残骸上有蓝漆，而经过那里的另一艘船就是蓝色的。"
+    },
+    {
+      "id": "what-must-have-happened.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "为什么只有那只银钟能说明沉船时间？",
+      "options": [
+        "It was the only clock that was working.",
+        "It had been repaired by the divers.",
+        "It was bigger than all the others."
+      ],
+      "answer": "It was the only clock that was working.",
+      "explain": "其他钟本来就是坏的，只有银钟当时在走，进水才停。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sink",
+      "cn": "沉没"
+    },
+    {
+      "word": "diver",
+      "cn": "潜水员"
+    },
+    {
+      "word": "hands",
+      "cn": "指针"
+    },
+    {
+      "word": "ghost",
+      "cn": "鬼"
+    },
+    {
+      "word": "mend",
+      "cn": "修理"
+    },
+    {
+      "word": "wind",
+      "cn": "上发条"
+    },
+    {
+      "word": "swear",
+      "cn": "发誓"
+    },
+    {
+      "word": "paint",
+      "cn": "油漆"
+    }
+  ]
+}

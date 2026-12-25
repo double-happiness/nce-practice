@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "compound-adjectives",
+  "points": [
+    {
+      "id": "compound-adjectives.g1",
+      "title": "名词 / 形容词 / 副词 + 分词：把从句压成一个词",
+      "explain": "从句常能压成复合形容词：a device that saves time 变成 a time-saving device。主动用 -ing；被动用过去分词，如 hand-made。说人的特点用“形容词 + 名词-ed”：left-handed。",
+      "pattern": "主动：……-ing（time-saving）；被动或状态：……-ed / 过去分词（hand-made）",
+      "examples": [
+        {
+          "en": "The town has a fast-growing population.",
+          "cn": "这座城镇人口增长迅速。"
+        },
+        {
+          "en": "He's a kind-hearted man with a loud voice.",
+          "cn": "他心地善良，嗓门很大。"
+        },
+        {
+          "en": "They sell locally grown vegetables.",
+          "cn": "他们卖本地种的蔬菜。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It is a time-saved tool.",
+          "right": "It is a time-saving tool.",
+          "why": "工具“节省”时间，是主动，用 -ing。"
+        },
+        {
+          "wrong": "She is a blue-eyes girl.",
+          "right": "She is a blue-eyed girl.",
+          "why": "描述特征用“形容词 + 名词-ed”。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compound-adjectives.g1.q1",
+          "stem": "This is a ___ cake; my aunt baked it.",
+          "cn": "这是自家做的蛋糕，是我姨妈烤的。",
+          "options": [
+            "home-makes",
+            "home-make",
+            "home-made",
+            "home-making"
+          ],
+          "answer": "home-made",
+          "explain": "蛋糕是“被做”的，用过去分词 made。"
+        },
+        {
+          "id": "compound-adjectives.g1.q2",
+          "stem": "He works for a ___ company that doubles in size every year.",
+          "cn": "他在一家快速发展的公司工作，规模年年翻番。",
+          "options": [
+            "fast-growing",
+            "fast-grow",
+            "fast-grown",
+            "fastly-growing"
+          ],
+          "answer": "fast-growing",
+          "explain": "公司自己在增长，用 -ing；fast 的副词形式还是 fast。"
+        },
+        {
+          "id": "compound-adjectives.g1.q3",
+          "stem": "My uncle is ___ and shouts at everyone.",
+          "cn": "我叔叔脾气坏，见谁都吼。",
+          "options": [
+            "bad-tempered",
+            "bad-tempering",
+            "bad-temper",
+            "badly-temper"
+          ],
+          "answer": "bad-tempered",
+          "explain": "描述性格用“形容词 + 名词-ed”。"
+        }
+      ],
+      "related": [
+        "形容词"
+      ]
+    },
+    {
+      "id": "compound-adjectives.g2",
+      "title": "a ten-year-old girl：数量 + 单数名词",
+      "explain": "数量放在名词前面作修饰语时，中间的名词用单数，并加连字符：a five-star hotel。放在 be 后面时恢复复数，不加连字符：She is ten years old.",
+      "pattern": "a + 数字-单数名词（-形容词）+ 名词",
+      "examples": [
+        {
+          "en": "We took a three-day trip to the desert.",
+          "cn": "我们去沙漠玩了三天。"
+        },
+        {
+          "en": "It's a six-storey building without a lift.",
+          "cn": "那是一栋没有电梯的六层楼。"
+        },
+        {
+          "en": "The wall is two metres high.",
+          "cn": "那堵墙高两米。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He has a six-years-old son.",
+          "right": "He has a six-year-old son.",
+          "why": "名词前的数量词用单数 year。"
+        },
+        {
+          "wrong": "My sister is twelve-year-old.",
+          "right": "My sister is twelve years old.",
+          "why": "放在 be 后面，不加连字符，用复数 years。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compound-adjectives.g2.q1",
+          "stem": "I've just finished a ___ essay.",
+          "cn": "我刚写完一篇三千词的文章。",
+          "options": [
+            "3,000-words",
+            "3,000-word",
+            "3,000 word's",
+            "3,000 words"
+          ],
+          "answer": "3,000-word",
+          "explain": "名词前用单数 word，加连字符。"
+        },
+        {
+          "id": "compound-adjectives.g2.q2",
+          "stem": "The bridge is ninety ___ long.",
+          "cn": "这座桥长九十米。",
+          "options": [
+            "metre's",
+            "-metre",
+            "metres",
+            "metre"
+          ],
+          "answer": "metres",
+          "explain": "放在 be 后面，用复数名词。"
+        },
+        {
+          "id": "compound-adjectives.g2.q3",
+          "stem": "They have ___ twins.",
+          "cn": "他们有一对八岁的双胞胎。",
+          "options": [
+            "eight years old",
+            "eight-year-olds",
+            "eight-years-old",
+            "eight-year-old"
+          ],
+          "answer": "eight-year-old",
+          "explain": "名词 twins 前面用 eight-year-old。"
+        }
+      ],
+      "related": [
+        "形容词"
+      ]
+    },
+    {
+      "id": "compound-adjectives.g3",
+      "title": "well- / ill- / self- 等开头",
+      "explain": "well- 表示“好、充分”：well-paid。ill- 表示“差、不当”：ill-prepared。self- 表示“自己”：self-taught。well- 这类词在名词前加连字符，在 be 后面常去掉：The book is well written.",
+      "pattern": "well- / ill- + 过去分词；self- + 过去分词 / 名词",
+      "examples": [
+        {
+          "en": "Well-written instructions save everyone time.",
+          "cn": "写得好的说明书能节省大家的时间。"
+        },
+        {
+          "en": "He was a self-taught painter.",
+          "cn": "他是一位自学成才的画家。"
+        },
+        {
+          "en": "The attack was ill-planned from the start.",
+          "cn": "那次进攻从一开始就计划不周。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "She has a good-paid job.",
+          "right": "She has a well-paid job.",
+          "why": "修饰分词用副词 well，不用 good。"
+        },
+        {
+          "wrong": "He is a self-teached musician.",
+          "right": "He is a self-taught musician.",
+          "why": "teach 的过去分词是 taught。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "compound-adjectives.g3.q1",
+          "stem": "The hikers were ___; none of them had a map.",
+          "cn": "徒步者准备不足，没有一个人带地图。",
+          "options": [
+            "ill-prepared",
+            "ill-preparing",
+            "self-prepare",
+            "well-prepared"
+          ],
+          "answer": "ill-prepared",
+          "explain": "没人带地图，说明准备不足，用 ill-prepared。"
+        },
+        {
+          "id": "compound-adjectives.g3.q2",
+          "stem": "He never had lessons. He's completely ___.",
+          "cn": "他从没上过课，完全是自学的。",
+          "options": [
+            "self-teach",
+            "self-taught",
+            "well-taught",
+            "self-teaching"
+          ],
+          "answer": "self-taught",
+          "explain": "没上过课，是自学的，用 self-taught。"
+        },
+        {
+          "id": "compound-adjectives.g3.q3",
+          "stem": "It's a ___ fact that cats hate water.",
+          "cn": "猫讨厌水，这是众所周知的事。",
+          "options": [
+            "well-knowing",
+            "good-known",
+            "well-known",
+            "ill-know"
+          ],
+          "answer": "well-known",
+          "explain": "“众所周知的”是 well-known。"
+        }
+      ],
+      "related": [
+        "形容词"
+      ]
+    }
+  ]
+}

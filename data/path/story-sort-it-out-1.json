@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "sort-it-out.st1",
+  "unit": "sort-it-out",
+  "title": "The Useless Things",
+  "titleCn": "没用的东西",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nadia",
+      "name": "Nadia"
+    },
+    {
+      "id": "jo",
+      "name": "Jo"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "aunt",
+      "name": "Aunt Rosie"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Monday, Nadia filled a box with things that were no use to her.",
+      "cn": "星期一，纳迪娅把用不着的东西装了满满一箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a purple vase, a fish-shaped clock and a pair of enormous slippers.",
+      "cn": "有一个紫色花瓶、一个鱼形的钟，还有一双巨大的拖鞋。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Goodbye, clutter! From today, my flat will be spotless.",
+      "cn": "再见了，杂物！从今天起，我的公寓要一尘不染。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She gave the vase to Jo, the clock to Ben and the slippers to Aunt Rosie.",
+      "cn": "她把花瓶给了乔，把钟给了本，把拖鞋给了罗茜姑妈。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Take them, please. I'm sure you will find a use for them.",
+      "cn": "拿去吧，你们肯定用得上。"
+    },
+    {
+      "speaker": "jo",
+      "en": "Oh. How kind. It's very purple.",
+      "cn": "噢，你真好。它可真紫啊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nadia went home and enjoyed her empty shelves for six days.",
+      "cn": "纳迪娅回到家，享受了六天空荡荡的架子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday it was her birthday, and three friends came to dinner.",
+      "cn": "星期天是她的生日，三位亲友来吃晚饭。"
+    },
+    {
+      "speaker": "jo",
+      "en": "Happy birthday! I saw this and thought of you immediately.",
+      "cn": "生日快乐！我一看到这个就想到了你。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nadia took off the paper. It was a purple vase.",
+      "cn": "纳迪娅拆开包装纸，是一个紫色花瓶。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Mine is better. You're always late, so you need this.",
+      "cn": "我的更好。你总是迟到，所以你需要这个。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was the fish-shaped clock. It was still ten minutes slow.",
+      "cn": "是那个鱼形的钟，还是慢十分钟。"
+    },
+    {
+      "speaker": "aunt",
+      "en": "And I noticed that your feet are always cold, my dear.",
+      "cn": "亲爱的，我注意到你的脚总是冰凉的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nadia looked at the enormous slippers. Nobody said a word.",
+      "cn": "纳迪娅看着那双巨大的拖鞋，没有人说话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Aunt Rosie's face went red, and Ben started to laugh.",
+      "cn": "接着，罗茜姑妈的脸红了，本笑了起来。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Wait a moment. Did you give these things to us last week?",
+      "cn": "等一下，这些东西是不是上星期你送我们的？"
+    },
+    {
+      "speaker": "jo",
+      "en": "I forgot! I'm so sorry, Nadia. I just wanted to get rid of it.",
+      "cn": "我忘了！真对不起，纳迪娅。我只是想把它处理掉。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Me too!",
+      "cn": "我也是！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They laughed until the neighbours knocked on the wall.",
+      "cn": "他们笑个不停，直到邻居敲起了墙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nadia put the vase in the middle of the table and filled it with flowers.",
+      "cn": "纳迪娅把花瓶摆在桌子中央，插满了鲜花。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "It's still ugly, but I'm not giving it away again.",
+      "cn": "它还是很丑，但我再也不会把它送人了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "sort-it-out.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "乔收到花瓶时是什么反应？",
+      "options": [
+        "She was angry.",
+        "She was polite but not very excited.",
+        "She asked for the clock."
+      ],
+      "answer": "She was polite but not very excited.",
+      "explain": "她说 How kind，却只评价了一句 It's very purple，礼貌但并不热情。"
+    },
+    {
+      "id": "sort-it-out.st1.c2",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "纳迪娅拆开包装纸，是一个绿色的钟。",
+        "纳迪娅合上包装盒，是一只紫色拖鞋。",
+        "纳迪娅拆开包装纸，是一个紫色花瓶。"
+      ],
+      "answer": "纳迪娅拆开包装纸，是一个紫色花瓶。",
+      "hideLine": 10,
+      "explain": "took off the paper 是拆开包装纸，a purple vase 是紫色花瓶。"
+    },
+    {
+      "id": "sort-it-out.st1.c3",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "slow.",
+        "minutes",
+        "was still",
+        "It",
+        "ten"
+      ],
+      "answers": [
+        "It was still ten minutes slow."
+      ],
+      "hideLine": 12,
+      "explain": "ten minutes 放在 slow 前面，说明慢多少；still 放在 was 后面。"
+    },
+    {
+      "id": "sort-it-out.st1.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "纳迪娅说“我也是”，是什么意思？",
+      "options": [
+        "She loved the vase.",
+        "She had wanted to get rid of the vase too.",
+        "She had forgotten her birthday."
+      ],
+      "answer": "She had wanted to get rid of the vase too.",
+      "explain": "她周一送走花瓶，也正是为了处理掉它。"
+    },
+    {
+      "id": "sort-it-out.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "最后纳迪娅怎么处理花瓶？",
+      "options": [
+        "She threw it away.",
+        "She gave it back to Jo.",
+        "She kept it."
+      ],
+      "answer": "She kept it.",
+      "explain": "她说 I'm not giving it away again，还插上了花。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "clutter",
+      "cn": "杂物"
+    },
+    {
+      "word": "spotless",
+      "cn": "一尘不染的"
+    },
+    {
+      "word": "vase",
+      "cn": "花瓶"
+    },
+    {
+      "word": "enormous",
+      "cn": "巨大的"
+    },
+    {
+      "word": "slippers",
+      "cn": "拖鞋"
+    },
+    {
+      "word": "get rid of",
+      "cn": "处理掉"
+    },
+    {
+      "word": "notice",
+      "cn": "注意到"
+    }
+  ]
+}

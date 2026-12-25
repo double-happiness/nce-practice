@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "pace-of-life.st1",
+  "unit": "pace-of-life",
+  "title": "The Day the Internet Stopped",
+  "titleCn": "断网的那一天",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "carl",
+      "name": "Mr Carl"
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia"
+    },
+    {
+      "id": "tim",
+      "name": "Tim"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "At nine o'clock on Monday, the internet stopped in our office.",
+      "cn": "星期一九点，我们办公室的网断了。"
+    },
+    {
+      "speaker": "tim",
+      "en": "Nothing is loading. My screen is completely white!",
+      "cn": "什么都打不开，我的屏幕全白了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Tim usually answers a hundred emails before lunch.",
+      "cn": "蒂姆平时午饭前要回一百封邮件。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "The repairman is coming, but he's always getting lost.",
+      "cn": "修理工在路上了，不过他老是迷路。"
+    },
+    {
+      "speaker": "carl",
+      "en": "This is a disaster. We have three reports to finish today!",
+      "cn": "这可糟了。我们今天有三份报告要完成！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At first, people walked around and looked at their phones.",
+      "cn": "一开始，大家走来走去，看看手机。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Nadia picked up a pen and pulled two desks together.",
+      "cn": "后来，娜迪娅拿起笔，把两张桌子拼在一起。"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Tim, you know the numbers, and I know the customers. Let's talk.",
+      "cn": "蒂姆，你熟悉数字，我了解客户。咱们当面聊吧。"
+    },
+    {
+      "speaker": "tim",
+      "en": "Talk? You mean with our mouths?",
+      "cn": "聊？你是说，用嘴？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They finished the first report in forty minutes.",
+      "cn": "他们用四十分钟就完成了第一份报告。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Usually, it takes them two days.",
+      "cn": "平常这要花他们两天。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "By three o'clock, all three reports were on Mr Carl's desk.",
+      "cn": "到三点，三份报告都放在了卡尔先生的桌上。"
+    },
+    {
+      "speaker": "carl",
+      "en": "This is a new record! How are you managing this?",
+      "cn": "这可是新纪录！你们是怎么做到的？"
+    },
+    {
+      "speaker": "nadia",
+      "en": "Nobody is distracting us today.",
+      "cn": "今天没有人让我们分心。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Carl went back to his room and thought for a long time.",
+      "cn": "卡尔先生回到办公室，想了很久。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At four, the repairman finally arrived with his tools.",
+      "cn": "四点钟，修理工终于带着工具来了。"
+    },
+    {
+      "speaker": "carl",
+      "en": "Take it easy. Have a coffee. Have two!",
+      "cn": "别着急，喝杯咖啡。喝两杯！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, the internet was working again.",
+      "cn": "第二天早上，网又通了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But there was a new note on the door: \"No internet on Mondays.\"",
+      "cn": "可是门上多了一张新通知：“每周一断网。”"
+    },
+    {
+      "speaker": "tim",
+      "en": "I like it. But how do I tell the customers without email?",
+      "cn": "我喜欢。可是不发邮件，我怎么通知客户呢？"
+    },
+    {
+      "speaker": "nadia",
+      "en": "You have a mouth, Tim.",
+      "cn": "你有嘴啊，蒂姆。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "pace-of-life.st1.c1",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "he's",
+        "The",
+        "coming,",
+        "getting",
+        "always",
+        "lost.",
+        "repairman",
+        "but",
+        "is"
+      ],
+      "answers": [
+        "The repairman is coming, but he's always getting lost."
+      ],
+      "hideLine": 4,
+      "explain": "抱怨用 be always doing：he's always getting lost。"
+    },
+    {
+      "id": "pace-of-life.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "聊？你是说，用手机？",
+        "聊？你是说，用嘴？",
+        "聊？你是说，跟客户？"
+      ],
+      "answer": "聊？你是说，用嘴？",
+      "hideLine": 9,
+      "explain": "with our mouths 是“用嘴”，蒂姆在开玩笑，他太习惯发消息了。"
+    },
+    {
+      "id": "pace-of-life.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "平时写这份报告要多久？",
+      "options": [
+        "Two days",
+        "A hundred minutes",
+        "Forty minutes"
+      ],
+      "answer": "Two days",
+      "explain": "旁白说 Usually, it takes them two days；四十分钟是今天的速度。"
+    },
+    {
+      "id": "pace-of-life.st1.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "卡尔先生为什么让修理工喝咖啡？",
+      "options": [
+        "He is angry with the repairman.",
+        "The repairman looks exhausted.",
+        "He isn't in a hurry to get the internet back."
+      ],
+      "answer": "He isn't in a hurry to get the internet back.",
+      "explain": "断网时大家效率更高，所以老板不急着修好网络。"
+    },
+    {
+      "id": "pace-of-life.st1.c5",
+      "afterLine": 21,
+      "kind": "choice",
+      "prompt": "办公室有了什么新规定？",
+      "options": [
+        "They work from home on Mondays.",
+        "They can't drink coffee on Mondays.",
+        "They work without the internet on Mondays."
+      ],
+      "answer": "They work without the internet on Mondays.",
+      "explain": "门上的通知写着 No internet on Mondays。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "load",
+      "cn": "加载"
+    },
+    {
+      "word": "disaster",
+      "cn": "灾难；糟糕的事"
+    },
+    {
+      "word": "report",
+      "cn": "报告"
+    },
+    {
+      "word": "record",
+      "cn": "纪录"
+    },
+    {
+      "word": "distract",
+      "cn": "使分心"
+    },
+    {
+      "word": "repairman",
+      "cn": "修理工"
+    }
+  ]
+}

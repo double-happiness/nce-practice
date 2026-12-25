@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "dividing-the-house.st1",
+  "unit": "dividing-the-house",
+  "title": "The Clock on the Landing",
+  "titleCn": "楼梯口的钟",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    },
+    {
+      "id": "peter",
+      "name": "Peter"
+    },
+    {
+      "id": "june",
+      "name": "June"
+    },
+    {
+      "id": "repairman",
+      "name": "Clock repairer"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "When their grandmother died, Ruth, Peter and June divided the furniture in one afternoon.",
+      "cn": "外婆去世后，露丝、彼得和琼一下午就把家具分好了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The old clock took them six months.",
+      "cn": "那只旧钟却让他们争了六个月。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "I wound it every Sunday when I was a girl. It should be mine.",
+      "cn": "我小时候每个星期天都给它上弦。它该归我。"
+    },
+    {
+      "speaker": "peter",
+      "en": "You broke it when you were nine. I held the ladder while Grandpa fixed it.",
+      "cn": "你九岁时把它弄坏了。外公修的时候，是我扶的梯子。"
+    },
+    {
+      "speaker": "june",
+      "en": "I sat with her every night last winter, and we listened to it together.",
+      "cn": "去年冬天我每晚陪着她，我们一起听它走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They wrote emails. Then they wrote longer emails. Then they stopped writing.",
+      "cn": "他们互相写邮件，越写越长，后来就不写了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In spring, the clock stopped as well.",
+      "cn": "到了春天，钟也停了。"
+    },
+    {
+      "speaker": "peter",
+      "en": "We might as well sell it. A broken clock is no use to anyone.",
+      "cn": "不如把它卖了吧。坏钟对谁都没用。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Fine. But whoever sells it has to get it repaired first.",
+      "cn": "行。不过谁去卖，谁就得先把它修好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So, on a wet Saturday, all three stood in a small workshop, not looking at one another.",
+      "cn": "于是，一个下雨的星期六，三个人都站在一间小作坊里，谁也不看谁。"
+    },
+    {
+      "speaker": "repairman",
+      "en": "There's nothing wrong with the clock. Something is stuck behind the pendulum.",
+      "cn": "钟没有毛病。是有东西卡在了钟摆后面。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opened the back and pulled out a folded sheet of paper.",
+      "cn": "他打开后盖，抽出一张折着的纸。"
+    },
+    {
+      "speaker": "june",
+      "en": "That's her handwriting.",
+      "cn": "那是她的字迹。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was a list of dates, one for each of them, over and over, for thirty years.",
+      "cn": "那是一份日期表，三个人的名字轮流出现，一直排了三十年。"
+    },
+    {
+      "speaker": "peter",
+      "en": "January to April, Ruth. May to August, Peter. September to December, June.",
+      "cn": "一月到四月，露丝。五月到八月，彼得。九月到十二月，琼。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the bottom she had added one line, and Ruth read it aloud.",
+      "cn": "纸的最下面，她还加了一句话，露丝念了出来。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "You will have to meet three times a year to hand it over. That is the present.",
+      "cn": "你们每年得见三次面，好把钟交给下一个人。这才是我留给你们的礼物。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "For a while there was only the sound of rain on the workshop roof.",
+      "cn": "好一会儿，只听得见雨打在作坊屋顶上的声音。"
+    },
+    {
+      "speaker": "june",
+      "en": "What month is it?",
+      "cn": "现在是几月？"
+    },
+    {
+      "speaker": "peter",
+      "en": "May. It's my turn.",
+      "cn": "五月。轮到我了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He looked at the clock, and then at his sisters.",
+      "cn": "他看了看钟，又看了看姐姐和妹妹。"
+    },
+    {
+      "speaker": "peter",
+      "en": "My car is outside. You'd better both come and see where I put it.",
+      "cn": "我的车就在外面。你们俩最好都来，看看我把它放在哪儿。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "dividing-the-house.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "谁在外婆最后的冬天陪着她？",
+      "options": [
+        "Peter",
+        "June",
+        "Ruth"
+      ],
+      "answer": "June",
+      "explain": "琼说去年冬天她每晚都陪外婆一起听钟声。"
+    },
+    {
+      "id": "dividing-the-house.st1.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "行。不过谁把它弄坏的，谁就得赔钱。",
+        "行。不过谁去卖，谁就得先把它修好。",
+        "不行。谁也不能把它卖掉。"
+      ],
+      "answer": "行。不过谁去卖，谁就得先把它修好。",
+      "hideLine": 9,
+      "explain": "whoever sells it 是“谁卖它”，get it repaired 是“请人修好它”。"
+    },
+    {
+      "id": "dividing-the-house.st1.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "外婆在纸上安排了什么？",
+      "options": [
+        "When the clock should be repaired",
+        "Whose turn it was to keep the clock",
+        "Who should pay for the clock"
+      ],
+      "answer": "Whose turn it was to keep the clock",
+      "explain": "纸上按月份轮流写着三个人的名字，也就是轮流保管。"
+    },
+    {
+      "id": "dividing-the-house.st1.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "That",
+        "present.",
+        "the",
+        "is"
+      ],
+      "answers": [
+        "That is the present."
+      ],
+      "hideLine": 17,
+      "explain": "That 指前面说的“每年见三次面”，the present 是“礼物”。"
+    },
+    {
+      "id": "dividing-the-house.st1.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "彼得最后为什么请她们一起去？",
+      "options": [
+        "He wants the family to be together again",
+        "He does not trust the repairer",
+        "He cannot lift the clock by himself"
+      ],
+      "answer": "He wants the family to be together again",
+      "explain": "看懂了外婆的用意，他借放钟的机会请姐妹们去家里。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "landing",
+      "cn": "楼梯平台"
+    },
+    {
+      "word": "wind (wound)",
+      "cn": "上弦"
+    },
+    {
+      "word": "ladder",
+      "cn": "梯子"
+    },
+    {
+      "word": "workshop",
+      "cn": "作坊"
+    },
+    {
+      "word": "pendulum",
+      "cn": "钟摆"
+    },
+    {
+      "word": "hand over",
+      "cn": "移交"
+    },
+    {
+      "word": "turn",
+      "cn": "轮到的机会"
+    }
+  ]
+}

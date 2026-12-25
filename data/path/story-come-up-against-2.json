@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "id": "come-up-against.st2",
+  "unit": "come-up-against",
+  "title": "The Sixth Company",
+  "titleCn": "第六家公司",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "victor",
+      "name": "Victor"
+    },
+    {
+      "id": "ana",
+      "name": "Ana"
+    },
+    {
+      "id": "banker",
+      "name": "Banker"
+    },
+    {
+      "id": "student",
+      "name": "Student"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Victor had started five companies, and all five had failed.",
+      "cn": "维克托开过五家公司，五家都倒闭了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "First came umbrellas for dogs, then a silent alarm clock, and then things got worse.",
+      "cn": "先是狗用雨伞，接着是不出声的闹钟，再往后越来越离谱。"
+    },
+    {
+      "speaker": "ana",
+      "en": "You have to face up to it. You're not a businessman.",
+      "cn": "你得面对现实。你不是做生意的料。"
+    },
+    {
+      "speaker": "victor",
+      "en": "I know. I've written it all down, so I won't forget.",
+      "cn": "我知道。我全都写下来了，免得忘记。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He showed his sister five thick notebooks. Every mistake had a date, a cost and a cause.",
+      "cn": "他给妹妹看了五本厚厚的笔记，每个错误都记着日期、代价和原因。"
+    },
+    {
+      "speaker": "ana",
+      "en": "\"Ordered nine thousand clocks before asking anyone if they wanted one.\" Oh, Victor.",
+      "cn": "“还没问过有没有人想要，就订了九千个钟。”唉，维克托。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "To pay his debts, he took a job stacking chairs at the local college.",
+      "cn": "为了还债，他在当地的学院找了份摆椅子的活儿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening a student was crying in the empty hall.",
+      "cn": "一天晚上，一个学生在空荡荡的礼堂里哭。"
+    },
+    {
+      "speaker": "student",
+      "en": "My business plan is due tomorrow, and I can't see what's wrong with it.",
+      "cn": "我的商业计划书明天就要交，可我看不出哪里有问题。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Victor put down a chair and read it. It took him four minutes.",
+      "cn": "维克托放下椅子读了起来，只用了四分钟。"
+    },
+    {
+      "speaker": "victor",
+      "en": "Page three. You're paying for the van twice. I did that in 2014.",
+      "cn": "第三页。你把货车的钱算了两次。我 2014 年就这么干过。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next week there were four students, and the week after that there were thirty.",
+      "cn": "第二周来了四个学生，再下一周来了三十个。"
+    },
+    {
+      "speaker": "student",
+      "en": "Why don't you charge us?",
+      "cn": "您怎么不收我们钱呢？"
+    },
+    {
+      "speaker": "victor",
+      "en": "For what? I only know how things go wrong.",
+      "cn": "收什么钱？我只知道事情会怎么搞砸。"
+    },
+    {
+      "speaker": "student",
+      "en": "Exactly. Everyone else only tells us how they go right.",
+      "cn": "对呀。别人都只告诉我们怎么成功。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So he typed up the notebooks, and he went to the bank for the sixth time.",
+      "cn": "于是他把笔记本整理成稿，第六次走进了银行。"
+    },
+    {
+      "speaker": "banker",
+      "en": "Mr Lopes. What is it this time?",
+      "cn": "洛佩斯先生，这回又是什么？"
+    },
+    {
+      "speaker": "victor",
+      "en": "A company that checks plans before they fail. Here is my list of two hundred mistakes.",
+      "cn": "一家在计划失败之前先做检查的公司。这是我的清单，两百个错误。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The banker turned the pages slowly, and stopped at number forty-one.",
+      "cn": "银行职员慢慢翻着，翻到第四十一条停住了。"
+    },
+    {
+      "speaker": "banker",
+      "en": "\"Borrowed from a bank that never asked a single question.\" That was us.",
+      "cn": "“向一家什么都没问的银行借了钱。”那是我们。"
+    },
+    {
+      "speaker": "victor",
+      "en": "It was. So today I brought you some questions to ask me.",
+      "cn": "是的。所以今天我带来了一些问题，请您来问我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They talked until closing time, and the company is now nine years old.",
+      "cn": "他们一直谈到打烊，如今这家公司已经九岁了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the office wall hangs a silent alarm clock. It has never once woken anybody.",
+      "cn": "办公室墙上挂着一只不出声的闹钟，它从来没叫醒过任何人。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "come-up-against.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "维克托的笔记本里记了什么？",
+      "options": [
+        "The names of his customers",
+        "New ideas for dog umbrellas",
+        "His mistakes and why they happened"
+      ],
+      "answer": "His mistakes and why they happened",
+      "explain": "笔记里每个错误都有日期、代价和原因。"
+    },
+    {
+      "id": "come-up-against.st2.c2",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "维克托为什么一眼就看出了问题？",
+      "options": [
+        "He had studied business at the college",
+        "He had written the plan for her",
+        "He had made the same mistake himself"
+      ],
+      "answer": "He had made the same mistake himself",
+      "explain": "他说 I did that in 2014，自己犯过同样的错。"
+    },
+    {
+      "id": "come-up-against.st2.c3",
+      "afterLine": 15,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "对呀。别人也都告诉我们怎么失败。",
+        "对呀。别人都只告诉我们怎么成功。",
+        "不对。没有人告诉过我们怎么成功。"
+      ],
+      "answer": "对呀。别人都只告诉我们怎么成功。",
+      "hideLine": 15,
+      "explain": "go right 是“顺利”，和前一句的 go wrong 相对。"
+    },
+    {
+      "id": "come-up-against.st2.c4",
+      "afterLine": 18,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "of",
+        "my list",
+        "is",
+        "mistakes.",
+        "two hundred",
+        "Here"
+      ],
+      "answers": [
+        "Here is my list of two hundred mistakes."
+      ],
+      "hideLine": 18,
+      "explain": "Here is … 放句首，动词 is 在主语前面；list of 后面接内容。"
+    },
+    {
+      "id": "come-up-against.st2.c5",
+      "afterLine": 23,
+      "kind": "choice",
+      "prompt": "维克托的第六家公司靠什么成功？",
+      "options": [
+        "Learning from his own failures",
+        "Borrowing from a new bank",
+        "Selling silent alarm clocks"
+      ],
+      "answer": "Learning from his own failures",
+      "explain": "公司的基础就是他五次失败整理出的两百个错误。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "alarm clock",
+      "cn": "闹钟"
+    },
+    {
+      "word": "debt",
+      "cn": "债务"
+    },
+    {
+      "word": "stack",
+      "cn": "堆放"
+    },
+    {
+      "word": "due",
+      "cn": "到期的"
+    },
+    {
+      "word": "charge",
+      "cn": "收费"
+    },
+    {
+      "word": "type up",
+      "cn": "整理打字"
+    },
+    {
+      "word": "banker",
+      "cn": "银行职员"
+    }
+  ]
+}

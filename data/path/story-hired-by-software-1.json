@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "id": "hired-by-software.st1",
+  "unit": "hired-by-software",
+  "title": "Same Page, Different Name",
+  "titleCn": "同一页纸，不同的名字",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ayo",
+      "name": "Ayo"
+    },
+    {
+      "id": "dan",
+      "name": "Dan"
+    },
+    {
+      "id": "ms",
+      "name": "Ms Keller"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ayo and Dan had shared a flat, a kettle and a birthday for six years.",
+      "cn": "阿约和丹合租了六年，共用一套公寓、一把水壶，连生日都是同一天。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They had studied the same subject and got exactly the same marks.",
+      "cn": "他们学的是同一个专业，成绩也一模一样。"
+    },
+    {
+      "speaker": "dan",
+      "en": "There's a job at Keller and Sons. Let's both apply and see who wins.",
+      "cn": "凯勒父子公司在招人。咱俩都去投，看谁能成。"
+    },
+    {
+      "speaker": "ayo",
+      "en": "I'm too tired to write a CV. Can I borrow yours?",
+      "cn": "我累得写不动简历了，能借你的用吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So he copied Dan's CV, word for word, and changed only the name at the top.",
+      "cn": "于是他一字不差地抄了丹的简历，只改了顶上的名字。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They pressed \"send\" at the same moment, at ten past seven.",
+      "cn": "七点十分，两人同时按下了“发送”。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Listen to this! \"We would be delighted to meet you on Thursday.\"",
+      "cn": "听听这个！“我们非常高兴邀请您星期四面谈。”"
+    },
+    {
+      "speaker": "ayo",
+      "en": "Mine says, \"Unfortunately, your experience does not match our needs.\"",
+      "cn": "我的写着：“很遗憾，您的经历与我们的需求不符。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Neither of them laughed. The kettle clicked off behind them.",
+      "cn": "两个人都没有笑。身后的水壶咔嗒一声跳了闸。"
+    },
+    {
+      "speaker": "dan",
+      "en": "But your experience is my experience. I wrote it!",
+      "cn": "可你的经历就是我的经历，那是我写的啊！"
+    },
+    {
+      "speaker": "ayo",
+      "en": "Exactly. So go to that interview, and take both pages with you.",
+      "cn": "没错。所以你去面试，把两份都带上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Thursday, Dan sat down in front of Ms Keller and put two sheets on her desk.",
+      "cn": "星期四，丹在凯勒女士面前坐下，把两张纸放在她桌上。"
+    },
+    {
+      "speaker": "ms",
+      "en": "You have brought me the same CV twice.",
+      "cn": "你给我带来了两份一样的简历。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Your computer didn't think so. It invited one of them and turned down the other.",
+      "cn": "您的电脑可不这么认为。它邀请了一份，拒绝了另一份。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She read them slowly, line by line, until she reached the names.",
+      "cn": "她一行一行慢慢地读，直到看见名字。"
+    },
+    {
+      "speaker": "ms",
+      "en": "We bought this system because it was supposed to be fairer than people.",
+      "cn": "我们买这套系统，就是因为据说它比人公平。"
+    },
+    {
+      "speaker": "dan",
+      "en": "It learnt from the people you had already hired. Look at the photos on your wall.",
+      "cn": "它是跟你们以前录用的人学的。看看您墙上的照片吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There were thirty faces on the wall, and they could have been brothers.",
+      "cn": "墙上有三十张面孔，看上去简直像亲兄弟。"
+    },
+    {
+      "speaker": "ms",
+      "en": "Can your friend be here by three o'clock?",
+      "cn": "你的朋友三点以前能到吗？"
+    },
+    {
+      "speaker": "dan",
+      "en": "He's downstairs. He said that you'd either call him or call the police.",
+      "cn": "他就在楼下。他说您要么会叫他上来，要么会叫警察。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ms Keller switched the system off that afternoon and read all four hundred CVs with her staff.",
+      "cn": "当天下午，凯勒女士关掉了系统，和员工们一起读完了全部四百份简历。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It took them nine days, and they found eleven people they had nearly missed.",
+      "cn": "他们花了九天，找到了十一个险些错过的人。"
+    },
+    {
+      "speaker": "ayo",
+      "en": "So, did you get the job?",
+      "cn": "那么，你得到那份工作了吗？"
+    },
+    {
+      "speaker": "dan",
+      "en": "No. You did. She said that yours was better written.",
+      "cn": "没有，你得到了。她说你那份写得更好。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "hired-by-software.st1.c1",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "两份简历有什么不同？",
+      "options": [
+        "Only the name",
+        "The date and the address",
+        "The marks and the subject"
+      ],
+      "answer": "Only the name",
+      "explain": "原句 changed only the name at the top。"
+    },
+    {
+      "id": "hired-by-software.st1.c2",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "没错。所以你去面试，把两份都带上。",
+        "没错。所以别去面试了，把两份都扔掉。",
+        "不对。还是我去面试，你把两份都给我。"
+      ],
+      "answer": "没错。所以你去面试，把两份都带上。",
+      "hideLine": 11,
+      "explain": "go to that interview 是“去参加面试”，take both pages with you 是“把两份都带上”。"
+    },
+    {
+      "id": "hired-by-software.st1.c3",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "so.",
+        "think",
+        "Your",
+        "computer",
+        "didn't"
+      ],
+      "answers": [
+        "Your computer didn't think so."
+      ],
+      "hideLine": 14,
+      "explain": "think so 表示“这么认为”，否定用 didn't + 动词原形，放在主语后面。"
+    },
+    {
+      "id": "hired-by-software.st1.c4",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "系统为什么会有偏见？",
+      "options": [
+        "Ayo had made spelling mistakes.",
+        "Ms Keller had chosen the names herself.",
+        "It copied the firm's past choices."
+      ],
+      "answer": "It copied the firm's past choices.",
+      "explain": "丹说 It learnt from the people you had already hired，它学的是过去的录用结果。"
+    },
+    {
+      "id": "hired-by-software.st1.c5",
+      "afterLine": 24,
+      "kind": "choice",
+      "prompt": "结局有什么好笑的地方？",
+      "options": [
+        "Dan had never wanted to work there.",
+        "The two CVs were word for word the same.",
+        "Ayo had not been to the interview."
+      ],
+      "answer": "The two CVs were word for word the same.",
+      "explain": "阿约的简历是照抄丹的，凯勒女士却说他那份“写得更好”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kettle",
+      "cn": "水壶"
+    },
+    {
+      "word": "mark",
+      "cn": "分数"
+    },
+    {
+      "word": "interview",
+      "cn": "面试"
+    },
+    {
+      "word": "delighted",
+      "cn": "高兴的"
+    },
+    {
+      "word": "experience",
+      "cn": "经历"
+    },
+    {
+      "word": "bias",
+      "cn": "偏见"
+    },
+    {
+      "word": "turn down",
+      "cn": "拒绝"
+    },
+    {
+      "word": "miss",
+      "cn": "错过"
+    }
+  ]
+}

@@ -1,0 +1,2001 @@
+{
+  "format": 1,
+  "id": "customer-feedback",
+  "title": "顾客怎么说",
+  "cefr": "B1",
+  "grammar": [
+    "间接疑问句复习：We'd like to know how we can improve. 疑问词后用陈述语序。",
+    "数量表达复习：most customers（大多数顾客）、a lot of complaints（很多投诉）、a few people（几个人）。",
+    "概括意见时先说多数人怎么看，再说少数人怎么看，用 but 连接。"
+  ],
+  "words": [
+    {
+      "word": "rating",
+      "pos": "n.",
+      "cn": "评分",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "satisfaction",
+      "pos": "n.",
+      "cn": "满意",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "praise",
+      "pos": "v.",
+      "cn": "称赞",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "negative",
+      "pos": "adj.",
+      "cn": "负面的；消极的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "positive",
+      "pos": "adj.",
+      "cn": "正面的；积极的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "unhelpful",
+      "pos": "adj.",
+      "cn": "不肯帮忙的；没用的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "improvement",
+      "pos": "n.",
+      "cn": "改进",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "compliment",
+      "pos": "n.",
+      "cn": "赞美的话",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "critical",
+      "pos": "adj.",
+      "cn": "批评的；挑剔的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "random",
+      "pos": "adj.",
+      "cn": "随机的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "till",
+      "pos": "n.",
+      "cn": "收银台；收银机",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "opinion",
+      "pos": "n.",
+      "cn": "意见；看法",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "advert",
+      "pos": "n.",
+      "cn": "广告",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "preference",
+      "pos": "n.",
+      "cn": "偏好",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "seller",
+      "pos": "n.",
+      "cn": "卖家",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "majority",
+      "pos": "n.",
+      "cn": "大多数",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "shopkeeper",
+      "pos": "n.",
+      "cn": "店主",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "anonymous",
+      "pos": "adj.",
+      "cn": "匿名的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "florist",
+      "pos": "n.",
+      "cn": "花店；花商",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "leave a review",
+      "cn": "留下评价",
+      "level": 1
+    },
+    {
+      "en": "on a scale of one to ten",
+      "cn": "按一到十分来打分",
+      "level": 1
+    },
+    {
+      "en": "the most common complaint",
+      "cn": "最常见的投诉",
+      "level": 2
+    },
+    {
+      "en": "take it seriously",
+      "cn": "认真对待",
+      "level": 4
+    },
+    {
+      "en": "be pleased with",
+      "cn": "对……满意",
+      "level": 1
+    },
+    {
+      "en": "room for improvement",
+      "cn": "改进的空间",
+      "level": 3
+    },
+    {
+      "en": "respond within a day",
+      "cn": "一天内回复",
+      "level": 4
+    },
+    {
+      "en": "thank you for your feedback",
+      "cn": "感谢您的反馈",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "customer-feedback.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The hotel has an average rating of four stars.",
+      "cn": "这家酒店的平均评分是四星。",
+      "altEn": [
+        "The hotel's average rating is four stars.",
+        "On average, the hotel has a rating of four stars.",
+        "This hotel has an average rating of four stars."
+      ],
+      "avoid": [],
+      "target": [
+        "rating"
+      ],
+      "reviewWords": [
+        "rating"
+      ],
+      "tiles": [
+        "the",
+        "hotel",
+        "has",
+        "an",
+        "average",
+        "rating",
+        "of",
+        "four",
+        "stars"
+      ],
+      "extraTiles": [
+        "rated",
+        "star"
+      ],
+      "cloze": {
+        "stem": "The hotel has an average ___ of four stars.",
+        "answer": "rating",
+        "distractors": [
+          "rate of",
+          "rated",
+          "opinion"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Most of the reviews are positive.",
+      "cn": "大部分评价是正面的。",
+      "altEn": [
+        "Most reviews are positive.",
+        "The majority of the reviews are positive."
+      ],
+      "avoid": [],
+      "target": [
+        "positive"
+      ],
+      "reviewWords": [
+        "positive"
+      ],
+      "tiles": [
+        "most",
+        "of",
+        "the",
+        "reviews",
+        "are",
+        "positive"
+      ],
+      "extraTiles": [
+        "positively",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Most of the reviews are ___.",
+        "answer": "positive",
+        "distractors": [
+          "positively",
+          "positives",
+          "position"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "One negative comment can spoil my whole day.",
+      "cn": "一条负面评论就能毁掉我一整天。",
+      "altEn": [
+        "One negative comment can ruin my whole day.",
+        "A single negative comment can spoil my whole day."
+      ],
+      "avoid": [],
+      "target": [
+        "negative"
+      ],
+      "reviewWords": [
+        "negative"
+      ],
+      "tiles": [
+        "one",
+        "negative",
+        "comment",
+        "can",
+        "spoil",
+        "my",
+        "whole",
+        "day"
+      ],
+      "extraTiles": [
+        "negatively",
+        "spoils"
+      ],
+      "cloze": {
+        "stem": "One ___ comment can spoil my whole day.",
+        "answer": "negative",
+        "distractors": [
+          "negatively",
+          "satisfaction",
+          "compliment"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The man at the till was rather unhelpful.",
+      "cn": "收银台的那个人不太肯帮忙。",
+      "altEn": [
+        "The man at the till wasn't very helpful.",
+        "The man on the till was rather unhelpful."
+      ],
+      "avoid": [],
+      "target": [
+        "unhelpful",
+        "till"
+      ],
+      "reviewWords": [
+        "unhelpful",
+        "till"
+      ],
+      "tiles": [
+        "the",
+        "man",
+        "at",
+        "the",
+        "till",
+        "was",
+        "rather",
+        "unhelpful"
+      ],
+      "extraTiles": [
+        "unhelpfully",
+        "were"
+      ],
+      "cloze": {
+        "stem": "The man at the till was rather ___.",
+        "answer": "unhelpful",
+        "distractors": [
+          "unhelpfully",
+          "helped",
+          "help"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Customers often praise our fresh bread.",
+      "cn": "顾客经常称赞我们的新鲜面包。",
+      "altEn": [
+        "Our customers often praise our fresh bread.",
+        "Our fresh bread is often praised by customers."
+      ],
+      "avoid": [],
+      "target": [
+        "praise"
+      ],
+      "reviewWords": [
+        "praise"
+      ],
+      "tiles": [
+        "customers",
+        "often",
+        "praise",
+        "our",
+        "fresh",
+        "bread"
+      ],
+      "extraTiles": [
+        "praises",
+        "compliments"
+      ],
+      "cloze": {
+        "stem": "Customers often ___ our fresh bread.",
+        "answer": "praise",
+        "distractors": [
+          "praises",
+          "compliments",
+          "praising"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "She paid the chef a lovely compliment.",
+      "cn": "她好好地夸赞了厨师一番。",
+      "altEn": [
+        "She gave the chef a lovely compliment.",
+        "She paid a lovely compliment to the chef."
+      ],
+      "avoid": [],
+      "target": [
+        "compliment"
+      ],
+      "reviewWords": [
+        "compliment"
+      ],
+      "tiles": [
+        "she",
+        "paid",
+        "the",
+        "chef",
+        "a",
+        "lovely",
+        "compliment"
+      ],
+      "extraTiles": [
+        "complaint",
+        "pays"
+      ],
+      "cloze": {
+        "stem": "She paid the chef a lovely ___.",
+        "answer": "compliment",
+        "distractors": [
+          "praise",
+          "rating",
+          "complaint"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "You can leave a review on our website.",
+      "cn": "您可以在我们的网站上留下评价。",
+      "altEn": [
+        "You can write a review on our website.",
+        "You can leave us a review on our website.",
+        "On our website, you can leave a review."
+      ],
+      "avoid": [],
+      "target": [
+        "leave a review"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "you",
+        "can",
+        "leave",
+        "a",
+        "review",
+        "on",
+        "our",
+        "website"
+      ],
+      "extraTiles": [
+        "leaves",
+        "tell"
+      ],
+      "cloze": {
+        "stem": "You can ___ a review on our website.",
+        "answer": "leave",
+        "distractors": [
+          "say",
+          "do",
+          "tell"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "On a scale of one to ten, how was your meal?",
+      "cn": "从一分到十分，您给这顿饭打几分？",
+      "altEn": [
+        "How was your meal on a scale of one to ten?",
+        "On a scale from one to ten, how was your meal?"
+      ],
+      "avoid": [],
+      "target": [
+        "on a scale of one to ten"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "on",
+        "a",
+        "scale",
+        "of",
+        "one",
+        "to",
+        "ten",
+        "how",
+        "was",
+        "your",
+        "meal"
+      ],
+      "extraTiles": [
+        "were",
+        "scales"
+      ],
+      "cloze": {
+        "stem": "On a ___ of one to ten, how was your meal?",
+        "answer": "scale",
+        "distractors": [
+          "size",
+          "weight",
+          "list"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "We were very pleased with the service.",
+      "cn": "我们对服务非常满意。",
+      "altEn": [
+        "We were very happy with the service.",
+        "We were very satisfied with the service."
+      ],
+      "avoid": [],
+      "target": [
+        "be pleased with"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "were",
+        "very",
+        "pleased",
+        "with",
+        "the",
+        "service"
+      ],
+      "extraTiles": [
+        "please",
+        "for"
+      ],
+      "cloze": {
+        "stem": "We were very pleased ___ the service.",
+        "answer": "with",
+        "distractors": [
+          "for",
+          "on",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The florist gave me two extra roses.",
+      "cn": "花店老板多送了我两枝玫瑰。",
+      "altEn": [
+        "The florist gave me two more roses for free.",
+        "The florist gave two extra roses to me."
+      ],
+      "avoid": [],
+      "target": [
+        "florist"
+      ],
+      "reviewWords": [
+        "florist"
+      ],
+      "tiles": [
+        "the",
+        "florist",
+        "gave",
+        "me",
+        "two",
+        "extra",
+        "roses"
+      ],
+      "extraTiles": [
+        "much",
+        "giving"
+      ],
+      "cloze": {
+        "stem": "The florist gave me two ___ roses.",
+        "answer": "extra",
+        "distractors": [
+          "extras",
+          "any",
+          "much"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The food was excellent, but the music was too loud.",
+      "cn": "菜很棒，可是音乐太吵了。",
+      "altEn": [
+        "The food was great, but the music was too loud.",
+        "The music was too loud, but the food was excellent."
+      ],
+      "avoid": [],
+      "target": [
+        "excellent"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "food",
+        "was",
+        "excellent",
+        "but",
+        "the",
+        "music",
+        "was",
+        "too",
+        "loud"
+      ],
+      "extraTiles": [
+        "because",
+        "loudly"
+      ],
+      "cloze": {
+        "stem": "The food was excellent, ___ the music was too loud.",
+        "answer": "but",
+        "distractors": [
+          "because",
+          "so",
+          "or"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The most common complaint is about slow delivery.",
+      "cn": "最常见的投诉是送货慢。",
+      "altEn": [
+        "Slow delivery is the most common complaint.",
+        "The most common complaint is that delivery is slow."
+      ],
+      "avoid": [],
+      "target": [
+        "the most common complaint"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "most",
+        "common",
+        "complaint",
+        "is",
+        "about",
+        "slow",
+        "delivery"
+      ],
+      "extraTiles": [
+        "complain",
+        "more"
+      ],
+      "cloze": {
+        "stem": "The most common ___ is about slow delivery.",
+        "answer": "complaint",
+        "distractors": [
+          "complain",
+          "complaining",
+          "complained"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "A few people asked why the shop had no chairs.",
+      "cn": "有几个人问店里为什么没有椅子。",
+      "altEn": [
+        "A few people asked why there were no chairs in the shop.",
+        "Several people asked why the shop had no chairs."
+      ],
+      "avoid": [],
+      "target": [
+        "few"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "a",
+        "few",
+        "people",
+        "asked",
+        "why",
+        "the",
+        "shop",
+        "had",
+        "no",
+        "chairs"
+      ],
+      "extraTiles": [
+        "did",
+        "little"
+      ],
+      "cloze": {
+        "stem": "A ___ people asked why the shop had no chairs.",
+        "answer": "few",
+        "distractors": [
+          "little",
+          "much",
+          "lot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "A lot of customers mentioned the friendly staff.",
+      "cn": "很多顾客提到了友好的店员。",
+      "altEn": [
+        "Many customers mentioned the friendly staff.",
+        "Lots of customers mentioned the friendly staff."
+      ],
+      "avoid": [],
+      "target": [
+        "lot"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "a",
+        "lot",
+        "of",
+        "customers",
+        "mentioned",
+        "the",
+        "friendly",
+        "staff"
+      ],
+      "extraTiles": [
+        "many",
+        "much"
+      ],
+      "cloze": {
+        "stem": "A ___ of customers mentioned the friendly staff.",
+        "answer": "lot",
+        "distractors": [
+          "many",
+          "much",
+          "few"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "The seller answered every question politely.",
+      "cn": "卖家礼貌地回答了每一个问题。",
+      "altEn": [
+        "The seller politely answered every question.",
+        "The seller answered all the questions politely."
+      ],
+      "avoid": [],
+      "target": [
+        "seller"
+      ],
+      "reviewWords": [
+        "seller"
+      ],
+      "tiles": [
+        "the",
+        "seller",
+        "answered",
+        "every",
+        "question",
+        "politely"
+      ],
+      "extraTiles": [
+        "polite",
+        "questions"
+      ],
+      "cloze": {
+        "stem": "The seller answered every question ___.",
+        "answer": "politely",
+        "distractors": [
+          "polite",
+          "politeness",
+          "politer"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The advert promised a gift, but I didn't get one.",
+      "cn": "广告说有赠品，可我没拿到。",
+      "altEn": [
+        "The advert promised a gift, but I never got one.",
+        "The advert promised me a gift, but I didn't receive one."
+      ],
+      "avoid": [],
+      "target": [
+        "advert"
+      ],
+      "reviewWords": [
+        "advert"
+      ],
+      "tiles": [
+        "the",
+        "advert",
+        "promised",
+        "a",
+        "gift",
+        "but",
+        "I",
+        "didn't",
+        "get",
+        "one"
+      ],
+      "extraTiles": [
+        "promising",
+        "don't"
+      ],
+      "cloze": {
+        "stem": "The advert ___ a gift, but I didn't get one.",
+        "answer": "promised",
+        "distractors": [
+          "promising",
+          "promise to",
+          "was promised"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Your comments can be anonymous.",
+      "cn": "您的评论可以匿名。",
+      "altEn": [
+        "Your comments may be anonymous.",
+        "You can leave comments anonymously."
+      ],
+      "avoid": [],
+      "target": [
+        "anonymous"
+      ],
+      "reviewWords": [
+        "anonymous"
+      ],
+      "tiles": [
+        "your",
+        "comments",
+        "can",
+        "be",
+        "anonymous"
+      ],
+      "extraTiles": [
+        "anonymously",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Your comments can be ___.",
+        "answer": "anonymous",
+        "distractors": [
+          "anonymously",
+          "anonym",
+          "name"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "She was critical of the price, not the quality.",
+      "cn": "她批评的是价格，而不是质量。",
+      "altEn": [
+        "She criticised the price, not the quality.",
+        "It was the price that she was critical of, not the quality."
+      ],
+      "avoid": [],
+      "target": [
+        "critical"
+      ],
+      "reviewWords": [
+        "critical"
+      ],
+      "tiles": [
+        "she",
+        "was",
+        "critical",
+        "of",
+        "the",
+        "price",
+        "not",
+        "the",
+        "quality"
+      ],
+      "extraTiles": [
+        "with",
+        "critic"
+      ],
+      "cloze": {
+        "stem": "She was critical ___ the price, not the quality.",
+        "answer": "of",
+        "distractors": [
+          "with",
+          "to",
+          "for"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "Which do you like better, the old menu or the new one?",
+      "cn": "旧菜单和新菜单，您更喜欢哪个？",
+      "altEn": [
+        "Which do you prefer, the old menu or the new one?",
+        "Do you like the old menu or the new one better?"
+      ],
+      "avoid": [],
+      "target": [
+        "good"
+      ],
+      "reviewWords": [
+        "good"
+      ],
+      "tiles": [
+        "which",
+        "do",
+        "you",
+        "like",
+        "better",
+        "the",
+        "old",
+        "menu",
+        "or",
+        "the",
+        "new",
+        "one"
+      ],
+      "extraTiles": [
+        "good",
+        "than"
+      ],
+      "cloze": {
+        "stem": "Which do you like ___, the old menu or the new one?",
+        "answer": "better",
+        "distractors": [
+          "good",
+          "well",
+          "nice"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "We phoned twenty customers at random last week.",
+      "cn": "上周我们随机给二十位顾客打了电话。",
+      "altEn": [
+        "Last week we phoned twenty customers at random.",
+        "Last week, we rang twenty customers at random."
+      ],
+      "avoid": [],
+      "target": [
+        "random"
+      ],
+      "reviewWords": [
+        "random"
+      ],
+      "tiles": [
+        "we",
+        "phoned",
+        "twenty",
+        "customers",
+        "at",
+        "random",
+        "last",
+        "week"
+      ],
+      "extraTiles": [
+        "randomly",
+        "phones"
+      ],
+      "cloze": {
+        "stem": "We phoned twenty customers at ___ last week.",
+        "answer": "random",
+        "distractors": [
+          "average",
+          "particular",
+          "randomly"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Customer satisfaction has gone up since May.",
+      "cn": "五月以来，顾客满意度提高了。",
+      "altEn": [
+        "Since May, customer satisfaction has gone up.",
+        "Customer satisfaction has risen since May."
+      ],
+      "avoid": [],
+      "target": [
+        "satisfaction"
+      ],
+      "reviewWords": [
+        "satisfaction"
+      ],
+      "tiles": [
+        "customer",
+        "satisfaction",
+        "has",
+        "gone",
+        "up",
+        "since",
+        "May"
+      ],
+      "extraTiles": [
+        "satisfied",
+        "for"
+      ],
+      "cloze": {
+        "stem": "Customer ___ has gone up since May.",
+        "answer": "satisfaction",
+        "distractors": [
+          "satisfied",
+          "satisfying",
+          "satisfy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The majority want longer opening hours.",
+      "cn": "大多数人希望延长营业时间。",
+      "altEn": [
+        "Most people want longer opening hours.",
+        "The majority would like longer opening hours."
+      ],
+      "avoid": [],
+      "target": [
+        "majority"
+      ],
+      "reviewWords": [
+        "majority"
+      ],
+      "tiles": [
+        "the",
+        "majority",
+        "want",
+        "longer",
+        "opening",
+        "hours"
+      ],
+      "extraTiles": [
+        "longest",
+        "wanting"
+      ],
+      "cloze": {
+        "stem": "The majority want ___ opening hours.",
+        "answer": "longer",
+        "distractors": [
+          "more long",
+          "longest",
+          "long than"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Your coffee is good, but there is room for improvement.",
+      "cn": "你们的咖啡不错，但还有改进的空间。",
+      "altEn": [
+        "Your coffee is good, but it could be better.",
+        "Your coffee is good, but there's still room for improvement."
+      ],
+      "avoid": [],
+      "target": [
+        "improvement",
+        "room for improvement"
+      ],
+      "reviewWords": [
+        "improvement"
+      ],
+      "tiles": [
+        "your",
+        "coffee",
+        "is",
+        "good",
+        "but",
+        "there",
+        "is",
+        "room",
+        "for",
+        "improvement"
+      ],
+      "extraTiles": [
+        "improve",
+        "place"
+      ],
+      "cloze": {
+        "stem": "Your coffee is good, but there is ___ for improvement.",
+        "answer": "room",
+        "distractors": [
+          "rooms",
+          "place",
+          "area"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "We'd like to know what you think of the new packaging.",
+      "cn": "我们想知道您觉得新包装怎么样。",
+      "altEn": [
+        "We would like to know what you think about the new packaging.",
+        "We want to know what you think of the new packaging."
+      ],
+      "avoid": [],
+      "target": [
+        "think"
+      ],
+      "reviewWords": [
+        "think"
+      ],
+      "tiles": [
+        "we'd",
+        "like",
+        "to",
+        "know",
+        "what",
+        "you",
+        "think",
+        "of",
+        "the",
+        "new",
+        "packaging"
+      ],
+      "extraTiles": [
+        "do",
+        "how"
+      ],
+      "cloze": {
+        "stem": "We'd like to know what you ___ of the new packaging.",
+        "answer": "think",
+        "distractors": [
+          "do think",
+          "thinking",
+          "thinks"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Could you tell us why you gave only two stars?",
+      "cn": "您能告诉我们为什么只给两颗星吗？",
+      "altEn": [
+        "Can you tell us why you only gave two stars?",
+        "Could you tell us why you only gave us two stars?"
+      ],
+      "avoid": [],
+      "target": [
+        "star"
+      ],
+      "reviewWords": [
+        "star"
+      ],
+      "tiles": [
+        "could",
+        "you",
+        "tell",
+        "us",
+        "why",
+        "you",
+        "gave",
+        "only",
+        "two",
+        "stars"
+      ],
+      "extraTiles": [
+        "did",
+        "star"
+      ],
+      "cloze": {
+        "stem": "Could you tell us ___ you gave only two stars?",
+        "answer": "why",
+        "distractors": [
+          "what",
+          "which",
+          "who"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Not many complaints are really about money.",
+      "cn": "真正因为钱而投诉的并不多。",
+      "altEn": [
+        "Very few complaints are really about money.",
+        "Few complaints are really about money."
+      ],
+      "avoid": [],
+      "target": [
+        "complaint"
+      ],
+      "reviewWords": [
+        "complaint"
+      ],
+      "tiles": [
+        "not",
+        "many",
+        "complaints",
+        "are",
+        "really",
+        "about",
+        "money"
+      ],
+      "extraTiles": [
+        "complaint",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Not many ___ are really about money.",
+        "answer": "complaints",
+        "distractors": [
+          "complaint",
+          "complain",
+          "complaining"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Two customers had very different opinions about the music.",
+      "cn": "两位顾客对音乐的看法很不一样。",
+      "altEn": [
+        "Two customers had very different opinions of the music.",
+        "Two customers had very different views on the music."
+      ],
+      "avoid": [],
+      "target": [
+        "opinion"
+      ],
+      "reviewWords": [
+        "opinion"
+      ],
+      "tiles": [
+        "two",
+        "customers",
+        "had",
+        "very",
+        "different",
+        "opinions",
+        "about",
+        "the",
+        "music"
+      ],
+      "extraTiles": [
+        "difference",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Two customers had very ___ opinions about the music.",
+        "answer": "different",
+        "distractors": [
+          "differently",
+          "difference",
+          "differ"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Older customers have a clear preference for cash.",
+      "cn": "年长的顾客明显更喜欢用现金。",
+      "altEn": [
+        "Older customers clearly prefer cash.",
+        "Older customers clearly prefer to pay in cash."
+      ],
+      "avoid": [],
+      "target": [
+        "preference"
+      ],
+      "reviewWords": [
+        "preference"
+      ],
+      "tiles": [
+        "older",
+        "customers",
+        "have",
+        "a",
+        "clear",
+        "preference",
+        "for",
+        "cash"
+      ],
+      "extraTiles": [
+        "than",
+        "prefer"
+      ],
+      "cloze": {
+        "stem": "Older customers have a clear preference ___ cash.",
+        "answer": "for",
+        "distractors": [
+          "than",
+          "at",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "In short, people love the food but hate the queue.",
+      "cn": "总之，人们喜欢这里的菜，但讨厌排队。",
+      "altEn": [
+        "In short, people love the food but hate queuing.",
+        "In a word, people love the food but hate the queue."
+      ],
+      "avoid": [],
+      "target": [
+        "queue"
+      ],
+      "reviewWords": [
+        "queue"
+      ],
+      "tiles": [
+        "in",
+        "short",
+        "people",
+        "love",
+        "the",
+        "food",
+        "but",
+        "hate",
+        "the",
+        "queue"
+      ],
+      "extraTiles": [
+        "because",
+        "loves"
+      ],
+      "cloze": {
+        "stem": "In short, people love the food ___ hate the queue.",
+        "answer": "but",
+        "distractors": [
+          "because",
+          "so",
+          "or"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The shopkeeper reads every comment before she goes to bed.",
+      "cn": "店主睡觉前会读完每一条评论。",
+      "altEn": [
+        "Before she goes to bed, the shopkeeper reads every comment.",
+        "The shopkeeper reads all the comments before she goes to bed."
+      ],
+      "avoid": [],
+      "target": [
+        "shopkeeper"
+      ],
+      "reviewWords": [
+        "shopkeeper"
+      ],
+      "tiles": [
+        "the",
+        "shopkeeper",
+        "reads",
+        "every",
+        "comment",
+        "before",
+        "she",
+        "goes",
+        "to",
+        "bed"
+      ],
+      "extraTiles": [
+        "read",
+        "sleeps"
+      ],
+      "cloze": {
+        "stem": "The shopkeeper ___ every comment before she goes to bed.",
+        "answer": "reads",
+        "distractors": [
+          "read",
+          "reading",
+          "is read"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Thank you for your feedback and your patience.",
+      "cn": "感谢您的反馈和耐心。",
+      "altEn": [
+        "Thanks for your feedback and your patience.",
+        "Thank you for your feedback and patience."
+      ],
+      "avoid": [],
+      "target": [
+        "thank you for your feedback"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "thank",
+        "you",
+        "for",
+        "your",
+        "feedback",
+        "and",
+        "your",
+        "patience"
+      ],
+      "extraTiles": [
+        "patient",
+        "of"
+      ],
+      "cloze": {
+        "stem": "Thank you for your feedback and your ___.",
+        "answer": "patience",
+        "distractors": [
+          "patient",
+          "patiently",
+          "patients"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "We are sorry that your soup was cold.",
+      "cn": "您的汤是凉的，我们很抱歉。",
+      "altEn": [
+        "We're sorry your soup was cold.",
+        "We are sorry about your cold soup."
+      ],
+      "avoid": [],
+      "target": [
+        "sorry"
+      ],
+      "reviewWords": [
+        "sorry"
+      ],
+      "tiles": [
+        "we",
+        "are",
+        "sorry",
+        "that",
+        "your",
+        "soup",
+        "was",
+        "cold"
+      ],
+      "extraTiles": [
+        "sorrow",
+        "were"
+      ],
+      "cloze": {
+        "stem": "We are ___ that your soup was cold.",
+        "answer": "sorry",
+        "distractors": [
+          "pleased",
+          "afraid of",
+          "apology"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "We always try to respond within a day.",
+      "cn": "我们总是尽量在一天内回复。",
+      "altEn": [
+        "We always try to reply within a day.",
+        "We always try to respond within one day."
+      ],
+      "avoid": [],
+      "target": [
+        "respond within a day"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "always",
+        "try",
+        "to",
+        "respond",
+        "within",
+        "a",
+        "day"
+      ],
+      "extraTiles": [
+        "response",
+        "during"
+      ],
+      "cloze": {
+        "stem": "We always try to ___ within a day.",
+        "answer": "respond",
+        "distractors": [
+          "response",
+          "responding",
+          "responded"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We take every complaint seriously.",
+      "cn": "我们认真对待每一条投诉。",
+      "altEn": [
+        "We take all complaints seriously.",
+        "Every complaint is taken seriously."
+      ],
+      "avoid": [],
+      "target": [
+        "take it seriously"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "take",
+        "every",
+        "complaint",
+        "seriously"
+      ],
+      "extraTiles": [
+        "serious",
+        "taking"
+      ],
+      "cloze": {
+        "stem": "We take every complaint ___.",
+        "answer": "seriously",
+        "distractors": [
+          "serious",
+          "seriousness",
+          "more serious"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The noise was our mistake, and we have already repaired the fan.",
+      "cn": "噪音是我们的错，我们已经把风扇修好了。",
+      "altEn": [
+        "The noise was our fault, and we've already repaired the fan.",
+        "The noise was our mistake, and we have already fixed the fan."
+      ],
+      "avoid": [],
+      "target": [
+        "already"
+      ],
+      "reviewWords": [
+        "already"
+      ],
+      "tiles": [
+        "the",
+        "noise",
+        "was",
+        "our",
+        "mistake",
+        "and",
+        "we",
+        "have",
+        "already",
+        "repaired",
+        "the",
+        "fan"
+      ],
+      "extraTiles": [
+        "yet",
+        "repairing"
+      ],
+      "cloze": {
+        "stem": "The noise was our mistake, and we have ___ repaired the fan.",
+        "answer": "already",
+        "distractors": [
+          "yet",
+          "ever",
+          "since"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Your compliment put a smile on our faces.",
+      "cn": "您的赞美让我们笑逐颜开。",
+      "altEn": [
+        "Your kind words put a smile on our faces.",
+        "Your compliment made us all smile.",
+        "Your compliment puts a smile on our faces."
+      ],
+      "avoid": [],
+      "target": [
+        "compliment"
+      ],
+      "reviewWords": [
+        "compliment"
+      ],
+      "tiles": [
+        "your",
+        "compliment",
+        "put",
+        "a",
+        "smile",
+        "on",
+        "our",
+        "faces"
+      ],
+      "extraTiles": [
+        "word",
+        "putting"
+      ],
+      "cloze": {
+        "stem": "Your compliment ___ a smile on our faces.",
+        "answer": "put",
+        "distractors": [
+          "to put",
+          "putting",
+          "giving"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We will tell our driver what happened to your parcel.",
+      "cn": "我们会把您包裹的情况告诉司机。",
+      "altEn": [
+        "We will tell our driver what happened with your parcel.",
+        "We will let our driver know what happened to your parcel."
+      ],
+      "avoid": [],
+      "target": [
+        "happen"
+      ],
+      "reviewWords": [
+        "happen"
+      ],
+      "tiles": [
+        "we",
+        "will",
+        "tell",
+        "our",
+        "driver",
+        "what",
+        "happened",
+        "to",
+        "your",
+        "parcel"
+      ],
+      "extraTiles": [
+        "did",
+        "happen"
+      ],
+      "cloze": {
+        "stem": "We will tell our driver what ___ to your parcel.",
+        "answer": "happened",
+        "distractors": [
+          "did happen",
+          "happening",
+          "happens to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Please come back and try our new vegetable pie for free.",
+      "cn": "欢迎您再来，免费尝尝我们的新款蔬菜派。",
+      "altEn": [
+        "Please come back and try our new vegetable pie free of charge.",
+        "Please visit us again and try our new vegetable pie for free."
+      ],
+      "avoid": [],
+      "target": [
+        "free"
+      ],
+      "reviewWords": [
+        "free"
+      ],
+      "tiles": [
+        "please",
+        "come",
+        "back",
+        "and",
+        "try",
+        "our",
+        "new",
+        "vegetable",
+        "pie",
+        "for",
+        "free"
+      ],
+      "extraTiles": [
+        "freely",
+        "trying"
+      ],
+      "cloze": {
+        "stem": "Please come back and try our new vegetable pie for ___.",
+        "answer": "free",
+        "distractors": [
+          "freely",
+          "freedom",
+          "cheap"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Do you have any idea how we could improve the waiting area?",
+      "cn": "关于怎样改善等候区，您有什么想法吗？",
+      "altEn": [
+        "Do you have any ideas about how we could improve the waiting area?",
+        "Have you any idea how we could improve the waiting area?"
+      ],
+      "avoid": [],
+      "target": [
+        "improve"
+      ],
+      "reviewWords": [
+        "improve"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "have",
+        "any",
+        "idea",
+        "how",
+        "we",
+        "could",
+        "improve",
+        "the",
+        "waiting",
+        "area"
+      ],
+      "extraTiles": [
+        "improvement",
+        "did"
+      ],
+      "cloze": {
+        "stem": "Do you have any idea how we could ___ the waiting area?",
+        "answer": "improve",
+        "distractors": [
+          "improvement",
+          "improving",
+          "improved"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "customer-feedback.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "If the problem happens again, please ring me at the shop.",
+      "cn": "如果再出现这个问题，请打电话到店里找我。",
+      "altEn": [
+        "Please ring me at the shop if the problem happens again.",
+        "If the problem happens again, please call me at the shop.",
+        "If this problem happens again, please ring me at the shop."
+      ],
+      "avoid": [],
+      "target": [
+        "happen"
+      ],
+      "reviewWords": [
+        "happen"
+      ],
+      "tiles": [
+        "if",
+        "the",
+        "problem",
+        "happens",
+        "again",
+        "please",
+        "ring",
+        "me",
+        "at",
+        "the",
+        "shop"
+      ],
+      "extraTiles": [
+        "will",
+        "happen"
+      ],
+      "cloze": {
+        "stem": "If the problem ___ again, please ring me at the shop.",
+        "answer": "happens",
+        "distractors": [
+          "happen",
+          "will happen",
+          "happening"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

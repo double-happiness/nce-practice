@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "id": "career-plans.st2",
+  "unit": "career-plans",
+  "title": "Swapping Places",
+  "titleCn": "师徒互换",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "joe",
+      "name": "Joe"
+    },
+    {
+      "id": "vera",
+      "name": "Vera"
+    },
+    {
+      "id": "customer",
+      "name": "Mrs Lane"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Vera had repaired washing machines for thirty-five years. Joe was her apprentice.",
+      "cn": "薇拉修了三十五年洗衣机，乔是她的学徒。"
+    },
+    {
+      "speaker": "joe",
+      "en": "You never explain anything. You just say, \"Watch me.\"",
+      "cn": "您从来不解释，只会说“看我做”。"
+    },
+    {
+      "speaker": "vera",
+      "en": "I learnt that way, too. Fine. Tomorrow, you're the boss, and I'm the apprentice.",
+      "cn": "我也是这么学会的。好吧，明天你当师傅，我当学徒。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next morning, they went to see Mrs Lane. Her new machine was making a terrible noise.",
+      "cn": "第二天早上，他们去了莱恩太太家。她的新洗衣机响得可怕。"
+    },
+    {
+      "speaker": "customer",
+      "en": "It started on Monday. Can you repair it before my son comes home?",
+      "cn": "从星期一开始就这样。你们能在我儿子回家前修好吗？"
+    },
+    {
+      "speaker": "vera",
+      "en": "I'm just the apprentice today. Ask him!",
+      "cn": "我今天只是学徒，您问他吧！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Joe opened his bag, but he didn't take out any tools. He took out the manual.",
+      "cn": "乔打开包，却没有拿工具，而是拿出了说明书。"
+    },
+    {
+      "speaker": "vera",
+      "en": "A book? We'll be here until dinner!",
+      "cn": "看书？那我们得待到吃晚饭！"
+    },
+    {
+      "speaker": "joe",
+      "en": "Apprentice, please read page twelve to me while I look inside.",
+      "cn": "学徒，我检查里面的时候，请把第十二页念给我听。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Vera held the manual. She turned it round, and then she turned it back.",
+      "cn": "薇拉拿着说明书，把它转过来，又转回去。"
+    },
+    {
+      "speaker": "vera",
+      "en": "The letters are too small. I don't have my glasses.",
+      "cn": "字太小了，我没带眼镜。"
+    },
+    {
+      "speaker": "joe",
+      "en": "They're on your head.",
+      "cn": "眼镜在您头上呢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nobody spoke for a moment.",
+      "cn": "一时没有人说话。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Vera sat down on the kitchen floor.",
+      "cn": "然后薇拉在厨房地板上坐了下来。"
+    },
+    {
+      "speaker": "vera",
+      "en": "The truth is, I've never understood these books. I listen to the machines.",
+      "cn": "说实话，我从来没看懂过这些书。我是靠听机器的声音。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Then we'll do it together. What do you hear?",
+      "cn": "那我们一起来。您听到什么了？"
+    },
+    {
+      "speaker": "vera",
+      "en": "Something small and hard is going round at the back.",
+      "cn": "有个又小又硬的东西在后面转。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Page twelve shows a little door at the back!",
+      "cn": "第十二页上画着后面有个小门！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opened it, and a gold ring fell into his hand.",
+      "cn": "他打开小门，一枚金戒指掉到他手里。"
+    },
+    {
+      "speaker": "customer",
+      "en": "My wedding ring! I was going to tell my husband tonight.",
+      "cn": "我的结婚戒指！我本来打算今晚告诉丈夫的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On the way home, Vera asked Joe for the manual.",
+      "cn": "回家的路上，薇拉向乔要了那本说明书。"
+    },
+    {
+      "speaker": "vera",
+      "en": "Tomorrow I'm the boss again. But tonight, you're going to teach me page one.",
+      "cn": "明天我又是师傅了。不过今晚，你要教我第一页。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "career-plans.st2.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "薇拉提议明天怎么做？",
+      "options": [
+        "She will teach a class.",
+        "Joe will stay at home.",
+        "They will change jobs for a day."
+      ],
+      "answer": "They will change jobs for a day.",
+      "explain": "她说明天乔当师傅，自己当学徒。"
+    },
+    {
+      "id": "career-plans.st2.c2",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "spoke",
+        "for",
+        "a",
+        "Nobody",
+        "moment."
+      ],
+      "answers": [
+        "Nobody spoke for a moment."
+      ],
+      "hideLine": 13,
+      "explain": "nobody 作主语，动词用肯定形式 spoke，时间放在最后。"
+    },
+    {
+      "id": "career-plans.st2.c3",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "薇拉为什么没有念说明书？",
+      "options": [
+        "The page was missing.",
+        "She had never learnt to use manuals.",
+        "She had lost her glasses."
+      ],
+      "answer": "She had never learnt to use manuals.",
+      "explain": "眼镜就在她头上，她后来承认自己从来没看懂过说明书。"
+    },
+    {
+      "id": "career-plans.st2.c4",
+      "afterLine": 20,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我的结婚戒指！我本来打算今晚告诉丈夫的。",
+        "我丈夫的戒指！我本来打算今晚把它卖掉。",
+        "我的结婚戒指！我昨晚已经告诉丈夫了。"
+      ],
+      "answer": "我的结婚戒指！我本来打算今晚告诉丈夫的。",
+      "hideLine": 20,
+      "explain": "was going to 表示“本来打算”，还没有做。"
+    },
+    {
+      "id": "career-plans.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "故事最后，薇拉想做什么？",
+      "options": [
+        "Sell the machine",
+        "Give up her job",
+        "Learn to read manuals"
+      ],
+      "answer": "Learn to read manuals",
+      "explain": "她让乔今晚教她看说明书的第一页。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "apprentice",
+      "cn": "学徒"
+    },
+    {
+      "word": "repair",
+      "cn": "修理"
+    },
+    {
+      "word": "manual",
+      "cn": "说明书"
+    },
+    {
+      "word": "tool",
+      "cn": "工具"
+    },
+    {
+      "word": "wedding ring",
+      "cn": "结婚戒指"
+    },
+    {
+      "word": "boss",
+      "cn": "师傅；老板"
+    }
+  ]
+}

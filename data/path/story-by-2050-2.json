@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "id": "by-2050.st2",
+  "unit": "by-2050",
+  "title": "The Lake That Nobody Drew",
+  "titleCn": "没有人画过的湖",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "vera",
+      "name": "Vera"
+    },
+    {
+      "id": "tom",
+      "name": "Tom"
+    },
+    {
+      "id": "boss",
+      "name": "Mr Hale"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Monday, the plan for the new district went to every department.",
+      "cn": "星期一，新城区的规划图发到了各个部门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It showed roads, schools and, on the outskirts, a strange dark lake.",
+      "cn": "图上有道路、学校，在市郊还有一个奇怪的深色湖泊。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Vera, you drew the plan. How deep is the lake?",
+      "cn": "薇拉，图是你画的。这个湖有多深？"
+    },
+    {
+      "speaker": "vera",
+      "en": "Lake? What lake? Let me see that.",
+      "cn": "湖？什么湖？给我看看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She looked closely and turned pale. It was a drop of ink from her pen.",
+      "cn": "她仔细一看，脸都白了。那是她钢笔滴下的一滴墨水。"
+    },
+    {
+      "speaker": "vera",
+      "en": "I'll tell Mr Hale today. It's only a mistake.",
+      "cn": "我今天就告诉黑尔先生。只是个失误而已。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But Mr Hale was already on television.",
+      "cn": "可黑尔先生已经上电视了。"
+    },
+    {
+      "speaker": "boss",
+      "en": "By next autumn, our city will have a lake with boats and ducks!",
+      "cn": "到明年秋天，我们的城市就会有一个湖，湖上有船，还有鸭子！"
+    },
+    {
+      "speaker": "tom",
+      "en": "Too late. Four thousand people have already signed up for boat tickets.",
+      "cn": "来不及了。已经有四千人登记买船票了。"
+    },
+    {
+      "speaker": "vera",
+      "en": "We have no lake, Tom. We have a hill with goats on it.",
+      "cn": "我们没有湖，汤姆。我们只有一座山坡，上面还有山羊。"
+    },
+    {
+      "speaker": "tom",
+      "en": "Then we'll need to dig. How long will that take us?",
+      "cn": "那就得挖了。要多久？"
+    },
+    {
+      "speaker": "vera",
+      "en": "If we start tomorrow, we will have moved the hill by August.",
+      "cn": "如果明天开工，到八月我们就能把山坡搬走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They dug all winter, and Vera kept her secret.",
+      "cn": "他们挖了整整一个冬天，薇拉一直守着自己的秘密。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In spring, the heaviest rain in sixty years fell on the city.",
+      "cn": "春天，这座城市下了六十年来最大的雨。"
+    },
+    {
+      "speaker": "tom",
+      "en": "The river is rising! The old town will be under water by midnight.",
+      "cn": "河水在涨！到半夜，老城就要被淹了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But at eleven o'clock, the water suddenly turned towards the outskirts.",
+      "cn": "可是十一点钟，河水突然转向了市郊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It poured into Vera's enormous empty hole, and the old town stayed dry.",
+      "cn": "河水涌进了薇拉挖的那个巨大的空坑，老城平安无事。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Vera, you're a genius! How did you know that we needed a lake there?",
+      "cn": "薇拉，你真是天才！你怎么知道那里需要一个湖？"
+    },
+    {
+      "speaker": "vera",
+      "en": "Mr Hale, I have to be honest. It was ink. I dropped my pen.",
+      "cn": "黑尔先生，我得说实话。那是墨水。我的笔掉了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Hale said nothing for a long time.",
+      "cn": "黑尔先生沉默了很久。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Then I have only one question. Do you still have that pen?",
+      "cn": "那我只有一个问题。那支笔你还留着吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Today the pen is in the city museum, next to a sign about careful planning.",
+      "cn": "如今，那支笔陈列在市博物馆里，旁边的牌子写着“精心规划”。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "by-2050.st2.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "图上的“湖”其实是什么？",
+      "options": [
+        "a car park",
+        "an old reservoir",
+        "a drop of ink"
+      ],
+      "answer": "a drop of ink",
+      "explain": "薇拉仔细看后发现，那是钢笔滴下的一滴墨水。"
+    },
+    {
+      "id": "by-2050.st2.c2",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "太早了。只有四十个人登记买船票。",
+        "太好了。四千人已经坐过船了。",
+        "来不及了。已经有四千人登记买船票了。"
+      ],
+      "answer": "来不及了。已经有四千人登记买船票了。",
+      "hideLine": 9,
+      "explain": "too late 是“太迟了”，signed up for 是“登记、报名”。"
+    },
+    {
+      "id": "by-2050.st2.c3",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "moved",
+        "August.",
+        "the",
+        "by",
+        "hill",
+        "we",
+        "we",
+        "tomorrow,",
+        "have",
+        "If",
+        "start",
+        "will"
+      ],
+      "answers": [
+        "If we start tomorrow, we will have moved the hill by August."
+      ],
+      "hideLine": 12,
+      "explain": "if 从句用一般现在时；by August 表示到将来某时，主句用 will have done。"
+    },
+    {
+      "id": "by-2050.st2.c4",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "老城为什么没有被淹？",
+      "options": [
+        "The rain stopped at eleven.",
+        "People built a wall in time.",
+        "The water flowed into the hole."
+      ],
+      "answer": "The water flowed into the hole.",
+      "explain": "河水转向市郊，流进了挖好的大坑。"
+    },
+    {
+      "id": "by-2050.st2.c5",
+      "afterLine": 22,
+      "kind": "choice",
+      "prompt": "故事结尾好笑在哪里？",
+      "options": [
+        "A sign about careful planning stands next to a mistake.",
+        "Vera has become the new mayor.",
+        "The museum has lost the famous pen."
+      ],
+      "answer": "A sign about careful planning stands next to a mistake.",
+      "explain": "湖来自一滴墨水，纯属意外，牌子上却写着“精心规划”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "district",
+      "cn": "城区"
+    },
+    {
+      "word": "ink",
+      "cn": "墨水"
+    },
+    {
+      "word": "goat",
+      "cn": "山羊"
+    },
+    {
+      "word": "sign up",
+      "cn": "登记；报名"
+    },
+    {
+      "word": "hole",
+      "cn": "坑"
+    },
+    {
+      "word": "pour",
+      "cn": "涌；倾泻"
+    },
+    {
+      "word": "genius",
+      "cn": "天才"
+    }
+  ]
+}
