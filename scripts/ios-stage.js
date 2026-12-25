@@ -13,8 +13,9 @@
  *
  * 做的事（顺序即执行顺序，任何一步失败都不写产物）：
  *   0. 运行时清单：userscripts.json 里列出的 ios/runtime/*.js 缺一个就失败（沿用 T0 版 stageRuntime 的规则）。
- *   1. LFS 检查：public/audio/nce/*.mp3 不能是 Git LFS 指针文件，也不能是空文件。
- *   2. 数据校验：调用 scripts/validate.js 的 validate()，有 errors 就失败，warnings 只打印。
+ *   1. LFS 检查：public/audio/nce/*.mp3 和 public/audio/path/ 下各级的 *.mp3（闯关录音，目录可以不存在）
+ *      不能是 Git LFS 指针文件，也不能是空文件。
+ *   2. 数据校验：调用 scripts/validate.js 的 validate({ fullPath: true })（闯关内容做完整校验），有 errors 就失败，warnings 只打印。
  *   3. 隐私检查：data/ 下每个条目都必须落在白名单或黑名单里，没归类的直接失败；黑名单
  *      （profiles/、backups/、.env、旧版用户数据等）永远不读、不打包。打包后再按路径断言一次。
  *   4. 模块收集与静态扫描：routes/*.js、lib/*.js（排除只给脚本用的）和 public/js/answer-match.js；
@@ -79,6 +80,18 @@ const FILE = { type: 'file' };
 const never = (reason) => ({ type: 'never', reason });
 const IELTS_SHARD_DIRS = ['vocab', 'writing', 'speaking', 'listening', 'reading', 'knowledge'];
 const IELTS_LOCAL = { type: 'ieltsLocal' };
+// 闯关内容（docs/design/learning-path-20261225.md §4.3）：文件名不符合规则的不归类，直接失败
+const PATH_UNIT_ID = '[a-z][a-z0-9-]{2,39}';
+const PATH_CONTENT = {
+  type: 'dir',
+  entries: { 'index.json': FILE, 'catalog.json': FILE, 'sources.json': FILE },
+  patterns: [
+    [new RegExp(`^(unit|grammar)-${PATH_UNIT_ID}\\.json$`), FILE],
+    [new RegExp(`^story-${PATH_UNIT_ID}-[12]\\.json$`), FILE],
+    [/^placement-(a1|a2|b1|b2)\.json$/, FILE],
+    [/^alt-.+\.json$/, never('其他中文译法，只在制作和校验时用')],
+  ],
+};
 // 档案迁移前存在 data/ 根下的旧版用户数据（lib/profile.js 的 USER_FILES，ensureInit 会把它们迁走）
 const LEGACY_USER_FILES = ['progress.json', 'srs.json', 'plan.json', 'exams.json', 'vocab.json', 'words.json', 'ui.json', 'ielts.json'];
 
@@ -90,6 +103,7 @@ const DATA_LAYOUT = {
     articles: SHARD,
     transforms: SHARD,
     dialogues: SHARD,
+    path: PATH_CONTENT,
     'questions.json': FILE,
     'lessons.json': FILE,
     'meta.json': FILE,
@@ -142,6 +156,7 @@ const FORBIDDEN_PATH_RULES = [
   { re: /^data\/word-enrich-manual/, why: '脚本专用数据' },
   { re: /^data\/reference\/nce-vocab-b/, why: '脚本专用数据' },
   { re: /^data\/reference\/rd-english-cn\//, why: '脚本专用数据' },
+  { re: /^data\/path\/alt-/, why: '脚本专用数据' },
   { re: new RegExp(`^data/(${LEGACY_USER_FILES.map((f) => f.replace('.', '\\.')).join('|')})$`), why: '旧版用户数据' },
   { re: /\.tmp\.|\.corrupt\./, why: '临时或损坏文件' },
 ];
@@ -194,20 +209,37 @@ function formatBytes(bytes) {
 }
 
 // ---------- 1. LFS 检查 ----------
+// 闯关录音按授权分目录存放，逐级找出全部 *.mp3（相对仓库根的路径）；目录不存在时为空
+function listPathAudio(repoRoot) {
+  const out = [];
+  const walk = (rel) => {
+    for (const entry of fs.readdirSync(path.join(repoRoot, rel), { withFileTypes: true })) {
+      const childRel = `${rel}/${entry.name}`;
+      if (entry.isDirectory()) walk(childRel);
+      else if (entry.name.endsWith('.mp3')) out.push(childRel);
+    }
+  };
+  if (fs.existsSync(path.join(repoRoot, 'public', 'audio', 'path'))) walk('public/audio/path');
+  return out.sort();
+}
+
 function checkLfs(repoRoot) {
   const dir = path.join(repoRoot, 'public', 'audio', 'nce');
   if (!fs.existsSync(dir)) throw stageError('E_STAGE_LFS', `找不到原声目录 public/audio/nce，App 会没有原声；先执行 git lfs install && git lfs pull`);
   const files = sortedNames(dir).filter((name) => name.endsWith('.mp3'));
   if (!files.length) throw stageError('E_STAGE_LFS', 'public/audio/nce 下没有任何 MP3；先执行 git lfs install && git lfs pull');
+  const pathFiles = listPathAudio(repoRoot);
   const problems = [];
-  let bytes = 0;
+  const nce = { files: files.length, bytes: 0 };
+  const pathAudio = { files: pathFiles.length, bytes: 0 };
   const head = Buffer.alloc(64);
-  for (const name of files) {
-    const abs = path.join(dir, name);
+  const targets = [...files.map((name) => [`public/audio/nce/${name}`, nce]), ...pathFiles.map((rel) => [rel, pathAudio])];
+  for (const [rel, stat] of targets) {
+    const abs = path.join(repoRoot, rel);
     const size = fs.statSync(abs).size;
-    bytes += size;
+    stat.bytes += size;
     if (size === 0) {
-      problems.push(`public/audio/nce/${name} 是空文件`);
+      problems.push(`${rel} 是空文件`);
       continue;
     }
     const fd = fs.openSync(abs, 'r');
@@ -218,15 +250,15 @@ function checkLfs(repoRoot) {
       fs.closeSync(fd);
     }
     if (head.subarray(0, read).toString('latin1').startsWith(LFS_POINTER_PREFIX)) {
-      problems.push(`public/audio/nce/${name} 是 Git LFS 指针文件，不是音频`);
+      problems.push(`${rel} 是 Git LFS 指针文件，不是音频`);
     }
   }
   if (problems.length) {
     const shown = problems.slice(0, 10);
     if (problems.length > shown.length) shown.push(`……共 ${problems.length} 个文件有问题`);
-    throw stageError('E_STAGE_LFS', '原声检查失败：先执行 git lfs install && git lfs pull 拉取真实的 MP3', shown);
+    throw stageError('E_STAGE_LFS', '原声或闯关录音检查失败：先执行 git lfs install && git lfs pull 拉取真实的 MP3', shown);
   }
-  return { files: files.length, bytes };
+  return { ...nce, pathAudio }; // files、bytes 只算课文原声
 }
 
 // public/ 体积统计（原声、发音走 folder reference，不进 pack）
@@ -297,7 +329,7 @@ function runValidate(repoRoot) {
   }
   try {
     const { validate } = require(validatePath);
-    const { errors, warnings } = validate();
+    const { errors, warnings } = validate({ fullPath: true });
     return { ran: true, errors, warnings };
   } finally {
     for (const key of Object.keys(require.cache)) if (!cachedBefore.has(key)) delete require.cache[key];
@@ -719,7 +751,11 @@ function printSummary(report, out, repoRoot) {
   log(v.ran ? `数据校验：0 个错误，${v.warnings.length} 个警告` : '数据校验：已跳过（--no-validate）');
   for (const warning of v.warnings) console.warn(`[ios-stage]   警告：${warning}`);
   if (report.lfs.skipped) log('原声检查：已跳过');
-  else log(`原声检查：${report.lfs.files} 个 MP3 都是真实音频（${formatBytes(report.lfs.bytes)}）`);
+  else {
+    const { files, bytes, pathAudio } = report.lfs;
+    log(`原声检查：${files} 个 MP3 都是真实音频（${formatBytes(bytes)}）`);
+    log(`闯关录音检查：${pathAudio.files ? `${pathAudio.files} 个 MP3 都是真实音频（${formatBytes(pathAudio.bytes)}）` : '没有录音'}`);
+  }
   log(`隐私检查：通过；排除 ${report.excluded.data.length} 项 data 条目（${report.excluded.data.map((e) => e.path).join('、') || '无'}）`);
   log(`模块扫描：${report.stats.modules} 个模块，require 闭包完整；排除 ${report.excluded.modules.length} 个只给脚本用的模块；可选缺失 ${report.optionalRequires.join('、') || '无'}`);
   log(`content.pack：${report.stats.entries} 个条目（模块 ${report.stats.modules} / 内容 ${report.stats.contentFiles}），${formatBytes(report.pack.bytes)}，sha1 ${report.pack.sha1.slice(0, 12)}，buildId ${report.buildId}`);
