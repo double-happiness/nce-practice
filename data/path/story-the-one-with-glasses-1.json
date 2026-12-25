@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "id": "the-one-with-glasses.st1",
+  "unit": "the-one-with-glasses",
+  "title": "Which One Is Mr Fox?",
+  "titleCn": "哪位是福克斯先生？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "boss",
+      "name": "Boss"
+    },
+    {
+      "id": "man",
+      "name": "Man"
+    },
+    {
+      "id": "fox",
+      "name": "Mr Fox"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora was at the airport. It was her first week in a new job.",
+      "cn": "诺拉在机场。这是她上班的第一个星期。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Find Mr Fox and bring him here. He's the one with glasses.",
+      "cn": "找到福克斯先生，把他带过来。他就是戴眼镜的那位。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora looked round. Twelve people were wearing glasses!",
+      "cn": "诺拉四下看了看。有十二个人戴着眼镜！"
+    },
+    {
+      "speaker": "nora",
+      "en": "Can you tell me more? Is he tall?",
+      "cn": "能多说一点吗？他高吗？"
+    },
+    {
+      "speaker": "boss",
+      "en": "He's medium height, middle-aged and very well-dressed.",
+      "cn": "他中等个头，中年，穿着很讲究。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora saw a man in a beautiful grey suit.",
+      "cn": "诺拉看到一个穿着漂亮灰西装的男人。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Excuse me. Are you Mr Fox?",
+      "cn": "打扰一下，您是福克斯先生吗？"
+    },
+    {
+      "speaker": "man",
+      "en": "No, I'm not. But there's a man with a beard over there.",
+      "cn": "不，我不是。不过那边有个留胡子的男人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man with the beard wasn't Mr Fox. He was a singer.",
+      "cn": "留胡子的男人不是福克斯先生，他是个歌手。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora was tired. She sat down next to a man in an old T-shirt.",
+      "cn": "诺拉累了。她在一个穿旧T恤的男人旁边坐下。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had a tattoo of a fox on his arm, and he wasn't wearing glasses.",
+      "cn": "他胳膊上有个狐狸文身，也没戴眼镜。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I'm looking for a well-dressed man with glasses.",
+      "cn": "我在找一位穿着讲究、戴眼镜的男士。"
+    },
+    {
+      "speaker": "fox",
+      "en": "That's funny. I'm looking for my glasses, and I've lost my suitcase, too!",
+      "cn": "真巧。我在找我的眼镜，而且我的行李箱也丢了！"
+    },
+    {
+      "speaker": "nora",
+      "en": "Wait. Is that a fox on your arm?",
+      "cn": "等等。您胳膊上那是只狐狸吗？"
+    },
+    {
+      "speaker": "fox",
+      "en": "Yes, it's my name. I'm the one who draws Freddy Fox for children!",
+      "cn": "对，那是我的姓。我就是给孩子们画狐狸弗雷迪的那个人！"
+    },
+    {
+      "speaker": "nora",
+      "en": "Mr Fox! My boss is waiting for you!",
+      "cn": "福克斯先生！我老板在等您！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Nora looked at his head and smiled.",
+      "cn": "这时诺拉看了看他的头，笑了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "And your glasses are up there, in your hair.",
+      "cn": "还有，您的眼镜就在上面，在头发里呢。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "the-one-with-glasses.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "下面哪一项说的是福克斯先生？",
+      "options": [
+        "He is very tall.",
+        "He is medium height.",
+        "He is young."
+      ],
+      "answer": "He is medium height.",
+      "explain": "老板说 He's medium height。"
+    },
+    {
+      "id": "the-one-with-glasses.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，我不是。不过那边有个戴眼镜的男人。",
+        "对，我就是。那边留胡子的是我朋友。",
+        "不，我不是。不过那边有个留胡子的男人。"
+      ],
+      "answer": "不，我不是。不过那边有个留胡子的男人。",
+      "hideLine": 8,
+      "explain": "a man with a beard 是留胡子的男人。"
+    },
+    {
+      "id": "the-one-with-glasses.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "这个男人丢了什么？",
+      "options": [
+        "His phone and his ticket",
+        "His T-shirt and his hat",
+        "His glasses and his suitcase"
+      ],
+      "answer": "His glasses and his suitcase",
+      "explain": "他说在找眼镜，行李箱也丢了。"
+    },
+    {
+      "id": "the-one-with-glasses.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "for you!",
+        "waiting",
+        "My boss",
+        "is"
+      ],
+      "answers": [
+        "My boss is waiting for you!"
+      ],
+      "hideLine": 16,
+      "explain": "wait 后面接 for，再说等谁。"
+    },
+    {
+      "id": "the-one-with-glasses.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "福克斯先生的眼镜在哪里？",
+      "options": [
+        "On the plane",
+        "In his suitcase",
+        "On his head"
+      ],
+      "answer": "On his head",
+      "explain": "诺拉说眼镜在 up there, in your hair。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "middle-aged",
+      "cn": "中年的"
+    },
+    {
+      "word": "well-dressed",
+      "cn": "衣着讲究的"
+    },
+    {
+      "word": "beard",
+      "cn": "胡子"
+    },
+    {
+      "word": "tattoo",
+      "cn": "文身"
+    },
+    {
+      "word": "suitcase",
+      "cn": "行李箱"
+    }
+  ]
+}

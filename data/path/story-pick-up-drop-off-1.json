@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "id": "pick-up-drop-off.st1",
+  "unit": "pick-up-drop-off",
+  "title": "One Seat Left",
+  "titleCn": "还剩一个座位",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "kate",
+      "name": "Kate"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "On Monday, Ben did the school run for the whole street.",
+      "cn": "星期一，本替整条街的人接孩子放学。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He had a big car and a long list of names.",
+      "cn": "他有一辆大车，还有一张长长的名单。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Mia, Leo, Anya, Jack! Put your bags in the car boot, please.",
+      "cn": "米娅、利奥、安雅、杰克！请把书包放进后备箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He dropped Mia off at the bakery and Leo at the park.",
+      "cn": "他把米娅送到面包店，把利奥送到公园。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then he picked up a parcel for Mrs Hill and gave back her ladder.",
+      "cn": "然后他替希尔太太取了包裹，还了她的梯子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He gave Anya and Jack a lift home, and at five he opened his own door.",
+      "cn": "他开车送安雅和杰克回家。五点钟，他打开了自己的家门。"
+    },
+    {
+      "speaker": "ben",
+      "en": "I didn't forget anything today!",
+      "cn": "今天我什么都没忘！"
+    },
+    {
+      "speaker": "kate",
+      "en": "Well done! And where is Sam?",
+      "cn": "真棒！那萨姆呢？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben looked at his list. Then he looked at the empty seat in the car.",
+      "cn": "本看了看名单，又看了看车里的空座位。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Oh no. Our son wasn't on the list!",
+      "cn": "糟了，名单上没有咱们儿子！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He drove back to school as fast as he could.",
+      "cn": "他用最快的速度开回了学校。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sam was in the classroom. He was putting away the last chairs with his teacher.",
+      "cn": "萨姆在教室里，正和老师一起收最后几把椅子。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Sam, I'm so sorry! I picked up everybody but you.",
+      "cn": "萨姆，真对不起！我接了所有人，就是没接你。"
+    },
+    {
+      "speaker": "sam",
+      "en": "I know. I saw you. I waved!",
+      "cn": "我知道，我看见你了，我还挥手了呢！"
+    },
+    {
+      "speaker": "ben",
+      "en": "Why didn't you shout?",
+      "cn": "你怎么不喊我？"
+    },
+    {
+      "speaker": "sam",
+      "en": "Because you always buy me ice cream when you forget me.",
+      "cn": "因为你每次忘了我，都会给我买冰淇淋。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "pick-up-drop-off.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "本让利奥在哪里下车？",
+      "options": [
+        "At the bakery",
+        "At the library",
+        "At the park"
+      ],
+      "answer": "At the park",
+      "explain": "这一行说 Leo at the park。"
+    },
+    {
+      "id": "pick-up-drop-off.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "昨天我什么都没忘！",
+        "今天我什么都没忘！",
+        "今天我把什么都忘了！"
+      ],
+      "answer": "今天我什么都没忘！",
+      "hideLine": 7,
+      "explain": "didn't forget anything 是“什么都没忘”。"
+    },
+    {
+      "id": "pick-up-drop-off.st1.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "本忘了接谁？",
+      "options": [
+        "His own son",
+        "Mrs Hill",
+        "Jack"
+      ],
+      "answer": "His own son",
+      "explain": "他说 Our son wasn't on the list。"
+    },
+    {
+      "id": "pick-up-drop-off.st1.c4",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "everybody",
+        "I picked up",
+        "but you."
+      ],
+      "answers": [
+        "I picked up everybody but you."
+      ],
+      "hideLine": 13,
+      "explain": "主语和动词在前，but you 是“除了你”，放在 everybody 后面。"
+    },
+    {
+      "id": "pick-up-drop-off.st1.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "萨姆为什么没有喊爸爸？",
+      "options": [
+        "He was angry with his dad.",
+        "He didn't see the car.",
+        "He wanted ice cream."
+      ],
+      "answer": "He wanted ice cream.",
+      "explain": "他知道爸爸忘了他以后总会买冰淇淋。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "school run",
+      "cn": "接送孩子上学"
+    },
+    {
+      "word": "car boot",
+      "cn": "后备箱"
+    },
+    {
+      "word": "drop off",
+      "cn": "送到"
+    },
+    {
+      "word": "pick up",
+      "cn": "接"
+    },
+    {
+      "word": "put away",
+      "cn": "收好"
+    }
+  ]
+}

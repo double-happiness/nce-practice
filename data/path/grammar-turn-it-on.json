@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "turn-it-on",
+  "points": [
+    {
+      "id": "turn-it-on.g1",
+      "title": "开关电器：turn on / turn off",
+      "explain": "打开、关掉灯、电视、暖气、炉灶，用 turn on 和 turn off。中文都说“开、关”，但 open / close 只用于门窗、书、盒子这类能打开合上的东西。宾语是名词时有两种语序，都对：turn on the lamp / turn the lamp on。",
+      "pattern": "turn on / off + 东西；turn + 东西 + on / off",
+      "examples": [
+        {
+          "en": "Turn on the oven at six.",
+          "cn": "六点打开烤箱。"
+        },
+        {
+          "en": "He turned the engine off.",
+          "cn": "他把发动机关了。"
+        },
+        {
+          "en": "Did anyone turn off the iron?",
+          "cn": "有人关熨斗了吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Please open the light.",
+          "right": "Please turn on the light.",
+          "why": "灯是电器，用 turn on，不用 open。"
+        },
+        {
+          "wrong": "I closed the TV.",
+          "right": "I turned off the TV.",
+          "why": "关电视用 turn off，不用 close。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "turn-it-on.g1.q1",
+          "stem": "It's dark. ___ the lamp.",
+          "cn": "天黑了，打开灯。",
+          "options": [
+            "Open",
+            "Turn off",
+            "Close",
+            "Turn on"
+          ],
+          "answer": "Turn on",
+          "explain": "开灯用 turn on；open 用于门窗。"
+        },
+        {
+          "id": "turn-it-on.g1.q2",
+          "stem": "She turned the radio ___ and went to sleep.",
+          "cn": "她关掉收音机睡觉了。",
+          "options": [
+            "up",
+            "close",
+            "off",
+            "on"
+          ],
+          "answer": "off",
+          "explain": "“关掉”是 turn off，off 可以放在名词后面。"
+        },
+        {
+          "id": "turn-it-on.g1.q3",
+          "stem": "___ the window, please. It's hot in here.",
+          "cn": "请打开窗户。",
+          "options": [
+            "Turn down",
+            "Open",
+            "Turn on",
+            "Turn up"
+          ],
+          "answer": "Open",
+          "explain": "窗户不是电器，用 open。"
+        }
+      ],
+      "related": [
+        "短语动词"
+      ]
+    },
+    {
+      "id": "turn-it-on.g2",
+      "title": "代词放中间：turn it on",
+      "explain": "宾语是 it 或 them 时，只有一种语序：放在 turn 和 on / off 中间。说 turn it on，不说 turn on it。中文说“把它打开”，“它”也在“打开”前面，顺着这个想就不容易错。一个东西用 it，两个以上用 them。",
+      "pattern": "turn + it / them + on / off / up / down",
+      "examples": [
+        {
+          "en": "The fan is noisy. Turn it off.",
+          "cn": "风扇很吵，把它关掉。"
+        },
+        {
+          "en": "The screens are on. Who turned them on?",
+          "cn": "屏幕都开着，是谁打开的？"
+        },
+        {
+          "en": "This heater is new. Don't turn it up too high.",
+          "cn": "这个取暖器是新的，别调得太高。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Turn off it, please.",
+          "right": "Turn it off, please.",
+          "why": "it 要放在 turn 和 off 中间。"
+        },
+        {
+          "wrong": "The lights are on. Turn it off.",
+          "right": "The lights are on. Turn them off.",
+          "why": "lights 是复数，用 them。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "turn-it-on.g2.q1",
+          "stem": "The kettle is ready. ___.",
+          "cn": "水壶好了，把它关掉。",
+          "options": [
+            "Turn it off",
+            "Turn off it",
+            "It turn off",
+            "Turn it on"
+          ],
+          "answer": "Turn it off",
+          "explain": "it 放中间；“关掉”用 off。"
+        },
+        {
+          "id": "turn-it-on.g2.q2",
+          "stem": "These lamps are too hot. Please turn ___ off.",
+          "cn": "",
+          "options": [
+            "it",
+            "they",
+            "their",
+            "them"
+          ],
+          "answer": "them",
+          "explain": "lamps 是复数，作宾语用 them。"
+        },
+        {
+          "id": "turn-it-on.g2.q3",
+          "stem": "I love this song. ___!",
+          "cn": "把声音调大！",
+          "options": [
+            "Turn it down",
+            "Up turn it",
+            "Turn it up",
+            "Turn up it"
+          ],
+          "answer": "Turn it up",
+          "explain": "it 放中间，调大用 up。"
+        }
+      ],
+      "related": [
+        "短语动词"
+      ]
+    },
+    {
+      "id": "turn-it-on.g3",
+      "title": "调大、调小：turn up / turn down",
+      "explain": "up 是往上，down 是往下。声音、暖气、炉火可以调，就用 turn up（调大、调高）和 turn down（调小、调低）。它们和 turn on / off 不同：turn down the music 是音乐还在放，只是小声了；turn off the music 是不放了。",
+      "pattern": "turn up / down + 音量、暖气、炉火",
+      "examples": [
+        {
+          "en": "Turn the oven down after ten minutes.",
+          "cn": "十分钟后把烤箱温度调低。"
+        },
+        {
+          "en": "Grandma turned up the radio for the news.",
+          "cn": "奶奶把收音机开大声听新闻。"
+        },
+        {
+          "en": "The baby is asleep, so turn it down.",
+          "cn": "宝宝睡着了，把声音调小。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Please turn small the music.",
+          "right": "Please turn down the music.",
+          "why": "“调小”是 turn down，不能按中文说 turn small。"
+        },
+        {
+          "wrong": "I'm cold. Can you open the heating bigger?",
+          "right": "I'm cold. Can you turn up the heating?",
+          "why": "“把暖气开大”是 turn up the heating。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "turn-it-on.g3.q1",
+          "stem": "I'm cold. Please turn the heating ___.",
+          "cn": "请把暖气调高。",
+          "options": [
+            "big",
+            "up",
+            "down",
+            "off"
+          ],
+          "answer": "up",
+          "explain": "调高用 up。"
+        },
+        {
+          "id": "turn-it-on.g3.q2",
+          "stem": "The music is too loud for me. Can you turn it ___ a little?",
+          "cn": "",
+          "options": [
+            "down",
+            "up",
+            "on",
+            "small"
+          ],
+          "answer": "down",
+          "explain": "太吵，要调小，用 down。"
+        },
+        {
+          "id": "turn-it-on.g3.q3",
+          "stem": "He turned the volume ___, so now I can hear every word.",
+          "cn": "",
+          "options": [
+            "down",
+            "off",
+            "loud",
+            "up"
+          ],
+          "answer": "up",
+          "explain": "现在听得清了，说明调大了，用 up。"
+        }
+      ],
+      "related": [
+        "短语动词"
+      ]
+    }
+  ]
+}

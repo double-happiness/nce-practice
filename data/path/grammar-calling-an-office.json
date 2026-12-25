@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "calling-an-office",
+  "points": [
+    {
+      "id": "calling-an-office.g1",
+      "title": "找人和介绍自己",
+      "explain": "打电话找人，说 Can / Could I speak to ...? 介绍自己时说 This is Mei. 或 It's Mei.，不说 I am Mei。问对方是谁，说 Who's calling, please?，直接问 Who are you? 很不礼貌。",
+      "pattern": "Can / Could I speak to + 人? — This is + 名字",
+      "examples": [
+        {
+          "en": "Could I speak to the head teacher, please?",
+          "cn": "我能找校长吗？"
+        },
+        {
+          "en": "Hi, this is Leo from upstairs.",
+          "cn": "嗨，我是楼上的利奥。"
+        },
+        {
+          "en": "Good morning. Is that the dentist's?",
+          "cn": "早上好，请问是牙科诊所吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Hello, I am Lin. Is Tom there?",
+          "right": "Hello, this is Lin. Is Tom there?",
+          "why": "电话里介绍自己用 This is。"
+        },
+        {
+          "wrong": "Can I speak Anna, please?",
+          "right": "Can I speak to Anna, please?",
+          "why": "speak 后面接人，要加 to。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "calling-an-office.g1.q1",
+          "stem": "Hello, ___ is Ben from the garage.",
+          "cn": "您好，我是修车行的本。",
+          "options": [
+            "I",
+            "this",
+            "he",
+            "there"
+          ],
+          "answer": "this",
+          "explain": "电话里介绍自己用 This is。"
+        },
+        {
+          "id": "calling-an-office.g1.q2",
+          "stem": "Can I speak ___ Dr Wood, please?",
+          "cn": "我能找伍德医生吗？",
+          "options": [
+            "at",
+            "for",
+            "to",
+            "on"
+          ],
+          "answer": "to",
+          "explain": "speak to + 人。"
+        },
+        {
+          "id": "calling-an-office.g1.q3",
+          "stem": "Could I ___ to your sister?",
+          "cn": "我能跟你姐姐说句话吗？",
+          "options": [
+            "speak",
+            "say",
+            "tell",
+            "speaking"
+          ],
+          "answer": "speak",
+          "explain": "找人用 speak to；could 后面用原形。"
+        }
+      ],
+      "related": [
+        "情态动词",
+        "词汇辨析"
+      ]
+    },
+    {
+      "id": "calling-an-office.g2",
+      "title": "I'll call back：当场决定",
+      "explain": "听说对方不在，当场决定过会儿再打，用 will：I'll call back later. 早就打算好的事才用 be going to。中文说“我晚点打来”没有“会”字，英语不能漏掉 'll。call back 也可以在中间放人：I'll call you back.",
+      "pattern": "I'll + 动词原形",
+      "examples": [
+        {
+          "en": "OK, I'll try again at four.",
+          "cn": "好的，我四点再试试。"
+        },
+        {
+          "en": "Don't worry, I'll tell him tonight.",
+          "cn": "别担心，我今晚告诉他。"
+        },
+        {
+          "en": "She'll call you back in an hour.",
+          "cn": "她一小时后给你回电话。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I call back later.",
+          "right": "I'll call back later.",
+          "why": "当场决定要做的事，用 I'll。"
+        },
+        {
+          "wrong": "I'll call back you.",
+          "right": "I'll call you back.",
+          "why": "you 要放在 call 和 back 中间。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "calling-an-office.g2.q1",
+          "stem": "He's out? OK, ___ again tomorrow.",
+          "cn": "他不在？好，我明天再打。",
+          "options": [
+            "I call",
+            "I called",
+            "I calling",
+            "I'll call"
+          ],
+          "answer": "I'll call",
+          "explain": "当场做的决定用 will。"
+        },
+        {
+          "id": "calling-an-office.g2.q2",
+          "stem": "I'll ___ you the number now.",
+          "cn": "我现在就把号码发给你。",
+          "options": [
+            "send",
+            "sends",
+            "to send",
+            "sending"
+          ],
+          "answer": "send",
+          "explain": "will 后面用动词原形。"
+        },
+        {
+          "id": "calling-an-office.g2.q3",
+          "stem": "Thanks for the message. I'll call ___.",
+          "cn": "谢谢留言，我会给她回电话。",
+          "options": [
+            "back her",
+            "her back",
+            "back she",
+            "she back"
+          ],
+          "answer": "her back",
+          "explain": "代词放在 call 和 back 中间。"
+        }
+      ],
+      "related": [
+        "一般将来时"
+      ]
+    },
+    {
+      "id": "calling-an-office.g3",
+      "title": "ask him to + 动词",
+      "explain": "托人传话用 ask + 人 + to + 动词原形：Could you ask her to wait? 人用宾格 him、her、them。tell him to 语气更像吩咐，ask him to 更客气。不让做某事，把 not 放在 to 前面：ask him not to come。",
+      "pattern": "ask / tell + 人 + (not) to + 动词原形",
+      "examples": [
+        {
+          "en": "Please ask Mr Bell to send the letter again.",
+          "cn": "请让贝尔先生再寄一次那封信。"
+        },
+        {
+          "en": "Can you ask them to be quiet?",
+          "cn": "你能让他们安静点吗？"
+        },
+        {
+          "en": "I asked her not to wait for me.",
+          "cn": "我让她别等我。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Ask he to call me.",
+          "right": "Ask him to call me.",
+          "why": "ask 后面用宾格 him。"
+        },
+        {
+          "wrong": "Can you ask her calls me?",
+          "right": "Can you ask her to call me?",
+          "why": "人的后面用 to + 动词原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "calling-an-office.g3.q1",
+          "stem": "Could you ask Sue ___ me?",
+          "cn": "能让苏给我发邮件吗？",
+          "options": [
+            "email",
+            "emails",
+            "to email",
+            "emailing"
+          ],
+          "answer": "to email",
+          "explain": "ask + 人 + to + 动词原形。"
+        },
+        {
+          "id": "calling-an-office.g3.q2",
+          "stem": "Please ask ___ to come at ten.",
+          "cn": "请让他们十点来。",
+          "options": [
+            "they",
+            "them",
+            "their",
+            "theirs"
+          ],
+          "answer": "them",
+          "explain": "ask 后面用宾格 them。"
+        },
+        {
+          "id": "calling-an-office.g3.q3",
+          "stem": "He asked us ___ late.",
+          "cn": "他叫我们别迟到。",
+          "options": [
+            "don't be",
+            "to not",
+            "not be",
+            "not to be"
+          ],
+          "answer": "not to be",
+          "explain": "not 放在 to 前面。"
+        }
+      ],
+      "related": [
+        "动词不定式",
+        "人称代词"
+      ]
+    }
+  ]
+}

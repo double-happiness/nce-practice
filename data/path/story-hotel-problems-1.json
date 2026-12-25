@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "id": "hotel-problems.st1",
+  "unit": "hotel-problems",
+  "title": "The Noise in Room Nine",
+  "titleCn": "九号房的怪声",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "reception",
+      "name": "Receptionist"
+    },
+    {
+      "id": "porter",
+      "name": "Porter"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is almost midnight, and Omar can't sleep. He calls reception.",
+      "cn": "快半夜了，奥马尔睡不着。他打电话给前台。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Hello, this is room nine. The air conditioning is making a strange noise.",
+      "cn": "你好，这里是九号房。空调一直发出奇怪的声音。"
+    },
+    {
+      "speaker": "reception",
+      "en": "I'm sorry, sir. What kind of noise?",
+      "cn": "很抱歉，先生。是什么样的声音？"
+    },
+    {
+      "speaker": "omar",
+      "en": "It sounds like a baby. It cries, and then it stops.",
+      "cn": "像个婴儿，哭一阵，停一阵。"
+    },
+    {
+      "speaker": "reception",
+      "en": "That's very strange. I'll send the porter up.",
+      "cn": "真奇怪。我让行李员上去看看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Five minutes later, the porter knocks on the door.",
+      "cn": "五分钟后，行李员来敲门。"
+    },
+    {
+      "speaker": "porter",
+      "en": "Good evening. Let me turn it off and listen.",
+      "cn": "晚上好。我把它关掉，听听看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The room is quiet. Then the noise starts again.",
+      "cn": "房间安静下来，接着那个声音又响了。"
+    },
+    {
+      "speaker": "omar",
+      "en": "You see? It's off, but it's still crying!",
+      "cn": "看见了吧？空调关了，可它还在哭！"
+    },
+    {
+      "speaker": "porter",
+      "en": "Wait. It isn't the air conditioning. It's coming from outside.",
+      "cn": "等等，不是空调，声音是从外面来的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He opens the window. A small wet cat jumps into the room.",
+      "cn": "他打开窗户，一只湿漉漉的小猫跳进了房间。"
+    },
+    {
+      "speaker": "porter",
+      "en": "Biscuit! We've looked for you all day!",
+      "cn": "饼干！我们找了你一整天！"
+    },
+    {
+      "speaker": "omar",
+      "en": "Is this your cat?",
+      "cn": "这是你的猫吗？"
+    },
+    {
+      "speaker": "porter",
+      "en": "She belongs to the hotel. She usually sleeps at reception.",
+      "cn": "它是旅馆的猫，平时睡在前台。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Biscuit walks across the bed and lies down on Omar's pillow.",
+      "cn": "饼干走过床铺，在奥马尔的枕头上躺了下来。"
+    },
+    {
+      "speaker": "porter",
+      "en": "I'm so sorry, sir. Would you like a different room?",
+      "cn": "真对不起，先生。您想换个房间吗？"
+    },
+    {
+      "speaker": "omar",
+      "en": "No, thanks. But could I have one more pillow?",
+      "cn": "不用了，谢谢。不过能再给我一个枕头吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "hotel-problems.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "像个婴儿，哭一阵，停一阵。",
+        "像只小狗，叫一阵，停一阵。",
+        "像个婴儿，一直在笑。"
+      ],
+      "answer": "像个婴儿，哭一阵，停一阵。",
+      "hideLine": 4,
+      "explain": "sounds like a baby 是“听起来像婴儿”，cries 是“哭”。"
+    },
+    {
+      "id": "hotel-problems.st1.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "空调关掉以后怎么样了？",
+      "options": [
+        "声音没有了",
+        "那个声音又响了",
+        "灯也灭了"
+      ],
+      "answer": "那个声音又响了",
+      "explain": "第 8 行说 Then the noise starts again。"
+    },
+    {
+      "id": "hotel-problems.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "怪声其实是谁发出来的？",
+      "options": [
+        "隔壁的婴儿",
+        "坏了的空调",
+        "窗外的一只猫"
+      ],
+      "answer": "窗外的一只猫",
+      "explain": "打开窗户，跳进来一只湿漉漉的小猫。"
+    },
+    {
+      "id": "hotel-problems.st1.c4",
+      "afterLine": 13,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "this",
+        "Is",
+        "cat?",
+        "your"
+      ],
+      "answers": [
+        "Is this your cat?"
+      ],
+      "hideLine": 13,
+      "explain": "问句把 is 放到 this 前面。"
+    },
+    {
+      "id": "hotel-problems.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "奥马尔为什么还要一个枕头？",
+      "options": [
+        "猫占了他的枕头",
+        "他的枕头湿了",
+        "他的枕头太硬"
+      ],
+      "answer": "猫占了他的枕头",
+      "explain": "饼干躺在了奥马尔的枕头上。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "noise",
+      "cn": "声音；噪音"
+    },
+    {
+      "word": "knock",
+      "cn": "敲（门）"
+    },
+    {
+      "word": "belong to",
+      "cn": "属于"
+    },
+    {
+      "word": "wet",
+      "cn": "湿的"
+    }
+  ]
+}

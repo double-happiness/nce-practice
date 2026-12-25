@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "id": "returning-goods.st1",
+  "unit": "returning-goods",
+  "title": "The Wrong Jumper",
+  "titleCn": "拿错的毛衣",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mr_penn",
+      "name": "Mr Penn"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    },
+    {
+      "id": "mrs_penn",
+      "name": "Mrs Penn"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Zoe is a shop assistant. On Monday morning, an old man puts a bag in front of her.",
+      "cn": "佐伊是一名店员。星期一早上，一位老人把一个袋子放在她面前。"
+    },
+    {
+      "speaker": "mr_penn",
+      "en": "Good morning. I bought this jumper on Saturday, but there's a hole in it.",
+      "cn": "早上好。我星期六买了这件毛衣，但是上面有个洞。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Oh dear, let me see. Do you still have the receipt?",
+      "cn": "哎呀，我看看。小票您还留着吗？"
+    },
+    {
+      "speaker": "mr_penn",
+      "en": "Yes, here it is. I'd like a refund, please.",
+      "cn": "有，在这儿。我想退款，谢谢。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Zoe takes out the jumper. It is green, soft and very old.",
+      "cn": "佐伊拿出毛衣。毛衣是绿色的，软软的，非常旧。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Sir, there are three holes, and there's a big coffee stain.",
+      "cn": "先生，这上面有三个洞，还有一大块咖啡渍。"
+    },
+    {
+      "speaker": "mr_penn",
+      "en": "You see? It's terrible!",
+      "cn": "看见了吧？太不像话了！"
+    },
+    {
+      "speaker": "zoe",
+      "en": "But the price tag is gone, and your receipt says \"blue\".",
+      "cn": "可是价格标签不见了，而且您的小票上写的是“蓝色”。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Just then, the door opens. A woman runs in with a blue jumper.",
+      "cn": "就在这时，门开了，一位女士拿着一件蓝毛衣跑了进来。"
+    },
+    {
+      "speaker": "mrs_penn",
+      "en": "Harold, stop! You took the wrong bag!",
+      "cn": "哈罗德，等一下！你拿错袋子了！"
+    },
+    {
+      "speaker": "mr_penn",
+      "en": "So this is my old jumper? I thought it was in the bin.",
+      "cn": "那这是我的旧毛衣？我还以为它在垃圾桶里。"
+    },
+    {
+      "speaker": "mrs_penn",
+      "en": "It was, but you love it, so I took it out again.",
+      "cn": "本来是的，可你那么喜欢，我又把它捡出来了。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "And is the new one faulty?",
+      "cn": "那新的那件有毛病吗？"
+    },
+    {
+      "speaker": "mrs_penn",
+      "en": "No, it's fine. It's just too small for him.",
+      "cn": "没有，好好的，就是他穿太小了。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "No problem. Would you like to change it for a large?",
+      "cn": "没问题。您想换成大号的吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Penn looks at the green jumper and puts it on.",
+      "cn": "佩恩先生看了看那件绿毛衣，把它穿上了。"
+    },
+    {
+      "speaker": "mr_penn",
+      "en": "No, thank you. This one fits perfectly.",
+      "cn": "不用了，谢谢。这件正合身。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "returning-goods.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "没有，丢了。我想换一件，谢谢。",
+        "有，在这儿。我想退款，谢谢。",
+        "有，在这儿。我想换大号，谢谢。"
+      ],
+      "answer": "有，在这儿。我想退款，谢谢。",
+      "hideLine": 4,
+      "explain": "I'd like a refund 是“我想退款”。"
+    },
+    {
+      "id": "returning-goods.st1.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "佐伊为什么觉得不对劲？",
+      "options": [
+        "小票上写的是蓝色",
+        "小票是上个月的",
+        "毛衣太贵"
+      ],
+      "answer": "小票上写的是蓝色",
+      "explain": "袋子里的毛衣是绿色的，小票上却写着 blue。"
+    },
+    {
+      "id": "returning-goods.st1.c3",
+      "afterLine": 10,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "took",
+        "You",
+        "bag!",
+        "the wrong"
+      ],
+      "answers": [
+        "You took the wrong bag!"
+      ],
+      "hideLine": 10,
+      "explain": "主语 You 后面接过去式 took，再说拿了什么。"
+    },
+    {
+      "id": "returning-goods.st1.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "新毛衣有什么问题？",
+      "options": [
+        "有个洞",
+        "有咖啡渍",
+        "太小了"
+      ],
+      "answer": "太小了",
+      "explain": "佩恩太太说 It's just too small for him。"
+    },
+    {
+      "id": "returning-goods.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "佩恩先生最后怎么做？",
+      "options": [
+        "换了大号",
+        "继续穿旧毛衣",
+        "买了两件新的"
+      ],
+      "answer": "继续穿旧毛衣",
+      "explain": "他穿上绿毛衣，说 This one fits perfectly。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "jumper",
+      "cn": "毛衣"
+    },
+    {
+      "word": "bin",
+      "cn": "垃圾桶"
+    },
+    {
+      "word": "fit",
+      "cn": "合身"
+    },
+    {
+      "word": "terrible",
+      "cn": "糟糕的"
+    }
+  ]
+}

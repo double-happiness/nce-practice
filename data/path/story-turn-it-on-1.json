@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "turn-it-on.st1",
+  "unit": "turn-it-on",
+  "title": "The TV with a Mind of Its Own",
+  "titleCn": "自作主张的电视",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "reed",
+      "name": "Mr Reed"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora lived alone on the second floor. One evening, her TV turned on by itself.",
+      "cn": "诺拉独自住在三楼。一天晚上，她的电视自己开了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "That's strange. I didn't touch the remote control.",
+      "cn": "真奇怪，我没碰遥控器啊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She turned it off and picked up her book.",
+      "cn": "她把电视关掉，拿起书来看。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Two minutes later, the TV was on again, and the volume was going up.",
+      "cn": "两分钟后，电视又开了，音量还越来越大。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Stop it! I'm turning you off at the socket!",
+      "cn": "别闹了！我要把你从插座上关掉！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next evening, it happened again. This time, the TV changed channels, too.",
+      "cn": "第二天晚上，又出了同样的事。这一次，电视还自己换了台。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Is there a ghost in my flat?",
+      "cn": "我的公寓里有鬼吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she heard a voice through the open window.",
+      "cn": "这时，她听到开着的窗外有人说话。"
+    },
+    {
+      "speaker": "reed",
+      "en": "Turn on, you silly thing! Why won't you turn on?",
+      "cn": "开呀，你这个笨东西！你怎么就是打不开？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora looked out. In the building opposite, an old man was pointing a remote control at his TV.",
+      "cn": "诺拉往外看。对面楼里，一位老人正拿着遥控器对着他的电视。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He pressed a button. Behind Nora, her own TV turned off.",
+      "cn": "他按了一个按钮。诺拉身后，她自己的电视关了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Excuse me! I think you're turning on my TV!",
+      "cn": "打扰一下！我想您开的是我的电视！"
+    },
+    {
+      "speaker": "reed",
+      "en": "Really? I'm so sorry! Mine hasn't worked since Sunday.",
+      "cn": "真的吗？太抱歉了！我的电视从星期天起就不能用了。"
+    },
+    {
+      "speaker": "nora",
+      "en": "What do you want to watch?",
+      "cn": "您想看什么？"
+    },
+    {
+      "speaker": "reed",
+      "en": "The football. It's the final tonight.",
+      "cn": "足球赛，今晚是决赛。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora smiled and turned her TV to face the window.",
+      "cn": "诺拉笑了，把电视转过来对着窗户。"
+    },
+    {
+      "speaker": "nora",
+      "en": "There you are. You already have the remote control!",
+      "cn": "好了，反正遥控器已经在您手里了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "turn-it-on.st1.c1",
+      "afterLine": 3,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "and",
+        "her book.",
+        "picked up",
+        "turned it off",
+        "She"
+      ],
+      "answers": [
+        "She turned it off and picked up her book."
+      ],
+      "hideLine": 3,
+      "explain": "it 放在 turned 和 off 中间，两个动作用 and 连起来。"
+    },
+    {
+      "id": "turn-it-on.st1.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "别闹了！我要把你的音量调大！",
+        "别走了！我要去买一个新插座！",
+        "别闹了！我要把你从插座上关掉！"
+      ],
+      "answer": "别闹了！我要把你从插座上关掉！",
+      "hideLine": 5,
+      "explain": "turn off at the socket 是“在插座上关掉”。"
+    },
+    {
+      "id": "turn-it-on.st1.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "诺拉往窗外看到了什么？",
+      "options": [
+        "A ghost in the garden",
+        "An old man with a remote control",
+        "An old man with a new lamp"
+      ],
+      "answer": "An old man with a remote control",
+      "explain": "她看到对面楼里的老人正用遥控器对着电视。"
+    },
+    {
+      "id": "turn-it-on.st1.c4",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "里德先生的电视怎么了？",
+      "options": [
+        "It doesn't work.",
+        "It is too loud.",
+        "It is in Nora's flat."
+      ],
+      "answer": "It doesn't work.",
+      "explain": "他说 Mine hasn't worked since Sunday，他的电视坏了。"
+    },
+    {
+      "id": "turn-it-on.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "诺拉最后做了什么？",
+      "options": [
+        "She gave Mr Reed a new TV.",
+        "She shut the window.",
+        "She let Mr Reed watch her TV."
+      ],
+      "answer": "She let Mr Reed watch her TV.",
+      "explain": "她把电视转向窗户，让对面的里德先生也能看决赛。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "remote control",
+      "cn": "遥控器"
+    },
+    {
+      "word": "volume",
+      "cn": "音量"
+    },
+    {
+      "word": "socket",
+      "cn": "插座"
+    },
+    {
+      "word": "channel",
+      "cn": "频道"
+    },
+    {
+      "word": "final",
+      "cn": "决赛"
+    }
+  ]
+}

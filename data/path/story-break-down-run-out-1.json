@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "id": "break-down-run-out.st1",
+  "unit": "break-down-run-out",
+  "title": "A Lift to the Wedding",
+  "titleCn": "搭车去婚礼",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "amy",
+      "name": "Amy"
+    },
+    {
+      "id": "joe",
+      "name": "Joe"
+    },
+    {
+      "id": "mechanic",
+      "name": "Mechanic"
+    },
+    {
+      "id": "groom",
+      "name": "Groom"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Amy's alarm didn't go off, so she and her brother Joe left home late.",
+      "cn": "艾米的闹钟没响，所以她和弟弟乔很晚才出门。"
+    },
+    {
+      "speaker": "joe",
+      "en": "The wedding starts at two. We can still get there.",
+      "cn": "婚礼两点开始，我们还来得及。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Halfway there, the car made a strange noise and stopped.",
+      "cn": "走到半路，车发出奇怪的声音，停了下来。"
+    },
+    {
+      "speaker": "amy",
+      "en": "Have we run out of petrol?",
+      "cn": "我们没油了吗？"
+    },
+    {
+      "speaker": "joe",
+      "en": "No, I filled it up yesterday. I think it's broken down.",
+      "cn": "不会，我昨天加满了。我觉得是车坏了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Joe rang a garage. An hour later, a yellow tow truck arrived.",
+      "cn": "乔给修车厂打了电话。一小时后，来了一辆黄色拖车。"
+    },
+    {
+      "speaker": "mechanic",
+      "en": "It's the engine. I can't fix it here, I'm afraid.",
+      "cn": "是发动机的问题。恐怕我在这里修不了。"
+    },
+    {
+      "speaker": "amy",
+      "en": "But our cousin is getting married in twenty minutes!",
+      "cn": "可我们的表姐二十分钟后就要结婚了！"
+    },
+    {
+      "speaker": "mechanic",
+      "en": "Then get in the truck. I'll take you there.",
+      "cn": "那就上拖车吧，我送你们去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They were nearly at the church when they saw a man at the side of the road.",
+      "cn": "快到教堂时，他们看见路边站着一个男人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He was wearing a white suit, and he was running.",
+      "cn": "他穿着一身白色西装，正在跑。"
+    },
+    {
+      "speaker": "amy",
+      "en": "Joe, look! That's the groom!",
+      "cn": "乔，快看！那是新郎！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The mechanic stopped the truck.",
+      "cn": "修车师傅停下了拖车。"
+    },
+    {
+      "speaker": "groom",
+      "en": "Please help me! My car has a flat battery, and I've run out of time!",
+      "cn": "请帮帮我！我的车电瓶没电了，我来不及了！"
+    },
+    {
+      "speaker": "joe",
+      "en": "Get in! There's room for one more.",
+      "cn": "上来吧！还能再坐一个人。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At two o'clock, a yellow tow truck stopped in front of the church.",
+      "cn": "两点整，一辆黄色拖车停在了教堂门前。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone laughed and clapped, and the mechanic stayed for the cake.",
+      "cn": "大家又笑又鼓掌，修车师傅也留下来吃了蛋糕。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "break-down-run-out.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "乔觉得车为什么停了？",
+      "options": [
+        "It has no petrol.",
+        "It has a flat tyre.",
+        "It has broken down."
+      ],
+      "answer": "It has broken down.",
+      "explain": "他说昨天加满了油，觉得是车坏了。"
+    },
+    {
+      "id": "break-down-run-out.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "是发动机的问题。明天再来找我吧。",
+        "是发动机的问题。恐怕我在这里修不了。",
+        "是轮胎的问题。我马上就能修好。"
+      ],
+      "answer": "是发动机的问题。恐怕我在这里修不了。",
+      "hideLine": 7,
+      "explain": "can't fix it here 是“在这里修不了”。"
+    },
+    {
+      "id": "break-down-run-out.st1.c3",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "a white suit,",
+        "He was wearing",
+        "he was running.",
+        "and"
+      ],
+      "answers": [
+        "He was wearing a white suit, and he was running."
+      ],
+      "hideLine": 11,
+      "explain": "先说穿着什么，再用 and 接另一个动作。"
+    },
+    {
+      "id": "break-down-run-out.st1.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "新郎的车怎么了？",
+      "options": [
+        "The battery was flat.",
+        "The engine was on fire.",
+        "It ran out of petrol."
+      ],
+      "answer": "The battery was flat.",
+      "explain": "他说 My car has a flat battery。"
+    },
+    {
+      "id": "break-down-run-out.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "新郎最后是怎么到教堂的？",
+      "options": [
+        "In his own car",
+        "On foot",
+        "In the tow truck"
+      ],
+      "answer": "In the tow truck",
+      "explain": "他上了拖车，拖车两点停在教堂门前。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "break down",
+      "cn": "出故障"
+    },
+    {
+      "word": "tow truck",
+      "cn": "拖车"
+    },
+    {
+      "word": "mechanic",
+      "cn": "修车师傅"
+    },
+    {
+      "word": "flat battery",
+      "cn": "没电的电瓶"
+    },
+    {
+      "word": "groom",
+      "cn": "新郎"
+    }
+  ]
+}

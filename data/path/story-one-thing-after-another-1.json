@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "id": "one-thing-after-another.st1",
+  "unit": "one-thing-after-another",
+  "title": "Footsteps at Midnight",
+  "titleCn": "半夜的脚步声",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "guard",
+      "name": "Guard"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Omar and Lily were working late in their little cake shop.",
+      "cn": "奥马尔和莉莉在他们的小蛋糕店里加班。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "First, they heard a noise in the alley.",
+      "cn": "首先，他们听到小巷里有响声。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then they heard slow footsteps near the back door.",
+      "cn": "然后，他们听到后门附近有缓慢的脚步声。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Turn off the light! It's a burglar!",
+      "cn": "把灯关掉！是小偷！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "While they were hiding under the table, the door opened.",
+      "cn": "他们躲在桌子底下的时候，门开了。"
+    },
+    {
+      "speaker": "omar",
+      "en": "He's walking to the till.",
+      "cn": "他正朝收银台走过去。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But the man didn't stop at the till. He opened the fridge.",
+      "cn": "可那个人没在收银台停下，他打开了冰箱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Suddenly, Lily's phone rang. The man screamed and dropped a cake.",
+      "cn": "突然，莉莉的手机响了。那个人尖叫一声，把一个蛋糕掉在了地上。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Don't move! We've called the police!",
+      "cn": "别动！我们已经报警了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar turned on the light.",
+      "cn": "奥马尔打开了灯。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Wait! You're the security guard from the bank!",
+      "cn": "等等！你是银行的那个保安！"
+    },
+    {
+      "speaker": "guard",
+      "en": "I'm so sorry! I was walking past, and your door wasn't locked.",
+      "cn": "真对不起！我正好路过，你们的门没锁。"
+    },
+    {
+      "speaker": "guard",
+      "en": "I came in to check. Then I saw the chocolate cake.",
+      "cn": "我进来查看一下，然后就看到了巧克力蛋糕。"
+    },
+    {
+      "speaker": "lily",
+      "en": "So you were stealing a cake?",
+      "cn": "所以你在偷蛋糕？"
+    },
+    {
+      "speaker": "guard",
+      "en": "Only one piece. I haven't eaten since lunch!",
+      "cn": "就一块。我从午饭到现在什么都没吃！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finally, Lily laughed and cut him a big piece.",
+      "cn": "最后，莉莉笑了，给他切了一大块。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After that, the guard checked their door every night, and they left him some cake.",
+      "cn": "从那以后，保安每晚都来检查他们的门，他们也总给他留点蛋糕。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "one-thing-after-another.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "莉莉觉得外面是谁？",
+      "options": [
+        "A burglar",
+        "The police",
+        "A customer"
+      ],
+      "answer": "A burglar",
+      "explain": "她说 It's a burglar。"
+    },
+    {
+      "id": "one-thing-after-another.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "可那个人没在冰箱前停下，他打开了收银台。",
+        "可那个人在收银台停了下来，他拿走了钱。",
+        "可那个人没在收银台停下，他打开了冰箱。"
+      ],
+      "answer": "可那个人没在收银台停下，他打开了冰箱。",
+      "hideLine": 7,
+      "explain": "didn't stop at the till 是没在收银台停，接着开的是冰箱。"
+    },
+    {
+      "id": "one-thing-after-another.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "那个人是做什么工作的？",
+      "options": [
+        "He's a cook.",
+        "He's a security guard.",
+        "He's a police officer."
+      ],
+      "answer": "He's a security guard.",
+      "explain": "奥马尔认出他是 the security guard from the bank。"
+    },
+    {
+      "id": "one-thing-after-another.st1.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I haven't",
+        "eaten",
+        "lunch!",
+        "since"
+      ],
+      "answers": [
+        "I haven't eaten since lunch!"
+      ],
+      "hideLine": 15,
+      "explain": "since lunch 表示从午饭到现在，前面用 haven't eaten。"
+    },
+    {
+      "id": "one-thing-after-another.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "故事的结局怎么样？",
+      "options": [
+        "The police arrest the guard.",
+        "They close the shop.",
+        "The guard helps them every night."
+      ],
+      "answer": "The guard helps them every night.",
+      "explain": "保安之后每晚都来检查门。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "footstep",
+      "cn": "脚步声"
+    },
+    {
+      "word": "alley",
+      "cn": "小巷"
+    },
+    {
+      "word": "till",
+      "cn": "收银台"
+    },
+    {
+      "word": "security guard",
+      "cn": "保安"
+    },
+    {
+      "word": "scream",
+      "cn": "尖叫"
+    }
+  ]
+}

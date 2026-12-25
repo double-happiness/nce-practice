@@ -1383,6 +1383,240 @@
               "canDo": "能用完整句子表达看法、希望和确信程度"
             }
           ]
+        },
+        {
+          "id": "a2-5",
+          "title": "短语动词",
+          "goal": "能用常见短语动词说清日常动作",
+          "units": [
+            {
+              "id": "turn-it-on",
+              "kind": "core",
+              "theme": "家电开关",
+              "canDo": "能说打开、关掉、调大、调小"
+            },
+            {
+              "id": "get-on-get-off",
+              "kind": "core",
+              "theme": "乘车",
+              "canDo": "能说上下公交、火车和小汽车"
+            },
+            {
+              "id": "put-on-take-off",
+              "kind": "core",
+              "theme": "穿衣动作",
+              "canDo": "能说穿上、脱下、试穿、挂起来"
+            },
+            {
+              "id": "look-for-look-after",
+              "kind": "core",
+              "theme": "照看与寻找",
+              "canDo": "能分清找、照看、查和当心"
+            },
+            {
+              "id": "pick-up-drop-off",
+              "kind": "core",
+              "theme": "接人送东西",
+              "canDo": "能说接人、送到、还回去、收起来"
+            },
+            {
+              "id": "break-down-run-out",
+              "kind": "core",
+              "theme": "小麻烦",
+              "canDo": "能说车坏了、东西用完了、睡过了头"
+            },
+            {
+              "id": "find-out-carry-on",
+              "kind": "core",
+              "theme": "学开车",
+              "canDo": "能说弄清楚、继续、放弃、填表"
+            },
+            {
+              "id": "evening-power-cut",
+              "kind": "practice",
+              "practiceOf": [
+                "turn-it-on",
+                "during-the-storm"
+              ],
+              "theme": "停电",
+              "canDo": "能讲停电时发生了什么、怎么办"
+            },
+            {
+              "id": "moving-day",
+              "kind": "practice",
+              "practiceOf": [
+                "pick-up-drop-off",
+                "put-on-take-off"
+              ],
+              "theme": "搬家",
+              "canDo": "能说搬家时搬什么、放哪里"
+            },
+            {
+              "id": "babysitting-evening",
+              "kind": "practice",
+              "practiceOf": [
+                "look-for-look-after",
+                "find-out-carry-on"
+              ],
+              "theme": "看孩子",
+              "canDo": "能说带孩子时要做什么、出了什么状况"
+            }
+          ]
+        },
+        {
+          "id": "a2-6",
+          "title": "出门办事",
+          "goal": "能独立去机场、旅馆、诊所、银行和餐馆，把事情办好",
+          "units": [
+            {
+              "id": "at-the-airport",
+              "kind": "core",
+              "theme": "办登机与安检",
+              "canDo": "能办登机、看懂登机时间"
+            },
+            {
+              "id": "hotel-problems",
+              "kind": "core",
+              "theme": "住旅馆",
+              "canDo": "能订房、报修、换房间"
+            },
+            {
+              "id": "seeing-the-doctor",
+              "kind": "core",
+              "theme": "诊所问诊",
+              "canDo": "能说症状、说病了多久、听懂医嘱"
+            },
+            {
+              "id": "bank-and-post-office",
+              "kind": "core",
+              "theme": "取钱寄东西",
+              "canDo": "能开户、取钱、寄包裹"
+            },
+            {
+              "id": "returning-goods",
+              "kind": "core",
+              "theme": "售后",
+              "canDo": "能说清东西有什么问题，要求退换"
+            },
+            {
+              "id": "calling-an-office",
+              "kind": "core",
+              "theme": "公务电话",
+              "canDo": "能打电话找人、留言、约时间"
+            },
+            {
+              "id": "table-for-two",
+              "kind": "core",
+              "theme": "订位、点菜与投诉",
+              "canDo": "能订位、点菜，客气地指出问题"
+            },
+            {
+              "id": "lost-passport",
+              "kind": "practice",
+              "practiceOf": [
+                "at-the-airport",
+                "past-experiences"
+              ],
+              "theme": "报失补办",
+              "canDo": "能讲清护照怎么丢的、怎么补办"
+            },
+            {
+              "id": "hiring-a-car",
+              "kind": "practice",
+              "practiceOf": [
+                "bank-and-post-office",
+                "seeing-the-doctor",
+                "house-rules"
+              ],
+              "theme": "租车",
+              "canDo": "能租车、问清费用和规定"
+            },
+            {
+              "id": "new-haircut",
+              "kind": "practice",
+              "practiceOf": [
+                "calling-an-office",
+                "table-for-two"
+              ],
+              "theme": "理发店",
+              "canDo": "能预约理发，说想剪成什么样"
+            }
+          ]
+        },
+        {
+          "id": "a2-7",
+          "title": "说清楚一件事",
+          "goal": "分清常用时态和句型，能把人、地方和经过从头到尾讲清楚",
+          "units": [
+            {
+              "id": "sing-sang-sung",
+              "kind": "core",
+              "theme": "海边一日游",
+              "canDo": "能用对常见不规则动词的过去式"
+            },
+            {
+              "id": "did-or-have-done",
+              "kind": "core",
+              "theme": "老朋友的近况",
+              "canDo": "能选对一般过去时和现在完成时"
+            },
+            {
+              "id": "one-thing-after-another",
+              "kind": "core",
+              "theme": "小偷进了店",
+              "canDo": "能按先后讲清一件事"
+            },
+            {
+              "id": "the-one-with-glasses",
+              "kind": "core",
+              "theme": "认人",
+              "canDo": "能从一群人里说清是哪一位"
+            },
+            {
+              "id": "what-the-town-is-like",
+              "kind": "core",
+              "theme": "城市与地区",
+              "canDo": "能介绍一个地方的位置、特点和名气"
+            },
+            {
+              "id": "five-kinds-of-like",
+              "kind": "core",
+              "theme": "约人看演出",
+              "canDo": "能分清 like doing、would like to、look like 等"
+            },
+            {
+              "id": "how-tall-how-deep",
+              "kind": "core",
+              "theme": "量尺寸",
+              "canDo": "能问答长度、高度、重量和距离"
+            },
+            {
+              "id": "whats-wrong-with-it",
+              "kind": "core",
+              "theme": "修东西",
+              "canDo": "能说东西哪里坏了、需要怎么修"
+            },
+            {
+              "id": "travel-diary",
+              "kind": "practice",
+              "practiceOf": [
+                "sing-sang-sung",
+                "one-thing-after-another"
+              ],
+              "theme": "写日记",
+              "canDo": "能写一篇短日记讲旅途中的一天"
+            },
+            {
+              "id": "class-reunion",
+              "kind": "practice",
+              "practiceOf": [
+                "did-or-have-done",
+                "the-one-with-glasses"
+              ],
+              "theme": "多年后再见",
+              "canDo": "能认出老同学、聊这些年的变化"
+            }
+          ]
         }
       ]
     },

@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "hotel-problems",
+  "points": [
+    {
+      "id": "hotel-problems.g1",
+      "title": "doesn't work 和 isn't working",
+      "explain": "说机器坏了，英语常用 work（运转）的否定。It doesn't work. 说它一直不好用；It isn't working. 说此刻不好用。旅馆报修两种都行。注意 doesn't 后面是 work，isn't 后面是 working，不能写成 isn't work。",
+      "pattern": "东西 + doesn't work / isn't working",
+      "examples": [
+        {
+          "en": "The TV in my room doesn't work.",
+          "cn": "我房间的电视坏了。"
+        },
+        {
+          "en": "The heating isn't working tonight.",
+          "cn": "今晚暖气坏了。"
+        },
+        {
+          "en": "These lights don't work.",
+          "cn": "这些灯坏了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The shower isn't work.",
+          "right": "The shower isn't working.",
+          "why": "isn't 后面要用 working。"
+        },
+        {
+          "wrong": "The lifts doesn't work.",
+          "right": "The lifts don't work.",
+          "why": "lifts 是复数，用 don't。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hotel-problems.g1.q1",
+          "stem": "The kettle isn't ___.",
+          "cn": "水壶坏了。",
+          "options": [
+            "work",
+            "works",
+            "worked",
+            "working"
+          ],
+          "answer": "working",
+          "explain": "isn't 后面接 working。"
+        },
+        {
+          "id": "hotel-problems.g1.q2",
+          "stem": "The phone in room ten ___ work.",
+          "cn": "十号房的电话坏了。",
+          "options": [
+            "isn't",
+            "doesn't",
+            "don't",
+            "hasn't"
+          ],
+          "answer": "doesn't",
+          "explain": "后面是原形 work，单数主语用 doesn't。"
+        },
+        {
+          "id": "hotel-problems.g1.q3",
+          "stem": "Both hairdryers ___ working.",
+          "cn": "两个吹风机都坏了。",
+          "options": [
+            "isn't",
+            "don't",
+            "aren't",
+            "doesn't"
+          ],
+          "answer": "aren't",
+          "explain": "复数主语，后面是 working，用 aren't。"
+        }
+      ],
+      "related": [
+        "现在进行时",
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "hotel-problems.g2",
+      "title": "There's no ... 和 There isn't any ...",
+      "explain": "缺东西有两种说法，意思一样：no 直接放在名词前，前面用肯定的 there is / are；any 要配否定的 isn't / aren't。一句话里否定只用一次，不说 There isn't no。水、香皂不可数，用 is；枕头、毛巾有好几个，用 are。",
+      "pattern": "There's no + 名词 = There isn't any + 名词",
+      "examples": [
+        {
+          "en": "There's no toilet paper in the bathroom.",
+          "cn": "卫生间里没有卫生纸。"
+        },
+        {
+          "en": "There isn't any heating in this room.",
+          "cn": "这个房间没有暖气。"
+        },
+        {
+          "en": "There are no clean cups.",
+          "cn": "没有干净的杯子了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "There isn't no soap.",
+          "right": "There isn't any soap.",
+          "why": "isn't 已经是否定，后面用 any。"
+        },
+        {
+          "wrong": "The room no has a window.",
+          "right": "There's no window in the room.",
+          "why": "“房间没有窗”可以用 There's no ... 开头，has 前不能放 no。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hotel-problems.g2.q1",
+          "stem": "There ___ any towels in here.",
+          "cn": "这里没有毛巾。",
+          "options": [
+            "isn't",
+            "aren't",
+            "are",
+            "no"
+          ],
+          "answer": "aren't",
+          "explain": "towels 是复数，any 配 aren't。"
+        },
+        {
+          "id": "hotel-problems.g2.q2",
+          "stem": "There's ___ milk for the tea.",
+          "cn": "没有牛奶配茶。",
+          "options": [
+            "any",
+            "not",
+            "none",
+            "no"
+          ],
+          "answer": "no",
+          "explain": "前面是 there's，名词前用 no。"
+        },
+        {
+          "id": "hotel-problems.g2.q3",
+          "stem": "There isn't ___ shampoo.",
+          "cn": "没有洗发水。",
+          "options": [
+            "any",
+            "no",
+            "many",
+            "none"
+          ],
+          "answer": "any",
+          "explain": "isn't 后面用 any。"
+        }
+      ],
+      "related": [
+        "there be句型",
+        "可数不可数"
+      ]
+    },
+    {
+      "id": "hotel-problems.g3",
+      "title": "Could you ...? 和 Could I have ...?",
+      "explain": "请对方做事，主语是 you：Could you send ...?；自己想要东西，主语是 I：Could I have ...? 两种后面都接动词原形。could 在这里不表示过去，只是比 can 更客气。句尾加 please 更有礼貌。",
+      "pattern": "Could you + 动词原形? / Could I have + 东西?",
+      "examples": [
+        {
+          "en": "Could you send up some clean sheets?",
+          "cn": "能送些干净的床单上来吗？"
+        },
+        {
+          "en": "Could I have another pillow, please?",
+          "cn": "能再给我一个枕头吗？"
+        },
+        {
+          "en": "Could you call a taxi for us?",
+          "cn": "你能帮我们叫辆出租车吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Could you to help me?",
+          "right": "Could you help me?",
+          "why": "could 后面直接接动词原形，不加 to。"
+        },
+        {
+          "wrong": "Could I have you a blanket?",
+          "right": "Could I have a blanket?",
+          "why": "have 后面直接说想要的东西。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "hotel-problems.g3.q1",
+          "stem": "Could you ___ the porter up?",
+          "cn": "能让行李员上来吗？",
+          "options": [
+            "to send",
+            "sending",
+            "send",
+            "sent"
+          ],
+          "answer": "send",
+          "explain": "Could you 后面用动词原形。"
+        },
+        {
+          "id": "hotel-problems.g3.q2",
+          "stem": "___ have an extra blanket, please?",
+          "cn": "能多给我一条毯子吗？",
+          "options": [
+            "Could you",
+            "Could I",
+            "Do I",
+            "Am I"
+          ],
+          "answer": "Could I",
+          "explain": "是自己想要，主语用 I。"
+        },
+        {
+          "id": "hotel-problems.g3.q3",
+          "stem": "Could I ___ a wake-up call at six?",
+          "cn": "能六点叫醒我吗？",
+          "options": [
+            "to have",
+            "having",
+            "had",
+            "have"
+          ],
+          "answer": "have",
+          "explain": "Could I 后面用原形 have。"
+        }
+      ],
+      "related": [
+        "情态动词",
+        "疑问句"
+      ]
+    }
+  ]
+}

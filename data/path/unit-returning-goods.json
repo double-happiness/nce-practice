@@ -1,0 +1,2151 @@
+{
+  "format": 1,
+  "id": "returning-goods",
+  "title": "退货换货",
+  "cefr": "A2",
+  "grammar": [
+    "尺寸不合适：too small（太小）；not big enough（不够大），enough 放在形容词后面。",
+    "说明情况：I bought ... but ...，买的时候用过去式。",
+    "要求换货：Can I change it for ...?"
+  ],
+  "words": [
+    {
+      "word": "refund",
+      "pos": "n.",
+      "cn": "退款",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "receipt",
+      "pos": "n.",
+      "cn": "收据；小票",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "faulty",
+      "pos": "adj.",
+      "cn": "有毛病的；次品的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "shop assistant",
+      "pos": "n.",
+      "cn": "店员",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "sale",
+      "pos": "n.",
+      "cn": "打折促销；出售",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "stain",
+      "pos": "n.",
+      "cn": "污渍",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "hole",
+      "pos": "n.",
+      "cn": "破洞",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "changing room",
+      "pos": "n.",
+      "cn": "试衣间",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "price tag",
+      "pos": "n.",
+      "cn": "价格标签",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "medium",
+      "pos": "adj.",
+      "cn": "中号的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "size",
+      "pos": "n.",
+      "cn": "尺码",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "change",
+      "pos": "v.",
+      "cn": "更换",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bring back",
+      "pos": "phr. v.",
+      "cn": "拿回来",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "tight",
+      "pos": "adj.",
+      "cn": "紧的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "zip",
+      "pos": "n.",
+      "cn": "拉链",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "enough",
+      "pos": "adv.",
+      "cn": "足够地",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "get a refund",
+      "cn": "退款",
+      "level": 3
+    },
+    {
+      "en": "in the sale",
+      "cn": "打折时",
+      "level": 1
+    },
+    {
+      "en": "too tight",
+      "cn": "太紧",
+      "level": 1
+    },
+    {
+      "en": "not long enough",
+      "cn": "不够长",
+      "level": 1
+    },
+    {
+      "en": "a smaller size",
+      "cn": "小一号",
+      "level": 4
+    },
+    {
+      "en": "change it for a medium",
+      "cn": "换成中号",
+      "level": 2
+    },
+    {
+      "en": "a hole in the sleeve",
+      "cn": "袖子上有个洞",
+      "level": 1
+    },
+    {
+      "en": "a bit too long",
+      "cn": "有点太长",
+      "level": 3
+    },
+    {
+      "en": "Have you got the receipt?",
+      "cn": "您有小票吗？",
+      "level": 2
+    },
+    {
+      "en": "within two weeks",
+      "cn": "两周之内",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "returning-goods.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "This jacket is too tight.",
+      "cn": "这件夹克太紧了。",
+      "altEn": [
+        "The jacket is too tight.",
+        "This jacket's too tight for me.",
+        "That jacket is too tight."
+      ],
+      "avoid": [],
+      "target": [
+        "tight",
+        "too tight"
+      ],
+      "reviewWords": [
+        "tight"
+      ],
+      "tiles": [
+        "this",
+        "jacket",
+        "is",
+        "too",
+        "tight"
+      ],
+      "extraTiles": [
+        "are",
+        "enough"
+      ],
+      "cloze": {
+        "stem": "This jacket is too ___.",
+        "answer": "tight",
+        "distractors": [
+          "tidy",
+          "light",
+          "loose"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I'd like a refund, please.",
+      "cn": "我想退款，谢谢。",
+      "altEn": [
+        "Could I have a refund, please?",
+        "Can I have a refund, please?",
+        "Could I get a refund, please?",
+        "Can I get a refund, please?",
+        "I want a refund, please.",
+        "I'd like my money back, please.",
+        "I'd like to get a refund, please.",
+        "Can I please have a refund?",
+        "Could I please have a refund?",
+        "May I have a refund, please?",
+        "May I please have a refund?",
+        "May I get a refund, please?",
+        "I'd like a refund, thank you.",
+        "I'd like a refund, thanks.",
+        "I'd like to have a refund, please.",
+        "I'd like to get my money back, please."
+      ],
+      "avoid": [],
+      "target": [
+        "refund"
+      ],
+      "reviewWords": [
+        "refund"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "a",
+        "refund",
+        "please"
+      ],
+      "extraTiles": [
+        "an",
+        "of"
+      ],
+      "cloze": {
+        "stem": "I'd like a ___, please.",
+        "answer": "refund",
+        "distractors": [
+          "report",
+          "reason",
+          "record"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Have you got your receipt with you?",
+      "cn": "您带小票了吗？",
+      "altEn": [
+        "Do you have your receipt with you?",
+        "Have you got the receipt?",
+        "Have you got the receipt with you?",
+        "Do you have the receipt?",
+        "Do you have the receipt with you?",
+        "Have you got your receipt?",
+        "Do you have your receipt?",
+        "Did you bring your receipt?",
+        "Did you bring the receipt?",
+        "Have you brought your receipt?",
+        "Have you brought the receipt?"
+      ],
+      "avoid": [],
+      "target": [
+        "receipt"
+      ],
+      "reviewWords": [
+        "receipt"
+      ],
+      "tiles": [
+        "have",
+        "you",
+        "got",
+        "your",
+        "receipt",
+        "with",
+        "you"
+      ],
+      "extraTiles": [
+        "are",
+        "get"
+      ],
+      "cloze": {
+        "stem": "Have you got your ___ with you?",
+        "answer": "receipt",
+        "distractors": [
+          "recipe",
+          "reply",
+          "rent"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "There's a stain on this shirt.",
+      "cn": "这件衬衫上有块污渍。",
+      "altEn": [
+        "This shirt has a stain on it.",
+        "There's a stain on the shirt.",
+        "This shirt has a stain.",
+        "This shirt has got a stain on it."
+      ],
+      "avoid": [],
+      "target": [
+        "stain"
+      ],
+      "reviewWords": [
+        "stain"
+      ],
+      "tiles": [
+        "there's",
+        "a",
+        "stain",
+        "on",
+        "this",
+        "shirt"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "There's a ___ on this shirt.",
+        "answer": "stain",
+        "distractors": [
+          "station",
+          "stair",
+          "star"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The changing room is over there.",
+      "cn": "试衣间在那边。",
+      "altEn": [
+        "The changing rooms are over there.",
+        "The fitting room is over there.",
+        "The fitting rooms are over there.",
+        "The changing room is there."
+      ],
+      "avoid": [],
+      "target": [
+        "changing room"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "changing",
+        "room",
+        "is",
+        "over",
+        "there"
+      ],
+      "extraTiles": [
+        "there's",
+        "change"
+      ],
+      "cloze": {
+        "stem": "The ___ room is over there.",
+        "answer": "changing",
+        "distractors": [
+          "change",
+          "changed",
+          "cleaning"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "These trousers aren't long enough.",
+      "cn": "这条裤子不够长。",
+      "altEn": [
+        "The trousers aren't long enough.",
+        "This pair of trousers isn't long enough.",
+        "These trousers aren't long enough for me."
+      ],
+      "avoid": [],
+      "target": [
+        "enough",
+        "not long enough"
+      ],
+      "reviewWords": [
+        "enough"
+      ],
+      "tiles": [
+        "these",
+        "trousers",
+        "aren't",
+        "long",
+        "enough"
+      ],
+      "extraTiles": [
+        "too",
+        "isn't"
+      ],
+      "cloze": {
+        "stem": "These trousers aren't long ___.",
+        "answer": "enough",
+        "distractors": [
+          "too",
+          "very",
+          "much"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is this coat in the sale?",
+      "cn": "这件大衣打折吗？",
+      "altEn": [
+        "Is this coat on sale?",
+        "Is the coat in the sale?",
+        "Is there a discount on this coat?",
+        "Is this coat reduced?"
+      ],
+      "avoid": [],
+      "target": [
+        "sale",
+        "in the sale"
+      ],
+      "reviewWords": [
+        "sale"
+      ],
+      "tiles": [
+        "is",
+        "this",
+        "coat",
+        "in",
+        "the",
+        "sale"
+      ],
+      "extraTiles": [
+        "are",
+        "sell"
+      ],
+      "cloze": {
+        "stem": "Is this coat in the ___?",
+        "answer": "sale",
+        "distractors": [
+          "shop",
+          "sell",
+          "sail"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The shop assistant found my size.",
+      "cn": "店员找到了我的尺码。",
+      "altEn": [
+        "The shop assistant found my size for me.",
+        "The sales assistant found my size.",
+        "The assistant found my size.",
+        "The shop assistant found me my size."
+      ],
+      "avoid": [],
+      "target": [
+        "shop assistant",
+        "size"
+      ],
+      "reviewWords": [
+        "size"
+      ],
+      "tiles": [
+        "the",
+        "shop",
+        "assistant",
+        "found",
+        "my",
+        "size"
+      ],
+      "extraTiles": [
+        "finding",
+        "I"
+      ],
+      "cloze": {
+        "stem": "The shop assistant ___ my size.",
+        "answer": "found",
+        "distractors": [
+          "find",
+          "finding",
+          "founded"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The kettle I bought is faulty.",
+      "cn": "我买的水壶有毛病。",
+      "altEn": [
+        "The kettle that I bought is faulty.",
+        "The kettle which I bought is faulty.",
+        "The kettle I bought doesn't work properly.",
+        "The kettle I bought isn't working properly.",
+        "The kettle I bought has a fault.",
+        "There's something wrong with the kettle I bought."
+      ],
+      "avoid": [],
+      "target": [
+        "faulty"
+      ],
+      "reviewWords": [
+        "faulty"
+      ],
+      "tiles": [
+        "the",
+        "kettle",
+        "I",
+        "bought",
+        "is",
+        "faulty"
+      ],
+      "extraTiles": [
+        "are",
+        "buy"
+      ],
+      "cloze": {
+        "stem": "The kettle I bought is ___.",
+        "answer": "faulty",
+        "distractors": [
+          "fault",
+          "faults",
+          "faultily"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "There's a hole in the sleeve.",
+      "cn": "袖子上有个洞。",
+      "altEn": [
+        "The sleeve has a hole in it.",
+        "There's a hole in one sleeve.",
+        "The sleeve has a hole.",
+        "The sleeve has got a hole in it."
+      ],
+      "avoid": [],
+      "target": [
+        "hole",
+        "a hole in the sleeve"
+      ],
+      "reviewWords": [
+        "hole"
+      ],
+      "tiles": [
+        "there's",
+        "a",
+        "hole",
+        "in",
+        "the",
+        "sleeve"
+      ],
+      "extraTiles": [
+        "are",
+        "whole"
+      ],
+      "cloze": {
+        "stem": "There's a ___ in the sleeve.",
+        "answer": "hole",
+        "distractors": [
+          "whole",
+          "hold",
+          "home"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I bought this yesterday, but it's faulty.",
+      "cn": "这个我昨天买的，但是有毛病。",
+      "altEn": [
+        "I bought this yesterday, but it doesn't work.",
+        "I bought this yesterday, but it isn't working.",
+        "I bought it yesterday, but it's faulty.",
+        "Yesterday I bought this, but it's faulty.",
+        "I bought this yesterday, but it has a fault.",
+        "I bought this yesterday, but there's something wrong with it.",
+        "I bought this yesterday, but it's broken."
+      ],
+      "avoid": [],
+      "target": [
+        "faulty"
+      ],
+      "reviewWords": [
+        "faulty"
+      ],
+      "tiles": [
+        "I",
+        "bought",
+        "this",
+        "yesterday",
+        "but",
+        "it's",
+        "faulty"
+      ],
+      "extraTiles": [
+        "buying",
+        "so"
+      ],
+      "cloze": {
+        "stem": "I ___ this yesterday, but it's faulty.",
+        "answer": "bought",
+        "distractors": [
+          "buy",
+          "buying",
+          "brought"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Can I change it for a medium?",
+      "cn": "我能换成中号吗？",
+      "altEn": [
+        "Could I change it for a medium?",
+        "May I change it for a medium?",
+        "Can I exchange it for a medium?",
+        "Can I swap it for a medium?",
+        "Could I exchange it for a medium?",
+        "Could I swap it for a medium?",
+        "May I exchange it for a medium?",
+        "May I swap it for a medium?",
+        "Can I change it for a medium one?",
+        "Could I change it for a medium one?",
+        "Can I change this for a medium?",
+        "Could I change this for a medium?",
+        "Can I change it for a medium size?",
+        "Could I change it for a medium size?",
+        "Can I change it for a medium, please?",
+        "Can I please change it for a medium?",
+        "Could I change it for a medium, please?",
+        "Could I please change it for a medium?",
+        "May I change it for a medium, please?",
+        "May I please change it for a medium?"
+      ],
+      "avoid": [],
+      "target": [
+        "change",
+        "medium",
+        "change it for a medium"
+      ],
+      "reviewWords": [
+        "change",
+        "medium"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "change",
+        "it",
+        "for",
+        "a",
+        "medium"
+      ],
+      "extraTiles": [
+        "at",
+        "changing"
+      ],
+      "cloze": {
+        "stem": "Can I change it ___ a medium?",
+        "answer": "for",
+        "distractors": [
+          "by",
+          "at",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "These shoes are the wrong size.",
+      "cn": "这双鞋尺码不对。",
+      "altEn": [
+        "The shoes are the wrong size.",
+        "These shoes are the wrong size for me.",
+        "This pair of shoes is the wrong size.",
+        "These shoes aren't the right size.",
+        "These shoes aren't my size.",
+        "The size of these shoes is wrong."
+      ],
+      "avoid": [],
+      "target": [
+        "size"
+      ],
+      "reviewWords": [
+        "size"
+      ],
+      "tiles": [
+        "these",
+        "shoes",
+        "are",
+        "the",
+        "wrong",
+        "size"
+      ],
+      "extraTiles": [
+        "is",
+        "wrongly"
+      ],
+      "cloze": {
+        "stem": "These shoes are the wrong ___.",
+        "answer": "size",
+        "distractors": [
+          "side",
+          "seat",
+          "sound"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "I bought a medium, but I need a large.",
+      "cn": "我买了中号，但我需要大号。",
+      "altEn": [
+        "I bought a medium one, but I need a large one.",
+        "I got a medium, but I need a large.",
+        "I bought the medium, but I need the large.",
+        "I bought a medium, but I need a large one.",
+        "I bought a medium size, but I need a large size."
+      ],
+      "avoid": [],
+      "target": [
+        "medium"
+      ],
+      "reviewWords": [
+        "medium"
+      ],
+      "tiles": [
+        "I",
+        "bought",
+        "a",
+        "medium",
+        "but",
+        "I",
+        "need",
+        "a",
+        "large"
+      ],
+      "extraTiles": [
+        "buy",
+        "because"
+      ],
+      "cloze": {
+        "stem": "I bought a medium, ___ I need a large.",
+        "answer": "but",
+        "distractors": [
+          "so",
+          "or",
+          "because"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Can I bring it back without the receipt?",
+      "cn": "没有小票，我能拿来退吗？",
+      "altEn": [
+        "Can I return it without the receipt?",
+        "Can I return it without a receipt?",
+        "Could I return it without the receipt?",
+        "Could I return it without a receipt?",
+        "Could I bring it back without the receipt?",
+        "Can I bring it back without a receipt?",
+        "Could I bring it back without a receipt?",
+        "Can I bring it back if I don't have the receipt?",
+        "Could I bring it back if I don't have the receipt?",
+        "Can I take it back without the receipt?",
+        "Can I take it back without a receipt?",
+        "Could I take it back without the receipt?",
+        "Could I take it back without a receipt?",
+        "May I bring it back without the receipt?",
+        "May I return it without the receipt?"
+      ],
+      "avoid": [],
+      "target": [
+        "bring back",
+        "receipt"
+      ],
+      "reviewWords": [
+        "receipt"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "bring",
+        "it",
+        "back",
+        "without",
+        "the",
+        "receipt"
+      ],
+      "extraTiles": [
+        "brought",
+        "no"
+      ],
+      "cloze": {
+        "stem": "Can I bring it back ___ the receipt?",
+        "answer": "without",
+        "distractors": [
+          "until",
+          "between",
+          "among"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "My bag isn't strong enough for these books.",
+      "cn": "我的包不够结实，装不了这些书。",
+      "altEn": [
+        "My bag isn't strong enough to carry these books.",
+        "My bag isn't strong enough to hold these books.",
+        "My bag is too weak for these books.",
+        "My bag is not strong enough for all these books."
+      ],
+      "avoid": [],
+      "target": [
+        "enough"
+      ],
+      "reviewWords": [
+        "enough"
+      ],
+      "tiles": [
+        "my",
+        "bag",
+        "isn't",
+        "strong",
+        "enough",
+        "for",
+        "these",
+        "books"
+      ],
+      "extraTiles": [
+        "too",
+        "aren't"
+      ],
+      "cloze": {
+        "stem": "My bag isn't ___ enough for these books.",
+        "answer": "strong",
+        "distractors": [
+          "strongly",
+          "stronger",
+          "strength"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can I change these for a bigger size?",
+      "cn": "这些我能换大一号的吗？",
+      "altEn": [
+        "Can I change these for a larger size?",
+        "Could I change these for a bigger size?",
+        "Could I change these for a larger size?",
+        "May I change these for a bigger size?",
+        "May I change these for a larger size?",
+        "Can I exchange these for a bigger size?",
+        "Can I exchange these for a larger size?",
+        "Can I swap these for a bigger size?",
+        "Can I swap these for a larger size?",
+        "Could I exchange these for a bigger size?",
+        "Could I exchange these for a larger size?",
+        "Could I swap these for a bigger size?",
+        "Could I swap these for a larger size?",
+        "May I exchange these for a bigger size?",
+        "May I exchange these for a larger size?",
+        "May I swap these for a bigger size?",
+        "May I swap these for a larger size?",
+        "Can I change these for a bigger pair?",
+        "Can I change these for a larger pair?",
+        "Could I change these for a bigger pair?",
+        "Could I change these for a larger pair?",
+        "Could I change these for a bigger size, please?",
+        "Could I please change these for a bigger size?",
+        "Can I change these for a bigger size, please?",
+        "Can I please change these for a bigger size?"
+      ],
+      "avoid": [],
+      "target": [
+        "change",
+        "size"
+      ],
+      "reviewWords": [
+        "change",
+        "size"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "change",
+        "these",
+        "for",
+        "a",
+        "bigger",
+        "size"
+      ],
+      "extraTiles": [
+        "biggest",
+        "with"
+      ],
+      "cloze": {
+        "stem": "Can I change these for a ___ size?",
+        "answer": "bigger",
+        "distractors": [
+          "biggest",
+          "more big",
+          "smaller"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "I bought a lamp, but it was faulty.",
+      "cn": "我买了一盏灯，但它有毛病。",
+      "altEn": [
+        "I bought a lamp, but it didn't work.",
+        "I bought a lamp, but it wasn't working.",
+        "I bought a lamp, but it was broken.",
+        "I bought a lamp, but it had a fault.",
+        "I got a lamp, but it was faulty.",
+        "The lamp I bought was faulty."
+      ],
+      "avoid": [],
+      "target": [
+        "faulty"
+      ],
+      "reviewWords": [
+        "faulty"
+      ],
+      "tiles": [
+        "I",
+        "bought",
+        "a",
+        "lamp",
+        "but",
+        "it",
+        "was",
+        "faulty"
+      ],
+      "extraTiles": [
+        "did",
+        "buy"
+      ],
+      "cloze": {
+        "stem": "I bought a lamp, but it ___ faulty.",
+        "answer": "was",
+        "distractors": [
+          "were",
+          "did",
+          "been"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "The zip broke the first time I wore it.",
+      "cn": "我第一次穿，拉链就坏了。",
+      "altEn": [
+        "The zip broke when I first wore it.",
+        "The first time I wore it, the zip broke.",
+        "The zip broke the first time I put it on.",
+        "When I wore it for the first time, the zip broke."
+      ],
+      "avoid": [],
+      "target": [
+        "zip"
+      ],
+      "reviewWords": [
+        "zip"
+      ],
+      "tiles": [
+        "the",
+        "zip",
+        "broke",
+        "the",
+        "first",
+        "time",
+        "I",
+        "wore",
+        "it"
+      ],
+      "extraTiles": [
+        "breaking",
+        "one"
+      ],
+      "cloze": {
+        "stem": "The zip ___ the first time I wore it.",
+        "answer": "broke",
+        "distractors": [
+          "break",
+          "breaking",
+          "to break"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is there a mirror in the changing room?",
+      "cn": "试衣间里有镜子吗？",
+      "altEn": [
+        "Are there mirrors in the changing room?",
+        "Is there a mirror in the fitting room?",
+        "Does the changing room have a mirror?",
+        "Are there any mirrors in the changing room?",
+        "Has the changing room got a mirror?"
+      ],
+      "avoid": [],
+      "target": [
+        "changing room"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "is",
+        "there",
+        "a",
+        "mirror",
+        "in",
+        "the",
+        "changing",
+        "room"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "___ there a mirror in the changing room?",
+        "answer": "Is",
+        "distractors": [
+          "Are",
+          "Does",
+          "Has"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "You can get a refund within two weeks.",
+      "cn": "两周之内可以退款。",
+      "altEn": [
+        "You can have a refund within two weeks.",
+        "Within two weeks, you can get a refund.",
+        "You can get your money back within two weeks.",
+        "You can get a refund within fourteen days."
+      ],
+      "avoid": [],
+      "target": [
+        "refund",
+        "within two weeks"
+      ],
+      "reviewWords": [
+        "refund"
+      ],
+      "tiles": [
+        "you",
+        "can",
+        "get",
+        "a",
+        "refund",
+        "within",
+        "two",
+        "weeks"
+      ],
+      "extraTiles": [
+        "gets",
+        "ago"
+      ],
+      "cloze": {
+        "stem": "You can get a refund ___ two weeks.",
+        "answer": "within",
+        "distractors": [
+          "until",
+          "since",
+          "between"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "She forgot to take off the price tag.",
+      "cn": "她忘了把价格标签摘掉。",
+      "altEn": [
+        "She forgot to take the price tag off.",
+        "She forgot to remove the price tag.",
+        "She forgot to cut off the price tag.",
+        "She forgot to cut the price tag off."
+      ],
+      "avoid": [],
+      "target": [
+        "price tag"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "she",
+        "forgot",
+        "to",
+        "take",
+        "off",
+        "the",
+        "price",
+        "tag"
+      ],
+      "extraTiles": [
+        "taking",
+        "at"
+      ],
+      "cloze": {
+        "stem": "She forgot to take off the price ___.",
+        "answer": "tag",
+        "distractors": [
+          "bag",
+          "list",
+          "card"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "We don't give refunds on sale items.",
+      "cn": "打折商品不退款。",
+      "altEn": [
+        "We don't refund sale items.",
+        "There are no refunds on sale items.",
+        "We do not offer refunds on sale items.",
+        "Sale items are non-refundable.",
+        "We don't give refunds for sale items."
+      ],
+      "avoid": [],
+      "target": [
+        "refund",
+        "sale"
+      ],
+      "reviewWords": [
+        "refund",
+        "sale"
+      ],
+      "tiles": [
+        "we",
+        "don't",
+        "give",
+        "refunds",
+        "on",
+        "sale",
+        "items"
+      ],
+      "extraTiles": [
+        "doesn't",
+        "selling"
+      ],
+      "cloze": {
+        "stem": "We don't give refunds on ___ items.",
+        "answer": "sale",
+        "distractors": [
+          "sell",
+          "sold",
+          "sells"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "The stain didn't come out in the wash.",
+      "cn": "这块污渍没洗掉。",
+      "altEn": [
+        "The stain didn't wash out.",
+        "The stain didn't come out.",
+        "The stain didn't come out when I washed it.",
+        "I washed it, but the stain didn't come out.",
+        "I couldn't wash the stain out.",
+        "I couldn't get the stain out."
+      ],
+      "avoid": [],
+      "target": [
+        "stain"
+      ],
+      "reviewWords": [
+        "stain"
+      ],
+      "tiles": [
+        "the",
+        "stain",
+        "didn't",
+        "come",
+        "out",
+        "in",
+        "the",
+        "wash"
+      ],
+      "extraTiles": [
+        "came",
+        "isn't"
+      ],
+      "cloze": {
+        "stem": "The stain didn't ___ out in the wash.",
+        "answer": "come",
+        "distractors": [
+          "came",
+          "coming",
+          "comes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "He bought it in the sale for half price.",
+      "cn": "他趁打折半价买了它。",
+      "altEn": [
+        "He bought it for half price in the sale.",
+        "He bought it half price in the sale.",
+        "He got it for half price in the sale.",
+        "He bought it at half price in the sale.",
+        "He got it half price in the sale."
+      ],
+      "avoid": [],
+      "target": [
+        "sale",
+        "in the sale"
+      ],
+      "reviewWords": [
+        "sale"
+      ],
+      "tiles": [
+        "he",
+        "bought",
+        "it",
+        "in",
+        "the",
+        "sale",
+        "for",
+        "half",
+        "price"
+      ],
+      "extraTiles": [
+        "buying",
+        "on"
+      ],
+      "cloze": {
+        "stem": "He bought it in the sale for ___ price.",
+        "answer": "half",
+        "distractors": [
+          "middle",
+          "both",
+          "less"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "This skirt is a bit too long.",
+      "cn": "这条裙子有点太长了。",
+      "altEn": [
+        "This skirt is a little too long.",
+        "The skirt is a bit too long.",
+        "This skirt's slightly too long.",
+        "This skirt is a bit too long for me.",
+        "This skirt is a little bit too long."
+      ],
+      "avoid": [],
+      "target": [
+        "a bit too long"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "this",
+        "skirt",
+        "is",
+        "a",
+        "bit",
+        "too",
+        "long"
+      ],
+      "extraTiles": [
+        "are",
+        "enough"
+      ],
+      "cloze": {
+        "stem": "This skirt is a ___ too long.",
+        "answer": "bit",
+        "distractors": [
+          "few",
+          "lot",
+          "much"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "I paid by card, and I have the receipt here.",
+      "cn": "我是刷卡付的，小票在这里。",
+      "altEn": [
+        "I paid by card, and here's the receipt.",
+        "I paid by card, and the receipt is here.",
+        "I paid with a card, and I have the receipt here.",
+        "I paid with my card, and I have the receipt here.",
+        "I paid by card, and I've got the receipt here."
+      ],
+      "avoid": [],
+      "target": [
+        "receipt"
+      ],
+      "reviewWords": [
+        "receipt"
+      ],
+      "tiles": [
+        "I",
+        "paid",
+        "by",
+        "card",
+        "and",
+        "I",
+        "have",
+        "the",
+        "receipt",
+        "here"
+      ],
+      "extraTiles": [
+        "pays",
+        "from"
+      ],
+      "cloze": {
+        "stem": "I paid ___ card, and I have the receipt here.",
+        "answer": "by",
+        "distractors": [
+          "at",
+          "from",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The shop assistant was kind but slow.",
+      "cn": "店员人很好，但动作慢。",
+      "altEn": [
+        "The shop assistant was nice but slow.",
+        "The shop assistant was kind, but he was slow.",
+        "The shop assistant was kind, but she was slow.",
+        "The sales assistant was kind but slow.",
+        "The shop assistant is kind but slow."
+      ],
+      "avoid": [],
+      "target": [
+        "shop assistant"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "shop",
+        "assistant",
+        "was",
+        "kind",
+        "but",
+        "slow"
+      ],
+      "extraTiles": [
+        "were",
+        "slowly"
+      ],
+      "cloze": {
+        "stem": "The shop assistant was kind but ___.",
+        "answer": "slow",
+        "distractors": [
+          "slowly",
+          "slower",
+          "slowest"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Everything in the window is in the sale.",
+      "cn": "橱窗里的东西全都打折。",
+      "altEn": [
+        "Everything in the window is on sale.",
+        "Everything in the shop window is in the sale.",
+        "All the things in the window are in the sale.",
+        "Everything in the shop window is on sale."
+      ],
+      "avoid": [],
+      "target": [
+        "sale",
+        "in the sale"
+      ],
+      "reviewWords": [
+        "sale"
+      ],
+      "tiles": [
+        "everything",
+        "in",
+        "the",
+        "window",
+        "is",
+        "in",
+        "the",
+        "sale"
+      ],
+      "extraTiles": [
+        "are",
+        "all"
+      ],
+      "cloze": {
+        "stem": "___ in the window is in the sale.",
+        "answer": "Everything",
+        "distractors": [
+          "Every",
+          "Some",
+          "Someone"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "I noticed the hole when I got home.",
+      "cn": "我到家才发现那个洞。",
+      "altEn": [
+        "When I got home, I noticed the hole.",
+        "I didn't notice the hole until I got home.",
+        "I saw the hole when I got home.",
+        "I found the hole when I got home.",
+        "I only noticed the hole when I got home.",
+        "I noticed the hole after I got home."
+      ],
+      "avoid": [],
+      "target": [
+        "hole"
+      ],
+      "reviewWords": [
+        "hole"
+      ],
+      "tiles": [
+        "I",
+        "noticed",
+        "the",
+        "hole",
+        "when",
+        "I",
+        "got",
+        "home"
+      ],
+      "extraTiles": [
+        "to",
+        "noticing"
+      ],
+      "cloze": {
+        "stem": "I ___ the hole when I got home.",
+        "answer": "noticed",
+        "distractors": [
+          "notice",
+          "noticing",
+          "notices"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "If you've lost the receipt, we can't help.",
+      "cn": "如果小票丢了，我们就帮不上忙了。",
+      "altEn": [
+        "We can't help if you've lost the receipt.",
+        "If you've lost your receipt, we can't help.",
+        "If you've lost your receipt, we can't help you.",
+        "We can't help you if you've lost the receipt.",
+        "We can't help you if you've lost your receipt.",
+        "If you lost the receipt, we can't help.",
+        "If you've lost the receipt, we can't help you."
+      ],
+      "avoid": [],
+      "target": [
+        "receipt"
+      ],
+      "reviewWords": [
+        "receipt"
+      ],
+      "tiles": [
+        "if",
+        "you've",
+        "lost",
+        "the",
+        "receipt",
+        "we",
+        "can't",
+        "help"
+      ],
+      "extraTiles": [
+        "lose",
+        "losing"
+      ],
+      "cloze": {
+        "stem": "If you've ___ the receipt, we can't help.",
+        "answer": "lost",
+        "distractors": [
+          "lose",
+          "loses",
+          "losing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "I've only worn it once, and the zip is broken.",
+      "cn": "我只穿过一次，拉链就坏了。",
+      "altEn": [
+        "I've only worn it once, and the zip has broken.",
+        "I've only worn it once, but the zip is broken.",
+        "I've worn it only once, and the zip is broken.",
+        "I only wore it once, and the zip is broken.",
+        "I've only worn it one time, and the zip is broken."
+      ],
+      "avoid": [],
+      "target": [
+        "zip"
+      ],
+      "reviewWords": [
+        "zip"
+      ],
+      "tiles": [
+        "I've",
+        "only",
+        "worn",
+        "it",
+        "once",
+        "and",
+        "the",
+        "zip",
+        "is",
+        "broken"
+      ],
+      "extraTiles": [
+        "wear",
+        "first"
+      ],
+      "cloze": {
+        "stem": "I've only ___ it once, and the zip is broken.",
+        "answer": "worn",
+        "distractors": [
+          "wear",
+          "wearing",
+          "wears"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Could you check if you have a medium?",
+      "cn": "能帮我查一下有没有中号吗？",
+      "altEn": [
+        "Could you check if you have a medium one?",
+        "Can you check if you have a medium one?",
+        "Can you check if you have a medium?",
+        "Could you check if you've got a medium?",
+        "Can you check if you've got a medium?",
+        "Could you check whether you have a medium?",
+        "Can you check whether you have a medium?",
+        "Could you see if you have a medium?",
+        "Can you see if you have a medium?",
+        "Could you check if you have a medium, please?",
+        "Could you please check if you have a medium?",
+        "Can you check if you have a medium, please?",
+        "Can you please check if you have a medium?",
+        "Please check if you have a medium.",
+        "Check if you have a medium, please.",
+        "Could you check for me if you have a medium?",
+        "Can you check for me if you have a medium?"
+      ],
+      "avoid": [],
+      "target": [
+        "medium"
+      ],
+      "reviewWords": [
+        "medium"
+      ],
+      "tiles": [
+        "could",
+        "you",
+        "check",
+        "if",
+        "you",
+        "have",
+        "a",
+        "medium"
+      ],
+      "extraTiles": [
+        "checks",
+        "did"
+      ],
+      "cloze": {
+        "stem": "Could you ___ if you have a medium?",
+        "answer": "check",
+        "distractors": [
+          "checking",
+          "checks",
+          "checked"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "They changed my faulty phone for a new one.",
+      "cn": "他们把我那部有毛病的手机换成了新的。",
+      "altEn": [
+        "They exchanged my faulty phone for a new one.",
+        "They swapped my faulty phone for a new one.",
+        "They replaced my faulty phone with a new one.",
+        "They gave me a new phone for my faulty one."
+      ],
+      "avoid": [],
+      "target": [
+        "faulty",
+        "change"
+      ],
+      "reviewWords": [
+        "faulty",
+        "change"
+      ],
+      "tiles": [
+        "they",
+        "changed",
+        "my",
+        "faulty",
+        "phone",
+        "for",
+        "a",
+        "new",
+        "one"
+      ],
+      "extraTiles": [
+        "changing",
+        "at"
+      ],
+      "cloze": {
+        "stem": "They changed my faulty phone ___ a new one.",
+        "answer": "for",
+        "distractors": [
+          "at",
+          "of",
+          "by"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "The dress was not cheap enough for me.",
+      "cn": "这条连衣裙对我来说不够便宜。",
+      "altEn": [
+        "This dress wasn't cheap enough for me.",
+        "The dress was too expensive for me.",
+        "For me, the dress wasn't cheap enough.",
+        "The dress isn't cheap enough for me.",
+        "The dress is too expensive for me."
+      ],
+      "avoid": [],
+      "target": [
+        "enough"
+      ],
+      "reviewWords": [
+        "enough"
+      ],
+      "tiles": [
+        "the",
+        "dress",
+        "was",
+        "not",
+        "cheap",
+        "enough",
+        "for",
+        "me"
+      ],
+      "extraTiles": [
+        "too",
+        "were"
+      ],
+      "cloze": {
+        "stem": "The dress was not ___ enough for me.",
+        "answer": "cheap",
+        "distractors": [
+          "cheaper",
+          "cheapest",
+          "cheaply"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "I'm bringing back the shoes I bought here.",
+      "cn": "我来退在这里买的那双鞋。",
+      "altEn": [
+        "I'm bringing the shoes I bought here back.",
+        "I'm returning the shoes I bought here.",
+        "I'm here to return the shoes I bought.",
+        "I'm bringing back the shoes that I bought here.",
+        "I'm bringing back the shoes which I bought here.",
+        "I'd like to return the shoes I bought here.",
+        "I'm returning the shoes that I bought here.",
+        "I want to return the shoes I bought here.",
+        "I'm here to return the shoes I bought here."
+      ],
+      "avoid": [],
+      "target": [
+        "bring back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I'm",
+        "bringing",
+        "back",
+        "the",
+        "shoes",
+        "I",
+        "bought",
+        "here"
+      ],
+      "extraTiles": [
+        "buy",
+        "brought"
+      ],
+      "cloze": {
+        "stem": "I'm bringing back the shoes I ___ here.",
+        "answer": "bought",
+        "distractors": [
+          "buy",
+          "buying",
+          "brought"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "The price tag says forty, not sixty.",
+      "cn": "价格标签上写的是四十，不是六十。",
+      "altEn": [
+        "The tag says forty, not sixty.",
+        "On the price tag it says forty, not sixty.",
+        "The price on the tag is forty, not sixty.",
+        "It says forty on the price tag, not sixty."
+      ],
+      "avoid": [],
+      "target": [
+        "price tag"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "price",
+        "tag",
+        "says",
+        "forty",
+        "not",
+        "sixty"
+      ],
+      "extraTiles": [
+        "say",
+        "speaks"
+      ],
+      "cloze": {
+        "stem": "The price tag ___ forty, not sixty.",
+        "answer": "says",
+        "distractors": [
+          "say",
+          "saying",
+          "tells"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "My aunt changes everything I give her.",
+      "cn": "我姑姑把我送她的东西全拿去换。",
+      "altEn": [
+        "My aunt changes everything that I give her.",
+        "My aunt changes everything which I give her.",
+        "My aunt exchanges everything I give her.",
+        "My aunt changes every present I give her."
+      ],
+      "avoid": [],
+      "target": [
+        "change"
+      ],
+      "reviewWords": [
+        "change"
+      ],
+      "tiles": [
+        "my",
+        "aunt",
+        "changes",
+        "everything",
+        "I",
+        "give",
+        "her"
+      ],
+      "extraTiles": [
+        "change",
+        "every"
+      ],
+      "cloze": {
+        "stem": "My aunt changes ___ I give her.",
+        "answer": "everything",
+        "distractors": [
+          "nothing",
+          "every",
+          "anywhere"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "In the end, I kept the jumper with the hole.",
+      "cn": "最后，我还是留下了那件有洞的毛衣。",
+      "altEn": [
+        "I kept the jumper with the hole in the end.",
+        "Finally, I kept the jumper with the hole.",
+        "In the end, I kept the jumper that had a hole.",
+        "In the end, I kept the jumper which had a hole.",
+        "In the end, I kept the jumper with a hole.",
+        "In the end, I kept the sweater with the hole."
+      ],
+      "avoid": [],
+      "target": [
+        "hole"
+      ],
+      "reviewWords": [
+        "hole"
+      ],
+      "tiles": [
+        "in",
+        "the",
+        "end",
+        "I",
+        "kept",
+        "the",
+        "jumper",
+        "with",
+        "the",
+        "hole"
+      ],
+      "extraTiles": [
+        "has",
+        "keep"
+      ],
+      "cloze": {
+        "stem": "In the end, I kept the jumper ___ the hole.",
+        "answer": "with",
+        "distractors": [
+          "has",
+          "by",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "returning-goods.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "The price tag on your coat is showing.",
+      "cn": "你大衣上的价格标签露出来了。",
+      "altEn": [
+        "The price tag on your coat is sticking out.",
+        "I can see the price tag on your coat.",
+        "The price tag is showing on your coat.",
+        "Your coat's price tag is showing.",
+        "The tag on your coat is showing."
+      ],
+      "avoid": [],
+      "target": [
+        "price tag"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "price",
+        "tag",
+        "on",
+        "your",
+        "coat",
+        "is",
+        "showing"
+      ],
+      "extraTiles": [
+        "shows",
+        "are"
+      ],
+      "cloze": {
+        "stem": "The price tag on your coat is ___.",
+        "answer": "showing",
+        "distractors": [
+          "show",
+          "shown",
+          "shows"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

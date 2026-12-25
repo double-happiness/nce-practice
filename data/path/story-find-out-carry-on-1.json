@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "find-out-carry-on.st1",
+  "unit": "find-out-carry-on",
+  "title": "Lesson Forty",
+  "titleCn": "第四十节课",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "grace",
+      "name": "Grace"
+    },
+    {
+      "id": "paul",
+      "name": "Paul"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Grace was sixty-eight, and she was a learner driver.",
+      "cn": "格蕾丝六十八岁，正在学开车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She failed her driving test in March, in June and again in October.",
+      "cn": "她三月、六月考驾照都没过，十月又没过。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Grace, do you want to give up?",
+      "cn": "格蕾丝，你想放弃吗？"
+    },
+    {
+      "speaker": "grace",
+      "en": "No, Paul. I want to carry on.",
+      "cn": "不，保罗，我想继续。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her instructor was a patient man, but he couldn't work it out.",
+      "cn": "她的教练很有耐心，可他想不明白。"
+    },
+    {
+      "speaker": "paul",
+      "en": "You live next to a bus stop. Why do you need a car?",
+      "cn": "你家旁边就是公交车站，为什么需要车呢？"
+    },
+    {
+      "speaker": "grace",
+      "en": "Help me pass first. Then you'll find out.",
+      "cn": "先帮我考过，到时你就知道了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They carried on. Lesson thirty-eight, lesson thirty-nine, lesson forty.",
+      "cn": "他们继续练。第三十八课、第三十九课、第四十课。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In December, Grace filled in the form for the fourth time.",
+      "cn": "十二月，格蕾丝第四次填了报名表。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next week, she came out of the test centre with a big smile.",
+      "cn": "第二个星期，她满脸笑容地走出了考试中心。"
+    },
+    {
+      "speaker": "grace",
+      "en": "I passed!",
+      "cn": "我考过了！"
+    },
+    {
+      "speaker": "paul",
+      "en": "Wonderful! So, where are you going to drive first?",
+      "cn": "太好了！那你先要开车去哪里？"
+    },
+    {
+      "speaker": "grace",
+      "en": "To the school on the hill. They need a driver for the school bus.",
+      "cn": "去山上的那所学校，他们的校车需要一位司机。"
+    },
+    {
+      "speaker": "paul",
+      "en": "A bus? But you need another test for that!",
+      "cn": "开大巴？可那还得再考一次试呀！"
+    },
+    {
+      "speaker": "grace",
+      "en": "I know. Are you free on Monday?",
+      "cn": "我知道。你星期一有空吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Paul laughed and opened his diary.",
+      "cn": "保罗笑了，打开了他的日程本。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Lesson forty-one. Nine o'clock.",
+      "cn": "第四十一课，九点。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-out-carry-on.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，保罗，我想休息。",
+        "是的，保罗，我想放弃。",
+        "不，保罗，我想继续。"
+      ],
+      "answer": "不，保罗，我想继续。",
+      "hideLine": 4,
+      "explain": "carry on 是“继续”。"
+    },
+    {
+      "id": "find-out-carry-on.st1.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "保罗想弄明白什么？",
+      "options": [
+        "How old Grace is",
+        "Why Grace needs to drive",
+        "Where Grace lives"
+      ],
+      "answer": "Why Grace needs to drive",
+      "explain": "他问 Why do you need a car?"
+    },
+    {
+      "id": "find-out-carry-on.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "格蕾丝考了几次才通过？",
+      "options": [
+        "Four times",
+        "Twice",
+        "Forty times"
+      ],
+      "answer": "Four times",
+      "explain": "前面三次没过，第四次报名后考过了。"
+    },
+    {
+      "id": "find-out-carry-on.st1.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Are you",
+        "on Monday?",
+        "free"
+      ],
+      "answers": [
+        "Are you free on Monday?"
+      ],
+      "hideLine": 15,
+      "explain": "疑问句把 are 放在 you 前面。"
+    },
+    {
+      "id": "find-out-carry-on.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "保罗最后决定做什么？",
+      "options": [
+        "Give up teaching",
+        "Drive the school bus",
+        "Carry on teaching Grace"
+      ],
+      "answer": "Carry on teaching Grace",
+      "explain": "他记下了第四十一课，说明会继续教格蕾丝。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "learner driver",
+      "cn": "学车的人"
+    },
+    {
+      "word": "instructor",
+      "cn": "教练"
+    },
+    {
+      "word": "give up",
+      "cn": "放弃"
+    },
+    {
+      "word": "carry on",
+      "cn": "继续"
+    },
+    {
+      "word": "find out",
+      "cn": "弄清楚"
+    }
+  ]
+}

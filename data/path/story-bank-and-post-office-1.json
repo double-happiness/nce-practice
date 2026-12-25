@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "bank-and-post-office.st1",
+  "unit": "bank-and-post-office",
+  "title": "Two Parcels",
+  "titleCn": "两个包裹",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "finn",
+      "name": "Finn"
+    },
+    {
+      "id": "clerk",
+      "name": "Clerk"
+    },
+    {
+      "id": "gran",
+      "name": "Gran"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Finn is at the post office with two parcels.",
+      "cn": "芬恩拿着两个包裹来到邮局。"
+    },
+    {
+      "speaker": "finn",
+      "en": "I'd like to send these by airmail, please.",
+      "cn": "我想用航空邮件寄这些，谢谢。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "What's inside, please?",
+      "cn": "请问里面是什么？"
+    },
+    {
+      "speaker": "finn",
+      "en": "Wool for my gran in Canada, and running shoes for my friend Theo.",
+      "cn": "给加拿大奶奶的毛线，还有给朋友西奥的跑鞋。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "You need to write an address on each one.",
+      "cn": "每个包裹上都需要写地址。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finn is in a hurry. He writes quickly and pays.",
+      "cn": "芬恩赶时间，他飞快地写好，付了钱。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Eight days later, Theo calls him.",
+      "cn": "八天后，西奥给他打来电话。"
+    },
+    {
+      "speaker": "finn",
+      "en": "Hi, Theo! Did you get your present?",
+      "cn": "嗨，西奥！礼物收到了吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Theo laughs. He has a box full of pink wool.",
+      "cn": "西奥笑了，他拿到的是满满一盒粉色毛线。"
+    },
+    {
+      "speaker": "finn",
+      "en": "Oh no! I sent the shoes to my gran! She's eighty-one!",
+      "cn": "糟了！我把鞋寄给奶奶了！她都81岁了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Finn calls his gran at once, but nobody answers.",
+      "cn": "芬恩马上打给奶奶，可是没人接。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He tries again in the evening.",
+      "cn": "晚上他又打了一次。"
+    },
+    {
+      "speaker": "gran",
+      "en": "Hello, dear. Sorry, I was out.",
+      "cn": "你好，亲爱的。抱歉，我刚才出去了。"
+    },
+    {
+      "speaker": "finn",
+      "en": "Gran, I made a mistake with your parcel.",
+      "cn": "奶奶，您的包裹我弄错了。"
+    },
+    {
+      "speaker": "gran",
+      "en": "A mistake? But the shoes are perfect! I've just walked five kilometres.",
+      "cn": "弄错了？可是这双鞋太合适了！我刚走了五公里。"
+    },
+    {
+      "speaker": "finn",
+      "en": "Really? So you don't want the wool?",
+      "cn": "真的吗？那您不要毛线了？"
+    },
+    {
+      "speaker": "gran",
+      "en": "No, thank you. I need to buy some shorts!",
+      "cn": "不要了，谢谢。我得去买条短裤！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "bank-and-post-office.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "芬恩想把跑鞋寄给谁？",
+      "options": [
+        "奶奶",
+        "西奥",
+        "办事员"
+      ],
+      "answer": "西奥",
+      "explain": "他说 running shoes for my friend Theo。"
+    },
+    {
+      "id": "bank-and-post-office.st1.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "need to",
+        "on each one.",
+        "write",
+        "You",
+        "an address"
+      ],
+      "answers": [
+        "You need to write an address on each one."
+      ],
+      "hideLine": 5,
+      "explain": "need to 后面接动词原形 write。"
+    },
+    {
+      "id": "bank-and-post-office.st1.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "芬恩出了什么错？",
+      "options": [
+        "把两个地址写反了",
+        "忘了付钱",
+        "寄得太晚"
+      ],
+      "answer": "把两个地址写反了",
+      "explain": "西奥收到毛线，奶奶收到跑鞋。"
+    },
+    {
+      "id": "bank-and-post-office.st1.c4",
+      "afterLine": 13,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你好，亲爱的。抱歉，我刚才出去了。",
+        "你好，亲爱的。抱歉，我刚才睡着了。",
+        "你好，亲爱的。抱歉，我马上出去。"
+      ],
+      "answer": "你好，亲爱的。抱歉，我刚才出去了。",
+      "hideLine": 13,
+      "explain": "I was out 是“我不在家、出去了”。"
+    },
+    {
+      "id": "bank-and-post-office.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "奶奶觉得这份礼物怎么样？",
+      "options": [
+        "太大了，想退掉",
+        "非常喜欢",
+        "更想要毛线"
+      ],
+      "answer": "非常喜欢",
+      "explain": "她穿着鞋走了五公里，还打算去买短裤。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "wool",
+      "cn": "毛线"
+    },
+    {
+      "word": "running shoes",
+      "cn": "跑鞋"
+    },
+    {
+      "word": "in a hurry",
+      "cn": "匆忙"
+    },
+    {
+      "word": "at once",
+      "cn": "马上"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "seeing-the-doctor",
+  "points": [
+    {
+      "id": "seeing-the-doctor.g1",
+      "title": "How long have you had ...?",
+      "explain": "医生问“这样多久了”，病还没好，从过去一直到现在，所以用现在完成时 have had。回答时，for 接一段时间（for a week），since 接起点（since Sunday）。不能用一般现在时 How long do you have a cough?",
+      "pattern": "How long have you had + 病? — For + 一段 / Since + 起点",
+      "examples": [
+        {
+          "en": "How long have you had that bad knee?",
+          "cn": "你膝盖不舒服多久了？"
+        },
+        {
+          "en": "I've had a sore throat for a week.",
+          "cn": "我嗓子疼一个星期了。"
+        },
+        {
+          "en": "He has had a cold since Sunday.",
+          "cn": "他从星期天起就感冒了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How long do you have this pain?",
+          "right": "How long have you had this pain?",
+          "why": "从过去持续到现在，用 have had。"
+        },
+        {
+          "wrong": "I've had a cough since three days.",
+          "right": "I've had a cough for three days.",
+          "why": "three days 是一段时间，用 for。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "seeing-the-doctor.g1.q1",
+          "stem": "How long ___ he had a fever?",
+          "cn": "他发烧多久了？",
+          "options": [
+            "does",
+            "is",
+            "has",
+            "have"
+          ],
+          "answer": "has",
+          "explain": "主语是 he，用 has ... had。"
+        },
+        {
+          "id": "seeing-the-doctor.g1.q2",
+          "stem": "I've had this rash ___ Monday.",
+          "cn": "我从星期一起就有这皮疹。",
+          "options": [
+            "for",
+            "since",
+            "from",
+            "ago"
+          ],
+          "answer": "since",
+          "explain": "Monday 是起点，用 since。"
+        },
+        {
+          "id": "seeing-the-doctor.g1.q3",
+          "stem": "She has ___ a bad back for years.",
+          "cn": "她背不好已经很多年了。",
+          "options": [
+            "have",
+            "having",
+            "has",
+            "had"
+          ],
+          "answer": "had",
+          "explain": "has 后面用过去分词 had。"
+        }
+      ],
+      "related": [
+        "现在完成时",
+        "现在完成时 + since/for"
+      ]
+    },
+    {
+      "id": "seeing-the-doctor.g2",
+      "title": "have a + 病名",
+      "explain": "英语说得病用 have：have a cold、have a rash。元音开头用 an：an earache。earache、stomach ache 前也可以不加 a（英式常见），headache 前一定要加。flu 比较特别，说 the flu 或 flu。不能说 I'm headache。",
+      "pattern": "have / has + a / an + 病名；have (the) flu",
+      "examples": [
+        {
+          "en": "My sister has a bad cold.",
+          "cn": "我妹妹感冒很重。"
+        },
+        {
+          "en": "Do you have a temperature?",
+          "cn": "你发烧吗？"
+        },
+        {
+          "en": "Grandad had the flu last winter.",
+          "cn": "爷爷去年冬天得了流感。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I'm a headache.",
+          "right": "I have a headache.",
+          "why": "得病用 have，不用 be。"
+        },
+        {
+          "wrong": "He has a flu.",
+          "right": "He has the flu.",
+          "why": "flu 前面用 the 或不加，不用 a。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "seeing-the-doctor.g2.q1",
+          "stem": "My daughter ___ a stomach ache.",
+          "cn": "我女儿肚子痛。",
+          "options": [
+            "is",
+            "has",
+            "have",
+            "does"
+          ],
+          "answer": "has",
+          "explain": "得病用 have，单数主语用 has。"
+        },
+        {
+          "id": "seeing-the-doctor.g2.q2",
+          "stem": "I can't hear well. I have ___ earache.",
+          "cn": "我听不清，我耳朵痛。",
+          "options": [
+            "a",
+            "many",
+            "an",
+            "two"
+          ],
+          "answer": "an",
+          "explain": "earache 以元音开头，用 an。"
+        },
+        {
+          "id": "seeing-the-doctor.g2.q3",
+          "stem": "Are you ill? Do you ___ the flu?",
+          "cn": "你病了吗？是得了流感吗？",
+          "options": [
+            "have",
+            "are",
+            "has",
+            "be"
+          ],
+          "answer": "have",
+          "explain": "do 后面用动词原形 have。"
+        }
+      ],
+      "related": [
+        "冠词a/an",
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "seeing-the-doctor.g3",
+      "title": "听懂医嘱：should 和 mustn't",
+      "explain": "should 是建议“应该”，shouldn't 是“最好不要”。must 语气更重，表示“必须”；mustn't 是“绝对不可以”。这几个词后面都接动词原形，不加 to，主语是 he / she 时也不加 -s。“不必”要用 don't have to，别和 mustn't 弄混。",
+      "pattern": "should / shouldn't / must / mustn't + 动词原形",
+      "examples": [
+        {
+          "en": "You should sleep with the window open.",
+          "cn": "你应该开着窗睡觉。"
+        },
+        {
+          "en": "He mustn't eat anything before the test.",
+          "cn": "他检查前千万不能吃东西。"
+        },
+        {
+          "en": "She shouldn't carry heavy bags.",
+          "cn": "她不该提重的包。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "You should to rest.",
+          "right": "You should rest.",
+          "why": "should 后面不加 to。"
+        },
+        {
+          "wrong": "He musts stay in bed.",
+          "right": "He must stay in bed.",
+          "why": "must 不随主语变化。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "seeing-the-doctor.g3.q1",
+          "stem": "You ___ take more than two a day. It's dangerous.",
+          "cn": "一天千万不能超过两片，很危险。",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "should",
+            "aren't"
+          ],
+          "answer": "mustn't",
+          "explain": "危险、绝对不可以，用 mustn't。"
+        },
+        {
+          "id": "seeing-the-doctor.g3.q2",
+          "stem": "He should ___ to bed early.",
+          "cn": "他应该早点睡。",
+          "options": [
+            "goes",
+            "to go",
+            "go",
+            "going"
+          ],
+          "answer": "go",
+          "explain": "should 后面用动词原形。"
+        },
+        {
+          "id": "seeing-the-doctor.g3.q3",
+          "stem": "You look tired. You ___ work so late.",
+          "cn": "你看起来很累，不该工作到这么晚。",
+          "options": [
+            "shouldn't",
+            "should",
+            "aren't",
+            "haven't"
+          ],
+          "answer": "shouldn't",
+          "explain": "劝人不要做，用 shouldn't。"
+        }
+      ],
+      "related": [
+        "情态动词",
+        "情态动词must"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "seeing-the-doctor.st1",
+  "unit": "seeing-the-doctor",
+  "title": "Red Spots",
+  "titleCn": "胸口的红点",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "jake",
+      "name": "Jake"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "doctor",
+      "name": "Dr Shaw"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Jake comes home from school in the rain. He takes off his wet jacket.",
+      "cn": "杰克冒着雨放学回家，脱下湿外套。"
+    },
+    {
+      "speaker": "jake",
+      "en": "Mum! Look at my chest! I'm red all over!",
+      "cn": "妈妈！看我的胸口！全是红的！"
+    },
+    {
+      "speaker": "mum",
+      "en": "Oh no, that's a terrible rash. Get in the car.",
+      "cn": "天哪，这疹子太吓人了。快上车。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Half an hour later, they are sitting in front of Dr Shaw.",
+      "cn": "半小时后，他们坐在了肖医生面前。"
+    },
+    {
+      "speaker": "doctor",
+      "en": "Hello, Jake. How long have you had this rash?",
+      "cn": "你好，杰克。这皮疹有多久了？"
+    },
+    {
+      "speaker": "jake",
+      "en": "Since four o'clock. I'm going to die, aren't I?",
+      "cn": "从四点开始的。我快要死了，对吧？"
+    },
+    {
+      "speaker": "doctor",
+      "en": "I don't think so. Does it hurt?",
+      "cn": "我看不会。疼吗？"
+    },
+    {
+      "speaker": "jake",
+      "en": "No, it doesn't hurt at all.",
+      "cn": "不疼，一点也不疼。"
+    },
+    {
+      "speaker": "doctor",
+      "en": "Do you have a fever or a cough?",
+      "cn": "发烧或者咳嗽吗？"
+    },
+    {
+      "speaker": "jake",
+      "en": "No. I only feel cold and wet.",
+      "cn": "没有，我只觉得又冷又湿。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dr Shaw looks at Jake's T-shirt. It is bright red and very new.",
+      "cn": "肖医生看了看杰克的T恤，颜色鲜红，而且很新。"
+    },
+    {
+      "speaker": "doctor",
+      "en": "When did you buy this T-shirt?",
+      "cn": "这件T恤是什么时候买的？"
+    },
+    {
+      "speaker": "mum",
+      "en": "Yesterday, at the market. It was only three pounds.",
+      "cn": "昨天在集市上买的，才三英镑。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The doctor takes some wet cotton wool and rubs Jake's chest.",
+      "cn": "医生拿了块湿棉花，擦了擦杰克的胸口。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The cotton wool turns red, and the skin under it is fine.",
+      "cn": "棉花变红了，下面的皮肤好好的。"
+    },
+    {
+      "speaker": "jake",
+      "en": "So I'm not ill?",
+      "cn": "所以我没生病？"
+    },
+    {
+      "speaker": "doctor",
+      "en": "No, but your T-shirt is. You should wash it before you wear it.",
+      "cn": "没有，生病的是你的T恤。穿之前应该先洗一洗。"
+    },
+    {
+      "speaker": "mum",
+      "en": "And you mustn't put it in with my white shirts!",
+      "cn": "而且千万别跟我的白衬衫一起洗！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "seeing-the-doctor.st1.c1",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "have",
+        "this rash?",
+        "you",
+        "How long",
+        "had"
+      ],
+      "answers": [
+        "How long have you had this rash?"
+      ],
+      "hideLine": 5,
+      "explain": "问持续多久，用 How long have you had。"
+    },
+    {
+      "id": "seeing-the-doctor.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "疼，特别疼。",
+        "不疼，一点也不疼。",
+        "不疼，但是很痒。"
+      ],
+      "answer": "不疼，一点也不疼。",
+      "hideLine": 8,
+      "explain": "it doesn't hurt at all 是“一点也不疼”。"
+    },
+    {
+      "id": "seeing-the-doctor.st1.c3",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "关于这件T恤，哪一句是对的？",
+      "options": [
+        "It is old and red.",
+        "It is new and cheap.",
+        "It is from school."
+      ],
+      "answer": "It is new and cheap.",
+      "explain": "昨天才买的，只花了三英镑。"
+    },
+    {
+      "id": "seeing-the-doctor.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "胸口的红色是从哪里来的？",
+      "options": [
+        "感冒引起的皮疹",
+        "T恤掉的颜色",
+        "学校的颜料"
+      ],
+      "answer": "T恤掉的颜色",
+      "explain": "一擦棉花就红了，皮肤没事，T恤又是鲜红的新衣服。"
+    },
+    {
+      "id": "seeing-the-doctor.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "妈妈担心什么？",
+      "options": [
+        "白衬衫被染红",
+        "杰克再淋雨",
+        "药太贵"
+      ],
+      "answer": "白衬衫被染红",
+      "explain": "她说 you mustn't put it in with my white shirts。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "spot",
+      "cn": "斑点"
+    },
+    {
+      "word": "rub",
+      "cn": "擦；揉"
+    },
+    {
+      "word": "cotton wool",
+      "cn": "药棉；棉花"
+    },
+    {
+      "word": "skin",
+      "cn": "皮肤"
+    }
+  ]
+}

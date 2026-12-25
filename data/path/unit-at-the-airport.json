@@ -1,0 +1,2058 @@
+{
+  "format": 1,
+  "id": "at-the-airport",
+  "title": "机场登机",
+  "cefr": "A2",
+  "grammar": [
+    "时刻表上的时间用一般现在时：The flight leaves at nine.",
+    "手续上必须做的事用 have to，不必做用 don't have to。",
+    "问清楚用 Which gate ...? 和 What time does ... leave?，助动词 do / does 不能漏。"
+  ],
+  "words": [
+    {
+      "word": "check in",
+      "pos": "phr. v.",
+      "cn": "办理登机手续；托运",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "boarding pass",
+      "pos": "n.",
+      "cn": "登机牌",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "passport",
+      "pos": "n.",
+      "cn": "护照",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "hand luggage",
+      "pos": "n.",
+      "cn": "随身行李",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "suitcase",
+      "pos": "n.",
+      "cn": "行李箱",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "terminal",
+      "pos": "n.",
+      "cn": "航站楼",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "gate",
+      "pos": "n.",
+      "cn": "登机口",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "flight",
+      "pos": "n.",
+      "cn": "航班",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "aisle",
+      "pos": "n.",
+      "cn": "过道",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "flight attendant",
+      "pos": "n.",
+      "cn": "空乘人员",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "customs",
+      "pos": "n.",
+      "cn": "海关",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "security",
+      "pos": "n.",
+      "cn": "安检",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "runway",
+      "pos": "n.",
+      "cn": "跑道",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "delay",
+      "pos": "n.",
+      "cn": "延误",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "weigh",
+      "pos": "v.",
+      "cn": "称重",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "land",
+      "pos": "v.",
+      "cn": "降落",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "take off",
+      "pos": "phr. v.",
+      "cn": "起飞；脱下",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "have to",
+      "pos": "phr. v.",
+      "cn": "必须；不得不",
+      "level": 2,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "check in a bag",
+      "cn": "托运一件行李",
+      "level": 1
+    },
+    {
+      "en": "go through security",
+      "cn": "过安检",
+      "level": 2
+    },
+    {
+      "en": "an aisle seat",
+      "cn": "靠过道的座位",
+      "level": 1
+    },
+    {
+      "en": "Which gate is it?",
+      "cn": "是哪个登机口？",
+      "level": 2
+    },
+    {
+      "en": "What time does it leave?",
+      "cn": "几点起飞？",
+      "level": 4
+    },
+    {
+      "en": "on the runway",
+      "cn": "在跑道上",
+      "level": 3
+    },
+    {
+      "en": "under the seat",
+      "cn": "在座位下面",
+      "level": 4
+    },
+    {
+      "en": "a two-hour delay",
+      "cn": "延误两小时",
+      "level": 3
+    },
+    {
+      "en": "as hand luggage",
+      "cn": "当随身行李",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "at-the-airport.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Which terminal do we need?",
+      "cn": "我们要去哪个航站楼？",
+      "altEn": [
+        "Which terminal do we have to go to?",
+        "Which terminal do we need to go to?",
+        "Which terminal are we going to?",
+        "Which terminal should we go to?",
+        "Which terminal do we go to?",
+        "What terminal do we need?"
+      ],
+      "avoid": [],
+      "target": [
+        "terminal"
+      ],
+      "reviewWords": [
+        "terminal"
+      ],
+      "tiles": [
+        "which",
+        "terminal",
+        "do",
+        "we",
+        "need"
+      ],
+      "extraTiles": [
+        "who",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ terminal do we need?",
+        "answer": "Which",
+        "distractors": [
+          "Whose",
+          "Who",
+          "How"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I have my passport and boarding pass.",
+      "cn": "我带了护照和登机牌。",
+      "altEn": [
+        "I've got my passport and boarding pass.",
+        "I've got my passport and my boarding pass.",
+        "I have my passport and my boarding pass.",
+        "I have my boarding pass and passport.",
+        "I've got my boarding pass and passport.",
+        "I have brought my passport and boarding pass.",
+        "I brought my passport and boarding pass."
+      ],
+      "avoid": [],
+      "target": [
+        "passport",
+        "boarding pass"
+      ],
+      "reviewWords": [
+        "passport"
+      ],
+      "tiles": [
+        "I",
+        "have",
+        "my",
+        "passport",
+        "and",
+        "boarding",
+        "pass"
+      ],
+      "extraTiles": [
+        "has",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I have my passport and boarding ___.",
+        "answer": "pass",
+        "distractors": [
+          "gate",
+          "seat",
+          "bag"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "This is my hand luggage.",
+      "cn": "这是我的随身行李。",
+      "altEn": [
+        "This is my hand baggage.",
+        "This is my carry-on luggage.",
+        "This is my carry-on bag.",
+        "This is my carry-on baggage.",
+        "It's my hand luggage."
+      ],
+      "avoid": [],
+      "target": [
+        "hand luggage"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "this",
+        "is",
+        "my",
+        "hand",
+        "luggage"
+      ],
+      "extraTiles": [
+        "a",
+        "are"
+      ],
+      "cloze": {
+        "stem": "This is my ___ luggage.",
+        "answer": "hand",
+        "distractors": [
+          "foot",
+          "head",
+          "arm"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Our gate is number twelve.",
+      "cn": "我们的登机口是12号。",
+      "altEn": [
+        "Our gate number is twelve.",
+        "We're at gate twelve.",
+        "Our gate is gate twelve.",
+        "Our boarding gate is number twelve."
+      ],
+      "avoid": [],
+      "target": [
+        "gate"
+      ],
+      "reviewWords": [
+        "gate"
+      ],
+      "tiles": [
+        "our",
+        "gate",
+        "is",
+        "number",
+        "twelve"
+      ],
+      "extraTiles": [
+        "are",
+        "us"
+      ],
+      "cloze": {
+        "stem": "Our ___ is number twelve.",
+        "answer": "gate",
+        "distractors": [
+          "key",
+          "date",
+          "door"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The flight leaves at nine.",
+      "cn": "航班九点起飞。",
+      "altEn": [
+        "The flight takes off at nine.",
+        "The plane leaves at nine.",
+        "The plane takes off at nine.",
+        "The flight departs at nine.",
+        "The flight is at nine."
+      ],
+      "avoid": [],
+      "target": [
+        "flight"
+      ],
+      "reviewWords": [
+        "flight"
+      ],
+      "tiles": [
+        "the",
+        "flight",
+        "leaves",
+        "at",
+        "nine"
+      ],
+      "extraTiles": [
+        "leave",
+        "on"
+      ],
+      "cloze": {
+        "stem": "The flight ___ at nine.",
+        "answer": "leaves",
+        "distractors": [
+          "leave",
+          "leaving",
+          "to leave"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "I'd like an aisle seat.",
+      "cn": "我想要靠过道的座位。",
+      "altEn": [
+        "I'd like a seat on the aisle.",
+        "I'd like a seat by the aisle.",
+        "I'd like a seat next to the aisle.",
+        "I want an aisle seat.",
+        "I'd like to have an aisle seat.",
+        "I'd like an aisle seat, please.",
+        "Can I have an aisle seat?",
+        "Can I have an aisle seat, please?",
+        "Could I have an aisle seat?",
+        "Could I have an aisle seat, please?",
+        "May I have an aisle seat?",
+        "May I have an aisle seat, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "aisle",
+        "an aisle seat"
+      ],
+      "reviewWords": [
+        "aisle"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "an",
+        "aisle",
+        "seat"
+      ],
+      "extraTiles": [
+        "a",
+        "windows"
+      ],
+      "cloze": {
+        "stem": "I'd like an ___ seat.",
+        "answer": "aisle",
+        "distractors": [
+          "window",
+          "middle",
+          "front"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Where do we check in?",
+      "cn": "我们在哪里办理登机？",
+      "altEn": [
+        "Where can we check in?",
+        "Where should we check in?"
+      ],
+      "avoid": [],
+      "target": [
+        "check in"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "where",
+        "do",
+        "we",
+        "check",
+        "in"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Where do we ___ in?",
+        "answer": "check",
+        "distractors": [
+          "chat",
+          "catch",
+          "choose"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Customs is over there.",
+      "cn": "海关在那边。",
+      "altEn": [
+        "Customs is there."
+      ],
+      "avoid": [],
+      "target": [
+        "customs"
+      ],
+      "reviewWords": [
+        "customs"
+      ],
+      "tiles": [
+        "customs",
+        "is",
+        "over",
+        "there"
+      ],
+      "extraTiles": [
+        "their",
+        "has"
+      ],
+      "cloze": {
+        "stem": "___ is over there.",
+        "answer": "Customs",
+        "distractors": [
+          "Security",
+          "Baggage",
+          "Arrivals"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Your suitcase is too heavy.",
+      "cn": "你的行李箱太重了。",
+      "altEn": [
+        "Your case is too heavy."
+      ],
+      "avoid": [],
+      "target": [
+        "suitcase"
+      ],
+      "reviewWords": [
+        "suitcase"
+      ],
+      "tiles": [
+        "your",
+        "suitcase",
+        "is",
+        "too",
+        "heavy"
+      ],
+      "extraTiles": [
+        "are",
+        "you"
+      ],
+      "cloze": {
+        "stem": "Your suitcase is too ___.",
+        "answer": "heavy",
+        "distractors": [
+          "heavily",
+          "weight",
+          "light"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The flight attendant is very kind.",
+      "cn": "这位空乘人员很亲切。",
+      "altEn": [
+        "This flight attendant is very kind.",
+        "This flight attendant is very friendly.",
+        "This flight attendant is very nice.",
+        "The flight attendant is very friendly.",
+        "The flight attendant is very nice.",
+        "The flight attendant is really kind."
+      ],
+      "avoid": [],
+      "target": [
+        "flight attendant"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "flight",
+        "attendant",
+        "is",
+        "very",
+        "kind"
+      ],
+      "extraTiles": [
+        "are",
+        "kindly"
+      ],
+      "cloze": {
+        "stem": "The flight ___ is very kind.",
+        "answer": "attendant",
+        "distractors": [
+          "attention",
+          "student",
+          "ticket"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "What time does your flight leave?",
+      "cn": "你的航班几点起飞？",
+      "altEn": [
+        "When does your flight leave?",
+        "When does your flight take off?",
+        "When does your plane leave?",
+        "When does your plane take off?",
+        "What time does your flight take off?",
+        "What time does your plane take off?",
+        "What time does your plane leave?",
+        "What time does your flight depart?",
+        "When is your flight?",
+        "What time is your flight?"
+      ],
+      "avoid": [],
+      "target": [
+        "flight"
+      ],
+      "reviewWords": [
+        "flight"
+      ],
+      "tiles": [
+        "what",
+        "time",
+        "does",
+        "your",
+        "flight",
+        "leave"
+      ],
+      "extraTiles": [
+        "do",
+        "leaves"
+      ],
+      "cloze": {
+        "stem": "What time ___ your flight leave?",
+        "answer": "does",
+        "distractors": [
+          "is",
+          "do",
+          "has"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Which gate do we go to?",
+      "cn": "我们去哪个登机口？",
+      "altEn": [
+        "Which gate are we going to?",
+        "Which gate do we need to go to?",
+        "Which gate do we have to go to?",
+        "Which gate should we go to?",
+        "Which gate do we need?"
+      ],
+      "avoid": [],
+      "target": [
+        "gate"
+      ],
+      "reviewWords": [
+        "gate"
+      ],
+      "tiles": [
+        "which",
+        "gate",
+        "do",
+        "we",
+        "go",
+        "to"
+      ],
+      "extraTiles": [
+        "whose",
+        "does"
+      ],
+      "cloze": {
+        "stem": "___ gate do we go to?",
+        "answer": "Which",
+        "distractors": [
+          "Whose",
+          "Who",
+          "How"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "You have to weigh this bag.",
+      "cn": "这个包你得称一下。",
+      "altEn": [
+        "You need to weigh this bag.",
+        "You must weigh this bag.",
+        "You've got to weigh this bag.",
+        "This bag has to be weighed."
+      ],
+      "avoid": [],
+      "target": [
+        "weigh"
+      ],
+      "reviewWords": [
+        "weigh"
+      ],
+      "tiles": [
+        "you",
+        "have",
+        "to",
+        "weigh",
+        "this",
+        "bag"
+      ],
+      "extraTiles": [
+        "weight",
+        "has"
+      ],
+      "cloze": {
+        "stem": "You have to ___ this bag.",
+        "answer": "weigh",
+        "distractors": [
+          "weight",
+          "wait",
+          "wear"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "Do I have to take off my shoes?",
+      "cn": "我得脱鞋吗？",
+      "altEn": [
+        "Do I have to take my shoes off?",
+        "Do I need to take off my shoes?",
+        "Do I need to take my shoes off?",
+        "Must I take off my shoes?",
+        "Must I take my shoes off?"
+      ],
+      "avoid": [],
+      "target": [
+        "take off"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "do",
+        "I",
+        "have",
+        "to",
+        "take",
+        "off",
+        "my",
+        "shoes"
+      ],
+      "extraTiles": [
+        "am",
+        "of"
+      ],
+      "cloze": {
+        "stem": "Do I ___ to take off my shoes?",
+        "answer": "have",
+        "distractors": [
+          "must",
+          "has",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "We don't have to print our boarding passes.",
+      "cn": "我们不必打印登机牌。",
+      "altEn": [
+        "We don't need to print our boarding passes.",
+        "We don't need to print our passes.",
+        "We don't have to print our passes.",
+        "We don't have to print the boarding passes."
+      ],
+      "avoid": [],
+      "target": [
+        "boarding pass"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "don't",
+        "have",
+        "to",
+        "print",
+        "our",
+        "boarding",
+        "passes"
+      ],
+      "extraTiles": [
+        "prints",
+        "doesn't"
+      ],
+      "cloze": {
+        "stem": "We ___ have to print our boarding passes.",
+        "answer": "don't",
+        "distractors": [
+          "aren't",
+          "isn't",
+          "doesn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The gate closes at half past six.",
+      "cn": "登机口六点半关闭。",
+      "altEn": [
+        "The gate shuts at half past six.",
+        "The gate closes at six thirty.",
+        "The gate closes at half six.",
+        "The boarding gate closes at half past six."
+      ],
+      "avoid": [],
+      "target": [
+        "gate"
+      ],
+      "reviewWords": [
+        "gate"
+      ],
+      "tiles": [
+        "the",
+        "gate",
+        "closes",
+        "at",
+        "half",
+        "past",
+        "six"
+      ],
+      "extraTiles": [
+        "close",
+        "on"
+      ],
+      "cloze": {
+        "stem": "The gate ___ at half past six.",
+        "answer": "closes",
+        "distractors": [
+          "close",
+          "closing",
+          "to close"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can I buy water after security?",
+      "cn": "过了安检能买水吗？",
+      "altEn": [
+        "Can I buy some water after security?",
+        "Can you buy water after security?",
+        "Can you buy some water after security?",
+        "Can we buy water after security?",
+        "Can we buy some water after security?",
+        "Can I get water after security?",
+        "Can I buy water after I go through security?",
+        "Can I buy water after going through security?"
+      ],
+      "avoid": [],
+      "target": [
+        "security"
+      ],
+      "reviewWords": [
+        "security"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "buy",
+        "water",
+        "after",
+        "security"
+      ],
+      "extraTiles": [
+        "buying",
+        "then"
+      ],
+      "cloze": {
+        "stem": "Can I buy water ___ security?",
+        "answer": "after",
+        "distractors": [
+          "under",
+          "until",
+          "during"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Every bag has to go through security.",
+      "cn": "每个包都要过安检。",
+      "altEn": [
+        "All bags have to go through security.",
+        "Every bag must go through security.",
+        "Every bag needs to go through security.",
+        "All bags must go through security.",
+        "All bags need to go through security.",
+        "All the bags have to go through security."
+      ],
+      "avoid": [],
+      "target": [
+        "security",
+        "go through security"
+      ],
+      "reviewWords": [
+        "security"
+      ],
+      "tiles": [
+        "every",
+        "bag",
+        "has",
+        "to",
+        "go",
+        "through",
+        "security"
+      ],
+      "extraTiles": [
+        "have",
+        "cross"
+      ],
+      "cloze": {
+        "stem": "Every bag ___ to go through security.",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "is",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "How many bags can I check in?",
+      "cn": "我可以托运几个包？",
+      "altEn": [
+        "How many bags can I check?",
+        "How many bags may I check in?",
+        "How many bags am I allowed to check in?"
+      ],
+      "avoid": [],
+      "target": [
+        "check in"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "how",
+        "many",
+        "bags",
+        "can",
+        "I",
+        "check",
+        "in"
+      ],
+      "extraTiles": [
+        "much",
+        "am"
+      ],
+      "cloze": {
+        "stem": "How ___ bags can I check in?",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "long",
+          "old"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "What time do we land in Rome?",
+      "cn": "我们几点降落在罗马？",
+      "altEn": [
+        "When do we land in Rome?",
+        "What time does our plane land in Rome?",
+        "What time does our flight land in Rome?",
+        "What time does the plane land in Rome?",
+        "What time does the flight land in Rome?",
+        "What time will we land in Rome?",
+        "When will we land in Rome?",
+        "What time are we landing in Rome?"
+      ],
+      "avoid": [],
+      "target": [
+        "land"
+      ],
+      "reviewWords": [
+        "land"
+      ],
+      "tiles": [
+        "what",
+        "time",
+        "do",
+        "we",
+        "land",
+        "in",
+        "Rome"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What time ___ we land in Rome?",
+        "answer": "do",
+        "distractors": [
+          "are",
+          "does",
+          "have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s01",
+      "level": 3,
+      "use": "build",
+      "ch": "type_en",
+      "en": "We're flying from Terminal Two today.",
+      "cn": "我们今天从二号航站楼起飞。",
+      "altEn": [
+        "We're leaving from Terminal Two today.",
+        "We fly from Terminal Two today.",
+        "Today we're flying from Terminal Two.",
+        "Today we're leaving from Terminal Two.",
+        "Our flight leaves from Terminal Two today."
+      ],
+      "avoid": [],
+      "target": [
+        "terminal"
+      ],
+      "reviewWords": [
+        "terminal"
+      ],
+      "tiles": [
+        "we're",
+        "flying",
+        "from",
+        "Terminal",
+        "Two",
+        "today"
+      ],
+      "extraTiles": [
+        "of",
+        "flies"
+      ],
+      "cloze": {
+        "stem": "We're flying ___ Terminal Two today.",
+        "answer": "from",
+        "distractors": [
+          "of",
+          "by",
+          "off"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The plane is still on the runway.",
+      "cn": "飞机还在跑道上。",
+      "altEn": [
+        "Our plane is still on the runway.",
+        "The plane is on the runway still.",
+        "The aeroplane is still on the runway."
+      ],
+      "avoid": [],
+      "target": [
+        "runway",
+        "on the runway"
+      ],
+      "reviewWords": [
+        "runway"
+      ],
+      "tiles": [
+        "the",
+        "plane",
+        "is",
+        "still",
+        "on",
+        "the",
+        "runway"
+      ],
+      "extraTiles": [
+        "are",
+        "in"
+      ],
+      "cloze": {
+        "stem": "The plane is still on the ___.",
+        "answer": "runway",
+        "distractors": [
+          "motorway",
+          "pavement",
+          "platform"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Our flight has a two-hour delay.",
+      "cn": "我们的航班延误两小时。",
+      "altEn": [
+        "Our flight is delayed by two hours.",
+        "Our flight is two hours late.",
+        "Our flight is delayed two hours.",
+        "Our flight is delayed for two hours.",
+        "Our flight has a delay of two hours.",
+        "There's a two-hour delay on our flight.",
+        "Our flight has been delayed by two hours."
+      ],
+      "avoid": [],
+      "target": [
+        "delay",
+        "a two-hour delay"
+      ],
+      "reviewWords": [
+        "delay"
+      ],
+      "tiles": [
+        "our",
+        "flight",
+        "has",
+        "a",
+        "two-hour",
+        "delay"
+      ],
+      "extraTiles": [
+        "late",
+        "have"
+      ],
+      "cloze": {
+        "stem": "Our flight has a two-hour ___.",
+        "answer": "delay",
+        "distractors": [
+          "late",
+          "later",
+          "delayed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s04",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "At security, I put my laptop in a tray.",
+      "cn": "过安检时，我把笔记本电脑放进托盘。",
+      "altEn": [
+        "I put my laptop in a tray at security.",
+        "At security, I put my laptop in the tray.",
+        "At security, I put my laptop into a tray.",
+        "At security, I put my laptop into the tray.",
+        "At security, I put my laptop on a tray.",
+        "At security, I put my laptop on the tray.",
+        "I put my laptop in the tray at security.",
+        "I put my laptop into a tray at security.",
+        "I put my laptop into the tray at security.",
+        "I put my laptop on a tray at security.",
+        "I put my laptop on the tray at security.",
+        "When I went through security, I put my laptop in a tray.",
+        "When I went through security, I put my laptop in the tray.",
+        "When going through security, I put my laptop in a tray.",
+        "When I go through security, I put my laptop in a tray."
+      ],
+      "avoid": [],
+      "target": [
+        "security"
+      ],
+      "reviewWords": [
+        "security"
+      ],
+      "tiles": [
+        "at",
+        "security",
+        "I",
+        "put",
+        "my",
+        "laptop",
+        "in",
+        "a",
+        "tray"
+      ],
+      "extraTiles": [
+        "puts",
+        "of"
+      ],
+      "cloze": {
+        "stem": "At security, I put my laptop in a ___.",
+        "answer": "tray",
+        "distractors": [
+          "street",
+          "drawer",
+          "oven"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "The customs officer opened my suitcase.",
+      "cn": "海关人员打开了我的行李箱。",
+      "altEn": [
+        "The customs officer opened my case.",
+        "A customs officer opened my suitcase.",
+        "A customs officer opened my case."
+      ],
+      "avoid": [],
+      "target": [
+        "customs",
+        "suitcase"
+      ],
+      "reviewWords": [
+        "customs",
+        "suitcase"
+      ],
+      "tiles": [
+        "the",
+        "customs",
+        "officer",
+        "opened",
+        "my",
+        "suitcase"
+      ],
+      "extraTiles": [
+        "opening",
+        "by"
+      ],
+      "cloze": {
+        "stem": "The ___ officer opened my suitcase.",
+        "answer": "customs",
+        "distractors": [
+          "costume",
+          "customer",
+          "cousin"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can I take this as hand luggage?",
+      "cn": "这个能当随身行李带吗？",
+      "altEn": [
+        "Can I bring this as hand luggage?",
+        "Can I carry this as hand luggage?",
+        "Can I take this as carry-on luggage?",
+        "Can I take this as hand baggage?",
+        "Could I take this as hand luggage?",
+        "May I take this as hand luggage?",
+        "Can this go as hand luggage?"
+      ],
+      "avoid": [],
+      "target": [
+        "hand luggage",
+        "as hand luggage"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "can",
+        "I",
+        "take",
+        "this",
+        "as",
+        "hand",
+        "luggage"
+      ],
+      "extraTiles": [
+        "like",
+        "luggages"
+      ],
+      "cloze": {
+        "stem": "Can I take this ___ hand luggage?",
+        "answer": "as",
+        "distractors": [
+          "like",
+          "by",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "My boarding pass is on my phone.",
+      "cn": "我的登机牌在手机里。",
+      "altEn": [
+        "I have my boarding pass on my phone.",
+        "I've got my boarding pass on my phone.",
+        "My boarding pass is in my phone."
+      ],
+      "avoid": [],
+      "target": [
+        "boarding pass"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "my",
+        "boarding",
+        "pass",
+        "is",
+        "on",
+        "my",
+        "phone"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "My boarding pass is ___ my phone.",
+        "answer": "on",
+        "distractors": [
+          "under",
+          "at",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "A man fell asleep in the aisle seat.",
+      "cn": "一个男人在靠过道的座位上睡着了。",
+      "altEn": [
+        "A man fell asleep in an aisle seat.",
+        "A man fell asleep in the seat by the aisle.",
+        "A man fell asleep in the seat on the aisle.",
+        "A man fell asleep in the seat next to the aisle."
+      ],
+      "avoid": [],
+      "target": [
+        "aisle"
+      ],
+      "reviewWords": [
+        "aisle"
+      ],
+      "tiles": [
+        "a",
+        "man",
+        "fell",
+        "asleep",
+        "in",
+        "the",
+        "aisle",
+        "seat"
+      ],
+      "extraTiles": [
+        "sleep",
+        "felt"
+      ],
+      "cloze": {
+        "stem": "A man fell ___ in the aisle seat.",
+        "answer": "asleep",
+        "distractors": [
+          "sleep",
+          "sleepy",
+          "slept"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Has our flight left yet?",
+      "cn": "我们的航班起飞了吗？",
+      "altEn": [
+        "Has our flight taken off yet?",
+        "Has our plane left yet?",
+        "Has our plane taken off yet?",
+        "Has our flight left?",
+        "Has our flight taken off?",
+        "Did our flight leave?",
+        "Did our flight leave already?",
+        "Did our flight leave yet?",
+        "Has our flight already left?"
+      ],
+      "avoid": [],
+      "target": [
+        "flight"
+      ],
+      "reviewWords": [
+        "flight"
+      ],
+      "tiles": [
+        "has",
+        "our",
+        "flight",
+        "left",
+        "yet"
+      ],
+      "extraTiles": [
+        "leave",
+        "have"
+      ],
+      "cloze": {
+        "stem": "Has our flight ___ yet?",
+        "answer": "left",
+        "distractors": [
+          "leave",
+          "leaves",
+          "leaving"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The flight attendant brought me a blanket.",
+      "cn": "空乘人员给我拿来了一条毯子。",
+      "altEn": [
+        "The flight attendant brought a blanket to me.",
+        "The flight attendant gave me a blanket.",
+        "The flight attendant got me a blanket.",
+        "A flight attendant brought me a blanket.",
+        "The flight attendant brought a blanket for me."
+      ],
+      "avoid": [],
+      "target": [
+        "flight attendant"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "flight",
+        "attendant",
+        "brought",
+        "me",
+        "a",
+        "blanket"
+      ],
+      "extraTiles": [
+        "bring",
+        "I"
+      ],
+      "cloze": {
+        "stem": "The flight attendant ___ me a blanket.",
+        "answer": "brought",
+        "distractors": [
+          "bringing",
+          "bring",
+          "to bring"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "If you're late, the gate won't open again.",
+      "cn": "如果你迟到，登机口不会再开。",
+      "altEn": [
+        "The gate won't open again if you're late.",
+        "If you're late, they won't open the gate again."
+      ],
+      "avoid": [],
+      "target": [
+        "gate"
+      ],
+      "reviewWords": [
+        "gate"
+      ],
+      "tiles": [
+        "if",
+        "you're",
+        "late",
+        "the",
+        "gate",
+        "won't",
+        "open",
+        "again"
+      ],
+      "extraTiles": [
+        "hasn't",
+        "opens"
+      ],
+      "cloze": {
+        "stem": "If you're late, the gate ___ open again.",
+        "answer": "won't",
+        "distractors": [
+          "don't",
+          "hasn't",
+          "aren't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "How early do we have to be at the airport?",
+      "cn": "我们得提前多久到机场？",
+      "altEn": [
+        "How early do we have to get to the airport?",
+        "How early do we have to arrive at the airport?",
+        "How early do we need to be at the airport?",
+        "How early do we need to get to the airport?",
+        "How early do we need to arrive at the airport?",
+        "How early should we be at the airport?",
+        "How early should we get to the airport?",
+        "How early should we arrive at the airport?",
+        "How early must we be at the airport?"
+      ],
+      "avoid": [],
+      "target": [
+        "have to"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "how",
+        "early",
+        "do",
+        "we",
+        "have",
+        "to",
+        "be",
+        "at",
+        "the",
+        "airport"
+      ],
+      "extraTiles": [
+        "many",
+        "are"
+      ],
+      "cloze": {
+        "stem": "How ___ do we have to be at the airport?",
+        "answer": "early",
+        "distractors": [
+          "many",
+          "often",
+          "much"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Please put your hand luggage under the seat.",
+      "cn": "请把随身行李放在座位下面。",
+      "altEn": [
+        "Put your hand luggage under the seat, please.",
+        "Please put your hand luggage under your seat.",
+        "Please put your carry-on luggage under the seat.",
+        "Please put your hand baggage under the seat."
+      ],
+      "avoid": [],
+      "target": [
+        "hand luggage",
+        "under the seat"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "please",
+        "put",
+        "your",
+        "hand",
+        "luggage",
+        "under",
+        "the",
+        "seat"
+      ],
+      "extraTiles": [
+        "puts",
+        "down"
+      ],
+      "cloze": {
+        "stem": "Please put your hand luggage ___ the seat.",
+        "answer": "under",
+        "distractors": [
+          "above",
+          "behind",
+          "across"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Security found water in my bag.",
+      "cn": "安检人员在我包里发现了水。",
+      "altEn": [
+        "Security found some water in my bag.",
+        "The security officer found water in my bag.",
+        "The security officer found some water in my bag.",
+        "Security officers found water in my bag.",
+        "The security staff found water in my bag.",
+        "The security guard found water in my bag."
+      ],
+      "avoid": [],
+      "target": [
+        "security"
+      ],
+      "reviewWords": [
+        "security"
+      ],
+      "tiles": [
+        "security",
+        "found",
+        "water",
+        "in",
+        "my",
+        "bag"
+      ],
+      "extraTiles": [
+        "find",
+        "were"
+      ],
+      "cloze": {
+        "stem": "Security ___ water in my bag.",
+        "answer": "found",
+        "distractors": [
+          "find",
+          "finding",
+          "founded"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "We had to run to the gate.",
+      "cn": "我们当时只好跑去登机口。",
+      "altEn": [
+        "We had to run to our gate.",
+        "We had to run for the gate.",
+        "We had to run to the boarding gate."
+      ],
+      "avoid": [],
+      "target": [
+        "gate"
+      ],
+      "reviewWords": [
+        "gate"
+      ],
+      "tiles": [
+        "we",
+        "had",
+        "to",
+        "run",
+        "to",
+        "the",
+        "gate"
+      ],
+      "extraTiles": [
+        "has",
+        "ran"
+      ],
+      "cloze": {
+        "stem": "We ___ to run to the gate.",
+        "answer": "had",
+        "distractors": [
+          "has",
+          "having",
+          "did"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "The plane takes off in ten minutes.",
+      "cn": "飞机十分钟后起飞。",
+      "altEn": [
+        "The plane leaves in ten minutes.",
+        "The plane will take off in ten minutes.",
+        "The plane will leave in ten minutes.",
+        "The plane is taking off in ten minutes.",
+        "The plane is leaving in ten minutes.",
+        "The flight takes off in ten minutes.",
+        "The flight leaves in ten minutes."
+      ],
+      "avoid": [],
+      "target": [
+        "take off"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "plane",
+        "takes",
+        "off",
+        "in",
+        "ten",
+        "minutes"
+      ],
+      "extraTiles": [
+        "take",
+        "minute"
+      ],
+      "cloze": {
+        "stem": "The plane takes off ___ ten minutes.",
+        "answer": "in",
+        "distractors": [
+          "on",
+          "at",
+          "for"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "After customs, turn left for the taxis.",
+      "cn": "出了海关后，左转去坐出租车。",
+      "altEn": [
+        "Turn left after customs for the taxis.",
+        "After customs, turn left to get a taxi.",
+        "After customs, turn left to take a taxi.",
+        "After customs, turn left to catch a taxi.",
+        "After customs, turn left for taxis.",
+        "Turn left after customs to get a taxi.",
+        "Turn left after customs to take a taxi.",
+        "After going through customs, turn left to take a taxi.",
+        "After you go through customs, turn left for the taxis."
+      ],
+      "avoid": [],
+      "target": [
+        "customs"
+      ],
+      "reviewWords": [
+        "customs"
+      ],
+      "tiles": [
+        "after",
+        "customs",
+        "turn",
+        "left",
+        "for",
+        "the",
+        "taxis"
+      ],
+      "extraTiles": [
+        "turns",
+        "leave"
+      ],
+      "cloze": {
+        "stem": "After customs, ___ left for the taxis.",
+        "answer": "turn",
+        "distractors": [
+          "turns",
+          "turning",
+          "to turn"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "The suitcase I lost was in another terminal.",
+      "cn": "我丢的行李箱在另一个航站楼。",
+      "altEn": [
+        "The suitcase that I lost was in another terminal.",
+        "The suitcase which I lost was in another terminal.",
+        "The case I lost was in another terminal.",
+        "The suitcase I lost was at another terminal.",
+        "The suitcase I lost was in a different terminal.",
+        "The suitcase I lost is in another terminal."
+      ],
+      "avoid": [],
+      "target": [
+        "suitcase",
+        "terminal"
+      ],
+      "reviewWords": [
+        "suitcase",
+        "terminal"
+      ],
+      "tiles": [
+        "the",
+        "suitcase",
+        "I",
+        "lost",
+        "was",
+        "in",
+        "another",
+        "terminal"
+      ],
+      "extraTiles": [
+        "others",
+        "who"
+      ],
+      "cloze": {
+        "stem": "The suitcase I lost was in ___ terminal.",
+        "answer": "another",
+        "distractors": [
+          "others",
+          "together",
+          "each other"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "We said goodbye at security.",
+      "cn": "我们在安检口道了别。",
+      "altEn": [
+        "We said our goodbyes at security.",
+        "We said bye at security.",
+        "We said goodbye to each other at security."
+      ],
+      "avoid": [],
+      "target": [
+        "security"
+      ],
+      "reviewWords": [
+        "security"
+      ],
+      "tiles": [
+        "we",
+        "said",
+        "goodbye",
+        "at",
+        "security"
+      ],
+      "extraTiles": [
+        "told",
+        "saying"
+      ],
+      "cloze": {
+        "stem": "We ___ goodbye at security.",
+        "answer": "said",
+        "distractors": [
+          "told",
+          "spoke",
+          "say"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "at-the-airport.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "Thanks to the delay, I finished my book.",
+      "cn": "多亏航班延误，我把书看完了。",
+      "altEn": [
+        "I finished my book thanks to the delay.",
+        "Because of the delay, I finished my book.",
+        "I finished my book because of the delay.",
+        "Thanks to the delay, I finished reading my book.",
+        "Thanks to the flight delay, I finished my book."
+      ],
+      "avoid": [],
+      "target": [
+        "delay"
+      ],
+      "reviewWords": [
+        "delay"
+      ],
+      "tiles": [
+        "thanks",
+        "to",
+        "the",
+        "delay",
+        "I",
+        "finished",
+        "my",
+        "book"
+      ],
+      "extraTiles": [
+        "thank",
+        "of"
+      ],
+      "cloze": {
+        "stem": "___ to the delay, I finished my book.",
+        "answer": "Thanks",
+        "distractors": [
+          "Thank",
+          "Thankful",
+          "Please"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

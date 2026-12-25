@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "id": "sing-sang-sung.st1",
+  "unit": "sing-sang-sung",
+  "title": "The Seagull and the Sandwich",
+  "titleCn": "海鸥与三明治",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ruby",
+      "name": "Ruby"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "woman",
+      "name": "Woman"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Last Saturday, Ruby and her dad took an early bus to the sea.",
+      "cn": "上星期六，鲁比和爸爸坐早班车去了海边。"
+    },
+    {
+      "speaker": "dad",
+      "en": "I cut six sandwiches this morning. They're cheese, your favourite.",
+      "cn": "我今天早上切了六个三明治。奶酪的，你最爱吃的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruby put the bag on the sand and ran into the water.",
+      "cn": "鲁比把包放在沙滩上，跑进了水里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They swam for an hour and sang silly songs.",
+      "cn": "他们游了一个小时，还唱了些傻傻的歌。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "When they came back, the bag was open.",
+      "cn": "他们回来的时候，包开着。"
+    },
+    {
+      "speaker": "ruby",
+      "en": "Dad! There's only one sandwich!",
+      "cn": "爸爸！只剩一个三明治了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A fat seagull sat on a rock and looked at them.",
+      "cn": "一只胖海鸥蹲在礁石上看着他们。"
+    },
+    {
+      "speaker": "dad",
+      "en": "That bird ate our lunch!",
+      "cn": "那只鸟把我们的午饭吃了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ruby felt sorry for her dad, so she bought two ice lollies.",
+      "cn": "鲁比觉得爸爸怪可怜的，就买了两根冰棍。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then a woman with a small dog walked up to them.",
+      "cn": "这时，一个牵着小狗的女人走了过来。"
+    },
+    {
+      "speaker": "woman",
+      "en": "I'm so sorry. Is this your bag?",
+      "cn": "真对不起。这是你们的包吗？"
+    },
+    {
+      "speaker": "woman",
+      "en": "My dog ran away and took five sandwiches.",
+      "cn": "我的狗跑开了，叼走了五个三明治。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The little dog looked at the sand. The seagull looked at Dad.",
+      "cn": "小狗低头看着沙子，海鸥看着爸爸。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Sorry, my friend. I was wrong about you.",
+      "cn": "对不起，朋友，我错怪你了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The woman bought them fish and chips, and they all ate together.",
+      "cn": "女人请他们吃炸鱼薯条，大家坐在一起吃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad gave the last sandwich to the seagull.",
+      "cn": "爸爸把最后一个三明治给了海鸥。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "sing-sang-sung.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他们走了一个小时，还唱了些傻傻的歌。",
+        "他们游了一个小时，还跳了一会儿舞。",
+        "他们游了一个小时，还唱了些傻傻的歌。"
+      ],
+      "answer": "他们游了一个小时，还唱了些傻傻的歌。",
+      "hideLine": 4,
+      "explain": "swam 是 swim 的过去式，sang 是 sing 的过去式。"
+    },
+    {
+      "id": "sing-sang-sung.st1.c2",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "爸爸觉得午饭去哪儿了？",
+      "options": [
+        "He left it on the bus.",
+        "A seagull ate it.",
+        "Ruby ate it."
+      ],
+      "answer": "A seagull ate it.",
+      "explain": "他说 That bird ate our lunch，that bird 就是那只海鸥。"
+    },
+    {
+      "id": "sing-sang-sung.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "三明治到底是谁拿走的？",
+      "options": [
+        "The woman",
+        "The dog",
+        "The seagull"
+      ],
+      "answer": "The dog",
+      "explain": "女人说 My dog ... took five sandwiches。"
+    },
+    {
+      "id": "sing-sang-sung.st1.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I was",
+        "Sorry,",
+        "about you.",
+        "my friend.",
+        "wrong"
+      ],
+      "answers": [
+        "Sorry, my friend. I was wrong about you."
+      ],
+      "hideLine": 14,
+      "explain": "先说 Sorry，再说错怪了谁：wrong about you。"
+    },
+    {
+      "id": "sing-sang-sung.st1.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "爸爸为什么把三明治给海鸥？",
+      "options": [
+        "The seagull was small.",
+        "He didn't like cheese.",
+        "He wanted to say sorry."
+      ],
+      "answer": "He wanted to say sorry.",
+      "explain": "他错怪了海鸥，想表示歉意。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "seagull",
+      "cn": "海鸥"
+    },
+    {
+      "word": "sandwich",
+      "cn": "三明治"
+    },
+    {
+      "word": "ice lolly",
+      "cn": "冰棍"
+    },
+    {
+      "word": "rock",
+      "cn": "礁石；岩石"
+    },
+    {
+      "word": "silly",
+      "cn": "傻乎乎的"
+    }
+  ]
+}

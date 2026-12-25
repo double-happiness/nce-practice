@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "id": "table-for-two.st1",
+  "unit": "table-for-two",
+  "title": "Happy Birthday, Rosa",
+  "titleCn": "生日快乐，罗莎",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ken",
+      "name": "Ken"
+    },
+    {
+      "id": "amy",
+      "name": "Amy"
+    },
+    {
+      "id": "waitress",
+      "name": "Waitress"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ken and Amy are at a small restaurant. They have table six.",
+      "cn": "肯和埃米在一家小餐馆里，坐在六号桌。"
+    },
+    {
+      "speaker": "ken",
+      "en": "I'll have the steak, and my wife will have the fish.",
+      "cn": "我要牛排，我太太要鱼。"
+    },
+    {
+      "speaker": "waitress",
+      "en": "Of course. Would you like any side dishes?",
+      "cn": "好的。要点什么配菜吗？"
+    },
+    {
+      "speaker": "amy",
+      "en": "No, thanks. Could we have some tap water, please?",
+      "cn": "不用了，谢谢。能给我们一些白水吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Half an hour later, the waitress brings two huge vegan pizzas.",
+      "cn": "半小时后，女服务员端来两个巨大的纯素披萨。"
+    },
+    {
+      "speaker": "ken",
+      "en": "I'm sorry, but this isn't what we ordered.",
+      "cn": "不好意思，这不是我们点的。"
+    },
+    {
+      "speaker": "waitress",
+      "en": "Oh! I'm so sorry. It's my first night here.",
+      "cn": "哎呀！真对不起，今天是我第一天晚上上班。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She takes the pizzas away. Then all the lights go out.",
+      "cn": "她把披萨端走了。接着，灯全灭了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The waitress comes back with a big chocolate cake and starts to sing.",
+      "cn": "女服务员捧着一个大巧克力蛋糕回来，唱起了歌。"
+    },
+    {
+      "speaker": "waitress",
+      "en": "Happy birthday, dear Rosa!",
+      "cn": "生日快乐，亲爱的罗莎！"
+    },
+    {
+      "speaker": "amy",
+      "en": "It's beautiful, but I'm not Rosa.",
+      "cn": "真漂亮，可我不是罗莎。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An old woman at table nine puts up her hand.",
+      "cn": "九号桌的一位老太太举起了手。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "I'm Rosa. I think you're looking for me.",
+      "cn": "我是罗莎，我想你在找我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The waitress's face goes red. She wants to run away.",
+      "cn": "女服务员的脸红了，她真想跑掉。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Don't worry, dear. I'm alone tonight, and this cake is too big for me.",
+      "cn": "别担心，亲爱的。我今晚一个人，这蛋糕对我来说太大了。"
+    },
+    {
+      "speaker": "amy",
+      "en": "Then come and sit with us!",
+      "cn": "那就过来跟我们一起坐吧！"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Thank you! And let's get a fork for the waitress, too.",
+      "cn": "谢谢！也给这位服务员拿把叉子吧。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "table-for-two.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "埃米晚饭要吃什么？",
+      "options": [
+        "牛排",
+        "鱼",
+        "披萨"
+      ],
+      "answer": "鱼",
+      "explain": "肯说 my wife will have the fish。"
+    },
+    {
+      "id": "table-for-two.st1.c2",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "takes",
+        "She",
+        "away.",
+        "the pizzas"
+      ],
+      "answers": [
+        "She takes the pizzas away."
+      ],
+      "hideLine": 8,
+      "explain": "先说 takes the pizzas，away 放在最后。"
+    },
+    {
+      "id": "table-for-two.st1.c3",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "真漂亮，我就是罗莎。",
+        "真漂亮，可我不是罗莎。",
+        "真好吃，可我不是罗莎。"
+      ],
+      "answer": "真漂亮，可我不是罗莎。",
+      "hideLine": 11,
+      "explain": "beautiful 是“漂亮”，I'm not Rosa 是“我不是罗莎”。"
+    },
+    {
+      "id": "table-for-two.st1.c4",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "蛋糕本来是给哪一桌的？",
+      "options": [
+        "六号桌",
+        "九号桌",
+        "前台"
+      ],
+      "answer": "九号桌",
+      "explain": "真正的罗莎坐在九号桌。"
+    },
+    {
+      "id": "table-for-two.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "罗莎对女服务员的态度怎么样？",
+      "options": [
+        "很生气",
+        "很友善",
+        "不想理她"
+      ],
+      "answer": "很友善",
+      "explain": "她让服务员别担心，还请她一起吃蛋糕。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "huge",
+      "cn": "巨大的"
+    },
+    {
+      "word": "go out",
+      "cn": "（灯）熄灭"
+    },
+    {
+      "word": "put up your hand",
+      "cn": "举手"
+    },
+    {
+      "word": "alone",
+      "cn": "独自"
+    }
+  ]
+}

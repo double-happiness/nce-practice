@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "get-on-get-off",
+  "points": [
+    {
+      "id": "get-on-get-off.g1",
+      "title": "公交、火车：get on / get off",
+      "explain": "上下公交车、火车、电车、飞机，用 get on 和 get off。这些车厢大，人可以站着走动。中文说“下车”，但英语用 off，不用 down。后面可以接车，也可以不接：We get off here.",
+      "pattern": "get on / get off +（bus / train / tram / plane）",
+      "examples": [
+        {
+          "en": "Six people got on the bus.",
+          "cn": "六个人上了公交车。"
+        },
+        {
+          "en": "We get off at the museum.",
+          "cn": "我们在博物馆下车。"
+        },
+        {
+          "en": "She got on the plane with a tiny bag.",
+          "cn": "她带着一个小小的包上了飞机。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "We get down the bus here.",
+          "right": "We get off the bus here.",
+          "why": "“下公交车”用 get off，不用 get down。"
+        },
+        {
+          "wrong": "I got up the train at noon.",
+          "right": "I got on the train at noon.",
+          "why": "“上火车”是 get on；get up 是“起床”。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "get-on-get-off.g1.q1",
+          "stem": "This is our stop. Let's ___ the bus.",
+          "cn": "我们下车吧。",
+          "options": [
+            "get down",
+            "get on",
+            "get up",
+            "get off"
+          ],
+          "answer": "get off",
+          "explain": "到站下公交车用 get off。"
+        },
+        {
+          "id": "get-on-get-off.g1.q2",
+          "stem": "He ran fast and got ___ the train at the last minute.",
+          "cn": "他最后一刻上了火车。",
+          "options": [
+            "off",
+            "down",
+            "on",
+            "up"
+          ],
+          "answer": "on",
+          "explain": "上火车用 get on。"
+        },
+        {
+          "id": "get-on-get-off.g1.q3",
+          "stem": "Which stop do I get ___ at for the park?",
+          "cn": "去公园我在哪站下？",
+          "options": [
+            "up",
+            "off",
+            "down",
+            "out"
+          ],
+          "answer": "off",
+          "explain": "在某站下车用 get off at。"
+        }
+      ],
+      "related": [
+        "短语动词"
+      ]
+    },
+    {
+      "id": "get-on-get-off.g2",
+      "title": "小汽车、出租车：get in / get out of",
+      "explain": "小汽车和出租车空间小，人要弯腰坐进去，所以用 get in（或 get into），下车用 get out of。后面不接车名时，只说 get out，不加 of：The driver got out.",
+      "pattern": "get in / into + 小汽车；get out of + 小汽车",
+      "examples": [
+        {
+          "en": "Get in the car, it's raining!",
+          "cn": "快上车，下雨了！"
+        },
+        {
+          "en": "They got out of the taxi at the hotel.",
+          "cn": "他们在酒店门口下了出租车。"
+        },
+        {
+          "en": "The door was stuck, so nobody could get out.",
+          "cn": "车门卡住了，谁也出不来。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He got on the taxi.",
+          "right": "He got in the taxi.",
+          "why": "出租车是小汽车，用 get in 或 get into。"
+        },
+        {
+          "wrong": "She got out the car.",
+          "right": "She got out of the car.",
+          "why": "后面接车时，要说 out of。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "get-on-get-off.g2.q1",
+          "stem": "The taxi is here. Please get ___.",
+          "cn": "出租车来了，请上车。",
+          "options": [
+            "in",
+            "on",
+            "up",
+            "off"
+          ],
+          "answer": "in",
+          "explain": "上出租车用 get in。"
+        },
+        {
+          "id": "get-on-get-off.g2.q2",
+          "stem": "Dad got out ___ the car and opened the gate.",
+          "cn": "",
+          "options": [
+            "off",
+            "from",
+            "to",
+            "of"
+          ],
+          "answer": "of",
+          "explain": "get out 后面接 the car，要加 of。"
+        },
+        {
+          "id": "get-on-get-off.g2.q3",
+          "stem": "Four of us got ___ my brother's small car.",
+          "cn": "我们四个人坐进了我哥哥的小汽车。",
+          "options": [
+            "up",
+            "off",
+            "into",
+            "on"
+          ],
+          "answer": "into",
+          "explain": "坐进小汽车用 get into。"
+        }
+      ],
+      "related": [
+        "短语动词"
+      ]
+    },
+    {
+      "id": "get-on-get-off.g3",
+      "title": "get back 和 get through",
+      "explain": "get back 表示“回来、回到”，接地点时用 to：get back to the hotel；但 home、here、there 前不加 to：get back home。get through 表示“穿过、通过”，后面直接接人群、车流、安检等。",
+      "pattern": "get back (to + 地点)；get through + 人群 / 车流 / 安检",
+      "examples": [
+        {
+          "en": "We got back to the hotel at midnight.",
+          "cn": "我们半夜回到了酒店。"
+        },
+        {
+          "en": "I'll call you when I get back.",
+          "cn": "我回来后给你打电话。"
+        },
+        {
+          "en": "The ambulance got through the traffic quickly.",
+          "cn": "救护车很快穿过了车流。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What time did you get back to home?",
+          "right": "What time did you get back home?",
+          "why": "home 前面不加 to。"
+        },
+        {
+          "wrong": "We got back the office at two.",
+          "right": "We got back to the office at two.",
+          "why": "回到某个地方，后面接名词时要加 to。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "get-on-get-off.g3.q1",
+          "stem": "She got back ___ the office after lunch.",
+          "cn": "",
+          "options": [
+            "home",
+            "to",
+            "at",
+            "in the"
+          ],
+          "answer": "to",
+          "explain": "接 the office，要用 get back to。"
+        },
+        {
+          "id": "get-on-get-off.g3.q2",
+          "stem": "The gate was narrow, but the van got ___.",
+          "cn": "门很窄，不过货车过去了。",
+          "options": [
+            "through",
+            "back",
+            "up",
+            "on"
+          ],
+          "answer": "through",
+          "explain": "“穿过、通过”是 get through。"
+        },
+        {
+          "id": "get-on-get-off.g3.q3",
+          "stem": "When did you get ___?",
+          "cn": "你们什么时候回到家的？",
+          "options": [
+            "back to home",
+            "home to",
+            "back at home to",
+            "back home"
+          ],
+          "answer": "back home",
+          "explain": "home 前不加 to。"
+        }
+      ],
+      "related": [
+        "短语动词"
+      ]
+    }
+  ]
+}

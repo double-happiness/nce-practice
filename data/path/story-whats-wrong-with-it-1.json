@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "id": "whats-wrong-with-it.st1",
+  "unit": "whats-wrong-with-it",
+  "title": "The Quiet Radio",
+  "titleCn": "不出声的收音机",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rose",
+      "name": "Rose"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ben has a small repair shop. Every Friday, old Rose comes in.",
+      "cn": "本开了一家小维修店。每个星期五，罗丝老太太都会来。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Good morning, Ben. There's something wrong with my radio.",
+      "cn": "早上好，本。我的收音机出毛病了。"
+    },
+    {
+      "speaker": "ben",
+      "en": "What's wrong with it this time?",
+      "cn": "这次是怎么了？"
+    },
+    {
+      "speaker": "rose",
+      "en": "It won't turn on.",
+      "cn": "它打不开。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben opened the radio. The batteries were the wrong way round.",
+      "cn": "本打开收音机，发现电池装反了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He fixed it in ten seconds, and they had a cup of tea.",
+      "cn": "他十秒钟就修好了，两个人喝了杯茶。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The next Friday, it was a lamp. The bulb was loose.",
+      "cn": "下一个星期五，是一盏灯，灯泡松了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then it was a clock. There was nothing wrong with it at all.",
+      "cn": "再后来是一个钟，它根本没有毛病。"
+    },
+    {
+      "speaker": "ben",
+      "en": "Rose, your clock works very well.",
+      "cn": "罗丝，您的钟好好的。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Oh, really? How strange! Shall we have some tea?",
+      "cn": "哦，真的吗？真奇怪！我们喝点茶吧？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben smiled. Rose didn't need to fix her clock. She needed a friend.",
+      "cn": "本笑了。罗丝不需要修钟，她需要一个朋友。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One Friday, Rose didn't come. Ben closed the shop and went to her house.",
+      "cn": "有个星期五，罗丝没来。本关了店，去了她家。"
+    },
+    {
+      "speaker": "rose",
+      "en": "Ben! The kitchen tap is leaking, and the sink is blocked!",
+      "cn": "本！厨房的水龙头在漏水，水槽也堵了！"
+    },
+    {
+      "speaker": "rose",
+      "en": "This time there's really something wrong!",
+      "cn": "这次是真的出毛病了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben found a plunger and a screwdriver. An hour later, the floor was dry.",
+      "cn": "本找来搋子和螺丝刀。一个小时后，地板干了。"
+    },
+    {
+      "speaker": "rose",
+      "en": "How much do I need to pay you?",
+      "cn": "我得付你多少钱？"
+    },
+    {
+      "speaker": "ben",
+      "en": "One cup of tea, please. And come on Friday. My radio has stopped working.",
+      "cn": "一杯茶就行。星期五过来吧，我的收音机不响了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "whats-wrong-with-it.st1.c1",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "收音机出了什么问题？",
+      "options": [
+        "The batteries were the wrong way round.",
+        "It fell in the sink.",
+        "It was full of rust."
+      ],
+      "answer": "The batteries were the wrong way round.",
+      "explain": "the wrong way round 就是方向装反了。"
+    },
+    {
+      "id": "whats-wrong-with-it.st1.c2",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "再后来是一盏灯，它根本没有毛病。",
+        "再后来是一个钟，它的电池没电了。",
+        "再后来是一个钟，它根本没有毛病。"
+      ],
+      "answer": "再后来是一个钟，它根本没有毛病。",
+      "hideLine": 8,
+      "explain": "nothing wrong with it 是“没有毛病”。"
+    },
+    {
+      "id": "whats-wrong-with-it.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "罗丝为什么总来店里？",
+      "options": [
+        "She wants to talk to someone.",
+        "She wants a job.",
+        "She wants to sell her clock."
+      ],
+      "answer": "She wants to talk to someone.",
+      "explain": "她真正需要的是朋友。"
+    },
+    {
+      "id": "whats-wrong-with-it.st1.c4",
+      "afterLine": 14,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "wrong!",
+        "there's really",
+        "something",
+        "This time"
+      ],
+      "answers": [
+        "This time there's really something wrong!"
+      ],
+      "hideLine": 14,
+      "explain": "wrong 放在 something 后面。"
+    },
+    {
+      "id": "whats-wrong-with-it.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "本为什么请罗丝星期五来？",
+      "options": [
+        "He can't fix radios.",
+        "He needs a new sink.",
+        "He wants to see her again."
+      ],
+      "answer": "He wants to see her again.",
+      "explain": "他会修东西，这是请她来做客的借口。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "repair shop",
+      "cn": "维修店"
+    },
+    {
+      "word": "battery",
+      "cn": "电池"
+    },
+    {
+      "word": "loose",
+      "cn": "松动的"
+    },
+    {
+      "word": "leak",
+      "cn": "漏水"
+    },
+    {
+      "word": "plunger",
+      "cn": "马桶搋子"
+    }
+  ]
+}

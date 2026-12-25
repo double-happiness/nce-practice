@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "id": "look-for-look-after.st1",
+  "unit": "look-for-look-after",
+  "title": "Looking After Button",
+  "titleCn": "照看小纽扣",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ivy",
+      "name": "Ivy"
+    },
+    {
+      "id": "cole",
+      "name": "Mrs Cole"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ivy needed some money, so she answered an advert: \"Babysitter for Button. Two hours.\"",
+      "cn": "艾薇需要钱，就回复了一则广告：“为小纽扣找临时保姆，两小时。”"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But she was nervous. She didn't know anything about babies.",
+      "cn": "可是她很紧张，她对宝宝一无所知。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So she looked it up online and read for three hours.",
+      "cn": "于是她上网查，看了三个小时。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Saturday, Mrs Cole opened the door in her best hat.",
+      "cn": "星期六，科尔太太戴着她最好的帽子开了门。"
+    },
+    {
+      "speaker": "cole",
+      "en": "Button is asleep in the pram. His dummy is on the table.",
+      "cn": "小纽扣在婴儿车里睡着了，他的安抚奶嘴在桌上。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Don't worry. I'll look after him.",
+      "cn": "别担心，我会照顾他的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Cole left. Ivy sat down and didn't move for twenty minutes.",
+      "cn": "科尔太太走了。艾薇坐下来，二十分钟一动不动。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she looked in the pram. It was empty!",
+      "cn": "然后她看了看婴儿车，里面是空的！"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Button? Where are you?",
+      "cn": "小纽扣？你在哪里？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She looked for him under the table, behind the sofa and in the bath.",
+      "cn": "她在桌子底下、沙发后面和浴缸里到处找他。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Suddenly, she heard a noise in the kitchen. Someone was eating biscuits.",
+      "cn": "突然，她听到厨房里有声音，有谁在吃饼干。"
+    },
+    {
+      "speaker": "ivy",
+      "en": "But babies can't open cupboards!",
+      "cn": "可是宝宝不会开橱柜呀！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She looked round the door. A small brown dog was sitting there with a biscuit in his mouth.",
+      "cn": "她往门里一看，一只棕色小狗坐在那里，嘴里叼着一块饼干。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "There was a name on his collar: Button.",
+      "cn": "他的项圈上写着名字：小纽扣。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At four, Mrs Cole came home. Ivy and Button were asleep on the sofa.",
+      "cn": "四点，科尔太太回来了。艾薇和小纽扣在沙发上睡着了。"
+    },
+    {
+      "speaker": "cole",
+      "en": "You're wonderful with him! Do you look after babies, too?",
+      "cn": "你和他处得真好！你也照看宝宝吗？"
+    },
+    {
+      "speaker": "ivy",
+      "en": "Not yet. But I've read a lot about them!",
+      "cn": "还没有，不过我读了很多这方面的东西！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "look-for-look-after.st1.c1",
+      "afterLine": 3,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "looked it up",
+        "online and read",
+        "for three hours.",
+        "So she"
+      ],
+      "answers": [
+        "So she looked it up online and read for three hours."
+      ],
+      "hideLine": 3,
+      "explain": "look up 可以拆开，it 放在中间。"
+    },
+    {
+      "id": "look-for-look-after.st1.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "小纽扣在婴儿床里玩，他的安抚奶嘴在地上。",
+        "小纽扣在婴儿车里哭，他的帽子在桌上。",
+        "小纽扣在婴儿车里睡着了，他的安抚奶嘴在桌上。"
+      ],
+      "answer": "小纽扣在婴儿车里睡着了，他的安抚奶嘴在桌上。",
+      "hideLine": 5,
+      "explain": "asleep in the pram 是“在婴儿车里睡着了”。"
+    },
+    {
+      "id": "look-for-look-after.st1.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "艾薇为什么着急？",
+      "options": [
+        "The dummy was broken.",
+        "The pram was empty.",
+        "Mrs Cole was late."
+      ],
+      "answer": "The pram was empty.",
+      "explain": "她往婴儿车里一看，It was empty。"
+    },
+    {
+      "id": "look-for-look-after.st1.c4",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "小纽扣到底是谁？",
+      "options": [
+        "A small dog",
+        "A little boy",
+        "A brown cat"
+      ],
+      "answer": "A small dog",
+      "explain": "厨房里吃饼干的是一只棕色小狗。"
+    },
+    {
+      "id": "look-for-look-after.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "艾薇照看过宝宝吗？",
+      "options": [
+        "Yes, she looks after two babies.",
+        "Yes, but she didn't like it.",
+        "No, but she has read about them."
+      ],
+      "answer": "No, but she has read about them.",
+      "explain": "她说 Not yet，只是读过很多资料。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "babysitter",
+      "cn": "临时保姆"
+    },
+    {
+      "word": "pram",
+      "cn": "婴儿车"
+    },
+    {
+      "word": "dummy",
+      "cn": "安抚奶嘴"
+    },
+    {
+      "word": "look after",
+      "cn": "照顾"
+    },
+    {
+      "word": "collar",
+      "cn": "项圈"
+    }
+  ]
+}

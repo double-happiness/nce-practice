@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "calling-an-office.st1",
+  "unit": "calling-an-office",
+  "title": "Extension Twenty-Four",
+  "titleCn": "24号分机",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "receptionist",
+      "name": "Receptionist"
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It is Nina's first day at a big office. Her computer doesn't work.",
+      "cn": "这是妮娜在一家大公司上班的第一天，她的电脑坏了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She doesn't know anyone, so she calls the receptionist.",
+      "cn": "她谁也不认识，就打电话给前台。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Hello, this is Nina on the sixth floor. Can I speak to someone about my computer?",
+      "cn": "你好，我是七楼的妮娜。我电脑有问题，能找谁说一下吗？"
+    },
+    {
+      "speaker": "receptionist",
+      "en": "Of course. You need Ravi, on extension twenty-four. Hold on, please.",
+      "cn": "当然可以。你要找拉维，24号分机。请稍等。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nina waits. A phone rings behind her, but nobody answers it.",
+      "cn": "妮娜等着。她身后有部电话响了，但没人接。"
+    },
+    {
+      "speaker": "receptionist",
+      "en": "I'm sorry, he isn't at his desk. Would you like to leave a message?",
+      "cn": "抱歉，他不在座位上。你要留言吗？"
+    },
+    {
+      "speaker": "nina",
+      "en": "No, thank you. I'll call back.",
+      "cn": "不用了，谢谢。我再打来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She gets a coffee and tries again. This time, a man answers.",
+      "cn": "她去倒了杯咖啡，又打了一次。这次有个男人接了。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "Hello, this is Ravi. How can I help?",
+      "cn": "你好，我是拉维。有什么能帮你的？"
+    },
+    {
+      "speaker": "nina",
+      "en": "Hi, Ravi. My screen is black, and I have a meeting at ten.",
+      "cn": "嗨，拉维。我的屏幕黑了，可我十点要开会。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "Sorry, you have to speak up. A woman near me is talking very loudly.",
+      "cn": "抱歉，你得大声点。我旁边有个女的说话特别响。"
+    },
+    {
+      "speaker": "nina",
+      "en": "That's funny. There's a loud man near me, too.",
+      "cn": "真巧，我旁边也有个说话很响的男的。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "Which floor are you on?",
+      "cn": "你在几楼？"
+    },
+    {
+      "speaker": "nina",
+      "en": "The sixth, next to the window.",
+      "cn": "七楼，靠窗。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It goes very quiet. Slowly, they both turn round.",
+      "cn": "一下子安静了。两个人慢慢地转过身来。"
+    },
+    {
+      "speaker": "ravi",
+      "en": "Hello, Nina. You can put the phone down now.",
+      "cn": "你好，妮娜。现在可以挂电话了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "calling-an-office.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "妮娜为什么要找拉维？",
+      "options": [
+        "开会要迟到了",
+        "电脑坏了",
+        "电话坏了"
+      ],
+      "answer": "电脑坏了",
+      "explain": "她说想找人问电脑的事，前台让她找拉维。"
+    },
+    {
+      "id": "calling-an-office.st1.c2",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "you like",
+        "a message?",
+        "to",
+        "Would",
+        "leave"
+      ],
+      "answers": [
+        "Would you like to leave a message?"
+      ],
+      "hideLine": 6,
+      "explain": "Would you like to 后面接动词原形 leave。"
+    },
+    {
+      "id": "calling-an-office.st1.c3",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "好的，谢谢。我等一等。",
+        "不用了，谢谢。请他打给我。",
+        "不用了，谢谢。我再打来。"
+      ],
+      "answer": "不用了，谢谢。我再打来。",
+      "hideLine": 7,
+      "explain": "I'll call back 是“我再打来”。"
+    },
+    {
+      "id": "calling-an-office.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "拉维为什么听不清？",
+      "options": [
+        "线路不好",
+        "旁边有人说话很响",
+        "他在开会"
+      ],
+      "answer": "旁边有人说话很响",
+      "explain": "他说 A woman near me is talking very loudly。"
+    },
+    {
+      "id": "calling-an-office.st1.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "拉维其实在哪里？",
+      "options": [
+        "就在妮娜身后",
+        "在前台旁边",
+        "在另一栋楼"
+      ],
+      "answer": "就在妮娜身后",
+      "explain": "两人都转过身来，就见到了对方。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "screen",
+      "cn": "屏幕"
+    },
+    {
+      "word": "loudly",
+      "cn": "大声地"
+    },
+    {
+      "word": "turn round",
+      "cn": "转过身"
+    },
+    {
+      "word": "desk",
+      "cn": "办公桌"
+    }
+  ]
+}

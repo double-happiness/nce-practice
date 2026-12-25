@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "id": "did-or-have-done.st1",
+  "unit": "did-or-have-done",
+  "title": "The Wrong Good News",
+  "titleCn": "弄错的喜讯",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "helen",
+      "name": "Helen"
+    },
+    {
+      "id": "jack",
+      "name": "Jack"
+    },
+    {
+      "id": "amy",
+      "name": "Amy"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Helen and Jack were at university together. They met again on a train.",
+      "cn": "海伦和杰克是大学同学。他们在火车上又遇见了。"
+    },
+    {
+      "speaker": "helen",
+      "en": "Jack! I haven't seen you since we graduated!",
+      "cn": "杰克！毕业以后我就没见过你了！"
+    },
+    {
+      "speaker": "jack",
+      "en": "Helen! Are you still in touch with our old friends?",
+      "cn": "海伦！你跟老朋友们还有联系吗？"
+    },
+    {
+      "speaker": "helen",
+      "en": "Only Amy. She moved house last month.",
+      "cn": "只有埃米。她上个月搬家了。"
+    },
+    {
+      "speaker": "jack",
+      "en": "I saw a photo of her yesterday. She was holding a newborn baby!",
+      "cn": "我昨天看到她的一张照片，她抱着个刚出生的宝宝！"
+    },
+    {
+      "speaker": "helen",
+      "en": "A baby? She hasn't told me about a baby!",
+      "cn": "宝宝？她没跟我说过有宝宝！"
+    },
+    {
+      "speaker": "jack",
+      "en": "Perhaps she's been too busy. Let's buy her a present!",
+      "cn": "也许她太忙了。我们给她买份礼物吧！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They got off at the next station and bought a tiny yellow hat.",
+      "cn": "他们在下一站下了车，买了一顶小小的黄帽子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An hour later, they knocked on Amy's new door.",
+      "cn": "一个小时后，他们敲响了埃米新家的门。"
+    },
+    {
+      "speaker": "amy",
+      "en": "Helen! Jack! I haven't seen you two together for years!",
+      "cn": "海伦！杰克！好多年没见你们俩一起出现了！"
+    },
+    {
+      "speaker": "helen",
+      "en": "Congratulations! When was the baby born?",
+      "cn": "恭喜恭喜！宝宝什么时候出生的？"
+    },
+    {
+      "speaker": "amy",
+      "en": "What baby? I've never had a baby!",
+      "cn": "什么宝宝？我从来没生过孩子！"
+    },
+    {
+      "speaker": "jack",
+      "en": "But I saw you in a photo with one yesterday!",
+      "cn": "可我昨天看到你抱着宝宝的照片了！"
+    },
+    {
+      "speaker": "amy",
+      "en": "Oh, that's my sister's son! He was born on Sunday.",
+      "cn": "哦，那是我姐姐的儿子！他星期天出生的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everybody laughed, and Amy looked at the tiny hat.",
+      "cn": "大家都笑了，埃米看着那顶小帽子。"
+    },
+    {
+      "speaker": "amy",
+      "en": "It's lovely. But I have some news, too. I got engaged last night!",
+      "cn": "真可爱。不过我也有个消息：我昨晚订婚了！"
+    },
+    {
+      "speaker": "helen",
+      "en": "So we came on the right day after all!",
+      "cn": "看来我们还是来对了日子！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "did-or-have-done.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "埃米上个月做了什么？",
+      "options": [
+        "She moved house.",
+        "She graduated.",
+        "She got married."
+      ],
+      "answer": "She moved house.",
+      "explain": "海伦说 She moved house last month。"
+    },
+    {
+      "id": "did-or-have-done.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "宝宝？她没跟我说过要搬家！",
+        "宝宝？她昨天跟我说了宝宝的事！",
+        "宝宝？她没跟我说过有宝宝！"
+      ],
+      "answer": "宝宝？她没跟我说过有宝宝！",
+      "hideLine": 6,
+      "explain": "hasn't told me 是“还没告诉过我”。"
+    },
+    {
+      "id": "did-or-have-done.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "埃米说了什么？",
+      "options": [
+        "Her baby is asleep.",
+        "She doesn't have a baby.",
+        "Her baby was born yesterday."
+      ],
+      "answer": "She doesn't have a baby.",
+      "explain": "I've never had a baby 就是从没生过孩子。"
+    },
+    {
+      "id": "did-or-have-done.st1.c4",
+      "afterLine": 16,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "last",
+        "I got",
+        "engaged",
+        "night!"
+      ],
+      "answers": [
+        "I got engaged last night!"
+      ],
+      "hideLine": 16,
+      "explain": "说到 last night，用过去式 got，时间放在最后。"
+    },
+    {
+      "id": "did-or-have-done.st1.c5",
+      "afterLine": 17,
+      "kind": "choice",
+      "prompt": "他们最后为什么高兴？",
+      "options": [
+        "Amy is engaged.",
+        "Jack has a baby.",
+        "Amy has a new job."
+      ],
+      "answer": "Amy is engaged.",
+      "explain": "埃米说 I got engaged last night。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "graduate",
+      "cn": "毕业"
+    },
+    {
+      "word": "newborn",
+      "cn": "刚出生的"
+    },
+    {
+      "word": "engaged",
+      "cn": "订了婚的"
+    },
+    {
+      "word": "congratulations",
+      "cn": "恭喜"
+    },
+    {
+      "word": "tiny",
+      "cn": "极小的"
+    }
+  ]
+}

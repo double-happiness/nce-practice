@@ -790,6 +790,401 @@
       "answer": "我觉得这家店今天不开门。",
       "skill": "I don't think 的否定",
       "explain": "I don't think 后面的内容按否定理解：我觉得“不……”；today 是“今天”。"
+    },
+    {
+      "id": "pl.turn-it-on.1",
+      "unit": "turn-it-on",
+      "kind": "cloze",
+      "stem": "This programme is boring. Please turn ___.",
+      "cn": "这个节目很无聊，请把它关掉。",
+      "options": [
+        "off it",
+        "it off",
+        "it down",
+        "on it"
+      ],
+      "answer": "it off",
+      "skill": "代词放在短语动词中间",
+      "explain": "it 要放在 turn 和 off 中间；turn it down 是“调小”。"
+    },
+    {
+      "id": "pl.get-on-get-off.1",
+      "unit": "get-on-get-off",
+      "kind": "cloze",
+      "stem": "She paid the driver and got ___ the taxi.",
+      "cn": "她付了钱，下了出租车。",
+      "options": [
+        "off",
+        "down",
+        "out of",
+        "up"
+      ],
+      "answer": "out of",
+      "skill": "get off 与 get out of",
+      "explain": "从小汽车、出租车里出来用 get out of；get off 用于公交、火车，get down 不表示下车。"
+    },
+    {
+      "id": "pl.put-on-take-off.1",
+      "unit": "put-on-take-off",
+      "kind": "listen",
+      "speak": "Take off your wet socks and hang them up.",
+      "options": [
+        "把湿袜子穿上，再去外面。",
+        "把湿袜子脱下来挂好。",
+        "把湿袜子洗干净收好。",
+        "把湿外套脱下来挂好。"
+      ],
+      "answer": "把湿袜子脱下来挂好。",
+      "skill": "take off 与 hang up",
+      "explain": "take off 是“脱下”，hang up 是“挂起来”，socks 是“袜子”。"
+    },
+    {
+      "id": "pl.look-for-look-after.1",
+      "unit": "look-for-look-after",
+      "kind": "cloze",
+      "stem": "I looked everywhere, but I couldn't ___ my passport.",
+      "cn": "我到处都看了，就是没找到护照。",
+      "options": [
+        "find",
+        "look for",
+        "found",
+        "look after"
+      ],
+      "answer": "find",
+      "skill": "look for 与 find",
+      "explain": "说“找到”这个结果用 find，couldn't 后面用原形。"
+    },
+    {
+      "id": "pl.look-for-look-after.2",
+      "unit": "look-for-look-after",
+      "kind": "order",
+      "cn": "我的邻居照看我们的猫。",
+      "tiles": [
+        "after",
+        "neighbour",
+        "our",
+        "looks",
+        "my",
+        "cat"
+      ],
+      "answers": [
+        "My neighbour looks after our cat."
+      ],
+      "skill": "look after 不拆开",
+      "explain": "look after 不能拆开，照看的对象放在最后。"
+    },
+    {
+      "id": "pl.pick-up-drop-off.1",
+      "unit": "pick-up-drop-off",
+      "kind": "order",
+      "cn": "你能六点来接我吗？",
+      "tiles": [
+        "up",
+        "you",
+        "at",
+        "pick",
+        "can",
+        "six",
+        "me"
+      ],
+      "answers": [
+        "Can you pick me up at six?"
+      ],
+      "skill": "代词放在短语动词中间",
+      "explain": "me 要放在 pick 和 up 中间，时间放在最后。"
+    },
+    {
+      "id": "pl.break-down-run-out.1",
+      "unit": "break-down-run-out",
+      "kind": "listen",
+      "speak": "We've run out of milk, and the cheese has gone off.",
+      "options": [
+        "牛奶还有，奶酪吃完了。",
+        "牛奶变质了，奶酪也吃完了。",
+        "牛奶喝完了，奶酪也变质了。",
+        "牛奶喝完了，奶酪还很新鲜。"
+      ],
+      "answer": "牛奶喝完了，奶酪也变质了。",
+      "skill": "run out of 与 go off",
+      "explain": "run out of 是“用完”，食物 go off 是“变质”。"
+    },
+    {
+      "id": "pl.find-out-carry-on.1",
+      "unit": "find-out-carry-on",
+      "kind": "cloze",
+      "stem": "It started to snow, but they carried on ___.",
+      "cn": "下起了雪，可他们继续往前走。",
+      "options": [
+        "to walk",
+        "walk",
+        "walked",
+        "walking"
+      ],
+      "answer": "walking",
+      "skill": "carry on + -ing",
+      "explain": "carry on 后面的动词用 -ing。"
+    },
+    {
+      "id": "pl.at-the-airport.1",
+      "unit": "at-the-airport",
+      "kind": "cloze",
+      "stem": "The next flight to Cairo ___ at five past ten.",
+      "cn": "下一班去开罗的航班十点零五分起飞。",
+      "options": [
+        "leave",
+        "leaves",
+        "leaving",
+        "to leave"
+      ],
+      "answer": "leaves",
+      "skill": "时刻表用一般现在时",
+      "explain": "the next flight 是单数，排好的时间用一般现在时 leaves。"
+    },
+    {
+      "id": "pl.at-the-airport.2",
+      "unit": "at-the-airport",
+      "kind": "order",
+      "cn": "你弟弟得脱掉靴子吗？",
+      "tiles": [
+        "have to",
+        "his boots",
+        "does",
+        "take off",
+        "your brother"
+      ],
+      "answers": [
+        "Does your brother have to take off his boots?"
+      ],
+      "skill": "have to 的疑问句",
+      "explain": "主语是单数，用 Does 开头，后面回到 have to + 动词原形。"
+    },
+    {
+      "id": "pl.hotel-problems.1",
+      "unit": "hotel-problems",
+      "kind": "cloze",
+      "stem": "There isn't ___ milk in the fridge in our room.",
+      "cn": "我们房间的冰箱里没有牛奶。",
+      "options": [
+        "no",
+        "many",
+        "any",
+        "none"
+      ],
+      "answer": "any",
+      "skill": "There isn't any",
+      "explain": "isn't 已经表示否定，后面用 any；no 会变成双重否定。"
+    },
+    {
+      "id": "pl.hotel-problems.2",
+      "unit": "hotel-problems",
+      "kind": "listen",
+      "speak": "Could you send some clean sheets to room twelve?",
+      "options": [
+        "能给12号房送些干净床单吗？",
+        "我能去12号房拿干净床单吗？",
+        "能给20号房送些干净床单吗？",
+        "12号房的床单干净吗？"
+      ],
+      "answer": "能给12号房送些干净床单吗？",
+      "skill": "Could you + 动词原形",
+      "explain": "Could you send 是请对方送，room twelve 是12号房。"
+    },
+    {
+      "id": "pl.seeing-the-doctor.1",
+      "unit": "seeing-the-doctor",
+      "kind": "cloze",
+      "stem": "How long ___ this knee pain?",
+      "cn": "你膝盖痛多久了？",
+      "options": [
+        "do you have",
+        "have you had",
+        "are you having",
+        "did you had"
+      ],
+      "answer": "have you had",
+      "skill": "How long have you had",
+      "explain": "从过去一直痛到现在，用现在完成时 have you had。"
+    },
+    {
+      "id": "pl.bank-and-post-office.1",
+      "unit": "bank-and-post-office",
+      "kind": "order",
+      "cn": "她需要把这封信寄给她的老板。",
+      "tiles": [
+        "to send",
+        "to",
+        "she",
+        "this letter",
+        "her boss",
+        "needs"
+      ],
+      "answers": [
+        "She needs to send this letter to her boss."
+      ],
+      "skill": "need to 和 send ... to",
+      "explain": "needs to 后面接动词原形；东西在前时，人的前面要加 to。"
+    },
+    {
+      "id": "pl.returning-goods.1",
+      "unit": "returning-goods",
+      "kind": "cloze",
+      "stem": "I can't wear these boots. They aren't ___.",
+      "cn": "这双靴子我穿不了，不够大。",
+      "options": [
+        "enough big",
+        "big enough",
+        "too big enough",
+        "bigger enough"
+      ],
+      "answer": "big enough",
+      "skill": "形容词 + enough",
+      "explain": "enough 放在形容词原级后面：big enough。"
+    },
+    {
+      "id": "pl.calling-an-office.1",
+      "unit": "calling-an-office",
+      "kind": "listen",
+      "speak": "She's out. I'll ask her to call you tomorrow.",
+      "options": [
+        "她出去了，我会让她明天给你打电话。",
+        "她出去了，你明天再打给她吧。",
+        "她不在，她让我明天给你打电话。",
+        "她出去了，她明天会来找你。"
+      ],
+      "answer": "她出去了，我会让她明天给你打电话。",
+      "skill": "ask her to + 动词",
+      "explain": "ask her to call you 是“让她给你打电话”。"
+    },
+    {
+      "id": "pl.sing-sang-sung.1",
+      "unit": "sing-sang-sung",
+      "kind": "cloze",
+      "stem": "My brother ___ me to swim last summer.",
+      "cn": "去年夏天，我哥哥教会了我游泳。",
+      "options": [
+        "teach",
+        "teached",
+        "taught",
+        "teaches"
+      ],
+      "answer": "taught",
+      "skill": "不规则动词过去式",
+      "explain": "last summer 是过去的时间，teach 的过去式是 taught，不加 -ed。"
+    },
+    {
+      "id": "pl.did-or-have-done.1",
+      "unit": "did-or-have-done",
+      "kind": "cloze",
+      "stem": "Our neighbours ___ a dog since 2015.",
+      "cn": "我们邻居从2015年起就养着一只狗。",
+      "options": [
+        "have had",
+        "had",
+        "are having",
+        "have"
+      ],
+      "answer": "have had",
+      "skill": "since 与现在完成时",
+      "explain": "since 2015 从过去一直说到现在，用现在完成时 have had。"
+    },
+    {
+      "id": "pl.one-thing-after-another.1",
+      "unit": "one-thing-after-another",
+      "kind": "cloze",
+      "stem": "We ___ the shop when the lights went out.",
+      "cn": "灯灭的时候，我们正在给店里打扫卫生。",
+      "options": [
+        "were cleaning",
+        "are cleaning",
+        "was cleaning",
+        "clean"
+      ],
+      "answer": "were cleaning",
+      "skill": "过去进行时交代背景",
+      "explain": "灯灭时正在做的事用过去进行时，主语 we 配 were。"
+    },
+    {
+      "id": "pl.the-one-with-glasses.1",
+      "unit": "the-one-with-glasses",
+      "kind": "order",
+      "cn": "穿绿裙子的那位女士教数学。",
+      "tiles": [
+        "the woman",
+        "dress",
+        "teaches",
+        "in",
+        "the green",
+        "maths"
+      ],
+      "answers": [
+        "The woman in the green dress teaches maths."
+      ],
+      "skill": "in + 衣服说明是哪个人",
+      "explain": "先说 the woman，再用 in 接衣服，放在后面说明是哪一位。"
+    },
+    {
+      "id": "pl.what-the-town-is-like.1",
+      "unit": "what-the-town-is-like",
+      "kind": "listen",
+      "speak": "What does your grandpa's house look like?",
+      "options": [
+        "你爷爷想要什么样的房子？",
+        "你爷爷喜欢他的房子吗？",
+        "你爷爷的房子在哪里？",
+        "你爷爷的房子外观什么样？"
+      ],
+      "answer": "你爷爷的房子外观什么样？",
+      "skill": "look like 问外观",
+      "explain": "What does ... look like? 问的是样子，这里的 like 不是“喜欢”。"
+    },
+    {
+      "id": "pl.five-kinds-of-like.1",
+      "unit": "five-kinds-of-like",
+      "kind": "cloze",
+      "stem": "I'm tired, and I don't feel like ___ dinner.",
+      "cn": "我累了，不想做晚饭。",
+      "options": [
+        "cooked",
+        "to cook",
+        "cook",
+        "cooking"
+      ],
+      "answer": "cooking",
+      "skill": "feel like + -ing",
+      "explain": "feel like 后面接动词 -ing。"
+    },
+    {
+      "id": "pl.how-tall-how-deep.1",
+      "unit": "how-tall-how-deep",
+      "kind": "order",
+      "cn": "这座桥只有三米宽。",
+      "tiles": [
+        "this bridge",
+        "wide",
+        "is",
+        "only three",
+        "metres"
+      ],
+      "answers": [
+        "This bridge is only three metres wide."
+      ],
+      "skill": "数字 + 单位 + 形容词",
+      "explain": "顺序是数字、单位、形容词，wide 放在最后。"
+    },
+    {
+      "id": "pl.whats-wrong-with-it.1",
+      "unit": "whats-wrong-with-it",
+      "kind": "listen",
+      "speak": "The heating has stopped working again.",
+      "options": [
+        "暖气又坏了。",
+        "暖气从来没坏过。",
+        "暖气一直开着。",
+        "暖气又修好了。"
+      ],
+      "answer": "暖气又坏了。",
+      "skill": "stop working",
+      "explain": "has stopped working 是“不工作了，坏了”，again 是“又”。"
     }
   ]
 }

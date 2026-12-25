@@ -1,0 +1,2053 @@
+{
+  "format": 1,
+  "id": "seeing-the-doctor",
+  "title": "看病",
+  "cefr": "A2",
+  "grammar": [
+    "问病了多久：How long have you had ...?，回答用 for 或 since。",
+    "说病：have a cough / a rash；flu 前面用 the 或不加冠词。",
+    "听医嘱：should 是“应该”，mustn't 是“千万不能”，后面都接动词原形。"
+  ],
+  "words": [
+    {
+      "word": "flu",
+      "pos": "n.",
+      "cn": "流感",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "earache",
+      "pos": "n.",
+      "cn": "耳朵痛",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "stomach ache",
+      "pos": "n.",
+      "cn": "肚子痛",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "chest",
+      "pos": "n.",
+      "cn": "胸口；胸部",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "rash",
+      "pos": "n.",
+      "cn": "皮疹",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "symptom",
+      "pos": "n.",
+      "cn": "症状",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "allergy",
+      "pos": "n.",
+      "cn": "过敏",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "prescription",
+      "pos": "n.",
+      "cn": "处方",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "injection",
+      "pos": "n.",
+      "cn": "注射；打针",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "cough",
+      "pos": "n.",
+      "cn": "咳嗽",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "fever",
+      "pos": "n.",
+      "cn": "发烧",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "pain",
+      "pos": "n.",
+      "cn": "疼痛",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "medicine",
+      "pos": "n.",
+      "cn": "药",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "rest",
+      "pos": "v.",
+      "cn": "休息",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "appointment",
+      "pos": "n.",
+      "cn": "预约",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "nurse",
+      "pos": "n.",
+      "cn": "护士",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "How long have you had it?",
+      "cn": "你这样多久了？",
+      "level": 2
+    },
+    {
+      "en": "since last night",
+      "cn": "从昨晚开始",
+      "level": 2
+    },
+    {
+      "en": "have the flu",
+      "cn": "得流感",
+      "level": 1
+    },
+    {
+      "en": "a bad earache",
+      "cn": "耳朵痛得厉害",
+      "level": 1
+    },
+    {
+      "en": "a pain in my chest",
+      "cn": "胸口痛",
+      "level": 4
+    },
+    {
+      "en": "You mustn't scratch it.",
+      "cn": "千万别抓。",
+      "level": 1
+    },
+    {
+      "en": "on an empty stomach",
+      "cn": "空腹",
+      "level": 3
+    },
+    {
+      "en": "write a prescription",
+      "cn": "开处方",
+      "level": 3
+    },
+    {
+      "en": "feel better",
+      "cn": "感觉好些",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "seeing-the-doctor.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My son has an earache.",
+      "cn": "我儿子耳朵痛。",
+      "altEn": [
+        "My son has earache.",
+        "My son has got an earache.",
+        "My son has got earache.",
+        "My son's ear hurts.",
+        "My son has a pain in his ear.",
+        "My son has a sore ear."
+      ],
+      "avoid": [],
+      "target": [
+        "earache"
+      ],
+      "reviewWords": [
+        "earache"
+      ],
+      "tiles": [
+        "my",
+        "son",
+        "has",
+        "an",
+        "earache"
+      ],
+      "extraTiles": [
+        "a",
+        "have"
+      ],
+      "cloze": {
+        "stem": "My son has an ___.",
+        "answer": "earache",
+        "distractors": [
+          "ear",
+          "hurt",
+          "ill"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I think I have the flu.",
+      "cn": "我想我得了流感。",
+      "altEn": [
+        "I think I've got the flu.",
+        "I think I have flu.",
+        "I think I've got flu.",
+        "I think that I have the flu.",
+        "I think I've caught the flu.",
+        "I think I've caught flu."
+      ],
+      "avoid": [],
+      "target": [
+        "flu",
+        "have the flu"
+      ],
+      "reviewWords": [
+        "flu"
+      ],
+      "tiles": [
+        "I",
+        "think",
+        "I",
+        "have",
+        "the",
+        "flu"
+      ],
+      "extraTiles": [
+        "has",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I think I ___ the flu.",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "am",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "There's a rash on my arm.",
+      "cn": "我胳膊上起了皮疹。",
+      "altEn": [
+        "I have a rash on my arm.",
+        "I've got a rash on my arm.",
+        "There's a rash on my arms."
+      ],
+      "avoid": [],
+      "target": [
+        "rash"
+      ],
+      "reviewWords": [
+        "rash"
+      ],
+      "tiles": [
+        "there's",
+        "a",
+        "rash",
+        "on",
+        "my",
+        "arm"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "There's a ___ on my arm.",
+        "answer": "rash",
+        "distractors": [
+          "rush",
+          "race",
+          "rice"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My chest hurts when I run.",
+      "cn": "我跑步时胸口痛。",
+      "altEn": [
+        "When I run, my chest hurts.",
+        "My chest hurts when I'm running.",
+        "I have a pain in my chest when I run.",
+        "I get a pain in my chest when I run.",
+        "I have chest pain when I run.",
+        "I get chest pain when I run."
+      ],
+      "avoid": [],
+      "target": [
+        "chest"
+      ],
+      "reviewWords": [
+        "chest"
+      ],
+      "tiles": [
+        "my",
+        "chest",
+        "hurts",
+        "when",
+        "I",
+        "run"
+      ],
+      "extraTiles": [
+        "hurt",
+        "am"
+      ],
+      "cloze": {
+        "stem": "My ___ hurts when I run.",
+        "answer": "chest",
+        "distractors": [
+          "chess",
+          "check",
+          "cheese"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The baby has a stomach ache.",
+      "cn": "宝宝肚子痛。",
+      "altEn": [
+        "The baby has stomach ache.",
+        "The baby has got a stomach ache.",
+        "The baby has got stomach ache.",
+        "The baby's stomach hurts.",
+        "The baby has a tummy ache."
+      ],
+      "avoid": [],
+      "target": [
+        "stomach ache"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "baby",
+        "has",
+        "a",
+        "stomach",
+        "ache"
+      ],
+      "extraTiles": [
+        "have",
+        "hurts"
+      ],
+      "cloze": {
+        "stem": "The baby has a stomach ___.",
+        "answer": "ache",
+        "distractors": [
+          "hurt",
+          "hurts",
+          "ill"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "I have an allergy to nuts.",
+      "cn": "我对坚果过敏。",
+      "altEn": [
+        "I'm allergic to nuts.",
+        "I've got an allergy to nuts.",
+        "I have a nut allergy.",
+        "I've got a nut allergy."
+      ],
+      "avoid": [],
+      "target": [
+        "allergy"
+      ],
+      "reviewWords": [
+        "allergy"
+      ],
+      "tiles": [
+        "I",
+        "have",
+        "an",
+        "allergy",
+        "to",
+        "nuts"
+      ],
+      "extraTiles": [
+        "a",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I have an ___ to nuts.",
+        "answer": "allergy",
+        "distractors": [
+          "allergic",
+          "energy",
+          "angry"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Where exactly is the pain?",
+      "cn": "具体是哪里痛？",
+      "altEn": [
+        "Where is the pain exactly?",
+        "Where exactly does it hurt?",
+        "Where does it hurt exactly?",
+        "Exactly where is the pain?"
+      ],
+      "avoid": [],
+      "target": [
+        "pain"
+      ],
+      "reviewWords": [
+        "pain"
+      ],
+      "tiles": [
+        "where",
+        "exactly",
+        "is",
+        "the",
+        "pain"
+      ],
+      "extraTiles": [
+        "are",
+        "painful"
+      ],
+      "cloze": {
+        "stem": "Where exactly is the ___?",
+        "answer": "pain",
+        "distractors": [
+          "pains",
+          "paint",
+          "painful"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The nurse gave me an injection.",
+      "cn": "护士给我打了一针。",
+      "altEn": [
+        "The nurse gave an injection to me.",
+        "The nurse gave me a jab.",
+        "The nurse gave me a shot.",
+        "I got an injection from the nurse.",
+        "I had an injection from the nurse."
+      ],
+      "avoid": [],
+      "target": [
+        "nurse",
+        "injection"
+      ],
+      "reviewWords": [
+        "nurse",
+        "injection"
+      ],
+      "tiles": [
+        "the",
+        "nurse",
+        "gave",
+        "me",
+        "an",
+        "injection"
+      ],
+      "extraTiles": [
+        "a",
+        "I"
+      ],
+      "cloze": {
+        "stem": "The nurse gave me an ___.",
+        "answer": "injection",
+        "distractors": [
+          "invitation",
+          "information",
+          "instruction"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Here is your prescription.",
+      "cn": "这是您的处方。",
+      "altEn": [
+        "This is your prescription.",
+        "Here's the prescription for you."
+      ],
+      "avoid": [],
+      "target": [
+        "prescription"
+      ],
+      "reviewWords": [
+        "prescription"
+      ],
+      "tiles": [
+        "here",
+        "is",
+        "your",
+        "prescription"
+      ],
+      "extraTiles": [
+        "are",
+        "you"
+      ],
+      "cloze": {
+        "stem": "Here is your ___.",
+        "answer": "prescription",
+        "distractors": [
+          "description",
+          "present",
+          "permission"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "You should rest at home today.",
+      "cn": "你今天应该在家休息。",
+      "altEn": [
+        "Today you should rest at home.",
+        "You should stay at home and rest today.",
+        "You should have a rest at home today.",
+        "You should get some rest at home today."
+      ],
+      "avoid": [],
+      "target": [
+        "rest"
+      ],
+      "reviewWords": [
+        "rest"
+      ],
+      "tiles": [
+        "you",
+        "should",
+        "rest",
+        "at",
+        "home",
+        "today"
+      ],
+      "extraTiles": [
+        "resting",
+        "to"
+      ],
+      "cloze": {
+        "stem": "You should ___ at home today.",
+        "answer": "rest",
+        "distractors": [
+          "rests",
+          "resting",
+          "rested"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "How long have you had this cough?",
+      "cn": "你咳嗽多久了？",
+      "altEn": [
+        "How long have you had the cough?",
+        "How long have you had that cough?",
+        "How long have you had a cough?",
+        "How long have you been coughing?",
+        "How long have you had your cough?",
+        "How long has this cough lasted?"
+      ],
+      "avoid": [],
+      "target": [
+        "cough",
+        "How long have you had it?"
+      ],
+      "reviewWords": [
+        "cough"
+      ],
+      "tiles": [
+        "how",
+        "long",
+        "have",
+        "you",
+        "had",
+        "this",
+        "cough"
+      ],
+      "extraTiles": [
+        "has",
+        "do"
+      ],
+      "cloze": {
+        "stem": "How long have you ___ this cough?",
+        "answer": "had",
+        "distractors": [
+          "have",
+          "has",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I've had it since last night.",
+      "cn": "我从昨晚开始就这样了。",
+      "altEn": [
+        "I've been like this since last night.",
+        "I've had this since last night.",
+        "I've had it since yesterday evening.",
+        "It's been like this since last night.",
+        "I've felt like this since last night."
+      ],
+      "avoid": [],
+      "target": [
+        "since last night"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I've",
+        "had",
+        "it",
+        "since",
+        "last",
+        "night"
+      ],
+      "extraTiles": [
+        "for",
+        "ago"
+      ],
+      "cloze": {
+        "stem": "I've had it ___ last night.",
+        "answer": "since",
+        "distractors": [
+          "for",
+          "ago",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "She has had a fever for two days.",
+      "cn": "她发烧两天了。",
+      "altEn": [
+        "She has had a temperature for two days.",
+        "She has had a fever for two days now."
+      ],
+      "avoid": [],
+      "target": [
+        "fever"
+      ],
+      "reviewWords": [
+        "fever"
+      ],
+      "tiles": [
+        "she",
+        "has",
+        "had",
+        "a",
+        "fever",
+        "for",
+        "two",
+        "days"
+      ],
+      "extraTiles": [
+        "since",
+        "have"
+      ],
+      "cloze": {
+        "stem": "She has had a fever ___ two days.",
+        "answer": "for",
+        "distractors": [
+          "since",
+          "ago",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "You mustn't scratch the rash.",
+      "cn": "千万不能抓皮疹。",
+      "altEn": [
+        "You mustn't scratch that rash.",
+        "You mustn't scratch your rash.",
+        "Don't scratch the rash.",
+        "You can't scratch the rash."
+      ],
+      "avoid": [],
+      "target": [
+        "rash"
+      ],
+      "reviewWords": [
+        "rash"
+      ],
+      "tiles": [
+        "you",
+        "mustn't",
+        "scratch",
+        "the",
+        "rash"
+      ],
+      "extraTiles": [
+        "aren't",
+        "scratching"
+      ],
+      "cloze": {
+        "stem": "You ___ scratch the rash.",
+        "answer": "mustn't",
+        "distractors": [
+          "aren't",
+          "haven't",
+          "isn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Should I take this medicine with food?",
+      "cn": "这个药要跟饭一起吃吗？",
+      "altEn": [
+        "Do I have to take this medicine with food?",
+        "Do I need to take this medicine with food?",
+        "Do I take this medicine with food?",
+        "Should this medicine be taken with food?",
+        "Should I take this medicine with meals?",
+        "Do I need to take this medicine with meals?",
+        "Do I have to take this medicine with meals?",
+        "Do I take this medicine with meals?"
+      ],
+      "avoid": [],
+      "target": [
+        "medicine"
+      ],
+      "reviewWords": [
+        "medicine"
+      ],
+      "tiles": [
+        "should",
+        "I",
+        "take",
+        "this",
+        "medicine",
+        "with",
+        "food"
+      ],
+      "extraTiles": [
+        "takes",
+        "am"
+      ],
+      "cloze": {
+        "stem": "Should I ___ this medicine with food?",
+        "answer": "take",
+        "distractors": [
+          "wear",
+          "make",
+          "cook"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Do you have any allergies?",
+      "cn": "您对什么东西过敏吗？",
+      "altEn": [
+        "Have you got any allergies?",
+        "Are you allergic to anything?",
+        "Do you have an allergy?"
+      ],
+      "avoid": [],
+      "target": [
+        "allergy"
+      ],
+      "reviewWords": [
+        "allergy"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "have",
+        "any",
+        "allergies"
+      ],
+      "extraTiles": [
+        "allergic",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Do you have any ___?",
+        "answer": "allergies",
+        "distractors": [
+          "allergic",
+          "energies",
+          "colleagues"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "I'd like an appointment for tomorrow, please.",
+      "cn": "我想预约明天看病，谢谢。",
+      "altEn": [
+        "I'd like to make an appointment for tomorrow, please.",
+        "Could I have an appointment for tomorrow, please?",
+        "Could I make an appointment for tomorrow, please?",
+        "Could I get an appointment for tomorrow, please?",
+        "Can I have an appointment for tomorrow, please?",
+        "Can I make an appointment for tomorrow, please?",
+        "Can I get an appointment for tomorrow, please?",
+        "I'd like an appointment tomorrow, please.",
+        "I want to make an appointment for tomorrow, please.",
+        "I'd like to book an appointment for tomorrow, please.",
+        "I want to book an appointment for tomorrow, please.",
+        "Could I please make an appointment for tomorrow?",
+        "Can I please make an appointment for tomorrow?",
+        "Could I book an appointment for tomorrow, please?",
+        "Can I book an appointment for tomorrow, please?",
+        "May I make an appointment for tomorrow, please?",
+        "May I have an appointment for tomorrow, please?",
+        "I'd like an appointment for tomorrow, thank you.",
+        "I'd like to make an appointment for tomorrow, thank you.",
+        "I'd like to make an appointment for tomorrow, thanks."
+      ],
+      "avoid": [],
+      "target": [
+        "appointment"
+      ],
+      "reviewWords": [
+        "appointment"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "an",
+        "appointment",
+        "for",
+        "tomorrow",
+        "please"
+      ],
+      "extraTiles": [
+        "a",
+        "at"
+      ],
+      "cloze": {
+        "stem": "I'd like an ___ for tomorrow, please.",
+        "answer": "appointment",
+        "distractors": [
+          "apartment",
+          "agreement",
+          "advertisement"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "You shouldn't go to work with the flu.",
+      "cn": "得了流感就不该去上班。",
+      "altEn": [
+        "You shouldn't go to work if you have the flu.",
+        "You shouldn't go to work if you have flu.",
+        "You shouldn't go to work with flu.",
+        "You shouldn't go to work when you have the flu.",
+        "You shouldn't go to work when you have flu.",
+        "If you have the flu, you shouldn't go to work.",
+        "If you have flu, you shouldn't go to work."
+      ],
+      "avoid": [],
+      "target": [
+        "flu"
+      ],
+      "reviewWords": [
+        "flu"
+      ],
+      "tiles": [
+        "you",
+        "shouldn't",
+        "go",
+        "to",
+        "work",
+        "with",
+        "the",
+        "flu"
+      ],
+      "extraTiles": [
+        "aren't",
+        "going"
+      ],
+      "cloze": {
+        "stem": "You ___ go to work with the flu.",
+        "answer": "shouldn't",
+        "distractors": [
+          "aren't",
+          "haven't",
+          "wasn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "What are your symptoms?",
+      "cn": "你有什么症状？",
+      "altEn": [
+        "What symptoms do you have?",
+        "What symptoms have you got?"
+      ],
+      "avoid": [],
+      "target": [
+        "symptom"
+      ],
+      "reviewWords": [
+        "symptom"
+      ],
+      "tiles": [
+        "what",
+        "are",
+        "your",
+        "symptoms"
+      ],
+      "extraTiles": [
+        "is",
+        "you"
+      ],
+      "cloze": {
+        "stem": "What are your ___?",
+        "answer": "symptoms",
+        "distractors": [
+          "seasons",
+          "subjects",
+          "signals"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "Does your stomach ache get worse at night?",
+      "cn": "你的肚子痛到晚上会加重吗？",
+      "altEn": [
+        "Is your stomach ache worse at night?",
+        "Does your stomach ache become worse at night?",
+        "Does the stomach ache get worse at night?",
+        "Does your stomach hurt more at night?"
+      ],
+      "avoid": [],
+      "target": [
+        "stomach ache"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "does",
+        "your",
+        "stomach",
+        "ache",
+        "get",
+        "worse",
+        "at",
+        "night"
+      ],
+      "extraTiles": [
+        "worst",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Does your stomach ache get ___ at night?",
+        "answer": "worse",
+        "distractors": [
+          "worst",
+          "badly",
+          "better"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "The doctor listened to my chest.",
+      "cn": "医生听了听我的胸口。",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "chest"
+      ],
+      "reviewWords": [
+        "chest"
+      ],
+      "tiles": [
+        "the",
+        "doctor",
+        "listened",
+        "to",
+        "my",
+        "chest"
+      ],
+      "extraTiles": [
+        "at",
+        "heard"
+      ],
+      "cloze": {
+        "stem": "The doctor listened ___ my chest.",
+        "answer": "to",
+        "distractors": [
+          "at",
+          "for",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "She wrote me a prescription for the cough.",
+      "cn": "她给我开了治咳嗽的处方。",
+      "altEn": [
+        "She gave me a prescription for the cough.",
+        "She wrote a prescription for my cough.",
+        "She wrote me a prescription for my cough.",
+        "She gave me a prescription for my cough.",
+        "She wrote a prescription for me for the cough."
+      ],
+      "avoid": [],
+      "target": [
+        "prescription",
+        "cough",
+        "write a prescription"
+      ],
+      "reviewWords": [
+        "prescription",
+        "cough"
+      ],
+      "tiles": [
+        "she",
+        "wrote",
+        "me",
+        "a",
+        "prescription",
+        "for",
+        "the",
+        "cough"
+      ],
+      "extraTiles": [
+        "writing",
+        "at"
+      ],
+      "cloze": {
+        "stem": "She ___ me a prescription for the cough.",
+        "answer": "wrote",
+        "distractors": [
+          "write",
+          "written",
+          "writing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Take the medicine on an empty stomach.",
+      "cn": "这个药要空腹吃。",
+      "altEn": [
+        "Take this medicine on an empty stomach.",
+        "You should take the medicine on an empty stomach.",
+        "You should take this medicine on an empty stomach.",
+        "You have to take the medicine on an empty stomach.",
+        "You have to take this medicine on an empty stomach."
+      ],
+      "avoid": [],
+      "target": [
+        "medicine",
+        "on an empty stomach"
+      ],
+      "reviewWords": [
+        "medicine"
+      ],
+      "tiles": [
+        "take",
+        "the",
+        "medicine",
+        "on",
+        "an",
+        "empty",
+        "stomach"
+      ],
+      "extraTiles": [
+        "a",
+        "eat"
+      ],
+      "cloze": {
+        "stem": "Take the medicine on an ___ stomach.",
+        "answer": "empty",
+        "distractors": [
+          "hungry",
+          "free",
+          "full"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Did the injection hurt?",
+      "cn": "刚才打针疼吗？",
+      "altEn": [
+        "Was the injection painful?",
+        "Did it hurt when you had the injection?",
+        "Did the jab hurt?",
+        "Did the shot hurt?"
+      ],
+      "avoid": [],
+      "target": [
+        "injection"
+      ],
+      "reviewWords": [
+        "injection"
+      ],
+      "tiles": [
+        "did",
+        "the",
+        "injection",
+        "hurt"
+      ],
+      "extraTiles": [
+        "hurting",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Did the injection ___?",
+        "answer": "hurt",
+        "distractors": [
+          "hurts",
+          "hurting",
+          "painful"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Most of the symptoms went away after two days.",
+      "cn": "两天后，大部分症状都消失了。",
+      "altEn": [
+        "After two days, most of the symptoms went away.",
+        "Two days later, most of the symptoms went away.",
+        "Most of the symptoms went away two days later.",
+        "Most symptoms went away after two days.",
+        "After two days, most of the symptoms were gone.",
+        "Two days later, most of the symptoms were gone.",
+        "Most of the symptoms were gone after two days.",
+        "Most of the symptoms had gone after two days.",
+        "Two days later, most of the symptoms had gone.",
+        "Most of the symptoms disappeared after two days.",
+        "After two days, most of the symptoms disappeared.",
+        "Two days later, most of the symptoms disappeared.",
+        "Most of my symptoms went away after two days."
+      ],
+      "avoid": [],
+      "target": [
+        "symptom"
+      ],
+      "reviewWords": [
+        "symptom"
+      ],
+      "tiles": [
+        "most",
+        "of",
+        "the",
+        "symptoms",
+        "went",
+        "away",
+        "after",
+        "two",
+        "days"
+      ],
+      "extraTiles": [
+        "going",
+        "gone"
+      ],
+      "cloze": {
+        "stem": "Most of the symptoms ___ away after two days.",
+        "answer": "went",
+        "distractors": [
+          "go",
+          "going",
+          "goes"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Half my class has the flu this week.",
+      "cn": "这周我们班有一半人得了流感。",
+      "altEn": [
+        "Half of my class has the flu this week.",
+        "Half my class have the flu this week.",
+        "This week half my class has the flu.",
+        "Half my class has flu this week.",
+        "Half of my class has flu this week.",
+        "Half the class has the flu this week."
+      ],
+      "avoid": [],
+      "target": [
+        "flu"
+      ],
+      "reviewWords": [
+        "flu"
+      ],
+      "tiles": [
+        "half",
+        "my",
+        "class",
+        "has",
+        "the",
+        "flu",
+        "this",
+        "week"
+      ],
+      "extraTiles": [
+        "is",
+        "both"
+      ],
+      "cloze": {
+        "stem": "___ my class has the flu this week.",
+        "answer": "Half",
+        "distractors": [
+          "Whole",
+          "Few",
+          "Both"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is this rash from my new soap?",
+      "cn": "这皮疹是我的新香皂引起的吗？",
+      "altEn": [
+        "Is this rash caused by my new soap?",
+        "Is this rash because of my new soap?",
+        "Did my new soap cause this rash?",
+        "Did my new soap give me this rash?",
+        "Does this rash come from my new soap?",
+        "Did I get this rash from my new soap?",
+        "Was this rash caused by my new soap?"
+      ],
+      "avoid": [],
+      "target": [
+        "rash"
+      ],
+      "reviewWords": [
+        "rash"
+      ],
+      "tiles": [
+        "is",
+        "this",
+        "rash",
+        "from",
+        "my",
+        "new",
+        "soap"
+      ],
+      "extraTiles": [
+        "at",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Is this rash ___ my new soap?",
+        "answer": "from",
+        "distractors": [
+          "at",
+          "since",
+          "into"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "I couldn't sleep because of my earache.",
+      "cn": "我因为耳朵痛睡不着。",
+      "altEn": [
+        "Because of my earache, I couldn't sleep.",
+        "I couldn't sleep because of the earache.",
+        "I couldn't sleep because my ear hurt.",
+        "I couldn't sleep because I had an earache.",
+        "I couldn't sleep because I had earache.",
+        "My earache kept me awake.",
+        "I can't sleep because of my earache."
+      ],
+      "avoid": [],
+      "target": [
+        "earache"
+      ],
+      "reviewWords": [
+        "earache"
+      ],
+      "tiles": [
+        "I",
+        "couldn't",
+        "sleep",
+        "because",
+        "of",
+        "my",
+        "earache"
+      ],
+      "extraTiles": [
+        "so",
+        "sleeping"
+      ],
+      "cloze": {
+        "stem": "I couldn't sleep because ___ my earache.",
+        "answer": "of",
+        "distractors": [
+          "that",
+          "so",
+          "for"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The pain comes and goes.",
+      "cn": "这疼痛时有时无。",
+      "altEn": [
+        "The pain is on and off.",
+        "It hurts on and off."
+      ],
+      "avoid": [],
+      "target": [
+        "pain"
+      ],
+      "reviewWords": [
+        "pain"
+      ],
+      "tiles": [
+        "the",
+        "pain",
+        "comes",
+        "and",
+        "goes"
+      ],
+      "extraTiles": [
+        "come",
+        "go"
+      ],
+      "cloze": {
+        "stem": "The pain comes and ___.",
+        "answer": "goes",
+        "distractors": [
+          "go",
+          "going",
+          "gone"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "He has had this allergy since childhood.",
+      "cn": "他从小就有这种过敏。",
+      "altEn": [
+        "He has had this allergy since he was a child.",
+        "He has had this allergy since he was little.",
+        "He has had this allergy since he was young.",
+        "He has had this allergy since he was small.",
+        "He has had this allergy since he was a boy."
+      ],
+      "avoid": [],
+      "target": [
+        "allergy"
+      ],
+      "reviewWords": [
+        "allergy"
+      ],
+      "tiles": [
+        "he",
+        "has",
+        "had",
+        "this",
+        "allergy",
+        "since",
+        "childhood"
+      ],
+      "extraTiles": [
+        "for",
+        "have"
+      ],
+      "cloze": {
+        "stem": "He has had this allergy ___ childhood.",
+        "answer": "since",
+        "distractors": [
+          "for",
+          "at",
+          "when"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "If the fever doesn't go down, call me.",
+      "cn": "如果烧不退，就给我打电话。",
+      "altEn": [
+        "Call me if the fever doesn't go down.",
+        "If your fever doesn't go down, call me.",
+        "Call me if your fever doesn't go down.",
+        "If the fever doesn't come down, call me.",
+        "If the fever doesn't come down, ring me.",
+        "If the fever doesn't come down, phone me.",
+        "If the fever doesn't go down, ring me.",
+        "If the fever doesn't go down, phone me.",
+        "If the fever doesn't go down, give me a call.",
+        "If the fever doesn't go away, call me."
+      ],
+      "avoid": [],
+      "target": [
+        "fever"
+      ],
+      "reviewWords": [
+        "fever"
+      ],
+      "tiles": [
+        "if",
+        "the",
+        "fever",
+        "doesn't",
+        "go",
+        "down",
+        "call",
+        "me"
+      ],
+      "extraTiles": [
+        "don't",
+        "isn't"
+      ],
+      "cloze": {
+        "stem": "If the fever ___ go down, call me.",
+        "answer": "doesn't",
+        "distractors": [
+          "isn't",
+          "don't",
+          "hasn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "You mustn't drive after this injection.",
+      "cn": "打完这针后千万不能开车。",
+      "altEn": [
+        "After this injection, you mustn't drive.",
+        "You must not drive after having this injection.",
+        "You can't drive after this injection.",
+        "Don't drive after this injection."
+      ],
+      "avoid": [],
+      "target": [
+        "injection"
+      ],
+      "reviewWords": [
+        "injection"
+      ],
+      "tiles": [
+        "you",
+        "mustn't",
+        "drive",
+        "after",
+        "this",
+        "injection"
+      ],
+      "extraTiles": [
+        "driving",
+        "to"
+      ],
+      "cloze": {
+        "stem": "You mustn't ___ after this injection.",
+        "answer": "drive",
+        "distractors": [
+          "drives",
+          "driving",
+          "drove"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "My grandmother has never had an injection.",
+      "cn": "我奶奶从来没打过针。",
+      "altEn": [
+        "My grandma has never had an injection.",
+        "My grandmother has never had a jab.",
+        "My grandmother has never had a shot.",
+        "My grandmother has never been given an injection."
+      ],
+      "avoid": [],
+      "target": [
+        "injection"
+      ],
+      "reviewWords": [
+        "injection"
+      ],
+      "tiles": [
+        "my",
+        "grandmother",
+        "has",
+        "never",
+        "had",
+        "an",
+        "injection"
+      ],
+      "extraTiles": [
+        "have",
+        "ever"
+      ],
+      "cloze": {
+        "stem": "My grandmother has never ___ an injection.",
+        "answer": "had",
+        "distractors": [
+          "have",
+          "has",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "The nurse asked how I was feeling.",
+      "cn": "护士问我感觉怎么样。",
+      "altEn": [
+        "The nurse asked me how I was feeling.",
+        "The nurse asked how I felt.",
+        "The nurse asked me how I felt."
+      ],
+      "avoid": [],
+      "target": [
+        "nurse"
+      ],
+      "reviewWords": [
+        "nurse"
+      ],
+      "tiles": [
+        "the",
+        "nurse",
+        "asked",
+        "how",
+        "I",
+        "was",
+        "feeling"
+      ],
+      "extraTiles": [
+        "were",
+        "feels"
+      ],
+      "cloze": {
+        "stem": "The nurse asked how I was ___.",
+        "answer": "feeling",
+        "distractors": [
+          "feel",
+          "feels",
+          "feelings"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "You should see a doctor about that cough.",
+      "cn": "你这咳嗽该去看看医生。",
+      "altEn": [
+        "You should see a doctor about your cough.",
+        "You should go to the doctor about that cough.",
+        "You should go to a doctor about that cough.",
+        "You should go and see a doctor about that cough.",
+        "You ought to see a doctor about that cough.",
+        "You should see the doctor about that cough."
+      ],
+      "avoid": [],
+      "target": [
+        "cough"
+      ],
+      "reviewWords": [
+        "cough"
+      ],
+      "tiles": [
+        "you",
+        "should",
+        "see",
+        "a",
+        "doctor",
+        "about",
+        "that",
+        "cough"
+      ],
+      "extraTiles": [
+        "look",
+        "seeing"
+      ],
+      "cloze": {
+        "stem": "You should see a doctor ___ that cough.",
+        "answer": "about",
+        "distractors": [
+          "at",
+          "to",
+          "off"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Don't stop the medicine when you feel better.",
+      "cn": "感觉好些了也不要停药。",
+      "altEn": [
+        "When you feel better, don't stop the medicine.",
+        "Don't stop taking the medicine when you feel better.",
+        "Don't stop the medicine even if you feel better.",
+        "Don't stop taking the medicine even if you feel better.",
+        "Even if you feel better, don't stop the medicine.",
+        "Even if you feel better, don't stop taking the medicine."
+      ],
+      "avoid": [],
+      "target": [
+        "medicine",
+        "feel better"
+      ],
+      "reviewWords": [
+        "medicine"
+      ],
+      "tiles": [
+        "don't",
+        "stop",
+        "the",
+        "medicine",
+        "when",
+        "you",
+        "feel",
+        "better"
+      ],
+      "extraTiles": [
+        "good",
+        "best"
+      ],
+      "cloze": {
+        "stem": "Don't stop the medicine when you feel ___.",
+        "answer": "better",
+        "distractors": [
+          "best",
+          "worse",
+          "ill"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "The doctor is free, but the medicine isn't.",
+      "cn": "看医生免费，但是药不免费。",
+      "altEn": [
+        "The doctor is free, but the medicine isn't free.",
+        "Seeing the doctor is free, but the medicine isn't.",
+        "It's free to see the doctor, but the medicine isn't."
+      ],
+      "avoid": [],
+      "target": [
+        "medicine"
+      ],
+      "reviewWords": [
+        "medicine"
+      ],
+      "tiles": [
+        "the",
+        "doctor",
+        "is",
+        "free",
+        "but",
+        "the",
+        "medicine",
+        "isn't"
+      ],
+      "extraTiles": [
+        "doesn't",
+        "no"
+      ],
+      "cloze": {
+        "stem": "The doctor is free, but the medicine ___.",
+        "answer": "isn't",
+        "distractors": [
+          "doesn't",
+          "aren't",
+          "hasn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "She felt fine, so she cancelled her appointment.",
+      "cn": "她觉得没事了，就取消了预约。",
+      "altEn": [
+        "She cancelled her appointment because she felt fine.",
+        "She was fine, so she cancelled her appointment.",
+        "She felt fine, so she cancelled the appointment.",
+        "She felt OK, so she cancelled her appointment."
+      ],
+      "avoid": [],
+      "target": [
+        "appointment"
+      ],
+      "reviewWords": [
+        "appointment"
+      ],
+      "tiles": [
+        "she",
+        "felt",
+        "fine",
+        "so",
+        "she",
+        "cancelled",
+        "her",
+        "appointment"
+      ],
+      "extraTiles": [
+        "cancel",
+        "but"
+      ],
+      "cloze": {
+        "stem": "She felt fine, so she ___ her appointment.",
+        "answer": "cancelled",
+        "distractors": [
+          "cancel",
+          "cancels",
+          "cancelling"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "The worst symptom was the pain in my back.",
+      "cn": "最难受的症状是背痛。",
+      "altEn": [
+        "The worst symptom was my back pain.",
+        "The worst symptom was back pain.",
+        "The worst symptom was a pain in my back.",
+        "The pain in my back was the worst symptom.",
+        "My worst symptom was the pain in my back.",
+        "The worst symptom is the pain in my back."
+      ],
+      "avoid": [],
+      "target": [
+        "symptom",
+        "pain"
+      ],
+      "reviewWords": [
+        "symptom",
+        "pain"
+      ],
+      "tiles": [
+        "the",
+        "worst",
+        "symptom",
+        "was",
+        "the",
+        "pain",
+        "in",
+        "my",
+        "back"
+      ],
+      "extraTiles": [
+        "worse",
+        "are"
+      ],
+      "cloze": {
+        "stem": "The ___ symptom was the pain in my back.",
+        "answer": "worst",
+        "distractors": [
+          "worse",
+          "badly",
+          "best"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "seeing-the-doctor.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "I slept for ten hours and woke up feeling better.",
+      "cn": "我睡了十个小时，醒来感觉好些了。",
+      "altEn": [
+        "I slept ten hours and woke up feeling better.",
+        "I slept for ten hours and felt better when I woke up.",
+        "I slept for ten hours, and I felt better when I woke up."
+      ],
+      "avoid": [],
+      "target": [
+        "feel better"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "slept",
+        "for",
+        "ten",
+        "hours",
+        "and",
+        "woke",
+        "up",
+        "feeling",
+        "better"
+      ],
+      "extraTiles": [
+        "since",
+        "wake"
+      ],
+      "cloze": {
+        "stem": "I slept ___ ten hours and woke up feeling better.",
+        "answer": "for",
+        "distractors": [
+          "since",
+          "at",
+          "ago"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

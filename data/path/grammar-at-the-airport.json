@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "at-the-airport",
+  "points": [
+    {
+      "id": "at-the-airport.g1",
+      "title": "时刻表用一般现在时",
+      "explain": "航班、火车、商店的时间是排好的，虽然还没发生，英语也用一般现在时：The flight leaves at ten tonight. 主语是 the flight、the gate 这类单数时，动词要加 -s。中文说“十点起飞”没有变化，写英语时最容易漏掉这个 -s。",
+      "pattern": "航班 / 登机口 + 动词 -s + at + 钟点",
+      "examples": [
+        {
+          "en": "Our plane lands at midnight.",
+          "cn": "我们的飞机半夜十二点降落。"
+        },
+        {
+          "en": "The last bus to the city leaves at eleven.",
+          "cn": "进城的末班车十一点开。"
+        },
+        {
+          "en": "The gate doesn't open until eight.",
+          "cn": "登机口八点才开。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The flight leave at ten.",
+          "right": "The flight leaves at ten.",
+          "why": "the flight 是单数，动词要加 -s。"
+        },
+        {
+          "wrong": "The plane is take off at six.",
+          "right": "The plane takes off at six.",
+          "why": "有了动词 take off，就不再加 is。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "at-the-airport.g1.q1",
+          "stem": "The flight to Paris ___ at seven.",
+          "cn": "去巴黎的航班七点起飞。",
+          "options": [
+            "leave",
+            "leaves",
+            "leaving",
+            "is leave"
+          ],
+          "answer": "leaves",
+          "explain": "the flight 是单数，用 leaves。"
+        },
+        {
+          "id": "at-the-airport.g1.q2",
+          "stem": "Our flight ___ at noon.",
+          "cn": "我们的航班中午降落。",
+          "options": [
+            "lands",
+            "land",
+            "to land",
+            "is land"
+          ],
+          "answer": "lands",
+          "explain": "时刻表用一般现在时，单数加 -s。"
+        },
+        {
+          "id": "at-the-airport.g1.q3",
+          "stem": "The gate ___ until five.",
+          "cn": "登机口五点才开。",
+          "options": [
+            "not opens",
+            "aren't open",
+            "doesn't open",
+            "don't open"
+          ],
+          "answer": "doesn't open",
+          "explain": "单数主语的否定用 doesn't + 动词原形。"
+        }
+      ],
+      "related": [
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "at-the-airport.g2",
+      "title": "have to：手续上必须做",
+      "explain": "have to 说规定要做的事，后面接动词原形。主语是 he / she / it 时用 has to。否定 don't have to 的意思是“不必”，不是“不准”；“不准”要说 mustn't。提问要请 do / does 帮忙：Do I have to ...?",
+      "pattern": "have / has to + 动词原形；don't have to = 不必",
+      "examples": [
+        {
+          "en": "She has to show her passport twice.",
+          "cn": "她得出示两次护照。"
+        },
+        {
+          "en": "You don't have to check in that small bag.",
+          "cn": "那个小包你不必托运。"
+        },
+        {
+          "en": "Do we have to wait here?",
+          "cn": "我们必须在这里等吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He have to open his bag.",
+          "right": "He has to open his bag.",
+          "why": "主语是 he，用 has to。"
+        },
+        {
+          "wrong": "Have I to take off my belt?",
+          "right": "Do I have to take off my belt?",
+          "why": "have to 的疑问句用 do 开头。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "at-the-airport.g2.q1",
+          "stem": "My son ___ show his passport too.",
+          "cn": "我儿子也得出示护照。",
+          "options": [
+            "have to",
+            "has to",
+            "having to",
+            "is to have"
+          ],
+          "answer": "has to",
+          "explain": "my son 相当于 he，用 has to。"
+        },
+        {
+          "id": "at-the-airport.g2.q2",
+          "stem": "You ___ print it. Your phone is fine.",
+          "cn": "不必打印，用手机就行。",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "haven't",
+            "aren't have to"
+          ],
+          "answer": "don't have to",
+          "explain": "“不必”用 don't have to；mustn't 是“不准”。"
+        },
+        {
+          "id": "at-the-airport.g2.q3",
+          "stem": "___ we have to weigh this one?",
+          "cn": "这个我们得称吗？",
+          "options": [
+            "Are",
+            "Does",
+            "Have",
+            "Do"
+          ],
+          "answer": "Do",
+          "explain": "主语是 we，提问用 Do。"
+        }
+      ],
+      "related": [
+        "情态动词must",
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "at-the-airport.g3",
+      "title": "Which gate ...? 和 What time does ...?",
+      "explain": "从几个里面问“哪一个”，用 which + 名词：Which gate、Which terminal。问钟点用 what time。疑问词放最前，后面跟 do / does + 主语 + 动词原形。does 已经带了 -s，后面的动词就不再加。",
+      "pattern": "Which + 名词 / What time + do / does + 主语 + 动词原形?",
+      "examples": [
+        {
+          "en": "Which terminal does your sister fly from?",
+          "cn": "你姐姐从哪个航站楼起飞？"
+        },
+        {
+          "en": "What time does the check-in desk close?",
+          "cn": "值机柜台几点关？"
+        },
+        {
+          "en": "Which seat do you want?",
+          "cn": "你想要哪个座位？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What time the flight leaves?",
+          "right": "What time does the flight leave?",
+          "why": "主语前面要有 does，动词回到原形。"
+        },
+        {
+          "wrong": "Which gate does it leaves from?",
+          "right": "Which gate does it leave from?",
+          "why": "有了 does，leave 不加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "at-the-airport.g3.q1",
+          "stem": "What time ___ your plane land?",
+          "cn": "你的飞机几点降落？",
+          "options": [
+            "is",
+            "do",
+            "does",
+            "has"
+          ],
+          "answer": "does",
+          "explain": "your plane 是单数，用 does。"
+        },
+        {
+          "id": "at-the-airport.g3.q2",
+          "stem": "What time does the flight ___?",
+          "cn": "航班几点起飞？",
+          "options": [
+            "leaves",
+            "leave",
+            "leaving",
+            "left"
+          ],
+          "answer": "leave",
+          "explain": "does 后面用动词原形。"
+        },
+        {
+          "id": "at-the-airport.g3.q3",
+          "stem": "___ do they need, One or Two?",
+          "cn": "他们要去哪个航站楼，一号还是二号？",
+          "options": [
+            "Which terminal",
+            "How terminal",
+            "Who terminal",
+            "Where terminal"
+          ],
+          "answer": "Which terminal",
+          "explain": "从几个里选一个，用 which + 名词。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "一般现在时"
+      ]
+    }
+  ]
+}

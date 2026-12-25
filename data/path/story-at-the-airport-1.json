@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "at-the-airport.st1",
+  "unit": "at-the-airport",
+  "title": "Nine O'Clock",
+  "titleCn": "九点的航班",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "clerk",
+      "name": "Airline clerk"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Lily and her dad get to the airport at eight in the morning.",
+      "cn": "莉莉和爸爸早上八点到了机场。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Our flight leaves at nine. We have to hurry!",
+      "cn": "我们的航班九点起飞，得赶快！"
+    },
+    {
+      "speaker": "lily",
+      "en": "Dad, I haven't had breakfast yet.",
+      "cn": "爸爸，我还没吃早饭呢。"
+    },
+    {
+      "speaker": "dad",
+      "en": "There's no time. First we have to go through security.",
+      "cn": "没时间了，我们得先过安检。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They run past the cafés and take off their shoes.",
+      "cn": "他们跑过一家家咖啡馆，又脱下鞋子。"
+    },
+    {
+      "speaker": "lily",
+      "en": "Which gate do we need?",
+      "cn": "我们要去哪个登机口？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Gate twenty. It's at the other end of the terminal.",
+      "cn": "20号登机口，在航站楼的另一头。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At last they arrive, tired and thirsty.",
+      "cn": "他们终于到了，又累又渴。"
+    },
+    {
+      "speaker": "lily",
+      "en": "That's strange. There's nobody here.",
+      "cn": "真奇怪，这里一个人都没有。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Maybe we're too late. Has the plane gone?",
+      "cn": "也许我们来得太晚了。飞机飞走了吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dad runs to a woman at the next gate.",
+      "cn": "爸爸跑去问旁边登机口的一位女士。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Excuse me! Has the nine o'clock flight to Lisbon left?",
+      "cn": "打扰一下！九点去里斯本的航班飞走了吗？"
+    },
+    {
+      "speaker": "clerk",
+      "en": "No, sir. Don't worry. You have plenty of time.",
+      "cn": "没有，先生。别担心，您的时间多着呢。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Is there a delay?",
+      "cn": "是延误了吗？"
+    },
+    {
+      "speaker": "clerk",
+      "en": "No. Your flight leaves at nine in the evening.",
+      "cn": "不是。您的航班晚上九点起飞。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Lily looks at her dad. His face is red.",
+      "cn": "莉莉看着爸爸，他的脸红了。"
+    },
+    {
+      "speaker": "lily",
+      "en": "So, can we have breakfast now?",
+      "cn": "那么，我们现在可以吃早饭了吗？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Yes, and lunch, and dinner too!",
+      "cn": "可以，午饭、晚饭也都能吃！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "at-the-airport.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "爸爸说他们得先做什么？",
+      "options": [
+        "吃早饭",
+        "过安检",
+        "买机票"
+      ],
+      "answer": "过安检",
+      "explain": "他说 First we have to go through security。"
+    },
+    {
+      "id": "at-the-airport.st1.c2",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "gate",
+        "need?",
+        "do",
+        "Which",
+        "we"
+      ],
+      "answers": [
+        "Which gate do we need?"
+      ],
+      "hideLine": 6,
+      "explain": "疑问词 Which gate 放最前，后面跟 do we need。"
+    },
+    {
+      "id": "at-the-airport.st1.c3",
+      "afterLine": 9,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "真奇怪，这里到处都是人。",
+        "真好，这里有空座位。",
+        "真奇怪，这里一个人都没有。"
+      ],
+      "answer": "真奇怪，这里一个人都没有。",
+      "hideLine": 9,
+      "explain": "There's nobody here 是“这里一个人都没有”。"
+    },
+    {
+      "id": "at-the-airport.st1.c4",
+      "afterLine": 15,
+      "kind": "choice",
+      "prompt": "他们为什么在登机口没看到人？",
+      "options": [
+        "航班已经飞走了",
+        "他们走错了航站楼",
+        "他们早到了很多"
+      ],
+      "answer": "他们早到了很多",
+      "explain": "航班晚上九点才起飞，他们早上就到了。"
+    },
+    {
+      "id": "at-the-airport.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "他们接下来最可能做什么？",
+      "options": [
+        "去吃早饭",
+        "马上登机",
+        "回家睡觉"
+      ],
+      "answer": "去吃早饭",
+      "explain": "莉莉问能不能吃早饭，爸爸说 Yes。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hurry",
+      "cn": "赶快"
+    },
+    {
+      "word": "nobody",
+      "cn": "没有人"
+    },
+    {
+      "word": "strange",
+      "cn": "奇怪的"
+    },
+    {
+      "word": "plenty of time",
+      "cn": "充足的时间"
+    }
+  ]
+}

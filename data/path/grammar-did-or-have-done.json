@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "did-or-have-done",
+  "points": [
+    {
+      "id": "did-or-have-done.g1",
+      "title": "有过去的时间，用过去式",
+      "explain": "中文都说“了”，英语要先看时间。只要句子里有已经过去的时间，比如 yesterday、last week、two years ago、in 2019，就用一般过去时，不用 have / has。问 When ...? 也是在问过去的时间，所以用 did。",
+      "pattern": "主语 + 过去式 + yesterday / last ... / ... ago / in 2019",
+      "examples": [
+        {
+          "en": "My cousin moved to Rome last autumn.",
+          "cn": "我表哥去年秋天搬去了罗马。"
+        },
+        {
+          "en": "We met at a party six years ago.",
+          "cn": "我们是六年前在聚会上认识的。"
+        },
+        {
+          "en": "Grace got a promotion in January.",
+          "cn": "格雷丝一月份升了职。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I have seen him yesterday.",
+          "right": "I saw him yesterday.",
+          "why": "yesterday 是过去的时间，不能和 have done 一起用。"
+        },
+        {
+          "wrong": "When have you graduated?",
+          "right": "When did you graduate?",
+          "why": "When 问的是过去的时间，用 did。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "did-or-have-done.g1.q1",
+          "stem": "They ___ a new car last month.",
+          "cn": "",
+          "options": [
+            "have bought",
+            "buy",
+            "bought",
+            "buys"
+          ],
+          "answer": "bought",
+          "explain": "last month 是过去的时间，用过去式。"
+        },
+        {
+          "id": "did-or-have-done.g1.q2",
+          "stem": "When ___ your sister get married?",
+          "cn": "",
+          "options": [
+            "did",
+            "have",
+            "has",
+            "is"
+          ],
+          "answer": "did",
+          "explain": "When 问过去的时间，后面是原形 get，用 did。"
+        },
+        {
+          "id": "did-or-have-done.g1.q3",
+          "stem": "I ___ my old boss two days ago.",
+          "cn": "",
+          "options": [
+            "met",
+            "have met",
+            "meeting",
+            "meet"
+          ],
+          "answer": "met",
+          "explain": "two days ago 要用过去式。"
+        }
+      ],
+      "related": [
+        "一般过去时",
+        "现在完成时 vs 一般过去时"
+      ]
+    },
+    {
+      "id": "did-or-have-done.g2",
+      "title": "没说时间、和现在有关，用 have done",
+      "explain": "不说什么时候，只关心现在的结果或到现在为止的情况，用 have / has + 过去分词。常见标志有 already、yet、so far、since、for。“结婚十年了”说的是持续到现在的状态，用 have been married，不用 have got married for。",
+      "pattern": "have / has + 过去分词（+ since / yet / so far）",
+      "examples": [
+        {
+          "en": "Olga has had two jobs since January.",
+          "cn": "从一月到现在，奥尔加做过两份工作。"
+        },
+        {
+          "en": "I haven't met his wife yet.",
+          "cn": "我还没见过他妻子。"
+        },
+        {
+          "en": "They've been engaged for a year.",
+          "cn": "他们订婚一年了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "They have got married for ten years.",
+          "right": "They have been married for ten years.",
+          "why": "结婚这个动作一下子就完成，说持续多久要用 be married。"
+        },
+        {
+          "wrong": "I didn't see her since 2018.",
+          "right": "I haven't seen her since 2018.",
+          "why": "since 2018 一直说到现在，用现在完成时。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "did-or-have-done.g2.q1",
+          "stem": "We ___ in touch since we left school.",
+          "cn": "",
+          "options": [
+            "are keeping",
+            "keeping",
+            "keep",
+            "have kept"
+          ],
+          "answer": "have kept",
+          "explain": "since 说明从过去持续到现在，用 have kept。"
+        },
+        {
+          "id": "did-or-have-done.g2.q2",
+          "stem": "Has Ivan found a flat ___?",
+          "cn": "",
+          "options": [
+            "since",
+            "last",
+            "yet",
+            "ago"
+          ],
+          "answer": "yet",
+          "explain": "完成时的疑问句，句末用 yet 问“了吗”。"
+        },
+        {
+          "id": "did-or-have-done.g2.q3",
+          "stem": "My brother ___ in Berlin since 2016.",
+          "cn": "",
+          "options": [
+            "live",
+            "is living",
+            "has lived",
+            "lives"
+          ],
+          "answer": "has lived",
+          "explain": "since 2016 一直到现在，用 has lived。"
+        }
+      ],
+      "related": [
+        "现在完成时",
+        "现在完成时 vs 一般过去时"
+      ]
+    },
+    {
+      "id": "did-or-have-done.g3",
+      "title": "先问有没有，再问什么时候",
+      "explain": "聊经历时常分两步。第一步不提时间，用 Have you ever ...? 问有没有过。对方说有，第二步问细节：When、Where、Who with，都换成过去式 did。回答细节时也用过去式。",
+      "pattern": "Have you ever + 过去分词 ...? → When did you + 原形 ...?",
+      "examples": [
+        {
+          "en": "Have you ever lived alone?",
+          "cn": "你一个人住过吗？"
+        },
+        {
+          "en": "Yes, I have. I lived alone in 2017.",
+          "cn": "住过。我2017年一个人住。"
+        },
+        {
+          "en": "Where did you live then?",
+          "cn": "你那时住在哪儿？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Did you ever been to Greece?",
+          "right": "Have you ever been to Greece?",
+          "why": "been 是过去分词，前面用 have，不用 did。"
+        },
+        {
+          "wrong": "I have been there. I have gone in May.",
+          "right": "I have been there. I went in May.",
+          "why": "说到具体时间 in May，就换成过去式 went。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "did-or-have-done.g3.q1",
+          "stem": "Have you ever ___ a house?",
+          "cn": "",
+          "options": [
+            "buying",
+            "buys",
+            "bought",
+            "buy"
+          ],
+          "answer": "bought",
+          "explain": "have 后面用过去分词 bought。"
+        },
+        {
+          "id": "did-or-have-done.g3.q2",
+          "stem": "\"I've been to Egypt.\" \"Really? When ___ you go?\"",
+          "cn": "",
+          "options": [
+            "are",
+            "did",
+            "have",
+            "were"
+          ],
+          "answer": "did",
+          "explain": "问具体什么时候，用 did + 原形。"
+        },
+        {
+          "id": "did-or-have-done.g3.q3",
+          "stem": "\"Have you ever broken your arm?\" \"Yes, I ___ it when I was six.\"",
+          "cn": "",
+          "options": [
+            "broken",
+            "broke",
+            "break",
+            "have broken"
+          ],
+          "answer": "broke",
+          "explain": "when I was six 是过去的时间，用过去式 broke。"
+        }
+      ],
+      "related": [
+        "现在完成时 vs 一般过去时",
+        "疑问句"
+      ]
+    }
+  ]
+}

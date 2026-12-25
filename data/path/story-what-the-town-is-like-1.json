@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "id": "what-the-town-is-like.st1",
+  "unit": "what-the-town-is-like",
+  "title": "Famous for Nothing",
+  "titleCn": "没有名气的小镇",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "pia",
+      "name": "Pia"
+    },
+    {
+      "id": "driver",
+      "name": "Driver"
+    },
+    {
+      "id": "baker",
+      "name": "Baker"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Pia writes about towns for a travel magazine.",
+      "cn": "皮娅给一本旅游杂志写小镇介绍。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One day, her train stopped at Dunley, a small town in the north.",
+      "cn": "一天，她的火车停在了邓利，北部的一个小镇。"
+    },
+    {
+      "speaker": "pia",
+      "en": "What's this town like?",
+      "cn": "这个镇子怎么样？"
+    },
+    {
+      "speaker": "driver",
+      "en": "It's quiet. There's no castle, no beach and no nightclub.",
+      "cn": "很安静。没有城堡，没有海滩，也没有夜店。"
+    },
+    {
+      "speaker": "pia",
+      "en": "So what is it famous for?",
+      "cn": "那它以什么出名呢？"
+    },
+    {
+      "speaker": "driver",
+      "en": "Nothing! We're famous for nothing!",
+      "cn": "什么都没有！我们因为什么都没有而出名！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pia wanted to leave, but the next train was at six.",
+      "cn": "皮娅想走，但下一班火车是六点。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She walked up a hilly street and saw an old woman with a big basket.",
+      "cn": "她沿着一条上坡的街走，看见一位老太太提着个大篮子。"
+    },
+    {
+      "speaker": "baker",
+      "en": "You look cold. Come in and have some soup.",
+      "cn": "你看上去很冷。进来喝点汤吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The kitchen was warm, and six neighbours were already eating there.",
+      "cn": "厨房里很暖和，已经有六个邻居在那儿吃饭了。"
+    },
+    {
+      "speaker": "pia",
+      "en": "Is this a restaurant?",
+      "cn": "这里是餐馆吗？"
+    },
+    {
+      "speaker": "baker",
+      "en": "No, it's my home. I cook for everybody on cold days.",
+      "cn": "不是，这是我家。天冷的时候，我给大家做饭。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They talked and laughed, and Pia forgot about the time.",
+      "cn": "他们又聊又笑，皮娅忘了时间。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At seven, she looked at the clock. Her train was gone.",
+      "cn": "七点钟，她看了看钟，火车已经开走了。"
+    },
+    {
+      "speaker": "baker",
+      "en": "Don't worry. You can sleep in my daughter's room.",
+      "cn": "别担心，你可以睡我女儿的房间。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "That night, Pia wrote about Dunley.",
+      "cn": "那天晚上，皮娅写了邓利。"
+    },
+    {
+      "speaker": "pia",
+      "en": "This town looks like any other town, but its people are wonderful.",
+      "cn": "这个镇子看上去和别的镇子一样，但这里的人好极了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now Dunley is famous for its soup, and the driver is always busy.",
+      "cn": "如今，邓利因为它的汤出了名，司机也总是忙个不停。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "what-the-town-is-like.st1.c1",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "很安静。有一座城堡，可是没有海滩。",
+        "很热闹。有一座城堡，也有海滩和夜店。",
+        "很安静。没有城堡，没有海滩，也没有夜店。"
+      ],
+      "answer": "很安静。没有城堡，没有海滩，也没有夜店。",
+      "hideLine": 4,
+      "explain": "no castle, no beach and no nightclub 是三样都没有。"
+    },
+    {
+      "id": "what-the-town-is-like.st1.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "皮娅为什么没有马上离开？",
+      "options": [
+        "She liked the castle.",
+        "Her bag was lost.",
+        "There was no train until six."
+      ],
+      "answer": "There was no train until six.",
+      "explain": "下一班火车六点才有。"
+    },
+    {
+      "id": "what-the-town-is-like.st1.c3",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "老太太为什么做这么多饭？",
+      "options": [
+        "She has a restaurant.",
+        "She has six children.",
+        "She cooks for the neighbours."
+      ],
+      "answer": "She cooks for the neighbours.",
+      "explain": "她说 I cook for everybody on cold days。"
+    },
+    {
+      "id": "what-the-town-is-like.st1.c4",
+      "afterLine": 15,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "You",
+        "daughter's",
+        "in my",
+        "room.",
+        "can sleep"
+      ],
+      "answers": [
+        "You can sleep in my daughter's room."
+      ],
+      "hideLine": 15,
+      "explain": "can 后面用原形 sleep，再说在哪里。"
+    },
+    {
+      "id": "what-the-town-is-like.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "邓利现在因为什么出名？",
+      "options": [
+        "Its trains",
+        "Its soup",
+        "Its castle"
+      ],
+      "answer": "Its soup",
+      "explain": "最后一行说 famous for its soup。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "magazine",
+      "cn": "杂志"
+    },
+    {
+      "word": "famous",
+      "cn": "著名的"
+    },
+    {
+      "word": "hilly",
+      "cn": "多坡的"
+    },
+    {
+      "word": "basket",
+      "cn": "篮子"
+    },
+    {
+      "word": "wonderful",
+      "cn": "极好的"
+    }
+  ]
+}

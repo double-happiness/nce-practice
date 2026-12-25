@@ -1,0 +1,2083 @@
+{
+  "format": 1,
+  "id": "bank-and-post-office",
+  "title": "银行和邮局",
+  "cefr": "A2",
+  "grammar": [
+    "说想办什么：I'd like to + 动词原形。",
+    "说需要做什么：need to + 动词原形，he / she 用 needs to。",
+    "寄东西给人：send + 人 + 物，或 send + 物 + to + 人。"
+  ],
+  "words": [
+    {
+      "word": "cash machine",
+      "pos": "n.",
+      "cn": "自动取款机",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "account",
+      "pos": "n.",
+      "cn": "账户",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "savings",
+      "pos": "n.",
+      "cn": "存款；积蓄",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "cheque",
+      "pos": "n.",
+      "cn": "支票",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "clerk",
+      "pos": "n.",
+      "cn": "办事员；职员",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "balance",
+      "pos": "n.",
+      "cn": "余额",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bank statement",
+      "pos": "n.",
+      "cn": "银行对账单",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "withdraw",
+      "pos": "v.",
+      "cn": "取（钱）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "parcel",
+      "pos": "n.",
+      "cn": "包裹",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "envelope",
+      "pos": "n.",
+      "cn": "信封",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "stamp",
+      "pos": "n.",
+      "cn": "邮票",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "first class",
+      "pos": "n.",
+      "cn": "一类邮件（寄得较快）",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "airmail",
+      "pos": "n.",
+      "cn": "航空邮件",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "send",
+      "pos": "v.",
+      "cn": "寄；发送",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "form",
+      "pos": "n.",
+      "cn": "表格",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "sign",
+      "pos": "v.",
+      "cn": "签名",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "open an account",
+      "cn": "开账户",
+      "level": 1
+    },
+    {
+      "en": "withdraw some cash",
+      "cn": "取些现金",
+      "level": 3
+    },
+    {
+      "en": "check my balance",
+      "cn": "查余额",
+      "level": 1
+    },
+    {
+      "en": "pay in a cheque",
+      "cn": "存支票",
+      "level": 4
+    },
+    {
+      "en": "send a parcel",
+      "cn": "寄包裹",
+      "level": 1
+    },
+    {
+      "en": "by airmail",
+      "cn": "用航空邮件",
+      "level": 2
+    },
+    {
+      "en": "send it first class",
+      "cn": "寄一类邮件",
+      "level": 2
+    },
+    {
+      "en": "fill in a form",
+      "cn": "填表",
+      "level": 1
+    },
+    {
+      "en": "sign here",
+      "cn": "在这里签名",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "id": "bank-and-post-office.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I'd like to open an account.",
+      "cn": "我想开个账户。",
+      "altEn": [
+        "I want to open an account.",
+        "I'd like to open a bank account.",
+        "I'd like to set up an account.",
+        "I want to open a bank account.",
+        "I'd like to open an account, please.",
+        "I'd like to open a bank account, please.",
+        "Can I open an account?",
+        "Can I open an account, please?",
+        "Could I open an account?",
+        "Could I open an account, please?",
+        "May I open an account?",
+        "May I open an account, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "account",
+        "open an account"
+      ],
+      "reviewWords": [
+        "account"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "to",
+        "open",
+        "an",
+        "account"
+      ],
+      "extraTiles": [
+        "opening",
+        "for"
+      ],
+      "cloze": {
+        "stem": "I'd like to ___ an account.",
+        "answer": "open",
+        "distractors": [
+          "opening",
+          "opens",
+          "opened"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "The cash machine is outside.",
+      "cn": "自动取款机在外面。",
+      "altEn": [
+        "The cashpoint is outside.",
+        "The ATM is outside.",
+        "The cash machine's outside."
+      ],
+      "avoid": [],
+      "target": [
+        "cash machine"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "cash",
+        "machine",
+        "is",
+        "outside"
+      ],
+      "extraTiles": [
+        "are",
+        "of"
+      ],
+      "cloze": {
+        "stem": "The ___ machine is outside.",
+        "answer": "cash",
+        "distractors": [
+          "coin",
+          "card",
+          "cheque"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I need to send a parcel.",
+      "cn": "我需要寄个包裹。",
+      "altEn": [
+        "I have to send a parcel.",
+        "I need to post a parcel.",
+        "I need to send a package.",
+        "I need to mail a parcel.",
+        "I need to post a package.",
+        "I have to post a parcel."
+      ],
+      "avoid": [],
+      "target": [
+        "parcel",
+        "send",
+        "send a parcel"
+      ],
+      "reviewWords": [
+        "parcel",
+        "send"
+      ],
+      "tiles": [
+        "I",
+        "need",
+        "to",
+        "send",
+        "a",
+        "parcel"
+      ],
+      "extraTiles": [
+        "sending",
+        "for"
+      ],
+      "cloze": {
+        "stem": "I need to ___ a parcel.",
+        "answer": "send",
+        "distractors": [
+          "sending",
+          "sent",
+          "sends"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Please sign here.",
+      "cn": "请在这里签名。",
+      "altEn": [
+        "Sign here, please.",
+        "Please sign your name here.",
+        "Sign your name here, please.",
+        "Please sign it here."
+      ],
+      "avoid": [],
+      "target": [
+        "sign",
+        "sign here"
+      ],
+      "reviewWords": [
+        "sign"
+      ],
+      "tiles": [
+        "please",
+        "sign",
+        "here"
+      ],
+      "extraTiles": [
+        "signs",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Please ___ here.",
+        "answer": "sign",
+        "distractors": [
+          "song",
+          "sing",
+          "sigh"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "How much is a first class stamp?",
+      "cn": "一张一类邮票多少钱？",
+      "altEn": [
+        "How much does a first class stamp cost?",
+        "What does a first class stamp cost?",
+        "How much is one first class stamp?"
+      ],
+      "avoid": [],
+      "target": [
+        "first class",
+        "stamp"
+      ],
+      "reviewWords": [
+        "stamp"
+      ],
+      "tiles": [
+        "how",
+        "much",
+        "is",
+        "a",
+        "first",
+        "class",
+        "stamp"
+      ],
+      "extraTiles": [
+        "are",
+        "cost"
+      ],
+      "cloze": {
+        "stem": "How much is a first class ___?",
+        "answer": "stamp",
+        "distractors": [
+          "step",
+          "stop",
+          "star"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The clerk is very helpful.",
+      "cn": "这位办事员很热心。",
+      "altEn": [
+        "This clerk is very helpful.",
+        "The clerk's really helpful.",
+        "The clerk is really helpful."
+      ],
+      "avoid": [],
+      "target": [
+        "clerk"
+      ],
+      "reviewWords": [
+        "clerk"
+      ],
+      "tiles": [
+        "the",
+        "clerk",
+        "is",
+        "very",
+        "helpful"
+      ],
+      "extraTiles": [
+        "are",
+        "help"
+      ],
+      "cloze": {
+        "stem": "The ___ is very helpful.",
+        "answer": "clerk",
+        "distractors": [
+          "clock",
+          "click",
+          "cloak"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "She needs a bigger envelope.",
+      "cn": "她需要一个大一点的信封。",
+      "altEn": [
+        "She needs a larger envelope.",
+        "She wants a bigger envelope."
+      ],
+      "avoid": [],
+      "target": [
+        "envelope"
+      ],
+      "reviewWords": [
+        "envelope"
+      ],
+      "tiles": [
+        "she",
+        "needs",
+        "a",
+        "bigger",
+        "envelope"
+      ],
+      "extraTiles": [
+        "need",
+        "biggest"
+      ],
+      "cloze": {
+        "stem": "She needs a ___ envelope.",
+        "answer": "bigger",
+        "distractors": [
+          "biggest",
+          "more big",
+          "small"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I want to check my balance.",
+      "cn": "我想查一下余额。",
+      "altEn": [
+        "I'd like to check my balance.",
+        "I want to check my account balance.",
+        "I'd like to check my account balance.",
+        "I want to see my balance.",
+        "I'd like to check my balance, please.",
+        "Could I check my balance?",
+        "Could I check my balance, please?",
+        "Can I check my balance?",
+        "Can I check my balance, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "balance",
+        "check my balance"
+      ],
+      "reviewWords": [
+        "balance"
+      ],
+      "tiles": [
+        "I",
+        "want",
+        "to",
+        "check",
+        "my",
+        "balance"
+      ],
+      "extraTiles": [
+        "checking",
+        "at"
+      ],
+      "cloze": {
+        "stem": "I want to ___ my balance.",
+        "answer": "check",
+        "distractors": [
+          "checks",
+          "checking",
+          "checked"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Can I withdraw fifty pounds?",
+      "cn": "我能取五十英镑吗？",
+      "altEn": [
+        "Could I withdraw fifty pounds?",
+        "May I withdraw fifty pounds?",
+        "Can I take out fifty pounds?",
+        "Can I take fifty pounds out?",
+        "Can I get fifty pounds out?",
+        "Can I withdraw fifty pounds, please?",
+        "Can I please withdraw fifty pounds?",
+        "Could I withdraw fifty pounds, please?",
+        "Could I please withdraw fifty pounds?",
+        "May I withdraw fifty pounds, please?",
+        "May I please withdraw fifty pounds?",
+        "Could I take out fifty pounds?",
+        "Can I take out fifty pounds, please?",
+        "Can I get fifty pounds?"
+      ],
+      "avoid": [],
+      "target": [
+        "withdraw"
+      ],
+      "reviewWords": [
+        "withdraw"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "withdraw",
+        "fifty",
+        "pounds"
+      ],
+      "extraTiles": [
+        "am",
+        "pound"
+      ],
+      "cloze": {
+        "stem": "Can I ___ fifty pounds?",
+        "answer": "withdraw",
+        "distractors": [
+          "without",
+          "within",
+          "wonder"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Do I need to fill in a form?",
+      "cn": "我需要填表吗？",
+      "altEn": [
+        "Do I have to fill in a form?",
+        "Do I need to fill out a form?",
+        "Do I need to complete a form?",
+        "Do I have to fill out a form?"
+      ],
+      "avoid": [],
+      "target": [
+        "form",
+        "fill in a form"
+      ],
+      "reviewWords": [
+        "form"
+      ],
+      "tiles": [
+        "do",
+        "I",
+        "need",
+        "to",
+        "fill",
+        "in",
+        "a",
+        "form"
+      ],
+      "extraTiles": [
+        "am",
+        "filling"
+      ],
+      "cloze": {
+        "stem": "Do I need to fill in a ___?",
+        "answer": "form",
+        "distractors": [
+          "farm",
+          "from",
+          "film"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I'd like to send this by airmail.",
+      "cn": "我想用航空邮件寄这个。",
+      "altEn": [
+        "I want to send this by airmail.",
+        "I'd like to send this airmail.",
+        "I'd like to post this by airmail.",
+        "I'd like to send it by airmail.",
+        "I'd like to send this by airmail, please.",
+        "Could I send this by airmail?",
+        "Could I send this by airmail, please?",
+        "Can I send this by airmail?",
+        "Can I send this by airmail, please?"
+      ],
+      "avoid": [],
+      "target": [
+        "airmail",
+        "send",
+        "by airmail"
+      ],
+      "reviewWords": [
+        "airmail",
+        "send"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "to",
+        "send",
+        "this",
+        "by",
+        "airmail"
+      ],
+      "extraTiles": [
+        "at",
+        "sending"
+      ],
+      "cloze": {
+        "stem": "I'd like to send this ___ airmail.",
+        "answer": "by",
+        "distractors": [
+          "with",
+          "at",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "He needs to sign the cheque.",
+      "cn": "他需要在支票上签名。",
+      "altEn": [
+        "He has to sign the cheque.",
+        "He must sign the cheque.",
+        "He needs to sign his name on the cheque."
+      ],
+      "avoid": [],
+      "target": [
+        "cheque",
+        "sign"
+      ],
+      "reviewWords": [
+        "cheque",
+        "sign"
+      ],
+      "tiles": [
+        "he",
+        "needs",
+        "to",
+        "sign",
+        "the",
+        "cheque"
+      ],
+      "extraTiles": [
+        "need",
+        "signs"
+      ],
+      "cloze": {
+        "stem": "He ___ to sign the cheque.",
+        "answer": "needs",
+        "distractors": [
+          "need",
+          "needing",
+          "to need"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "She sent her brother a parcel.",
+      "cn": "她给弟弟寄了一个包裹。",
+      "altEn": [
+        "She sent a parcel to her brother.",
+        "She posted her brother a parcel.",
+        "She posted a parcel to her brother.",
+        "She sent her younger brother a parcel.",
+        "She sent her brother a package."
+      ],
+      "avoid": [],
+      "target": [
+        "parcel",
+        "send"
+      ],
+      "reviewWords": [
+        "parcel",
+        "send"
+      ],
+      "tiles": [
+        "she",
+        "sent",
+        "her",
+        "brother",
+        "a",
+        "parcel"
+      ],
+      "extraTiles": [
+        "send",
+        "him"
+      ],
+      "cloze": {
+        "stem": "She ___ her brother a parcel.",
+        "answer": "sent",
+        "distractors": [
+          "send",
+          "sending",
+          "to send"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "I sent a cheque to the school.",
+      "cn": "我给学校寄了一张支票。",
+      "altEn": [
+        "I sent the school a cheque.",
+        "I posted a cheque to the school.",
+        "I mailed a cheque to the school."
+      ],
+      "avoid": [],
+      "target": [
+        "cheque",
+        "send"
+      ],
+      "reviewWords": [
+        "cheque",
+        "send"
+      ],
+      "tiles": [
+        "I",
+        "sent",
+        "a",
+        "cheque",
+        "to",
+        "the",
+        "school"
+      ],
+      "extraTiles": [
+        "at",
+        "sending"
+      ],
+      "cloze": {
+        "stem": "I sent a cheque ___ the school.",
+        "answer": "to",
+        "distractors": [
+          "at",
+          "by",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "We'd like to talk about our savings.",
+      "cn": "我们想谈谈我们的存款。",
+      "altEn": [
+        "We want to talk about our savings.",
+        "We'd like to discuss our savings.",
+        "We'd like to have a talk about our savings.",
+        "We'd like to speak about our savings."
+      ],
+      "avoid": [],
+      "target": [
+        "savings"
+      ],
+      "reviewWords": [
+        "savings"
+      ],
+      "tiles": [
+        "we'd",
+        "like",
+        "to",
+        "talk",
+        "about",
+        "our",
+        "savings"
+      ],
+      "extraTiles": [
+        "talking",
+        "us"
+      ],
+      "cloze": {
+        "stem": "We'd like to talk about our ___.",
+        "answer": "savings",
+        "distractors": [
+          "saves",
+          "safe",
+          "saved"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "You don't need to pay for the envelope.",
+      "cn": "信封你不用付钱。",
+      "altEn": [
+        "You don't have to pay for the envelope.",
+        "You needn't pay for the envelope.",
+        "The envelope is free."
+      ],
+      "avoid": [],
+      "target": [
+        "envelope"
+      ],
+      "reviewWords": [
+        "envelope"
+      ],
+      "tiles": [
+        "you",
+        "don't",
+        "need",
+        "to",
+        "pay",
+        "for",
+        "the",
+        "envelope"
+      ],
+      "extraTiles": [
+        "aren't",
+        "paying"
+      ],
+      "cloze": {
+        "stem": "You ___ need to pay for the envelope.",
+        "answer": "don't",
+        "distractors": [
+          "aren't",
+          "haven't",
+          "isn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can you send me my bank statement?",
+      "cn": "能把银行对账单寄给我吗？",
+      "altEn": [
+        "Could you send my bank statement to me?",
+        "Can you send my bank statement to me?",
+        "Could you send me my bank statement?",
+        "Could you send me the bank statement?",
+        "Can you send me the bank statement?",
+        "Could you post me my bank statement?",
+        "Can you post me my bank statement?",
+        "Could you send me my bank statement, please?",
+        "Could you please send me my bank statement?",
+        "Can you send me my bank statement, please?",
+        "Can you please send me my bank statement?",
+        "Could you send my bank statement to me, please?",
+        "Could you please send my bank statement to me?",
+        "Can you send my bank statement to me, please?",
+        "Can you please send my bank statement to me?",
+        "Can you send the bank statement to me?",
+        "Could you send the bank statement to me?",
+        "Please send me my bank statement.",
+        "Send me my bank statement, please."
+      ],
+      "avoid": [],
+      "target": [
+        "bank statement",
+        "send"
+      ],
+      "reviewWords": [
+        "send"
+      ],
+      "tiles": [
+        "can",
+        "you",
+        "send",
+        "me",
+        "my",
+        "bank",
+        "statement"
+      ],
+      "extraTiles": [
+        "I",
+        "sending"
+      ],
+      "cloze": {
+        "stem": "Can you send ___ my bank statement?",
+        "answer": "me",
+        "distractors": [
+          "I",
+          "my",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Where do I need to sign?",
+      "cn": "我需要在哪里签名？",
+      "altEn": [
+        "Where do I have to sign?",
+        "Where should I sign?",
+        "Where do I sign?",
+        "Where must I sign?"
+      ],
+      "avoid": [],
+      "target": [
+        "sign"
+      ],
+      "reviewWords": [
+        "sign"
+      ],
+      "tiles": [
+        "where",
+        "do",
+        "I",
+        "need",
+        "to",
+        "sign"
+      ],
+      "extraTiles": [
+        "am",
+        "signs"
+      ],
+      "cloze": {
+        "stem": "Where do I ___ to sign?",
+        "answer": "need",
+        "distractors": [
+          "needs",
+          "needing",
+          "needed"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The clerk needs to see your passport.",
+      "cn": "办事员需要看您的护照。",
+      "altEn": [
+        "The clerk has to see your passport.",
+        "The clerk must see your passport.",
+        "The clerk needs to look at your passport.",
+        "The clerk needs to check your passport."
+      ],
+      "avoid": [],
+      "target": [
+        "clerk"
+      ],
+      "reviewWords": [
+        "clerk"
+      ],
+      "tiles": [
+        "the",
+        "clerk",
+        "needs",
+        "to",
+        "see",
+        "your",
+        "passport"
+      ],
+      "extraTiles": [
+        "seeing",
+        "need"
+      ],
+      "cloze": {
+        "stem": "The clerk needs to ___ your passport.",
+        "answer": "see",
+        "distractors": [
+          "sees",
+          "seeing",
+          "saw"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I'd like to withdraw some euros, please.",
+      "cn": "我想取一些欧元，谢谢。",
+      "altEn": [
+        "I want to withdraw some euros, please.",
+        "I'd like to take out some euros, please.",
+        "I'd like to take some euros out, please.",
+        "I'd like to get some euros out, please.",
+        "Can I withdraw some euros, please?",
+        "Could I withdraw some euros, please?",
+        "May I withdraw some euros, please?",
+        "I'd like to withdraw some euros, thank you.",
+        "I'd like to withdraw some euros, thanks.",
+        "I'd like to get some euros, please.",
+        "I'd like to take out some euros, thank you."
+      ],
+      "avoid": [],
+      "target": [
+        "withdraw"
+      ],
+      "reviewWords": [
+        "withdraw"
+      ],
+      "tiles": [
+        "I'd",
+        "like",
+        "to",
+        "withdraw",
+        "some",
+        "euros",
+        "please"
+      ],
+      "extraTiles": [
+        "any",
+        "withdrawing"
+      ],
+      "cloze": {
+        "stem": "I'd like ___ withdraw some euros, please.",
+        "answer": "to",
+        "distractors": [
+          "for",
+          "at",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The cash machine kept my card.",
+      "cn": "自动取款机把我的卡吞了。",
+      "altEn": [
+        "The cash machine ate my card.",
+        "The cash machine swallowed my card.",
+        "The cashpoint kept my card.",
+        "The ATM kept my card.",
+        "The cashpoint ate my card.",
+        "The cashpoint swallowed my card.",
+        "The ATM ate my card.",
+        "The ATM swallowed my card."
+      ],
+      "avoid": [],
+      "target": [
+        "cash machine"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "cash",
+        "machine",
+        "kept",
+        "my",
+        "card"
+      ],
+      "extraTiles": [
+        "keeping",
+        "by"
+      ],
+      "cloze": {
+        "stem": "The cash machine ___ my card.",
+        "answer": "kept",
+        "distractors": [
+          "keep",
+          "keeping",
+          "keeps"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "My balance is lower than I thought.",
+      "cn": "我的余额比我想的少。",
+      "altEn": [
+        "My balance is less than I thought.",
+        "My account balance is lower than I thought.",
+        "My balance is smaller than I thought.",
+        "There's less in my account than I thought.",
+        "My balance is lower than I expected.",
+        "My balance is less than I expected."
+      ],
+      "avoid": [],
+      "target": [
+        "balance"
+      ],
+      "reviewWords": [
+        "balance"
+      ],
+      "tiles": [
+        "my",
+        "balance",
+        "is",
+        "lower",
+        "than",
+        "I",
+        "thought"
+      ],
+      "extraTiles": [
+        "then",
+        "lowest"
+      ],
+      "cloze": {
+        "stem": "My balance is ___ than I thought.",
+        "answer": "lower",
+        "distractors": [
+          "lowest",
+          "slowly",
+          "higher"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s03",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "This stamp is from 1965.",
+      "cn": "这张邮票是1965年的。",
+      "altEn": [
+        "It's a stamp from 1965.",
+        "This is a stamp from 1965.",
+        "This stamp was made in 1965."
+      ],
+      "avoid": [],
+      "target": [
+        "stamp"
+      ],
+      "reviewWords": [
+        "stamp"
+      ],
+      "tiles": [
+        "this",
+        "stamp",
+        "is",
+        "from",
+        "1965"
+      ],
+      "extraTiles": [
+        "are",
+        "of"
+      ],
+      "cloze": {
+        "stem": "This stamp is ___ 1965.",
+        "answer": "from",
+        "distractors": [
+          "at",
+          "to",
+          "off"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s04",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Grandpa still pays by cheque.",
+      "cn": "爷爷现在还用支票付款。",
+      "altEn": [
+        "Grandpa still uses cheques.",
+        "Grandpa still pays with cheques.",
+        "Grandpa still pays with a cheque.",
+        "Grandpa still uses cheques to pay."
+      ],
+      "avoid": [],
+      "target": [
+        "cheque"
+      ],
+      "reviewWords": [
+        "cheque"
+      ],
+      "tiles": [
+        "grandpa",
+        "still",
+        "pays",
+        "by",
+        "cheque"
+      ],
+      "extraTiles": [
+        "pay",
+        "yet"
+      ],
+      "cloze": {
+        "stem": "Grandpa still pays ___ cheque.",
+        "answer": "by",
+        "distractors": [
+          "of",
+          "at",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "The parcel took a week to arrive.",
+      "cn": "包裹花了一周才到。",
+      "altEn": [
+        "It took a week for the parcel to arrive.",
+        "The parcel arrived after a week.",
+        "The parcel took one week to get here.",
+        "It took the parcel a week to arrive.",
+        "The parcel took a week to get here."
+      ],
+      "avoid": [],
+      "target": [
+        "parcel"
+      ],
+      "reviewWords": [
+        "parcel"
+      ],
+      "tiles": [
+        "the",
+        "parcel",
+        "took",
+        "a",
+        "week",
+        "to",
+        "arrive"
+      ],
+      "extraTiles": [
+        "arrived",
+        "taking"
+      ],
+      "cloze": {
+        "stem": "The parcel ___ a week to arrive.",
+        "answer": "took",
+        "distractors": [
+          "take",
+          "taking",
+          "taken"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "I send all my letters first class.",
+      "cn": "我的信都寄一类邮件。",
+      "altEn": [
+        "I send all of my letters first class.",
+        "I post all my letters first class.",
+        "I send all my letters by first class post.",
+        "All my letters go first class."
+      ],
+      "avoid": [],
+      "target": [
+        "first class",
+        "send"
+      ],
+      "reviewWords": [
+        "send"
+      ],
+      "tiles": [
+        "I",
+        "send",
+        "all",
+        "my",
+        "letters",
+        "first",
+        "class"
+      ],
+      "extraTiles": [
+        "every",
+        "sends"
+      ],
+      "cloze": {
+        "stem": "I send all my letters first ___.",
+        "answer": "class",
+        "distractors": [
+          "lesson",
+          "school",
+          "seat"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "The clerk weighed my parcel twice.",
+      "cn": "办事员把我的包裹称了两次。",
+      "altEn": [
+        "The clerk weighed my package twice.",
+        "The clerk weighed my parcel two times."
+      ],
+      "avoid": [],
+      "target": [
+        "clerk",
+        "parcel"
+      ],
+      "reviewWords": [
+        "clerk",
+        "parcel"
+      ],
+      "tiles": [
+        "the",
+        "clerk",
+        "weighed",
+        "my",
+        "parcel",
+        "twice"
+      ],
+      "extraTiles": [
+        "weight",
+        "two"
+      ],
+      "cloze": {
+        "stem": "The clerk weighed my parcel ___.",
+        "answer": "twice",
+        "distractors": [
+          "second",
+          "two",
+          "double"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "My bank statement comes every month.",
+      "cn": "我的银行对账单每个月寄来。",
+      "altEn": [
+        "I get a bank statement every month.",
+        "My bank statement arrives every month.",
+        "Every month I get a bank statement.",
+        "I get my bank statement every month.",
+        "Every month my bank statement comes.",
+        "I receive my bank statement every month.",
+        "My bank statement is sent every month."
+      ],
+      "avoid": [],
+      "target": [
+        "bank statement"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "my",
+        "bank",
+        "statement",
+        "comes",
+        "every",
+        "month"
+      ],
+      "extraTiles": [
+        "come",
+        "months"
+      ],
+      "cloze": {
+        "stem": "My bank statement ___ every month.",
+        "answer": "comes",
+        "distractors": [
+          "come",
+          "coming",
+          "to come"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "I forgot to put a stamp on it.",
+      "cn": "我忘了在上面贴邮票。",
+      "altEn": [
+        "I forgot to put the stamp on it.",
+        "I forgot to stick a stamp on it.",
+        "I forgot the stamp.",
+        "I forgot to put a stamp on."
+      ],
+      "avoid": [],
+      "target": [
+        "stamp"
+      ],
+      "reviewWords": [
+        "stamp"
+      ],
+      "tiles": [
+        "I",
+        "forgot",
+        "to",
+        "put",
+        "a",
+        "stamp",
+        "on",
+        "it"
+      ],
+      "extraTiles": [
+        "putting",
+        "at"
+      ],
+      "cloze": {
+        "stem": "I forgot to ___ a stamp on it.",
+        "answer": "put",
+        "distractors": [
+          "putting",
+          "puts",
+          "pour"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "She lives on her savings now.",
+      "cn": "她现在靠积蓄生活。",
+      "altEn": [
+        "Now she lives on her savings.",
+        "She's living on her savings now.",
+        "She now lives on her savings.",
+        "She lives off her savings now."
+      ],
+      "avoid": [],
+      "target": [
+        "savings"
+      ],
+      "reviewWords": [
+        "savings"
+      ],
+      "tiles": [
+        "she",
+        "lives",
+        "on",
+        "her",
+        "savings",
+        "now"
+      ],
+      "extraTiles": [
+        "live",
+        "by"
+      ],
+      "cloze": {
+        "stem": "She lives ___ her savings now.",
+        "answer": "on",
+        "distractors": [
+          "at",
+          "of",
+          "to"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "You need to sign it before you send it.",
+      "cn": "寄出之前你得先签名。",
+      "altEn": [
+        "You have to sign it before you send it.",
+        "Before you send it, you need to sign it.",
+        "Before you send it, you have to sign it.",
+        "You must sign it before you send it.",
+        "You need to sign it before sending it.",
+        "You need to sign it before you post it."
+      ],
+      "avoid": [],
+      "target": [
+        "sign",
+        "send"
+      ],
+      "reviewWords": [
+        "sign",
+        "send"
+      ],
+      "tiles": [
+        "you",
+        "need",
+        "to",
+        "sign",
+        "it",
+        "before",
+        "you",
+        "send",
+        "it"
+      ],
+      "extraTiles": [
+        "signing",
+        "ago"
+      ],
+      "cloze": {
+        "stem": "You need to sign it ___ you send it.",
+        "answer": "before",
+        "distractors": [
+          "until",
+          "because",
+          "than"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "If you send it today, she'll get it on Friday.",
+      "cn": "如果你今天寄，她星期五就能收到。",
+      "altEn": [
+        "She'll get it on Friday if you send it today.",
+        "If you send it today, she'll receive it on Friday.",
+        "If you post it today, she'll receive it on Friday.",
+        "If you post it today, she'll get it on Friday.",
+        "If you send it today, it'll arrive on Friday.",
+        "If you send it today, she'll have it on Friday."
+      ],
+      "avoid": [],
+      "target": [
+        "send"
+      ],
+      "reviewWords": [
+        "send"
+      ],
+      "tiles": [
+        "if",
+        "you",
+        "send",
+        "it",
+        "today",
+        "she'll",
+        "get",
+        "it",
+        "on",
+        "Friday"
+      ],
+      "extraTiles": [
+        "sends",
+        "getting"
+      ],
+      "cloze": {
+        "stem": "If you send it today, ___ get it on Friday.",
+        "answer": "she'll",
+        "distractors": [
+          "she's",
+          "she",
+          "her"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "I've had this account since I was ten.",
+      "cn": "我从十岁起就有这个账户了。",
+      "altEn": [
+        "I've had this account since the age of ten.",
+        "Since I was ten, I've had this account.",
+        "I've had this account since I was ten years old."
+      ],
+      "avoid": [],
+      "target": [
+        "account"
+      ],
+      "reviewWords": [
+        "account"
+      ],
+      "tiles": [
+        "I've",
+        "had",
+        "this",
+        "account",
+        "since",
+        "I",
+        "was",
+        "ten"
+      ],
+      "extraTiles": [
+        "for",
+        "have"
+      ],
+      "cloze": {
+        "stem": "I've had this account ___ I was ten.",
+        "answer": "since",
+        "distractors": [
+          "for",
+          "from",
+          "until"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Do you need to withdraw cash for the market?",
+      "cn": "你需要取现金去集市吗？",
+      "altEn": [
+        "Do you need to take out cash for the market?",
+        "Do you need to get out cash for the market?",
+        "Do you have to withdraw cash for the market?",
+        "Do you need to withdraw some cash for the market?",
+        "Do you need to get some cash out for the market?",
+        "Do you need to take some cash out for the market?"
+      ],
+      "avoid": [],
+      "target": [
+        "withdraw"
+      ],
+      "reviewWords": [
+        "withdraw"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "need",
+        "to",
+        "withdraw",
+        "cash",
+        "for",
+        "the",
+        "market"
+      ],
+      "extraTiles": [
+        "are",
+        "withdrawing"
+      ],
+      "cloze": {
+        "stem": "Do you need to ___ cash for the market?",
+        "answer": "withdraw",
+        "distractors": [
+          "withdraws",
+          "withdrawing",
+          "withdrew"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The envelope was open when it arrived.",
+      "cn": "信封寄到时是开着的。",
+      "altEn": [
+        "When it arrived, the envelope was open.",
+        "When the envelope arrived, it was open.",
+        "The envelope was already open when it arrived."
+      ],
+      "avoid": [],
+      "target": [
+        "envelope"
+      ],
+      "reviewWords": [
+        "envelope"
+      ],
+      "tiles": [
+        "the",
+        "envelope",
+        "was",
+        "open",
+        "when",
+        "it",
+        "arrived"
+      ],
+      "extraTiles": [
+        "were",
+        "arrive"
+      ],
+      "cloze": {
+        "stem": "The envelope was open ___ it arrived.",
+        "answer": "when",
+        "distractors": [
+          "because",
+          "than",
+          "until"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Is airmail much faster than normal post?",
+      "cn": "航空邮件比普通邮件快很多吗？",
+      "altEn": [
+        "Is airmail a lot faster than normal post?",
+        "Is airmail much quicker than ordinary post?",
+        "Is airmail much quicker than regular post?",
+        "Is airmail much faster than ordinary post?",
+        "Is airmail much faster than regular post?",
+        "Is airmail much quicker than normal post?",
+        "Is airmail much faster than normal mail?"
+      ],
+      "avoid": [],
+      "target": [
+        "airmail"
+      ],
+      "reviewWords": [
+        "airmail"
+      ],
+      "tiles": [
+        "is",
+        "airmail",
+        "much",
+        "faster",
+        "than",
+        "normal",
+        "post"
+      ],
+      "extraTiles": [
+        "then",
+        "fastest"
+      ],
+      "cloze": {
+        "stem": "Is airmail much faster ___ normal post?",
+        "answer": "than",
+        "distractors": [
+          "that",
+          "then",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Never tell anyone your account number.",
+      "cn": "千万别把你的账号告诉任何人。",
+      "altEn": [
+        "Never give anyone your account number.",
+        "Don't tell anyone your account number.",
+        "Never tell your account number to anyone.",
+        "Never tell anybody your account number.",
+        "You should never tell anyone your account number.",
+        "Don't tell anybody your account number.",
+        "Never tell anyone your bank account number.",
+        "Don't tell your account number to anyone."
+      ],
+      "avoid": [],
+      "target": [
+        "account"
+      ],
+      "reviewWords": [
+        "account"
+      ],
+      "tiles": [
+        "never",
+        "tell",
+        "anyone",
+        "your",
+        "account",
+        "number"
+      ],
+      "extraTiles": [
+        "speak",
+        "say"
+      ],
+      "cloze": {
+        "stem": "Never tell ___ your account number.",
+        "answer": "anyone",
+        "distractors": [
+          "nobody",
+          "everything",
+          "nothing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Our savings aren't for a new car.",
+      "cn": "我们的存款不是用来买新车的。",
+      "altEn": [
+        "Our savings aren't for buying a new car.",
+        "Our savings aren't to buy a new car.",
+        "We aren't saving for a new car."
+      ],
+      "avoid": [],
+      "target": [
+        "savings"
+      ],
+      "reviewWords": [
+        "savings"
+      ],
+      "tiles": [
+        "our",
+        "savings",
+        "aren't",
+        "for",
+        "a",
+        "new",
+        "car"
+      ],
+      "extraTiles": [
+        "isn't",
+        "of"
+      ],
+      "cloze": {
+        "stem": "Our savings aren't ___ a new car.",
+        "answer": "for",
+        "distractors": [
+          "at",
+          "of",
+          "with"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "All her savings were in an old teapot.",
+      "cn": "她的全部积蓄都放在一个旧茶壶里。",
+      "altEn": [
+        "All of her savings were in an old teapot.",
+        "She kept all her savings in an old teapot.",
+        "She kept all of her savings in an old teapot.",
+        "Her savings were all in an old teapot.",
+        "All her savings are in an old teapot."
+      ],
+      "avoid": [],
+      "target": [
+        "savings"
+      ],
+      "reviewWords": [
+        "savings"
+      ],
+      "tiles": [
+        "all",
+        "her",
+        "savings",
+        "were",
+        "in",
+        "an",
+        "old",
+        "teapot"
+      ],
+      "extraTiles": [
+        "was",
+        "at"
+      ],
+      "cloze": {
+        "stem": "All her savings ___ in an old teapot.",
+        "answer": "were",
+        "distractors": [
+          "was",
+          "been",
+          "being"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "bank-and-post-office.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "The form is easier than it looks.",
+      "cn": "这张表没有看上去那么难填。",
+      "altEn": [
+        "This form is easier than it looks.",
+        "The form isn't as hard as it looks.",
+        "The form isn't as difficult as it looks.",
+        "The form isn't so hard as it looks.",
+        "The form isn't so difficult as it looks.",
+        "This form isn't as hard as it looks.",
+        "This form isn't as difficult as it looks.",
+        "The form is easier to fill in than it looks."
+      ],
+      "avoid": [],
+      "target": [
+        "form"
+      ],
+      "reviewWords": [
+        "form"
+      ],
+      "tiles": [
+        "the",
+        "form",
+        "is",
+        "easier",
+        "than",
+        "it",
+        "looks"
+      ],
+      "extraTiles": [
+        "easy",
+        "look"
+      ],
+      "cloze": {
+        "stem": "The form is ___ than it looks.",
+        "answer": "easier",
+        "distractors": [
+          "easily",
+          "easiest",
+          "more easy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

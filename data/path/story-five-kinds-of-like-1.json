@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "id": "five-kinds-of-like.st1",
+  "unit": "five-kinds-of-like",
+  "title": "Two Tickets for the Opera",
+  "titleCn": "两张歌剧票",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dan",
+      "name": "Dan"
+    },
+    {
+      "id": "sue",
+      "name": "Sue"
+    },
+    {
+      "id": "clerk",
+      "name": "Clerk"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dan wanted to ask Sue out, but he didn't know what she liked.",
+      "cn": "丹想约苏出去，但他不知道苏喜欢什么。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Would you like to see something on Friday?",
+      "cn": "星期五你想去看点什么吗？"
+    },
+    {
+      "speaker": "sue",
+      "en": "I'd love to! What would you like to see?",
+      "cn": "太好了！你想看什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Sue was wearing a long black dress. She looks like an opera fan, Dan thought.",
+      "cn": "苏穿着一条黑色长裙。丹心想：她看上去像个歌剧迷。"
+    },
+    {
+      "speaker": "dan",
+      "en": "How about the opera?",
+      "cn": "去看歌剧怎么样？"
+    },
+    {
+      "speaker": "sue",
+      "en": "The opera? Oh... lovely.",
+      "cn": "歌剧？哦……挺好的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Friday, they sat in the front row. The show was four hours long!",
+      "cn": "星期五，他们坐在第一排。演出长达四个小时！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "After an hour, Dan felt like sleeping. He looked at Sue.",
+      "cn": "一个小时后，丹想睡觉了。他看了看苏。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Her eyes were closed, and her mouth was open.",
+      "cn": "她闭着眼睛，张着嘴。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Sue? Do you like opera?",
+      "cn": "苏？你喜欢歌剧吗？"
+    },
+    {
+      "speaker": "sue",
+      "en": "Not really. I like horror films. But you look like an opera fan!",
+      "cn": "不太喜欢。我喜欢恐怖片。可你看着像个歌剧迷啊！"
+    },
+    {
+      "speaker": "dan",
+      "en": "Me? This is my brother's suit! I love horror films, too!",
+      "cn": "我？这是我哥哥的西装！我也特别爱看恐怖片！"
+    },
+    {
+      "speaker": "sue",
+      "en": "So why are we sitting here?",
+      "cn": "那我们干吗坐在这儿？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They left quietly and ran to the cinema across the road.",
+      "cn": "他们悄悄离开，跑到马路对面的电影院。"
+    },
+    {
+      "speaker": "clerk",
+      "en": "The only film tonight is The Opera Ghost. Would you like two tickets?",
+      "cn": "今晚只有一部电影，《歌剧院幽灵》。要两张票吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dan and Sue looked at each other and laughed.",
+      "cn": "丹和苏对视了一眼，笑了起来。"
+    },
+    {
+      "speaker": "sue",
+      "en": "Yes, please. And I feel like eating popcorn.",
+      "cn": "要，谢谢。我还想吃爆米花。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It was the best opera of their lives.",
+      "cn": "那是他们这辈子看过最棒的“歌剧”。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "five-kinds-of-like.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "丹为什么觉得苏喜欢歌剧？",
+      "options": [
+        "Because of her clothes",
+        "Because of her voice",
+        "Because of her job"
+      ],
+      "answer": "Because of her clothes",
+      "explain": "他看到她穿黑色长裙，觉得她像歌剧迷。"
+    },
+    {
+      "id": "five-kinds-of-like.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "星期五，他们坐在最后一排。演出长达四个小时！",
+        "星期五，他们坐在第一排。演出只有一个小时！",
+        "星期五，他们坐在第一排。演出长达四个小时！"
+      ],
+      "answer": "星期五，他们坐在第一排。演出长达四个小时！",
+      "hideLine": 7,
+      "explain": "front row 是第一排，four hours long 是四小时长。"
+    },
+    {
+      "id": "five-kinds-of-like.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "苏其实喜欢什么？",
+      "options": [
+        "Horror films",
+        "Ballroom dancing",
+        "Opera"
+      ],
+      "answer": "Horror films",
+      "explain": "她说 I like horror films。"
+    },
+    {
+      "id": "five-kinds-of-like.st1.c4",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "eating",
+        "And",
+        "like",
+        "popcorn.",
+        "I feel"
+      ],
+      "answers": [
+        "And I feel like eating popcorn."
+      ],
+      "hideLine": 17,
+      "explain": "feel like 后面接 -ing：eating。"
+    },
+    {
+      "id": "five-kinds-of-like.st1.c5",
+      "afterLine": 18,
+      "kind": "choice",
+      "prompt": "最后一句的 opera 其实指什么？",
+      "options": [
+        "A song",
+        "A real opera",
+        "A horror film"
+      ],
+      "answer": "A horror film",
+      "explain": "他们看的是电影《歌剧院幽灵》，这里是开玩笑。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "opera",
+      "cn": "歌剧"
+    },
+    {
+      "word": "horror film",
+      "cn": "恐怖片"
+    },
+    {
+      "word": "front row",
+      "cn": "第一排"
+    },
+    {
+      "word": "fan",
+      "cn": "迷；爱好者"
+    },
+    {
+      "word": "popcorn",
+      "cn": "爆米花"
+    }
+  ]
+}

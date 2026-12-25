@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "id": "how-tall-how-deep.st1",
+  "unit": "how-tall-how-deep",
+  "title": "A Very Big Sofa",
+  "titleCn": "一张特别大的沙发",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "gus",
+      "name": "Gus"
+    },
+    {
+      "id": "meg",
+      "name": "Meg"
+    },
+    {
+      "id": "man",
+      "name": "Delivery man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Gus and Meg found the perfect sofa in a shop.",
+      "cn": "格斯和梅格在店里看中了一张完美的沙发。"
+    },
+    {
+      "speaker": "meg",
+      "en": "How long is it?",
+      "cn": "它有多长？"
+    },
+    {
+      "speaker": "gus",
+      "en": "It's two metres long and ninety centimetres wide.",
+      "cn": "长两米，宽九十厘米。"
+    },
+    {
+      "speaker": "meg",
+      "en": "And what's the width of our front door?",
+      "cn": "那我们家大门的宽度是多少？"
+    },
+    {
+      "speaker": "gus",
+      "en": "I measured it last night. It's one metre wide. No problem!",
+      "cn": "我昨晚量过了，一米宽。没问题！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, two men carried the sofa up to the fourth floor.",
+      "cn": "星期一，两个工人把沙发抬上了五楼。"
+    },
+    {
+      "speaker": "man",
+      "en": "This sofa weighs a ton! How heavy is it?",
+      "cn": "这沙发太重了！它有多重啊？"
+    },
+    {
+      "speaker": "gus",
+      "en": "Only eighty kilos.",
+      "cn": "才八十公斤。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They pushed and pulled, but the sofa didn't go through the door.",
+      "cn": "他们又推又拉，可沙发就是进不了门。"
+    },
+    {
+      "speaker": "man",
+      "en": "Sir, this door is only eighty centimetres wide.",
+      "cn": "先生，这扇门只有八十厘米宽。"
+    },
+    {
+      "speaker": "gus",
+      "en": "That's strange. My tape measure said one metre.",
+      "cn": "奇怪，我的卷尺上是一米。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Meg looked at the tape measure and started to laugh.",
+      "cn": "梅格看了看卷尺，笑了起来。"
+    },
+    {
+      "speaker": "meg",
+      "en": "Gus, the first twenty centimetres are missing!",
+      "cn": "格斯，前面二十厘米没有了！"
+    },
+    {
+      "speaker": "gus",
+      "en": "Oh no. I cut it last year. I needed something for the garden.",
+      "cn": "糟了。我去年把它剪了，花园里要用点东西。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The sofa stayed outside the door, next to the stairs.",
+      "cn": "沙发就留在了门外，楼梯旁边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Now all the neighbours sit there and drink tea with Gus and Meg.",
+      "cn": "现在，邻居们都坐在那儿，和格斯、梅格一起喝茶。"
+    },
+    {
+      "speaker": "meg",
+      "en": "It's too big for our flat, but it's just right for the building.",
+      "cn": "对我们家来说它太大了，但对整栋楼来说刚刚好。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "how-tall-how-deep.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "沙发有多宽？",
+      "options": [
+        "19 centimetres",
+        "90 centimetres",
+        "2 metres"
+      ],
+      "answer": "90 centimetres",
+      "explain": "格斯说 ninety centimetres wide。"
+    },
+    {
+      "id": "how-tall-how-deep.st1.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我今晚去量，大概一米宽。没问题！",
+        "我昨晚量过了，一米宽。没问题！",
+        "我昨晚量过了，两米宽。没问题！"
+      ],
+      "answer": "我昨晚量过了，一米宽。没问题！",
+      "hideLine": 5,
+      "explain": "measured last night 是昨晚量过，one metre 是一米。"
+    },
+    {
+      "id": "how-tall-how-deep.st1.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "沙发为什么进不去？",
+      "options": [
+        "The sofa is too heavy.",
+        "The men are too tired.",
+        "The door is too narrow."
+      ],
+      "answer": "The door is too narrow.",
+      "explain": "门只有八十厘米宽，沙发宽九十厘米。"
+    },
+    {
+      "id": "how-tall-how-deep.st1.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "卷尺为什么不准？",
+      "options": [
+        "Meg lost it.",
+        "It was too old.",
+        "Gus cut it last year."
+      ],
+      "answer": "Gus cut it last year.",
+      "explain": "格斯说 I cut it last year。"
+    },
+    {
+      "id": "how-tall-how-deep.st1.c5",
+      "afterLine": 17,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "just right",
+        "for the building.",
+        "for our flat,",
+        "It's too big",
+        "but it's"
+      ],
+      "answers": [
+        "It's too big for our flat, but it's just right for the building."
+      ],
+      "hideLine": 17,
+      "explain": "too big for 是“对……来说太大”，but 引出相反的情况。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sofa",
+      "cn": "沙发"
+    },
+    {
+      "word": "tape measure",
+      "cn": "卷尺"
+    },
+    {
+      "word": "width",
+      "cn": "宽度"
+    },
+    {
+      "word": "narrow",
+      "cn": "窄的"
+    },
+    {
+      "word": "stairs",
+      "cn": "楼梯"
+    }
+  ]
+}

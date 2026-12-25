@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "put-on-take-off.st1",
+  "unit": "put-on-take-off",
+  "title": "The Other Coat",
+  "titleCn": "另一件大衣",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    },
+    {
+      "id": "man",
+      "name": "Assistant"
+    },
+    {
+      "id": "helen",
+      "name": "Helen"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Rosa was cold. Her old green coat was too thin, so she went to a clothes shop.",
+      "cn": "罗莎很冷。她那件绿色旧大衣太薄了，于是她去了一家服装店。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She took it off and hung it up near the door.",
+      "cn": "她脱下大衣，挂在门边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she saw a long red coat on a chair. She tried it on.",
+      "cn": "接着她看见椅子上有一件红色长大衣，就试穿了一下。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "It's perfect! The sleeves are just right.",
+      "cn": "太合适了！袖子长短正好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She did up the buttons and looked for the price, but there wasn't one.",
+      "cn": "她扣好扣子，找价格，可是没找到。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Excuse me, how much is this coat?",
+      "cn": "请问，这件大衣多少钱？"
+    },
+    {
+      "speaker": "man",
+      "en": "I've never seen it before. It isn't ours.",
+      "cn": "我从没见过这件，不是我们店的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Just then, a woman came out from behind a mirror. She was wearing Rosa's green coat!",
+      "cn": "就在这时，一位女士从镜子后面走了出来。她身上穿着罗莎的绿大衣！"
+    },
+    {
+      "speaker": "helen",
+      "en": "I love this one! It's so light. How much is it?",
+      "cn": "我喜欢这件！真轻。多少钱？"
+    },
+    {
+      "speaker": "rosa",
+      "en": "That's my coat!",
+      "cn": "那是我的大衣！"
+    },
+    {
+      "speaker": "helen",
+      "en": "Oh no! And you're wearing mine!",
+      "cn": "哎呀！你穿着我的呢！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They both laughed and started to take the coats off.",
+      "cn": "两个人都笑了，开始脱大衣。"
+    },
+    {
+      "speaker": "helen",
+      "en": "Wait. I'm always too hot in that red coat.",
+      "cn": "等等，我穿那件红大衣总是太热。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "And I'm always cold in the green one.",
+      "cn": "而我穿绿的那件总觉得冷。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They looked at each other. Then they put the coats on again and shook hands.",
+      "cn": "她们互相看了看，又把大衣穿上，握了握手。"
+    },
+    {
+      "speaker": "man",
+      "en": "Doesn't anyone want to buy a coat?",
+      "cn": "就没有人想买大衣吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "put-on-take-off.st1.c1",
+      "afterLine": 2,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "hung it up",
+        "near the door.",
+        "took it off and",
+        "She"
+      ],
+      "answers": [
+        "She took it off and hung it up near the door."
+      ],
+      "hideLine": 2,
+      "explain": "先脱下，再挂起来；it 都放在中间。"
+    },
+    {
+      "id": "put-on-take-off.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我昨天见过这件，是我们店的。",
+        "我从没见过这件，不过很便宜。",
+        "我从没见过这件，不是我们店的。"
+      ],
+      "answer": "我从没见过这件，不是我们店的。",
+      "hideLine": 7,
+      "explain": "It isn't ours 是“不是我们的”。"
+    },
+    {
+      "id": "put-on-take-off.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "那位女士身上穿着什么？",
+      "options": [
+        "A blue jumper",
+        "Rosa's old coat",
+        "A new red coat"
+      ],
+      "answer": "Rosa's old coat",
+      "explain": "她穿着 Rosa's green coat，就是罗莎的旧大衣。"
+    },
+    {
+      "id": "put-on-take-off.st1.c4",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "罗莎为什么喜欢红大衣？",
+      "options": [
+        "It is warmer than her old one.",
+        "It is cheaper than her old one.",
+        "It has a famous name."
+      ],
+      "answer": "It is warmer than her old one.",
+      "explain": "她穿自己的绿大衣总觉得冷，红大衣更暖和。"
+    },
+    {
+      "id": "put-on-take-off.st1.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "最后两个人怎么解决的？",
+      "options": [
+        "They bought two new coats.",
+        "They took their own coats home.",
+        "They exchanged coats."
+      ],
+      "answer": "They exchanged coats.",
+      "explain": "她们又穿上了对方的大衣，还握了手，说明决定交换。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "take off",
+      "cn": "脱下"
+    },
+    {
+      "word": "hang up",
+      "cn": "挂起来"
+    },
+    {
+      "word": "try on",
+      "cn": "试穿"
+    },
+    {
+      "word": "sleeve",
+      "cn": "袖子"
+    },
+    {
+      "word": "button",
+      "cn": "扣子"
+    }
+  ]
+}

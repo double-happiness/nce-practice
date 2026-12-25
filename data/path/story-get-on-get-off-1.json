@@ -1,0 +1,204 @@
+{
+  "format": 1,
+  "id": "get-on-get-off.st1",
+  "unit": "get-on-get-off",
+  "title": "Nobody at the Front",
+  "titleCn": "车头没有人",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "omar",
+      "name": "Omar"
+    },
+    {
+      "id": "girl",
+      "name": "Lucy"
+    },
+    {
+      "id": "woman",
+      "name": "Mrs Dale"
+    },
+    {
+      "id": "driver",
+      "name": "Driver"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It was rush hour. Omar got on the tram and found the last seat.",
+      "cn": "正是高峰期。奥马尔上了电车，找到了最后一个座位。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Five minutes passed, but the tram didn't move.",
+      "cn": "五分钟过去了，电车还是没动。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Why aren't we moving? I have to get back by six!",
+      "cn": "怎么还不开？我六点前得赶回去！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Everyone looked at their watches. Some people started to shout.",
+      "cn": "大家都看着手表。有些人开始大喊。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Driver! Go! We're all late!",
+      "cn": "司机！开车啊！我们都要迟到了！"
+    },
+    {
+      "speaker": "girl",
+      "en": "But there's nobody at the front.",
+      "cn": "可是前面没有人呀。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar stood up. The little girl was right. The driver's seat was empty.",
+      "cn": "奥马尔站起来。小女孩说得对，驾驶座是空的。"
+    },
+    {
+      "speaker": "girl",
+      "en": "Look! She's down there, at the kerb.",
+      "cn": "看！她在下面，在路边。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The driver was holding an old man's arm. He couldn't stand up.",
+      "cn": "司机正扶着一位老人的胳膊。老人站不起来。"
+    },
+    {
+      "speaker": "driver",
+      "en": "He fell off the kerb! Can somebody help me?",
+      "cn": "他从路缘上摔下来了！谁能帮帮我？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Omar got off first. Then Mrs Dale got off, and then ten more people.",
+      "cn": "奥马尔第一个下了车，接着戴尔太太也下了车，然后又下来十个人。"
+    },
+    {
+      "speaker": "omar",
+      "en": "Take my arm, sir. We'll go slowly.",
+      "cn": "先生，扶着我的胳膊，我们慢慢走。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They helped him get on, and Mrs Dale gave him her seat.",
+      "cn": "大家扶他上了车，戴尔太太把座位让给了他。"
+    },
+    {
+      "speaker": "driver",
+      "en": "I'm sorry, everyone. We're twelve minutes late.",
+      "cn": "各位，对不起，我们晚了十二分钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This time, nobody looked at their watches.",
+      "cn": "这一次，没有人看手表。"
+    },
+    {
+      "speaker": "woman",
+      "en": "Don't worry. Six o'clock can wait.",
+      "cn": "没关系，六点的事可以等一等。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "get-on-get-off.st1.c1",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "怎么还不停？我六点前得下车！",
+        "怎么还不开？我六点才上班！",
+        "怎么还不开？我六点前得赶回去！"
+      ],
+      "answer": "怎么还不开？我六点前得赶回去！",
+      "hideLine": 3,
+      "explain": "get back by six 是“六点前回去”。"
+    },
+    {
+      "id": "get-on-get-off.st1.c2",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "电车为什么没有开？",
+      "options": [
+        "The doors were broken.",
+        "The driver wasn't on the tram.",
+        "The tram was too full."
+      ],
+      "answer": "The driver wasn't on the tram.",
+      "explain": "驾驶座是空的，司机不在车上。"
+    },
+    {
+      "id": "get-on-get-off.st1.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "老人出了什么事？",
+      "options": [
+        "He fell off the kerb.",
+        "He got on the wrong tram.",
+        "He lost his ticket."
+      ],
+      "answer": "He fell off the kerb.",
+      "explain": "司机说 He fell off the kerb。"
+    },
+    {
+      "id": "get-on-get-off.st1.c4",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Take",
+        "arm,",
+        "sir.",
+        "my"
+      ],
+      "answers": [
+        "Take my arm, sir."
+      ],
+      "hideLine": 12,
+      "explain": "祈使句用动词原形 Take 开头。"
+    },
+    {
+      "id": "get-on-get-off.st1.c5",
+      "afterLine": 16,
+      "kind": "choice",
+      "prompt": "故事最后，戴尔太太的态度怎么样？",
+      "options": [
+        "She was angry with the old man.",
+        "She wanted a new driver.",
+        "She wasn't angry any more."
+      ],
+      "answer": "She wasn't angry any more.",
+      "explain": "她原来急着赶回去，最后却说 Six o'clock can wait。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "rush hour",
+      "cn": "高峰期"
+    },
+    {
+      "word": "kerb",
+      "cn": "路缘"
+    },
+    {
+      "word": "get on",
+      "cn": "上车"
+    },
+    {
+      "word": "get off",
+      "cn": "下车"
+    },
+    {
+      "word": "empty",
+      "cn": "空的"
+    }
+  ]
+}

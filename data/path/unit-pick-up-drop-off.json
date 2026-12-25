@@ -1,0 +1,1951 @@
+{
+  "format": 1,
+  "id": "pick-up-drop-off",
+  "title": "接送与归还",
+  "cefr": "A2",
+  "grammar": [
+    "pick up 接人、捡起，drop off 送到、放下，后面接人或东西：pick up my son，drop off the parcel。",
+    "give back 归还，bring back 带回来，put away 收起来，throw away 扔掉。",
+    "me、it、them 一律放中间：pick me up，give it back，put them away。"
+  ],
+  "words": [
+    {
+      "word": "pick up",
+      "pos": "phr. v.",
+      "cn": "接（人）；捡起",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "drop off",
+      "pos": "phr. v.",
+      "cn": "送到；让……下车",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "give back",
+      "pos": "phr. v.",
+      "cn": "归还",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "bring back",
+      "pos": "phr. v.",
+      "cn": "带回来",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "put away",
+      "pos": "phr. v.",
+      "cn": "收起来",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "throw away",
+      "pos": "phr. v.",
+      "cn": "扔掉",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "car boot",
+      "pos": "n.",
+      "cn": "汽车后备箱",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "school run",
+      "pos": "n.",
+      "cn": "接送孩子上学",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "lift",
+      "pos": "n.",
+      "cn": "搭便车；顺风车",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "parcel",
+      "pos": "n.",
+      "cn": "包裹",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "suitcase",
+      "pos": "n.",
+      "cn": "行李箱",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "receipt",
+      "pos": "n.",
+      "cn": "收据",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "ladder",
+      "pos": "n.",
+      "cn": "梯子",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "neighbour",
+      "pos": "n.",
+      "cn": "邻居",
+      "level": 3,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "pick me up",
+      "cn": "来接我",
+      "level": 1
+    },
+    {
+      "en": "drop me off",
+      "cn": "让我下车",
+      "level": 2
+    },
+    {
+      "en": "give it back",
+      "cn": "把它还回来",
+      "level": 1
+    },
+    {
+      "en": "bring it back",
+      "cn": "把它带回来",
+      "level": 2
+    },
+    {
+      "en": "put them away",
+      "cn": "把它们收起来",
+      "level": 3
+    },
+    {
+      "en": "do the school run",
+      "cn": "负责接送孩子上学",
+      "level": 1
+    },
+    {
+      "en": "a lift home",
+      "cn": "搭车回家",
+      "level": 1
+    },
+    {
+      "en": "in the car boot",
+      "cn": "在后备箱里",
+      "level": 1
+    },
+    {
+      "en": "on our way home",
+      "cn": "在我们回家的路上",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "pick-up-drop-off.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Can you pick me up?",
+      "cn": "你能来接我吗？",
+      "altEn": [
+        "Could you pick me up?",
+        "Can you come and pick me up?",
+        "Could you come and pick me up?",
+        "Can you come to pick me up?",
+        "Will you pick me up?"
+      ],
+      "avoid": [],
+      "target": [
+        "pick up",
+        "pick me up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "can",
+        "you",
+        "pick",
+        "me",
+        "up"
+      ],
+      "extraTiles": [
+        "I",
+        "off"
+      ],
+      "cloze": {
+        "stem": "Can you pick ___ up?",
+        "answer": "me",
+        "distractors": [
+          "I",
+          "my",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I'll drop off the parcel.",
+      "cn": "我会把包裹送过去。",
+      "altEn": [
+        "I'll drop the parcel off.",
+        "I will drop off the package.",
+        "I will drop the package off.",
+        "I will drop off the packet.",
+        "I will drop the packet off."
+      ],
+      "avoid": [],
+      "target": [
+        "drop off",
+        "parcel"
+      ],
+      "reviewWords": [
+        "parcel"
+      ],
+      "tiles": [
+        "I'll",
+        "drop",
+        "off",
+        "the",
+        "parcel"
+      ],
+      "extraTiles": [
+        "drops",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I'll drop ___ the parcel.",
+        "answer": "off",
+        "distractors": [
+          "up",
+          "back",
+          "away"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Put away your toys.",
+      "cn": "把玩具收起来。",
+      "altEn": [
+        "Put your toys away.",
+        "Put away the toys.",
+        "Put the toys away."
+      ],
+      "avoid": [],
+      "target": [
+        "put away"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "put",
+        "away",
+        "your",
+        "toys"
+      ],
+      "extraTiles": [
+        "on",
+        "you"
+      ],
+      "cloze": {
+        "stem": "Put ___ your toys.",
+        "answer": "away",
+        "distractors": [
+          "on",
+          "off",
+          "up"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Please don't throw it away.",
+      "cn": "请别把它扔掉。",
+      "altEn": [
+        "Don't throw it away, please.",
+        "Please don't throw it out."
+      ],
+      "avoid": [],
+      "target": [
+        "throw away"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "please",
+        "don't",
+        "throw",
+        "it",
+        "away"
+      ],
+      "extraTiles": [
+        "they",
+        "to"
+      ],
+      "cloze": {
+        "stem": "Please don't throw it ___.",
+        "answer": "away",
+        "distractors": [
+          "back",
+          "off",
+          "up"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Give it back, please.",
+      "cn": "请把它还回来。",
+      "altEn": [
+        "Please give it back.",
+        "Give it back to me, please.",
+        "Please return it.",
+        "Return it, please."
+      ],
+      "avoid": [],
+      "target": [
+        "give back",
+        "give it back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "give",
+        "it",
+        "back",
+        "please"
+      ],
+      "extraTiles": [
+        "its",
+        "away"
+      ],
+      "cloze": {
+        "stem": "Give it ___, please.",
+        "answer": "back",
+        "distractors": [
+          "away",
+          "up",
+          "off"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "The suitcase is in the car boot.",
+      "cn": "行李箱在汽车后备箱里。",
+      "altEn": [
+        "The suitcase is in the boot.",
+        "The suitcase is in the boot of the car."
+      ],
+      "avoid": [],
+      "target": [
+        "car boot",
+        "suitcase",
+        "in the car boot"
+      ],
+      "reviewWords": [
+        "suitcase"
+      ],
+      "tiles": [
+        "the",
+        "suitcase",
+        "is",
+        "in",
+        "the",
+        "car",
+        "boot"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "The suitcase is ___ the car boot.",
+        "answer": "in",
+        "distractors": [
+          "to",
+          "of",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Do you need a lift home?",
+      "cn": "要我开车送你回家吗？",
+      "altEn": [
+        "Do you want a lift home?",
+        "Would you like a lift home?",
+        "Do you need a ride home?",
+        "Can I give you a lift home?",
+        "Shall I drive you home?",
+        "Do you want me to drive you home?",
+        "Shall I give you a lift home?"
+      ],
+      "avoid": [],
+      "target": [
+        "lift",
+        "a lift home"
+      ],
+      "reviewWords": [
+        "lift"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "need",
+        "a",
+        "lift",
+        "home"
+      ],
+      "extraTiles": [
+        "are",
+        "house"
+      ],
+      "cloze": {
+        "stem": "Do you need a lift ___?",
+        "answer": "home",
+        "distractors": [
+          "house",
+          "to home",
+          "away"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I pick up my son at three.",
+      "cn": "我三点接儿子。",
+      "altEn": [
+        "I pick my son up at three.",
+        "I pick up my son at three o'clock.",
+        "I pick my son up at three o'clock.",
+        "At three, I pick up my son.",
+        "At three, I pick my son up."
+      ],
+      "avoid": [],
+      "target": [
+        "pick up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "pick",
+        "up",
+        "my",
+        "son",
+        "at",
+        "three"
+      ],
+      "extraTiles": [
+        "on",
+        "me"
+      ],
+      "cloze": {
+        "stem": "I pick ___ my son at three.",
+        "answer": "up",
+        "distractors": [
+          "off",
+          "back",
+          "away"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Dad does the school run.",
+      "cn": "爸爸负责接送孩子上学。",
+      "altEn": [
+        "My dad does the school run."
+      ],
+      "avoid": [],
+      "target": [
+        "school run",
+        "do the school run"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "dad",
+        "does",
+        "the",
+        "school",
+        "run"
+      ],
+      "extraTiles": [
+        "makes",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Dad ___ the school run.",
+        "answer": "does",
+        "distractors": [
+          "do",
+          "make",
+          "doing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "She picked up the ball.",
+      "cn": "她捡起了球。",
+      "altEn": [
+        "She picked the ball up."
+      ],
+      "avoid": [],
+      "target": [
+        "pick up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "she",
+        "picked",
+        "up",
+        "the",
+        "ball"
+      ],
+      "extraTiles": [
+        "pick",
+        "off"
+      ],
+      "cloze": {
+        "stem": "She picked ___ the ball.",
+        "answer": "up",
+        "distractors": [
+          "off",
+          "away",
+          "back"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Drop me off here, please.",
+      "cn": "请让我在这里下车。",
+      "altEn": [
+        "Please drop me off here.",
+        "Drop me here, please.",
+        "Please let me off here.",
+        "Please let me get off here."
+      ],
+      "avoid": [],
+      "target": [
+        "drop off",
+        "drop me off"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "drop",
+        "me",
+        "off",
+        "here",
+        "please"
+      ],
+      "extraTiles": [
+        "I",
+        "down"
+      ],
+      "cloze": {
+        "stem": "Drop ___ off here, please.",
+        "answer": "me",
+        "distractors": [
+          "I",
+          "my",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "He gave back the ladder yesterday.",
+      "cn": "他昨天把梯子还了。",
+      "altEn": [
+        "He gave the ladder back yesterday.",
+        "He took back the ladder yesterday.",
+        "He took the ladder back yesterday.",
+        "Yesterday, he gave back the ladder.",
+        "Yesterday, he gave the ladder back.",
+        "He returned the ladder yesterday.",
+        "He brought the ladder back yesterday."
+      ],
+      "avoid": [],
+      "target": [
+        "give back",
+        "ladder"
+      ],
+      "reviewWords": [
+        "ladder"
+      ],
+      "tiles": [
+        "he",
+        "gave",
+        "back",
+        "the",
+        "ladder",
+        "yesterday"
+      ],
+      "extraTiles": [
+        "give",
+        "up"
+      ],
+      "cloze": {
+        "stem": "He ___ back the ladder yesterday.",
+        "answer": "gave",
+        "distractors": [
+          "gives",
+          "giving",
+          "given"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": null,
+      "en": "Bring it back before Friday.",
+      "cn": "星期五之前把它带回来。",
+      "altEn": [
+        "Before Friday, bring it back."
+      ],
+      "avoid": [],
+      "target": [
+        "bring back",
+        "bring it back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "bring",
+        "it",
+        "back",
+        "before",
+        "Friday"
+      ],
+      "extraTiles": [
+        "them",
+        "away"
+      ],
+      "cloze": {
+        "stem": "___ it back before Friday.",
+        "answer": "Bring",
+        "distractors": [
+          "Brings",
+          "Bringing",
+          "Brought"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "I'll pick you up at the airport.",
+      "cn": "我会去机场接你。",
+      "altEn": [
+        "I'll pick you up from the airport.",
+        "I'll come and pick you up at the airport.",
+        "I'll meet you at the airport."
+      ],
+      "avoid": [],
+      "target": [
+        "pick up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I'll",
+        "pick",
+        "you",
+        "up",
+        "at",
+        "the",
+        "airport"
+      ],
+      "extraTiles": [
+        "off",
+        "your"
+      ],
+      "cloze": {
+        "stem": "I'll pick you ___ at the airport.",
+        "answer": "up",
+        "distractors": [
+          "off",
+          "away",
+          "back"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Who threw away my receipt?",
+      "cn": "谁把我的收据扔了？",
+      "altEn": [
+        "Who threw my receipt away?",
+        "Who threw out my receipt?",
+        "Who threw my receipt out?",
+        "Who has thrown away my receipt?",
+        "Who has thrown my receipt away?"
+      ],
+      "avoid": [],
+      "target": [
+        "throw away",
+        "receipt"
+      ],
+      "reviewWords": [
+        "receipt"
+      ],
+      "tiles": [
+        "who",
+        "threw",
+        "away",
+        "my",
+        "receipt"
+      ],
+      "extraTiles": [
+        "me",
+        "did"
+      ],
+      "cloze": {
+        "stem": "Who threw away ___ receipt?",
+        "answer": "my",
+        "distractors": [
+          "me",
+          "I",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "She put the plates away.",
+      "cn": "她把盘子收好了。",
+      "altEn": [
+        "She put away the plates.",
+        "She has put away the plates.",
+        "She has put the plates away."
+      ],
+      "avoid": [],
+      "target": [
+        "put away"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "she",
+        "put",
+        "the",
+        "plates",
+        "away"
+      ],
+      "extraTiles": [
+        "on",
+        "plate"
+      ],
+      "cloze": {
+        "stem": "She put the plates ___.",
+        "answer": "away",
+        "distractors": [
+          "on",
+          "off",
+          "up"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Thanks for the lift home.",
+      "cn": "谢谢你送我回家。",
+      "altEn": [
+        "Thank you for the lift home.",
+        "Thanks for driving me home.",
+        "Thanks for taking me home.",
+        "Thank you for driving me home.",
+        "Thank you for taking me home.",
+        "Thanks for giving me a lift home.",
+        "Thank you for giving me a lift home."
+      ],
+      "avoid": [],
+      "target": [
+        "lift"
+      ],
+      "reviewWords": [
+        "lift"
+      ],
+      "tiles": [
+        "thanks",
+        "for",
+        "the",
+        "lift",
+        "home"
+      ],
+      "extraTiles": [
+        "to",
+        "you"
+      ],
+      "cloze": {
+        "stem": "Thanks ___ the lift home.",
+        "answer": "for",
+        "distractors": [
+          "to",
+          "at",
+          "of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "There's no space in the car boot.",
+      "cn": "后备箱没地方了。",
+      "altEn": [
+        "There's no space in the boot.",
+        "There's no room in the car boot.",
+        "There's no room in the boot.",
+        "There isn't any space in the car boot.",
+        "There isn't any room in the car boot.",
+        "The car boot is full."
+      ],
+      "avoid": [],
+      "target": [
+        "car boot",
+        "in the car boot"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "there's",
+        "no",
+        "space",
+        "in",
+        "the",
+        "car",
+        "boot"
+      ],
+      "extraTiles": [
+        "not",
+        "are"
+      ],
+      "cloze": {
+        "stem": "There's ___ space in the car boot.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "We dropped them off at school.",
+      "cn": "我们把他们送到了学校。",
+      "altEn": [
+        "We dropped them off at the school.",
+        "We took them to school."
+      ],
+      "avoid": [],
+      "target": [
+        "drop off"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "dropped",
+        "them",
+        "off",
+        "at",
+        "school"
+      ],
+      "extraTiles": [
+        "they",
+        "drop"
+      ],
+      "cloze": {
+        "stem": "We dropped them ___ at school.",
+        "answer": "off",
+        "distractors": [
+          "up",
+          "back",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Did you give the book back?",
+      "cn": "你把书还了吗？",
+      "altEn": [
+        "Did you give back the book?",
+        "Did you return the book?",
+        "Have you given back the book?",
+        "Have you given the book back?",
+        "Did you take the book back?",
+        "Have you returned the book?"
+      ],
+      "avoid": [],
+      "target": [
+        "give back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "did",
+        "you",
+        "give",
+        "the",
+        "book",
+        "back"
+      ],
+      "extraTiles": [
+        "gave",
+        "away"
+      ],
+      "cloze": {
+        "stem": "Did you ___ the book back?",
+        "answer": "give",
+        "distractors": [
+          "gave",
+          "given",
+          "gives"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The school run takes me forty minutes.",
+      "cn": "接送孩子上学要花我四十分钟。",
+      "altEn": [
+        "It takes me forty minutes to do the school run."
+      ],
+      "avoid": [],
+      "target": [
+        "school run"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "school",
+        "run",
+        "takes",
+        "me",
+        "forty",
+        "minutes"
+      ],
+      "extraTiles": [
+        "spends",
+        "my"
+      ],
+      "cloze": {
+        "stem": "The school run ___ me forty minutes.",
+        "answer": "takes",
+        "distractors": [
+          "take",
+          "taking",
+          "spends"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Can I borrow this and bring it back tomorrow?",
+      "cn": "我能借走这个，明天还回来吗？",
+      "altEn": [
+        "Could I borrow this and bring it back tomorrow?",
+        "May I borrow this and bring it back tomorrow?",
+        "Can I borrow this and give it back tomorrow?",
+        "Could I borrow this and give it back tomorrow?",
+        "May I borrow this and give it back tomorrow?",
+        "Can I borrow this and return it tomorrow?",
+        "Could I borrow this and return it tomorrow?",
+        "May I borrow this and return it tomorrow?",
+        "Can I borrow it and bring it back tomorrow?"
+      ],
+      "avoid": [],
+      "target": [
+        "bring back",
+        "bring it back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "can",
+        "I",
+        "borrow",
+        "this",
+        "and",
+        "bring",
+        "it",
+        "back",
+        "tomorrow"
+      ],
+      "extraTiles": [
+        "lend",
+        "brought"
+      ],
+      "cloze": {
+        "stem": "Can I borrow this and ___ it back tomorrow?",
+        "answer": "bring",
+        "distractors": [
+          "brings",
+          "brought",
+          "bringing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Pick your socks up off the floor.",
+      "cn": "把你的袜子从地上捡起来。",
+      "altEn": [
+        "Pick up your socks off the floor.",
+        "Pick your socks up from the floor.",
+        "Pick up your socks from the floor."
+      ],
+      "avoid": [],
+      "target": [
+        "pick up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "pick",
+        "your",
+        "socks",
+        "up",
+        "off",
+        "the",
+        "floor"
+      ],
+      "extraTiles": [
+        "on",
+        "throws"
+      ],
+      "cloze": {
+        "stem": "Pick your socks ___ off the floor.",
+        "answer": "up",
+        "distractors": [
+          "away",
+          "back",
+          "on"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "I threw the old shoes away.",
+      "cn": "我把旧鞋扔了。",
+      "altEn": [
+        "I threw away the old shoes.",
+        "I threw my old shoes away.",
+        "I threw away my old shoes.",
+        "I threw the old shoes out.",
+        "I threw out the old shoes."
+      ],
+      "avoid": [],
+      "target": [
+        "throw away"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "threw",
+        "the",
+        "old",
+        "shoes",
+        "away"
+      ],
+      "extraTiles": [
+        "thrown",
+        "off"
+      ],
+      "cloze": {
+        "stem": "I ___ the old shoes away.",
+        "answer": "threw",
+        "distractors": [
+          "throwing",
+          "thrown",
+          "to throw"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "My neighbour gave me a lift home.",
+      "cn": "邻居开车送我回家了。",
+      "altEn": [
+        "My neighbour drove me home.",
+        "A neighbour gave me a lift home.",
+        "The neighbour gave me a lift home.",
+        "My neighbour gave me a ride home.",
+        "My neighbour took me home."
+      ],
+      "avoid": [],
+      "target": [
+        "lift",
+        "neighbour",
+        "a lift home"
+      ],
+      "reviewWords": [
+        "lift",
+        "neighbour"
+      ],
+      "tiles": [
+        "my",
+        "neighbour",
+        "gave",
+        "me",
+        "a",
+        "lift",
+        "home"
+      ],
+      "extraTiles": [
+        "giving",
+        "I"
+      ],
+      "cloze": {
+        "stem": "My neighbour ___ me a lift home.",
+        "answer": "gave",
+        "distractors": [
+          "giving",
+          "given",
+          "to give"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "She folded the shirts and put them away.",
+      "cn": "她把衬衫叠好收了起来。",
+      "altEn": [
+        "She folded the shirts, and then she put them away."
+      ],
+      "avoid": [],
+      "target": [
+        "put away",
+        "put them away"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "she",
+        "folded",
+        "the",
+        "shirts",
+        "and",
+        "put",
+        "them",
+        "away"
+      ],
+      "extraTiles": [
+        "it",
+        "on"
+      ],
+      "cloze": {
+        "stem": "She folded the shirts and put ___ away.",
+        "answer": "them",
+        "distractors": [
+          "they",
+          "it",
+          "their"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "He never gives back my pens.",
+      "cn": "他从来不还我的笔。",
+      "altEn": [
+        "He never gives my pens back.",
+        "He never gives back my pen.",
+        "He never gives my pen back.",
+        "He never returns my pens.",
+        "He never gives me back my pens.",
+        "He never gives me my pens back."
+      ],
+      "avoid": [],
+      "target": [
+        "give back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "he",
+        "never",
+        "gives",
+        "back",
+        "my",
+        "pens"
+      ],
+      "extraTiles": [
+        "give",
+        "me"
+      ],
+      "cloze": {
+        "stem": "He never ___ back my pens.",
+        "answer": "gives",
+        "distractors": [
+          "give",
+          "giving",
+          "given"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "What time should I pick them up?",
+      "cn": "我该几点去接他们？",
+      "altEn": [
+        "When should I pick them up?",
+        "What time shall I pick them up?",
+        "What time do I need to pick them up?"
+      ],
+      "avoid": [],
+      "target": [
+        "pick up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "what",
+        "time",
+        "should",
+        "I",
+        "pick",
+        "them",
+        "up"
+      ],
+      "extraTiles": [
+        "they",
+        "am"
+      ],
+      "cloze": {
+        "stem": "What time should I ___ them up?",
+        "answer": "pick",
+        "distractors": [
+          "picks",
+          "picking",
+          "picked"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "They brought back some chocolate from Belgium.",
+      "cn": "他们从比利时带回了一些巧克力。",
+      "altEn": [
+        "They brought some chocolate back from Belgium.",
+        "They brought some chocolate from Belgium."
+      ],
+      "avoid": [],
+      "target": [
+        "bring back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "they",
+        "brought",
+        "back",
+        "some",
+        "chocolate",
+        "from",
+        "Belgium"
+      ],
+      "extraTiles": [
+        "many",
+        "bringing"
+      ],
+      "cloze": {
+        "stem": "They ___ back some chocolate from Belgium.",
+        "answer": "brought",
+        "distractors": [
+          "bring",
+          "bringing",
+          "brings"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "We dropped off the keys on our way home.",
+      "cn": "我们在回家的路上把钥匙送了过去。",
+      "altEn": [
+        "We dropped the keys off on our way home.",
+        "On our way home, we dropped off the keys.",
+        "On our way home, we dropped the keys off.",
+        "We dropped off the keys on the way home.",
+        "We dropped the keys off on the way home."
+      ],
+      "avoid": [],
+      "target": [
+        "drop off",
+        "on our way home"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "dropped",
+        "off",
+        "the",
+        "keys",
+        "on",
+        "our",
+        "way",
+        "home"
+      ],
+      "extraTiles": [
+        "at",
+        "drops"
+      ],
+      "cloze": {
+        "stem": "We dropped off the keys ___ our way home.",
+        "answer": "on",
+        "distractors": [
+          "at",
+          "to",
+          "for"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Help me put this in the car boot.",
+      "cn": "帮我把这个放进后备箱。",
+      "altEn": [
+        "Help me put this in the boot.",
+        "Help me put this into the car boot.",
+        "Help me to put this in the car boot.",
+        "Help me put it in the car boot.",
+        "Can you help me put this in the car boot?"
+      ],
+      "avoid": [],
+      "target": [
+        "car boot",
+        "in the car boot"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "help",
+        "me",
+        "put",
+        "this",
+        "in",
+        "the",
+        "car",
+        "boot"
+      ],
+      "extraTiles": [
+        "I",
+        "at"
+      ],
+      "cloze": {
+        "stem": "Help ___ put this in the car boot.",
+        "answer": "me",
+        "distractors": [
+          "I",
+          "my",
+          "mine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "If you're tired, I'll do the school run.",
+      "cn": "你要是累了，我去接送孩子。",
+      "altEn": [
+        "I'll do the school run if you're tired."
+      ],
+      "avoid": [],
+      "target": [
+        "school run",
+        "do the school run"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "if",
+        "you're",
+        "tired",
+        "I'll",
+        "do",
+        "the",
+        "school",
+        "run"
+      ],
+      "extraTiles": [
+        "make",
+        "did"
+      ],
+      "cloze": {
+        "stem": "If you're tired, I'll ___ the school run.",
+        "answer": "do",
+        "distractors": [
+          "make",
+          "doing",
+          "does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s03",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I lent him my bike, but he never gave it back.",
+      "cn": "我把自行车借给他，他却一直没还。",
+      "altEn": [
+        "I lent him my bike, but he didn't give it back.",
+        "I lent him my bicycle, but he didn't give it back.",
+        "I lent my bike to him, but he never gave it back.",
+        "I lent him my bike, but he never returned it.",
+        "I lent him my bike, but he hasn't given it back."
+      ],
+      "avoid": [],
+      "target": [
+        "give back",
+        "give it back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "lent",
+        "him",
+        "my",
+        "bike",
+        "but",
+        "he",
+        "never",
+        "gave",
+        "it",
+        "back"
+      ],
+      "extraTiles": [
+        "lend",
+        "away"
+      ],
+      "cloze": {
+        "stem": "I ___ him my bike, but he never gave it back.",
+        "answer": "lent",
+        "distractors": [
+          "borrowed",
+          "lend",
+          "lending"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s04",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Can you pick up some milk on your way home?",
+      "cn": "你回家路上能顺便买点牛奶吗？",
+      "altEn": [
+        "Can you pick up some milk on the way home?",
+        "Could you pick up some milk on your way home?",
+        "Could you pick up some milk on the way home?",
+        "Can you pick some milk up on your way home?",
+        "Could you pick some milk up on your way home?",
+        "Can you buy some milk on your way home?",
+        "Can you get some milk on your way home?",
+        "Could you buy some milk on your way home?",
+        "Could you get some milk on your way home?",
+        "On your way home, could you pick up some milk?"
+      ],
+      "avoid": [],
+      "target": [
+        "pick up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "can",
+        "you",
+        "pick",
+        "up",
+        "some",
+        "milk",
+        "on",
+        "your",
+        "way",
+        "home"
+      ],
+      "extraTiles": [
+        "in",
+        "many"
+      ],
+      "cloze": {
+        "stem": "Can you pick up ___ milk on your way home?",
+        "answer": "some",
+        "distractors": [
+          "many",
+          "an",
+          "few"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Don't throw away the box yet.",
+      "cn": "先别扔那个盒子。",
+      "altEn": [
+        "Don't throw the box away yet.",
+        "Don't throw away that box yet.",
+        "Don't throw that box away yet.",
+        "Don't throw away the box now.",
+        "Don't throw the box away now."
+      ],
+      "avoid": [],
+      "target": [
+        "throw away"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "don't",
+        "throw",
+        "away",
+        "the",
+        "box",
+        "yet"
+      ],
+      "extraTiles": [
+        "closed",
+        "throwing"
+      ],
+      "cloze": {
+        "stem": "Don't throw away the box ___.",
+        "answer": "yet",
+        "distractors": [
+          "ever",
+          "ago",
+          "since"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "You dropped me off at the wrong house!",
+      "cn": "你把我送错人家了！",
+      "altEn": [
+        "You dropped me at the wrong house!",
+        "You've dropped me off at the wrong house!"
+      ],
+      "avoid": [],
+      "target": [
+        "drop off",
+        "drop me off"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "you",
+        "dropped",
+        "me",
+        "off",
+        "at",
+        "the",
+        "wrong",
+        "house"
+      ],
+      "extraTiles": [
+        "I",
+        "right"
+      ],
+      "cloze": {
+        "stem": "You dropped me ___ at the wrong house!",
+        "answer": "off",
+        "distractors": [
+          "up",
+          "back",
+          "away"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "I've already put your clothes away.",
+      "cn": "我已经把你的衣服收好了。",
+      "altEn": [
+        "I've already put away your clothes.",
+        "I've put your clothes away already.",
+        "I've put away your clothes already.",
+        "I already put your clothes away.",
+        "I already put away your clothes."
+      ],
+      "avoid": [],
+      "target": [
+        "put away"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I've",
+        "already",
+        "put",
+        "your",
+        "clothes",
+        "away"
+      ],
+      "extraTiles": [
+        "yet",
+        "on"
+      ],
+      "cloze": {
+        "stem": "I've ___ put your clothes away.",
+        "answer": "already",
+        "distractors": [
+          "yet",
+          "ever",
+          "ago"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Has anyone brought the umbrella back?",
+      "cn": "有人把雨伞送回来了吗？",
+      "altEn": [
+        "Has anyone brought back the umbrella?",
+        "Has anybody brought the umbrella back?",
+        "Has anybody brought back the umbrella?",
+        "Did anyone bring the umbrella back?",
+        "Did anyone bring back the umbrella?",
+        "Did anybody bring the umbrella back?",
+        "Did anybody bring back the umbrella?",
+        "Has anyone returned the umbrella?"
+      ],
+      "avoid": [],
+      "target": [
+        "bring back"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "has",
+        "anyone",
+        "brought",
+        "the",
+        "umbrella",
+        "back"
+      ],
+      "extraTiles": [
+        "bring",
+        "have"
+      ],
+      "cloze": {
+        "stem": "Has anyone ___ the umbrella back?",
+        "answer": "brought",
+        "distractors": [
+          "bring",
+          "bringing",
+          "brings"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "My sister picks me up when it rains.",
+      "cn": "下雨时姐姐会来接我。",
+      "altEn": [
+        "When it rains, my sister picks me up.",
+        "My sister picks me up if it rains.",
+        "My older sister picks me up when it rains.",
+        "My elder sister picks me up when it rains.",
+        "My big sister picks me up when it rains."
+      ],
+      "avoid": [],
+      "target": [
+        "pick up",
+        "pick me up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "my",
+        "sister",
+        "picks",
+        "me",
+        "up",
+        "when",
+        "it",
+        "rains"
+      ],
+      "extraTiles": [
+        "pick",
+        "I"
+      ],
+      "cloze": {
+        "stem": "My sister ___ me up when it rains.",
+        "answer": "picks",
+        "distractors": [
+          "pick",
+          "picking",
+          "to pick"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "pick-up-drop-off.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "I found this ring when I picked up the rug.",
+      "cn": "我掀起地毯时，发现了这枚戒指。",
+      "altEn": [
+        "I found this ring when I picked the rug up.",
+        "When I picked up the rug, I found this ring.",
+        "When I picked the rug up, I found this ring.",
+        "I found this ring when I lifted the rug.",
+        "I found this ring when I picked up the carpet."
+      ],
+      "avoid": [],
+      "target": [
+        "pick up"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "I",
+        "found",
+        "this",
+        "ring",
+        "when",
+        "I",
+        "picked",
+        "up",
+        "the",
+        "rug"
+      ],
+      "extraTiles": [
+        "find",
+        "pick"
+      ],
+      "cloze": {
+        "stem": "I ___ this ring when I picked up the rug.",
+        "answer": "found",
+        "distractors": [
+          "find",
+          "finds",
+          "finding"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}
