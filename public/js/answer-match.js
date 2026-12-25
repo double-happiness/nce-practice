@@ -345,9 +345,30 @@
       .replace(D_CONTRACTION, '$1 ' + dForm);
   }
 
-  // 小写、统一撇号、去掉除撇号外的标点、统一成英式拼写
+  var ONES = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen ' +
+    'sixteen seventeen eighteen nineteen').split(' ');
+  var TENS = ' ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+
+  // 0～999999 的整数写成英文单词，不带 and：205 → two hundred five
+  function numberToWords(n) {
+    if (n < 20) return ONES[n];
+    if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + ONES[n % 10] : '');
+    var unit = n < 1000 ? 100 : 1000;
+    var rest = n % unit;
+    return numberToWords(Math.floor(n / unit)) + (unit === 100 ? ' hundred' : ' thousand') + (rest ? ' ' + numberToWords(rest) : '');
+  }
+
+  // 数字和英文单词写法算相同：200 / two hundred，7:30 / seven thirty，205 / two hundred and five。
+  // 0 开头的（07、电话号码）保持原样
+  function unifyNumbers(text) {
+    return text
+      .replace(/\b(0|[1-9]\d{0,5})\b/g, function (m) { return numberToWords(Number(m)); })
+      .replace(/\b(hundred|thousand) and (?=(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[a-z]+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b)/g, '$1 ');
+  }
+
+  // 小写、统一撇号、去掉除撇号外的标点、统一成英式拼写、数字写成单词
   function sentenceWords(text) {
-    return String(text == null ? '' : text)
+    return unifyNumbers(String(text == null ? '' : text)
       // 撇号先换：NFKC 会把 \u00B4 拆成空格加组合符，之后就认不出来了。\uFF40 是全角的 \u0060
       .replace(/[\u2018\u2019\u02BC\u0060\u00B4\uFF40]/g, "'")
       .normalize('NFKC')
@@ -363,7 +384,7 @@
         return Object.prototype.hasOwnProperty.call(US_TO_UK_SPELLING, w) ? US_TO_UK_SPELLING[w] : w;
       })
       .filter(Boolean)
-      .join(' ');
+      .join(' '));
   }
 
   /** 统一成可直接比较的形式；contractions 为 true 时展开缩写（'s 按 is、'd 按 would） */

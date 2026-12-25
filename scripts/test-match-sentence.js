@@ -38,6 +38,15 @@ same("I'd left", 'I had left.', C);
 // 所有格不展开，单复数所有格不混同
 diff('Tom is book', "Tom's book", C);
 diff("the boys' room", "the boy's room");
+// 数字和单词写法相同；不同的数仍判错
+same('I have 200 books', 'I have two hundred books.');
+same('It is 7:30', "It is seven thirty.");
+same('There are 205 rooms', 'There are two hundred and five rooms.');
+same('She is 25', 'She is twenty-five.');
+same('It costs 1,200 pounds', 'It costs one thousand two hundred pounds.');
+diff('I have 20 books', 'I have two hundred books.');
+diff('Room 07', 'Room 7');
+diff('one hundred men and women', 'one hundred and men women');
 // 多个答案、空作答
 same('I am glad', ['I am happy.', 'I am glad.']);
 diff('', ['']);
