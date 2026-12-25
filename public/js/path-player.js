@@ -4,7 +4,7 @@
 // 对外接口（feat-path.js 调用）：
 //   NCE.pathPlayer.openLesson(el, ref, ctx)   在 el 里开始一关；同一关没做完时接着做，不重新取题
 //   NCE.pathPlayer.openPlacement(el, ctx)     在 el 里开始定级测试
-//   NCE.pathPlayer.stop()                     停朗读、移除全局监听。没做完的进度留在内存里，再次打开或点页面即可继续
+//   NCE.pathPlayer.stop()                     停朗读。没做完的进度留在内存里，再次打开即可继续
 //   NCE.pathPlayer.isActive()                 el 里是否还显示着答题页（含结果页）
 // ctx = { onExit(), go(next) }，next 为 { type, ref, title }。
 //
@@ -235,7 +235,6 @@
       noticeClosed: false,
       activeMs: 0,
       lastTick: Date.now(),
-      paused: false,
       nextLesson: null, // 预取成功的下一关，断网时用
       result: null,
       error: '',
@@ -266,16 +265,12 @@
     el.appendChild(session.root);
     session.root.onclick = onClick;
     session.root.oninput = onInput;
-    // stop() 之后用户又回来操作：把全局监听接回来
-    session.root.onpointerdown = attach;
-    session.root.addEventListener('focusin', attach);
     attach();
   }
 
   function attach() {
     if (attached || !S) return;
     attached = true;
-    S.paused = false;
     S.lastTick = Date.now();
     document.addEventListener('keydown', onKeydown);
     window.addEventListener('beforeunload', onBeforeUnload);
@@ -307,7 +302,7 @@
   function resumeExisting(mode, ref, el, ctx) {
     if (!S) return false;
     const same = S.mode === mode && S.ref === ref && !['result', 'placed', 'error'].includes(S.view);
-    const keep = same || (hasUnsaved(S) && !S.paused && !window.confirm(`「${S.data.title}」还没做完，换一关会丢掉这次的作答。确定要换吗？`));
+    const keep = same || (hasUnsaved(S) && !window.confirm(`「${S.data.title}」还没做完，换一关会丢掉这次的作答。确定要换吗？`));
     if (!keep) {
       teardown();
       return false;
@@ -1160,9 +1155,8 @@
 
   function stop() {
     if (!S) return;
+    // 全局监听要留到 teardown()：切走标签后刷新、关页面仍要拦截，切回来快捷键仍可用
     stopSpeech();
-    detach();
-    S.paused = true;
   }
 
   NCE.pathPlayer = {
