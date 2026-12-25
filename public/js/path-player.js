@@ -6,6 +6,7 @@
 //   NCE.pathPlayer.openPlacement(el, ctx)     在 el 里开始定级测试
 //   NCE.pathPlayer.stop()                     停朗读。没做完的进度留在内存里，再次打开即可继续
 //   NCE.pathPlayer.isActive()                 el 里是否还显示着答题页（含结果页）
+//   NCE.pathPlayer.hasUnsaved()               有没有离开就会丢的作答（做到一半、提交中、没保存成功）
 // ctx = { onExit(), go(next) }，next 为 { type, ref, title }。
 //
 // 渲染方式：所有状态放在 session（S）里，render() 按状态整块重画，所以换容器、切走再回来都不丢进度。
@@ -1164,5 +1165,6 @@
     openPlacement,
     stop,
     isActive: () => !!S && S.root.isConnected,
+    hasUnsaved: () => hasUnsaved(S),
   };
 })();

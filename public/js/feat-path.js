@@ -583,9 +583,11 @@
 
   function onShow(panel) {
     if (!mapEl) mount(panel);
-    const pending = NCE.pendingPath; // 首页「继续闯关」带来的关卡
+    // 从别处跳进来的请求（首页、搜索）：{ ref } 打开对应位置，没有 ref 打开地图
+    const pending = NCE.pendingPath;
     NCE.pendingPath = null;
-    if (child && child.isActive()) return; // 做到一半切走又回来：接着做
+    // 点标签回来：接着看原来的页面。跳转进来：只有还没保存的内容才保留，免得停在旧页面
+    if (child && child.isActive() && (!pending || child.hasUnsaved())) return;
     if (child) closeChild();
     if (pending && pending.ref) openRef(pending.ref);
     if (!child) showMap(); // 没有指定关卡，或页面脚本没加载到

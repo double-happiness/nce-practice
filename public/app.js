@@ -2081,7 +2081,8 @@ async function renderHomePathCard(slot) {
       `<div class="hc-sub">${cur ? escapeHtml(cur.title) + ' · ' : ''}已完成 <b>${Number(totals.doneLessons) || 0}</b> / ${Number(totals.lessons) || 0} 关</div>` +
       `<button class="btn primary" type="button">${!cur ? '回顾闯关' : fresh ? '开始闯关' : '继续闯关'} →</button>`;
     slot.querySelector('button').onclick = () => {
-      if (cur && !fresh) window.NCE.pendingPath = { ref: cur.ref };
+      // 还没开始时不带 ref，只要求回到地图（那里选定级还是从头开始）
+      window.NCE.pendingPath = cur && !fresh ? { ref: cur.ref } : {};
       gotoTab('path');
     };
   } catch (e) {
