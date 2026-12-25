@@ -276,6 +276,101 @@ test('没有内容：overview、sources 返回空结果，其余 404，不报错
   assert.strictEqual(readRecord('path.json'), null);
 });
 
+// ---------- 内容读不出来 ----------
+
+const contentPath = (name) => path.join(CONTENT_DIR, name);
+// 三种读不出来的情况：文件不在、只写了一半、内容不是预期的结构
+const BREAKS = {
+  缺失: (name) => fs.rmSync(contentPath(name)),
+  写了一半: (name) => fs.writeFileSync(contentPath(name), fs.readFileSync(contentPath(name), 'utf8').slice(0, 40)),
+  结构不对: (name) => fs.writeFileSync(contentPath(name), '[]'),
+};
+
+/** 静音 console.error 跑 fn，返回这期间的日志 */
+async function quietly(fn) {
+  const { error } = console;
+  const lines = [];
+  console.error = (...args) => lines.push(args.map(String).join(' '));
+  try {
+    await fn();
+  } finally {
+    console.error = error;
+  }
+  return lines;
+}
+
+/** 弄坏一个内容文件跑 fn，再恢复；不清缓存，和线上改文件时一样 */
+async function whileBroken(name, how, fn) {
+  const saved = fs.readFileSync(contentPath(name), 'utf8');
+  content.reload();
+  BREAKS[how](name);
+  try {
+    return await quietly(fn);
+  } finally {
+    fs.writeFileSync(contentPath(name), saved);
+  }
+}
+const fails = async (url, body) => {
+  const res = await request(url, body);
+  assert.strictEqual(res.status, 500, `${url} → ${res.status} ${JSON.stringify(res.body)}`);
+};
+
+test('内容读不出来：提交返回 500 且不写记录，修好后不用重启就能提交', async () => {
+  const answers = [{ id: `${U1}.l1.s01:cloze`, response: 'likes' }];
+  const cases = [
+    [`unit-${U1}.json`, { ref: `${U1}.l1`, answers }],
+    [`unit-${U1}.json`, { ref: `${U2}.l1`, answers: [{ id: `${U2}.l1.s01:cloze`, response: 'likes' }, ...answers] }], // 坏的是复习题所在的单元
+    [`story-${U1}-1.json`, { ref: `${U1}.st1`, answers: [{ id: `${U1}.st1.c1`, response: 'x' }] }],
+    [`grammar-${U1}.json`, { ref: `${U1}.g1`, answers: [{ id: `${U1}.g1.q1`, response: 'x' }] }],
+    ['catalog.json', { ref: `${U1}.l1`, answers }],
+  ];
+  for (const [name, input] of cases) {
+    for (const how of Object.keys(BREAKS)) {
+      if (name === 'catalog.json' && how === '缺失') continue; // 等于还没有内容，见上面的用例
+      const body = { ...input, clientId: nextId() };
+      const before = runs().length;
+      await whileBroken(name, how, () => fails('/path/submit', body));
+      assert.strictEqual(runs().length, before, `${name} ${how}`);
+      assert.strictEqual((await post('/path/submit', body)).total, input.answers.length, `${name} ${how}，修好后`);
+    }
+  }
+});
+
+test('定级题读不出来：提交返回 500，地图照常显示，修好后恢复', async () => {
+  placementContent(2);
+  const [{ id, questions }] = (await get('/path/placement')).sections;
+  const name = 'placement-a1.json';
+  for (const how of Object.keys(BREAKS)) {
+    const body = { rounds: [{ sectionId: id, answers: answersFor(questions) }], clientId: nextId() };
+    await whileBroken(name, how, async () => {
+      await fails('/path/placement/submit', body);
+      assert.strictEqual((await get('/path/overview')).placement.available, false);
+    });
+    assert.strictEqual((await post('/path/placement/submit', body)).correct, 4, how);
+    assert.strictEqual((await get('/path/overview')).placement.available, true, how);
+  }
+});
+
+test('catalog.json 后来才出现：不用重启就能看到', async () => {
+  const saved = fs.readFileSync(contentPath('catalog.json'), 'utf8');
+  fs.rmSync(contentPath('catalog.json'));
+  content.reload();
+  assert.deepStrictEqual((await get('/path/overview')).sections, []);
+  fs.writeFileSync(contentPath('catalog.json'), saved);
+  assert.strictEqual((await get('/path/overview')).totals.units, 4);
+});
+
+test('内容读不出来：不在内容目录里留副本；一个旧单元坏了，其他关仍能打开', async () => {
+  seedRuns([...allLessons(U1), ...allLessons(U2)]);
+  const before = fs.readdirSync(CONTENT_DIR).sort();
+  await whileBroken(`unit-${U1}.json`, '写了一半', async () => {
+    for (let i = 0; i < 3; i++) await fails(`/path/unit/${U1}`);
+    const reviews = reviewsIn(await get(`/path/lesson/${U3}.l1`));
+    assert.deepStrictEqual(reviews.map((question) => question.unitId), [U2, U2]);
+    assert.deepStrictEqual(fs.readdirSync(CONTENT_DIR).sort(), before);
+  });
+});
+
 // ---------- 出题 ----------
 
 test('题序：由认出到自己写，词汇题在第 1、4、9、12 题', async () => {
