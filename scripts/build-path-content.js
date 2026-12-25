@@ -144,7 +144,7 @@ function collectMidWords(texts) {
 const wordStem = (tile) => tile.toLowerCase().replace(/’/g, "'").replace(/n't$/, '').replace(/'.*$/, '');
 
 function lowerFirst(tile, midWords, lexicon) {
-  if (!/^[A-Z]/.test(tile) || /^(I|I['’].*|Mr\.|Mrs\.|Ms\.|Dr\.|(?:[A-Z]\.)+|[A-Z]{2,})$/.test(tile)) return tile;
+  if (!/^[A-Z]/.test(tile) || /^(I|I['’].*|(?:Mr|Mrs|Ms|Dr)\.?|(?:[A-Z]\.)+|[A-Z]{2,})$/.test(tile)) return tile;
   const stem = wordStem(tile);
   const known = midWords.lower.has(stem)
     // 词库里有小写形式，但句中只见过大写的，是和普通词同形的人名（Rose、Mark）
@@ -358,7 +358,8 @@ function convertUnit(draft, id, info, file, env) {
     if (arr(s.altCn).length) altCn[sid] = s.altCn;
     const tiles = sentenceTiles(en, midWords, lexicon);
     const used = new Set(tiles.map((tile) => normalizeSentence(tile)));
-    const extraTiles = arr(s.extraTiles).filter((tile) => {
+    // 正确词块的句首已转小写，干扰词块还留着大写的话一眼就能排除
+    const extraTiles = arr(s.extraTiles).map((tile) => lowerFirst(tile, midWords, lexicon)).filter((tile) => {
       const key = normalizeSentence(tile);
       if (!used.has(key)) {
         used.add(key);

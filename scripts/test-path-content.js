@@ -188,16 +188,17 @@ function testConvert() {
     const draft = draftUnit(1, 1);
     const set = (i, en, answer, extraTiles) => Object.assign(draft.sentences[i], { en, blank: { answer, distractors: ['under', 'sings', 'they'] }, extraTiles });
     set(0, 'Are you tired? No, I am not.', 'tired', ['is', 'Are', 'is']);
-    set(1, 'Kate is here with Mr. Hill.', 'here', ['was']);
+    set(1, 'Kate is here with Mr. Hill.', 'here', ['Are', 'Hill']);
     set(2, "It's near Tom's house.", "Tom's", ['was']);
     const { files, report } = convert({ 'unit-01.json': draft });
     const [a, b, c] = files[G].sentences;
     assert.deepStrictEqual(a.tiles, ['are', 'you', 'tired', 'no', 'I', 'am', 'not']);
     assert.deepStrictEqual(a.extraTiles, ['is']);
-    assert.ok(report.warnings.some((w) => /干扰词块 Are 和已有词块重复/.test(w)));
+    assert.ok(report.warnings.some((w) => /干扰词块 are 和已有词块重复/.test(w)));
     assert.notStrictEqual(a.use, 'dictation');
     assert.strictEqual(a.ch, null);
     assert.deepStrictEqual(b.tiles, ['Kate', 'is', 'here', 'with', 'Mr.', 'Hill']);
+    assert.deepStrictEqual(b.extraTiles, ['are'], '干扰词块也转小写，人名保留');
     assert.deepStrictEqual([c.tiles[0], c.cloze.stem], ["it's", "It's near ___ house."]);
   });
   test('填空：找不到、出现多次、词的一部分都报错', () => {
