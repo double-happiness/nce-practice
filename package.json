@@ -55,6 +55,7 @@
     "backfill:words": "node scripts/backfill-word-eg.js",
     "audit:words": "node scripts/audit-words.js",
     "build:path": "node scripts/build-path-content.js",
+    "audit:path": "node scripts/audit-path.js",
     "build:offline-words": "node scripts/build-offline-word-bundle.js",
     "build:offline-dialogues": "node scripts/build-offline-dialogue-bundle.js",
     "build:offline": "npm run backfill:words && npm run build:offline-words && npm run build:offline-dialogues && npm run audit:words",
