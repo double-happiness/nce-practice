@@ -1021,9 +1021,6 @@ test('定级后：跳过的单元全部开放；重测更低时从新结果开�
   assert.deepStrictEqual((await get('/path/overview')).placement, { available: false, taken: true, lastAt: T0, sectionId: 'a1-2' });
   seedRuns([], [skipTo('a1-2', [U1, U2], T0), skipTo('a1-1', [], T0 + 1)]);
   assert.deepStrictEqual(await statuses(), { [U1]: 'current', [U2]: 'open', [U3]: 'locked', [U4]: 'locked' });
-  // 定级之后又回头学跳过的单元
-  seedRuns([{ ref: `${U2}.l1`, ts: T0 + 5 }], [skipTo('a1-2', [U1, U2], T0)]);
-  assert.strictEqual((await get('/path/overview')).current.ref, `${U2}.l2`);
   // 后来插到定级阶段之前的单元不会变成必学；全部通过后新上线的单元照常要学
   seedRuns([], [skipTo('a1-2', [U1, U2], T0)]);
   setContent([makeUnit('where-from'), ...standardUnits()]);
@@ -1035,6 +1032,41 @@ test('定级后：跳过的单元全部开放；重测更低时从新结果开�
   setContent([makeUnit('where-from'), ...standardUnits(), makeUnit('new-higher', { section: 'a2-1' })]);
   assert.strictEqual((await statuses())['where-from'], 'skipped');
   assert.strictEqual((await get('/path/overview')).current.unitId, 'new-higher');
+});
+
+test('定级后回头做跳过的单元：主线不动，原来的单元不会锁上', async () => {
+  const placed = (sectionId, skipped, ts = T0) => [{ id: `placement-${ts}`, ts, sectionId, skipped, correct: 4, total: 4 }];
+  const at = async () => ({ ref: ((await get('/path/overview')).current || {}).ref, ...(await statuses()) });
+  const skippedTwo = placed('a1-2', [U1, U2]);
+  // 还没开始主线就回头做
+  seedRuns([{ ref: `${U1}.l1`, ts: T0 + 5 }], skippedTwo);
+  assert.deepStrictEqual(await at(), { ref: `${U3}.l1`, [U1]: 'skipped', [U2]: 'skipped', [U3]: 'current', [U4]: 'locked' });
+  // 主线做到第 4 个单元后回头，把跳过的单元做完也一样
+  const onMain = [...allLessons(U3), { ref: `${U4}.l1` }];
+  seedRuns([...onMain, ...allLessons(U1)].map((run, i) => ({ ...run, ts: T0 + 5 + i })), skippedTwo);
+  assert.deepStrictEqual(await at(), { ref: `${U4}.l2`, [U1]: 'done', [U2]: 'skipped', [U3]: 'done', [U4]: 'current' });
+  // 提交响应里的下一步：单元内接着做，做完后回到主线
+  seedRuns([1, 2, 3].map((n) => ({ ref: `${U2}.l${n}`, ts: T0 + n })), skippedTwo);
+  const { result } = await play(`${U2}.l4`, () => [], { clientTs: T0 + DAY });
+  assert.strictEqual(result.next.ref, `${U2}.st2`);
+  assert.strictEqual((await at()).ref, `${U3}.l1`);
+  // 全部通过后回头做，新上线的单元仍是当前单元
+  setContent([...standardUnits(), makeUnit('new-higher', { section: 'a2-1' })]);
+  seedRuns([{ ref: `${U1}.l1`, ts: T0 + 5 }], placed(null, IDS));
+  assert.strictEqual((await at()).ref, 'new-higher.l1');
+});
+
+test('没定过级，或做题比定级晚且在起点之后：仍以最近做的单元为准', async () => {
+  const current = async () => (await get('/path/overview')).current.ref;
+  seedRuns([...allLessons(U1), { ref: `${U2}.l1` }, { ref: `${U1}.l1` }]);
+  assert.strictEqual(await current(), `${U2}.l2`);
+  seedRuns([{ ref: `${U3}.l1` }, { ref: `${U2}.l1` }]);
+  assert.strictEqual(await current(), `${U2}.l2`);
+  const placement = [{ id: 'placement-1', ts: T0, sectionId: 'a1-2', skipped: [U1, U2], correct: 4, total: 4 }];
+  seedRuns([{ ref: `${U3}.l1`, ts: T0 + 5 }, { ref: `${U4}.l1`, ts: T0 + 6 }], placement);
+  assert.strictEqual(await current(), `${U4}.l2`);
+  seedRuns([{ ref: `${U4}.l1`, ts: T0 - 5 }], placement); // 定级更晚
+  assert.strictEqual(await current(), `${U3}.l1`);
 });
 
 // ---------- 来源和录音 ----------
