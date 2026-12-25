@@ -29,6 +29,7 @@ npm run test:equiv          # 判分等价引擎测试
 npm run test:wordlookup     # 查词检索测试
 npm run test:dialogue-script   # 情景对话「朗读整段」完整台本接口与离线取台本测试
 npm run test:grade-answers  # POST /api/grade 答案项容错接口测试
+npm run test:search         # 全局搜索：场景词表检查、按场景和名称搜索（改 data/search-scenes.json 后要跑）
 npm run build:pronunc-gain  # 重算单词发音的响度增益（需 ffmpeg；fetch:pronunc 拉了新发音后要跑）
 npm run test:pronunc-gain   # 检查每条单词发音都有响度增益
 npm run build:offline       # 重建离线词库/对话包并审计
