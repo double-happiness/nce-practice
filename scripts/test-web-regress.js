@@ -210,9 +210,42 @@ async function waitFor(fn, ms, what) {
 }
 
 // 浏览器会话：每个场景一个独立 profile
+// 用这个数据目录的 Chrome 进程号；目录在 WORK 下，不会匹配到用户自己开的 Chrome
+function chromePids(userDataDir) {
+  try {
+    return execFileSync('pgrep', ['-f', '--', '--user-data-dir=' + userDataDir], { encoding: 'utf8' }).split('\n').filter(Boolean).map(Number);
+  } catch (e) {
+    if (e.status === 1) return []; // 没有匹配的进程
+    throw e;
+  }
+}
+
+// 不能只等 ctx.close()：Chrome 开久了会拉起 chrome_crashpad_handler 和 GoogleUpdater，它们继承了 Chrome 的输出管道，
+// Chrome 退出后还占着，Playwright 等管道关闭就会一直等。所以改看 Chrome 进程本身，10 秒没退出才强制结束
+async function closeBrowser({ ctx, userDataDir }) {
+  let closed = false;
+  const closing = ctx.close().then(() => { closed = true; });
+  closing.catch(() => {}); // 错误由下面的 race 抛出；这里避免提前返回后变成未处理的 reject
+  const exited = (async () => {
+    const deadline = Date.now() + 10000;
+    while (!closed && chromePids(userDataDir).length) {
+      if (Date.now() > deadline) {
+        console.warn('Chrome 10 秒内没有退出，强制结束：' + userDataDir);
+        for (const pid of chromePids(userDataDir)) {
+          try { process.kill(pid, 'SIGKILL'); } catch (e) { if (e.code !== 'ESRCH') throw e; }
+        }
+        return;
+      }
+      await sleep(200);
+    }
+  })();
+  await Promise.race([closing, exited]);
+}
+
 async function openBrowser(name, opts) {
   opts = opts || {};
-  const ctx = await chromium.launchPersistentContext(path.join(WORK, 'chrome-' + name), {
+  const userDataDir = path.join(WORK, 'chrome-' + name);
+  const ctx = await chromium.launchPersistentContext(userDataDir, {
     channel: 'chrome',
     headless: true,
     acceptDownloads: true,
@@ -235,7 +268,7 @@ async function openBrowser(name, opts) {
   watchPage(page, sink);
   page.__dialogs = [];
   page.on('dialog', (d) => { page.__dialogs.push(d.message()); d.accept().catch(() => {}); });
-  return { ctx, page, sink };
+  return { ctx, page, sink, userDataDir };
 }
 
 async function openApp(page, opts) {
@@ -1085,7 +1118,7 @@ async function runOnline(only) {
   try {
     await openApp(b.page);
     await runModules('online', { page: b.page, sink: b.sink, mode: 'online', state: {} }, only);
-  } finally { await b.ctx.close(); }
+  } finally { await closeBrowser(b); }
 }
 
 async function runA(only) {
@@ -1097,7 +1130,7 @@ async function runA(only) {
     currentModule = 'boot';
     record('navigator.onLine 为 false', (await b.page.evaluate(() => navigator.onLine)) === false);
     await runModules('A', { page: b.page, sink: b.sink, mode: 'A', state: {} }, only);
-  } finally { await b.ctx.close(); }
+  } finally { await closeBrowser(b); }
 }
 
 // 场景 B：先在线访问并让 SW 缓存，再停服务；整段用同一个浏览器
@@ -1148,7 +1181,7 @@ async function runB(only) {
     const skip = await page.$('.lv-ob-skip'); if (skip) await skip.click();
     await bScenarioExtra(page, b);
     await runModules('B', { page, sink: b.sink, mode: 'B', state: {} }, only);
-  } finally { await b.ctx.close(); await startServer().catch(() => {}); }
+  } finally { await closeBrowser(b); await startServer().catch(() => {}); }
 }
 
 // 场景 B 里能离线的主路径：已离线下载的第 1 课、词典（离线词库）、对话（离线包）、雅思默认子页
@@ -1276,7 +1309,7 @@ async function runUpgradeOne(label, commit, expectFrom) {
     });
     const bad = unexpected(b.sink, 0, 'online').filter((x) => x.kind === 'pageerror' || /UNHANDLED_REJECTION|console/.test(x.kind + x.text));
     record('升级过程无 pageerror / unhandledrejection / console.error', bad.length === 0, bad.map((x) => x.text.slice(0, 160)).join(' ;; '));
-  } finally { await b.ctx.close(); setPublic(path.join(REPO, 'public')); }
+  } finally { await closeBrowser(b); setPublic(path.join(REPO, 'public')); }
 }
 async function runUpgrade() {
   await runUpgradeOne('v58→当前', OLD_SW_COMMIT, 'v58');
@@ -1294,7 +1327,7 @@ async function runApp(only) {
     await openApp(web.page);
     await waitFor(() => web.page.evaluate(() => !!navigator.serviceWorker.controller), 15000, 'SW 接管').catch(async () => { await web.page.reload(); await waitFor(() => web.page.evaluate(() => !!navigator.serviceWorker.controller), 15000, 'SW 接管'); });
     record('前置：网页身份下 SW 已注册并接管', true);
-  } catch (e) { record('前置：网页身份下 SW 已注册并接管', false, errBrief(e)); } finally { await web.ctx.close(); }
+  } catch (e) { record('前置：网页身份下 SW 已注册并接管', false, errBrief(e)); } finally { await closeBrowser(web); }
   const b = await openBrowser('app', { appMode: true });
   try {
     await openApp(b.page);
@@ -1310,7 +1343,7 @@ async function runApp(only) {
     await sleep(1500);
     record('App 模式：刷新后页面不被 SW 接管，也没有重新注册', (await b.page.evaluate(() => !navigator.serviceWorker.controller)) && (await reg()) === 0);
     await runModules('app', { page: b.page, sink: b.sink, mode: 'A-like', appMode: true, state: {} }, only || ['home', 'plan', 'profile', 'theme', 'learn', 'dialogue']);
-  } finally { await b.ctx.close(); }
+  } finally { await closeBrowser(b); }
 }
 
 module.exports = { REPO, BASE, PORT, WORK, SANDBOX, chromium, buildSandbox, buildOldPublic, setPublic, startServer, stopServer, record, watchPage, REJECTION_HOOK, results, runOnline, runA, runB, runUpgrade, runApp };
