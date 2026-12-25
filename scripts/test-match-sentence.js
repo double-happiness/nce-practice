@@ -10,6 +10,12 @@ const C = { contractions: true };
 // 大小写、标点、换行、弯撇号
 same("hello i'm amy", "Hello, I'm Amy.");
 same('I’m here', "I'm here.");
+// 各种被当成撇号输入的字符：弯引号、修饰符撇号、反引号、尖音符、全角撇号、全角反引号
+for (const mark of ['\u2018', '\u2019', '\u02BC', '\u0060', '\u00B4', '\uFF07', '\uFF40']) {
+  same(`I${mark}m here`, "I'm here.");
+  same(`I${mark}m here`, 'I am here.', C);
+  same("Tom's book", `Tom${mark}s book.`);
+}
 same('are you tired?no i am not', 'Are you tired?\nNo, I am not.');
 same('Mr Green is here', 'Mr. Green is here.');
 same('OK', 'O.K.');

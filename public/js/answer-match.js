@@ -348,8 +348,9 @@
   // 小写、统一撇号、去掉除撇号外的标点、统一成英式拼写
   function sentenceWords(text) {
     return String(text == null ? '' : text)
+      // 撇号先换：NFKC 会把 \u00B4 拆成空格加组合符，之后就认不出来了。\uFF40 是全角的 \u0060
+      .replace(/[\u2018\u2019\u02BC\u0060\u00B4\uFF40]/g, "'")
       .normalize('NFKC')
-      .replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'")
       .toLowerCase()
       .replace(/\b[a-z](?:\.[a-z])+\b/g, function (m) {
         return m.replace(/\./g, ''); // O.K. → ok，a.m. → am
