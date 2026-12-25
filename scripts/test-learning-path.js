@@ -764,6 +764,49 @@ test('复习题：挑战关里答对也算答对，不在挑战关里的句子�
   assert.ok(reviewsIn(await get(`/path/lesson/${U2}.l1`)).some((question) => question.kind === 'type_en'));
 });
 
+test('复习题：挑战关只交了一部分时，没作答的旧错句仍算答错', async () => {
+  const wrong = [`${U1}.l2.s01:choose_cn`, `${U1}.l3.s01:listen`]; // 两句都进挑战关
+  const before = [...allLessons(U1), { ref: `${U1}.l2`, wrong: [wrong[0]] }, { ref: `${U1}.l3`, wrong: [wrong[1]] }];
+  const picked = async () => reviewsIn(await get(`/path/lesson/${U2}.l1`)).map((question) => question.id).filter((id) => wrong.includes(id));
+  const { questions } = await get(`/path/lesson/${U1}.ch`);
+  const submit = (list) => post('/path/submit', { ref: `${U1}.ch`, answers: answersFor(list), clientId: nextId(), clientTs: T0 + DAY });
+
+  seedRuns(before);
+  assert.deepStrictEqual((await picked()).sort(), wrong);
+  const partial = await submit(questions.filter((question) => !question.id.startsWith(`${U1}.l3.s01`)).slice(0, 5));
+  assert.deepStrictEqual(await picked(), [wrong[1]]);
+  assert.ok(!('answered' in partial));
+  const run = runs().pop();
+  assert.ok(run.answered.includes('l2.s01') && run.answered.length === 5);
+  assert.ok(JSON.stringify(run.answered).length < 60, '字段要小');
+
+  // 交全了不存这个字段，两句都算答对
+  seedRuns(before);
+  await submit(questions);
+  assert.ok(!('answered' in runs().pop()));
+  assert.deepStrictEqual(await picked(), []);
+
+  // 旧记录没有这个字段：题数不够整关时不当成答对，够了就算；字段格式不对时按没有处理
+  for (const answered of [undefined, 'x']) {
+    seedRuns([...before, { ref: `${U1}.ch`, correct: 5, total: 5, answered }]);
+    assert.deepStrictEqual((await picked()).sort(), wrong);
+    seedRuns([...before, { ref: `${U1}.ch`, correct: 12, total: 12, answered }]);
+    assert.deepStrictEqual(await picked(), []);
+  }
+});
+
+test('复习题：最久没练的，挑战关里没作答的句子不算练过', async () => {
+  // U1 只有第 2 关有记录，所以按顺序轮到的第一句是 l2.s01；它在挑战关里没作答
+  const answered = ['l2.s02'];
+  const review = Array.from({ length: 8 }, (_, i) => `${U1}.l2.s${pad(i + 3)}:build`);
+  const first = async (extra) => {
+    seedRuns([{ ref: `${U1}.l2` }, { ref: `${U3}.l1`, review }, { ref: `${U1}.ch`, correct: 1, total: 1, ...extra }]);
+    return reviewsIn(await get(`/path/lesson/${U2}.l1`)).map((question) => question.id.split(':')[0]).filter((id) => id.startsWith(U1));
+  };
+  assert.ok((await first({ answered })).includes(`${U1}.l2.s01`));
+  assert.ok(!(await first({ answered: ['l2.s01', 'l2.s02'] })).includes(`${U1}.l2.s01`));
+});
+
 test('复习题：只算挑战关里真正出过的题，每种题型前 6 句', async () => {
   const units = standardUnits();
   const extra = sentenceOf(units[0], 'l4.s09'); // 前面已有 6 句听写，这句排不进去
