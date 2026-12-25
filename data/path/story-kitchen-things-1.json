@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "kitchen-things.st1",
+  "unit": "kitchen-things",
+  "title": "A Strange Thing in the Drawer",
+  "titleCn": "抽屉里的怪东西",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Ines"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "landlady",
+      "name": "Mrs Page"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ines is new in Ben's flat. She wants to make soup.",
+      "cn": "伊内丝刚搬进本的公寓，她想煮汤。"
+    },
+    {
+      "speaker": "ines",
+      "en": "The saucepan is here. But what's this called in English?",
+      "cn": "汤锅在这儿。可是，这个用英语叫什么？"
+    },
+    {
+      "speaker": "ben",
+      "en": "I don't know. It's long, and it has two little wheels.",
+      "cn": "我不知道。它长长的，还有两个小轮子。"
+    },
+    {
+      "speaker": "ines",
+      "en": "Is it a tin opener?",
+      "cn": "这是开罐器吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "No, the tin opener is in the cupboard.",
+      "cn": "不是，开罐器在橱柜里。"
+    },
+    {
+      "speaker": "ines",
+      "en": "Is it for cutting pizza, then?",
+      "cn": "那是切披萨用的吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "Maybe! I can use it for my lunch today.",
+      "cn": "有可能！今天午饭我可以用它。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ben cuts his pizza with it. It works very well.",
+      "cn": "本用它切披萨，好用极了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At two o'clock, Mrs Page, the landlady, comes to the door.",
+      "cn": "两点钟，房东佩奇太太来到门口。"
+    },
+    {
+      "speaker": "landlady",
+      "en": "Hello! Do you have my little thing with two wheels?",
+      "cn": "你们好！我那个带两个轮子的小东西在你们这儿吗？"
+    },
+    {
+      "speaker": "ines",
+      "en": "Yes, here it is. What's it for?",
+      "cn": "在，给您。它是干什么用的？"
+    },
+    {
+      "speaker": "landlady",
+      "en": "It's for my dog's back. He loves it!",
+      "cn": "是给我的狗挠背用的，它可喜欢了！"
+    },
+    {
+      "speaker": "ben",
+      "en": "Oh no! My pizza!",
+      "cn": "天哪！我的披萨！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "kitchen-things.st1.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "伊内丝想做什么？",
+      "options": [
+        "Pizza",
+        "Soup",
+        "Noodles"
+      ],
+      "answer": "Soup",
+      "explain": "第 1 行说 She wants to make soup。"
+    },
+    {
+      "id": "kitchen-things.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "开罐器在哪里？",
+      "options": [
+        "In the cupboard",
+        "In the saucepan",
+        "In the fridge"
+      ],
+      "answer": "In the cupboard",
+      "explain": "本说 the tin opener is in the cupboard。"
+    },
+    {
+      "id": "kitchen-things.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Is",
+        "for",
+        "it",
+        "pizza,",
+        "cutting",
+        "then?"
+      ],
+      "answers": [
+        "Is it for cutting pizza, then?"
+      ],
+      "hideLine": 6,
+      "explain": "问用途用 Is it for + -ing。"
+    },
+    {
+      "id": "kitchen-things.st1.c4",
+      "afterLine": 11,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "在，给您。它是干什么用的？",
+        "在，给您。它叫什么？",
+        "不在，抱歉。它是谁的？"
+      ],
+      "answer": "在，给您。它是干什么用的？",
+      "hideLine": 11,
+      "explain": "What's it for? 问的是用途。"
+    },
+    {
+      "id": "kitchen-things.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "本为什么叫 Oh no？",
+      "options": [
+        "The pizza is cold.",
+        "The thing is for a dog.",
+        "The soup is too hot."
+      ],
+      "answer": "The thing is for a dog.",
+      "explain": "他用狗狗挠背的东西切了自己的披萨。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "drawer",
+      "cn": "抽屉"
+    },
+    {
+      "word": "wheel",
+      "cn": "轮子"
+    },
+    {
+      "word": "landlady",
+      "cn": "女房东"
+    },
+    {
+      "word": "strange",
+      "cn": "奇怪的"
+    }
+  ]
+}

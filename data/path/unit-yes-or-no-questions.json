@@ -1,0 +1,1839 @@
+{
+  "format": 1,
+  "id": "yes-or-no-questions",
+  "title": "该用 be、do 还是 can 提问",
+  "cefr": "A1",
+  "grammar": [
+    "句子里有 am / is / are，就把它提到主语前：Is she the new manager?",
+    "普通动词请 do / does 帮忙，后面的动词用原形：Does he have a nickname?",
+    "can 直接提前；回答和问句用同一个词：Can you ...? — No, I can't."
+  ],
+  "words": [
+    {
+      "word": "vegetarian",
+      "pos": "n.",
+      "cn": "素食者；吃素的人",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "smoker",
+      "pos": "n.",
+      "cn": "抽烟的人",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "hometown",
+      "pos": "n.",
+      "cn": "家乡",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "left-handed",
+      "pos": "adj.",
+      "cn": "惯用左手的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "only child",
+      "pos": "n.",
+      "cn": "独生子女",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "newcomer",
+      "pos": "n.",
+      "cn": "新来的人",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "nickname",
+      "pos": "n.",
+      "cn": "外号；昵称",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "hard-working",
+      "pos": "adj.",
+      "cn": "勤奋的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "manager",
+      "pos": "n.",
+      "cn": "经理",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "office",
+      "pos": "n.",
+      "cn": "办公室",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "meeting",
+      "pos": "n.",
+      "cn": "会议",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "speak",
+      "pos": "v.",
+      "cn": "说；讲（语言）",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "drive",
+      "pos": "v.",
+      "cn": "开车",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "hand",
+      "pos": "n.",
+      "cn": "手",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "visitor",
+      "pos": "n.",
+      "cn": "来访者；客人",
+      "level": 4,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "an only child",
+      "cn": "一个独生子女",
+      "level": 1
+    },
+    {
+      "en": "drive to the office",
+      "cn": "开车去办公室",
+      "level": 2
+    },
+    {
+      "en": "have a nickname",
+      "cn": "有外号",
+      "level": 2
+    },
+    {
+      "en": "work late",
+      "cn": "工作到很晚",
+      "level": 2
+    },
+    {
+      "en": "speak Spanish",
+      "cn": "说西班牙语",
+      "level": 2
+    },
+    {
+      "en": "come to the meeting",
+      "cn": "来开会",
+      "level": 3
+    },
+    {
+      "en": "use my computer",
+      "cn": "用我的电脑",
+      "level": 3
+    },
+    {
+      "en": "near the sea",
+      "cn": "在海边；靠近海",
+      "level": 4
+    },
+    {
+      "en": "be free for lunch",
+      "cn": "中午有空一起吃饭",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "yes-or-no-questions.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Are you a vegetarian?",
+      "cn": "你吃素吗？",
+      "altEn": [
+        "Are you vegetarian?",
+        "Are you a veggie?"
+      ],
+      "avoid": [],
+      "target": [
+        "vegetarian"
+      ],
+      "reviewWords": [
+        "vegetarian"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "a",
+        "vegetarian"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you a vegetarian?",
+        "answer": "Are",
+        "distractors": [
+          "Do",
+          "Can",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Is she the new manager?",
+      "cn": "她是新来的经理吗？",
+      "altEn": [
+        "Is she the new boss?",
+        "Is she a new manager?"
+      ],
+      "avoid": [],
+      "target": [
+        "manager"
+      ],
+      "reviewWords": [
+        "manager"
+      ],
+      "tiles": [
+        "is",
+        "she",
+        "the",
+        "new",
+        "manager"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ she the new manager?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Is he a smoker?",
+      "cn": "他抽烟吗？",
+      "altEn": [
+        "Does he smoke?"
+      ],
+      "avoid": [],
+      "target": [
+        "smoker"
+      ],
+      "reviewWords": [
+        "smoker"
+      ],
+      "tiles": [
+        "is",
+        "he",
+        "a",
+        "smoker"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ he a smoker?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Are you left-handed?",
+      "cn": "你是左撇子吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "left-handed"
+      ],
+      "reviewWords": [
+        "left-handed"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "left-handed"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you left-handed?",
+        "answer": "Are",
+        "distractors": [
+          "Do",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Are you an only child?",
+      "cn": "你是独生子女吗？",
+      "altEn": [
+        "Are you the only child?",
+        "Are you an only child in your family?"
+      ],
+      "avoid": [],
+      "target": [
+        "only child",
+        "an only child"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "are",
+        "you",
+        "an",
+        "only",
+        "child"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Are you ___ only child?",
+        "answer": "an",
+        "distractors": [
+          "a",
+          "two",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is this your desk?",
+      "cn": "这是你的办公桌吗？",
+      "altEn": [
+        "Is this desk yours?"
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "is",
+        "this",
+        "your",
+        "desk"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ this your desk?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Are they newcomers?",
+      "cn": "他们是新来的吗？",
+      "altEn": [
+        "Are they new here?",
+        "Are they new?"
+      ],
+      "avoid": [],
+      "target": [
+        "newcomer"
+      ],
+      "reviewWords": [
+        "newcomer"
+      ],
+      "tiles": [
+        "are",
+        "they",
+        "newcomers"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ they newcomers?",
+        "answer": "Are",
+        "distractors": [
+          "Do",
+          "Is",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "No, I'm not a smoker.",
+      "cn": "不，我不抽烟。",
+      "altEn": [
+        "No, I don't smoke."
+      ],
+      "avoid": [],
+      "target": [
+        "smoker"
+      ],
+      "reviewWords": [
+        "smoker"
+      ],
+      "tiles": [
+        "no",
+        "I'm",
+        "not",
+        "a",
+        "smoker"
+      ],
+      "extraTiles": [
+        "don't",
+        "do"
+      ],
+      "cloze": {
+        "stem": "No, I'm ___ a smoker.",
+        "answer": "not",
+        "distractors": [
+          "don't",
+          "no",
+          "doesn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Yes, she is very hard-working.",
+      "cn": "对，她非常勤奋。",
+      "altEn": [
+        "Yes, she is really hard-working.",
+        "Yes, she works very hard.",
+        "Yes, she's so hard-working."
+      ],
+      "avoid": [],
+      "target": [
+        "hard-working"
+      ],
+      "reviewWords": [
+        "hard-working"
+      ],
+      "tiles": [
+        "yes",
+        "she",
+        "is",
+        "very",
+        "hard-working"
+      ],
+      "extraTiles": [
+        "does",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Yes, she ___ very hard-working.",
+        "answer": "is",
+        "distractors": [
+          "does",
+          "are",
+          "can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is Beijing your hometown?",
+      "cn": "北京是你的家乡吗？",
+      "altEn": [
+        "Is your hometown Beijing?"
+      ],
+      "avoid": [],
+      "target": [
+        "hometown"
+      ],
+      "reviewWords": [
+        "hometown"
+      ],
+      "tiles": [
+        "is",
+        "Beijing",
+        "your",
+        "hometown"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ Beijing your hometown?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Do",
+          "Are"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Do you drive to the office?",
+      "cn": "你开车去办公室吗？",
+      "altEn": [
+        "Do you go to the office by car?",
+        "Do you drive to your office?",
+        "Do you drive to work?"
+      ],
+      "avoid": [],
+      "target": [
+        "drive",
+        "office",
+        "drive to the office"
+      ],
+      "reviewWords": [
+        "drive",
+        "office"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "drive",
+        "to",
+        "the",
+        "office"
+      ],
+      "extraTiles": [
+        "are",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you drive to the office?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Do you like your hometown?",
+      "cn": "你喜欢你的家乡吗？",
+      "altEn": [
+        "Do you love your hometown?"
+      ],
+      "avoid": [],
+      "target": [
+        "hometown"
+      ],
+      "reviewWords": [
+        "hometown"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "like",
+        "your",
+        "hometown"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "___ you like your hometown?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Does",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Does he have a nickname?",
+      "cn": "他有外号吗？",
+      "altEn": [
+        "Has he got a nickname?",
+        "Does he have any nicknames?"
+      ],
+      "avoid": [],
+      "target": [
+        "nickname",
+        "have a nickname"
+      ],
+      "reviewWords": [
+        "nickname"
+      ],
+      "tiles": [
+        "does",
+        "he",
+        "have",
+        "a",
+        "nickname"
+      ],
+      "extraTiles": [
+        "is",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Does he ___ a nickname?",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Does she speak Spanish?",
+      "cn": "她说西班牙语吗？",
+      "altEn": [
+        "Can she speak Spanish?",
+        "Does she know Spanish?"
+      ],
+      "avoid": [],
+      "target": [
+        "speak",
+        "speak Spanish"
+      ],
+      "reviewWords": [
+        "speak"
+      ],
+      "tiles": [
+        "does",
+        "she",
+        "speak",
+        "Spanish"
+      ],
+      "extraTiles": [
+        "is",
+        "speaks"
+      ],
+      "cloze": {
+        "stem": "___ she speak Spanish?",
+        "answer": "Does",
+        "distractors": [
+          "Is",
+          "Do",
+          "Are"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": "dictation",
+      "en": "Do they work in this office?",
+      "cn": "他们在这间办公室工作吗？",
+      "altEn": [
+        "Do they work at this office?"
+      ],
+      "avoid": [],
+      "target": [
+        "office"
+      ],
+      "reviewWords": [
+        "office"
+      ],
+      "tiles": [
+        "do",
+        "they",
+        "work",
+        "in",
+        "this",
+        "office"
+      ],
+      "extraTiles": [
+        "are",
+        "works"
+      ],
+      "cloze": {
+        "stem": "___ they work in this office?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Does",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Do you eat meat?",
+      "cn": "你吃肉吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "do",
+        "you",
+        "eat",
+        "meat"
+      ],
+      "extraTiles": [
+        "are",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you eat meat?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Does your manager work late?",
+      "cn": "你们经理工作到很晚吗？",
+      "altEn": [
+        "Does your boss work late?"
+      ],
+      "avoid": [],
+      "target": [
+        "manager",
+        "work late"
+      ],
+      "reviewWords": [
+        "manager"
+      ],
+      "tiles": [
+        "does",
+        "your",
+        "manager",
+        "work",
+        "late"
+      ],
+      "extraTiles": [
+        "is",
+        "works"
+      ],
+      "cloze": {
+        "stem": "Does your manager ___ late?",
+        "answer": "work",
+        "distractors": [
+          "works",
+          "working",
+          "to work"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Do newcomers need a password?",
+      "cn": "新来的人需要密码吗？",
+      "altEn": [
+        "Does a newcomer need a password?",
+        "Do new people need a password?"
+      ],
+      "avoid": [],
+      "target": [
+        "newcomer"
+      ],
+      "reviewWords": [
+        "newcomer"
+      ],
+      "tiles": [
+        "do",
+        "newcomers",
+        "need",
+        "a",
+        "password"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "___ newcomers need a password?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Does",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "No, he doesn't eat meat.",
+      "cn": "不，他不吃肉。",
+      "altEn": [
+        "No, he never eats meat."
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "no",
+        "he",
+        "doesn't",
+        "eat",
+        "meat"
+      ],
+      "extraTiles": [
+        "isn't",
+        "eats"
+      ],
+      "cloze": {
+        "stem": "No, he ___ eat meat.",
+        "answer": "doesn't",
+        "distractors": [
+          "isn't",
+          "don't",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "Does the office open at eight?",
+      "cn": "办公室八点开门吗？",
+      "altEn": [
+        "Does the office open at eight o'clock?",
+        "Does your office open at eight?"
+      ],
+      "avoid": [],
+      "target": [
+        "office"
+      ],
+      "reviewWords": [
+        "office"
+      ],
+      "tiles": [
+        "does",
+        "the",
+        "office",
+        "open",
+        "at",
+        "eight"
+      ],
+      "extraTiles": [
+        "do",
+        "opens"
+      ],
+      "cloze": {
+        "stem": "___ the office open at eight?",
+        "answer": "Does",
+        "distractors": [
+          "Do",
+          "Are",
+          "Have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Can you drive a lorry?",
+      "cn": "你会开卡车吗？",
+      "altEn": [
+        "Can you drive a truck?",
+        "Do you know how to drive a lorry?"
+      ],
+      "avoid": [],
+      "target": [
+        "drive"
+      ],
+      "reviewWords": [
+        "drive"
+      ],
+      "tiles": [
+        "can",
+        "you",
+        "drive",
+        "a",
+        "lorry"
+      ],
+      "extraTiles": [
+        "are",
+        "drives"
+      ],
+      "cloze": {
+        "stem": "Can you ___ a lorry?",
+        "answer": "drive",
+        "distractors": [
+          "drives",
+          "driving",
+          "to drive"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Can we sit here?",
+      "cn": "我们可以坐这儿吗？",
+      "altEn": [
+        "Can we sit down here?",
+        "May we sit here?",
+        "Could we sit here?",
+        "Is it OK to sit here?"
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "can",
+        "we",
+        "sit",
+        "here"
+      ],
+      "extraTiles": [
+        "are",
+        "to"
+      ],
+      "cloze": {
+        "stem": "___ we sit here?",
+        "answer": "Can",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Can he write with both hands?",
+      "cn": "他能用两只手写字吗？",
+      "altEn": [
+        "Can he write with his two hands?",
+        "Can he write with two hands?"
+      ],
+      "avoid": [],
+      "target": [
+        "hand"
+      ],
+      "reviewWords": [
+        "hand"
+      ],
+      "tiles": [
+        "can",
+        "he",
+        "write",
+        "with",
+        "both",
+        "hands"
+      ],
+      "extraTiles": [
+        "is",
+        "writes"
+      ],
+      "cloze": {
+        "stem": "Can he ___ with both hands?",
+        "answer": "write",
+        "distractors": [
+          "writes",
+          "writing",
+          "to write"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Can I use your nickname?",
+      "cn": "我可以叫你的外号吗？",
+      "altEn": [
+        "Can I call you by your nickname?",
+        "May I use your nickname?",
+        "Could I use your nickname?"
+      ],
+      "avoid": [],
+      "target": [
+        "nickname"
+      ],
+      "reviewWords": [
+        "nickname"
+      ],
+      "tiles": [
+        "can",
+        "I",
+        "use",
+        "your",
+        "nickname"
+      ],
+      "extraTiles": [
+        "am",
+        "to"
+      ],
+      "cloze": {
+        "stem": "___ I use your nickname?",
+        "answer": "Can",
+        "distractors": [
+          "Am",
+          "Are",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Can the new manager speak French?",
+      "cn": "新经理会说法语吗？",
+      "altEn": [
+        "Does the new manager speak French?",
+        "Can the new boss speak French?"
+      ],
+      "avoid": [],
+      "target": [
+        "manager",
+        "speak"
+      ],
+      "reviewWords": [
+        "manager",
+        "speak"
+      ],
+      "tiles": [
+        "can",
+        "the",
+        "new",
+        "manager",
+        "speak",
+        "French"
+      ],
+      "extraTiles": [
+        "is",
+        "speaks"
+      ],
+      "cloze": {
+        "stem": "Can the new manager ___ French?",
+        "answer": "speak",
+        "distractors": [
+          "speaks",
+          "to speak",
+          "speaking"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can vegetarians eat here?",
+      "cn": "吃素的人能在这里吃饭吗？",
+      "altEn": [
+        "Can a vegetarian eat here?",
+        "Can vegetarians have a meal here?"
+      ],
+      "avoid": [],
+      "target": [
+        "vegetarian"
+      ],
+      "reviewWords": [
+        "vegetarian"
+      ],
+      "tiles": [
+        "can",
+        "vegetarians",
+        "eat",
+        "here"
+      ],
+      "extraTiles": [
+        "are",
+        "eats"
+      ],
+      "cloze": {
+        "stem": "Can vegetarians ___ here?",
+        "answer": "eat",
+        "distractors": [
+          "eats",
+          "eating",
+          "to eat"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "No, I can't cook at all.",
+      "cn": "不，我一点也不会做饭。",
+      "altEn": [
+        "No, I can't cook.",
+        "No, I don't cook at all."
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "no",
+        "I",
+        "can't",
+        "cook",
+        "at",
+        "all"
+      ],
+      "extraTiles": [
+        "am",
+        "not"
+      ],
+      "cloze": {
+        "stem": "No, I ___ cook at all.",
+        "answer": "can't",
+        "distractors": [
+          "am not",
+          "isn't",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Yes, you can use my computer.",
+      "cn": "可以，你可以用我的电脑。",
+      "altEn": [
+        "Sure, you can use my computer.",
+        "Yes, you may use my computer."
+      ],
+      "avoid": [],
+      "target": [
+        "use my computer"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "yes",
+        "you",
+        "can",
+        "use",
+        "my",
+        "computer"
+      ],
+      "extraTiles": [
+        "are",
+        "to"
+      ],
+      "cloze": {
+        "stem": "Yes, you can ___ my computer.",
+        "answer": "use",
+        "distractors": [
+          "using",
+          "to use",
+          "uses"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Can you come to the meeting?",
+      "cn": "你能来开会吗？",
+      "altEn": [
+        "Can you come to our meeting?",
+        "Are you able to come to the meeting?",
+        "Could you come to the meeting?"
+      ],
+      "avoid": [],
+      "target": [
+        "meeting",
+        "come to the meeting"
+      ],
+      "reviewWords": [
+        "meeting"
+      ],
+      "tiles": [
+        "can",
+        "you",
+        "come",
+        "to",
+        "the",
+        "meeting"
+      ],
+      "extraTiles": [
+        "are",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you come to the meeting?",
+        "answer": "Can",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Can your son write with his left hand?",
+      "cn": "你儿子能用左手写字吗？",
+      "altEn": [
+        "Can your son use his left hand to write?",
+        "Does your son write with his left hand?"
+      ],
+      "avoid": [],
+      "target": [
+        "hand"
+      ],
+      "reviewWords": [
+        "hand"
+      ],
+      "tiles": [
+        "can",
+        "your",
+        "son",
+        "write",
+        "with",
+        "his",
+        "left",
+        "hand"
+      ],
+      "extraTiles": [
+        "is",
+        "writes"
+      ],
+      "cloze": {
+        "stem": "___ your son write with his left hand?",
+        "answer": "Can",
+        "distractors": [
+          "Is",
+          "Are",
+          "Do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Is your brother hard-working, too?",
+      "cn": "你弟弟也很勤奋吗？",
+      "altEn": [
+        "Is your brother also hard-working?",
+        "Is your brother hard-working as well?",
+        "Is your younger brother hard-working, too?",
+        "Is your little brother hard-working, too?"
+      ],
+      "avoid": [],
+      "target": [
+        "hard-working"
+      ],
+      "reviewWords": [
+        "hard-working"
+      ],
+      "tiles": [
+        "is",
+        "your",
+        "brother",
+        "hard-working",
+        "too"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ your brother hard-working, too?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Do your parents use your nickname?",
+      "cn": "你父母叫你的外号吗？",
+      "altEn": [
+        "Do your parents call you by your nickname?",
+        "Do your mum and dad use your nickname?"
+      ],
+      "avoid": [],
+      "target": [
+        "nickname"
+      ],
+      "reviewWords": [
+        "nickname"
+      ],
+      "tiles": [
+        "do",
+        "your",
+        "parents",
+        "use",
+        "your",
+        "nickname"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "___ your parents use your nickname?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Does",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Are you free for lunch today?",
+      "cn": "你今天中午有空一起吃饭吗？",
+      "altEn": [
+        "Are you free to have lunch today?",
+        "Do you have time for lunch today?",
+        "Today, are you free for lunch?",
+        "Are you free today for lunch?"
+      ],
+      "avoid": [],
+      "target": [
+        "be free for lunch"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "are",
+        "you",
+        "free",
+        "for",
+        "lunch",
+        "today"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you free for lunch today?",
+        "answer": "Are",
+        "distractors": [
+          "Do",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Is your hometown near the sea?",
+      "cn": "你的家乡在海边吗？",
+      "altEn": [
+        "Is your hometown by the sea?",
+        "Is your hometown close to the sea?"
+      ],
+      "avoid": [],
+      "target": [
+        "hometown",
+        "near the sea"
+      ],
+      "reviewWords": [
+        "hometown"
+      ],
+      "tiles": [
+        "is",
+        "your",
+        "hometown",
+        "near",
+        "the",
+        "sea"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ your hometown near the sea?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Do you live far from the office?",
+      "cn": "你住得离办公室远吗？",
+      "altEn": [
+        "Do you live far away from the office?",
+        "Is your home far from the office?",
+        "Do you live a long way from the office?"
+      ],
+      "avoid": [],
+      "target": [
+        "office"
+      ],
+      "reviewWords": [
+        "office"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "live",
+        "far",
+        "from",
+        "the",
+        "office"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "___ you live far from the office?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Does",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Can left-handed people use these scissors?",
+      "cn": "左撇子能用这把剪刀吗？",
+      "altEn": [
+        "Can a left-handed person use these scissors?"
+      ],
+      "avoid": [],
+      "target": [
+        "left-handed"
+      ],
+      "reviewWords": [
+        "left-handed"
+      ],
+      "tiles": [
+        "can",
+        "left-handed",
+        "people",
+        "use",
+        "these",
+        "scissors"
+      ],
+      "extraTiles": [
+        "are",
+        "to"
+      ],
+      "cloze": {
+        "stem": "___ left-handed people use these scissors?",
+        "answer": "Can",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Is the meeting in this room?",
+      "cn": "会议在这个房间开吗？",
+      "altEn": [
+        "Is this the room for the meeting?",
+        "Is this the meeting room?"
+      ],
+      "avoid": [],
+      "target": [
+        "meeting"
+      ],
+      "reviewWords": [
+        "meeting"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "meeting",
+        "in",
+        "this",
+        "room"
+      ],
+      "extraTiles": [
+        "does",
+        "do"
+      ],
+      "cloze": {
+        "stem": "___ the meeting in this room?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Do",
+          "Are"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Does the newcomer know your name?",
+      "cn": "新来的那个人知道你的名字吗？",
+      "altEn": [
+        "Does the new person know your name?"
+      ],
+      "avoid": [],
+      "target": [
+        "newcomer"
+      ],
+      "reviewWords": [
+        "newcomer"
+      ],
+      "tiles": [
+        "does",
+        "the",
+        "newcomer",
+        "know",
+        "your",
+        "name"
+      ],
+      "extraTiles": [
+        "is",
+        "knows"
+      ],
+      "cloze": {
+        "stem": "Does the newcomer ___ your name?",
+        "answer": "know",
+        "distractors": [
+          "knows",
+          "to know",
+          "knowing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Are your parents vegetarians, too?",
+      "cn": "你父母也吃素吗？",
+      "altEn": [
+        "Are your parents vegetarian, too?",
+        "Are your parents also vegetarians?",
+        "Are your parents also vegetarian?"
+      ],
+      "avoid": [],
+      "target": [
+        "vegetarian"
+      ],
+      "reviewWords": [
+        "vegetarian"
+      ],
+      "tiles": [
+        "are",
+        "your",
+        "parents",
+        "vegetarians",
+        "too"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ your parents vegetarians, too?",
+        "answer": "Are",
+        "distractors": [
+          "Do",
+          "Is",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "yes-or-no-questions.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "Do you work here, or are you a visitor?",
+      "cn": "您在这里工作，还是来访的客人？",
+      "altEn": [
+        "Do you work here or are you visiting?",
+        "Are you a visitor, or do you work here?"
+      ],
+      "avoid": [],
+      "target": [
+        "visitor"
+      ],
+      "reviewWords": [
+        "visitor"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "work",
+        "here",
+        "or",
+        "are",
+        "you",
+        "a",
+        "visitor"
+      ],
+      "extraTiles": [
+        "does",
+        "is"
+      ],
+      "cloze": {
+        "stem": "Do you work here, or are you a ___?",
+        "answer": "visitor",
+        "distractors": [
+          "visit",
+          "visiting",
+          "visitors"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

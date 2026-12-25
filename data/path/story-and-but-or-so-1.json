@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "and-but-or-so.st1",
+  "unit": "and-but-or-so",
+  "title": "The Flat with a Cat",
+  "titleCn": "带猫的公寓",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "anna",
+      "name": "Anna"
+    },
+    {
+      "id": "leo",
+      "name": "Leo"
+    },
+    {
+      "id": "mrwebb",
+      "name": "Mr Webb"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Anna and Leo want a new flat. Mr Webb shows them one.",
+      "cn": "安娜和利奥想找一套新公寓，韦布先生带他们看了一套。"
+    },
+    {
+      "speaker": "mrwebb",
+      "en": "It's on the ground floor, and it's very central.",
+      "cn": "它在一楼，而且就在市中心。"
+    },
+    {
+      "speaker": "anna",
+      "en": "The kitchen is old-fashioned, but I like it.",
+      "cn": "厨房很老式，但我喜欢。"
+    },
+    {
+      "speaker": "leo",
+      "en": "It's roomy and stylish, but it's so cheap! Why?",
+      "cn": "又宽敞又时髦，却这么便宜！为什么？"
+    },
+    {
+      "speaker": "mrwebb",
+      "en": "Well, it has one small problem. It's in the spare room.",
+      "cn": "嗯，它有一个小问题，就在那间空房里。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Is the room messy or cold?",
+      "cn": "是房间很乱，还是很冷？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mr Webb opens the door. A big grey cat looks at them.",
+      "cn": "韦布先生打开门，一只大灰猫看着他们。"
+    },
+    {
+      "speaker": "mrwebb",
+      "en": "This is Duke. He doesn't like cars or new houses.",
+      "cn": "这是杜克。他不喜欢坐车，也不喜欢新房子。"
+    },
+    {
+      "speaker": "mrwebb",
+      "en": "So the flat comes with the cat.",
+      "cn": "所以这套公寓是连猫一起的。"
+    },
+    {
+      "speaker": "anna",
+      "en": "Is he friendly or angry?",
+      "cn": "他友好还是爱生气？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Duke walks to Leo and sits on his foot.",
+      "cn": "杜克走到利奥面前，坐在了他的脚上。"
+    },
+    {
+      "speaker": "leo",
+      "en": "I can't move, so I live here now!",
+      "cn": "我动不了了，所以我现在就住这儿了！"
+    },
+    {
+      "speaker": "anna",
+      "en": "We want the cat, please, and the flat, too!",
+      "cn": "我们要这只猫，公寓也要！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "and-but-or-so.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "安娜觉得厨房怎么样？",
+      "options": [
+        "It's new, and she likes it.",
+        "It's old-fashioned, but she likes it.",
+        "It's old-fashioned, so she hates it."
+      ],
+      "answer": "It's old-fashioned, but she likes it.",
+      "explain": "but 表示转折：老式，但是她喜欢。"
+    },
+    {
+      "id": "and-but-or-so.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "那个小问题在哪里？",
+      "options": [
+        "In the kitchen",
+        "On the street",
+        "In the spare room"
+      ],
+      "answer": "In the spare room",
+      "explain": "第 5 行说 It's in the spare room。"
+    },
+    {
+      "id": "and-but-or-so.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "messy",
+        "the room",
+        "or cold?",
+        "Is"
+      ],
+      "answers": [
+        "Is the room messy or cold?"
+      ],
+      "hideLine": 6,
+      "explain": "Is 提前，两个形容词中间用 or。"
+    },
+    {
+      "id": "and-but-or-so.st1.c4",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这是杜克。他喜欢坐车，但不喜欢新房子。",
+        "这是杜克。他不喜欢坐车，也不喜欢新房子。",
+        "这是杜克。他不喜欢坐车，所以喜欢新房子。"
+      ],
+      "answer": "这是杜克。他不喜欢坐车，也不喜欢新房子。",
+      "hideLine": 8,
+      "explain": "否定句里的 or 表示“也不”，两样都不喜欢。"
+    },
+    {
+      "id": "and-but-or-so.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "利奥为什么说自己动不了？",
+      "options": [
+        "The cat is on his foot.",
+        "His foot hurts.",
+        "The door is closed."
+      ],
+      "answer": "The cat is on his foot.",
+      "explain": "第 11 行说杜克坐在他的脚上。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ground floor",
+      "cn": "一楼"
+    },
+    {
+      "word": "central",
+      "cn": "在市中心的"
+    },
+    {
+      "word": "old-fashioned",
+      "cn": "老式的"
+    },
+    {
+      "word": "roomy",
+      "cn": "宽敞的"
+    },
+    {
+      "word": "spare room",
+      "cn": "空房"
+    }
+  ]
+}

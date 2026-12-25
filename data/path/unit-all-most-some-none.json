@@ -1,0 +1,1933 @@
+{
+  "format": 1,
+  "id": "all-most-some-none",
+  "title": "全部、大多数、一些",
+  "cefr": "A1",
+  "grammar": [
+    "all / most / some 直接放在复数名词前：Most students have breakfast.",
+    "a lot of 说很多；说不多用 not many + 复数，not much + 不可数名词。",
+    "no + 名词表示一个也没有，动词不再用否定：This chart has no numbers."
+  ],
+  "words": [
+    {
+      "word": "most",
+      "pos": "det.",
+      "cn": "大多数",
+      "level": 1,
+      "srs": false
+    },
+    {
+      "word": "several",
+      "pos": "det.",
+      "cn": "几个；好几个",
+      "level": 2,
+      "srs": false
+    },
+    {
+      "word": "survey",
+      "pos": "n.",
+      "cn": "调查；调查问卷",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "classmate",
+      "pos": "n.",
+      "cn": "同班同学",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "chart",
+      "pos": "n.",
+      "cn": "图表",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "per cent",
+      "pos": "n.",
+      "cn": "百分之……",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "sweet tooth",
+      "pos": "n.",
+      "cn": "爱吃甜食的喜好",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "meat-eater",
+      "pos": "n.",
+      "cn": "吃肉的人",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "all",
+      "pos": "det.",
+      "cn": "所有的；全部",
+      "level": 1,
+      "srs": false
+    },
+    {
+      "word": "some",
+      "pos": "det.",
+      "cn": "一些；有些",
+      "level": 1,
+      "srs": false
+    },
+    {
+      "word": "many",
+      "pos": "det.",
+      "cn": "许多（接复数）",
+      "level": 2,
+      "srs": false
+    },
+    {
+      "word": "much",
+      "pos": "det.",
+      "cn": "许多（接不可数）",
+      "level": 2,
+      "srs": false
+    },
+    {
+      "word": "question",
+      "pos": "n.",
+      "cn": "问题",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "answer",
+      "pos": "n.",
+      "cn": "答案",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "everyone",
+      "pos": "pron.",
+      "cn": "每个人；大家",
+      "level": 4,
+      "srs": false
+    },
+    {
+      "word": "people",
+      "pos": "n.",
+      "cn": "人；人们",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "a lot of",
+      "cn": "很多",
+      "level": 1
+    },
+    {
+      "en": "not many",
+      "cn": "不多（接复数）",
+      "level": 2
+    },
+    {
+      "en": "don't have much",
+      "cn": "没有多少（接不可数）",
+      "level": 2
+    },
+    {
+      "en": "have a sweet tooth",
+      "cn": "爱吃甜食",
+      "level": 2
+    },
+    {
+      "en": "most of us",
+      "cn": "我们大多数人",
+      "level": 1
+    },
+    {
+      "en": "all the answers",
+      "cn": "所有答案",
+      "level": 4
+    },
+    {
+      "en": "have no time",
+      "cn": "没有时间",
+      "level": 3
+    },
+    {
+      "en": "ten per cent",
+      "cn": "百分之十",
+      "level": 4
+    },
+    {
+      "en": "in this chart",
+      "cn": "在这张图表里",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "all-most-some-none.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "All my classmates like music.",
+      "cn": "我的同学都喜欢音乐。",
+      "altEn": [
+        "All of my classmates like music.",
+        "My classmates all like music."
+      ],
+      "avoid": [],
+      "target": [
+        "all",
+        "classmate"
+      ],
+      "reviewWords": [
+        "classmate"
+      ],
+      "tiles": [
+        "all",
+        "my",
+        "classmates",
+        "like",
+        "music"
+      ],
+      "extraTiles": [
+        "every",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "___ my classmates like music.",
+        "answer": "All",
+        "distractors": [
+          "Every",
+          "Much",
+          "A"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Most students have breakfast.",
+      "cn": "大多数学生吃早饭。",
+      "altEn": [
+        "Most students eat breakfast.",
+        "Most of the students have breakfast.",
+        "Most of the students eat breakfast."
+      ],
+      "avoid": [],
+      "target": [
+        "most"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "most",
+        "students",
+        "have",
+        "breakfast"
+      ],
+      "extraTiles": [
+        "much",
+        "has"
+      ],
+      "cloze": {
+        "stem": "___ students have breakfast.",
+        "answer": "Most",
+        "distractors": [
+          "Much",
+          "Every",
+          "A"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Some children walk to school.",
+      "cn": "有些孩子走路上学。",
+      "altEn": [
+        "Some kids walk to school.",
+        "Some children go to school on foot.",
+        "Some of the children walk to school."
+      ],
+      "avoid": [],
+      "target": [
+        "some"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "some",
+        "children",
+        "walk",
+        "to",
+        "school"
+      ],
+      "extraTiles": [
+        "much",
+        "walks"
+      ],
+      "cloze": {
+        "stem": "___ children walk to school.",
+        "answer": "Some",
+        "distractors": [
+          "Much",
+          "Every",
+          "A"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Most people like chocolate.",
+      "cn": "大多数人喜欢巧克力。",
+      "altEn": [
+        "Most people love chocolate."
+      ],
+      "avoid": [],
+      "target": [
+        "most",
+        "people"
+      ],
+      "reviewWords": [
+        "people"
+      ],
+      "tiles": [
+        "most",
+        "people",
+        "like",
+        "chocolate"
+      ],
+      "extraTiles": [
+        "every",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "Most ___ like chocolate.",
+        "answer": "people",
+        "distractors": [
+          "person",
+          "man",
+          "child"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "All the girls can swim.",
+      "cn": "女生都会游泳。",
+      "altEn": [
+        "All of the girls can swim.",
+        "The girls can all swim.",
+        "All the girls know how to swim.",
+        "All girls can swim.",
+        "Every girl can swim."
+      ],
+      "avoid": [],
+      "target": [
+        "all"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "all",
+        "the",
+        "girls",
+        "can",
+        "swim"
+      ],
+      "extraTiles": [
+        "every",
+        "swims"
+      ],
+      "cloze": {
+        "stem": "___ the girls can swim.",
+        "answer": "All",
+        "distractors": [
+          "Every",
+          "Much",
+          "A"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Some teachers drink a lot of tea.",
+      "cn": "有些老师喝很多茶。",
+      "altEn": [
+        "Some teachers drink lots of tea.",
+        "Some of the teachers drink a lot of tea."
+      ],
+      "avoid": [],
+      "target": [
+        "some",
+        "a lot of"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "some",
+        "teachers",
+        "drink",
+        "a",
+        "lot",
+        "of",
+        "tea"
+      ],
+      "extraTiles": [
+        "many",
+        "drinks"
+      ],
+      "cloze": {
+        "stem": "Some teachers drink ___ tea.",
+        "answer": "a lot of",
+        "distractors": [
+          "a lot",
+          "many",
+          "lot of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "This survey is very short.",
+      "cn": "这份调查问卷很短。",
+      "altEn": [
+        "This survey is really short.",
+        "It's a very short survey.",
+        "This is a very short survey."
+      ],
+      "avoid": [],
+      "target": [
+        "survey"
+      ],
+      "reviewWords": [
+        "survey"
+      ],
+      "tiles": [
+        "this",
+        "survey",
+        "is",
+        "very",
+        "short"
+      ],
+      "extraTiles": [
+        "are",
+        "these"
+      ],
+      "cloze": {
+        "stem": "This ___ is very short.",
+        "answer": "survey",
+        "distractors": [
+          "people",
+          "classmates",
+          "students"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Most of us have a phone.",
+      "cn": "我们大多数人有手机。",
+      "altEn": [
+        "Most of us have phones.",
+        "Most of us have got a phone.",
+        "Most of us have a mobile phone.",
+        "Most of us have a mobile."
+      ],
+      "avoid": [],
+      "target": [
+        "most",
+        "most of us"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "most",
+        "of",
+        "us",
+        "have",
+        "a",
+        "phone"
+      ],
+      "extraTiles": [
+        "we",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Most of ___ have a phone.",
+        "answer": "us",
+        "distractors": [
+          "we",
+          "our",
+          "ours"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "All these charts are mine.",
+      "cn": "这些图表都是我的。",
+      "altEn": [
+        "These charts are all mine.",
+        "All of these charts are mine.",
+        "These are all my charts."
+      ],
+      "avoid": [],
+      "target": [
+        "all",
+        "chart"
+      ],
+      "reviewWords": [
+        "chart"
+      ],
+      "tiles": [
+        "all",
+        "these",
+        "charts",
+        "are",
+        "mine"
+      ],
+      "extraTiles": [
+        "is",
+        "every"
+      ],
+      "cloze": {
+        "stem": "All these ___ are mine.",
+        "answer": "charts",
+        "distractors": [
+          "chart",
+          "survey",
+          "much"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Some of my classmates are vegetarians.",
+      "cn": "我有些同学吃素。",
+      "altEn": [
+        "Some of my classmates are vegetarian.",
+        "Some of my classmates don't eat meat."
+      ],
+      "avoid": [],
+      "target": [
+        "some",
+        "classmate"
+      ],
+      "reviewWords": [
+        "classmate"
+      ],
+      "tiles": [
+        "some",
+        "of",
+        "my",
+        "classmates",
+        "are",
+        "vegetarians"
+      ],
+      "extraTiles": [
+        "is",
+        "much"
+      ],
+      "cloze": {
+        "stem": "___ classmates are vegetarians.",
+        "answer": "Some of my",
+        "distractors": [
+          "Some my",
+          "My some",
+          "Some of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "A lot of students have a sweet tooth.",
+      "cn": "很多学生爱吃甜食。",
+      "altEn": [
+        "Many students have a sweet tooth.",
+        "Lots of students have a sweet tooth.",
+        "A lot of the students have a sweet tooth.",
+        "A lot of students like sweet things."
+      ],
+      "avoid": [],
+      "target": [
+        "sweet tooth",
+        "have a sweet tooth",
+        "a lot of"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "a",
+        "lot",
+        "of",
+        "students",
+        "have",
+        "a",
+        "sweet",
+        "tooth"
+      ],
+      "extraTiles": [
+        "much",
+        "has"
+      ],
+      "cloze": {
+        "stem": "___ students have a sweet tooth.",
+        "answer": "A lot of",
+        "distractors": [
+          "Much",
+          "A lot",
+          "Lot of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Not many students like maths.",
+      "cn": "喜欢数学的学生不多。",
+      "altEn": [
+        "Not many of the students like maths.",
+        "Not a lot of students like maths.",
+        "Few students like maths."
+      ],
+      "avoid": [],
+      "target": [
+        "many",
+        "not many"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "not",
+        "many",
+        "students",
+        "like",
+        "maths"
+      ],
+      "extraTiles": [
+        "much",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "Not ___ students like maths.",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "every",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Several classmates work at weekends.",
+      "cn": "有几个同学周末打工。",
+      "altEn": [
+        "Several classmates work at the weekend.",
+        "Several of my classmates work at weekends.",
+        "Several classmates work on weekends.",
+        "At weekends, several classmates work.",
+        "Several classmates have a job at weekends."
+      ],
+      "avoid": [],
+      "target": [
+        "several",
+        "classmate"
+      ],
+      "reviewWords": [
+        "classmate"
+      ],
+      "tiles": [
+        "several",
+        "classmates",
+        "work",
+        "at",
+        "weekends"
+      ],
+      "extraTiles": [
+        "much",
+        "works"
+      ],
+      "cloze": {
+        "stem": "___ classmates work at weekends.",
+        "answer": "Several",
+        "distractors": [
+          "Much",
+          "Every",
+          "A"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "We don't have much homework.",
+      "cn": "我们作业不多。",
+      "altEn": [
+        "We don't have a lot of homework.",
+        "We haven't got much homework.",
+        "We don't have lots of homework."
+      ],
+      "avoid": [],
+      "target": [
+        "much",
+        "don't have much"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "don't",
+        "have",
+        "much",
+        "homework"
+      ],
+      "extraTiles": [
+        "many",
+        "doesn't"
+      ],
+      "cloze": {
+        "stem": "We don't have ___ homework.",
+        "answer": "much",
+        "distractors": [
+          "many",
+          "several",
+          "a"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Not many boys here can cook.",
+      "cn": "这里会做饭的男生不多。",
+      "altEn": [
+        "Not many of the boys here can cook.",
+        "Not a lot of boys here can cook.",
+        "Few boys here can cook."
+      ],
+      "avoid": [],
+      "target": [
+        "many",
+        "not many"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "not",
+        "many",
+        "boys",
+        "here",
+        "can",
+        "cook"
+      ],
+      "extraTiles": [
+        "much",
+        "boy"
+      ],
+      "cloze": {
+        "stem": "Not ___ boys here can cook.",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "every",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "A lot of people are meat-eaters.",
+      "cn": "很多人都是吃肉的。",
+      "altEn": [
+        "Lots of people are meat-eaters.",
+        "Many people are meat-eaters.",
+        "A lot of people eat meat.",
+        "Many people eat meat.",
+        "Lots of people eat meat."
+      ],
+      "avoid": [],
+      "target": [
+        "people",
+        "meat-eater",
+        "a lot of"
+      ],
+      "reviewWords": [
+        "people",
+        "meat-eater"
+      ],
+      "tiles": [
+        "a",
+        "lot",
+        "of",
+        "people",
+        "are",
+        "meat-eaters"
+      ],
+      "extraTiles": [
+        "is",
+        "much"
+      ],
+      "cloze": {
+        "stem": "A lot of ___ are meat-eaters.",
+        "answer": "people",
+        "distractors": [
+          "person",
+          "man",
+          "child"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "They don't drink much water.",
+      "cn": "他们喝水不多。",
+      "altEn": [
+        "They don't drink a lot of water.",
+        "They don't drink lots of water."
+      ],
+      "avoid": [],
+      "target": [
+        "much"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "they",
+        "don't",
+        "drink",
+        "much",
+        "water"
+      ],
+      "extraTiles": [
+        "many",
+        "doesn't"
+      ],
+      "cloze": {
+        "stem": "They don't drink ___ water.",
+        "answer": "much",
+        "distractors": [
+          "many",
+          "several",
+          "a"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "I don't know many people here.",
+      "cn": "我在这里认识的人不多。",
+      "altEn": [
+        "I don't know a lot of people here.",
+        "Here, I don't know many people.",
+        "I don't know lots of people here."
+      ],
+      "avoid": [],
+      "target": [
+        "many",
+        "people"
+      ],
+      "reviewWords": [
+        "people"
+      ],
+      "tiles": [
+        "I",
+        "don't",
+        "know",
+        "many",
+        "people",
+        "here"
+      ],
+      "extraTiles": [
+        "much",
+        "person"
+      ],
+      "cloze": {
+        "stem": "I don't know ___ people here.",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "every",
+          "a"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Several questions are too long.",
+      "cn": "有几个问题太长了。",
+      "altEn": [
+        "Several of the questions are too long.",
+        "Several of these questions are too long."
+      ],
+      "avoid": [],
+      "target": [
+        "several",
+        "question"
+      ],
+      "reviewWords": [
+        "question"
+      ],
+      "tiles": [
+        "several",
+        "questions",
+        "are",
+        "too",
+        "long"
+      ],
+      "extraTiles": [
+        "is",
+        "much"
+      ],
+      "cloze": {
+        "stem": "Several ___ are too long.",
+        "answer": "questions",
+        "distractors": [
+          "question",
+          "survey",
+          "homework"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "Most of the answers are the same.",
+      "cn": "大多数答案都一样。",
+      "altEn": [
+        "Most of the answers are identical.",
+        "Most answers are the same."
+      ],
+      "avoid": [],
+      "target": [
+        "most",
+        "answer"
+      ],
+      "reviewWords": [
+        "answer"
+      ],
+      "tiles": [
+        "most",
+        "of",
+        "the",
+        "answers",
+        "are",
+        "the",
+        "same"
+      ],
+      "extraTiles": [
+        "every",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ answers are the same.",
+        "answer": "Most of the",
+        "distractors": [
+          "Most of",
+          "Much the",
+          "Most the of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "No students come by taxi.",
+      "cn": "没有学生坐出租车来。",
+      "altEn": [
+        "No student comes by taxi.",
+        "None of the students come by taxi.",
+        "No students come in a taxi.",
+        "None of the students comes by taxi."
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "no",
+        "students",
+        "come",
+        "by",
+        "taxi"
+      ],
+      "extraTiles": [
+        "not",
+        "comes"
+      ],
+      "cloze": {
+        "stem": "___ students come by taxi.",
+        "answer": "No",
+        "distractors": [
+          "Not",
+          "None",
+          "Don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The survey has no long questions.",
+      "cn": "这份调查没有长的问题。",
+      "altEn": [
+        "The survey doesn't have any long questions.",
+        "The survey doesn't have long questions.",
+        "This survey has no long questions.",
+        "There are no long questions in the survey.",
+        "This survey doesn't have any long questions.",
+        "The survey hasn't got any long questions."
+      ],
+      "avoid": [],
+      "target": [
+        "survey",
+        "question"
+      ],
+      "reviewWords": [
+        "survey",
+        "question"
+      ],
+      "tiles": [
+        "the",
+        "survey",
+        "has",
+        "no",
+        "long",
+        "questions"
+      ],
+      "extraTiles": [
+        "not",
+        "have"
+      ],
+      "cloze": {
+        "stem": "The survey has ___ long questions.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "We have no lessons on Friday afternoon.",
+      "cn": "我们星期五下午没有课。",
+      "altEn": [
+        "We don't have any lessons on Friday afternoon.",
+        "On Friday afternoon, we have no lessons.",
+        "We don't have lessons on Friday afternoon.",
+        "We have no classes on Friday afternoon.",
+        "We have no lessons on Friday afternoons.",
+        "We don't have classes on Friday afternoon."
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "we",
+        "have",
+        "no",
+        "lessons",
+        "on",
+        "Friday",
+        "afternoon"
+      ],
+      "extraTiles": [
+        "not",
+        "has"
+      ],
+      "cloze": {
+        "stem": "We have ___ lessons on Friday afternoon.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "My family has no meat-eaters.",
+      "cn": "我们家没有吃肉的人。",
+      "altEn": [
+        "There are no meat-eaters in my family.",
+        "No one in my family eats meat.",
+        "Nobody in my family eats meat.",
+        "My family doesn't have any meat-eaters.",
+        "My family have no meat-eaters."
+      ],
+      "avoid": [],
+      "target": [
+        "meat-eater"
+      ],
+      "reviewWords": [
+        "meat-eater"
+      ],
+      "tiles": [
+        "my",
+        "family",
+        "has",
+        "no",
+        "meat-eaters"
+      ],
+      "extraTiles": [
+        "not",
+        "does"
+      ],
+      "cloze": {
+        "stem": "My family has ___ meat-eaters.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "isn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "I have no time for a survey.",
+      "cn": "我没时间做调查。",
+      "altEn": [
+        "I don't have time for a survey.",
+        "I don't have any time for a survey.",
+        "I haven't got time for a survey.",
+        "I have no time to do a survey."
+      ],
+      "avoid": [],
+      "target": [
+        "survey",
+        "have no time"
+      ],
+      "reviewWords": [
+        "survey"
+      ],
+      "tiles": [
+        "I",
+        "have",
+        "no",
+        "time",
+        "for",
+        "a",
+        "survey"
+      ],
+      "extraTiles": [
+        "not",
+        "many"
+      ],
+      "cloze": {
+        "stem": "I have ___ time for a survey.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "No shops are open today.",
+      "cn": "今天没有商店开门。",
+      "altEn": [
+        "No shop is open today.",
+        "None of the shops are open today.",
+        "All the shops are closed today.",
+        "There are no shops open today.",
+        "Today, no shops are open."
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "no",
+        "shops",
+        "are",
+        "open",
+        "today"
+      ],
+      "extraTiles": [
+        "not",
+        "opens"
+      ],
+      "cloze": {
+        "stem": "___ shops are open today.",
+        "answer": "No",
+        "distractors": [
+          "Not",
+          "None",
+          "Any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "This chart has no numbers.",
+      "cn": "这张图表上没有数字。",
+      "altEn": [
+        "This chart doesn't have any numbers.",
+        "This chart doesn't have numbers.",
+        "There are no numbers on this chart.",
+        "There are no numbers in this chart.",
+        "This chart hasn't got any numbers."
+      ],
+      "avoid": [],
+      "target": [
+        "chart"
+      ],
+      "reviewWords": [
+        "chart"
+      ],
+      "tiles": [
+        "this",
+        "chart",
+        "has",
+        "no",
+        "numbers"
+      ],
+      "extraTiles": [
+        "not",
+        "have"
+      ],
+      "cloze": {
+        "stem": "This chart has ___ numbers.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "isn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "No dogs can come in here.",
+      "cn": "狗不能进来。",
+      "altEn": [
+        "Dogs can't come in here.",
+        "No dog can come in here.",
+        "Dogs can't come in."
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "no",
+        "dogs",
+        "can",
+        "come",
+        "in",
+        "here"
+      ],
+      "extraTiles": [
+        "not",
+        "comes"
+      ],
+      "cloze": {
+        "stem": "___ dogs can come in here.",
+        "answer": "No",
+        "distractors": [
+          "Not",
+          "None",
+          "Don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "The classroom has no chairs.",
+      "cn": "教室里没有椅子。",
+      "altEn": [
+        "There are no chairs in the classroom.",
+        "The classroom doesn't have any chairs.",
+        "The classroom doesn't have chairs.",
+        "The classroom hasn't got any chairs.",
+        "There aren't any chairs in the classroom."
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "classroom",
+        "has",
+        "no",
+        "chairs"
+      ],
+      "extraTiles": [
+        "not",
+        "have"
+      ],
+      "cloze": {
+        "stem": "The classroom has ___ chairs.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "isn't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Several students have no computer.",
+      "cn": "有几个学生没有电脑。",
+      "altEn": [
+        "Several students don't have a computer.",
+        "Several students haven't got a computer.",
+        "Several of the students have no computer.",
+        "Several students have no computers.",
+        "Several of the students don't have a computer."
+      ],
+      "avoid": [],
+      "target": [
+        "several"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "several",
+        "students",
+        "have",
+        "no",
+        "computer"
+      ],
+      "extraTiles": [
+        "not",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Several students have ___ computer.",
+        "answer": "no",
+        "distractors": [
+          "not",
+          "none",
+          "don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Ten per cent of us are left-handed.",
+      "cn": "我们当中百分之十是左撇子。",
+      "altEn": [
+        "Ten percent of us are left-handed."
+      ],
+      "avoid": [],
+      "target": [
+        "per cent",
+        "ten per cent"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "ten",
+        "per",
+        "cent",
+        "of",
+        "us",
+        "are",
+        "left-handed"
+      ],
+      "extraTiles": [
+        "we",
+        "our"
+      ],
+      "cloze": {
+        "stem": "Ten per cent of ___ are left-handed.",
+        "answer": "us",
+        "distractors": [
+          "we",
+          "our",
+          "ours"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "The chart shows our favourite subjects.",
+      "cn": "这张图表显示我们最喜欢的科目。",
+      "altEn": [
+        "This chart shows our favourite subjects.",
+        "The chart shows the subjects we like best."
+      ],
+      "avoid": [],
+      "target": [
+        "chart"
+      ],
+      "reviewWords": [
+        "chart"
+      ],
+      "tiles": [
+        "the",
+        "chart",
+        "shows",
+        "our",
+        "favourite",
+        "subjects"
+      ],
+      "extraTiles": [
+        "show",
+        "we"
+      ],
+      "cloze": {
+        "stem": "The ___ shows our favourite subjects.",
+        "answer": "chart",
+        "distractors": [
+          "people",
+          "classmate",
+          "question"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Fifty per cent of my classmates walk here.",
+      "cn": "我百分之五十的同学走路来这里。",
+      "altEn": [
+        "Half of my classmates walk here.",
+        "Fifty per cent of my classmates come here on foot.",
+        "Half my classmates walk here.",
+        "Fifty percent of my classmates walk here."
+      ],
+      "avoid": [],
+      "target": [
+        "per cent",
+        "classmate"
+      ],
+      "reviewWords": [
+        "classmate"
+      ],
+      "tiles": [
+        "fifty",
+        "per",
+        "cent",
+        "of",
+        "my",
+        "classmates",
+        "walk",
+        "here"
+      ],
+      "extraTiles": [
+        "many",
+        "walks"
+      ],
+      "cloze": {
+        "stem": "Fifty per cent of my ___ walk here.",
+        "answer": "classmates",
+        "distractors": [
+          "classmate",
+          "everyone",
+          "survey"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Most meat-eaters also like vegetables.",
+      "cn": "大多数吃肉的人也喜欢蔬菜。",
+      "altEn": [
+        "Most meat-eaters like vegetables, too.",
+        "Most meat-eaters like vegetables as well."
+      ],
+      "avoid": [],
+      "target": [
+        "most",
+        "meat-eater"
+      ],
+      "reviewWords": [
+        "meat-eater"
+      ],
+      "tiles": [
+        "most",
+        "meat-eaters",
+        "also",
+        "like",
+        "vegetables"
+      ],
+      "extraTiles": [
+        "much",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "___ meat-eaters also like vegetables.",
+        "answer": "Most",
+        "distractors": [
+          "Much",
+          "Every",
+          "A"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "All the answers are in this chart.",
+      "cn": "所有答案都在这张图表里。",
+      "altEn": [
+        "All of the answers are in this chart.",
+        "The answers are all in this chart.",
+        "All the answers are on this chart."
+      ],
+      "avoid": [],
+      "target": [
+        "all",
+        "answer",
+        "chart",
+        "all the answers",
+        "in this chart"
+      ],
+      "reviewWords": [
+        "answer",
+        "chart"
+      ],
+      "tiles": [
+        "all",
+        "the",
+        "answers",
+        "are",
+        "in",
+        "this",
+        "chart"
+      ],
+      "extraTiles": [
+        "every",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ the answers are in this chart.",
+        "answer": "All",
+        "distractors": [
+          "Every",
+          "Much",
+          "A"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Do most of your classmates live near here?",
+      "cn": "你大多数同学住在这附近吗？",
+      "altEn": [
+        "Do most of your classmates live nearby?",
+        "Do most of your classmates live around here?"
+      ],
+      "avoid": [],
+      "target": [
+        "most",
+        "classmate"
+      ],
+      "reviewWords": [
+        "classmate"
+      ],
+      "tiles": [
+        "do",
+        "most",
+        "of",
+        "your",
+        "classmates",
+        "live",
+        "near",
+        "here"
+      ],
+      "extraTiles": [
+        "much",
+        "does"
+      ],
+      "cloze": {
+        "stem": "Do ___ classmates live near here?",
+        "answer": "most of your",
+        "distractors": [
+          "most your",
+          "your most",
+          "most of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Some like tea, but most like coffee.",
+      "cn": "有些人喜欢茶，但大多数人喜欢咖啡。",
+      "altEn": [
+        "Some people like tea, but most people like coffee.",
+        "Some people like tea, but most like coffee.",
+        "Some like tea, but most people like coffee."
+      ],
+      "avoid": [],
+      "target": [
+        "some",
+        "most"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "some",
+        "like",
+        "tea",
+        "but",
+        "most",
+        "like",
+        "coffee"
+      ],
+      "extraTiles": [
+        "much",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "Some like tea, but ___ like coffee.",
+        "answer": "most",
+        "distractors": [
+          "much",
+          "every",
+          "a"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "My survey has several questions about food.",
+      "cn": "我的调查有几个关于食物的问题。",
+      "altEn": [
+        "There are several questions about food in my survey.",
+        "My survey has got several questions about food."
+      ],
+      "avoid": [],
+      "target": [
+        "survey",
+        "several",
+        "question"
+      ],
+      "reviewWords": [
+        "survey",
+        "question"
+      ],
+      "tiles": [
+        "my",
+        "survey",
+        "has",
+        "several",
+        "questions",
+        "about",
+        "food"
+      ],
+      "extraTiles": [
+        "much",
+        "have"
+      ],
+      "cloze": {
+        "stem": "My survey has ___ questions about food.",
+        "answer": "several",
+        "distractors": [
+          "much",
+          "every",
+          "a"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "No students want to read my chart.",
+      "cn": "没有学生想看我的图表。",
+      "altEn": [
+        "None of the students want to read my chart.",
+        "No student wants to read my chart.",
+        "No students want to look at my chart.",
+        "None of the students want to look at my chart."
+      ],
+      "avoid": [],
+      "target": [
+        "chart"
+      ],
+      "reviewWords": [
+        "chart"
+      ],
+      "tiles": [
+        "no",
+        "students",
+        "want",
+        "to",
+        "read",
+        "my",
+        "chart"
+      ],
+      "extraTiles": [
+        "not",
+        "wants"
+      ],
+      "cloze": {
+        "stem": "___ students want to read my chart.",
+        "answer": "No",
+        "distractors": [
+          "Not",
+          "None",
+          "Don't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "all-most-some-none.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Everyone in my family has a sweet tooth.",
+      "cn": "我们全家人都爱吃甜食。",
+      "altEn": [
+        "Everybody in my family has a sweet tooth.",
+        "All my family have a sweet tooth.",
+        "All of my family have a sweet tooth.",
+        "Everyone in my family likes sweet things."
+      ],
+      "avoid": [],
+      "target": [
+        "everyone",
+        "sweet tooth",
+        "have a sweet tooth"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "everyone",
+        "in",
+        "my",
+        "family",
+        "has",
+        "a",
+        "sweet",
+        "tooth"
+      ],
+      "extraTiles": [
+        "all",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ in my family has a sweet tooth.",
+        "answer": "Everyone",
+        "distractors": [
+          "People",
+          "Many",
+          "All"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

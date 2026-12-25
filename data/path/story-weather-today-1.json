@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "id": "weather-today.st1",
+  "unit": "weather-today",
+  "title": "The Yellow Door",
+  "titleCn": "黄色的门",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ada"
+    },
+    {
+      "id": "leo",
+      "name": "Leo"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ada's son Leo works in Canada. He calls her every Sunday.",
+      "cn": "阿达的儿子利奥在加拿大工作，他每个星期天都给她打电话。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Hello, Leo! What's the weather like there?",
+      "cn": "喂，利奥！你那边天气怎么样？"
+    },
+    {
+      "speaker": "leo",
+      "en": "It's freezing, Mum, and it's very snowy.",
+      "cn": "冷死了，妈妈，到处都是雪。"
+    },
+    {
+      "speaker": "ada",
+      "en": "It's snowy here, too! That's strange for November.",
+      "cn": "这儿也下雪了！十一月下雪可真少见。"
+    },
+    {
+      "speaker": "leo",
+      "en": "I know. My hands are very cold.",
+      "cn": "我知道。我的手好冷。"
+    },
+    {
+      "speaker": "ada",
+      "en": "Where are your gloves?",
+      "cn": "你的手套呢？"
+    },
+    {
+      "speaker": "leo",
+      "en": "In my bag. Mum, I can see a yellow door.",
+      "cn": "在包里。妈妈，我看见一扇黄色的门。"
+    },
+    {
+      "speaker": "ada",
+      "en": "That's funny. Our door is yellow, too.",
+      "cn": "真巧，咱们家的门也是黄色的。"
+    },
+    {
+      "speaker": "leo",
+      "en": "And I can see your old green wellies.",
+      "cn": "我还看见你那双旧的绿雨靴了。"
+    },
+    {
+      "speaker": "ada",
+      "en": "My wellies? But they're outside our door!",
+      "cn": "我的雨靴？可它们就在咱家门外啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ada opens the door. Leo is there with a big bag and a cold nose.",
+      "cn": "阿达打开门，利奥就站在那儿，背着大包，鼻子冻得冰凉。"
+    },
+    {
+      "speaker": "leo",
+      "en": "Hello, Mum. Can I have some hot soup, please?",
+      "cn": "妈妈好，能给我来碗热汤吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "weather-today.st1.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "利奥多久打一次电话？",
+      "options": [
+        "Every day",
+        "Every Sunday",
+        "Every month"
+      ],
+      "answer": "Every Sunday",
+      "explain": "第 1 行说 He calls her every Sunday。"
+    },
+    {
+      "id": "weather-today.st1.c2",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "冷死了，妈妈，到处都是雪。",
+        "很热，妈妈，而且很潮湿。",
+        "风很大，妈妈，不过是晴天。"
+      ],
+      "answer": "冷死了，妈妈，到处都是雪。",
+      "hideLine": 3,
+      "explain": "freezing 是“极冷”，snowy 是“下雪的”。"
+    },
+    {
+      "id": "weather-today.st1.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I",
+        "can",
+        "see",
+        "yellow",
+        "a",
+        "door."
+      ],
+      "answers": [
+        "I can see a yellow door."
+      ],
+      "hideLine": 7,
+      "explain": "can 后面接动词原形，颜色放在 door 前面。"
+    },
+    {
+      "id": "weather-today.st1.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "阿达的雨靴在哪里？",
+      "options": [
+        "In Leo's bag",
+        "Outside her door",
+        "In Canada"
+      ],
+      "answer": "Outside her door",
+      "explain": "她说 they're outside our door。"
+    },
+    {
+      "id": "weather-today.st1.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "利奥其实在哪里？",
+      "options": [
+        "In Canada",
+        "At the station",
+        "At his mum's house"
+      ],
+      "answer": "At his mum's house",
+      "explain": "阿达一开门，利奥就站在门口。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "glove",
+      "cn": "手套"
+    },
+    {
+      "word": "call",
+      "cn": "打电话"
+    },
+    {
+      "word": "outside",
+      "cn": "在外面"
+    },
+    {
+      "word": "freezing",
+      "cn": "极冷的"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "say-tell-speak-talk.st1",
+  "unit": "say-tell-speak-talk",
+  "title": "The Joke on the Train",
+  "titleCn": "火车上的笑话",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mina",
+      "name": "Mina"
+    },
+    {
+      "id": "jun",
+      "name": "Jun"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mina is on a train to Paris. A young man sits next to her.",
+      "cn": "米娜坐在去巴黎的火车上。一个年轻人坐在她旁边。"
+    },
+    {
+      "speaker": "jun",
+      "en": "Hello. Do you speak French?",
+      "cn": "你好。你会说法语吗？"
+    },
+    {
+      "speaker": "mina",
+      "en": "No, sorry. I speak a little English.",
+      "cn": "抱歉，不会。我会说一点英语。"
+    },
+    {
+      "speaker": "jun",
+      "en": "Me too, but my accent is terrible.",
+      "cn": "我也是，不过我的口音很糟。"
+    },
+    {
+      "speaker": "mina",
+      "en": "It's fine! Let me tell you a joke in English.",
+      "cn": "没关系！我用英语给你讲个笑话吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mina tells her joke very slowly. Jun doesn't smile.",
+      "cn": "米娜很慢地讲完了笑话。俊没有笑。"
+    },
+    {
+      "speaker": "jun",
+      "en": "Sorry, I don't understand. What does it mean?",
+      "cn": "对不起，我没听懂。这是什么意思？"
+    },
+    {
+      "speaker": "mina",
+      "en": "Oh dear. Let's talk about food!",
+      "cn": "哎呀。我们还是聊吃的吧！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Mina's phone rings. It's her mother.",
+      "cn": "这时米娜的手机响了。是她妈妈打来的。"
+    },
+    {
+      "speaker": "mina",
+      "en": "Hi, Mum! I can't talk now. I'm with a foreign friend.",
+      "cn": "嗨，妈妈！我现在不方便说话。我和一个外国朋友在一起。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mina says this in Korean. Jun looks at her with big eyes.",
+      "cn": "这句话米娜是用韩语说的。俊瞪大了眼睛看着她。"
+    },
+    {
+      "speaker": "jun",
+      "en": "You speak Korean! I speak Korean, too!",
+      "cn": "你会说韩语！我也会！"
+    },
+    {
+      "speaker": "mina",
+      "en": "Really? Then I can tell you my joke again!",
+      "cn": "真的吗？那我可以把笑话再给你讲一遍了！"
+    },
+    {
+      "speaker": "jun",
+      "en": "Now I understand it. But it still isn't funny!",
+      "cn": "现在我听懂了。可还是不好笑！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "say-tell-speak-talk.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "米娜会说什么语言？",
+      "options": [
+        "French.",
+        "A little English.",
+        "A little German."
+      ],
+      "answer": "A little English.",
+      "explain": "她说 I speak a little English。"
+    },
+    {
+      "id": "say-tell-speak-talk.st1.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "a joke",
+        "tell you",
+        "in English.",
+        "Let me"
+      ],
+      "answers": [
+        "Let me tell you a joke in English."
+      ],
+      "hideLine": 5,
+      "explain": "tell 后面先说人，再说笑话。"
+    },
+    {
+      "id": "say-tell-speak-talk.st1.c3",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "哎呀。我们还是聊吃的吧！",
+        "哎呀。我们还是吃饭吧！",
+        "哎呀。我们还是聊电影吧！"
+      ],
+      "answer": "哎呀。我们还是聊吃的吧！",
+      "hideLine": 8,
+      "explain": "talk about food 是“聊吃的”。"
+    },
+    {
+      "id": "say-tell-speak-talk.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "俊为什么瞪大了眼睛？",
+      "options": [
+        "Mina's phone is broken.",
+        "Mina speaks Korean.",
+        "Mina's joke is good."
+      ],
+      "answer": "Mina speaks Korean.",
+      "explain": "米娜用韩语打电话，俊听见后很惊讶。"
+    },
+    {
+      "id": "say-tell-speak-talk.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "俊觉得米娜的笑话怎么样？",
+      "options": [
+        "It's too long.",
+        "It's very good.",
+        "It isn't funny."
+      ],
+      "answer": "It isn't funny.",
+      "explain": "他听懂了，但说 it still isn't funny。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "accent",
+      "cn": "口音"
+    },
+    {
+      "word": "joke",
+      "cn": "笑话"
+    },
+    {
+      "word": "foreign",
+      "cn": "外国的"
+    },
+    {
+      "word": "Korean",
+      "cn": "韩语"
+    },
+    {
+      "word": "understand",
+      "cn": "听懂；理解"
+    }
+  ]
+}

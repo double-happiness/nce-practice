@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "bathroom-things.st1",
+  "unit": "bathroom-things",
+  "title": "Six Rolls, Please",
+  "titleCn": "六个什么？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "ella",
+      "name": "Ella"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It's Saturday. Dad is at the supermarket.",
+      "cn": "星期六，爸爸在超市里。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "He gets a text from Mum.",
+      "cn": "他收到妈妈的一条短信。"
+    },
+    {
+      "speaker": "mum",
+      "en": "We need a bar of soap, a tube of toothpaste and six rolls.",
+      "cn": "我们需要一块肥皂、一管牙膏，还有六个 roll。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Soap, toothpaste, six rolls. That's easy!",
+      "cn": "肥皂、牙膏、六个 roll，简单！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At home, Mum opens the bags. She looks at Dad.",
+      "cn": "到了家，妈妈打开袋子，然后看着爸爸。"
+    },
+    {
+      "speaker": "mum",
+      "en": "The soap is here. The toothpaste is here. But where's the toilet paper?",
+      "cn": "肥皂在，牙膏也在，可卫生纸呢？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Toilet paper? You want six rolls, and here they are!",
+      "cn": "卫生纸？你要的是六个 roll，都在这儿啊！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mum has six bread rolls in her hands. They're still warm.",
+      "cn": "妈妈手里拿着六个小圆面包（英语也叫 roll），还热着呢。"
+    },
+    {
+      "speaker": "ella",
+      "en": "They smell great! Can I have one with some butter?",
+      "cn": "好香啊！我能抹点黄油吃一个吗？"
+    },
+    {
+      "speaker": "mum",
+      "en": "OK, let's have lunch. But we still need toilet paper!",
+      "cn": "好吧，咱们吃午饭。不过我们还是缺卫生纸！"
+    },
+    {
+      "speaker": "dad",
+      "en": "No problem. I can go again after lunch.",
+      "cn": "没问题，我吃完午饭再去一趟。"
+    },
+    {
+      "speaker": "ella",
+      "en": "But Dad, now we need more bread, too!",
+      "cn": "可是爸爸，现在面包也不够了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "bathroom-things.st1.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "爸爸在哪里？",
+      "options": [
+        "At home",
+        "At the supermarket",
+        "At the bakery"
+      ],
+      "answer": "At the supermarket",
+      "explain": "第 1 行说 Dad is at the supermarket。"
+    },
+    {
+      "id": "bathroom-things.st1.c2",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "肥皂、牙膏、六个 roll，简单！",
+        "肥皂、毛巾、两个 roll，太难了！",
+        "洗发水、牙膏、六个 roll，简单！"
+      ],
+      "answer": "肥皂、牙膏、六个 roll，简单！",
+      "hideLine": 4,
+      "explain": "他把三样东西重复了一遍：soap、toothpaste、six rolls。"
+    },
+    {
+      "id": "bathroom-things.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "But",
+        "where's",
+        "toilet",
+        "the",
+        "paper?"
+      ],
+      "answers": [
+        "But where's the toilet paper?"
+      ],
+      "hideLine": 6,
+      "explain": "先说疑问词 where's，再说东西。"
+    },
+    {
+      "id": "bathroom-things.st1.c4",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "妈妈想要的 rolls 是什么？",
+      "options": [
+        "Bread rolls",
+        "Rolls of toilet paper",
+        "Rolls of tape"
+      ],
+      "answer": "Rolls of toilet paper",
+      "explain": "妈妈问 where's the toilet paper。roll 有两个意思：“一卷”（a roll of toilet paper）和“小圆面包”（a bread roll），爸爸理解成了面包。"
+    },
+    {
+      "id": "bathroom-things.st1.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "爸爸午饭后要做什么？",
+      "options": [
+        "Go to the shop again",
+        "Make some bread",
+        "Clean the bathroom"
+      ],
+      "answer": "Go to the shop again",
+      "explain": "他说 I can go again after lunch。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "roll",
+      "cn": "一卷；小圆面包"
+    },
+    {
+      "word": "butter",
+      "cn": "黄油"
+    },
+    {
+      "word": "warm",
+      "cn": "温热的"
+    },
+    {
+      "word": "easy",
+      "cn": "简单的"
+    }
+  ]
+}

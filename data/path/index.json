@@ -492,6 +492,239 @@
               "canDo": "能在做客时寒暄、接受招待并道别"
             }
           ]
+        },
+        {
+          "id": "a1-5",
+          "title": "常用动词",
+          "goal": "会用 have、get、make、take、know 等最常用的动词说日常小事",
+          "units": [
+            {
+              "id": "everyday-have",
+              "kind": "core",
+              "theme": "吃喝、洗漱与休息",
+              "canDo": "能用 have 说吃饭、洗澡和休息"
+            },
+            {
+              "id": "everyday-get",
+              "kind": "core",
+              "theme": "起床、到家与收到东西",
+              "canDo": "能用 get 说起床、到家、收到东西"
+            },
+            {
+              "id": "make-or-do",
+              "kind": "core",
+              "theme": "家务与手工",
+              "canDo": "能分清 make 和 do 的常用搭配"
+            },
+            {
+              "id": "take-bring-give",
+              "kind": "core",
+              "theme": "随手带东西和送东西",
+              "canDo": "能说把东西带去、带来、交给谁"
+            },
+            {
+              "id": "go-come-leave",
+              "kind": "core",
+              "theme": "外出与回家",
+              "canDo": "能说去哪里、做什么、几点离开"
+            },
+            {
+              "id": "look-see-watch",
+              "kind": "core",
+              "theme": "窗外与屏幕",
+              "canDo": "能分清 look at、see、watch 和 listen to、hear"
+            },
+            {
+              "id": "say-tell-speak-talk",
+              "kind": "core",
+              "theme": "语言与聊天",
+              "canDo": "能说自己讲什么语言、跟谁聊天"
+            },
+            {
+              "id": "know-think-mean",
+              "kind": "core",
+              "theme": "课堂与闲聊",
+              "canDo": "能说知道不知道、觉得怎样、是什么意思"
+            },
+            {
+              "id": "busy-saturday",
+              "kind": "practice",
+              "practiceOf": [
+                "everyday-have",
+                "everyday-get",
+                "make-or-do"
+              ],
+              "theme": "周末家务与杂事",
+              "canDo": "能说清一个周六从早到晚做什么"
+            },
+            {
+              "id": "at-the-nursery",
+              "kind": "practice",
+              "practiceOf": [
+                "take-bring-give",
+                "look-see-watch"
+              ],
+              "theme": "幼儿园老师的工作",
+              "canDo": "能介绍幼儿园里老师和孩子每天做什么"
+            }
+          ]
+        },
+        {
+          "id": "a1-6",
+          "title": "身边的东西",
+          "goal": "叫得出家里、身上、街上和菜市场常见东西的名字",
+          "units": [
+            {
+              "id": "kitchen-things",
+              "kind": "core",
+              "theme": "厨具",
+              "canDo": "能叫出常用厨具，说它是干什么用的"
+            },
+            {
+              "id": "bathroom-things",
+              "kind": "core",
+              "theme": "洗漱用品",
+              "canDo": "能说洗漱用品，说一瓶、一块、一管"
+            },
+            {
+              "id": "fruit-and-veg",
+              "kind": "core",
+              "theme": "蔬果",
+              "canDo": "能说出常见蔬果，说爱吃和不爱吃哪些"
+            },
+            {
+              "id": "face-and-body",
+              "kind": "core",
+              "theme": "身体部位",
+              "canDo": "能说身体各部位，描述手、脚、皮肤"
+            },
+            {
+              "id": "weather-today",
+              "kind": "core",
+              "theme": "天气",
+              "canDo": "能问答天气，说常下雨还是常下雪"
+            },
+            {
+              "id": "shops-on-the-street",
+              "kind": "core",
+              "theme": "商店与街景",
+              "canDo": "能说去哪家店买什么"
+            },
+            {
+              "id": "fresh-from-the-market",
+              "kind": "practice",
+              "practiceOf": [
+                "fruit-and-veg",
+                "prices-and-money"
+              ],
+              "theme": "买菜问价",
+              "canDo": "能在菜市场问价、要多少斤、付钱"
+            },
+            {
+              "id": "first-aid-box",
+              "kind": "practice",
+              "practiceOf": [
+                "face-and-body",
+                "body-health"
+              ],
+              "theme": "小伤小痛",
+              "canDo": "能说哪里受了小伤、需要什么"
+            },
+            {
+              "id": "packing-a-washbag",
+              "kind": "practice",
+              "practiceOf": [
+                "bathroom-things"
+              ],
+              "theme": "出门前收拾",
+              "canDo": "能说出门要带哪些洗漱用品"
+            },
+            {
+              "id": "garden-visitors",
+              "kind": "practice",
+              "practiceOf": [
+                "animals-nature",
+                "look-see-watch"
+              ],
+              "theme": "昆虫与小鸟",
+              "canDo": "能说院子里常见的虫和鸟，它们会做什么"
+            }
+          ]
+        },
+        {
+          "id": "a1-7",
+          "title": "把句子说完整",
+          "goal": "能把学过的词连成正确的句子，会否定、会提问、会连接",
+          "units": [
+            {
+              "id": "words-in-order",
+              "kind": "core",
+              "theme": "大学生的一周",
+              "canDo": "能按正确顺序说谁在哪里、什么时候做什么"
+            },
+            {
+              "id": "yes-or-no-questions",
+              "kind": "core",
+              "theme": "认识新同事",
+              "canDo": "能选对 be、do、can 来提问和回答"
+            },
+            {
+              "id": "which-question-word",
+              "kind": "core",
+              "theme": "参观博物馆",
+              "canDo": "能用 which、how many、how long 等问清楚"
+            },
+            {
+              "id": "me-and-him",
+              "kind": "core",
+              "theme": "一张老照片",
+              "canDo": "能分清 I / me / my / mine 四组词"
+            },
+            {
+              "id": "and-but-or-so",
+              "kind": "core",
+              "theme": "挑房子",
+              "canDo": "能用 and、but、or、so 把两句话连成一句"
+            },
+            {
+              "id": "a-the-or-nothing",
+              "kind": "core",
+              "theme": "运动与乐器",
+              "canDo": "能在运动、乐器、三餐、地点前用对冠词"
+            },
+            {
+              "id": "all-most-some-none",
+              "kind": "core",
+              "theme": "班级小调查",
+              "canDo": "能说一群人里多少人做某事"
+            },
+            {
+              "id": "with-without-for",
+              "kind": "core",
+              "theme": "咖啡店点单",
+              "canDo": "能说加什么、不加什么、给谁的"
+            },
+            {
+              "id": "letter-to-a-penfriend",
+              "kind": "practice",
+              "practiceOf": [
+                "words-in-order",
+                "and-but-or-so"
+              ],
+              "theme": "自我介绍信",
+              "canDo": "能写一封短信介绍自己的生活"
+            },
+            {
+              "id": "quiz-night",
+              "kind": "practice",
+              "practiceOf": [
+                "yes-or-no-questions",
+                "which-question-word"
+              ],
+              "theme": "问答比赛",
+              "canDo": "能提出和回答简单的常识问题"
+            }
+          ]
         }
       ]
     },

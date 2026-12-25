@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "go-come-leave",
+  "points": [
+    {
+      "id": "go-come-leave.g1",
+      "title": "go to + 地点，但 go home",
+      "explain": "去某个地方，go 后面要有 to：go to town、go to the office。home 是例外，表示“往家”时本身就是副词，直接说 go home。here 和 there 也不加 to：go there。",
+      "pattern": "go to + 地点；go home / there",
+      "examples": [
+        {
+          "en": "We go to the park after lunch.",
+          "cn": "我们午饭后去公园。"
+        },
+        {
+          "en": "Does he go home at five?",
+          "cn": "他五点回家吗？"
+        },
+        {
+          "en": "I go there with my sister.",
+          "cn": "我和姐姐一起去那里。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I go to home by bus.",
+          "right": "I go home by bus.",
+          "why": "home 前不加 to。"
+        },
+        {
+          "wrong": "They go the cinema on Fridays.",
+          "right": "They go to the cinema on Fridays.",
+          "why": "cinema 是地点，go 后面要有 to。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "go-come-leave.g1.q1",
+          "stem": "I want to go ___.",
+          "cn": "我想回家。",
+          "options": [
+            "home",
+            "to home",
+            "at home",
+            "the home"
+          ],
+          "answer": "home",
+          "explain": "回家说 go home，不加 to。"
+        },
+        {
+          "id": "go-come-leave.g1.q2",
+          "stem": "My parents go ___ town every Saturday.",
+          "cn": "我父母每个星期六进城。",
+          "options": [
+            "at",
+            "in",
+            "to",
+            "on"
+          ],
+          "answer": "to",
+          "explain": "进城是 go to town。"
+        },
+        {
+          "id": "go-come-leave.g1.q3",
+          "stem": "Do you go ___ by bike?",
+          "cn": "你骑车去那里吗？",
+          "options": [
+            "there",
+            "to there",
+            "at there",
+            "the there"
+          ],
+          "answer": "there",
+          "explain": "there 前面不加 to。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "go-come-leave.g2",
+      "title": "go + -ing：去做活动",
+      "explain": "去做一项户外活动、运动或去购物，用 go 加 -ing：go running、go hiking、go shopping。中间不加 to。变化的是 go：she goes swimming。踢足球、打篮球这类球赛不这样说，要用 play：play football。",
+      "pattern": "go + running / hiking / skiing / shopping",
+      "examples": [
+        {
+          "en": "We go swimming in the river.",
+          "cn": "我们去河里游泳。"
+        },
+        {
+          "en": "My boss goes skiing every year.",
+          "cn": "我老板每年都去滑雪。"
+        },
+        {
+          "en": "Do they go hiking in autumn?",
+          "cn": "他们秋天去徒步吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I go to swimming on Sunday.",
+          "right": "I go swimming on Sunday.",
+          "why": "go 和 -ing 之间不加 to。"
+        },
+        {
+          "wrong": "She goes skate every week.",
+          "right": "She goes skating every week.",
+          "why": "go 后面的活动要用 -ing 形式。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "go-come-leave.g2.q1",
+          "stem": "We go ___ in winter.",
+          "cn": "我们冬天去滑冰。",
+          "options": [
+            "skate",
+            "to skating",
+            "skates",
+            "skating"
+          ],
+          "answer": "skating",
+          "explain": "go + -ing，中间不加 to。"
+        },
+        {
+          "id": "go-come-leave.g2.q2",
+          "stem": "My brother ___ bowling with his boss.",
+          "cn": "",
+          "options": [
+            "go",
+            "goes",
+            "going",
+            "plays"
+          ],
+          "answer": "goes",
+          "explain": "主语是 my brother，用 goes bowling。"
+        },
+        {
+          "id": "go-come-leave.g2.q3",
+          "stem": "Let's ___ this weekend.",
+          "cn": "我们这个周末去徒步吧。",
+          "options": [
+            "go hike to",
+            "go to hiking",
+            "going hiking",
+            "go hiking"
+          ],
+          "answer": "go hiking",
+          "explain": "let's 后面用原形 go，再接 hiking。"
+        }
+      ],
+      "related": [
+        "动名词",
+        "动词搭配"
+      ]
+    },
+    {
+      "id": "go-come-leave.g3",
+      "title": "come from、come to 和 leave",
+      "explain": "come from 说来自哪里，come to 说到说话人这边来。leave 是“离开”，后面直接接离开的地方，不加 from：leave the office。只说几点走也行：We leave at six.",
+      "pattern": "come from / come to + 地点；leave + 地点",
+      "examples": [
+        {
+          "en": "This coffee comes from Brazil.",
+          "cn": "这种咖啡来自巴西。"
+        },
+        {
+          "en": "Can you come to my office at three?",
+          "cn": "你三点能来我办公室吗？"
+        },
+        {
+          "en": "I leave the house at half past seven.",
+          "cn": "我七点半从家里出门。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I leave from the office at six.",
+          "right": "I leave the office at six.",
+          "why": "leave 后面直接接离开的地方。"
+        },
+        {
+          "wrong": "She is come from India.",
+          "right": "She comes from India.",
+          "why": "come 是普通动词，前面不加 is。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "go-come-leave.g3.q1",
+          "stem": "My new teacher ___ from Canada.",
+          "cn": "",
+          "options": [
+            "is come",
+            "come",
+            "comes",
+            "coming"
+          ],
+          "answer": "comes",
+          "explain": "来自哪里用 come from，主语是单数，加 -s。"
+        },
+        {
+          "id": "go-come-leave.g3.q2",
+          "stem": "What time do you ___ home in the morning?",
+          "cn": "你早上几点出门？",
+          "options": [
+            "leave",
+            "leave from",
+            "leaves",
+            "leave to"
+          ],
+          "answer": "leave",
+          "explain": "出门是 leave home，中间不加介词。"
+        },
+        {
+          "id": "go-come-leave.g3.q3",
+          "stem": "Can Mia come ___ our house today?",
+          "cn": "",
+          "options": [
+            "at",
+            "for",
+            "to",
+            "on"
+          ],
+          "answer": "to",
+          "explain": "来某个地方用 come to。"
+        }
+      ],
+      "related": [
+        "词汇辨析",
+        "疑问句"
+      ]
+    }
+  ]
+}

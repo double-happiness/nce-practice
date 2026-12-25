@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "make-or-do.st1",
+  "unit": "make-or-do",
+  "title": "A Very Clean Kitchen",
+  "titleCn": "干净得可疑的厨房",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "pete",
+      "name": "Pete"
+    },
+    {
+      "id": "mrs-lane",
+      "name": "Mrs Lane"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora and Pete share a flat. Nora's mother visits them today.",
+      "cn": "诺拉和皮特合租一套公寓。今天诺拉的妈妈来看他们。"
+    },
+    {
+      "speaker": "nora",
+      "en": "I do the housework, and you make a cake. OK, Pete?",
+      "cn": "我做家务，你做蛋糕。行吗，皮特？"
+    },
+    {
+      "speaker": "pete",
+      "en": "No problem! I make great cakes.",
+      "cn": "没问题！我做的蛋糕可好吃了。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora does the laundry and the dishes. The kitchen is very quiet.",
+      "cn": "诺拉洗了衣服，洗了碗。厨房里非常安静。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Pete, why don't you make any noise in there?",
+      "cn": "皮特，你在里面怎么一点声音都没有？"
+    },
+    {
+      "speaker": "pete",
+      "en": "Good cooks never make a noise!",
+      "cn": "好厨师从来不出声！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At four o'clock, Pete brings a beautiful chocolate cake to the table.",
+      "cn": "四点钟，皮特把一个漂亮的巧克力蛋糕端上桌。"
+    },
+    {
+      "speaker": "mrs-lane",
+      "en": "It's delicious, Pete. Is it homemade?",
+      "cn": "真好吃，皮特。是自己做的吗？"
+    },
+    {
+      "speaker": "pete",
+      "en": "Of course! It's easy. I make it every week.",
+      "cn": "当然！很简单，我每个星期都做。"
+    },
+    {
+      "speaker": "nora",
+      "en": "But the kitchen is so clean. You always make a mess!",
+      "cn": "可是厨房这么干净。你平时总是弄得一团糟！"
+    },
+    {
+      "speaker": "mrs-lane",
+      "en": "I know this cake very well. I make it every morning at my bakery!",
+      "cn": "这个蛋糕我太熟悉了。我每天早上都在我的面包店里做它！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Pete's face is very red now.",
+      "cn": "皮特的脸一下子红了。"
+    },
+    {
+      "speaker": "pete",
+      "en": "Sorry, Mrs Lane. Can I do the dishes?",
+      "cn": "对不起，莱恩太太。我去洗碗行吗？"
+    },
+    {
+      "speaker": "nora",
+      "en": "Yes, and you can do the housework all week!",
+      "cn": "行，而且这一整个星期的家务都归你！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "make-or-do.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "诺拉做了什么？",
+      "options": [
+        "She makes a chocolate cake.",
+        "She does the laundry and the dishes.",
+        "She does a jigsaw with Pete."
+      ],
+      "answer": "She does the laundry and the dishes.",
+      "explain": "旁白说 Nora does the laundry and the dishes。"
+    },
+    {
+      "id": "make-or-do.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "好厨师从来不犯错！",
+        "好厨师总是很吵！",
+        "好厨师从来不出声！"
+      ],
+      "answer": "好厨师从来不出声！",
+      "hideLine": 6,
+      "explain": "never make a noise 是“从来不弄出声音”。"
+    },
+    {
+      "id": "make-or-do.st1.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "every week.",
+        "make it",
+        "I"
+      ],
+      "answers": [
+        "I make it every week."
+      ],
+      "hideLine": 9,
+      "explain": "主语加动词加东西，时间放在最后。"
+    },
+    {
+      "id": "make-or-do.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "蛋糕其实是谁做的？",
+      "options": [
+        "Pete.",
+        "Mrs Lane.",
+        "Nora."
+      ],
+      "answer": "Mrs Lane.",
+      "explain": "莱恩太太说她每天早上在自己的面包店做这种蛋糕。"
+    },
+    {
+      "id": "make-or-do.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "这个星期谁做家务？",
+      "options": [
+        "Nora.",
+        "Mrs Lane.",
+        "Pete."
+      ],
+      "answer": "Pete.",
+      "explain": "诺拉对皮特说 you can do the housework all week。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "homemade",
+      "cn": "自家做的"
+    },
+    {
+      "word": "housework",
+      "cn": "家务"
+    },
+    {
+      "word": "laundry",
+      "cn": "要洗的衣物"
+    },
+    {
+      "word": "noise",
+      "cn": "响声"
+    },
+    {
+      "word": "mess",
+      "cn": "一团糟"
+    }
+  ]
+}

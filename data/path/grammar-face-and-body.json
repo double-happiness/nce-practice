@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "face-and-body",
+  "points": [
+    {
+      "id": "face-and-body.g1",
+      "title": "身体部位前要说清是谁的",
+      "explain": "中文说“我头疼”“他洗手”，不说是谁的；英语一般要在身体部位前加 my、his、her 等：He washes his hands. 一般不用 the。固定说法有例外，比如 kiss the baby on the forehead，前面已经说了是谁，后面就用 the。",
+      "pattern": "my / your / his / her / their + 身体部位",
+      "examples": [
+        {
+          "en": "I brush my hair before breakfast.",
+          "cn": "我早饭前梳头。"
+        },
+        {
+          "en": "She has a small bag on her shoulder.",
+          "cn": "她肩上背着一个小包。"
+        },
+        {
+          "en": "Can you open your mouth, please?",
+          "cn": "请张开嘴，好吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "He washes the hands.",
+          "right": "He washes his hands.",
+          "why": "洗自己的手，用 his。"
+        },
+        {
+          "wrong": "I hurt leg.",
+          "right": "My leg hurts.",
+          "why": "“我腿疼”的主语是腿，腿前加 my，hurts 加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "face-and-body.g1.q1",
+          "stem": "Tom has a watch on ___ wrist.",
+          "cn": "汤姆手腕上戴着一块表。",
+          "options": [
+            "he",
+            "his",
+            "him",
+            "he's"
+          ],
+          "answer": "his",
+          "explain": "手腕是汤姆的，名词前用 his。"
+        },
+        {
+          "id": "face-and-body.g1.q2",
+          "stem": "She washes ___ face at seven.",
+          "cn": "她七点洗脸。",
+          "options": [
+            "she",
+            "hers",
+            "her",
+            "herself"
+          ],
+          "answer": "her",
+          "explain": "名词前用 her，hers 要单独用。"
+        },
+        {
+          "id": "face-and-body.g1.q3",
+          "stem": "___ forehead is hot.",
+          "cn": "我的额头很烫。",
+          "options": [
+            "I",
+            "Me",
+            "My",
+            "Mine"
+          ],
+          "answer": "My",
+          "explain": "名词前面用 My。"
+        }
+      ],
+      "related": [
+        "物主代词"
+      ]
+    },
+    {
+      "id": "face-and-body.g2",
+      "title": "成对的部位用复数",
+      "explain": "手、脚、眼睛、嘴唇这些成对的部位，不特别指哪一只时，英语用复数：My feet are cold. 特别指一只时才用单数：My left foot hurts. 几个人各有一张脸，脸也用复数：their faces。注意 foot 的复数是 feet，tooth 的复数是 teeth。",
+      "pattern": "复数部位 + are / 动词原形；单数部位 + is / 动词加 -s",
+      "examples": [
+        {
+          "en": "My eyes are tired tonight.",
+          "cn": "我今晚眼睛很累。"
+        },
+        {
+          "en": "His left heel is red.",
+          "cn": "他的左脚后跟红了。"
+        },
+        {
+          "en": "The boys wash their feet at the door.",
+          "cn": "男孩们在门口洗脚。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "My lip is dry.（想说整个嘴唇都干）",
+          "right": "My lips are dry.",
+          "why": "嘴唇有上下两片，一般用复数。"
+        },
+        {
+          "wrong": "My foots are cold.",
+          "right": "My feet are cold.",
+          "why": "foot 的复数是 feet，不加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "face-and-body.g2.q1",
+          "stem": "My ___ are cold.",
+          "cn": "我两只脚都冷。",
+          "options": [
+            "foot",
+            "foots",
+            "feet",
+            "feets"
+          ],
+          "answer": "feet",
+          "explain": "foot 的复数是 feet。"
+        },
+        {
+          "id": "face-and-body.g2.q2",
+          "stem": "Her left thumb ___.",
+          "cn": "她左手的大拇指疼。",
+          "options": [
+            "is hurts",
+            "hurts",
+            "are hurt",
+            "hurting"
+          ],
+          "answer": "hurts",
+          "explain": "只指一根拇指，动词加 -s。"
+        },
+        {
+          "id": "face-and-body.g2.q3",
+          "stem": "They all have paint on their ___.",
+          "cn": "他们脸上都沾了颜料。",
+          "options": [
+            "face",
+            "faces",
+            "a face",
+            "face's"
+          ],
+          "answer": "faces",
+          "explain": "几个人的脸，用复数。"
+        }
+      ],
+      "related": [
+        "名词单复数"
+      ]
+    },
+    {
+      "id": "face-and-body.g3",
+      "title": "both：两个都",
+      "explain": "both 说的是两个，后面接复数：both my hands，也可以说 both of my hands。both 放在 my 前面，和中文“我的两只手”语序不同。说“你们俩都”，both 放在 you 后面：You both have green eyes.",
+      "pattern": "both (of) + my / his / her + 复数名词",
+      "examples": [
+        {
+          "en": "Both his ears are red.",
+          "cn": "他两只耳朵都红了。"
+        },
+        {
+          "en": "Both of her knees hurt after football.",
+          "cn": "踢完球她两个膝盖都疼。"
+        },
+        {
+          "en": "We both have big feet.",
+          "cn": "我们俩的脚都很大。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "My both hands are cold.",
+          "right": "Both my hands are cold.",
+          "why": "both 要放在 my 前面。"
+        },
+        {
+          "wrong": "Both my knee hurts.",
+          "right": "Both my knees hurt.",
+          "why": "两个膝盖用复数 knees，动词不加 -s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "face-and-body.g3.q1",
+          "stem": "___ are wet.",
+          "cn": "我两只脚都湿了。",
+          "options": [
+            "My both feet",
+            "Both my feet",
+            "Both my foot",
+            "Both feet my"
+          ],
+          "answer": "Both my feet",
+          "explain": "both 在 my 前面，后面用复数 feet。"
+        },
+        {
+          "id": "face-and-body.g3.q2",
+          "stem": "Both her wrists ___ sore.",
+          "cn": "她两只手腕都酸痛。",
+          "options": [
+            "is",
+            "be",
+            "are",
+            "am"
+          ],
+          "answer": "are",
+          "explain": "both 接复数，用 are。"
+        },
+        {
+          "id": "face-and-body.g3.q3",
+          "stem": "You ___ have nice skin.",
+          "cn": "你们俩皮肤都很好。",
+          "options": [
+            "both",
+            "too",
+            "very",
+            "every"
+          ],
+          "answer": "both",
+          "explain": "说“你们俩都”，用 you both。"
+        }
+      ],
+      "related": [
+        "名词单复数",
+        "物主代词"
+      ]
+    }
+  ]
+}

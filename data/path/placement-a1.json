@@ -885,6 +885,399 @@
       ],
       "skill": "Would you like to 语序",
       "explain": "Would 提到主语前，like 后面接 to + 动词原形。"
+    },
+    {
+      "id": "pl.everyday-have.1",
+      "unit": "everyday-have",
+      "kind": "cloze",
+      "stem": "Do you ___ a bath in the morning?",
+      "cn": "你早上泡澡吗？",
+      "options": [
+        "has",
+        "have",
+        "are",
+        "having"
+      ],
+      "answer": "have",
+      "skill": "have a + 名词的提问",
+      "explain": "前面有 Do，后面用动词原形；泡澡说 have a bath。"
+    },
+    {
+      "id": "pl.everyday-have.2",
+      "unit": "everyday-have",
+      "kind": "listen",
+      "speak": "She doesn't have lunch at the office.",
+      "options": [
+        "她不在办公室吃午饭。",
+        "她在办公室吃午饭。",
+        "她不在办公室睡午觉。",
+        "他们不在办公室吃午饭。"
+      ],
+      "answer": "她不在办公室吃午饭。",
+      "skill": "have + 三餐的否定听辨",
+      "explain": "doesn't have lunch 是“不吃午饭”，at the office 是“在办公室”。"
+    },
+    {
+      "id": "pl.everyday-get.1",
+      "unit": "everyday-get",
+      "kind": "cloze",
+      "stem": "My wife gets ___ at half past six.",
+      "cn": "我妻子六点半到家。",
+      "options": [
+        "to home",
+        "at home",
+        "house",
+        "home"
+      ],
+      "answer": "home",
+      "skill": "get home 不加 to",
+      "explain": "home 在这里是副词，get 后面直接接 home。"
+    },
+    {
+      "id": "pl.make-or-do.1",
+      "unit": "make-or-do",
+      "kind": "cloze",
+      "stem": "He never ___ mistakes in his homework.",
+      "cn": "他写作业从不出错。",
+      "options": [
+        "does",
+        "make",
+        "makes",
+        "is"
+      ],
+      "answer": "makes",
+      "skill": "make 与 do 的搭配",
+      "explain": "犯错误固定说 make a mistake，主语 he 用 makes。"
+    },
+    {
+      "id": "pl.take-bring-give.1",
+      "unit": "take-bring-give",
+      "kind": "order",
+      "cn": "她把旧书送给我儿子。",
+      "tiles": [
+        "books",
+        "gives",
+        "son",
+        "old",
+        "she",
+        "my",
+        "her",
+        "to"
+      ],
+      "answers": [
+        "She gives her old books to my son."
+      ],
+      "skill": "give + 东西 + to + 人",
+      "explain": "先说东西 her old books，再用 to 引出人 my son。"
+    },
+    {
+      "id": "pl.go-come-leave.1",
+      "unit": "go-come-leave",
+      "kind": "cloze",
+      "stem": "My friends go ___ every January.",
+      "cn": "我的朋友们每年一月去滑雪。",
+      "options": [
+        "skiing",
+        "ski",
+        "to skiing",
+        "skis"
+      ],
+      "answer": "skiing",
+      "skill": "go + -ing",
+      "explain": "去做某项活动用 go 加 -ing，中间不加 to。"
+    },
+    {
+      "id": "pl.look-see-watch.1",
+      "unit": "look-see-watch",
+      "kind": "cloze",
+      "stem": "It's very dark, and I can't ___ the door.",
+      "cn": "天很黑，我看不见门。",
+      "options": [
+        "look",
+        "watch",
+        "listen",
+        "see"
+      ],
+      "answer": "see",
+      "skill": "see 与 look 的区别",
+      "explain": "“看不见”说的是结果，用 see；look 后面还要有 at。"
+    },
+    {
+      "id": "pl.say-tell-speak-talk.1",
+      "unit": "say-tell-speak-talk",
+      "kind": "listen",
+      "speak": "He often tells his son funny stories.",
+      "options": [
+        "他儿子常给他讲好玩的故事。",
+        "他常和儿子看好玩的节目。",
+        "他常给儿子讲好玩的故事。",
+        "他从不给儿子讲故事。"
+      ],
+      "answer": "他常给儿子讲好玩的故事。",
+      "skill": "tell + 人 + 事情听辨",
+      "explain": "tells his son 是“给他儿子讲”，funny stories 是“好玩的故事”。"
+    },
+    {
+      "id": "pl.kitchen-things.1",
+      "unit": "kitchen-things",
+      "kind": "cloze",
+      "stem": "This little knife is ___ cutting fruit.",
+      "cn": "这把小刀是切水果用的。",
+      "options": [
+        "for",
+        "to",
+        "of",
+        "with"
+      ],
+      "answer": "for",
+      "skill": "It's for + -ing 说用途",
+      "explain": "说东西的用途用 for，后面接动词的 -ing 形式；to 后面要接动词原形。"
+    },
+    {
+      "id": "pl.kitchen-things.2",
+      "unit": "kitchen-things",
+      "kind": "listen",
+      "speak": "What are those things called in English?",
+      "options": [
+        "那些东西用英语怎么说？",
+        "那些东西是干什么用的？",
+        "这个东西用英语怎么说？",
+        "那些东西是谁的？"
+      ],
+      "answer": "那些东西用英语怎么说？",
+      "skill": "问东西的英文名",
+      "explain": "be called 是“叫作”，those 是“那些”；问用途要说 What are they for?"
+    },
+    {
+      "id": "pl.bathroom-things.1",
+      "unit": "bathroom-things",
+      "kind": "cloze",
+      "stem": "We need two ___ of toothpaste for the holiday.",
+      "cn": "我们度假需要带两管牙膏。",
+      "options": [
+        "tubes",
+        "tube",
+        "bars",
+        "rolls"
+      ],
+      "answer": "tubes",
+      "skill": "用量词数不可数名词",
+      "explain": "牙膏用 tube 来数，两管要加 -s；bar 是一块，roll 是一卷。"
+    },
+    {
+      "id": "pl.fruit-and-veg.1",
+      "unit": "fruit-and-veg",
+      "kind": "cloze",
+      "stem": "My little brother loves ___.",
+      "cn": "我弟弟特别爱吃桃子。",
+      "options": [
+        "peaches",
+        "peach",
+        "the peach",
+        "a peach"
+      ],
+      "answer": "peaches",
+      "skill": "泛指一类用复数",
+      "explain": "说爱吃某一类水果，用复数，前面不加 the 或 a。"
+    },
+    {
+      "id": "pl.fruit-and-veg.2",
+      "unit": "fruit-and-veg",
+      "kind": "order",
+      "cn": "我想要半公斤樱桃。",
+      "tiles": [
+        "half",
+        "I'd",
+        "cherries",
+        "a",
+        "like",
+        "of",
+        "kilo"
+      ],
+      "answers": [
+        "I'd like half a kilo of cherries."
+      ],
+      "skill": "half a kilo of 的语序",
+      "explain": "half 放在 a kilo 前面，of 后面接东西。"
+    },
+    {
+      "id": "pl.face-and-body.1",
+      "unit": "face-and-body",
+      "kind": "cloze",
+      "stem": "___ are cold.",
+      "cn": "我两只手都很冷。",
+      "options": [
+        "Both my hands",
+        "My both hands",
+        "Both my hand",
+        "Both hands my"
+      ],
+      "answer": "Both my hands",
+      "skill": "both 的位置",
+      "explain": "both 放在 my 前面，后面的名词用复数。"
+    },
+    {
+      "id": "pl.weather-today.1",
+      "unit": "weather-today",
+      "kind": "cloze",
+      "stem": "What's the weather ___ near the sea in winter?",
+      "cn": "冬天海边天气怎么样？",
+      "options": [
+        "like",
+        "likes",
+        "how",
+        "look"
+      ],
+      "answer": "like",
+      "skill": "问天气",
+      "explain": "固定说法是 What's the weather like?，这里的 like 是“什么样”。"
+    },
+    {
+      "id": "pl.shops-on-the-street.1",
+      "unit": "shops-on-the-street",
+      "kind": "listen",
+      "speak": "The postbox is opposite the baker's.",
+      "options": [
+        "邮筒在面包店对面。",
+        "邮筒在面包店隔壁。",
+        "邮筒在肉铺对面。",
+        "公交站在面包店对面。"
+      ],
+      "answer": "邮筒在面包店对面。",
+      "skill": "店名和位置",
+      "explain": "opposite 是“在对面”，the baker's 是面包店。"
+    },
+    {
+      "id": "pl.words-in-order.1",
+      "unit": "words-in-order",
+      "kind": "order",
+      "cn": "我非常喜欢你的花园。",
+      "tiles": [
+        "much",
+        "garden",
+        "I",
+        "very",
+        "your",
+        "like"
+      ],
+      "answers": [
+        "I like your garden very much."
+      ],
+      "skill": "very much 的位置",
+      "explain": "very much 放在动词和宾语后面，不能放在 like 前面。"
+    },
+    {
+      "id": "pl.yes-or-no-questions.1",
+      "unit": "yes-or-no-questions",
+      "kind": "cloze",
+      "stem": "___ your sister work at a bank?",
+      "cn": "你姐姐在银行工作吗？",
+      "options": [
+        "Is",
+        "Do",
+        "Does",
+        "Are"
+      ],
+      "answer": "Does",
+      "skill": "选对 be / do / does 提问",
+      "explain": "work 是普通动词，your sister 是一个人，用 Does 提问。"
+    },
+    {
+      "id": "pl.which-question-word.1",
+      "unit": "which-question-word",
+      "kind": "order",
+      "cn": "我们能在这里待多久？",
+      "tiles": [
+        "can",
+        "long",
+        "here",
+        "how",
+        "stay",
+        "we"
+      ],
+      "answers": [
+        "How long can we stay here?"
+      ],
+      "skill": "疑问词后面的语序",
+      "explain": "How long 放句首，后面先说 can，再说主语 we。"
+    },
+    {
+      "id": "pl.me-and-him.1",
+      "unit": "me-and-him",
+      "kind": "cloze",
+      "stem": "My bag is blue, and ___ is green.",
+      "cn": "我的包是蓝色的，她的是绿色的。",
+      "options": [
+        "her",
+        "hers",
+        "she",
+        "him"
+      ],
+      "answer": "hers",
+      "skill": "名词性物主代词",
+      "explain": "后面没有名词，“她的（包）”用 hers；her 后面必须跟名词。"
+    },
+    {
+      "id": "pl.and-but-or-so.1",
+      "unit": "and-but-or-so",
+      "kind": "listen",
+      "speak": "She doesn't eat meat or fish.",
+      "options": [
+        "她不吃肉，但是吃鱼。",
+        "她吃肉，也吃鱼。",
+        "她不吃肉，也不吃鱼。",
+        "她吃肉，但是不吃鱼。"
+      ],
+      "answer": "她不吃肉，也不吃鱼。",
+      "skill": "否定句里的 or",
+      "explain": "否定句里的 or 表示“也不”，两样都不吃。"
+    },
+    {
+      "id": "pl.a-the-or-nothing.1",
+      "unit": "a-the-or-nothing",
+      "kind": "cloze",
+      "stem": "My daughter plays ___ on Saturdays.",
+      "cn": "我女儿每周六打网球、弹钢琴。",
+      "options": [
+        "the tennis and piano",
+        "tennis and the piano",
+        "a tennis and piano",
+        "the tennis and a piano"
+      ],
+      "answer": "tennis and the piano",
+      "skill": "运动不加冠词，乐器加 the",
+      "explain": "play 后面接运动不加冠词，接乐器加 the。"
+    },
+    {
+      "id": "pl.all-most-some-none.1",
+      "unit": "all-most-some-none",
+      "kind": "cloze",
+      "stem": "We don't have ___ time before the train.",
+      "cn": "火车开之前我们时间不多。",
+      "options": [
+        "many",
+        "much",
+        "several",
+        "a"
+      ],
+      "answer": "much",
+      "skill": "not much + 不可数名词",
+      "explain": "time 作“时间”讲不可数，“不多”用 not ... much。"
+    },
+    {
+      "id": "pl.with-without-for.1",
+      "unit": "with-without-for",
+      "kind": "listen",
+      "speak": "This coffee without milk is for my father.",
+      "options": [
+        "这杯不加奶的咖啡是给我爸爸的。",
+        "这杯加奶的咖啡是给我爸爸的。",
+        "这杯不加糖的咖啡是给我爸爸的。",
+        "这杯不加奶的咖啡是我爸爸做的。"
+      ],
+      "answer": "这杯不加奶的咖啡是给我爸爸的。",
+      "skill": "without 与 for",
+      "explain": "without milk 是“不加奶”，for my father 是“给我爸爸”。"
     }
   ]
 }

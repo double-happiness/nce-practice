@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "kitchen-things",
+  "points": [
+    {
+      "id": "kitchen-things.g1",
+      "title": "What's this called in English?：问英文名",
+      "explain": "不知道一样东西的英文名，就问 What's this called in English? 指好几样东西，或者筷子这类用复数的，问 What are these called? 词尾的 -ed 不能丢。回答用 It's called a ...。",
+      "pattern": "What is this called (in English)? / What are these called?",
+      "examples": [
+        {
+          "en": "What's that green fruit called?",
+          "cn": "那种绿色的水果叫什么？"
+        },
+        {
+          "en": "What are these shoes called in English?",
+          "cn": "这种鞋用英语怎么说？"
+        },
+        {
+          "en": "This machine is called a toaster.",
+          "cn": "这个机器叫烤面包机。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "What's this call in English?",
+          "right": "What's this called in English?",
+          "why": "“叫作”是 be called，要用 called，不能用 call。"
+        },
+        {
+          "wrong": "How to say this in English?",
+          "right": "How do you say this in English?",
+          "why": "单独问一句话，How 后面要有 do you，不能直接接 to say。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "kitchen-things.g1.q1",
+          "stem": "What is this ___ in English?",
+          "cn": "这个英语叫什么？",
+          "options": [
+            "call",
+            "called",
+            "calls",
+            "calling"
+          ],
+          "answer": "called",
+          "explain": "“叫作”是 be called。"
+        },
+        {
+          "id": "kitchen-things.g1.q2",
+          "stem": "What ___ these called in English?",
+          "cn": "这些英语叫什么？",
+          "options": [
+            "is",
+            "do",
+            "are",
+            "does"
+          ],
+          "answer": "are",
+          "explain": "these 是复数，called 前面用 are。"
+        },
+        {
+          "id": "kitchen-things.g1.q3",
+          "stem": "It ___ a grater.",
+          "cn": "它叫擦丝器。",
+          "options": [
+            "calls",
+            "is call",
+            "is called",
+            "called"
+          ],
+          "answer": "is called",
+          "explain": "东西“叫作什么”用 is called，is 和 called 都不能少。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    },
+    {
+      "id": "kitchen-things.g2",
+      "title": "It's for + -ing：干什么用的",
+      "explain": "说一样东西的用途，用 for 加动词的 -ing 形式：It's for cutting bread. for 是介词，后面不能直接放动词原形。提问用 What's this for?，for 留在句尾，不能漏。",
+      "pattern": "东西 + is for + 动词 -ing",
+      "examples": [
+        {
+          "en": "This spoon is for making coffee.",
+          "cn": "这把勺子是冲咖啡用的。"
+        },
+        {
+          "en": "The green towel is for cleaning the table.",
+          "cn": "绿色的毛巾是擦桌子用的。"
+        },
+        {
+          "en": "What's this little box for?",
+          "cn": "这个小盒子是干什么用的？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It's for cut bread.",
+          "right": "It's for cutting bread.",
+          "why": "for 后面的动词要用 -ing 形式。"
+        },
+        {
+          "wrong": "What's this?（想问用途）",
+          "right": "What's this for?",
+          "why": "少了 for 就变成问“这是什么”，不是问用途。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "kitchen-things.g2.q1",
+          "stem": "This pan is for ___ eggs.",
+          "cn": "这个锅是煎鸡蛋用的。",
+          "options": [
+            "cook",
+            "cooks",
+            "cooking",
+            "to cook"
+          ],
+          "answer": "cooking",
+          "explain": "for 后面用 -ing 形式。"
+        },
+        {
+          "id": "kitchen-things.g2.q2",
+          "stem": "What's this thing ___?",
+          "cn": "这东西是干什么用的？",
+          "options": [
+            "for",
+            "to",
+            "with",
+            "at"
+          ],
+          "answer": "for",
+          "explain": "问用途时，for 留在句尾。"
+        },
+        {
+          "id": "kitchen-things.g2.q3",
+          "stem": "This knife is ___ cutting meat.",
+          "cn": "这把刀是切肉用的。",
+          "options": [
+            "to",
+            "for",
+            "of",
+            "at"
+          ],
+          "answer": "for",
+          "explain": "说用途用 for + -ing；to 后面要接动词原形。"
+        }
+      ],
+      "related": [
+        "动名词",
+        "介词"
+      ]
+    },
+    {
+      "id": "kitchen-things.g3",
+      "title": "for 后面接人，还是接用途",
+      "explain": "for 后面接人，意思是“给谁的”：a bowl for the dog。接东西或 -ing，说的是“用在什么上、干什么用”：a knife for bread。接人时用 me、him、her，不用 I、he、she。too heavy for me 是“对我来说太重”。",
+      "pattern": "for + 人 / for + 东西 / for + -ing",
+      "examples": [
+        {
+          "en": "These noodles are for him.",
+          "cn": "这份面条是给他的。"
+        },
+        {
+          "en": "I need a new pan for soup.",
+          "cn": "我需要一口新锅煮汤。"
+        },
+        {
+          "en": "This chair is too low for her.",
+          "cn": "这把椅子对她来说太矮了。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This cup is for he.",
+          "right": "This cup is for him.",
+          "why": "for 后面的人用 him，不用 he。"
+        },
+        {
+          "wrong": "This knife is for the bread cut.",
+          "right": "This knife is for cutting bread.",
+          "why": "先说动作 cutting，再说东西 bread，和中文“切面包”语序一样。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "kitchen-things.g3.q1",
+          "stem": "This lunch box is for ___.",
+          "cn": "这个饭盒是给她的。",
+          "options": [
+            "she",
+            "her",
+            "hers",
+            "he"
+          ],
+          "answer": "her",
+          "explain": "for 后面用宾格 her。"
+        },
+        {
+          "id": "kitchen-things.g3.q2",
+          "stem": "The big pan is too heavy ___ me.",
+          "cn": "大锅对我来说太重了。",
+          "options": [
+            "for",
+            "to",
+            "of",
+            "from"
+          ],
+          "answer": "for",
+          "explain": "“对某人来说太……”用 too ... for。"
+        },
+        {
+          "id": "kitchen-things.g3.q3",
+          "stem": "I need a box ___ my shoes.",
+          "cn": "我需要一个装鞋的盒子。",
+          "options": [
+            "with",
+            "at",
+            "for",
+            "from"
+          ],
+          "answer": "for",
+          "explain": "说东西的用途，用 for。"
+        }
+      ],
+      "related": [
+        "人称代词",
+        "介词"
+      ]
+    }
+  ]
+}

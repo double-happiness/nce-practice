@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "unit": "words-in-order",
+  "points": [
+    {
+      "id": "words-in-order.g1",
+      "title": "先说做什么，再说哪里、什么时候",
+      "explain": "中文说“我在图书馆学习”，地点在动词前面；英语先把“谁做什么”说完，再加地点，最后加时间。动词和宾语挨在一起，中间不插别的词。",
+      "pattern": "谁 + 做 + 什么 + 哪里 + 什么时候",
+      "examples": [
+        {
+          "en": "Tom plays football at school on Fridays.",
+          "cn": "汤姆每周五在学校踢足球。"
+        },
+        {
+          "en": "We eat lunch in the park every day.",
+          "cn": "我们每天在公园吃午饭。"
+        },
+        {
+          "en": "I read the news at home in the morning.",
+          "cn": "我早上在家看新闻。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I in the library study.",
+          "right": "I study in the library.",
+          "why": "地点放在动词后面，不能照中文放在动词前面。"
+        },
+        {
+          "wrong": "She drinks in the kitchen coffee.",
+          "right": "She drinks coffee in the kitchen.",
+          "why": "drinks 和 coffee 要挨在一起，地点放后面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "words-in-order.g1.q1",
+          "stem": "My dad works ___.",
+          "cn": "我爸爸每天在家工作。",
+          "options": [
+            "every at home day",
+            "home at every day",
+            "at home every day",
+            "at every day home"
+          ],
+          "answer": "at home every day",
+          "explain": "先说地点 at home，再说时间 every day。"
+        },
+        {
+          "id": "words-in-order.g1.q2",
+          "stem": "They ___ at the café.",
+          "cn": "他们在咖啡馆吃早饭。",
+          "options": [
+            "breakfast have",
+            "have breakfast",
+            "has breakfast",
+            "breakfast has"
+          ],
+          "answer": "have breakfast",
+          "explain": "动词在前，宾语在后；they 用 have。"
+        },
+        {
+          "id": "words-in-order.g1.q3",
+          "stem": "I ___ on Sundays.",
+          "cn": "我星期天在家做饭。",
+          "options": [
+            "at home cook",
+            "cook home at",
+            "at cook home",
+            "cook at home"
+          ],
+          "answer": "cook at home",
+          "explain": "先说动作 cook，再说地点 at home。"
+        }
+      ],
+      "related": [
+        "一般现在时"
+      ]
+    },
+    {
+      "id": "words-in-order.g2",
+      "title": "very much / a lot 放在后面",
+      "explain": "中文的“非常喜欢”把“非常”放在动词前。英语的 very much 和 a lot 通常放在动词和宾语的后面。very 不能单独修饰动词，不说 I very like it。",
+      "pattern": "动词 + 宾语 + very much / a lot",
+      "examples": [
+        {
+          "en": "I like your new coat very much.",
+          "cn": "我非常喜欢你的新大衣。"
+        },
+        {
+          "en": "My son reads a lot.",
+          "cn": "我儿子看很多书。"
+        },
+        {
+          "en": "She loves her job very much.",
+          "cn": "她非常热爱她的工作。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I very like this song.",
+          "right": "I like this song very much.",
+          "why": "very 不能直接放在动词前，用 very much 放到句末。"
+        },
+        {
+          "wrong": "I like very much coffee.",
+          "right": "I like coffee very much.",
+          "why": "不要用 very much 把动词和宾语隔开。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "words-in-order.g2.q1",
+          "stem": "We like ___.",
+          "cn": "我们非常喜欢这所学校。",
+          "options": [
+            "this school very much",
+            "very much this school",
+            "this school very",
+            "very this school"
+          ],
+          "answer": "this school very much",
+          "explain": "先说宾语 this school，再说 very much。"
+        },
+        {
+          "id": "words-in-order.g2.q2",
+          "stem": "My uncle talks ___.",
+          "cn": "我叔叔话很多。",
+          "options": [
+            "lot",
+            "a lot of",
+            "a lot",
+            "very"
+          ],
+          "answer": "a lot",
+          "explain": "a lot 单独放在动词后面；a lot of 后面要有名词。"
+        },
+        {
+          "id": "words-in-order.g2.q3",
+          "stem": "He ___ very much.",
+          "cn": "他非常喜欢数学。",
+          "options": [
+            "maths likes",
+            "like maths",
+            "likes maths",
+            "maths like"
+          ],
+          "answer": "likes maths",
+          "explain": "动词 likes 在前，宾语 maths 在后，very much 放最后。"
+        }
+      ],
+      "related": []
+    },
+    {
+      "id": "words-in-order.g3",
+      "title": "时间提到句首，后面顺序不变",
+      "explain": "想先交代时间，可以把它放到句首，后面仍然是主语在前、动词在后。书写时，句首的时间后面常加一个逗号。地点一般留在后面。",
+      "pattern": "时间 + 谁 + 做 + 什么 + 哪里",
+      "examples": [
+        {
+          "en": "On Mondays, I work at home.",
+          "cn": "每周一我在家工作。"
+        },
+        {
+          "en": "At night, the street is quiet.",
+          "cn": "晚上街上很安静。"
+        },
+        {
+          "en": "After breakfast, he walks the dog.",
+          "cn": "早饭后他去遛狗。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "In the evening watch I TV.",
+          "right": "In the evening, I watch TV.",
+          "why": "时间提前后，主语 I 还是在动词 watch 前面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "words-in-order.g3.q1",
+          "stem": "At eight, ___.",
+          "cn": "八点我们吃晚饭。",
+          "options": [
+            "have we dinner",
+            "we dinner have",
+            "dinner we have",
+            "we have dinner"
+          ],
+          "answer": "we have dinner",
+          "explain": "时间在句首，后面照常说 we have dinner。"
+        },
+        {
+          "id": "words-in-order.g3.q2",
+          "stem": "___, my parents go to the park.",
+          "cn": "星期天我父母去公园。",
+          "options": [
+            "On Sundays",
+            "Sundays on",
+            "At Sundays",
+            "In Sundays"
+          ],
+          "answer": "On Sundays",
+          "explain": "星期几前面用 on，放在句首也一样。"
+        },
+        {
+          "id": "words-in-order.g3.q3",
+          "stem": "After school, ___ football.",
+          "cn": "放学后他踢足球。",
+          "options": [
+            "plays he",
+            "he plays",
+            "he play",
+            "does he plays"
+          ],
+          "answer": "he plays",
+          "explain": "陈述句主语在前；he 后面的动词加 s。"
+        }
+      ],
+      "related": []
+    }
+  ]
+}

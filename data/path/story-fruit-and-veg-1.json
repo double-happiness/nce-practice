@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "fruit-and-veg.st1",
+  "unit": "fruit-and-veg",
+  "title": "The Plums Come Home",
+  "titleCn": "李子回家了",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora"
+    },
+    {
+      "id": "ken",
+      "name": "Ken"
+    },
+    {
+      "id": "bell",
+      "name": "Mrs Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Nora has a big plum tree. She has too many plums.",
+      "cn": "诺拉有一棵大李子树，李子多得吃不完。"
+    },
+    {
+      "speaker": "nora",
+      "en": "Hi, Ken! Do you like plums? Here's a kilo for you.",
+      "cn": "嗨，肯！你爱吃李子吗？这一公斤送给你。"
+    },
+    {
+      "speaker": "ken",
+      "en": "Oh, thank you, Nora! How kind!",
+      "cn": "哎呀，谢谢你，诺拉！你真好！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "But Ken has a problem. He likes pears and cherries but not plums.",
+      "cn": "可是肯有个难题：他喜欢梨和樱桃，就是不爱吃李子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "So he takes the plums to Mrs Bell.",
+      "cn": "于是他把李子拿去给贝尔太太。"
+    },
+    {
+      "speaker": "bell",
+      "en": "Plums! Lovely! I can make a cake with these.",
+      "cn": "李子！太好了！我可以用它们做个蛋糕。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Sunday, the doorbell rings at Nora's house.",
+      "cn": "星期天，诺拉家的门铃响了。"
+    },
+    {
+      "speaker": "bell",
+      "en": "Hi, Nora! I have a cake for you.",
+      "cn": "嗨，诺拉！我给你带了一个蛋糕。"
+    },
+    {
+      "speaker": "nora",
+      "en": "How nice! What kind of cake is it?",
+      "cn": "真好！这是什么蛋糕？"
+    },
+    {
+      "speaker": "bell",
+      "en": "It's a plum cake. The plums are from Ken's garden!",
+      "cn": "是李子蛋糕，李子是肯的花园里种的！"
+    },
+    {
+      "speaker": "nora",
+      "en": "From Ken's garden? But Ken doesn't have any fruit trees!",
+      "cn": "肯的花园？可是肯家没有果树呀！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nora looks at her tree and smiles. The cake is delicious.",
+      "cn": "诺拉看看自己的树，笑了。蛋糕很好吃。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "fruit-and-veg.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "诺拉给肯多少李子？",
+      "options": [
+        "Half a kilo",
+        "A kilo",
+        "Two kilos"
+      ],
+      "answer": "A kilo",
+      "explain": "她说 Here's a kilo for you。"
+    },
+    {
+      "id": "fruit-and-veg.st1.c2",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "肯不喜欢什么？",
+      "options": [
+        "Pears",
+        "Cherries",
+        "Plums"
+      ],
+      "answer": "Plums",
+      "explain": "第 4 行说 but not plums。"
+    },
+    {
+      "id": "fruit-and-veg.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "I",
+        "can",
+        "make",
+        "a cake",
+        "with these."
+      ],
+      "answers": [
+        "I can make a cake with these."
+      ],
+      "hideLine": 6,
+      "explain": "can 后面用动词原形 make。"
+    },
+    {
+      "id": "fruit-and-veg.st1.c4",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "嗨，诺拉！我给你带了一个蛋糕。",
+        "嗨，诺拉！我想要一个蛋糕。",
+        "嗨，诺拉！我给你带了一些李子。"
+      ],
+      "answer": "嗨，诺拉！我给你带了一个蛋糕。",
+      "hideLine": 8,
+      "explain": "a cake for you 是“给你的一个蛋糕”。"
+    },
+    {
+      "id": "fruit-and-veg.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "蛋糕里的李子其实是谁家的？",
+      "options": [
+        "Ken's",
+        "Mrs Bell's",
+        "Nora's"
+      ],
+      "answer": "Nora's",
+      "explain": "肯家没有果树，李子是诺拉送给他的。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "tree",
+      "cn": "树"
+    },
+    {
+      "word": "kind",
+      "cn": "好心的；种类"
+    },
+    {
+      "word": "smile",
+      "cn": "微笑"
+    },
+    {
+      "word": "garden",
+      "cn": "花园"
+    }
+  ]
+}

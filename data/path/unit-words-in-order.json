@@ -1,0 +1,2061 @@
+{
+  "format": 1,
+  "id": "words-in-order",
+  "title": "一句话怎么排",
+  "cefr": "A1",
+  "grammar": [
+    "基本顺序：谁 + 做 + 什么 + 哪里 + 什么时候，如 We have a lecture here on Friday.",
+    "very much / a lot 放在动词和宾语后面：I like chemistry very much.",
+    "时间可以提到句首，后面仍然先说主语、再说动词：At noon, we eat on campus."
+  ],
+  "words": [
+    {
+      "word": "college",
+      "pos": "n.",
+      "cn": "大学；学院",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "lecture",
+      "pos": "n.",
+      "cn": "大课；讲座",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "physics",
+      "pos": "n.",
+      "cn": "物理",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "chemistry",
+      "pos": "n.",
+      "cn": "化学",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "biology",
+      "pos": "n.",
+      "cn": "生物",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "campus",
+      "pos": "n.",
+      "cn": "校园",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "lab",
+      "pos": "n.",
+      "cn": "实验室",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "dormitory",
+      "pos": "n.",
+      "cn": "宿舍",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "library",
+      "pos": "n.",
+      "cn": "图书馆",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "student",
+      "pos": "n.",
+      "cn": "学生",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "homework",
+      "pos": "n.",
+      "cn": "家庭作业",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "exam",
+      "pos": "n.",
+      "cn": "考试",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "weekend",
+      "pos": "n.",
+      "cn": "周末",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "study",
+      "pos": "v.",
+      "cn": "学习",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "finish",
+      "pos": "v.",
+      "cn": "完成；做完",
+      "level": 3,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "on campus",
+      "cn": "在校园里",
+      "level": 1
+    },
+    {
+      "en": "in the lab",
+      "cn": "在实验室里",
+      "level": 1
+    },
+    {
+      "en": "very much",
+      "cn": "非常",
+      "level": 2
+    },
+    {
+      "en": "a lot",
+      "cn": "很多；常常",
+      "level": 2
+    },
+    {
+      "en": "have a lecture",
+      "cn": "上大课",
+      "level": 1
+    },
+    {
+      "en": "every Monday",
+      "cn": "每周一",
+      "level": 1
+    },
+    {
+      "en": "after the lecture",
+      "cn": "大课结束后",
+      "level": 3
+    },
+    {
+      "en": "in the morning",
+      "cn": "在早上",
+      "level": 3
+    },
+    {
+      "en": "go home by train",
+      "cn": "坐火车回家",
+      "level": 4
+    },
+    {
+      "en": "at the weekend",
+      "cn": "在周末",
+      "level": 2
+    }
+  ],
+  "sentences": [
+    {
+      "id": "words-in-order.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "I study biology at college.",
+      "cn": "我在大学学生物。",
+      "altEn": [
+        "I study biology at university.",
+        "At college, I study biology.",
+        "I study biology in college."
+      ],
+      "avoid": [],
+      "target": [
+        "study",
+        "biology",
+        "college"
+      ],
+      "reviewWords": [
+        "study",
+        "biology",
+        "college"
+      ],
+      "tiles": [
+        "I",
+        "study",
+        "biology",
+        "at",
+        "college"
+      ],
+      "extraTiles": [
+        "am",
+        "studies"
+      ],
+      "cloze": {
+        "stem": "I ___ biology at college.",
+        "answer": "study",
+        "distractors": [
+          "student",
+          "studies",
+          "studying"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "She works in the lab.",
+      "cn": "她在实验室工作。",
+      "altEn": [
+        "She works at the lab.",
+        "She works in a lab."
+      ],
+      "avoid": [],
+      "target": [
+        "lab",
+        "in the lab"
+      ],
+      "reviewWords": [
+        "lab"
+      ],
+      "tiles": [
+        "she",
+        "works",
+        "in",
+        "the",
+        "lab"
+      ],
+      "extraTiles": [
+        "work",
+        "does"
+      ],
+      "cloze": {
+        "stem": "She works ___.",
+        "answer": "in the lab",
+        "distractors": [
+          "the lab in",
+          "in lab the",
+          "the in lab"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "He has breakfast in the dormitory.",
+      "cn": "他在宿舍吃早饭。",
+      "altEn": [
+        "He eats breakfast in the dormitory.",
+        "He has breakfast in the dorm.",
+        "He has breakfast in his dormitory.",
+        "He eats breakfast in his dormitory."
+      ],
+      "avoid": [],
+      "target": [
+        "dormitory"
+      ],
+      "reviewWords": [
+        "dormitory"
+      ],
+      "tiles": [
+        "he",
+        "has",
+        "breakfast",
+        "in",
+        "the",
+        "dormitory"
+      ],
+      "extraTiles": [
+        "have",
+        "is"
+      ],
+      "cloze": {
+        "stem": "He has breakfast in the ___.",
+        "answer": "dormitory",
+        "distractors": [
+          "lecture",
+          "breakfast",
+          "exam"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "My brother likes physics.",
+      "cn": "我哥哥喜欢物理。",
+      "altEn": [
+        "My older brother likes physics.",
+        "My elder brother likes physics.",
+        "My big brother likes physics."
+      ],
+      "avoid": [],
+      "target": [
+        "physics"
+      ],
+      "reviewWords": [
+        "physics"
+      ],
+      "tiles": [
+        "my",
+        "brother",
+        "likes",
+        "physics"
+      ],
+      "extraTiles": [
+        "like",
+        "is"
+      ],
+      "cloze": {
+        "stem": "My brother ___.",
+        "answer": "likes physics",
+        "distractors": [
+          "physics likes",
+          "like physics",
+          "physics like"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "We have a lecture every Monday.",
+      "cn": "我们每周一有一节大课。",
+      "altEn": [
+        "We have a lecture on Mondays.",
+        "Every Monday, we have a lecture.",
+        "On Mondays, we have a lecture.",
+        "We've got a lecture every Monday."
+      ],
+      "avoid": [],
+      "target": [
+        "lecture",
+        "have a lecture",
+        "every Monday"
+      ],
+      "reviewWords": [
+        "lecture"
+      ],
+      "tiles": [
+        "we",
+        "have",
+        "a",
+        "lecture",
+        "every",
+        "Monday"
+      ],
+      "extraTiles": [
+        "has",
+        "are"
+      ],
+      "cloze": {
+        "stem": "We have ___.",
+        "answer": "a lecture every Monday",
+        "distractors": [
+          "every Monday a lecture",
+          "a every Monday lecture",
+          "lecture a every Monday"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "They have lunch on campus.",
+      "cn": "他们在校园里吃午饭。",
+      "altEn": [
+        "They eat lunch on campus.",
+        "They have lunch on the campus.",
+        "They have their lunch on campus."
+      ],
+      "avoid": [],
+      "target": [
+        "campus",
+        "on campus"
+      ],
+      "reviewWords": [
+        "campus"
+      ],
+      "tiles": [
+        "they",
+        "have",
+        "lunch",
+        "on",
+        "campus"
+      ],
+      "extraTiles": [
+        "has",
+        "are"
+      ],
+      "cloze": {
+        "stem": "They have ___.",
+        "answer": "lunch on campus",
+        "distractors": [
+          "on campus lunch",
+          "campus on lunch",
+          "on lunch campus"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "I do my homework in the library.",
+      "cn": "我在图书馆做作业。",
+      "altEn": [
+        "I do my homework at the library.",
+        "I do homework in the library.",
+        "In the library, I do my homework."
+      ],
+      "avoid": [],
+      "target": [
+        "homework",
+        "library"
+      ],
+      "reviewWords": [
+        "homework",
+        "library"
+      ],
+      "tiles": [
+        "I",
+        "do",
+        "my",
+        "homework",
+        "in",
+        "the",
+        "library"
+      ],
+      "extraTiles": [
+        "am",
+        "does"
+      ],
+      "cloze": {
+        "stem": "I ___ my homework in the library.",
+        "answer": "do",
+        "distractors": [
+          "am",
+          "does",
+          "study"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The chemistry lab is very old.",
+      "cn": "化学实验室很旧。",
+      "altEn": [
+        "The chemistry lab is really old.",
+        "The chemistry laboratory is very old."
+      ],
+      "avoid": [],
+      "target": [
+        "chemistry",
+        "lab"
+      ],
+      "reviewWords": [
+        "chemistry",
+        "lab"
+      ],
+      "tiles": [
+        "the",
+        "chemistry",
+        "lab",
+        "is",
+        "very",
+        "old"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "The ___ lab is very old.",
+        "answer": "chemistry",
+        "distractors": [
+          "old",
+          "very",
+          "there"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "My sister goes to college by bus.",
+      "cn": "我姐姐坐公交车去大学。",
+      "altEn": [
+        "My sister takes the bus to college.",
+        "My sister goes to university by bus.",
+        "My older sister goes to college by bus.",
+        "My sister takes a bus to college.",
+        "My sister gets the bus to college.",
+        "My sister goes by bus to college."
+      ],
+      "avoid": [],
+      "target": [
+        "college"
+      ],
+      "reviewWords": [
+        "college"
+      ],
+      "tiles": [
+        "my",
+        "sister",
+        "goes",
+        "to",
+        "college",
+        "by",
+        "bus"
+      ],
+      "extraTiles": [
+        "go",
+        "on"
+      ],
+      "cloze": {
+        "stem": "My sister goes ___.",
+        "answer": "to college by bus",
+        "distractors": [
+          "bus by to college",
+          "by to college bus",
+          "college to by bus"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "We love this campus.",
+      "cn": "我们很喜欢这个校园。",
+      "altEn": [
+        "We like this campus very much.",
+        "We like this campus a lot.",
+        "We really like this campus."
+      ],
+      "avoid": [],
+      "target": [
+        "campus"
+      ],
+      "reviewWords": [
+        "campus"
+      ],
+      "tiles": [
+        "we",
+        "love",
+        "this",
+        "campus"
+      ],
+      "extraTiles": [
+        "are",
+        "loves"
+      ],
+      "cloze": {
+        "stem": "We ___ this campus.",
+        "answer": "love",
+        "distractors": [
+          "loves",
+          "are",
+          "loving"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "I like chemistry very much.",
+      "cn": "我非常喜欢化学。",
+      "altEn": [
+        "I like chemistry a lot.",
+        "I really like chemistry.",
+        "I love chemistry."
+      ],
+      "avoid": [],
+      "target": [
+        "chemistry",
+        "very much"
+      ],
+      "reviewWords": [
+        "chemistry"
+      ],
+      "tiles": [
+        "I",
+        "like",
+        "chemistry",
+        "very",
+        "much"
+      ],
+      "extraTiles": [
+        "am",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "I like ___.",
+        "answer": "chemistry very much",
+        "distractors": [
+          "very much chemistry",
+          "very chemistry much",
+          "chemistry very"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "She likes the campus a lot.",
+      "cn": "她很喜欢这个校园。",
+      "altEn": [
+        "She likes the campus very much.",
+        "She likes this campus a lot.",
+        "She likes this campus very much.",
+        "She really likes the campus.",
+        "She really likes this campus.",
+        "She loves the campus.",
+        "She loves this campus."
+      ],
+      "avoid": [],
+      "target": [
+        "campus",
+        "a lot"
+      ],
+      "reviewWords": [
+        "campus"
+      ],
+      "tiles": [
+        "she",
+        "likes",
+        "the",
+        "campus",
+        "a",
+        "lot"
+      ],
+      "extraTiles": [
+        "like",
+        "many"
+      ],
+      "cloze": {
+        "stem": "She likes ___.",
+        "answer": "the campus a lot",
+        "distractors": [
+          "a lot the campus",
+          "a the campus lot",
+          "a lot campus the"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "My flatmate sleeps a lot at the weekend.",
+      "cn": "我室友周末睡得很多。",
+      "altEn": [
+        "My flatmate sleeps a lot at weekends.",
+        "At the weekend, my flatmate sleeps a lot.",
+        "My roommate sleeps a lot at the weekend.",
+        "My flatmate sleeps a lot on weekends.",
+        "My roommate sleeps a lot at weekends.",
+        "My roommate sleeps a lot on weekends."
+      ],
+      "avoid": [],
+      "target": [
+        "weekend",
+        "a lot",
+        "at the weekend"
+      ],
+      "reviewWords": [
+        "weekend"
+      ],
+      "tiles": [
+        "my",
+        "flatmate",
+        "sleeps",
+        "a",
+        "lot",
+        "at",
+        "the",
+        "weekend"
+      ],
+      "extraTiles": [
+        "sleep",
+        "is"
+      ],
+      "cloze": {
+        "stem": "My flatmate ___ at the weekend.",
+        "answer": "sleeps a lot",
+        "distractors": [
+          "a lot sleeps",
+          "a sleeps lot",
+          "sleep a lot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "We like the biology teacher very much.",
+      "cn": "我们非常喜欢生物老师。",
+      "altEn": [
+        "We like our biology teacher very much.",
+        "We really like the biology teacher.",
+        "We like the biology teacher a lot.",
+        "We really like our biology teacher.",
+        "We like our biology teacher a lot.",
+        "We love the biology teacher.",
+        "We love our biology teacher."
+      ],
+      "avoid": [],
+      "target": [
+        "biology",
+        "very much"
+      ],
+      "reviewWords": [
+        "biology"
+      ],
+      "tiles": [
+        "we",
+        "like",
+        "the",
+        "biology",
+        "teacher",
+        "very",
+        "much"
+      ],
+      "extraTiles": [
+        "are",
+        "likes"
+      ],
+      "cloze": {
+        "stem": "We like the ___ very much.",
+        "answer": "biology teacher",
+        "distractors": [
+          "teacher biology",
+          "teacher of the",
+          "teach biology"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "I walk a lot on campus.",
+      "cn": "我在校园里走很多路。",
+      "altEn": [
+        "I walk a lot around campus.",
+        "On campus, I walk a lot.",
+        "I walk on campus a lot."
+      ],
+      "avoid": [],
+      "target": [
+        "campus",
+        "a lot",
+        "on campus"
+      ],
+      "reviewWords": [
+        "campus"
+      ],
+      "tiles": [
+        "I",
+        "walk",
+        "a",
+        "lot",
+        "on",
+        "campus"
+      ],
+      "extraTiles": [
+        "am",
+        "many"
+      ],
+      "cloze": {
+        "stem": "I walk ___ on campus.",
+        "answer": "a lot",
+        "distractors": [
+          "lot",
+          "a many",
+          "lots of"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The students like their dormitory very much.",
+      "cn": "学生们很喜欢他们的宿舍。",
+      "altEn": [
+        "The students really like their dormitory.",
+        "The students like their dormitory a lot.",
+        "The students love their dormitory.",
+        "The students like their dorm very much.",
+        "The students really like their dorm."
+      ],
+      "avoid": [],
+      "target": [
+        "student",
+        "dormitory",
+        "very much"
+      ],
+      "reviewWords": [
+        "student",
+        "dormitory"
+      ],
+      "tiles": [
+        "the",
+        "students",
+        "like",
+        "their",
+        "dormitory",
+        "very",
+        "much"
+      ],
+      "extraTiles": [
+        "likes",
+        "are"
+      ],
+      "cloze": {
+        "stem": "The students like ___.",
+        "answer": "their dormitory very much",
+        "distractors": [
+          "very much their dormitory",
+          "their very dormitory much",
+          "very their dormitory much"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "I don't like early lectures very much.",
+      "cn": "我不太喜欢一大早的大课。",
+      "altEn": [
+        "I don't really like early lectures.",
+        "I don't like early morning lectures very much.",
+        "I don't like early lectures much.",
+        "I don't much like early lectures."
+      ],
+      "avoid": [],
+      "target": [
+        "lecture",
+        "very much"
+      ],
+      "reviewWords": [
+        "lecture"
+      ],
+      "tiles": [
+        "I",
+        "don't",
+        "like",
+        "early",
+        "lectures",
+        "very",
+        "much"
+      ],
+      "extraTiles": [
+        "not",
+        "doesn't"
+      ],
+      "cloze": {
+        "stem": "I ___ like early lectures very much.",
+        "answer": "don't",
+        "distractors": [
+          "am not",
+          "doesn't",
+          "not"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "He talks a lot at breakfast.",
+      "cn": "他吃早饭时话很多。",
+      "altEn": [
+        "He talks a lot over breakfast.",
+        "He talks a lot during breakfast.",
+        "At breakfast, he talks a lot."
+      ],
+      "avoid": [],
+      "target": [
+        "a lot"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "he",
+        "talks",
+        "a",
+        "lot",
+        "at",
+        "breakfast"
+      ],
+      "extraTiles": [
+        "talk",
+        "is"
+      ],
+      "cloze": {
+        "stem": "He ___ at breakfast.",
+        "answer": "talks a lot",
+        "distractors": [
+          "a lot talks",
+          "a talks lot",
+          "talk a lot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": "dictation",
+      "en": "She helps me a lot with my homework.",
+      "cn": "她在作业上帮我很多忙。",
+      "altEn": [
+        "She helps me with my homework a lot."
+      ],
+      "avoid": [],
+      "target": [
+        "homework",
+        "a lot"
+      ],
+      "reviewWords": [
+        "homework"
+      ],
+      "tiles": [
+        "she",
+        "helps",
+        "me",
+        "a",
+        "lot",
+        "with",
+        "my",
+        "homework"
+      ],
+      "extraTiles": [
+        "help",
+        "does"
+      ],
+      "cloze": {
+        "stem": "She helps ___ with my homework.",
+        "answer": "me a lot",
+        "distractors": [
+          "a lot me",
+          "a me lot",
+          "my a lot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I don't cook very much at college.",
+      "cn": "我在大学里不怎么做饭。",
+      "altEn": [
+        "I don't cook much at college.",
+        "I don't cook a lot at college.",
+        "At college, I don't cook very much.",
+        "I don't cook very much at university.",
+        "I don't cook very often at college.",
+        "At college, I don't cook much.",
+        "I don't cook at college very much.",
+        "I don't cook at college much."
+      ],
+      "avoid": [],
+      "target": [
+        "college",
+        "very much"
+      ],
+      "reviewWords": [
+        "college"
+      ],
+      "tiles": [
+        "I",
+        "don't",
+        "cook",
+        "very",
+        "much",
+        "at",
+        "college"
+      ],
+      "extraTiles": [
+        "am",
+        "doesn't"
+      ],
+      "cloze": {
+        "stem": "I don't cook ___ at college.",
+        "answer": "very much",
+        "distractors": [
+          "much very",
+          "very",
+          "a very lot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "The students have a physics exam on Friday.",
+      "cn": "学生们星期五有物理考试。",
+      "altEn": [
+        "On Friday, the students have a physics exam.",
+        "The students have got a physics exam on Friday.",
+        "The students have a physics test on Friday."
+      ],
+      "avoid": [],
+      "target": [
+        "student",
+        "physics",
+        "exam"
+      ],
+      "reviewWords": [
+        "student",
+        "physics",
+        "exam"
+      ],
+      "tiles": [
+        "the",
+        "students",
+        "have",
+        "a",
+        "physics",
+        "exam",
+        "on",
+        "Friday"
+      ],
+      "extraTiles": [
+        "has",
+        "at"
+      ],
+      "cloze": {
+        "stem": "The students have a ___ on Friday.",
+        "answer": "physics exam",
+        "distractors": [
+          "exam physics",
+          "exam of",
+          "lab"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "In the morning, I go to the lab.",
+      "cn": "早上我去实验室。",
+      "altEn": [
+        "I go to the lab in the morning.",
+        "In the mornings, I go to the lab.",
+        "I go to the lab in the mornings."
+      ],
+      "avoid": [],
+      "target": [
+        "lab",
+        "in the morning"
+      ],
+      "reviewWords": [
+        "lab"
+      ],
+      "tiles": [
+        "in",
+        "the",
+        "morning",
+        "I",
+        "go",
+        "to",
+        "the",
+        "lab"
+      ],
+      "extraTiles": [
+        "goes",
+        "at"
+      ],
+      "cloze": {
+        "stem": "In the morning, ___ to the lab.",
+        "answer": "I go",
+        "distractors": [
+          "go I",
+          "I to go",
+          "do I go"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "At noon, we eat on campus.",
+      "cn": "中午我们在校园里吃饭。",
+      "altEn": [
+        "We eat on campus at noon.",
+        "At midday, we eat on campus.",
+        "We eat on campus at midday.",
+        "At noon, we have lunch on campus.",
+        "We have lunch on campus at noon.",
+        "We eat at noon on campus."
+      ],
+      "avoid": [],
+      "target": [
+        "campus",
+        "on campus"
+      ],
+      "reviewWords": [
+        "campus"
+      ],
+      "tiles": [
+        "at",
+        "noon",
+        "we",
+        "eat",
+        "on",
+        "campus"
+      ],
+      "extraTiles": [
+        "are",
+        "eats"
+      ],
+      "cloze": {
+        "stem": "At noon, ___ on campus.",
+        "answer": "we eat",
+        "distractors": [
+          "eat we",
+          "do we eat",
+          "we eating"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": "type_en",
+      "en": "On Sundays, she cooks in the dormitory.",
+      "cn": "星期天她在宿舍做饭。",
+      "altEn": [
+        "She cooks in the dormitory on Sundays.",
+        "On Sunday, she cooks in the dormitory.",
+        "She cooks in the dormitory on Sunday.",
+        "Every Sunday, she cooks in the dormitory.",
+        "On Sundays, she cooks in the dorm.",
+        "She cooks in the dorm on Sundays.",
+        "On Sundays, she cooks in her dormitory.",
+        "She cooks on Sundays in the dormitory."
+      ],
+      "avoid": [],
+      "target": [
+        "dormitory"
+      ],
+      "reviewWords": [
+        "dormitory"
+      ],
+      "tiles": [
+        "on",
+        "Sundays",
+        "she",
+        "cooks",
+        "in",
+        "the",
+        "dormitory"
+      ],
+      "extraTiles": [
+        "cook",
+        "is"
+      ],
+      "cloze": {
+        "stem": "On Sundays, ___ in the dormitory.",
+        "answer": "she cooks",
+        "distractors": [
+          "cooks she",
+          "she cook",
+          "does she cook"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "After the lecture, we have coffee.",
+      "cn": "大课结束后，我们喝咖啡。",
+      "altEn": [
+        "We have coffee after the lecture.",
+        "After the lecture, we drink coffee.",
+        "We drink coffee after the lecture.",
+        "After the lecture, we have a coffee.",
+        "We have a coffee after the lecture."
+      ],
+      "avoid": [],
+      "target": [
+        "lecture",
+        "after the lecture"
+      ],
+      "reviewWords": [
+        "lecture"
+      ],
+      "tiles": [
+        "after",
+        "the",
+        "lecture",
+        "we",
+        "have",
+        "coffee"
+      ],
+      "extraTiles": [
+        "has",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ the lecture, we have coffee.",
+        "answer": "After",
+        "distractors": [
+          "From",
+          "Every",
+          "And"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "My first lecture starts at nine.",
+      "cn": "我的第一节大课九点开始。",
+      "altEn": [
+        "My first lecture begins at nine.",
+        "My first lecture is at nine.",
+        "My first lecture starts at nine o'clock."
+      ],
+      "avoid": [],
+      "target": [
+        "lecture"
+      ],
+      "reviewWords": [
+        "lecture"
+      ],
+      "tiles": [
+        "my",
+        "first",
+        "lecture",
+        "starts",
+        "at",
+        "nine"
+      ],
+      "extraTiles": [
+        "start",
+        "on"
+      ],
+      "cloze": {
+        "stem": "My first lecture ___.",
+        "answer": "starts at nine",
+        "distractors": [
+          "at nine starts",
+          "start at nine",
+          "at starts nine"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "The lab closes at six every day.",
+      "cn": "实验室每天六点关门。",
+      "altEn": [
+        "Every day, the lab closes at six.",
+        "The lab closes every day at six.",
+        "The lab shuts at six every day.",
+        "The lab closes at six o'clock every day."
+      ],
+      "avoid": [],
+      "target": [
+        "lab"
+      ],
+      "reviewWords": [
+        "lab"
+      ],
+      "tiles": [
+        "the",
+        "lab",
+        "closes",
+        "at",
+        "six",
+        "every",
+        "day"
+      ],
+      "extraTiles": [
+        "close",
+        "on"
+      ],
+      "cloze": {
+        "stem": "The lab closes ___.",
+        "answer": "at six every day",
+        "distractors": [
+          "at every day six",
+          "every six at day",
+          "every at six day"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "I usually study in my dormitory at night.",
+      "cn": "我晚上通常在宿舍学习。",
+      "altEn": [
+        "At night, I usually study in my dormitory.",
+        "I usually study in the dormitory at night.",
+        "I usually study in my dormitory in the evening.",
+        "I usually study in the dormitory in the evening.",
+        "I usually study in my dorm at night.",
+        "Usually, I study in my dormitory at night.",
+        "I usually study at night in my dormitory."
+      ],
+      "avoid": [],
+      "target": [
+        "study",
+        "dormitory"
+      ],
+      "reviewWords": [
+        "study",
+        "dormitory"
+      ],
+      "tiles": [
+        "I",
+        "usually",
+        "study",
+        "in",
+        "my",
+        "dormitory",
+        "at",
+        "night"
+      ],
+      "extraTiles": [
+        "am",
+        "studies"
+      ],
+      "cloze": {
+        "stem": "I ___ in my dormitory at night.",
+        "answer": "usually study",
+        "distractors": [
+          "study usually",
+          "usually am study",
+          "usually studies"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "He finishes his homework before dinner.",
+      "cn": "他晚饭前做完作业。",
+      "altEn": [
+        "Before dinner, he finishes his homework."
+      ],
+      "avoid": [],
+      "target": [
+        "finish",
+        "homework"
+      ],
+      "reviewWords": [
+        "finish",
+        "homework"
+      ],
+      "tiles": [
+        "he",
+        "finishes",
+        "his",
+        "homework",
+        "before",
+        "dinner"
+      ],
+      "extraTiles": [
+        "finish",
+        "is"
+      ],
+      "cloze": {
+        "stem": "He finishes ___.",
+        "answer": "his homework before dinner",
+        "distractors": [
+          "before dinner his homework",
+          "before his homework dinner",
+          "his before dinner homework"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Every Tuesday, they have a biology lecture.",
+      "cn": "他们每周二有一节生物大课。",
+      "altEn": [
+        "They have a biology lecture every Tuesday.",
+        "On Tuesdays, they have a biology lecture.",
+        "They have a biology lecture on Tuesdays.",
+        "They've got a biology lecture every Tuesday."
+      ],
+      "avoid": [],
+      "target": [
+        "biology",
+        "lecture",
+        "have a lecture"
+      ],
+      "reviewWords": [
+        "biology",
+        "lecture"
+      ],
+      "tiles": [
+        "every",
+        "Tuesday",
+        "they",
+        "have",
+        "a",
+        "biology",
+        "lecture"
+      ],
+      "extraTiles": [
+        "has",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Every Tuesday, ___ a biology lecture.",
+        "answer": "they have",
+        "distractors": [
+          "have they",
+          "do they have",
+          "they has"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "She often plays tennis on campus after lectures.",
+      "cn": "她下了大课常在校园里打网球。",
+      "altEn": [
+        "After lectures, she often plays tennis on campus.",
+        "She often plays tennis on campus after her lectures.",
+        "After her lectures, she often plays tennis on campus.",
+        "She often plays tennis on campus after class.",
+        "She often plays tennis after lectures on campus."
+      ],
+      "avoid": [],
+      "target": [
+        "campus",
+        "lecture",
+        "on campus"
+      ],
+      "reviewWords": [
+        "campus",
+        "lecture"
+      ],
+      "tiles": [
+        "she",
+        "often",
+        "plays",
+        "tennis",
+        "on",
+        "campus",
+        "after",
+        "lectures"
+      ],
+      "extraTiles": [
+        "play",
+        "is"
+      ],
+      "cloze": {
+        "stem": "She ___ on campus after lectures.",
+        "answer": "often plays tennis",
+        "distractors": [
+          "plays often tennis",
+          "often tennis plays",
+          "often play tennis"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "We have a chemistry lecture here at two.",
+      "cn": "我们两点在这里有一节化学大课。",
+      "altEn": [
+        "At two, we have a chemistry lecture here.",
+        "We have a chemistry lecture here at two o'clock.",
+        "We've got a chemistry lecture here at two.",
+        "We have a chemistry lecture at two here."
+      ],
+      "avoid": [],
+      "target": [
+        "chemistry",
+        "lecture",
+        "have a lecture"
+      ],
+      "reviewWords": [
+        "chemistry",
+        "lecture"
+      ],
+      "tiles": [
+        "we",
+        "have",
+        "a",
+        "chemistry",
+        "lecture",
+        "here",
+        "at",
+        "two"
+      ],
+      "extraTiles": [
+        "has",
+        "on"
+      ],
+      "cloze": {
+        "stem": "We have a chemistry lecture ___.",
+        "answer": "here at two",
+        "distractors": [
+          "at here two",
+          "two at here",
+          "here two at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "At the weekend, I go home by train.",
+      "cn": "周末我坐火车回家。",
+      "altEn": [
+        "I go home by train at the weekend.",
+        "At the weekend, I take the train home.",
+        "I take the train home at the weekend.",
+        "At weekends, I go home by train.",
+        "I go home by train at weekends.",
+        "On weekends, I go home by train.",
+        "I go home by train on weekends.",
+        "I go home at the weekend by train."
+      ],
+      "avoid": [],
+      "target": [
+        "weekend",
+        "at the weekend",
+        "go home by train"
+      ],
+      "reviewWords": [
+        "weekend"
+      ],
+      "tiles": [
+        "at",
+        "the",
+        "weekend",
+        "I",
+        "go",
+        "home",
+        "by",
+        "train"
+      ],
+      "extraTiles": [
+        "goes",
+        "to"
+      ],
+      "cloze": {
+        "stem": "At the weekend, I go ___.",
+        "answer": "home by train",
+        "distractors": [
+          "by train to home",
+          "by home train",
+          "train by home"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "My college is far from the station.",
+      "cn": "我的大学离车站很远。",
+      "altEn": [
+        "My college is a long way from the station.",
+        "My university is far from the station.",
+        "My college is very far from the station.",
+        "My college is far away from the station."
+      ],
+      "avoid": [],
+      "target": [
+        "college"
+      ],
+      "reviewWords": [
+        "college"
+      ],
+      "tiles": [
+        "my",
+        "college",
+        "is",
+        "far",
+        "from",
+        "the",
+        "station"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "My college is ___.",
+        "answer": "far from the station",
+        "distractors": [
+          "from the station far",
+          "the station from far",
+          "far the from station"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "In the evening, the campus is very quiet.",
+      "cn": "晚上校园很安静。",
+      "altEn": [
+        "The campus is very quiet in the evening.",
+        "The campus is very quiet at night.",
+        "At night, the campus is very quiet.",
+        "In the evening, the campus is really quiet.",
+        "In the evenings, the campus is very quiet."
+      ],
+      "avoid": [],
+      "target": [
+        "campus"
+      ],
+      "reviewWords": [
+        "campus"
+      ],
+      "tiles": [
+        "in",
+        "the",
+        "evening",
+        "the",
+        "campus",
+        "is",
+        "very",
+        "quiet"
+      ],
+      "extraTiles": [
+        "are",
+        "does"
+      ],
+      "cloze": {
+        "stem": "In the evening, ___ very quiet.",
+        "answer": "the campus is",
+        "distractors": [
+          "is the campus",
+          "campus the is",
+          "the is campus"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Where do you have your physics lectures?",
+      "cn": "你们在哪里上物理大课？",
+      "altEn": [
+        "Where do you have physics lectures?",
+        "Where are your physics lectures?"
+      ],
+      "avoid": [],
+      "target": [
+        "physics",
+        "lecture"
+      ],
+      "reviewWords": [
+        "physics",
+        "lecture"
+      ],
+      "tiles": [
+        "where",
+        "do",
+        "you",
+        "have",
+        "your",
+        "physics",
+        "lectures"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Where ___ your physics lectures?",
+        "answer": "do you have",
+        "distractors": [
+          "you have",
+          "you do have",
+          "have you do"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "He doesn't drink coffee in the lab.",
+      "cn": "他不在实验室里喝咖啡。",
+      "altEn": [
+        "In the lab, he doesn't drink coffee."
+      ],
+      "avoid": [],
+      "target": [
+        "lab",
+        "in the lab"
+      ],
+      "reviewWords": [
+        "lab"
+      ],
+      "tiles": [
+        "he",
+        "doesn't",
+        "drink",
+        "coffee",
+        "in",
+        "the",
+        "lab"
+      ],
+      "extraTiles": [
+        "don't",
+        "isn't"
+      ],
+      "cloze": {
+        "stem": "He doesn't drink ___.",
+        "answer": "coffee in the lab",
+        "distractors": [
+          "in the lab coffee",
+          "in coffee the lab",
+          "the lab in coffee"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "They clean the dormitory together on Saturdays.",
+      "cn": "他们星期六一起打扫宿舍。",
+      "altEn": [
+        "On Saturdays, they clean the dormitory together.",
+        "They clean the dormitory together every Saturday.",
+        "They clean the dormitory together on Saturday.",
+        "They clean the dorm together on Saturdays.",
+        "Together, they clean the dormitory on Saturdays.",
+        "They clean their dormitory together on Saturdays.",
+        "On Saturday, they clean the dormitory together.",
+        "They clean the dormitory on Saturdays together."
+      ],
+      "avoid": [],
+      "target": [
+        "dormitory"
+      ],
+      "reviewWords": [
+        "dormitory"
+      ],
+      "tiles": [
+        "they",
+        "clean",
+        "the",
+        "dormitory",
+        "together",
+        "on",
+        "Saturdays"
+      ],
+      "extraTiles": [
+        "cleans",
+        "at"
+      ],
+      "cloze": {
+        "stem": "They ___ together on Saturdays.",
+        "answer": "clean the dormitory",
+        "distractors": [
+          "the dormitory clean",
+          "cleans the dormitory",
+          "clean dormitory the"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "I always go to the library before an exam.",
+      "cn": "考试前我总会去图书馆。",
+      "altEn": [
+        "Before an exam, I always go to the library.",
+        "I always go to the library before exams.",
+        "Before exams, I always go to the library.",
+        "I always go to the library before a test."
+      ],
+      "avoid": [],
+      "target": [
+        "library",
+        "exam"
+      ],
+      "reviewWords": [
+        "library",
+        "exam"
+      ],
+      "tiles": [
+        "I",
+        "always",
+        "go",
+        "to",
+        "the",
+        "library",
+        "before",
+        "an",
+        "exam"
+      ],
+      "extraTiles": [
+        "goes",
+        "am"
+      ],
+      "cloze": {
+        "stem": "I ___ to the library before an exam.",
+        "answer": "always go",
+        "distractors": [
+          "go always",
+          "always goes",
+          "always am go"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "words-in-order.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "At college, I have a lot of friends.",
+      "cn": "我在大学里有很多朋友。",
+      "altEn": [
+        "I have a lot of friends at college.",
+        "I have many friends at college.",
+        "At college, I have many friends.",
+        "I've got a lot of friends at college.",
+        "I have lots of friends at college.",
+        "I have a lot of friends at university."
+      ],
+      "avoid": [],
+      "target": [
+        "college"
+      ],
+      "reviewWords": [
+        "college"
+      ],
+      "tiles": [
+        "at",
+        "college",
+        "I",
+        "have",
+        "a",
+        "lot",
+        "of",
+        "friends"
+      ],
+      "extraTiles": [
+        "has",
+        "am"
+      ],
+      "cloze": {
+        "stem": "At college, ___ a lot of friends.",
+        "answer": "I have",
+        "distractors": [
+          "have I",
+          "do I have",
+          "I am have"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

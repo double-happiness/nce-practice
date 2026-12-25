@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "fruit-and-veg",
+  "points": [
+    {
+      "id": "fruit-and-veg.g1",
+      "title": "说一类东西：用复数，不加 the",
+      "explain": "说“我爱吃桃子”，指的是所有桃子，不是眼前那几个，英语用复数，前面不加 the：I love peaches. 中文没有单复数，很容易漏掉 -s。加了 the 就变成“那些桃子”。菠菜 spinach、西蓝花 broccoli 不可数，不加 -s。",
+      "pattern": "like / love / eat + 复数名词（或不可数名词）",
+      "examples": [
+        {
+          "en": "Monkeys like bananas and mangoes.",
+          "cn": "猴子喜欢香蕉和芒果。"
+        },
+        {
+          "en": "Plums are good for you.",
+          "cn": "吃李子对身体好。"
+        },
+        {
+          "en": "My cat eats broccoli!",
+          "cn": "我家的猫居然吃西蓝花！"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like peach.",
+          "right": "I like peaches.",
+          "why": "说爱吃桃子这种水果，用复数 peaches。"
+        },
+        {
+          "wrong": "I like the cherries.（想说喜欢吃樱桃）",
+          "right": "I like cherries.",
+          "why": "泛指一类不加 the；加了就是指某几颗。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fruit-and-veg.g1.q1",
+          "stem": "I love ___.",
+          "cn": "我爱吃梨。",
+          "options": [
+            "pear",
+            "pears",
+            "a pear",
+            "the pear"
+          ],
+          "answer": "pears",
+          "explain": "泛指一类用复数，不加 the。"
+        },
+        {
+          "id": "fruit-and-veg.g1.q2",
+          "stem": "___ is good for you.",
+          "cn": "菠菜对身体好。",
+          "options": [
+            "Spinach",
+            "Spinaches",
+            "A spinach",
+            "The spinaches"
+          ],
+          "answer": "Spinach",
+          "explain": "spinach 不可数，不加 a，也不加 -s。"
+        },
+        {
+          "id": "fruit-and-veg.g1.q3",
+          "stem": "Do you like ___?",
+          "cn": "你爱吃樱桃吗？",
+          "options": [
+            "cherry",
+            "cherrys",
+            "cherries",
+            "a cherry"
+          ],
+          "answer": "cherries",
+          "explain": "以辅音加 y 结尾，把 y 变成 ies。"
+        }
+      ],
+      "related": [
+        "名词单复数",
+        "冠词"
+      ]
+    },
+    {
+      "id": "fruit-and-veg.g2",
+      "title": "a kilo of 和 half a kilo of",
+      "explain": "按重量买，先说重量，再加 of，最后说东西：a kilo of plums。能数的东西用复数，不可数的不加 -s：a kilo of spinach。“半公斤”的语序和中文不同，half 在 a 前面：half a kilo of。两公斤是 two kilos of。",
+      "pattern": "a kilo of / half a kilo of / two kilos of + 名词",
+      "examples": [
+        {
+          "en": "I need two kilos of pears.",
+          "cn": "我需要两公斤梨。"
+        },
+        {
+          "en": "Half a kilo of broccoli is two pounds.",
+          "cn": "半公斤西蓝花两英镑。"
+        },
+        {
+          "en": "She buys a kilo of cherries every Friday.",
+          "cn": "她每周五买一公斤樱桃。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "a kilo plums",
+          "right": "a kilo of plums",
+          "why": "重量和东西之间要有 of。"
+        },
+        {
+          "wrong": "half kilo cherry",
+          "right": "half a kilo of cherries",
+          "why": "half 后面要有 a，再加 of，cherry 用复数。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fruit-and-veg.g2.q1",
+          "stem": "I'd like a kilo ___ peaches.",
+          "cn": "我想要一公斤桃子。",
+          "options": [
+            "for",
+            "of",
+            "with",
+            "in"
+          ],
+          "answer": "of",
+          "explain": "重量后面用 of 接东西。"
+        },
+        {
+          "id": "fruit-and-veg.g2.q2",
+          "stem": "___ of spinach, please.",
+          "cn": "请给我半公斤菠菜。",
+          "options": [
+            "Half a kilo",
+            "Half kilo",
+            "A kilo half",
+            "Kilo a half"
+          ],
+          "answer": "Half a kilo",
+          "explain": "“半公斤”是 half a kilo。"
+        },
+        {
+          "id": "fruit-and-veg.g2.q3",
+          "stem": "Two ___ of cherries, please.",
+          "cn": "请给我两公斤樱桃。",
+          "options": [
+            "kilo",
+            "a kilo",
+            "kilos",
+            "kilos'"
+          ],
+          "answer": "kilos",
+          "explain": "两公斤，kilo 要加 -s。"
+        }
+      ],
+      "related": [
+        "数量词",
+        "可数不可数名词"
+      ]
+    },
+    {
+      "id": "fruit-and-veg.g3",
+      "title": "like ... but not ...：喜欢这个，不喜欢那个",
+      "explain": "说完喜欢的，再用 but not 接不喜欢的，动词不用再说一遍：I like pears but not plums. 要是说完整的句子，but 后面要有主语和 don't / doesn't：but I don't like plums.",
+      "pattern": "like + A + but not + B",
+      "examples": [
+        {
+          "en": "The baby likes milk but not juice.",
+          "cn": "宝宝爱喝牛奶，不爱喝果汁。"
+        },
+        {
+          "en": "I like apples but not apple juice.",
+          "cn": "我爱吃苹果，但不爱喝苹果汁。"
+        },
+        {
+          "en": "He eats fish, but he doesn't eat meat.",
+          "cn": "他吃鱼，但不吃肉。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I like pears but no like plums.",
+          "right": "I like pears but not plums.",
+          "why": "but not 后面直接接东西，不再说 like。"
+        },
+        {
+          "wrong": "She likes fruit but doesn't likes vegetables.",
+          "right": "She likes fruit but doesn't like vegetables.",
+          "why": "doesn't 后面的动词用原形。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fruit-and-veg.g3.q1",
+          "stem": "I like peaches but ___ plums.",
+          "cn": "我喜欢桃子，不喜欢李子。",
+          "options": [
+            "no",
+            "not",
+            "don't",
+            "isn't"
+          ],
+          "answer": "not",
+          "explain": "后面直接接东西，用 but not。"
+        },
+        {
+          "id": "fruit-and-veg.g3.q2",
+          "stem": "He likes mangoes, but he ___ pears.",
+          "cn": "他喜欢芒果，但不喜欢梨。",
+          "options": [
+            "not like",
+            "don't like",
+            "doesn't like",
+            "isn't like"
+          ],
+          "answer": "doesn't like",
+          "explain": "but 后面有主语 he，用 doesn't like。"
+        },
+        {
+          "id": "fruit-and-veg.g3.q3",
+          "stem": "They like fruit ___ not vegetables.",
+          "cn": "他们爱吃水果，不爱吃蔬菜。",
+          "options": [
+            "but",
+            "or",
+            "so",
+            "because"
+          ],
+          "answer": "but",
+          "explain": "前后意思相反，用 but。"
+        }
+      ],
+      "related": [
+        "一般现在时",
+        "连词"
+      ]
+    }
+  ]
+}

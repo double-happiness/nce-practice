@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "look-see-watch.st1",
+  "unit": "look-see-watch",
+  "title": "Birds at Midnight",
+  "titleCn": "半夜的鸟叫声",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "anna",
+      "name": "Anna"
+    },
+    {
+      "id": "paul",
+      "name": "Paul"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It's midnight. Anna is in bed, but she can hear a noise.",
+      "cn": "半夜十二点，安娜躺在床上，却听见有响声。"
+    },
+    {
+      "speaker": "anna",
+      "en": "Paul, can you hear that?",
+      "cn": "保罗，你听见了吗？"
+    },
+    {
+      "speaker": "paul",
+      "en": "No, I can't. I'm asleep.",
+      "cn": "没听见。我睡着了。"
+    },
+    {
+      "speaker": "anna",
+      "en": "Birds! I can hear a lot of birds in our living room!",
+      "cn": "是鸟！我听见我们家客厅里有好多鸟！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Paul listens. Now he can hear them, too.",
+      "cn": "保罗仔细听。这下他也听见了。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Birds don't sing at night. Let's go and look.",
+      "cn": "鸟晚上不叫啊。我们去看看吧。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They go downstairs slowly. They see a blue light under the door.",
+      "cn": "他们慢慢走下楼，看见门底下透出蓝光。"
+    },
+    {
+      "speaker": "anna",
+      "en": "I'm scared, Paul. Can you go in first?",
+      "cn": "保罗，我害怕。你先进去好吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Paul opens the door and looks at the sofa.",
+      "cn": "保罗打开门，朝沙发看去。"
+    },
+    {
+      "speaker": "paul",
+      "en": "It's only our cat! Coco is on the remote control.",
+      "cn": "原来是咱们家的猫！可可正趴在遥控器上。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Coco looks at them, and then she watches the screen again.",
+      "cn": "可可看了看他们，又接着看屏幕。"
+    },
+    {
+      "speaker": "anna",
+      "en": "It's a programme about squirrels and birds!",
+      "cn": "是一个讲松鼠和鸟的节目！"
+    },
+    {
+      "speaker": "paul",
+      "en": "Coco, can we watch it with you?",
+      "cn": "可可，我们能和你一起看吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Coco doesn't listen. This is her favourite channel.",
+      "cn": "可可根本不听。这可是她最喜欢的频道。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "look-see-watch.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "安娜听见了什么？",
+      "options": [
+        "A dog.",
+        "The doorbell.",
+        "Birds."
+      ],
+      "answer": "Birds.",
+      "explain": "她说 I can hear a lot of birds。"
+    },
+    {
+      "id": "look-see-watch.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "鸟晚上不叫啊。我们去看看吧。",
+        "鸟晚上不叫啊。我们去睡吧。",
+        "鸟晚上也叫。我们去听听吧。"
+      ],
+      "answer": "鸟晚上不叫啊。我们去看看吧。",
+      "hideLine": 6,
+      "explain": "don't sing at night 是“晚上不叫”，go and look 是“去看看”。"
+    },
+    {
+      "id": "look-see-watch.st1.c3",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "and looks at",
+        "the door",
+        "the sofa.",
+        "Paul opens"
+      ],
+      "answers": [
+        "Paul opens the door and looks at the sofa."
+      ],
+      "hideLine": 9,
+      "explain": "先开门，再朝沙发看，look 后面要有 at。"
+    },
+    {
+      "id": "look-see-watch.st1.c4",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "声音是从哪里来的？",
+      "options": [
+        "The garden.",
+        "Anna's phone.",
+        "The television."
+      ],
+      "answer": "The television.",
+      "explain": "猫在看一个讲松鼠和鸟的节目，鸟叫声来自电视。"
+    },
+    {
+      "id": "look-see-watch.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "最后可可在做什么？",
+      "options": [
+        "She watches her favourite channel.",
+        "She listens to Paul.",
+        "She goes to bed."
+      ],
+      "answer": "She watches her favourite channel.",
+      "explain": "旁白说这是她最喜欢的频道，她谁的话也不听。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hear",
+      "cn": "听见"
+    },
+    {
+      "word": "remote control",
+      "cn": "遥控器"
+    },
+    {
+      "word": "screen",
+      "cn": "屏幕"
+    },
+    {
+      "word": "programme",
+      "cn": "节目"
+    },
+    {
+      "word": "channel",
+      "cn": "频道"
+    }
+  ]
+}

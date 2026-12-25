@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "id": "shops-on-the-street.st1",
+  "unit": "shops-on-the-street",
+  "title": "A Letter for the Butcher",
+  "titleCn": "给肉铺老板的信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ruth",
+      "name": "Ruth"
+    },
+    {
+      "id": "hill",
+      "name": "Mr Hill"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Ruth is new on this street. She has a letter in her hand.",
+      "cn": "露丝刚搬到这条街，手里拿着一封信。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She goes into the butcher's.",
+      "cn": "她走进了肉铺。"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Excuse me, where's the postbox?",
+      "cn": "请问，邮筒在哪儿？"
+    },
+    {
+      "speaker": "hill",
+      "en": "It's opposite the newsagent's, next to the bus stop.",
+      "cn": "在报刊店对面，公交站旁边。"
+    },
+    {
+      "speaker": "hill",
+      "en": "But do you have a stamp?",
+      "cn": "不过，您有邮票吗？"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Oh no, I don't! Where can I buy one?",
+      "cn": "哎呀，没有！在哪儿能买到？"
+    },
+    {
+      "speaker": "hill",
+      "en": "You can buy stamps at the newsagent's, but it's closed today.",
+      "cn": "报刊店能买到邮票，不过今天不开门。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then Mr Hill sees the name on the letter.",
+      "cn": "这时，希尔先生看见了信上的名字。"
+    },
+    {
+      "speaker": "hill",
+      "en": "Just a minute! This letter is for me!",
+      "cn": "等等！这封信是给我的呀！"
+    },
+    {
+      "speaker": "ruth",
+      "en": "Are you Mr Hill? Your dog comes to my kitchen every morning!",
+      "cn": "您就是希尔先生？您家的狗每天早上都来我家厨房！"
+    },
+    {
+      "speaker": "hill",
+      "en": "My dog? Now I understand. He never eats his breakfast at home!",
+      "cn": "我的狗？这下我明白了，它从来不在家吃早饭！"
+    },
+    {
+      "speaker": "ruth",
+      "en": "He loves my sausages. They're from your shop!",
+      "cn": "它可爱吃我的香肠了，就是您店里的香肠！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "shops-on-the-street.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "露丝在找什么？",
+      "options": [
+        "The bus stop",
+        "The postbox",
+        "The bank"
+      ],
+      "answer": "The postbox",
+      "explain": "她问 where's the postbox。"
+    },
+    {
+      "id": "shops-on-the-street.st1.c2",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "在报刊店对面，公交站旁边。",
+        "在面包店对面，银行旁边。",
+        "在报刊店旁边，公交站对面。"
+      ],
+      "answer": "在报刊店对面，公交站旁边。",
+      "hideLine": 4,
+      "explain": "opposite 是“在对面”，next to 是“在旁边”。"
+    },
+    {
+      "id": "shops-on-the-street.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Where",
+        "can",
+        "buy",
+        "I",
+        "one?"
+      ],
+      "answers": [
+        "Where can I buy one?"
+      ],
+      "hideLine": 6,
+      "explain": "提问时 can 放到 I 前面。"
+    },
+    {
+      "id": "shops-on-the-street.st1.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "这封信是写给谁的？",
+      "options": [
+        "The newsagent",
+        "Ruth's mother",
+        "Mr Hill"
+      ],
+      "answer": "Mr Hill",
+      "explain": "希尔先生说 This letter is for me。"
+    },
+    {
+      "id": "shops-on-the-street.st1.c5",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "狗为什么不在家吃早饭？",
+      "options": [
+        "It eats at Ruth's home.",
+        "It doesn't like meat.",
+        "It is ill."
+      ],
+      "answer": "It eats at Ruth's home.",
+      "explain": "露丝说狗每天早上都去她家厨房。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stamp",
+      "cn": "邮票"
+    },
+    {
+      "word": "letter",
+      "cn": "信"
+    },
+    {
+      "word": "sausage",
+      "cn": "香肠"
+    },
+    {
+      "word": "understand",
+      "cn": "明白"
+    }
+  ]
+}

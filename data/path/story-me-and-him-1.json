@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "me-and-him.st1",
+  "unit": "me-and-him",
+  "title": "The Girl in the Red Hat",
+  "titleCn": "戴红帽子的女孩",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "mark",
+      "name": "Mark"
+    },
+    {
+      "id": "mrsdean",
+      "name": "Mrs Dean"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mark is Ella's stepfather. Ella finds an old photo in his desk.",
+      "cn": "马克是埃拉的继父。埃拉在他的书桌里发现一张老照片。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Mark, is this photo yours?",
+      "cn": "马克，这张照片是你的吗？"
+    },
+    {
+      "speaker": "mark",
+      "en": "Yes, it's mine. The teenager with long hair is me.",
+      "cn": "对，是我的。那个长头发的少年就是我。"
+    },
+    {
+      "speaker": "ella",
+      "en": "You? Your hair is so funny! Who are these boys?",
+      "cn": "你？你的头发太好笑了！这些男孩是谁？"
+    },
+    {
+      "speaker": "mark",
+      "en": "They're my teammates. I still play football with them.",
+      "cn": "他们是我的队友。我现在还和他们踢球。"
+    },
+    {
+      "speaker": "ella",
+      "en": "And the girl in the red hat?",
+      "cn": "那戴红帽子的女孩呢？"
+    },
+    {
+      "speaker": "mark",
+      "en": "She's my best friend. She always helps me with maths.",
+      "cn": "她是我最好的朋友，她总是帮我学数学。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Ella looks at the girl again. She knows that smile.",
+      "cn": "埃拉又看了看那个女孩，她认得那个笑容。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Wait. Is she Mrs Dean?",
+      "cn": "等等，她是不是迪安老师？"
+    },
+    {
+      "speaker": "mark",
+      "en": "Yes! Do you know her?",
+      "cn": "对啊！你认识她？"
+    },
+    {
+      "speaker": "ella",
+      "en": "Yes! She's my maths teacher, and she has a red hat!",
+      "cn": "认识！她是我的数学老师，她就有一顶红帽子！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "On Monday, Ella shows the photo to Mrs Dean.",
+      "cn": "星期一，埃拉把照片拿给迪安老师看。"
+    },
+    {
+      "speaker": "mrsdean",
+      "en": "Oh, Mark! His maths is terrible, but I love that hair.",
+      "cn": "哦，是马克！他的数学糟透了，不过我真喜欢那个发型。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "me-and-him.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "马克在照片里是什么样子？",
+      "options": [
+        "He has long hair.",
+        "He has a red hat.",
+        "He has glasses."
+      ],
+      "answer": "He has long hair.",
+      "explain": "他说 The teenager with long hair is me。"
+    },
+    {
+      "id": "me-and-him.st1.c2",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "她们是我的室友。我现在还和她们踢球。",
+        "他们是我的队友。我现在还和他们踢球。",
+        "他们是我的队友。我现在不和他们踢球了。"
+      ],
+      "answer": "他们是我的队友。我现在还和他们踢球。",
+      "hideLine": 5,
+      "explain": "teammates 是“队友”，still 是“还、仍然”。"
+    },
+    {
+      "id": "me-and-him.st1.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "me",
+        "always helps",
+        "She",
+        "with maths."
+      ],
+      "answers": [
+        "She always helps me with maths."
+      ],
+      "hideLine": 7,
+      "explain": "主语用 She，动词 helps 后面用 me。"
+    },
+    {
+      "id": "me-and-him.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "戴红帽子的女孩现在是谁？",
+      "options": [
+        "Ella's stepsister",
+        "Mark's wife",
+        "Ella's maths teacher"
+      ],
+      "answer": "Ella's maths teacher",
+      "explain": "埃拉说 She's my maths teacher。"
+    },
+    {
+      "id": "me-and-him.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "迪安老师觉得马克的数学怎么样？",
+      "options": [
+        "Very bad",
+        "Very good",
+        "She doesn't know."
+      ],
+      "answer": "Very bad",
+      "explain": "她说 His maths is terrible，terrible 是“糟透了”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stepfather",
+      "cn": "继父"
+    },
+    {
+      "word": "teenager",
+      "cn": "十几岁的孩子"
+    },
+    {
+      "word": "teammate",
+      "cn": "队友"
+    },
+    {
+      "word": "best friend",
+      "cn": "最好的朋友"
+    },
+    {
+      "word": "terrible",
+      "cn": "糟糕的"
+    }
+  ]
+}

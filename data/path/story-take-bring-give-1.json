@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "id": "take-bring-give.st1",
+  "unit": "take-bring-give",
+  "title": "Two Blue Rucksacks",
+  "titleCn": "两个蓝背包",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "ms-king",
+      "name": "Ms King"
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dad and Lily have the same blue rucksack. Every morning, Dad makes two packed lunches.",
+      "cn": "爸爸和莉莉的蓝色双肩包一模一样。每天早上，爸爸做两份午餐。"
+    },
+    {
+      "speaker": "dad",
+      "en": "I take this one to work, and you take that one to school.",
+      "cn": "我带这个去上班，你带那个去上学。"
+    },
+    {
+      "speaker": "lily",
+      "en": "OK, Dad. Bye!",
+      "cn": "好的，爸爸。再见！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "At the office, Dad opens his rucksack. His meeting starts in five minutes.",
+      "cn": "到了办公室，爸爸打开背包。五分钟后就要开会了。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Oh no! This is a toy rabbit! Where are my papers?",
+      "cn": "糟了！这是个玩具兔子！我的文件呢？"
+    },
+    {
+      "speaker": "ms-king",
+      "en": "Good morning, Mark. Can you give me your papers, please?",
+      "cn": "早上好，马克。请把你的文件给我，好吗？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Sorry, Ms King. I can only give you a rabbit.",
+      "cn": "对不起，金女士。我只能给您一只兔子。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then his phone rings. It is Lily's teacher.",
+      "cn": "这时他的手机响了。是莉莉的老师。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Hello! Lily always gives me one page of homework. Today I have twenty!",
+      "cn": "您好！莉莉平时交给我一页作业，今天我收到了二十页！"
+    },
+    {
+      "speaker": "dad",
+      "en": "Those are my papers! Can I bring you her rucksack now?",
+      "cn": "那是我的文件！我现在把她的背包给您送来，行吗？"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Yes, please. But your work is very good. I want to give it a gold star!",
+      "cn": "好的，麻烦您了。不过您写得很好，我想给它一颗金星！"
+    },
+    {
+      "speaker": "ms-king",
+      "en": "A gold star? Then I don't need to read it!",
+      "cn": "一颗金星？那我就不用看了！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "take-bring-give.st1.c1",
+      "afterLine": 2,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "我带这个去上班，你带那个去上学。",
+        "我带那个去上学，你带这个去上班。",
+        "我带这两个去上班，你去上学。"
+      ],
+      "answer": "我带这个去上班，你带那个去上学。",
+      "hideLine": 2,
+      "explain": "take ... to work 是“带去上班”，that one 是“那个”。"
+    },
+    {
+      "id": "take-bring-give.st1.c2",
+      "afterLine": 5,
+      "kind": "choice",
+      "prompt": "爸爸的背包里有什么？",
+      "options": [
+        "His papers.",
+        "A toy rabbit.",
+        "A flask of tea."
+      ],
+      "answer": "A toy rabbit.",
+      "explain": "他说 This is a toy rabbit。"
+    },
+    {
+      "id": "take-bring-give.st1.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "a rabbit.",
+        "give you",
+        "I can",
+        "only"
+      ],
+      "answers": [
+        "I can only give you a rabbit."
+      ],
+      "hideLine": 7,
+      "explain": "give 后面先说人，再说东西。"
+    },
+    {
+      "id": "take-bring-give.st1.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "爸爸的文件在哪里？",
+      "options": [
+        "At Lily's school.",
+        "At home.",
+        "In Ms King's office."
+      ],
+      "answer": "At Lily's school.",
+      "explain": "老师收到了二十页，爸爸说那是他的文件。"
+    },
+    {
+      "id": "take-bring-give.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "老师觉得爸爸写得怎么样？",
+      "options": [
+        "Too short.",
+        "Very good.",
+        "Terrible."
+      ],
+      "answer": "Very good.",
+      "explain": "老师说 your work is very good，还要给一颗金星。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "rucksack",
+      "cn": "双肩背包"
+    },
+    {
+      "word": "packed lunch",
+      "cn": "自带的午餐"
+    },
+    {
+      "word": "take",
+      "cn": "带去"
+    },
+    {
+      "word": "bring",
+      "cn": "带来"
+    },
+    {
+      "word": "star",
+      "cn": "星星"
+    }
+  ]
+}

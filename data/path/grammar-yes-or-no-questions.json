@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "yes-or-no-questions",
+  "points": [
+    {
+      "id": "yes-or-no-questions.g1",
+      "title": "有 be，就把 be 提前",
+      "explain": "先看原句里有没有 am / is / are。有的话，直接把它放到主语前面，不再加 do 或 does。说身份、年龄、性格、在哪里，一般都用 be 来问。",
+      "pattern": "Am / Is / Are + 主语 + ……?",
+      "examples": [
+        {
+          "en": "Is your sister a nurse?",
+          "cn": "你姐姐是护士吗？"
+        },
+        {
+          "en": "Are they at home?",
+          "cn": "他们在家吗？"
+        },
+        {
+          "en": "Are you ready for lunch?",
+          "cn": "你准备好吃午饭了吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Do you a student?",
+          "right": "Are you a student?",
+          "why": "句子里没有动作动词，说“是”要用 be。"
+        },
+        {
+          "wrong": "Does she is busy?",
+          "right": "Is she busy?",
+          "why": "有 is 就把 is 提前，不用 does。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "yes-or-no-questions.g1.q1",
+          "stem": "___ your brother tall?",
+          "cn": "你哥哥高吗？",
+          "options": [
+            "Does",
+            "Do",
+            "Is",
+            "Are"
+          ],
+          "answer": "Is",
+          "explain": "tall 是形容词，要用 be；your brother 是一个人，用 Is。"
+        },
+        {
+          "id": "yes-or-no-questions.g1.q2",
+          "stem": "___ you from this town?",
+          "cn": "你是这个镇上的人吗？",
+          "options": [
+            "Are",
+            "Do",
+            "Is",
+            "Does"
+          ],
+          "answer": "Are",
+          "explain": "be from 表示来自哪里，you 用 Are。"
+        },
+        {
+          "id": "yes-or-no-questions.g1.q3",
+          "stem": "___ late for work?",
+          "cn": "他们上班迟到了吗？",
+          "options": [
+            "Do they",
+            "Does they",
+            "Is they",
+            "Are they"
+          ],
+          "answer": "Are they",
+          "explain": "late 是形容词，they 配 are。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "yes-or-no-questions.g2",
+      "title": "普通动词，请 do / does 帮忙",
+      "explain": "句子里是 like、work、have 这类普通动词时，提问要在主语前加 do；主语是 he / she / it 或一个人，就用 does。does 已经带了 s，后面的动词回到原形。",
+      "pattern": "Do / Does + 主语 + 动词原形……?",
+      "examples": [
+        {
+          "en": "Do you walk to work?",
+          "cn": "你走路上班吗？"
+        },
+        {
+          "en": "Does your dad like tea?",
+          "cn": "你爸爸喜欢喝茶吗？"
+        },
+        {
+          "en": "Do they have a dog?",
+          "cn": "他们养狗吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Are you like coffee?",
+          "right": "Do you like coffee?",
+          "why": "like 是普通动词，用 do 提问，不用 are。"
+        },
+        {
+          "wrong": "Does he works here?",
+          "right": "Does he work here?",
+          "why": "用了 does，后面的动词不再加 s。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "yes-or-no-questions.g2.q1",
+          "stem": "___ your wife drive to work?",
+          "cn": "你妻子开车上班吗？",
+          "options": [
+            "Is",
+            "Do",
+            "Are",
+            "Does"
+          ],
+          "answer": "Does",
+          "explain": "drive 是普通动词，your wife 是一个人，用 Does。"
+        },
+        {
+          "id": "yes-or-no-questions.g2.q2",
+          "stem": "Does he ___ in this office?",
+          "cn": "他在这间办公室工作吗？",
+          "options": [
+            "works",
+            "work",
+            "working",
+            "to work"
+          ],
+          "answer": "work",
+          "explain": "does 后面用动词原形。"
+        },
+        {
+          "id": "yes-or-no-questions.g2.q3",
+          "stem": "___ you want some water?",
+          "cn": "你想喝点水吗？",
+          "options": [
+            "Are",
+            "Does",
+            "Do",
+            "Is"
+          ],
+          "answer": "Do",
+          "explain": "want 是普通动词，主语 you 用 Do。"
+        }
+      ],
+      "related": [
+        "一般现在时",
+        "疑问句"
+      ]
+    },
+    {
+      "id": "yes-or-no-questions.g3",
+      "title": "can 提前；回答要对应",
+      "explain": "句子里有 can，就把 can 放到主语前，后面用动词原形，不加 to。简短回答跟着问句走：用 be 问就用 be 答，用 do 问就用 do 答，用 can 问就用 can 答。",
+      "pattern": "Can + 主语 + 动词原形? — Yes, …… can. / No, …… can't.",
+      "examples": [
+        {
+          "en": "Can your baby walk?",
+          "cn": "你的宝宝会走路吗？"
+        },
+        {
+          "en": "Can you help me? Yes, I can.",
+          "cn": "你能帮我吗？可以。"
+        },
+        {
+          "en": "Do you smoke? No, I don't.",
+          "cn": "你抽烟吗？不抽。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Do you can swim?",
+          "right": "Can you swim?",
+          "why": "有 can 就直接提前，不加 do。"
+        },
+        {
+          "wrong": "Do you like fish? Yes, I am.",
+          "right": "Do you like fish? Yes, I do.",
+          "why": "用 do 提问，就用 do 回答。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "yes-or-no-questions.g3.q1",
+          "stem": "Can she ___ a bike?",
+          "cn": "她会骑自行车吗？",
+          "options": [
+            "rides",
+            "to ride",
+            "riding",
+            "ride"
+          ],
+          "answer": "ride",
+          "explain": "can 后面用动词原形，不加 s，也不加 to。"
+        },
+        {
+          "id": "yes-or-no-questions.g3.q2",
+          "stem": "Can you see the bus? No, I ___.",
+          "cn": "",
+          "options": [
+            "can't",
+            "don't",
+            "am not",
+            "not"
+          ],
+          "answer": "can't",
+          "explain": "用 can 提问，否定回答用 can't。"
+        },
+        {
+          "id": "yes-or-no-questions.g3.q3",
+          "stem": "Is he your boss? Yes, ___.",
+          "cn": "",
+          "options": [
+            "he does",
+            "he is",
+            "he can",
+            "is he"
+          ],
+          "answer": "he is",
+          "explain": "用 is 提问，就用 is 回答，主语在前。"
+        }
+      ],
+      "related": [
+        "情态动词can",
+        "疑问句"
+      ]
+    }
+  ]
+}

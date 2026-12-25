@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "yes-or-no-questions.st1",
+  "unit": "yes-or-no-questions",
+  "title": "The Newcomer under My Desk",
+  "titleCn": "办公桌底下的新同事",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "nina",
+      "name": "Nina"
+    },
+    {
+      "id": "boss",
+      "name": "Boss"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It's Monday morning. Nina meets Ben at the office door.",
+      "cn": "星期一早上，妮娜在办公室门口遇到本。"
+    },
+    {
+      "speaker": "ben",
+      "en": "We have a newcomer today! His nickname is Boss.",
+      "cn": "我们今天有个新来的！他的外号叫“老板”。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Boss? Is he the new manager?",
+      "cn": "老板？他是新经理吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "No, he isn't. He doesn't like meetings.",
+      "cn": "不，他不是。他不喜欢开会。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Can he use a computer?",
+      "cn": "他会用电脑吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "No, he can't. But he can run very fast.",
+      "cn": "不，他不会。不过他跑得很快。"
+    },
+    {
+      "speaker": "nina",
+      "en": "That's strange. Is he hard-working?",
+      "cn": "真奇怪。他勤奋吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "Not really. He sleeps in the office every afternoon.",
+      "cn": "不太勤奋。他每天下午都在办公室睡觉。"
+    },
+    {
+      "speaker": "nina",
+      "en": "Every afternoon? Is he a vegetarian, like me?",
+      "cn": "每天下午？他和我一样吃素吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "No! He loves meat, and he eats on the floor.",
+      "cn": "不！他很爱吃肉，还在地上吃。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Nina hears a noise. It comes from Ben's desk.",
+      "cn": "妮娜听到一点声音，是从本的办公桌那边传来的。"
+    },
+    {
+      "speaker": "boss",
+      "en": "Woof!",
+      "cn": "汪！"
+    },
+    {
+      "speaker": "nina",
+      "en": "Oh, he's a dog! Hello, Boss. Can I have your job?",
+      "cn": "哦，原来是只狗！你好，老板。能把你的工作给我吗？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "yes-or-no-questions.st1.c1",
+      "afterLine": 3,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the",
+        "Is",
+        "new manager?",
+        "he"
+      ],
+      "answers": [
+        "Is he the new manager?"
+      ],
+      "hideLine": 3,
+      "explain": "有 is 的句子，提问时把 Is 放到 he 前面。"
+    },
+    {
+      "id": "yes-or-no-questions.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，他不会。不过他跑得很快。",
+        "是的，他会。而且他跑得很快。",
+        "不，他不会。他跑得也不快。"
+      ],
+      "answer": "不，他不会。不过他跑得很快。",
+      "hideLine": 6,
+      "explain": "用 can 提问，就用 can't 否定；后半句 can run 是“能跑”。"
+    },
+    {
+      "id": "yes-or-no-questions.st1.c3",
+      "afterLine": 8,
+      "kind": "choice",
+      "prompt": "“老板”每天下午做什么？",
+      "options": [
+        "He goes to meetings.",
+        "He sleeps.",
+        "He uses a computer."
+      ],
+      "answer": "He sleeps.",
+      "explain": "第 8 行说他每天下午在办公室睡觉。"
+    },
+    {
+      "id": "yes-or-no-questions.st1.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "哪一句说的是妮娜？",
+      "options": [
+        "She is a vegetarian.",
+        "She loves meat.",
+        "She is the manager."
+      ],
+      "answer": "She is a vegetarian.",
+      "explain": "她问“他和我一样吃素吗”，说明她自己吃素。"
+    },
+    {
+      "id": "yes-or-no-questions.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "“老板”到底是谁？",
+      "options": [
+        "The new manager",
+        "Nina's brother",
+        "A dog"
+      ],
+      "answer": "A dog",
+      "explain": "妮娜最后说 he's a dog。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "newcomer",
+      "cn": "新来的人"
+    },
+    {
+      "word": "nickname",
+      "cn": "外号"
+    },
+    {
+      "word": "hard-working",
+      "cn": "勤奋的"
+    },
+    {
+      "word": "vegetarian",
+      "cn": "吃素的人"
+    },
+    {
+      "word": "noise",
+      "cn": "声音"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "unit": "bathroom-things",
+  "points": [
+    {
+      "id": "bathroom-things.g1",
+      "title": "a bar / bottle / tube / roll of：一块、一瓶、一管、一卷",
+      "explain": "牙膏、肥皂、洗发水、卫生纸一般当不可数名词用，不说 two soaps、two shampoos。要数，就先说装它的东西或它的形状：瓶装用 bottle，牙膏用 tube，香皂用 bar，成卷的用 roll。数量大于一时，-s 加在前面的词上：two tubes of toothpaste。",
+      "pattern": "数字 + bar(s) / bottle(s) / tube(s) / roll(s) + of + 不可数名词",
+      "examples": [
+        {
+          "en": "Dad has three bars of soap in his bag.",
+          "cn": "爸爸包里有三块肥皂。"
+        },
+        {
+          "en": "This roll of paper is for the kitchen.",
+          "cn": "这卷纸是厨房用的。"
+        },
+        {
+          "en": "I'd like a small bottle of conditioner.",
+          "cn": "我想要一小瓶护发素。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I need two toothpastes.",
+          "right": "I need two tubes of toothpaste.",
+          "why": "toothpaste 不可数，要借 tube 来数。"
+        },
+        {
+          "wrong": "two bottle of shampoos",
+          "right": "two bottles of shampoo",
+          "why": "-s 加在 bottle 上，shampoo 不变。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bathroom-things.g1.q1",
+          "stem": "I need a ___ of soap.",
+          "cn": "我需要一块香皂。",
+          "options": [
+            "roll",
+            "bar",
+            "tube",
+            "pair"
+          ],
+          "answer": "bar",
+          "explain": "方块的香皂用 bar。"
+        },
+        {
+          "id": "bathroom-things.g1.q2",
+          "stem": "We want two ___ of toilet paper.",
+          "cn": "我们要两卷卫生纸。",
+          "options": [
+            "roll",
+            "rolls",
+            "bars",
+            "tubes"
+          ],
+          "answer": "rolls",
+          "explain": "两卷，roll 要加 -s。"
+        },
+        {
+          "id": "bathroom-things.g1.q3",
+          "stem": "She has three bottles of ___.",
+          "cn": "她有三瓶洗发水。",
+          "options": [
+            "shampoo",
+            "shampoos",
+            "a shampoo",
+            "the shampoos"
+          ],
+          "answer": "shampoo",
+          "explain": "shampoo 在这里不可数，of 后面用原样。"
+        }
+      ],
+      "related": [
+        "可数不可数名词",
+        "数量词"
+      ]
+    },
+    {
+      "id": "bathroom-things.g2",
+      "title": "some + 不可数名词",
+      "explain": "不说具体数量，只说“一些、一点”，用 some：some soap、some toothpaste。后面的词不加 -s，前面也不再加 a。中文常常不说“一些”，英语里的 some 却很常用。否定句和疑问句一般换成 any：We don't have any soap.",
+      "pattern": "some / any + 不可数名词",
+      "examples": [
+        {
+          "en": "The baby has some cream on his nose.",
+          "cn": "宝宝鼻子上有点面霜。"
+        },
+        {
+          "en": "I haven't got any toilet paper here.",
+          "cn": "我这儿没有卫生纸了。"
+        },
+        {
+          "en": "Do they sell any shower gel?",
+          "cn": "他们卖沐浴露吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I need a some soap.",
+          "right": "I need some soap.",
+          "why": "a 和 some 不能一起用。"
+        },
+        {
+          "wrong": "We don't have some shampoo.",
+          "right": "We don't have any shampoo.",
+          "why": "说“没有”时，not 后面用 any。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bathroom-things.g2.q1",
+          "stem": "I have ___ shampoo in my bag.",
+          "cn": "我包里有一点洗发水。",
+          "options": [
+            "a",
+            "an",
+            "some",
+            "many"
+          ],
+          "answer": "some",
+          "explain": "shampoo 不可数，肯定句用 some。"
+        },
+        {
+          "id": "bathroom-things.g2.q2",
+          "stem": "We don't have ___ soap.",
+          "cn": "我们没有肥皂了。",
+          "options": [
+            "any",
+            "some",
+            "a",
+            "no"
+          ],
+          "answer": "any",
+          "explain": "否定句用 any；don't 和 no 不能重复。"
+        },
+        {
+          "id": "bathroom-things.g2.q3",
+          "stem": "I'd like some ___.",
+          "cn": "我想要点护手霜。",
+          "options": [
+            "one hand cream",
+            "hand cream",
+            "a hand cream",
+            "hands cream"
+          ],
+          "answer": "hand cream",
+          "explain": "hand cream 在这里不可数，some 后面直接接它，不再加 a 或 one。"
+        }
+      ],
+      "related": [
+        "some/any",
+        "可数不可数名词"
+      ]
+    },
+    {
+      "id": "bathroom-things.g3",
+      "title": "I need some ... 还是 I need a ...",
+      "explain": "说需要什么，用 I need 加东西，中间不加 to。牙膏、肥皂这类不可数的，用 some；剃须刀、毛巾这类能一件件数的，要一件用 a，要几件用数字或 some 加复数。主语是 he、she 时用 needs。",
+      "pattern": "need + some + 不可数名词 / need + a + 单数名词",
+      "examples": [
+        {
+          "en": "Mum needs some hand cream for work.",
+          "cn": "妈妈上班需要护手霜。"
+        },
+        {
+          "en": "You need a clean towel for the gym.",
+          "cn": "你去健身房得带条干净毛巾。"
+        },
+        {
+          "en": "They need some new bath mats.",
+          "cn": "他们需要几块新的浴室地垫。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I need razor.",
+          "right": "I need a razor.",
+          "why": "razor 能数，单数前面要有 a。"
+        },
+        {
+          "wrong": "I need to some soap.",
+          "right": "I need some soap.",
+          "why": "need 直接接东西；只有接动作时才加 to，如 need to buy。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bathroom-things.g3.q1",
+          "stem": "I need ___ razor.",
+          "cn": "我需要一把剃须刀。",
+          "options": [
+            "some",
+            "a",
+            "an",
+            "any"
+          ],
+          "answer": "a",
+          "explain": "一把剃须刀，可数单数用 a。"
+        },
+        {
+          "id": "bathroom-things.g3.q2",
+          "stem": "He ___ some toothpaste.",
+          "cn": "他需要牙膏。",
+          "options": [
+            "need",
+            "needs",
+            "is need",
+            "needing"
+          ],
+          "answer": "needs",
+          "explain": "he 后面的动词加 -s。"
+        },
+        {
+          "id": "bathroom-things.g3.q3",
+          "stem": "I need ___ toilet paper.",
+          "cn": "我需要一些卫生纸。",
+          "options": [
+            "a",
+            "to",
+            "some",
+            "many"
+          ],
+          "answer": "some",
+          "explain": "toilet paper 不可数，用 some。"
+        }
+      ],
+      "related": [
+        "可数不可数名词",
+        "一般现在时"
+      ]
+    }
+  ]
+}

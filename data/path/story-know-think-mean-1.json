@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "know-think-mean.st1",
+  "unit": "know-think-mean",
+  "title": "Dad's Birthday Riddle",
+  "titleCn": "爸爸的生日谜语",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "mum",
+      "name": "Mum"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It's Mum's birthday. Dad gives her a card, but no gift.",
+      "cn": "今天是妈妈的生日。爸爸给了她一张贺卡，却没有礼物。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Your gift is in this house. Here is a clue!",
+      "cn": "你的礼物就在家里。这是一条线索！"
+    },
+    {
+      "speaker": "mum",
+      "en": "\"I have a face and two hands, but I can't smile.\" What does it mean?",
+      "cn": "“我有一张脸、两只手，却不会笑。”这是什么意思？"
+    },
+    {
+      "speaker": "zoe",
+      "en": "I think it's you, Dad!",
+      "cn": "我觉得是你，爸爸！"
+    },
+    {
+      "speaker": "dad",
+      "en": "No, it isn't! The riddle is quite easy, Zoe.",
+      "cn": "才不是！这个谜语挺容易的，佐伊。"
+    },
+    {
+      "speaker": "mum",
+      "en": "I know! It's a clock!",
+      "cn": "我知道了！是钟！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "They look at every clock in the house, but they can't see a gift.",
+      "cn": "他们把家里的钟都看了一遍，却没看到礼物。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Dad, do you know the right clock?",
+      "cn": "爸爸，你知道是哪个钟吗？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Of course! I think it's the clock in the kitchen. Or in the hallway?",
+      "cn": "当然！我想是厨房那个钟。还是走廊那个？"
+    },
+    {
+      "speaker": "zoe",
+      "en": "You don't remember!",
+      "cn": "你不记得了！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mum looks at Dad's arm and smiles.",
+      "cn": "妈妈看着爸爸的胳膊，笑了。"
+    },
+    {
+      "speaker": "mum",
+      "en": "That's a pretty watch, dear. But I think it's quite small for you.",
+      "cn": "这块手表真漂亮，亲爱的。不过我觉得你戴有点小。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Oh! It has a face and two hands, too. Happy birthday!",
+      "cn": "哦！它也有一张脸和两只手。生日快乐！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "know-think-mean.st1.c1",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "“我有一张脸、两只手，却不会笑。”这是什么意思？",
+        "“我有一张脸、两只手，也会笑。”这是什么意思？",
+        "“我有两张脸、一只手，却不会笑。”这是什么意思？"
+      ],
+      "answer": "“我有一张脸、两只手，却不会笑。”这是什么意思？",
+      "hideLine": 3,
+      "explain": "two hands 是“两只手”，can't smile 是“不会笑”。"
+    },
+    {
+      "id": "know-think-mean.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "妈妈觉得谜底是什么？",
+      "options": [
+        "Dad.",
+        "A clock.",
+        "A card."
+      ],
+      "answer": "A clock.",
+      "explain": "她说 It's a clock。"
+    },
+    {
+      "id": "know-think-mean.st1.c3",
+      "afterLine": 8,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "the right clock?",
+        "know",
+        "Dad, do",
+        "you"
+      ],
+      "answers": [
+        "Dad, do you know the right clock?"
+      ],
+      "hideLine": 8,
+      "explain": "提问用 do 加主语加动词原形 know。"
+    },
+    {
+      "id": "know-think-mean.st1.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "爸爸怎么了？",
+      "options": [
+        "He doesn't remember the place.",
+        "He doesn't know the riddle.",
+        "He doesn't like the gift."
+      ],
+      "answer": "He doesn't remember the place.",
+      "explain": "他一会儿说厨房，一会儿说走廊，佐伊说 You don't remember。"
+    },
+    {
+      "id": "know-think-mean.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "礼物是什么？",
+      "options": [
+        "The clock in the kitchen.",
+        "The watch on Dad's arm.",
+        "The card from Zoe."
+      ],
+      "answer": "The watch on Dad's arm.",
+      "explain": "手表也有“脸”和“手”，爸爸随后说 Happy birthday。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "riddle",
+      "cn": "谜语"
+    },
+    {
+      "word": "clue",
+      "cn": "线索"
+    },
+    {
+      "word": "face",
+      "cn": "脸；钟面"
+    },
+    {
+      "word": "hand",
+      "cn": "手；指针"
+    },
+    {
+      "word": "remember",
+      "cn": "记得"
+    }
+  ]
+}

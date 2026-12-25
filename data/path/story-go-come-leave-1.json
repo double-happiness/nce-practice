@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "id": "go-come-leave.st1",
+  "unit": "go-come-leave",
+  "title": "Grandma's Heavy Bag",
+  "titleCn": "奶奶的重包",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "max",
+      "name": "Max"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Every Tuesday, Grandma leaves the house at two. She always takes a heavy bag.",
+      "cn": "每个星期二，奶奶两点出门。她总是带着一个很重的包。"
+    },
+    {
+      "speaker": "max",
+      "en": "Grandma, where do you go every Tuesday?",
+      "cn": "奶奶，您每个星期二都去哪儿呀？"
+    },
+    {
+      "speaker": "grandma",
+      "en": "I go to town, and I come home at five.",
+      "cn": "我进城去，五点回家。"
+    },
+    {
+      "speaker": "max",
+      "en": "Do you go shopping?",
+      "cn": "您去购物吗？"
+    },
+    {
+      "speaker": "grandma",
+      "en": "No, I don't. And I can't tell you!",
+      "cn": "不是。而且我不能告诉你！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "This Tuesday is a school holiday, so Max goes to town, too.",
+      "cn": "这个星期二学校放假，所以马克斯也进城了。"
+    },
+    {
+      "speaker": "max",
+      "en": "That's her red hat! But this isn't a shop.",
+      "cn": "那是奶奶的红帽子！可这儿不是商店啊。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grandma goes into a big, noisy place. Max goes in, too.",
+      "cn": "奶奶走进一个又大又吵的地方。马克斯也跟了进去。"
+    },
+    {
+      "speaker": "max",
+      "en": "Grandma! Do you go bowling?",
+      "cn": "奶奶！您来打保龄球？"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Yes, every week! My friends come from all over town.",
+      "cn": "对，每个星期都来！我的朋友们从城里各处赶来。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Grandma takes a purple ball from her heavy bag and throws it.",
+      "cn": "奶奶从她那个很重的包里拿出一个紫色的球，扔了出去。"
+    },
+    {
+      "speaker": "max",
+      "en": "Wow, you're great! Can I come with you every Tuesday?",
+      "cn": "哇，您太厉害了！我能每个星期二都跟您来吗？"
+    },
+    {
+      "speaker": "grandma",
+      "en": "Yes, Max. I need a strong boy for my bag!",
+      "cn": "行啊，马克斯。我正缺一个有力气的男孩给我背包呢！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "go-come-leave.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "奶奶几点回家？",
+      "options": [
+        "At two.",
+        "At five.",
+        "At ten."
+      ],
+      "answer": "At five.",
+      "explain": "她说 I come home at five。"
+    },
+    {
+      "id": "go-come-leave.st1.c2",
+      "afterLine": 6,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "这个星期二学校放假，所以马克斯在家睡觉。",
+        "这个星期二学校考试，所以马克斯没有进城。",
+        "这个星期二学校放假，所以马克斯也进城了。"
+      ],
+      "answer": "这个星期二学校放假，所以马克斯也进城了。",
+      "hideLine": 6,
+      "explain": "school holiday 是“学校放假”，goes to town 是“进城”。"
+    },
+    {
+      "id": "go-come-leave.st1.c3",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "奶奶星期二去做什么？",
+      "options": [
+        "She goes bowling.",
+        "She goes shopping.",
+        "She goes swimming."
+      ],
+      "answer": "She goes bowling.",
+      "explain": "马克斯问 Do you go bowling，奶奶回答 Yes, every week。"
+    },
+    {
+      "id": "go-come-leave.st1.c4",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "奶奶的包为什么重？",
+      "options": [
+        "Books are in it.",
+        "A ball is in it.",
+        "Her lunch is in it."
+      ],
+      "answer": "A ball is in it.",
+      "explain": "她从包里拿出一个紫色的球。"
+    },
+    {
+      "id": "go-come-leave.st1.c5",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "with you",
+        "every Tuesday?",
+        "come",
+        "Can I"
+      ],
+      "answers": [
+        "Can I come with you every Tuesday?"
+      ],
+      "hideLine": 12,
+      "explain": "Can I 后面用动词原形，时间放在最后。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "leave",
+      "cn": "离开"
+    },
+    {
+      "word": "town",
+      "cn": "城里"
+    },
+    {
+      "word": "heavy",
+      "cn": "重的"
+    },
+    {
+      "word": "bowling",
+      "cn": "保龄球"
+    },
+    {
+      "word": "strong",
+      "cn": "有力气的"
+    }
+  ]
+}

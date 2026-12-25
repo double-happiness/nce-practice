@@ -1,0 +1,1967 @@
+{
+  "format": 1,
+  "id": "quiz-night",
+  "title": "知识竞赛之夜",
+  "cefr": "A1",
+  "grammar": [
+    "复习一般疑问句：Is ...? / Do ...? / Does ...? / Can ...?",
+    "复习 which + 名词，以及 how many / much / long / often / old。",
+    "疑问词放句首，后面跟 do / does / be / can，再说主语。"
+  ],
+  "words": [
+    {
+      "word": "planet",
+      "pos": "n.",
+      "cn": "行星",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "continent",
+      "pos": "n.",
+      "cn": "大洲；大陆",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "ocean",
+      "pos": "n.",
+      "cn": "大洋；海洋",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "insect",
+      "pos": "n.",
+      "cn": "昆虫",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "spider",
+      "pos": "n.",
+      "cn": "蜘蛛",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "desert",
+      "pos": "n.",
+      "cn": "沙漠",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "tie-break",
+      "pos": "n.",
+      "cn": "加赛；决胜题",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "quiz",
+      "pos": "n.",
+      "cn": "知识竞赛",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "question",
+      "pos": "n.",
+      "cn": "问题；题目",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "answer",
+      "pos": "n.",
+      "cn": "答案",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "team",
+      "pos": "n.",
+      "cn": "队；团队",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "winner",
+      "pos": "n.",
+      "cn": "获胜者",
+      "level": 3,
+      "srs": true
+    },
+    {
+      "word": "leg",
+      "pos": "n.",
+      "cn": "腿",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "capital",
+      "pos": "n.",
+      "cn": "首都",
+      "level": 4,
+      "srs": true
+    },
+    {
+      "word": "which",
+      "pos": "pron.",
+      "cn": "哪一个；哪些",
+      "level": 1,
+      "srs": false
+    },
+    {
+      "word": "point",
+      "pos": "n.",
+      "cn": "分数；得分",
+      "level": 4,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "quiz night",
+      "cn": "竞赛之夜",
+      "level": 2
+    },
+    {
+      "en": "which planet",
+      "cn": "哪颗行星",
+      "level": 1
+    },
+    {
+      "en": "how many legs",
+      "cn": "几条腿",
+      "level": 1
+    },
+    {
+      "en": "in the desert",
+      "cn": "在沙漠里",
+      "level": 2
+    },
+    {
+      "en": "the right answer",
+      "cn": "正确答案",
+      "level": 2
+    },
+    {
+      "en": "true or false",
+      "cn": "对还是错",
+      "level": 4
+    },
+    {
+      "en": "question six",
+      "cn": "第六题",
+      "level": 3
+    },
+    {
+      "en": "nine points",
+      "cn": "九分",
+      "level": 4
+    },
+    {
+      "en": "time for",
+      "cn": "该……的时候",
+      "level": 4
+    }
+  ],
+  "sentences": [
+    {
+      "id": "quiz-night.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Which planet is red?",
+      "cn": "哪颗行星是红色的？",
+      "altEn": [
+        "What planet is red?",
+        "Which is the red planet?",
+        "Which planet is the red one?"
+      ],
+      "avoid": [],
+      "target": [
+        "which",
+        "planet",
+        "which planet"
+      ],
+      "reviewWords": [
+        "planet"
+      ],
+      "tiles": [
+        "which",
+        "planet",
+        "is",
+        "red"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ planet is red?",
+        "answer": "Which",
+        "distractors": [
+          "Who",
+          "How",
+          "Where"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "Is a spider an insect?",
+      "cn": "蜘蛛是昆虫吗？",
+      "altEn": [
+        "Are spiders insects?",
+        "Is the spider an insect?"
+      ],
+      "avoid": [],
+      "target": [
+        "spider",
+        "insect"
+      ],
+      "reviewWords": [
+        "spider",
+        "insect"
+      ],
+      "tiles": [
+        "is",
+        "a",
+        "spider",
+        "an",
+        "insect"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ a spider an insect?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "No, a spider isn't an insect.",
+      "cn": "不，蜘蛛不是昆虫。",
+      "altEn": [
+        "No, spiders aren't insects.",
+        "No, the spider isn't an insect."
+      ],
+      "avoid": [],
+      "target": [
+        "spider",
+        "insect"
+      ],
+      "reviewWords": [
+        "spider",
+        "insect"
+      ],
+      "tiles": [
+        "no",
+        "a",
+        "spider",
+        "isn't",
+        "an",
+        "insect"
+      ],
+      "extraTiles": [
+        "doesn't",
+        "don't"
+      ],
+      "cloze": {
+        "stem": "No, a spider ___ an insect.",
+        "answer": "isn't",
+        "distractors": [
+          "doesn't",
+          "aren't",
+          "can't"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "How many legs does a spider have?",
+      "cn": "蜘蛛有几条腿？",
+      "altEn": [
+        "How many legs do spiders have?",
+        "How many legs has a spider got?",
+        "How many legs have spiders got?"
+      ],
+      "avoid": [],
+      "target": [
+        "leg",
+        "spider",
+        "how many legs"
+      ],
+      "reviewWords": [
+        "leg",
+        "spider"
+      ],
+      "tiles": [
+        "how",
+        "many",
+        "legs",
+        "does",
+        "a",
+        "spider",
+        "have"
+      ],
+      "extraTiles": [
+        "much",
+        "do"
+      ],
+      "cloze": {
+        "stem": "How ___ legs does a spider have?",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "often",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is Africa a continent or a country?",
+      "cn": "非洲是大洲还是国家？",
+      "altEn": [
+        "Is Africa a country or a continent?"
+      ],
+      "avoid": [],
+      "target": [
+        "continent"
+      ],
+      "reviewWords": [
+        "continent"
+      ],
+      "tiles": [
+        "is",
+        "Africa",
+        "a",
+        "continent",
+        "or",
+        "a",
+        "country"
+      ],
+      "extraTiles": [
+        "does",
+        "but"
+      ],
+      "cloze": {
+        "stem": "Is Africa a continent ___ a country?",
+        "answer": "or",
+        "distractors": [
+          "but",
+          "so",
+          "because"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Are you ready for the quiz?",
+      "cn": "你们准备好参加竞赛了吗？",
+      "altEn": [
+        "Are you all ready for the quiz?"
+      ],
+      "avoid": [],
+      "target": [
+        "quiz"
+      ],
+      "reviewWords": [
+        "quiz"
+      ],
+      "tiles": [
+        "are",
+        "you",
+        "ready",
+        "for",
+        "the",
+        "quiz"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you ready for the quiz?",
+        "answer": "Are",
+        "distractors": [
+          "Do",
+          "Is",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "What is our team's name?",
+      "cn": "我们队叫什么名字？",
+      "altEn": [
+        "What is our team called?",
+        "What's the name of our team?"
+      ],
+      "avoid": [],
+      "target": [
+        "team"
+      ],
+      "reviewWords": [
+        "team"
+      ],
+      "tiles": [
+        "what",
+        "is",
+        "our",
+        "team's",
+        "name"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What is our team's ___?",
+        "answer": "name",
+        "distractors": [
+          "named",
+          "call",
+          "names"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Can all insects fly?",
+      "cn": "所有的昆虫都会飞吗？",
+      "altEn": [
+        "Do all insects fly?",
+        "Can all the insects fly?",
+        "Can every insect fly?"
+      ],
+      "avoid": [],
+      "target": [
+        "insect"
+      ],
+      "reviewWords": [
+        "insect"
+      ],
+      "tiles": [
+        "can",
+        "all",
+        "insects",
+        "fly"
+      ],
+      "extraTiles": [
+        "are",
+        "flies"
+      ],
+      "cloze": {
+        "stem": "___ all insects fly?",
+        "answer": "Can",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is the moon a planet?",
+      "cn": "月亮是行星吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "planet"
+      ],
+      "reviewWords": [
+        "planet"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "moon",
+        "a",
+        "planet"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ the moon a planet?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "The Sahara is a hot desert.",
+      "cn": "撒哈拉是一片炎热的沙漠。",
+      "altEn": [
+        "The Sahara is a very hot desert."
+      ],
+      "avoid": [],
+      "target": [
+        "desert"
+      ],
+      "reviewWords": [
+        "desert"
+      ],
+      "tiles": [
+        "the",
+        "Sahara",
+        "is",
+        "a",
+        "hot",
+        "desert"
+      ],
+      "extraTiles": [
+        "an",
+        "are"
+      ],
+      "cloze": {
+        "stem": "The Sahara is a hot ___.",
+        "answer": "desert",
+        "distractors": [
+          "ocean",
+          "planet",
+          "insect"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "What continent is Egypt in?",
+      "cn": "埃及在哪个大洲？",
+      "altEn": [
+        "Which continent is Egypt in?",
+        "In which continent is Egypt?",
+        "On which continent is Egypt?",
+        "Which continent is Egypt on?",
+        "What continent is Egypt on?"
+      ],
+      "avoid": [],
+      "target": [
+        "continent"
+      ],
+      "reviewWords": [
+        "continent"
+      ],
+      "tiles": [
+        "what",
+        "continent",
+        "is",
+        "Egypt",
+        "in"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What ___ is Egypt in?",
+        "answer": "continent",
+        "distractors": [
+          "planet",
+          "ocean",
+          "insect"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "How many continents can you name?",
+      "cn": "你能说出几个大洲？",
+      "altEn": [
+        "How many continents do you know?"
+      ],
+      "avoid": [],
+      "target": [
+        "continent"
+      ],
+      "reviewWords": [
+        "continent"
+      ],
+      "tiles": [
+        "how",
+        "many",
+        "continents",
+        "can",
+        "you",
+        "name"
+      ],
+      "extraTiles": [
+        "much",
+        "do"
+      ],
+      "cloze": {
+        "stem": "How ___ continents can you name?",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "often",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "Does every planet have a moon?",
+      "cn": "每颗行星都有卫星吗？",
+      "altEn": [
+        "Do all planets have a moon?",
+        "Do all the planets have moons?",
+        "Do all planets have moons?",
+        "Has every planet got a moon?"
+      ],
+      "avoid": [],
+      "target": [
+        "planet"
+      ],
+      "reviewWords": [
+        "planet"
+      ],
+      "tiles": [
+        "does",
+        "every",
+        "planet",
+        "have",
+        "a",
+        "moon"
+      ],
+      "extraTiles": [
+        "is",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Does every planet ___ a moon?",
+        "answer": "have",
+        "distractors": [
+          "has",
+          "having",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Do penguins live in the desert?",
+      "cn": "企鹅生活在沙漠里吗？",
+      "altEn": [
+        "Do penguins live in deserts?",
+        "Do penguins live in a desert?",
+        "Do any penguins live in the desert?"
+      ],
+      "avoid": [],
+      "target": [
+        "desert",
+        "in the desert"
+      ],
+      "reviewWords": [
+        "desert"
+      ],
+      "tiles": [
+        "do",
+        "penguins",
+        "live",
+        "in",
+        "the",
+        "desert"
+      ],
+      "extraTiles": [
+        "are",
+        "lives"
+      ],
+      "cloze": {
+        "stem": "___ penguins live in the desert?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Is",
+          "Does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "Which insect makes honey?",
+      "cn": "哪种昆虫会酿蜜？",
+      "altEn": [
+        "What insect makes honey?",
+        "Which insects make honey?",
+        "Which insect can make honey?"
+      ],
+      "avoid": [],
+      "target": [
+        "which",
+        "insect"
+      ],
+      "reviewWords": [
+        "insect"
+      ],
+      "tiles": [
+        "which",
+        "insect",
+        "makes",
+        "honey"
+      ],
+      "extraTiles": [
+        "do",
+        "make"
+      ],
+      "cloze": {
+        "stem": "Which insect ___ honey?",
+        "answer": "makes",
+        "distractors": [
+          "make",
+          "to make",
+          "making"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can spiders swim?",
+      "cn": "蜘蛛会游泳吗？",
+      "altEn": [
+        "Can a spider swim?",
+        "Do spiders swim?",
+        "Do spiders know how to swim?"
+      ],
+      "avoid": [],
+      "target": [
+        "spider"
+      ],
+      "reviewWords": [
+        "spider"
+      ],
+      "tiles": [
+        "can",
+        "spiders",
+        "swim"
+      ],
+      "extraTiles": [
+        "are",
+        "swims"
+      ],
+      "cloze": {
+        "stem": "Can spiders ___?",
+        "answer": "swim",
+        "distractors": [
+          "swims",
+          "swimming",
+          "to swim"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "How long is the quiz?",
+      "cn": "竞赛有多长时间？",
+      "altEn": [
+        "How long does the quiz take?",
+        "How long does the quiz last?",
+        "How long is this quiz?"
+      ],
+      "avoid": [],
+      "target": [
+        "quiz"
+      ],
+      "reviewWords": [
+        "quiz"
+      ],
+      "tiles": [
+        "how",
+        "long",
+        "is",
+        "the",
+        "quiz"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "How ___ is the quiz?",
+        "answer": "long",
+        "distractors": [
+          "many",
+          "time",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "Which team has the right answer?",
+      "cn": "哪个队的答案是对的？",
+      "altEn": [
+        "Which team's answer is right?",
+        "What team has the right answer?",
+        "Which team has got the right answer?",
+        "Which team has the correct answer?"
+      ],
+      "avoid": [],
+      "target": [
+        "which",
+        "team",
+        "answer",
+        "the right answer"
+      ],
+      "reviewWords": [
+        "team",
+        "answer"
+      ],
+      "tiles": [
+        "which",
+        "team",
+        "has",
+        "the",
+        "right",
+        "answer"
+      ],
+      "extraTiles": [
+        "have",
+        "do"
+      ],
+      "cloze": {
+        "stem": "___ has the right answer?",
+        "answer": "Which team",
+        "distractors": [
+          "Team which",
+          "Who team",
+          "How team"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is Brazil near an ocean?",
+      "cn": "巴西靠近大洋吗？",
+      "altEn": [
+        "Is Brazil by an ocean?",
+        "Is Brazil next to an ocean?",
+        "Is Brazil close to an ocean?",
+        "Is Brazil near the ocean?"
+      ],
+      "avoid": [],
+      "target": [
+        "ocean"
+      ],
+      "reviewWords": [
+        "ocean"
+      ],
+      "tiles": [
+        "is",
+        "Brazil",
+        "near",
+        "an",
+        "ocean"
+      ],
+      "extraTiles": [
+        "does",
+        "a"
+      ],
+      "cloze": {
+        "stem": "Is Brazil near an ___?",
+        "answer": "ocean",
+        "distractors": [
+          "insect",
+          "desert",
+          "oceans"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "How often is quiz night here?",
+      "cn": "这里多久办一次竞赛之夜？",
+      "altEn": [
+        "How often do you have quiz night here?",
+        "How often do you have a quiz night here?",
+        "How often are the quiz nights here?",
+        "How often is there a quiz night here?"
+      ],
+      "avoid": [],
+      "target": [
+        "quiz",
+        "quiz night"
+      ],
+      "reviewWords": [
+        "quiz"
+      ],
+      "tiles": [
+        "how",
+        "often",
+        "is",
+        "quiz",
+        "night",
+        "here"
+      ],
+      "extraTiles": [
+        "many",
+        "does"
+      ],
+      "cloze": {
+        "stem": "How ___ is quiz night here?",
+        "answer": "often",
+        "distractors": [
+          "many",
+          "much",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "What do most spiders eat?",
+      "cn": "大多数蜘蛛吃什么？",
+      "altEn": [
+        "What do most of the spiders eat?",
+        "What food do most spiders eat?"
+      ],
+      "avoid": [],
+      "target": [
+        "spider"
+      ],
+      "reviewWords": [
+        "spider"
+      ],
+      "tiles": [
+        "what",
+        "do",
+        "most",
+        "spiders",
+        "eat"
+      ],
+      "extraTiles": [
+        "are",
+        "eats"
+      ],
+      "cloze": {
+        "stem": "What ___ most spiders eat?",
+        "answer": "do",
+        "distractors": [
+          "does",
+          "are",
+          "is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "How old is our planet?",
+      "cn": "我们的星球多少岁了？",
+      "altEn": [
+        "How old is this planet?",
+        "How old is the Earth?",
+        "How old is Earth?"
+      ],
+      "avoid": [],
+      "target": [
+        "planet"
+      ],
+      "reviewWords": [
+        "planet"
+      ],
+      "tiles": [
+        "how",
+        "old",
+        "is",
+        "our",
+        "planet"
+      ],
+      "extraTiles": [
+        "many",
+        "does"
+      ],
+      "cloze": {
+        "stem": "How ___ is our planet?",
+        "answer": "old",
+        "distractors": [
+          "many",
+          "often",
+          "year"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s03",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "Is the Gobi Desert in Asia?",
+      "cn": "戈壁沙漠在亚洲吗？",
+      "altEn": [
+        "Is the Gobi in Asia?"
+      ],
+      "avoid": [],
+      "target": [
+        "desert"
+      ],
+      "reviewWords": [
+        "desert"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "Gobi",
+        "Desert",
+        "in",
+        "Asia"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ the Gobi Desert in Asia?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Do",
+          "Are"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s04",
+      "level": 3,
+      "use": "dictation",
+      "ch": null,
+      "en": "Which animals live in the desert?",
+      "cn": "哪些动物生活在沙漠里？",
+      "altEn": [
+        "What animals live in the desert?",
+        "Which animals live in deserts?",
+        "What animals live in deserts?",
+        "Which animals live in a desert?"
+      ],
+      "avoid": [],
+      "target": [
+        "which",
+        "desert",
+        "in the desert"
+      ],
+      "reviewWords": [
+        "desert"
+      ],
+      "tiles": [
+        "which",
+        "animals",
+        "live",
+        "in",
+        "the",
+        "desert"
+      ],
+      "extraTiles": [
+        "lives",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Which ___ live in the desert?",
+        "answer": "animals",
+        "distractors": [
+          "animal",
+          "planet",
+          "ocean"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "How many questions are in the tie-break?",
+      "cn": "加赛有几道题？",
+      "altEn": [
+        "How many questions are there in the tie-break?",
+        "How many questions does the tie-break have?",
+        "How many tie-break questions are there?"
+      ],
+      "avoid": [],
+      "target": [
+        "question",
+        "tie-break"
+      ],
+      "reviewWords": [
+        "question",
+        "tie-break"
+      ],
+      "tiles": [
+        "how",
+        "many",
+        "questions",
+        "are",
+        "in",
+        "the",
+        "tie-break"
+      ],
+      "extraTiles": [
+        "is",
+        "much"
+      ],
+      "cloze": {
+        "stem": "How ___ questions are in the tie-break?",
+        "answer": "many",
+        "distractors": [
+          "much",
+          "often",
+          "any"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": "dictation",
+      "en": "Who knows the answer to question six?",
+      "cn": "谁知道第六题的答案？",
+      "altEn": [
+        "Who knows the answer to the sixth question?",
+        "Who has the answer to question six?",
+        "Who knows the answer for question six?"
+      ],
+      "avoid": [],
+      "target": [
+        "answer",
+        "question",
+        "question six"
+      ],
+      "reviewWords": [
+        "answer",
+        "question"
+      ],
+      "tiles": [
+        "who",
+        "knows",
+        "the",
+        "answer",
+        "to",
+        "question",
+        "six"
+      ],
+      "extraTiles": [
+        "know",
+        "do"
+      ],
+      "cloze": {
+        "stem": "Who ___ the answer to question six?",
+        "answer": "knows",
+        "distractors": [
+          "know",
+          "to know",
+          "knowing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Can we change our answer now?",
+      "cn": "我们现在能改答案吗？",
+      "altEn": [
+        "Can we change our answers now?",
+        "Now can we change our answer?",
+        "Could we change our answer now?",
+        "May we change our answer now?",
+        "Can we now change our answer?"
+      ],
+      "avoid": [],
+      "target": [
+        "answer"
+      ],
+      "reviewWords": [
+        "answer"
+      ],
+      "tiles": [
+        "can",
+        "we",
+        "change",
+        "our",
+        "answer",
+        "now"
+      ],
+      "extraTiles": [
+        "are",
+        "we're"
+      ],
+      "cloze": {
+        "stem": "Can we ___ our answer now?",
+        "answer": "change",
+        "distractors": [
+          "changes",
+          "to change",
+          "changing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Do all insects have six legs?",
+      "cn": "所有昆虫都有六条腿吗？",
+      "altEn": [
+        "Do all the insects have six legs?",
+        "Does every insect have six legs?",
+        "Have all insects got six legs?"
+      ],
+      "avoid": [],
+      "target": [
+        "insect",
+        "leg"
+      ],
+      "reviewWords": [
+        "insect",
+        "leg"
+      ],
+      "tiles": [
+        "do",
+        "all",
+        "insects",
+        "have",
+        "six",
+        "legs"
+      ],
+      "extraTiles": [
+        "are",
+        "has"
+      ],
+      "cloze": {
+        "stem": "___ all insects have six legs?",
+        "answer": "Do",
+        "distractors": [
+          "Are",
+          "Does",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "What is the big ocean near Japan?",
+      "cn": "日本附近的那个大洋叫什么？",
+      "altEn": [
+        "What is the big ocean near Japan called?",
+        "Which big ocean is near Japan?",
+        "What's the name of the big ocean near Japan?",
+        "Which is the big ocean near Japan?",
+        "Which ocean is near Japan?"
+      ],
+      "avoid": [],
+      "target": [
+        "ocean"
+      ],
+      "reviewWords": [
+        "ocean"
+      ],
+      "tiles": [
+        "what",
+        "is",
+        "the",
+        "big",
+        "ocean",
+        "near",
+        "Japan"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What is the big ___ near Japan?",
+        "answer": "ocean",
+        "distractors": [
+          "planet",
+          "desert",
+          "insect"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Does the winner get a gift?",
+      "cn": "获胜者有礼物吗？",
+      "altEn": [
+        "Does the winner get a present?",
+        "Is there a gift for the winner?",
+        "Do the winners get a gift?"
+      ],
+      "avoid": [],
+      "target": [
+        "winner"
+      ],
+      "reviewWords": [
+        "winner"
+      ],
+      "tiles": [
+        "does",
+        "the",
+        "winner",
+        "get",
+        "a",
+        "gift"
+      ],
+      "extraTiles": [
+        "is",
+        "gets"
+      ],
+      "cloze": {
+        "stem": "Does the winner ___ a gift?",
+        "answer": "get",
+        "distractors": [
+          "gets",
+          "to get",
+          "getting"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s01",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Which continent has no countries?",
+      "cn": "哪个大洲没有国家？",
+      "altEn": [
+        "Which continent doesn't have any countries?",
+        "What continent has no countries?",
+        "Which continent doesn't have countries?",
+        "Which continent has no country?",
+        "Which continent has got no countries?"
+      ],
+      "avoid": [],
+      "target": [
+        "which",
+        "continent"
+      ],
+      "reviewWords": [
+        "continent"
+      ],
+      "tiles": [
+        "which",
+        "continent",
+        "has",
+        "no",
+        "countries"
+      ],
+      "extraTiles": [
+        "have",
+        "not"
+      ],
+      "cloze": {
+        "stem": "Which continent ___ no countries?",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "is",
+          "having"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "Is it time for the tie-break?",
+      "cn": "该加赛了吗？",
+      "altEn": [
+        "Is it time for a tie-break?",
+        "Is it tie-break time?"
+      ],
+      "avoid": [],
+      "target": [
+        "tie-break",
+        "time for"
+      ],
+      "reviewWords": [
+        "tie-break"
+      ],
+      "tiles": [
+        "is",
+        "it",
+        "time",
+        "for",
+        "the",
+        "tie-break"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "___ it time for the tie-break?",
+        "answer": "Is",
+        "distractors": [
+          "Does",
+          "Are",
+          "Can"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s03",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Both teams have nine points, so we need a tie-break.",
+      "cn": "两队都是九分，所以需要加赛。",
+      "altEn": [
+        "Both teams have nine points, so we have to have a tie-break.",
+        "The two teams both have nine points, so we need a tie-break.",
+        "Both teams have got nine points, so we need a tie-break."
+      ],
+      "avoid": [],
+      "target": [
+        "team",
+        "point",
+        "tie-break",
+        "nine points"
+      ],
+      "reviewWords": [
+        "team",
+        "point",
+        "tie-break"
+      ],
+      "tiles": [
+        "both",
+        "teams",
+        "have",
+        "nine",
+        "points",
+        "so",
+        "we",
+        "need",
+        "a",
+        "tie-break"
+      ],
+      "extraTiles": [
+        "but",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Both teams have nine points, ___ we need a tie-break.",
+        "answer": "so",
+        "distractors": [
+          "but",
+          "or",
+          "because"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s04",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "Is the answer true or false?",
+      "cn": "这个答案是对还是错？",
+      "altEn": [
+        "Is this answer true or false?",
+        "Is the answer right or wrong?",
+        "Is this answer right or wrong?",
+        "Is the answer false or true?"
+      ],
+      "avoid": [],
+      "target": [
+        "answer",
+        "true or false"
+      ],
+      "reviewWords": [
+        "answer"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "answer",
+        "true",
+        "or",
+        "false"
+      ],
+      "extraTiles": [
+        "does",
+        "but"
+      ],
+      "cloze": {
+        "stem": "Is the answer true ___ false?",
+        "answer": "or",
+        "distractors": [
+          "but",
+          "so",
+          "because"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "Why do most spiders have eight eyes?",
+      "cn": "为什么大多数蜘蛛有八只眼睛？",
+      "altEn": [
+        "Why have most spiders got eight eyes?",
+        "Why do most of the spiders have eight eyes?"
+      ],
+      "avoid": [],
+      "target": [
+        "spider"
+      ],
+      "reviewWords": [
+        "spider"
+      ],
+      "tiles": [
+        "why",
+        "do",
+        "most",
+        "spiders",
+        "have",
+        "eight",
+        "eyes"
+      ],
+      "extraTiles": [
+        "are",
+        "has"
+      ],
+      "cloze": {
+        "stem": "Why ___ have eight eyes?",
+        "answer": "do most spiders",
+        "distractors": [
+          "most spiders do",
+          "does most spiders",
+          "are most spiders"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "Which planet is blue and has only one moon?",
+      "cn": "哪颗行星是蓝色的，而且只有一颗卫星？",
+      "altEn": [
+        "Which planet is blue and only has one moon?",
+        "What planet is blue and has only one moon?",
+        "Which planet is blue and has just one moon?",
+        "Which blue planet has only one moon?",
+        "Which planet has only one moon and is blue?",
+        "Which planet is blue and has one moon only?"
+      ],
+      "avoid": [],
+      "target": [
+        "which",
+        "planet",
+        "which planet"
+      ],
+      "reviewWords": [
+        "planet"
+      ],
+      "tiles": [
+        "which",
+        "planet",
+        "is",
+        "blue",
+        "and",
+        "has",
+        "only",
+        "one",
+        "moon"
+      ],
+      "extraTiles": [
+        "have",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Which planet is blue and ___ only one moon?",
+        "answer": "has",
+        "distractors": [
+          "have",
+          "is",
+          "does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s07",
+      "level": 4,
+      "use": "build",
+      "ch": "dictation",
+      "en": "We know the insect, but not its name.",
+      "cn": "我们认得这种昆虫，但不知道它的名字。",
+      "altEn": [
+        "We know this insect, but we don't know its name.",
+        "We know this insect, but not its name.",
+        "We know the insect, but we don't know its name.",
+        "We know that insect, but not its name."
+      ],
+      "avoid": [],
+      "target": [
+        "insect"
+      ],
+      "reviewWords": [
+        "insect"
+      ],
+      "tiles": [
+        "we",
+        "know",
+        "the",
+        "insect",
+        "but",
+        "not",
+        "its",
+        "name"
+      ],
+      "extraTiles": [
+        "it's",
+        "knows"
+      ],
+      "cloze": {
+        "stem": "We know the insect, but not ___ name.",
+        "answer": "its",
+        "distractors": [
+          "it",
+          "it's",
+          "he"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s08",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "Who can spell the capital of Egypt?",
+      "cn": "谁能拼出埃及首都的名字？",
+      "altEn": [
+        "Who can spell the name of Egypt's capital?",
+        "Who can spell the name of the capital of Egypt?",
+        "Who can spell Egypt's capital?",
+        "Who knows how to spell the capital of Egypt?"
+      ],
+      "avoid": [],
+      "target": [
+        "capital"
+      ],
+      "reviewWords": [
+        "capital"
+      ],
+      "tiles": [
+        "who",
+        "can",
+        "spell",
+        "the",
+        "capital",
+        "of",
+        "Egypt"
+      ],
+      "extraTiles": [
+        "does",
+        "spells"
+      ],
+      "cloze": {
+        "stem": "Who can ___ the capital of Egypt?",
+        "answer": "spell",
+        "distractors": [
+          "spells",
+          "to spell",
+          "spelling"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "How much time do we have for each question?",
+      "cn": "每道题我们有多少时间？",
+      "altEn": [
+        "How long do we have for each question?",
+        "How much time do we have for every question?",
+        "How much time do we get for each question?",
+        "For each question, how much time do we have?",
+        "How long do we have for every question?"
+      ],
+      "avoid": [],
+      "target": [
+        "question"
+      ],
+      "reviewWords": [
+        "question"
+      ],
+      "tiles": [
+        "how",
+        "much",
+        "time",
+        "do",
+        "we",
+        "have",
+        "for",
+        "each",
+        "question"
+      ],
+      "extraTiles": [
+        "many",
+        "are"
+      ],
+      "cloze": {
+        "stem": "How ___ time do we have for each question?",
+        "answer": "much",
+        "distractors": [
+          "many",
+          "often",
+          "long"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "quiz-night.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": "dictation",
+      "en": "Are you good at science or history?",
+      "cn": "你擅长科学还是历史？",
+      "altEn": [
+        "Are you good at history or science?",
+        "Are you good at science or at history?"
+      ],
+      "avoid": [],
+      "target": [],
+      "reviewWords": [],
+      "tiles": [
+        "are",
+        "you",
+        "good",
+        "at",
+        "science",
+        "or",
+        "history"
+      ],
+      "extraTiles": [
+        "do",
+        "is"
+      ],
+      "cloze": {
+        "stem": "___ you good at science or history?",
+        "answer": "Are",
+        "distractors": [
+          "Do",
+          "Can",
+          "Is"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

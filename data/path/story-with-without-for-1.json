@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "id": "with-without-for.st1",
+  "unit": "with-without-for",
+  "title": "Tea without Tea",
+  "titleCn": "没有茶的茶",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "waiter",
+      "name": "Waiter"
+    },
+    {
+      "id": "oscar",
+      "name": "Oscar"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It's a quiet morning at the café. Oscar comes in with a big basket.",
+      "cn": "咖啡馆的早晨很安静，奥斯卡提着一个大篮子走了进来。"
+    },
+    {
+      "speaker": "waiter",
+      "en": "Good morning! Would you like a coffee?",
+      "cn": "早上好！您要咖啡吗？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "No, thank you. A cup of tea without milk, please.",
+      "cn": "不用，谢谢。请给我一杯不加牛奶的茶。"
+    },
+    {
+      "speaker": "waiter",
+      "en": "Of course. Would you like it with sugar?",
+      "cn": "好的。要加糖吗？"
+    },
+    {
+      "speaker": "oscar",
+      "en": "No, without sugar. And without tea, please.",
+      "cn": "不，不加糖。也不要茶。"
+    },
+    {
+      "speaker": "waiter",
+      "en": "Tea without tea? That's just hot water!",
+      "cn": "没有茶的茶？那不就是热水吗！"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Yes! How much is it?",
+      "cn": "对！多少钱？"
+    },
+    {
+      "speaker": "waiter",
+      "en": "I don't know. We don't have hot water on the menu.",
+      "cn": "我不知道，我们菜单上没有热水。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then the waiter hears a little cry. It comes from the basket.",
+      "cn": "这时服务员听到小小的哭声，是从篮子里传来的。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "The water isn't for me. It's for my daughter's bottle.",
+      "cn": "水不是给我的，是给我女儿冲奶瓶用的。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "A small baby looks at the waiter and smiles.",
+      "cn": "一个小宝宝看着服务员笑了。"
+    },
+    {
+      "speaker": "waiter",
+      "en": "Hello, little one! The water is free of charge for you.",
+      "cn": "你好呀，小家伙！给你的水不收钱。"
+    },
+    {
+      "speaker": "oscar",
+      "en": "Thank you! And now a muffin and a coffee for me, please!",
+      "cn": "谢谢！现在请给我自己来一个玛芬和一杯咖啡！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "with-without-for.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "奥斯卡要什么样的茶？",
+      "options": [
+        "Tea with milk",
+        "Tea without milk",
+        "Tea with sugar"
+      ],
+      "answer": "Tea without milk",
+      "explain": "without milk 是“不加牛奶”。"
+    },
+    {
+      "id": "with-without-for.st1.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "with sugar?",
+        "you",
+        "Would",
+        "like it"
+      ],
+      "answers": [
+        "Would you like it with sugar?"
+      ],
+      "hideLine": 4,
+      "explain": "Would 提到 you 前面，with sugar 放在最后。"
+    },
+    {
+      "id": "with-without-for.st1.c3",
+      "afterLine": 5,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，不加糖。也不要茶。",
+        "不，不加糖。请给我茶。",
+        "好，要加糖。但不要茶。"
+      ],
+      "answer": "不，不加糖。也不要茶。",
+      "hideLine": 5,
+      "explain": "两个 without 都表示“不加、不要”。"
+    },
+    {
+      "id": "with-without-for.st1.c4",
+      "afterLine": 10,
+      "kind": "choice",
+      "prompt": "热水是给谁的？",
+      "options": [
+        "For Oscar",
+        "For the waiter",
+        "For Oscar's baby"
+      ],
+      "answer": "For Oscar's baby",
+      "explain": "他说是给女儿的奶瓶用的。"
+    },
+    {
+      "id": "with-without-for.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "热水要多少钱？",
+      "options": [
+        "Two pounds",
+        "Nothing",
+        "The waiter doesn't say."
+      ],
+      "answer": "Nothing",
+      "explain": "free of charge 是“不收钱”。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "without",
+      "cn": "没有；不加"
+    },
+    {
+      "word": "menu",
+      "cn": "菜单"
+    },
+    {
+      "word": "cry",
+      "cn": "哭声"
+    },
+    {
+      "word": "bottle",
+      "cn": "瓶子"
+    },
+    {
+      "word": "free of charge",
+      "cn": "免费的"
+    }
+  ]
+}

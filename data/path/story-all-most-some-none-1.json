@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "all-most-some-none.st1",
+  "unit": "all-most-some-none",
+  "title": "No Sweet Tooth Here",
+  "titleCn": "这里没人爱吃甜食",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "zoe",
+      "name": "Zoe"
+    },
+    {
+      "id": "max",
+      "name": "Max"
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Zoe has a survey for her class. It has only one question.",
+      "cn": "佐伊给班里做一个调查，只有一个问题。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Do you have a sweet tooth?",
+      "cn": "你爱吃甜食吗？"
+    },
+    {
+      "speaker": "max",
+      "en": "No, I don't. Sugar is bad for your teeth.",
+      "cn": "不爱。糖对牙齿不好。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She asks all her classmates. Most of them say no.",
+      "cn": "她问了所有同学，大多数人都说不爱吃。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Ninety per cent say no! That's very strange.",
+      "cn": "百分之九十的人说不爱！真奇怪。"
+    },
+    {
+      "speaker": "teacher",
+      "en": "Not many students tell the truth about sugar, Zoe.",
+      "cn": "佐伊，关于糖，说实话的学生可不多。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Zoe has an idea. The next day, she brings a big cake.",
+      "cn": "佐伊有了一个主意。第二天，她带来一个大蛋糕。"
+    },
+    {
+      "speaker": "zoe",
+      "en": "This cake is for my family. Nobody can eat it, OK?",
+      "cn": "这个蛋糕是给我家人的，谁都不能吃，好吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "She leaves the classroom for ten minutes.",
+      "cn": "她离开教室十分钟。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then she comes back. The plate has no cake on it!",
+      "cn": "然后她回来了，盘子上没有蛋糕了！"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Max, you have chocolate on your nose.",
+      "cn": "马克斯，你鼻子上有巧克力。"
+    },
+    {
+      "speaker": "max",
+      "en": "Sorry! But all of us have chocolate on our noses!",
+      "cn": "对不起！可是我们大家鼻子上都有巧克力！"
+    },
+    {
+      "speaker": "zoe",
+      "en": "Great! Now I have the right answer for my chart.",
+      "cn": "太好了！这下我的图表有正确答案了。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "all-most-some-none.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "多少同学说自己不爱吃甜食？",
+      "options": [
+        "All of them",
+        "Most of them",
+        "Not many of them"
+      ],
+      "answer": "Most of them",
+      "explain": "第 4 行说 Most of them say no。"
+    },
+    {
+      "id": "all-most-some-none.st1.c2",
+      "afterLine": 6,
+      "kind": "choice",
+      "prompt": "老师觉得同学们怎么样？",
+      "options": [
+        "Most of them don't tell the truth.",
+        "They all hate sugar.",
+        "They all have bad teeth."
+      ],
+      "answer": "Most of them don't tell the truth.",
+      "explain": "not many 是“不多”，说实话的学生不多。"
+    },
+    {
+      "id": "all-most-some-none.st1.c3",
+      "afterLine": 10,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "然后她回来了，盘子上没有蛋糕了！",
+        "然后她回来了，盘子上有很多蛋糕！",
+        "然后她回来了，桌上没有盘子了！"
+      ],
+      "answer": "然后她回来了，盘子上没有蛋糕了！",
+      "hideLine": 10,
+      "explain": "no cake 是“没有蛋糕”，The plate 是“盘子”。"
+    },
+    {
+      "id": "all-most-some-none.st1.c4",
+      "afterLine": 11,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "have",
+        "chocolate",
+        "you",
+        "Max,",
+        "on your nose."
+      ],
+      "answers": [
+        "Max, you have chocolate on your nose."
+      ],
+      "hideLine": 11,
+      "explain": "先说谁有什么，再说在哪里。"
+    },
+    {
+      "id": "all-most-some-none.st1.c5",
+      "afterLine": 13,
+      "kind": "choice",
+      "prompt": "佐伊现在知道了什么？",
+      "options": [
+        "No students like cake.",
+        "Only Max likes chocolate.",
+        "The whole class has a sweet tooth."
+      ],
+      "answer": "The whole class has a sweet tooth.",
+      "explain": "大家鼻子上都有巧克力，说明都爱吃甜食。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "survey",
+      "cn": "调查"
+    },
+    {
+      "word": "sweet tooth",
+      "cn": "爱吃甜食"
+    },
+    {
+      "word": "per cent",
+      "cn": "百分之……"
+    },
+    {
+      "word": "truth",
+      "cn": "实话"
+    },
+    {
+      "word": "chart",
+      "cn": "图表"
+    }
+  ]
+}

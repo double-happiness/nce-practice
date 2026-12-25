@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "unit": "which-question-word",
+  "points": [
+    {
+      "id": "which-question-word.g1",
+      "title": "which + 名词：哪一个",
+      "explain": "从几个里面选，用 which，后面直接跟名词：which bus、which room。which 和名词要放在一起，整个挪到句首。范围不明确时常用 what；眼前就这几样时用 which。",
+      "pattern": "Which + 名词 + ……?",
+      "examples": [
+        {
+          "en": "Which shirt do you want?",
+          "cn": "你想要哪件衬衫？"
+        },
+        {
+          "en": "Which train goes to London?",
+          "cn": "哪趟火车去伦敦？"
+        },
+        {
+          "en": "Which seat is yours?",
+          "cn": "哪个座位是你的？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Which do you like colour?",
+          "right": "Which colour do you like?",
+          "why": "which 和 colour 要连在一起放句首。"
+        },
+        {
+          "wrong": "Which one bus goes there?",
+          "right": "Which bus goes there?",
+          "why": "which 后面有名词时，不再加 one。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "which-question-word.g1.q1",
+          "stem": "___ is broken?",
+          "cn": "哪把椅子坏了？",
+          "options": [
+            "Chair which",
+            "Which chair",
+            "Which chairs",
+            "How chair"
+          ],
+          "answer": "Which chair",
+          "explain": "which 在前，名词在后；后面是 is，用单数 chair。"
+        },
+        {
+          "id": "which-question-word.g1.q2",
+          "stem": "Which ___ do you want?",
+          "cn": "你想要哪些书？",
+          "options": [
+            "book the",
+            "the books",
+            "books",
+            "of books"
+          ],
+          "answer": "books",
+          "explain": "which 后面直接跟名词，不加 the。"
+        },
+        {
+          "id": "which-question-word.g1.q3",
+          "stem": "___ do you need, the big one or the small one?",
+          "cn": "你需要哪个包，大的还是小的？",
+          "options": [
+            "Which bag",
+            "Who bag",
+            "Bag which",
+            "How bag"
+          ],
+          "answer": "Which bag",
+          "explain": "从两个里面选一个，用 which + 名词。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    },
+    {
+      "id": "which-question-word.g2",
+      "title": "how 加一个词，问得更细",
+      "explain": "how many 问能数的东西有几个，后面用复数；how much 问不可数的量或价钱；how long 问多久；how often 问多久一次；how old 问年龄或年头。先想清楚要问什么，再选后面的词。",
+      "pattern": "How + many / much / long / often / old",
+      "examples": [
+        {
+          "en": "How many plates are in the kitchen?",
+          "cn": "厨房里有几个盘子？"
+        },
+        {
+          "en": "How long is the lesson?",
+          "cn": "这节课多长时间？"
+        },
+        {
+          "en": "How often do you call your mum?",
+          "cn": "你多久给你妈妈打一次电话？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How much people are here?",
+          "right": "How many people are here?",
+          "why": "people 能数，用 many。"
+        },
+        {
+          "wrong": "How long do you go to the gym? Twice a week.",
+          "right": "How often do you go to the gym? Twice a week.",
+          "why": "twice a week 是次数，要用 how often 问。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "which-question-word.g2.q1",
+          "stem": "How ___ is your grandfather? He's ninety.",
+          "cn": "",
+          "options": [
+            "much",
+            "old",
+            "often",
+            "many"
+          ],
+          "answer": "old",
+          "explain": "回答是年龄，用 how old。"
+        },
+        {
+          "id": "which-question-word.g2.q2",
+          "stem": "How ___ do you eat out? Once a month.",
+          "cn": "",
+          "options": [
+            "long",
+            "many",
+            "old",
+            "often"
+          ],
+          "answer": "often",
+          "explain": "回答是“一个月一次”，用 how often。"
+        },
+        {
+          "id": "which-question-word.g2.q3",
+          "stem": "How ___ milk do we need?",
+          "cn": "我们需要多少牛奶？",
+          "options": [
+            "many",
+            "much",
+            "long",
+            "often"
+          ],
+          "answer": "much",
+          "explain": "milk 不可数，用 much。"
+        }
+      ],
+      "related": [
+        "疑问句",
+        "可数不可数"
+      ]
+    },
+    {
+      "id": "which-question-word.g3",
+      "title": "疑问词后面，跟提问的语序",
+      "explain": "疑问词放最前面，后面和一般疑问句一样：do / does / be / can 在主语前面。中文说“我能坐哪儿”，英语先说“哪儿”，再说 can I。如果疑问词本身就是主语，就直接接动词。",
+      "pattern": "疑问词 + do / be / can + 主语 + ……?",
+      "examples": [
+        {
+          "en": "Where can we sit?",
+          "cn": "我们能坐哪儿？"
+        },
+        {
+          "en": "What time does the film start?",
+          "cn": "电影几点开始？"
+        },
+        {
+          "en": "Why are you so happy?",
+          "cn": "你为什么这么高兴？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Where I can park?",
+          "right": "Where can I park?",
+          "why": "can 要放到主语 I 前面。"
+        },
+        {
+          "wrong": "When the shop closes?",
+          "right": "When does the shop close?",
+          "why": "普通动词提问要加 does，后面用原形 close。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "which-question-word.g3.q1",
+          "stem": "Where ___ a ticket?",
+          "cn": "我在哪里能买到票？",
+          "options": [
+            "I can buy",
+            "can buy I",
+            "can I buy",
+            "do I can buy"
+          ],
+          "answer": "can I buy",
+          "explain": "疑问词后面先说 can，再说主语 I。"
+        },
+        {
+          "id": "which-question-word.g3.q2",
+          "stem": "What time ___ open?",
+          "cn": "银行几点开门？",
+          "options": [
+            "does the bank",
+            "the bank does",
+            "is the bank to",
+            "do the bank"
+          ],
+          "answer": "does the bank",
+          "explain": "open 是动词，the bank 是单数，用 does 提问。"
+        },
+        {
+          "id": "which-question-word.g3.q3",
+          "stem": "Why ___ late today?",
+          "cn": "她今天为什么迟到？",
+          "options": [
+            "she is",
+            "does she",
+            "she",
+            "is she"
+          ],
+          "answer": "is she",
+          "explain": "late 是形容词，用 be 提问，is 在 she 前面。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    }
+  ]
+}

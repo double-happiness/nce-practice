@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "weather-today",
+  "points": [
+    {
+      "id": "weather-today.g1",
+      "title": "What's the weather like?：天气怎么样",
+      "explain": "问天气的固定说法是 What's the weather like? 这里的 like 不是“喜欢”，而是“什么样”，不能丢。也可以问 How's the weather?，这时不加 like。想问哪里、什么时候，放在句尾：in Paris、in winter。",
+      "pattern": "What's the weather like + 地点 / 时间?",
+      "examples": [
+        {
+          "en": "What's the weather like in Canada now?",
+          "cn": "加拿大现在天气怎么样？"
+        },
+        {
+          "en": "What's the weather like at night?",
+          "cn": "晚上天气怎么样？"
+        },
+        {
+          "en": "How's the weather this morning?",
+          "cn": "今天早上天气怎么样？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "How's the weather like?",
+          "right": "What's the weather like?",
+          "why": "like 配 What，不配 How；用 How 就去掉 like。"
+        },
+        {
+          "wrong": "What's the weather today?",
+          "right": "What's the weather like today?",
+          "why": "少了句子里的 like。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "weather-today.g1.q1",
+          "stem": "What's the weather ___ in your city?",
+          "cn": "你们城市天气怎么样？",
+          "options": [
+            "like",
+            "likes",
+            "look",
+            "how"
+          ],
+          "answer": "like",
+          "explain": "What's ... like? 问“什么样”。"
+        },
+        {
+          "id": "weather-today.g1.q2",
+          "stem": "___ the weather like in May?",
+          "cn": "五月天气怎么样？",
+          "options": [
+            "How's",
+            "What's",
+            "Who's",
+            "Where's"
+          ],
+          "answer": "What's",
+          "explain": "句子后面有 like，前面用 What's。"
+        },
+        {
+          "id": "weather-today.g1.q3",
+          "stem": "___ the weather today?",
+          "cn": "今天天气怎么样？",
+          "options": [
+            "What's",
+            "Who's",
+            "How's",
+            "Which"
+          ],
+          "answer": "How's",
+          "explain": "句子里没有 like，用 How's。"
+        }
+      ],
+      "related": [
+        "疑问句"
+      ]
+    },
+    {
+      "id": "weather-today.g2",
+      "title": "It's + 形容词：说天气",
+      "explain": "说天气用 it 做主语，这个 it 不翻译：It's cold. 后面接的是形容词，所以是 sunny、windy、snowy，不是 sun、wind、snow。中文说“今天很冷”，把“今天”放前面；英语说 It's cold today.",
+      "pattern": "It's + 形容词 (+ 地点 / 时间)",
+      "examples": [
+        {
+          "en": "It's windy on the beach.",
+          "cn": "海滩上风很大。"
+        },
+        {
+          "en": "It's hot and humid in the city.",
+          "cn": "城里又热又闷。"
+        },
+        {
+          "en": "Is it windy outside?",
+          "cn": "外面有风吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Today is very wind.",
+          "right": "It's very windy today.",
+          "why": "天气用 It's 开头，后面用形容词 windy。"
+        },
+        {
+          "wrong": "Is freezing here.",
+          "right": "It's freezing here.",
+          "why": "不能漏掉主语 it。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "weather-today.g2.q1",
+          "stem": "It's very ___ today.",
+          "cn": "今天阳光很好。",
+          "options": [
+            "sun",
+            "sunny",
+            "suns",
+            "a sun"
+          ],
+          "answer": "sunny",
+          "explain": "It's 后面用形容词 sunny。"
+        },
+        {
+          "id": "weather-today.g2.q2",
+          "stem": "___ dry and hot in August.",
+          "cn": "八月又干又热。",
+          "options": [
+            "It's",
+            "Is",
+            "There",
+            "They're"
+          ],
+          "answer": "It's",
+          "explain": "说天气用 It's 开头。"
+        },
+        {
+          "id": "weather-today.g2.q3",
+          "stem": "It's ___ in the mountains.",
+          "cn": "山里下着雪，到处是雪。",
+          "options": [
+            "snow",
+            "snows",
+            "snowy",
+            "a snow"
+          ],
+          "answer": "snowy",
+          "explain": "be 动词后面用形容词 snowy。"
+        }
+      ],
+      "related": [
+        "be动词",
+        "形容词"
+      ]
+    },
+    {
+      "id": "weather-today.g3",
+      "title": "It rains / snows：常下雨、常下雪",
+      "explain": "rain 和 snow 可以直接当动词，说常下雨、常下雪，主语还是 it：It rains a lot here. 动词要加 -s。often、never 放在 rains 前面，a lot、every day 放在后面。否定和提问用 doesn't、does。",
+      "pattern": "It (often / never) rains / snows + 地点 / 时间",
+      "examples": [
+        {
+          "en": "It rains every Monday!",
+          "cn": "每个星期一都下雨！"
+        },
+        {
+          "en": "It doesn't snow in Singapore.",
+          "cn": "新加坡不下雪。"
+        },
+        {
+          "en": "Does it often rain in your hometown?",
+          "cn": "你老家常下雨吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "It is often rain here.",
+          "right": "It often rains here.",
+          "why": "rain 在这里是动词，前面不加 is。"
+        },
+        {
+          "wrong": "Here often rains.",
+          "right": "It often rains here.",
+          "why": "主语是 it，here 放在后面。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "weather-today.g3.q1",
+          "stem": "It ___ a lot in spring.",
+          "cn": "春天常下雨。",
+          "options": [
+            "rain",
+            "rains",
+            "rainy",
+            "is rain"
+          ],
+          "answer": "rains",
+          "explain": "主语是 it，动词加 -s。"
+        },
+        {
+          "id": "weather-today.g3.q2",
+          "stem": "___ it snow in your city?",
+          "cn": "你们城市下雪吗？",
+          "options": [
+            "Is",
+            "Do",
+            "Does",
+            "Are"
+          ],
+          "answer": "Does",
+          "explain": "snow 是动词，it 用 Does 提问。"
+        },
+        {
+          "id": "weather-today.g3.q3",
+          "stem": "It ___ here in July.",
+          "cn": "这里七月从不下雨。",
+          "options": [
+            "never rains",
+            "rains never",
+            "is never rain",
+            "never rain"
+          ],
+          "answer": "never rains",
+          "explain": "never 放在动词前，动词加 -s。"
+        }
+      ],
+      "related": [
+        "一般现在时",
+        "频率副词"
+      ]
+    }
+  ]
+}

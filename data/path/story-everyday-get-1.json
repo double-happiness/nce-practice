@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "everyday-get.st1",
+  "unit": "everyday-get",
+  "title": "No Mail for Joe",
+  "titleCn": "乔收不到信",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "joe",
+      "name": "Joe"
+    },
+    {
+      "id": "tim",
+      "name": "Tim"
+    },
+    {
+      "id": "rose",
+      "name": "Rose"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Joe gets up at six every morning. He gets dressed and goes downstairs.",
+      "cn": "乔每天早上六点起床。他穿好衣服，走下楼。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Good morning, Tim. Do you have a letter for me?",
+      "cn": "早上好，蒂姆。有我的信吗？"
+    },
+    {
+      "speaker": "tim",
+      "en": "Sorry, Joe. I have only two bills for you today.",
+      "cn": "抱歉，乔。今天只有你的两张账单。"
+    },
+    {
+      "speaker": "joe",
+      "en": "I write to my sister Rose, but I never get a reply.",
+      "cn": "我给我姐姐罗丝写信，可从来收不到回信。"
+    },
+    {
+      "speaker": "tim",
+      "en": "Really? She has blue paper and a big, round R, right?",
+      "cn": "真的吗？她用蓝色的信纸，R 写得又大又圆，对吧？"
+    },
+    {
+      "speaker": "joe",
+      "en": "Yes! How do you know that?",
+      "cn": "对！你怎么知道的？"
+    },
+    {
+      "speaker": "tim",
+      "en": "Because I bring you a blue letter every Friday!",
+      "cn": "因为我每个星期五都给你送来一封蓝色的信！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Joe goes back upstairs. He hears a noise under his bed.",
+      "cn": "乔回到楼上。他听见床底下有响声。"
+    },
+    {
+      "speaker": "joe",
+      "en": "Max, you bad dog! What is that in your mouth?",
+      "cn": "马克斯，你这条坏狗！你嘴里是什么？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "It is a blue letter. Ten blue letters are under the bed!",
+      "cn": "是一封蓝色的信。床底下有十封蓝色的信！"
+    },
+    {
+      "speaker": "joe",
+      "en": "So you get my mail before me every Friday!",
+      "cn": "原来每个星期五你都赶在我前面取走信！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Joe opens the last letter and reads it.",
+      "cn": "乔打开最后一封信，读了起来。"
+    },
+    {
+      "speaker": "rose",
+      "en": "I never get a reply to my questions, Joe. See you on Saturday at nine!",
+      "cn": "乔，我问你的事你从来不回。星期六九点见！"
+    },
+    {
+      "speaker": "joe",
+      "en": "Today is Saturday, and it's five to nine! Max, where are my good shoes?",
+      "cn": "今天就是星期六，现在八点五十五了！马克斯，我那双好鞋呢？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "everyday-get.st1.c1",
+      "afterLine": 4,
+      "kind": "choice",
+      "prompt": "乔有什么烦恼？",
+      "options": [
+        "He never gets a reply.",
+        "He gets up too late.",
+        "His sister is ill."
+      ],
+      "answer": "He never gets a reply.",
+      "explain": "他说 I never get a reply。"
+    },
+    {
+      "id": "everyday-get.st1.c2",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "因为我每个星期五都收到一封蓝色的信！",
+        "因为我每个星期五都给你送来一封蓝色的信！",
+        "因为你每个星期五都给我一封蓝色的信！"
+      ],
+      "answer": "因为我每个星期五都给你送来一封蓝色的信！",
+      "hideLine": 7,
+      "explain": "I bring you 是“我给你送来”，every Friday 是“每个星期五”。"
+    },
+    {
+      "id": "everyday-get.st1.c3",
+      "afterLine": 11,
+      "kind": "choice",
+      "prompt": "信为什么不见了？",
+      "options": [
+        "Tim forgets the letters.",
+        "Rose doesn't write to Joe.",
+        "The dog gets the mail first."
+      ],
+      "answer": "The dog gets the mail first.",
+      "explain": "乔说 you get my mail before me，说的是狗。"
+    },
+    {
+      "id": "everyday-get.st1.c4",
+      "afterLine": 12,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "and reads it.",
+        "opens",
+        "Joe",
+        "the last letter"
+      ],
+      "answers": [
+        "Joe opens the last letter and reads it."
+      ],
+      "hideLine": 12,
+      "explain": "先说谁，再说做什么，用 and 连接两个动作。"
+    },
+    {
+      "id": "everyday-get.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "罗丝几点到？",
+      "options": [
+        "At six.",
+        "At nine.",
+        "At five."
+      ],
+      "answer": "At nine.",
+      "explain": "信上写着 See you on Saturday at nine。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "mail",
+      "cn": "邮件；信件"
+    },
+    {
+      "word": "reply",
+      "cn": "回复"
+    },
+    {
+      "word": "bill",
+      "cn": "账单"
+    },
+    {
+      "word": "upstairs",
+      "cn": "楼上"
+    },
+    {
+      "word": "downstairs",
+      "cn": "楼下"
+    }
+  ]
+}

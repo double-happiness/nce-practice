@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "and-but-or-so",
+  "points": [
+    {
+      "id": "and-but-or-so.g1",
+      "title": "and 往上加，but 转个弯",
+      "explain": "后面的内容和前面方向一致，用 and；后面和前面相反、让人意外，用 but。连接两个词不加逗号，连接两句完整的话，前面常加逗号。中文说“虽然……但是”，英语只要一个 but。",
+      "pattern": "A and B / A but B",
+      "examples": [
+        {
+          "en": "The room is warm and quiet.",
+          "cn": "房间又暖和又安静。"
+        },
+        {
+          "en": "I'm tired, but I can't sleep.",
+          "cn": "我很累，但是睡不着。"
+        },
+        {
+          "en": "The soup is simple but very good.",
+          "cn": "这汤很简单，但很好喝。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The bed is small, comfortable.",
+          "right": "The bed is small but comfortable.",
+          "why": "两个形容词之间要用连词，不能只用逗号。"
+        },
+        {
+          "wrong": "He is rich, and he isn't happy.",
+          "right": "He is rich, but he isn't happy.",
+          "why": "前后意思相反，用 but 更合适。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "and-but-or-so.g1.q1",
+          "stem": "The shop is small, ___ it has everything.",
+          "cn": "店很小，但什么都有。",
+          "options": [
+            "so",
+            "but",
+            "or",
+            "because"
+          ],
+          "answer": "but",
+          "explain": "“小”和“什么都有”是转折，用 but。"
+        },
+        {
+          "id": "and-but-or-so.g1.q2",
+          "stem": "She has a son ___ a daughter.",
+          "cn": "她有一儿一女。",
+          "options": [
+            "but",
+            "or",
+            "and",
+            "so"
+          ],
+          "answer": "and",
+          "explain": "两个都有，是往上加，用 and。"
+        },
+        {
+          "id": "and-but-or-so.g1.q3",
+          "stem": "I like dogs, ___ my husband doesn't.",
+          "cn": "我喜欢狗，但我丈夫不喜欢。",
+          "options": [
+            "but",
+            "so",
+            "or",
+            "because"
+          ],
+          "answer": "but",
+          "explain": "两个人的喜好相反，用 but。"
+        }
+      ],
+      "related": [
+        "连词"
+      ]
+    },
+    {
+      "id": "and-but-or-so.g2",
+      "title": "or：二选一，否定里也用它",
+      "explain": "问“是……还是……”用 or。在否定句里说“不……也不……”，后一项前面也用 or，不用 and：I don't eat meat or fish 表示两样都不吃。",
+      "pattern": "A or B?；not …… A or B",
+      "examples": [
+        {
+          "en": "Is it black or blue?",
+          "cn": "是黑色的还是蓝色的？"
+        },
+        {
+          "en": "He can't read or write.",
+          "cn": "他不会看书，也不会写字。"
+        },
+        {
+          "en": "Do you want tea or coffee?",
+          "cn": "你要茶还是咖啡？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Do you want rice and noodles? Which one?",
+          "right": "Do you want rice or noodles?",
+          "why": "二选一要用 or，and 表示两样都要。"
+        },
+        {
+          "wrong": "I don't like tea and coffee.",
+          "right": "I don't like tea or coffee.",
+          "why": "两样都不喜欢，用 or；用 and 容易被听成“不喜欢两样放在一起”。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "and-but-or-so.g2.q1",
+          "stem": "Is your birthday in May ___ June?",
+          "cn": "你的生日在五月还是六月？",
+          "options": [
+            "and",
+            "or",
+            "but",
+            "so"
+          ],
+          "answer": "or",
+          "explain": "两个月份里选一个，用 or。"
+        },
+        {
+          "id": "and-but-or-so.g2.q2",
+          "stem": "She doesn't eat eggs ___ fish.",
+          "cn": "她不吃鸡蛋，也不吃鱼。",
+          "options": [
+            "and",
+            "so",
+            "but",
+            "or"
+          ],
+          "answer": "or",
+          "explain": "两样都不吃，否定句里用 or；用 and 容易被听成“不同时吃”。"
+        },
+        {
+          "id": "and-but-or-so.g2.q3",
+          "stem": "We don't have a car ___ a bike.",
+          "cn": "我们没有汽车，也没有自行车。",
+          "options": [
+            "or",
+            "but",
+            "so",
+            "because"
+          ],
+          "answer": "or",
+          "explain": "两样都没有，否定句里用 or。"
+        }
+      ],
+      "related": [
+        "连词"
+      ]
+    },
+    {
+      "id": "and-but-or-so.g3",
+      "title": "so 后面说结果",
+      "explain": "so 前面是原因，后面是结果。它和 because 位置相反：because 后面是原因。中文“因为……所以……”成对出现，英语两个词只用一个。",
+      "pattern": "原因, so + 结果",
+      "examples": [
+        {
+          "en": "It's late, so I need to go.",
+          "cn": "很晚了，所以我得走了。"
+        },
+        {
+          "en": "My phone is old, so it's very slow.",
+          "cn": "我的手机旧了，所以很慢。"
+        },
+        {
+          "en": "He's hungry, so he wants a sandwich.",
+          "cn": "他饿了，所以想吃个三明治。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Because it's cold, so I need a coat.",
+          "right": "It's cold, so I need a coat.",
+          "why": "because 和 so 只能用一个。"
+        },
+        {
+          "wrong": "I'm at home, so I'm ill.",
+          "right": "I'm ill, so I'm at home.",
+          "why": "so 后面放结果：先说生病，再说在家。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "and-but-or-so.g3.q1",
+          "stem": "The bus is slow, ___ I walk to work.",
+          "cn": "公交车很慢，所以我走路上班。",
+          "options": [
+            "or",
+            "because",
+            "so",
+            "but"
+          ],
+          "answer": "so",
+          "explain": "“走路上班”是结果，用 so。"
+        },
+        {
+          "id": "and-but-or-so.g3.q2",
+          "stem": "I'm happy ___ it's Friday.",
+          "cn": "我很高兴，因为今天是星期五。",
+          "options": [
+            "so",
+            "because",
+            "or",
+            "but"
+          ],
+          "answer": "because",
+          "explain": "“今天是星期五”是原因，用 because，不用 so。"
+        },
+        {
+          "id": "and-but-or-so.g3.q3",
+          "stem": "We have no milk, ___.",
+          "cn": "我们没有牛奶了，所以得去商店。",
+          "options": [
+            "because we need to go to the shop",
+            "or we need to go to the shop",
+            "but we need to go to the shop",
+            "so we need to go to the shop"
+          ],
+          "answer": "so we need to go to the shop",
+          "explain": "没有牛奶是原因，去商店是结果，用 so 引出。"
+        }
+      ],
+      "related": [
+        "连词"
+      ]
+    }
+  ]
+}

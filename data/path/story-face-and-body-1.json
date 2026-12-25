@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "face-and-body.st1",
+  "unit": "face-and-body",
+  "title": "Two Left Shoes",
+  "titleCn": "两只左脚的鞋",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "paul",
+      "name": "Paul"
+    },
+    {
+      "id": "doctor",
+      "name": "Dr Lee"
+    },
+    {
+      "id": "man",
+      "name": "Man"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Paul is at the doctor's. He has a new pair of black shoes.",
+      "cn": "保罗在诊所，他有一双新的黑鞋。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Doctor, my right foot hurts. My heel is red, and my toes are sore.",
+      "cn": "医生，我右脚疼。脚后跟红了，脚趾也疼。"
+    },
+    {
+      "speaker": "doctor",
+      "en": "Does your left foot hurt, too?",
+      "cn": "左脚也疼吗？"
+    },
+    {
+      "speaker": "paul",
+      "en": "No, my left foot is fine.",
+      "cn": "不疼，左脚好好的。"
+    },
+    {
+      "speaker": "doctor",
+      "en": "Can you move your toes? Good. The bones are fine.",
+      "cn": "脚趾能动吗？很好，骨头没问题。"
+    },
+    {
+      "speaker": "paul",
+      "en": "Is it my skin, then?",
+      "cn": "那是皮肤的问题吗？"
+    },
+    {
+      "speaker": "doctor",
+      "en": "No, your skin is fine, too. Can I see your shoes?",
+      "cn": "不是，皮肤也没问题。我能看看您的鞋吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Dr Lee looks at both shoes and smiles.",
+      "cn": "李医生看了看两只鞋，笑了。"
+    },
+    {
+      "speaker": "doctor",
+      "en": "Paul, these are both left shoes!",
+      "cn": "保罗，这两只都是左脚的鞋！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Then a man comes in. His left foot hurts, and he has black shoes, too.",
+      "cn": "这时进来一个男人。他左脚疼，穿的也是黑鞋。"
+    },
+    {
+      "speaker": "man",
+      "en": "Excuse me, are you from the gym next door?",
+      "cn": "打扰一下，您是从隔壁健身房来的吗？"
+    },
+    {
+      "speaker": "paul",
+      "en": "Yes! And you have my right shoe!",
+      "cn": "对！我的右脚鞋在您那儿！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "face-and-body.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "保罗哪里疼？",
+      "options": [
+        "His left foot",
+        "His right foot",
+        "Both his feet"
+      ],
+      "answer": "His right foot",
+      "explain": "他说 my right foot hurts。"
+    },
+    {
+      "id": "face-and-body.st1.c2",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不疼，左脚好好的。",
+        "对，左脚也疼。",
+        "不疼，右脚好好的。"
+      ],
+      "answer": "不疼，左脚好好的。",
+      "hideLine": 4,
+      "explain": "my left foot is fine 是“左脚没问题”。"
+    },
+    {
+      "id": "face-and-body.st1.c3",
+      "afterLine": 7,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "Can",
+        "see",
+        "I",
+        "shoes?",
+        "your"
+      ],
+      "answers": [
+        "Can I see your shoes?"
+      ],
+      "hideLine": 7,
+      "explain": "请求许可用 Can I + 动词原形。"
+    },
+    {
+      "id": "face-and-body.st1.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "保罗的鞋有什么问题？",
+      "options": [
+        "They are too old.",
+        "They are both left shoes.",
+        "They are both wet."
+      ],
+      "answer": "They are both left shoes.",
+      "explain": "李医生说 these are both left shoes。"
+    },
+    {
+      "id": "face-and-body.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "进来的男人穿了谁的鞋？",
+      "options": [
+        "Paul's right shoe",
+        "Paul's left shoe",
+        "Dr Lee's shoes"
+      ],
+      "answer": "Paul's right shoe",
+      "explain": "保罗说 you have my right shoe。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "pair",
+      "cn": "一双；一对"
+    },
+    {
+      "word": "sore",
+      "cn": "酸痛的"
+    },
+    {
+      "word": "smile",
+      "cn": "微笑"
+    },
+    {
+      "word": "next door",
+      "cn": "隔壁"
+    }
+  ]
+}

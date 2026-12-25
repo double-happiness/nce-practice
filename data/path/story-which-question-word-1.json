@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "which-question-word.st1",
+  "unit": "which-question-word",
+  "title": "How Old Is That Man?",
+  "titleCn": "那个人多少岁了？",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "lily",
+      "name": "Lily"
+    },
+    {
+      "id": "dad",
+      "name": "Dad"
+    },
+    {
+      "id": "guide",
+      "name": "Guide"
+    },
+    {
+      "id": "guard",
+      "name": "Guard"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Lily is six. She is at the museum with her dad.",
+      "cn": "莉莉六岁，她和爸爸在博物馆。"
+    },
+    {
+      "speaker": "dad",
+      "en": "Two tickets, please. How much is the guided tour?",
+      "cn": "请给我两张票。导览多少钱？"
+    },
+    {
+      "speaker": "guide",
+      "en": "It's free of charge for children. Adults pay three pounds.",
+      "cn": "儿童免费，成人付三英镑。"
+    },
+    {
+      "speaker": "lily",
+      "en": "How long is the tour? How many rooms can we see?",
+      "cn": "导览要多久？我们能看几个房间？"
+    },
+    {
+      "speaker": "guide",
+      "en": "One hour and six rooms. You have good questions!",
+      "cn": "一个小时，六个房间。你问得真好！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "In room four, everything is very old.",
+      "cn": "四号房间里的东西都非常老。"
+    },
+    {
+      "speaker": "lily",
+      "en": "How old is this chair?",
+      "cn": "这把椅子有多少年了？"
+    },
+    {
+      "speaker": "guide",
+      "en": "It's two hundred years old.",
+      "cn": "它有两百年了。"
+    },
+    {
+      "speaker": "lily",
+      "en": "And how old is that man in the corner?",
+      "cn": "那角落里的那个人呢，他有多少年了？"
+    },
+    {
+      "speaker": "dad",
+      "en": "Which man? Oh, no. Lily!",
+      "cn": "哪个人？哎呀，莉莉！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The man doesn't move. Then he smiles.",
+      "cn": "那个人一动不动，然后他笑了。"
+    },
+    {
+      "speaker": "guard",
+      "en": "I'm fifty-two. I'm not very old, and I work here!",
+      "cn": "我五十二岁。我不算太老，我在这里上班！"
+    },
+    {
+      "speaker": "lily",
+      "en": "Sorry! How often do you move?",
+      "cn": "对不起！你多久动一次？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "which-question-word.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "莉莉参加导览要付多少钱？",
+      "options": [
+        "Three pounds",
+        "Nothing",
+        "Six pounds"
+      ],
+      "answer": "Nothing",
+      "explain": "莉莉是儿童，儿童免费，free of charge。"
+    },
+    {
+      "id": "which-question-word.st1.c2",
+      "afterLine": 4,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "many rooms",
+        "can",
+        "How",
+        "we",
+        "see?"
+      ],
+      "answers": [
+        "How many rooms can we see?"
+      ],
+      "hideLine": 4,
+      "explain": "How many 后面跟名词，再说 can we。"
+    },
+    {
+      "id": "which-question-word.st1.c3",
+      "afterLine": 8,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "它有两百年了。",
+        "它有一百年了。",
+        "它要两百英镑。"
+      ],
+      "answer": "它有两百年了。",
+      "hideLine": 8,
+      "explain": "two hundred years old 是“两百年”，说的是年头，不是价钱。"
+    },
+    {
+      "id": "which-question-word.st1.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "莉莉以为角落里的人是什么？",
+      "options": [
+        "A new guide",
+        "An old thing in the museum",
+        "Her teacher"
+      ],
+      "answer": "An old thing in the museum",
+      "explain": "她像问椅子那样问他有多少年，把他当成了展品。"
+    },
+    {
+      "id": "which-question-word.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "那个人其实是谁？",
+      "options": [
+        "He is Lily's grandpa.",
+        "He is a visitor.",
+        "He works at the museum."
+      ],
+      "answer": "He works at the museum.",
+      "explain": "他说 I work here。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "guided tour",
+      "cn": "有讲解的参观"
+    },
+    {
+      "word": "free of charge",
+      "cn": "免费的"
+    },
+    {
+      "word": "adult",
+      "cn": "成年人"
+    },
+    {
+      "word": "corner",
+      "cn": "角落"
+    },
+    {
+      "word": "move",
+      "cn": "动"
+    }
+  ]
+}

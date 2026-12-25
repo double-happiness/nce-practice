@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "everyday-have.st1",
+  "unit": "everyday-have",
+  "title": "A Long, Long Bath",
+  "titleCn": "泡了好久的澡",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "ella",
+      "name": "Ella"
+    },
+    {
+      "id": "ben",
+      "name": "Ben"
+    },
+    {
+      "id": "kai",
+      "name": "Kai"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "It's Sunday. Ella, Ben and Kai have brunch at eleven.",
+      "cn": "今天是星期天。艾拉、本和凯十一点吃早午餐。"
+    },
+    {
+      "speaker": "ella",
+      "en": "The steak and the rolls are ready. Where is Kai?",
+      "cn": "牛排和小圆面包都好了。凯在哪儿？"
+    },
+    {
+      "speaker": "ben",
+      "en": "He's in the bathroom. He always has a bath on Sundays.",
+      "cn": "他在浴室。他星期天总要泡澡。"
+    },
+    {
+      "speaker": "ella",
+      "en": "A bath now? It's half past eleven, and I'm hungry!",
+      "cn": "现在泡澡？都十一点半了，我饿了！"
+    },
+    {
+      "speaker": "ben",
+      "en": "Kai! Do you want to have brunch with us?",
+      "cn": "凯！你想和我们一起吃早午餐吗？"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Kai doesn't answer. The bathroom is very quiet.",
+      "cn": "凯没有回答。浴室里静悄悄的。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Does he have a nap in the bath, too?",
+      "cn": "他还会在浴缸里睡觉吗？"
+    },
+    {
+      "speaker": "ben",
+      "en": "Sometimes. OK, let's have the omelette now.",
+      "cn": "有时候会。好吧，我们先吃煎蛋卷。"
+    },
+    {
+      "speaker": "ella",
+      "en": "But where is the omelette? This plate is empty!",
+      "cn": "可是煎蛋卷呢？这个盘子是空的！"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The bathroom door opens. Kai has a glass and a fork in his hands.",
+      "cn": "浴室的门开了。凯手里拿着一个玻璃杯和一把叉子。"
+    },
+    {
+      "speaker": "kai",
+      "en": "Good morning! The omelette is very good with lemonade.",
+      "cn": "早上好！煎蛋卷配柠檬水真好吃。"
+    },
+    {
+      "speaker": "ella",
+      "en": "Kai! Do you have brunch in the bath?",
+      "cn": "凯！你在浴缸里吃早午餐？"
+    },
+    {
+      "speaker": "kai",
+      "en": "Only on Sundays. It's perfect!",
+      "cn": "只有星期天才这样。太完美了！"
+    },
+    {
+      "speaker": "ben",
+      "en": "OK. The steak is for us, and the washing-up is for you!",
+      "cn": "行。牛排归我们，洗碗归你！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "everyday-have.st1.c1",
+      "afterLine": 3,
+      "kind": "choice",
+      "prompt": "凯星期天总要做什么？",
+      "options": [
+        "He has a steak.",
+        "He has a bath.",
+        "He makes brunch."
+      ],
+      "answer": "He has a bath.",
+      "explain": "本说 He always has a bath on Sundays。"
+    },
+    {
+      "id": "everyday-have.st1.c2",
+      "afterLine": 5,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "have brunch",
+        "Do you",
+        "with us?",
+        "want to"
+      ],
+      "answers": [
+        "Do you want to have brunch with us?"
+      ],
+      "hideLine": 5,
+      "explain": "问别人想不想做某事，用 Do you want to 加动词原形。"
+    },
+    {
+      "id": "everyday-have.st1.c3",
+      "afterLine": 7,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "他还会在浴缸里睡觉吗？",
+        "他还会在浴缸里吃饭吗？",
+        "他还会在床上睡觉吗？"
+      ],
+      "answer": "他还会在浴缸里睡觉吗？",
+      "hideLine": 7,
+      "explain": "have a nap 是“小睡”，in the bath 是“在浴缸里”。"
+    },
+    {
+      "id": "everyday-have.st1.c4",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "煎蛋卷去哪儿了？",
+      "options": [
+        "Ben has it for lunch.",
+        "Kai has it in the bath.",
+        "It's under the rolls."
+      ],
+      "answer": "Kai has it in the bath.",
+      "explain": "凯拿着叉子出来，还夸煎蛋卷好吃。"
+    },
+    {
+      "id": "everyday-have.st1.c5",
+      "afterLine": 14,
+      "kind": "choice",
+      "prompt": "最后凯要做什么？",
+      "options": [
+        "He has the steak.",
+        "He makes a new omelette.",
+        "He does the washing-up."
+      ],
+      "answer": "He does the washing-up.",
+      "explain": "本说 the washing-up is for you。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "brunch",
+      "cn": "早午餐"
+    },
+    {
+      "word": "bath",
+      "cn": "泡澡；浴缸"
+    },
+    {
+      "word": "omelette",
+      "cn": "煎蛋卷"
+    },
+    {
+      "word": "nap",
+      "cn": "小睡"
+    },
+    {
+      "word": "fork",
+      "cn": "叉子"
+    }
+  ]
+}

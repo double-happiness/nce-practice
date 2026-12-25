@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "a-the-or-nothing.st1",
+  "unit": "a-the-or-nothing",
+  "title": "The Trumpet Next Door",
+  "titleCn": "隔壁的小号",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "dan",
+      "name": "Dan"
+    },
+    {
+      "id": "mrslee",
+      "name": "Mrs Lee"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Dan has a trumpet. He plays the trumpet after dinner.",
+      "cn": "丹有一把小号，他晚饭后吹小号。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "One evening, he hears a knock. It's Mrs Lee from next door.",
+      "cn": "一天晚上，他听到敲门声，是隔壁的李太太。"
+    },
+    {
+      "speaker": "mrslee",
+      "en": "Do you play the trumpet every night?",
+      "cn": "你每天晚上都吹小号吗？"
+    },
+    {
+      "speaker": "dan",
+      "en": "Yes. I'm so sorry! Is it too loud?",
+      "cn": "是的，真对不起！声音太大了吗？"
+    },
+    {
+      "speaker": "mrslee",
+      "en": "It's very loud. Do you play badminton, too?",
+      "cn": "声音很大。你也打羽毛球吗？"
+    },
+    {
+      "speaker": "dan",
+      "en": "Badminton? No, I don't like sport.",
+      "cn": "羽毛球？不打，我不喜欢运动。"
+    },
+    {
+      "speaker": "mrslee",
+      "en": "Good! Then you're free on Saturdays.",
+      "cn": "太好了！那你星期六有空。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "Mrs Lee has a big black case. She opens the case.",
+      "cn": "李太太带着一个黑色大箱子，她打开了箱子。"
+    },
+    {
+      "speaker": "dan",
+      "en": "Oh! A cello! Do you play the cello?",
+      "cn": "哦！大提琴！您会拉大提琴？"
+    },
+    {
+      "speaker": "mrslee",
+      "en": "Yes, and Rosa upstairs plays the flute.",
+      "cn": "对，楼上的罗莎吹长笛。"
+    },
+    {
+      "speaker": "rosa",
+      "en": "Hi! We have a band, but we don't have a trumpet.",
+      "cn": "嗨！我们有一支乐队，但是没有小号。"
+    },
+    {
+      "speaker": "dan",
+      "en": "A band? Yes, please! When do we start?",
+      "cn": "乐队？我愿意！我们什么时候开始？"
+    },
+    {
+      "speaker": "mrslee",
+      "en": "Now! It's only nine o'clock, and nobody can sleep!",
+      "cn": "现在！才九点，反正谁也睡不着！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "a-the-or-nothing.st1.c1",
+      "afterLine": 1,
+      "kind": "choice",
+      "prompt": "丹什么时候吹小号？",
+      "options": [
+        "Before breakfast",
+        "After dinner",
+        "After school"
+      ],
+      "answer": "After dinner",
+      "explain": "第 1 行说 after dinner，晚饭后。"
+    },
+    {
+      "id": "a-the-or-nothing.st1.c2",
+      "afterLine": 3,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "你每天晚上都吹小号吗？",
+        "你每天早上都吹小号吗？",
+        "你每天晚上都听小号吗？"
+      ],
+      "answer": "你每天晚上都吹小号吗？",
+      "hideLine": 3,
+      "explain": "play the trumpet 是“吹小号”，every night 是“每天晚上”。"
+    },
+    {
+      "id": "a-the-or-nothing.st1.c3",
+      "afterLine": 7,
+      "kind": "choice",
+      "prompt": "李太太为什么说 Good？",
+      "options": [
+        "Dan plays badminton well.",
+        "Dan has a new trumpet.",
+        "Dan has time on Saturdays."
+      ],
+      "answer": "Dan has time on Saturdays.",
+      "explain": "丹不打球，所以星期六有空。"
+    },
+    {
+      "id": "a-the-or-nothing.st1.c4",
+      "afterLine": 9,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "play",
+        "Do",
+        "the cello?",
+        "you"
+      ],
+      "answers": [
+        "Do you play the cello?"
+      ],
+      "hideLine": 9,
+      "explain": "普通动词 play 用 Do 提问，乐器前面加 the。"
+    },
+    {
+      "id": "a-the-or-nothing.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "李太太和罗莎想要什么？",
+      "options": [
+        "Dan and his trumpet in their band",
+        "A quiet evening",
+        "A new flute"
+      ],
+      "answer": "Dan and his trumpet in their band",
+      "explain": "她们的乐队没有小号，丹会吹小号。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "trumpet",
+      "cn": "小号"
+    },
+    {
+      "word": "loud",
+      "cn": "声音大的"
+    },
+    {
+      "word": "cello",
+      "cn": "大提琴"
+    },
+    {
+      "word": "flute",
+      "cn": "长笛"
+    },
+    {
+      "word": "band",
+      "cn": "乐队"
+    },
+    {
+      "word": "case",
+      "cn": "箱子"
+    }
+  ]
+}

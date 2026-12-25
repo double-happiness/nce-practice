@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "words-in-order.st1",
+  "unit": "words-in-order",
+  "title": "George Goes to College",
+  "titleCn": "乔治上大学",
+  "source": {
+    "from": "original"
+  },
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia"
+    },
+    {
+      "id": "george",
+      "name": "George"
+    },
+    {
+      "id": "drbell",
+      "name": "Dr Bell"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "narrator",
+      "en": "Mia studies chemistry at college. She is in her first year.",
+      "cn": "米娅在大学学化学，她是一年级学生。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "An old man sits next to her every Monday.",
+      "cn": "每周一都有一位老人坐在她旁边。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Good morning! Are you a teacher here?",
+      "cn": "早上好！您是这里的老师吗？"
+    },
+    {
+      "speaker": "george",
+      "en": "No, I'm a student, too. I like chemistry very much.",
+      "cn": "不，我也是学生。我非常喜欢化学。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Do you live in the dormitory?",
+      "cn": "您住宿舍吗？"
+    },
+    {
+      "speaker": "george",
+      "en": "No, I live with my daughter. She works a lot.",
+      "cn": "不，我和女儿一起住。她工作很忙。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "The lecture starts at nine. Dr Bell comes in.",
+      "cn": "大课九点开始，贝尔博士走了进来。"
+    },
+    {
+      "speaker": "drbell",
+      "en": "Good morning. First, I need your homework, please.",
+      "cn": "早上好。首先，请把作业交给我。"
+    },
+    {
+      "speaker": "narrator",
+      "en": "George looks in his bag. He doesn't have his homework.",
+      "cn": "乔治在包里找，他没带作业。"
+    },
+    {
+      "speaker": "george",
+      "en": "Sorry! It's on the kitchen table at home.",
+      "cn": "对不起！作业在家里厨房的桌子上。"
+    },
+    {
+      "speaker": "drbell",
+      "en": "I know. I have it here, Dad.",
+      "cn": "我知道。在我这儿呢，爸爸。"
+    },
+    {
+      "speaker": "mia",
+      "en": "Dad? Is Dr Bell your daughter?",
+      "cn": "爸爸？贝尔博士是您女儿？"
+    },
+    {
+      "speaker": "george",
+      "en": "Yes, and she gives me homework every weekend!",
+      "cn": "是啊，她每个周末都给我布置作业！"
+    }
+  ],
+  "checks": [
+    {
+      "id": "words-in-order.st1.c1",
+      "afterLine": 2,
+      "kind": "choice",
+      "prompt": "老人什么时候坐在米娅旁边？",
+      "options": [
+        "Every Monday",
+        "Every morning",
+        "At the weekend"
+      ],
+      "answer": "Every Monday",
+      "explain": "第 2 行说 every Monday，每周一。"
+    },
+    {
+      "id": "words-in-order.st1.c2",
+      "afterLine": 4,
+      "kind": "listen",
+      "prompt": "听这句话，选出正确的中文意思。",
+      "options": [
+        "不，我也是老师。我非常喜欢化学。",
+        "不，我也是学生。我非常喜欢化学。",
+        "不，我也是学生。我不太喜欢化学。"
+      ],
+      "answer": "不，我也是学生。我非常喜欢化学。",
+      "hideLine": 4,
+      "explain": "I'm a student, too 是“我也是学生”，very much 是“非常”。"
+    },
+    {
+      "id": "words-in-order.st1.c3",
+      "afterLine": 6,
+      "kind": "order",
+      "prompt": "把词块排成故事里的一句话。",
+      "tiles": [
+        "with",
+        "live",
+        "my daughter.",
+        "I"
+      ],
+      "answers": [
+        "I live with my daughter."
+      ],
+      "hideLine": 6,
+      "explain": "先说谁做什么，再说和谁：I live with my daughter。"
+    },
+    {
+      "id": "words-in-order.st1.c4",
+      "afterLine": 9,
+      "kind": "choice",
+      "prompt": "乔治遇到了什么问题？",
+      "options": [
+        "He is late.",
+        "He is ill.",
+        "He has no homework with him."
+      ],
+      "answer": "He has no homework with him.",
+      "explain": "第 9 行说他没带作业。"
+    },
+    {
+      "id": "words-in-order.st1.c5",
+      "afterLine": 12,
+      "kind": "choice",
+      "prompt": "贝尔博士和乔治是什么关系？",
+      "options": [
+        "She is his teacher and his daughter.",
+        "She is his teacher and his sister.",
+        "She is his classmate."
+      ],
+      "answer": "She is his teacher and his daughter.",
+      "explain": "她给乔治上课，又叫他 Dad。"
+    }
+  ],
+  "keywords": [
+    {
+      "word": "chemistry",
+      "cn": "化学"
+    },
+    {
+      "word": "dormitory",
+      "cn": "宿舍"
+    },
+    {
+      "word": "lecture",
+      "cn": "大课"
+    },
+    {
+      "word": "homework",
+      "cn": "家庭作业"
+    },
+    {
+      "word": "daughter",
+      "cn": "女儿"
+    }
+  ]
+}

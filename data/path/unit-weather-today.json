@@ -1,0 +1,2089 @@
+{
+  "format": 1,
+  "id": "weather-today",
+  "title": "今天天气怎么样",
+  "cefr": "A1",
+  "grammar": [
+    "问天气用 What's the weather like?，后面可以加地点或时间。",
+    "说天气用 It's + 形容词：It's snowy. It's humid.",
+    "说常下雨、常下雪，用 It rains / snows 加频率：It often rains here."
+  ],
+  "words": [
+    {
+      "word": "weather",
+      "pos": "n.",
+      "cn": "天气",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "cloud",
+      "pos": "n.",
+      "cn": "云",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "fog",
+      "pos": "n.",
+      "cn": "雾",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "snowy",
+      "pos": "adj.",
+      "cn": "下雪的；多雪的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "humid",
+      "pos": "adj.",
+      "cn": "潮湿闷热的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "dry",
+      "pos": "adj.",
+      "cn": "干燥的；少雨的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "freezing",
+      "pos": "adj.",
+      "cn": "极冷的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "thunderstorm",
+      "pos": "n.",
+      "cn": "雷雨",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "wellies",
+      "pos": "n.",
+      "cn": "雨靴",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "rain",
+      "pos": "v./n.",
+      "cn": "下雨；雨",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "snow",
+      "pos": "v./n.",
+      "cn": "下雪；雪",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "sunny",
+      "pos": "adj.",
+      "cn": "晴朗的",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "windy",
+      "pos": "adj.",
+      "cn": "有风的；风大的",
+      "level": 2,
+      "srs": true
+    },
+    {
+      "word": "outside",
+      "pos": "adv.",
+      "cn": "在外面",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "umbrella",
+      "pos": "n.",
+      "cn": "雨伞",
+      "level": 1,
+      "srs": true
+    },
+    {
+      "word": "cold",
+      "pos": "adj.",
+      "cn": "冷的",
+      "level": 1,
+      "srs": true
+    }
+  ],
+  "phrases": [
+    {
+      "en": "What's the weather like",
+      "cn": "天气怎么样",
+      "level": 1
+    },
+    {
+      "en": "sunny and dry",
+      "cn": "晴朗干燥",
+      "level": 1
+    },
+    {
+      "en": "It often rains",
+      "cn": "经常下雨",
+      "level": 1
+    },
+    {
+      "en": "It never snows",
+      "cn": "从来不下雪",
+      "level": 2
+    },
+    {
+      "en": "in this weather",
+      "cn": "在这种天气里",
+      "level": 4
+    },
+    {
+      "en": "rainy days",
+      "cn": "下雨天",
+      "level": 2
+    },
+    {
+      "en": "too humid for a run",
+      "cn": "太潮热，不适合跑步",
+      "level": 3
+    },
+    {
+      "en": "a lot of thunderstorms",
+      "cn": "很多雷雨",
+      "level": 3
+    },
+    {
+      "en": "in the fog",
+      "cn": "在雾里",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "weather-today.l1.s01",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "What's the weather like there?",
+      "cn": "你那边天气怎么样？",
+      "altEn": [
+        "How's the weather there?",
+        "What's the weather like over there?",
+        "What's the weather like where you are?",
+        "How is the weather over there?",
+        "How is the weather where you are?"
+      ],
+      "avoid": [],
+      "target": [
+        "weather",
+        "What's the weather like"
+      ],
+      "reviewWords": [
+        "weather"
+      ],
+      "tiles": [
+        "what's",
+        "the",
+        "weather",
+        "like",
+        "there"
+      ],
+      "extraTiles": [
+        "how",
+        "are"
+      ],
+      "cloze": {
+        "stem": "What's the weather ___ there?",
+        "answer": "like",
+        "distractors": [
+          "look",
+          "for",
+          "at"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s02",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "It's freezing today!",
+      "cn": "今天冷死了！",
+      "altEn": [
+        "It's freezing cold today!",
+        "It's so cold today!",
+        "It's really cold today!",
+        "It's very cold today!",
+        "Today is freezing!",
+        "Today is freezing cold!"
+      ],
+      "avoid": [],
+      "target": [
+        "freezing"
+      ],
+      "reviewWords": [
+        "freezing"
+      ],
+      "tiles": [
+        "it's",
+        "freezing",
+        "today"
+      ],
+      "extraTiles": [
+        "are",
+        "there"
+      ],
+      "cloze": {
+        "stem": "It's ___ today!",
+        "answer": "freezing",
+        "distractors": [
+          "humid",
+          "sunny",
+          "hot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s03",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "It's sunny and dry.",
+      "cn": "天气晴朗干燥。",
+      "altEn": [
+        "The weather is sunny and dry.",
+        "The weather is dry and sunny.",
+        "It's dry and sunny."
+      ],
+      "avoid": [],
+      "target": [
+        "sunny",
+        "dry",
+        "sunny and dry"
+      ],
+      "reviewWords": [
+        "sunny",
+        "dry"
+      ],
+      "tiles": [
+        "it's",
+        "sunny",
+        "and",
+        "dry"
+      ],
+      "extraTiles": [
+        "are",
+        "sun"
+      ],
+      "cloze": {
+        "stem": "It's sunny and ___.",
+        "answer": "dry",
+        "distractors": [
+          "wet",
+          "windy",
+          "cold"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s04",
+      "level": 1,
+      "use": "order",
+      "ch": null,
+      "en": "It often rains here.",
+      "cn": "这里经常下雨。",
+      "altEn": [
+        "It rains a lot here.",
+        "It rains often here.",
+        "Here it often rains."
+      ],
+      "avoid": [],
+      "target": [
+        "rain",
+        "It often rains"
+      ],
+      "reviewWords": [
+        "rain"
+      ],
+      "tiles": [
+        "it",
+        "often",
+        "rains",
+        "here"
+      ],
+      "extraTiles": [
+        "rain",
+        "is"
+      ],
+      "cloze": {
+        "stem": "It often ___ here.",
+        "answer": "rains",
+        "distractors": [
+          "rain",
+          "rainy",
+          "snows"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s05",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "I don't like fog.",
+      "cn": "我不喜欢雾。",
+      "altEn": [
+        "I don't like the fog.",
+        "I don't like foggy weather.",
+        "I don't like foggy days."
+      ],
+      "avoid": [],
+      "target": [
+        "fog"
+      ],
+      "reviewWords": [
+        "fog"
+      ],
+      "tiles": [
+        "I",
+        "don't",
+        "like",
+        "fog"
+      ],
+      "extraTiles": [
+        "doesn't",
+        "foggy"
+      ],
+      "cloze": {
+        "stem": "I don't like ___.",
+        "answer": "fog",
+        "distractors": [
+          "rain",
+          "snow",
+          "wind"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s06",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "My wellies are yellow.",
+      "cn": "我的雨靴是黄色的。",
+      "altEn": [
+        "I have yellow wellies.",
+        "I have got yellow wellies.",
+        "My rain boots are yellow.",
+        "My wellingtons are yellow."
+      ],
+      "avoid": [],
+      "target": [
+        "wellies"
+      ],
+      "reviewWords": [
+        "wellies"
+      ],
+      "tiles": [
+        "my",
+        "wellies",
+        "are",
+        "yellow"
+      ],
+      "extraTiles": [
+        "is",
+        "me"
+      ],
+      "cloze": {
+        "stem": "My ___ are yellow.",
+        "answer": "wellies",
+        "distractors": [
+          "gloves",
+          "socks",
+          "hats"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s07",
+      "level": 1,
+      "use": "cloze",
+      "ch": null,
+      "en": "Is it cold outside?",
+      "cn": "外面冷吗？",
+      "altEn": [
+        "Is it cold out there?",
+        "Is it cold out?"
+      ],
+      "avoid": [],
+      "target": [
+        "cold",
+        "outside"
+      ],
+      "reviewWords": [
+        "cold",
+        "outside"
+      ],
+      "tiles": [
+        "is",
+        "it",
+        "cold",
+        "outside"
+      ],
+      "extraTiles": [
+        "does",
+        "there"
+      ],
+      "cloze": {
+        "stem": "Is it cold ___?",
+        "answer": "outside",
+        "distractors": [
+          "today",
+          "cloud",
+          "often"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s08",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "It's very humid in July.",
+      "cn": "七月非常潮湿闷热。",
+      "altEn": [
+        "July is very humid.",
+        "July is really humid.",
+        "In July it's very humid.",
+        "In July it's really humid.",
+        "It's really humid in July.",
+        "It's so humid in July."
+      ],
+      "avoid": [],
+      "target": [
+        "humid"
+      ],
+      "reviewWords": [
+        "humid"
+      ],
+      "tiles": [
+        "it's",
+        "very",
+        "humid",
+        "in",
+        "July"
+      ],
+      "extraTiles": [
+        "are",
+        "at"
+      ],
+      "cloze": {
+        "stem": "It's very ___ in July.",
+        "answer": "humid",
+        "distractors": [
+          "dry",
+          "windy",
+          "snowy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s09",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Where are my wellies?",
+      "cn": "我的雨靴呢？",
+      "altEn": [
+        "Where are my rain boots?",
+        "Where are my wellingtons?"
+      ],
+      "avoid": [],
+      "target": [
+        "wellies"
+      ],
+      "reviewWords": [
+        "wellies"
+      ],
+      "tiles": [
+        "where",
+        "are",
+        "my",
+        "wellies"
+      ],
+      "extraTiles": [
+        "is",
+        "who"
+      ],
+      "cloze": {
+        "stem": "Where ___ my wellies?",
+        "answer": "are",
+        "distractors": [
+          "is",
+          "do",
+          "does"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l1.s10",
+      "level": 1,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Do you need an umbrella?",
+      "cn": "你需要雨伞吗？",
+      "altEn": [],
+      "avoid": [],
+      "target": [
+        "umbrella"
+      ],
+      "reviewWords": [
+        "umbrella"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "need",
+        "an",
+        "umbrella"
+      ],
+      "extraTiles": [
+        "does",
+        "a"
+      ],
+      "cloze": {
+        "stem": "Do you need an ___?",
+        "answer": "umbrella",
+        "distractors": [
+          "towel",
+          "scarf",
+          "coat"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s01",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "It's snowy and very cold in January.",
+      "cn": "一月又下雪又冷。",
+      "altEn": [
+        "In January it's snowy and cold.",
+        "In January it's snowy and very cold.",
+        "January is snowy and cold.",
+        "January is snowy and very cold.",
+        "It's cold and snowy in January.",
+        "It's very cold and snowy in January.",
+        "It's snowy and cold in January.",
+        "It's snowy and really cold in January."
+      ],
+      "avoid": [],
+      "target": [
+        "snowy",
+        "cold"
+      ],
+      "reviewWords": [
+        "snowy",
+        "cold"
+      ],
+      "tiles": [
+        "it's",
+        "snowy",
+        "and",
+        "very",
+        "cold",
+        "in",
+        "January"
+      ],
+      "extraTiles": [
+        "snows",
+        "at"
+      ],
+      "cloze": {
+        "stem": "It's ___ and very cold in January.",
+        "answer": "snowy",
+        "distractors": [
+          "snow",
+          "snows",
+          "humid"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s02",
+      "level": 2,
+      "use": "build",
+      "ch": "type_en",
+      "en": "It never snows in our city.",
+      "cn": "我们城市从来不下雪。",
+      "altEn": [
+        "Our city never has snow.",
+        "Our city never gets snow.",
+        "We never have snow in our city.",
+        "We never get snow in our city.",
+        "In our city it never snows.",
+        "It doesn't ever snow in our city."
+      ],
+      "avoid": [],
+      "target": [
+        "snow",
+        "It never snows"
+      ],
+      "reviewWords": [
+        "snow"
+      ],
+      "tiles": [
+        "it",
+        "never",
+        "snows",
+        "in",
+        "our",
+        "city"
+      ],
+      "extraTiles": [
+        "snowy",
+        "at"
+      ],
+      "cloze": {
+        "stem": "It never ___ in our city.",
+        "answer": "snows",
+        "distractors": [
+          "snow",
+          "rains",
+          "snowy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s03",
+      "level": 2,
+      "use": "build",
+      "ch": "dictation",
+      "en": "What's the weather like by the sea?",
+      "cn": "海边天气怎么样？",
+      "altEn": [
+        "What's the weather like at the seaside?",
+        "What's the weather like at the beach?",
+        "What's the weather like on the coast?",
+        "How's the weather by the sea?",
+        "How's the weather at the seaside?",
+        "How's the weather at the beach?"
+      ],
+      "avoid": [],
+      "target": [
+        "weather",
+        "What's the weather like"
+      ],
+      "reviewWords": [
+        "weather"
+      ],
+      "tiles": [
+        "what's",
+        "the",
+        "weather",
+        "like",
+        "by",
+        "the",
+        "sea"
+      ],
+      "extraTiles": [
+        "how",
+        "do"
+      ],
+      "cloze": {
+        "stem": "What's the weather ___ by the sea?",
+        "answer": "like",
+        "distractors": [
+          "look",
+          "do",
+          "for"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s04",
+      "level": 2,
+      "use": "order",
+      "ch": "type_en",
+      "en": "My dog is afraid of thunderstorms.",
+      "cn": "我的狗怕雷雨。",
+      "altEn": [
+        "My dog is scared of thunderstorms.",
+        "My dog is scared of thunder and lightning.",
+        "My dog is scared of storms.",
+        "My dog is afraid of thunder and lightning.",
+        "My dog is afraid of storms."
+      ],
+      "avoid": [],
+      "target": [
+        "thunderstorm"
+      ],
+      "reviewWords": [
+        "thunderstorm"
+      ],
+      "tiles": [
+        "my",
+        "dog",
+        "is",
+        "afraid",
+        "of",
+        "thunderstorms"
+      ],
+      "extraTiles": [
+        "are",
+        "by"
+      ],
+      "cloze": {
+        "stem": "My dog is afraid of ___.",
+        "answer": "thunderstorms",
+        "distractors": [
+          "umbrellas",
+          "clouds",
+          "wellies"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s05",
+      "level": 2,
+      "use": "order",
+      "ch": null,
+      "en": "It isn't cold, but it's windy.",
+      "cn": "天不冷，但是有风。",
+      "altEn": [
+        "It's windy but not cold.",
+        "It's windy, but it isn't cold.",
+        "The weather isn't cold, but it's windy."
+      ],
+      "avoid": [],
+      "target": [
+        "cold",
+        "windy"
+      ],
+      "reviewWords": [
+        "cold",
+        "windy"
+      ],
+      "tiles": [
+        "it",
+        "isn't",
+        "cold",
+        "but",
+        "it's",
+        "windy"
+      ],
+      "extraTiles": [
+        "are",
+        "no"
+      ],
+      "cloze": {
+        "stem": "It isn't cold, but it's ___.",
+        "answer": "windy",
+        "distractors": [
+          "wind",
+          "humid",
+          "snowy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s06",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The kids love rainy days.",
+      "cn": "孩子们很喜欢下雨天。",
+      "altEn": [
+        "The kids love the rain.",
+        "The kids love rainy weather.",
+        "The kids really like rainy days.",
+        "The kids really like the rain.",
+        "The kids really like rainy weather.",
+        "The children love rainy days.",
+        "The children love the rain.",
+        "The children love rainy weather.",
+        "The children really like rainy days.",
+        "The children really like the rain.",
+        "The children really like rainy weather.",
+        "The children like rainy days very much.",
+        "The kids like rainy days very much.",
+        "The children love it when it rains."
+      ],
+      "avoid": [],
+      "target": [
+        "rainy days"
+      ],
+      "reviewWords": [],
+      "tiles": [
+        "the",
+        "kids",
+        "love",
+        "rainy",
+        "days"
+      ],
+      "extraTiles": [
+        "loves",
+        "raining"
+      ],
+      "cloze": {
+        "stem": "The kids love ___ days.",
+        "answer": "rainy",
+        "distractors": [
+          "rain",
+          "rains",
+          "sunny"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s07",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "The fog is bad this morning.",
+      "cn": "今天早上雾很大。",
+      "altEn": [
+        "The fog is very bad this morning.",
+        "The fog is thick this morning.",
+        "The fog is very thick this morning.",
+        "The fog is heavy this morning.",
+        "The fog is really bad this morning.",
+        "It's very foggy this morning.",
+        "It's really foggy this morning.",
+        "This morning the fog is bad.",
+        "This morning it's very foggy."
+      ],
+      "avoid": [],
+      "target": [
+        "fog"
+      ],
+      "reviewWords": [
+        "fog"
+      ],
+      "tiles": [
+        "the",
+        "fog",
+        "is",
+        "bad",
+        "this",
+        "morning"
+      ],
+      "extraTiles": [
+        "are",
+        "foggy"
+      ],
+      "cloze": {
+        "stem": "The ___ is bad this morning.",
+        "answer": "fog",
+        "distractors": [
+          "sun",
+          "snow",
+          "rain"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s08",
+      "level": 2,
+      "use": "cloze",
+      "ch": null,
+      "en": "It rains almost every day in June.",
+      "cn": "六月几乎每天都下雨。",
+      "altEn": [
+        "In June it rains almost every day.",
+        "In June it rains nearly every day.",
+        "It rains nearly every day in June.",
+        "It's rainy almost every day in June."
+      ],
+      "avoid": [],
+      "target": [
+        "rain"
+      ],
+      "reviewWords": [
+        "rain"
+      ],
+      "tiles": [
+        "it",
+        "rains",
+        "almost",
+        "every",
+        "day",
+        "in",
+        "June"
+      ],
+      "extraTiles": [
+        "rain",
+        "at"
+      ],
+      "cloze": {
+        "stem": "It ___ almost every day in June.",
+        "answer": "rains",
+        "distractors": [
+          "rain",
+          "rainy",
+          "snows"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s09",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "Is the weather always this nice?",
+      "cn": "天气一直这么好吗？",
+      "altEn": [
+        "Is the weather always so nice?",
+        "Is the weather always so good?",
+        "Is the weather always this good?",
+        "Is it always this nice?",
+        "Is it always so nice?"
+      ],
+      "avoid": [],
+      "target": [
+        "weather"
+      ],
+      "reviewWords": [
+        "weather"
+      ],
+      "tiles": [
+        "is",
+        "the",
+        "weather",
+        "always",
+        "this",
+        "nice"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Is the ___ always this nice?",
+        "answer": "weather",
+        "distractors": [
+          "umbrella",
+          "cloud",
+          "season"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l2.s10",
+      "level": 2,
+      "use": "choose_cn",
+      "ch": null,
+      "en": "I can see a big cloud.",
+      "cn": "我看见一大片云。",
+      "altEn": [
+        "I see a big cloud.",
+        "I can see one big cloud.",
+        "I can see one large cloud.",
+        "I can see a large cloud."
+      ],
+      "avoid": [],
+      "target": [
+        "cloud"
+      ],
+      "reviewWords": [
+        "cloud"
+      ],
+      "tiles": [
+        "I",
+        "can",
+        "see",
+        "a",
+        "big",
+        "cloud"
+      ],
+      "extraTiles": [
+        "sees",
+        "an"
+      ],
+      "cloze": {
+        "stem": "I can see a big ___.",
+        "answer": "cloud",
+        "distractors": [
+          "fog",
+          "storm",
+          "star"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s01",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "It's too humid for a run.",
+      "cn": "天太潮热了，不适合跑步。",
+      "altEn": [
+        "It's too humid to run.",
+        "It's too humid for running.",
+        "It's too humid to go running.",
+        "It's too humid to go for a run.",
+        "It's too humid for a jog."
+      ],
+      "avoid": [],
+      "target": [
+        "humid",
+        "too humid for a run"
+      ],
+      "reviewWords": [
+        "humid"
+      ],
+      "tiles": [
+        "it's",
+        "too",
+        "humid",
+        "for",
+        "a",
+        "run"
+      ],
+      "extraTiles": [
+        "are",
+        "rains"
+      ],
+      "cloze": {
+        "stem": "It's too ___ for a run.",
+        "answer": "humid",
+        "distractors": [
+          "dry",
+          "windy",
+          "cold"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s02",
+      "level": 3,
+      "use": "dictation",
+      "ch": "type_en",
+      "en": "How often does it snow here?",
+      "cn": "这里多久下一次雪？",
+      "altEn": [
+        "How often do you get snow here?",
+        "How often do you have snow here?"
+      ],
+      "avoid": [],
+      "target": [
+        "snow"
+      ],
+      "reviewWords": [
+        "snow"
+      ],
+      "tiles": [
+        "how",
+        "often",
+        "does",
+        "it",
+        "snow",
+        "here"
+      ],
+      "extraTiles": [
+        "is",
+        "snows"
+      ],
+      "cloze": {
+        "stem": "How ___ does it snow here?",
+        "answer": "often",
+        "distractors": [
+          "many",
+          "much",
+          "old"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s03",
+      "level": 3,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "We get a lot of thunderstorms in summer.",
+      "cn": "我们这儿夏天雷雨很多。",
+      "altEn": [
+        "We have a lot of thunderstorms in summer.",
+        "We have a lot of thunderstorms in the summer.",
+        "We have lots of thunderstorms in summer.",
+        "We have lots of thunderstorms in the summer.",
+        "We have many thunderstorms in summer.",
+        "We have many thunderstorms in the summer.",
+        "We get a lot of thunderstorms in the summer.",
+        "We get lots of thunderstorms in summer.",
+        "We get lots of thunderstorms in the summer.",
+        "We get many thunderstorms in summer.",
+        "We get many thunderstorms in the summer.",
+        "In summer we get a lot of thunderstorms.",
+        "In summer we get lots of thunderstorms.",
+        "In summer we get many thunderstorms.",
+        "In summer we have a lot of thunderstorms.",
+        "In summer we have lots of thunderstorms.",
+        "In summer we have many thunderstorms.",
+        "In the summer we get a lot of thunderstorms.",
+        "In the summer we get lots of thunderstorms.",
+        "In the summer we get many thunderstorms.",
+        "In the summer we have a lot of thunderstorms.",
+        "In the summer we have lots of thunderstorms.",
+        "In the summer we have many thunderstorms.",
+        "There are a lot of thunderstorms in summer.",
+        "There are a lot of thunderstorms here in summer."
+      ],
+      "avoid": [],
+      "target": [
+        "thunderstorm",
+        "a lot of thunderstorms"
+      ],
+      "reviewWords": [
+        "thunderstorm"
+      ],
+      "tiles": [
+        "we",
+        "get",
+        "a",
+        "lot",
+        "of",
+        "thunderstorms",
+        "in",
+        "summer"
+      ],
+      "extraTiles": [
+        "gets",
+        "much"
+      ],
+      "cloze": {
+        "stem": "We get a lot of ___ in summer.",
+        "answer": "thunderstorms",
+        "distractors": [
+          "clouds",
+          "wellies",
+          "umbrellas"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s04",
+      "level": 3,
+      "use": "build",
+      "ch": "dictation",
+      "en": "The grass is brown because it never rains.",
+      "cn": "草都黄了，因为从来不下雨。",
+      "altEn": [
+        "It never rains, so the grass is brown.",
+        "The grass is brown because we never have rain.",
+        "The grass is brown because there's never any rain."
+      ],
+      "avoid": [],
+      "target": [
+        "rain"
+      ],
+      "reviewWords": [
+        "rain"
+      ],
+      "tiles": [
+        "the",
+        "grass",
+        "is",
+        "brown",
+        "because",
+        "it",
+        "never",
+        "rains"
+      ],
+      "extraTiles": [
+        "are",
+        "rain"
+      ],
+      "cloze": {
+        "stem": "The grass is brown ___ it never rains.",
+        "answer": "because",
+        "distractors": [
+          "but",
+          "or",
+          "so"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s05",
+      "level": 3,
+      "use": "build",
+      "ch": null,
+      "en": "I don't drive in the fog.",
+      "cn": "雾天我不开车。",
+      "altEn": [
+        "I don't drive in fog.",
+        "I never drive in fog.",
+        "I don't drive on foggy days.",
+        "I don't drive in foggy weather.",
+        "I don't drive when it's foggy."
+      ],
+      "avoid": [],
+      "target": [
+        "fog",
+        "in the fog"
+      ],
+      "reviewWords": [
+        "fog"
+      ],
+      "tiles": [
+        "I",
+        "don't",
+        "drive",
+        "in",
+        "the",
+        "fog"
+      ],
+      "extraTiles": [
+        "doesn't",
+        "at"
+      ],
+      "cloze": {
+        "stem": "I don't drive in the ___.",
+        "answer": "fog",
+        "distractors": [
+          "rain",
+          "dark",
+          "snow"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s06",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Does it rain much in autumn?",
+      "cn": "秋天雨多吗？",
+      "altEn": [
+        "Does it rain a lot in autumn?",
+        "Does it rain a lot in the autumn?",
+        "Does it often rain in autumn?",
+        "Does it often rain in the autumn?",
+        "Do you get much rain in autumn?",
+        "Do you get a lot of rain in autumn?",
+        "Do you have much rain in autumn?",
+        "Do you have a lot of rain in autumn?",
+        "Is there much rain in autumn?",
+        "Is there a lot of rain in autumn?"
+      ],
+      "avoid": [],
+      "target": [
+        "rain"
+      ],
+      "reviewWords": [
+        "rain"
+      ],
+      "tiles": [
+        "does",
+        "it",
+        "rain",
+        "much",
+        "in",
+        "autumn"
+      ],
+      "extraTiles": [
+        "is",
+        "rains"
+      ],
+      "cloze": {
+        "stem": "Does it ___ much in autumn?",
+        "answer": "rain",
+        "distractors": [
+          "rains",
+          "rainy",
+          "snow"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s07",
+      "level": 3,
+      "use": "cloze",
+      "ch": null,
+      "en": "Those dark clouds mean rain.",
+      "cn": "那些乌云说明要下雨。",
+      "altEn": [
+        "The dark clouds mean rain.",
+        "These dark clouds mean rain.",
+        "Dark clouds mean rain.",
+        "Those black clouds mean rain."
+      ],
+      "avoid": [],
+      "target": [
+        "cloud",
+        "rain"
+      ],
+      "reviewWords": [
+        "cloud",
+        "rain"
+      ],
+      "tiles": [
+        "those",
+        "dark",
+        "clouds",
+        "mean",
+        "rain"
+      ],
+      "extraTiles": [
+        "means",
+        "that"
+      ],
+      "cloze": {
+        "stem": "Those dark clouds ___ rain.",
+        "answer": "mean",
+        "distractors": [
+          "means",
+          "know",
+          "get"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s08",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "It's a cold but sunny day.",
+      "cn": "天冷，但是有太阳。",
+      "altEn": [
+        "It's cold but sunny.",
+        "It's cold, but it's sunny.",
+        "It's a sunny but cold day.",
+        "It's sunny but cold.",
+        "The weather is cold but sunny."
+      ],
+      "avoid": [],
+      "target": [
+        "cold",
+        "sunny"
+      ],
+      "reviewWords": [
+        "cold",
+        "sunny"
+      ],
+      "tiles": [
+        "it's",
+        "a",
+        "cold",
+        "but",
+        "sunny",
+        "day"
+      ],
+      "extraTiles": [
+        "are",
+        "an"
+      ],
+      "cloze": {
+        "stem": "It's a cold but ___ day.",
+        "answer": "sunny",
+        "distractors": [
+          "sun",
+          "humid",
+          "windy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s09",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "My hands are freezing!",
+      "cn": "我的手快冻僵了！",
+      "altEn": [
+        "My hands are freezing cold!",
+        "My hands are so cold!",
+        "My hands are really cold!",
+        "My hands are very cold!",
+        "My hands are frozen!"
+      ],
+      "avoid": [],
+      "target": [
+        "freezing"
+      ],
+      "reviewWords": [
+        "freezing"
+      ],
+      "tiles": [
+        "my",
+        "hands",
+        "are",
+        "freezing"
+      ],
+      "extraTiles": [
+        "is",
+        "me"
+      ],
+      "cloze": {
+        "stem": "My hands are ___!",
+        "answer": "freezing",
+        "distractors": [
+          "humid",
+          "dry",
+          "hot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l3.s10",
+      "level": 3,
+      "use": "listen",
+      "ch": null,
+      "en": "Do you like snowy days?",
+      "cn": "你喜欢下雪天吗？",
+      "altEn": [
+        "Do you like snowy weather?",
+        "Do you like the snow?",
+        "Do you like days with snow?",
+        "Do you like it when it snows?"
+      ],
+      "avoid": [],
+      "target": [
+        "snowy"
+      ],
+      "reviewWords": [
+        "snowy"
+      ],
+      "tiles": [
+        "do",
+        "you",
+        "like",
+        "snowy",
+        "days"
+      ],
+      "extraTiles": [
+        "are",
+        "snows"
+      ],
+      "cloze": {
+        "stem": "Do you like ___ days?",
+        "answer": "snowy",
+        "distractors": [
+          "snows",
+          "snowing",
+          "rainy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s01",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "It often rains, so I always take an umbrella.",
+      "cn": "常常下雨，所以我总带着伞。",
+      "altEn": [
+        "It often rains, so I always take an umbrella with me.",
+        "It often rains, so I always carry an umbrella.",
+        "It often rains, so I always carry an umbrella with me.",
+        "It often rains, so I always bring an umbrella.",
+        "It often rains, so I always bring an umbrella with me.",
+        "It often rains, so I always have an umbrella.",
+        "It often rains, so I always have an umbrella with me.",
+        "It rains a lot, so I always take an umbrella.",
+        "It rains a lot, so I always take an umbrella with me.",
+        "It rains a lot, so I always carry an umbrella.",
+        "It rains a lot, so I always carry an umbrella with me.",
+        "It rains a lot, so I always bring an umbrella.",
+        "It rains a lot, so I always bring an umbrella with me.",
+        "It rains a lot, so I always have an umbrella.",
+        "It rains a lot, so I always have an umbrella with me.",
+        "It rains often, so I always take an umbrella.",
+        "It rains often, so I always take an umbrella with me.",
+        "It rains often, so I always carry an umbrella.",
+        "It rains often, so I always carry an umbrella with me.",
+        "It rains often, so I always bring an umbrella.",
+        "It rains often, so I always bring an umbrella with me.",
+        "It rains often, so I always have an umbrella.",
+        "It rains often, so I always have an umbrella with me.",
+        "I always take an umbrella because it often rains."
+      ],
+      "avoid": [],
+      "target": [
+        "rain",
+        "umbrella",
+        "It often rains"
+      ],
+      "reviewWords": [
+        "rain",
+        "umbrella"
+      ],
+      "tiles": [
+        "it",
+        "often",
+        "rains",
+        "so",
+        "I",
+        "always",
+        "take",
+        "an",
+        "umbrella"
+      ],
+      "extraTiles": [
+        "is",
+        "takes"
+      ],
+      "cloze": {
+        "stem": "It often rains, ___ I always take an umbrella.",
+        "answer": "so",
+        "distractors": [
+          "but",
+          "or",
+          "because"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s02",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "It's sunny now, but the weather changes fast.",
+      "cn": "现在是晴天，但天气变得很快。",
+      "altEn": [
+        "It's sunny now, but the weather changes quickly.",
+        "It's sunny now, but the weather can change fast.",
+        "It's sunny now, but the weather can change quickly."
+      ],
+      "avoid": [],
+      "target": [
+        "sunny",
+        "weather"
+      ],
+      "reviewWords": [
+        "sunny",
+        "weather"
+      ],
+      "tiles": [
+        "it's",
+        "sunny",
+        "now",
+        "but",
+        "the",
+        "weather",
+        "changes",
+        "fast"
+      ],
+      "extraTiles": [
+        "change",
+        "quick"
+      ],
+      "cloze": {
+        "stem": "It's ___ now, but the weather changes fast.",
+        "answer": "sunny",
+        "distractors": [
+          "snowy",
+          "humid",
+          "windy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s03",
+      "level": 4,
+      "use": "dictation",
+      "ch": "dictation",
+      "en": "Why do you wear wellies on sunny days?",
+      "cn": "你为什么晴天穿雨靴？",
+      "altEn": [
+        "Why do you wear wellies on a sunny day?",
+        "Why do you wear wellies in sunny weather?",
+        "Why do you wear wellies when it's sunny?",
+        "Why do you wear rain boots on sunny days?",
+        "Why do you wear rain boots on a sunny day?",
+        "Why do you wear rain boots in sunny weather?",
+        "Why do you wear rain boots when it's sunny?"
+      ],
+      "avoid": [],
+      "target": [
+        "wellies",
+        "sunny"
+      ],
+      "reviewWords": [
+        "wellies",
+        "sunny"
+      ],
+      "tiles": [
+        "why",
+        "do",
+        "you",
+        "wear",
+        "wellies",
+        "on",
+        "sunny",
+        "days"
+      ],
+      "extraTiles": [
+        "does",
+        "are"
+      ],
+      "cloze": {
+        "stem": "Why do you wear wellies on ___ days?",
+        "answer": "sunny",
+        "distractors": [
+          "rainy",
+          "snowy",
+          "windy"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s04",
+      "level": 4,
+      "use": "build",
+      "ch": "type_en",
+      "en": "The bus is late because the fog is bad.",
+      "cn": "公交车晚点了，因为雾很大。",
+      "altEn": [
+        "The bus is late because the fog is thick.",
+        "The bus is late because the fog is very bad.",
+        "The bus is late because the fog is heavy.",
+        "The bus is late because it's very foggy.",
+        "The bus is late because of the bad fog.",
+        "The fog is bad, so the bus is late."
+      ],
+      "avoid": [],
+      "target": [
+        "fog"
+      ],
+      "reviewWords": [
+        "fog"
+      ],
+      "tiles": [
+        "the",
+        "bus",
+        "is",
+        "late",
+        "because",
+        "the",
+        "fog",
+        "is",
+        "bad"
+      ],
+      "extraTiles": [
+        "are",
+        "foggy"
+      ],
+      "cloze": {
+        "stem": "The bus is late ___ the fog is bad.",
+        "answer": "because",
+        "distractors": [
+          "but",
+          "so",
+          "or"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s05",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "It's freezing, but Grandpa swims every day.",
+      "cn": "天冷得要命，可爷爷还是天天游泳。",
+      "altEn": [
+        "It's freezing, but Grandpa still swims every day.",
+        "It's freezing, but my grandpa swims every day.",
+        "It's freezing, but my grandpa still swims every day.",
+        "It's freezing, but my grandfather swims every day.",
+        "It's freezing, but my grandfather still swims every day.",
+        "It's freezing cold, but Grandpa swims every day.",
+        "It's freezing cold, but Grandpa still swims every day.",
+        "It's freezing cold, but my grandpa swims every day.",
+        "It's freezing cold, but my grandpa still swims every day.",
+        "It's freezing cold, but my grandfather swims every day.",
+        "It's freezing cold, but my grandfather still swims every day.",
+        "It's very cold, but Grandpa swims every day.",
+        "It's very cold, but Grandpa still swims every day.",
+        "It's really cold, but Grandpa swims every day.",
+        "It's really cold, but Grandpa still swims every day.",
+        "It's so cold, but Grandpa swims every day.",
+        "It's so cold, but Grandpa still swims every day."
+      ],
+      "avoid": [],
+      "target": [
+        "freezing"
+      ],
+      "reviewWords": [
+        "freezing"
+      ],
+      "tiles": [
+        "it's",
+        "freezing",
+        "but",
+        "Grandpa",
+        "swims",
+        "every",
+        "day"
+      ],
+      "extraTiles": [
+        "swim",
+        "are"
+      ],
+      "cloze": {
+        "stem": "It's ___, but Grandpa swims every day.",
+        "answer": "freezing",
+        "distractors": [
+          "humid",
+          "sunny",
+          "hot"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s06",
+      "level": 4,
+      "use": "build",
+      "ch": null,
+      "en": "What's the weather usually like at Christmas?",
+      "cn": "圣诞节的时候，天气通常怎么样？",
+      "altEn": [
+        "How is the weather usually at Christmas?",
+        "What is the weather normally like at Christmas?",
+        "What's Christmas weather usually like?"
+      ],
+      "avoid": [],
+      "target": [
+        "weather"
+      ],
+      "reviewWords": [
+        "weather"
+      ],
+      "tiles": [
+        "what's",
+        "the",
+        "weather",
+        "usually",
+        "like",
+        "at",
+        "Christmas"
+      ],
+      "extraTiles": [
+        "how",
+        "do"
+      ],
+      "cloze": {
+        "stem": "What's the weather ___ like at Christmas?",
+        "answer": "usually",
+        "distractors": [
+          "never",
+          "twice",
+          "every"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s07",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "In dry weather, I water the flowers every evening.",
+      "cn": "天气干燥的时候，我每天傍晚浇花。",
+      "altEn": [
+        "I water the flowers every evening in dry weather.",
+        "During dry weather, I water the flowers every evening.",
+        "When it's dry, I water the flowers every evening.",
+        "When the weather is dry, I water the flowers every evening."
+      ],
+      "avoid": [],
+      "target": [
+        "dry",
+        "weather"
+      ],
+      "reviewWords": [
+        "dry",
+        "weather"
+      ],
+      "tiles": [
+        "in",
+        "dry",
+        "weather",
+        "I",
+        "water",
+        "the",
+        "flowers",
+        "every",
+        "evening"
+      ],
+      "extraTiles": [
+        "waters",
+        "on"
+      ],
+      "cloze": {
+        "stem": "In ___ weather, I water the flowers every evening.",
+        "answer": "dry",
+        "distractors": [
+          "wet",
+          "snowy",
+          "freezing"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s08",
+      "level": 4,
+      "use": "dictation",
+      "ch": null,
+      "en": "It sometimes snows here in April.",
+      "cn": "这里四月有时会下雪。",
+      "altEn": [
+        "It sometimes snows in April here.",
+        "Sometimes it snows here in April.",
+        "In April it sometimes snows here.",
+        "Here it sometimes snows in April."
+      ],
+      "avoid": [],
+      "target": [
+        "snow"
+      ],
+      "reviewWords": [
+        "snow"
+      ],
+      "tiles": [
+        "it",
+        "sometimes",
+        "snows",
+        "here",
+        "in",
+        "April"
+      ],
+      "extraTiles": [
+        "is",
+        "snow"
+      ],
+      "cloze": {
+        "stem": "It ___ snows here in April.",
+        "answer": "sometimes",
+        "distractors": [
+          "never",
+          "always",
+          "usually"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s09",
+      "level": 4,
+      "use": "cloze",
+      "ch": null,
+      "en": "We can't play tennis in this weather.",
+      "cn": "这种天气，我们没法打网球。",
+      "altEn": [
+        "We can't play tennis in weather like this.",
+        "In this weather we can't play tennis."
+      ],
+      "avoid": [],
+      "target": [
+        "weather",
+        "in this weather"
+      ],
+      "reviewWords": [
+        "weather"
+      ],
+      "tiles": [
+        "we",
+        "can't",
+        "play",
+        "tennis",
+        "in",
+        "this",
+        "weather"
+      ],
+      "extraTiles": [
+        "plays",
+        "doesn't"
+      ],
+      "cloze": {
+        "stem": "We can't play tennis ___ this weather.",
+        "answer": "in",
+        "distractors": [
+          "for",
+          "of",
+          "from"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    },
+    {
+      "id": "weather-today.l4.s10",
+      "level": 4,
+      "use": "listen",
+      "ch": null,
+      "en": "Let's have tea and watch the thunderstorm.",
+      "cn": "我们喝着茶看雷雨吧。",
+      "altEn": [
+        "Let's have tea and watch the storm.",
+        "Let's have some tea and watch the thunderstorm.",
+        "Let's have some tea and watch the storm.",
+        "Let's have a cup of tea and watch the thunderstorm.",
+        "Let's have a cup of tea and watch the storm.",
+        "Let's drink tea and watch the thunderstorm.",
+        "Let's drink tea and watch the storm.",
+        "Let's drink some tea and watch the thunderstorm.",
+        "Let's drink some tea and watch the storm.",
+        "Let's drink a cup of tea and watch the thunderstorm.",
+        "Let's drink a cup of tea and watch the storm."
+      ],
+      "avoid": [],
+      "target": [
+        "thunderstorm"
+      ],
+      "reviewWords": [
+        "thunderstorm"
+      ],
+      "tiles": [
+        "let's",
+        "have",
+        "tea",
+        "and",
+        "watch",
+        "the",
+        "thunderstorm"
+      ],
+      "extraTiles": [
+        "watches",
+        "to"
+      ],
+      "cloze": {
+        "stem": "Let's have tea and watch the ___.",
+        "answer": "thunderstorm",
+        "distractors": [
+          "sunny",
+          "umbrella",
+          "wellies"
+        ]
+      },
+      "source": {
+        "from": "original"
+      }
+    }
+  ]
+}

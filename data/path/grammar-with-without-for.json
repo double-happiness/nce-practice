@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "unit": "with-without-for",
+  "points": [
+    {
+      "id": "with-without-for.g1",
+      "title": "with 加上，without 去掉",
+      "explain": "点单时最好用：with 是“带、加”，without 是“不带、不加”。两个词后面都直接跟东西。without 自己就有否定意思，后面不再加 no 或 not。",
+      "pattern": "with / without + 东西",
+      "examples": [
+        {
+          "en": "I like tea with lemon.",
+          "cn": "我喜欢加柠檬的茶。"
+        },
+        {
+          "en": "He never goes out without his phone.",
+          "cn": "他不带手机从不出门。"
+        },
+        {
+          "en": "Can I have the soup without salt?",
+          "cn": "我的汤可以不放盐吗？"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "A coffee not sugar, please.",
+          "right": "A coffee without sugar, please.",
+          "why": "“不加糖”用 without，不用 not。"
+        },
+        {
+          "wrong": "I want tea without no milk.",
+          "right": "I want tea without milk.",
+          "why": "without 已经是“没有”，后面不加 no。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "with-without-for.g1.q1",
+          "stem": "A burger ___ cheese, please. I don't eat cheese.",
+          "cn": "",
+          "options": [
+            "with",
+            "without",
+            "not",
+            "by"
+          ],
+          "answer": "without",
+          "explain": "不吃奶酪，所以是“不加”，用 without。"
+        },
+        {
+          "id": "with-without-for.g1.q2",
+          "stem": "I want a room ___ a big bed.",
+          "cn": "我想要一间有大床的房间。",
+          "options": [
+            "without",
+            "by",
+            "about",
+            "with"
+          ],
+          "answer": "with",
+          "explain": "“带有”用 with。"
+        },
+        {
+          "id": "with-without-for.g1.q3",
+          "stem": "She can't read ___ her glasses.",
+          "cn": "她不戴眼镜就看不了书。",
+          "options": [
+            "without",
+            "with",
+            "no",
+            "not"
+          ],
+          "answer": "without",
+          "explain": "“没有眼镜”用 without。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "with-without-for.g2",
+      "title": "for：给谁，做什么用",
+      "explain": "for 后面接人，表示给谁的；接事情或东西，表示用途。早饭吃什么，也用 for：for breakfast。人称代词放在 for 后面要用 me、him、them。",
+      "pattern": "for + 人 / 用途",
+      "examples": [
+        {
+          "en": "This letter is for your father.",
+          "cn": "这封信是给你父亲的。"
+        },
+        {
+          "en": "We need a box for the toys.",
+          "cn": "我们需要一个装玩具的盒子。"
+        },
+        {
+          "en": "She has rice and fish for lunch.",
+          "cn": "她午饭吃米饭和鱼。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "This gift is to give you.",
+          "right": "This gift is for you.",
+          "why": "说东西是给谁的，用 for + 人。"
+        },
+        {
+          "wrong": "What do you eat in lunch?",
+          "right": "What do you eat for lunch?",
+          "why": "说一餐吃什么，用 for。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "with-without-for.g2.q1",
+          "stem": "These flowers are ___ my teacher.",
+          "cn": "这些花是送给我老师的。",
+          "options": [
+            "about",
+            "by",
+            "for",
+            "without"
+          ],
+          "answer": "for",
+          "explain": "给谁用 for。"
+        },
+        {
+          "id": "with-without-for.g2.q2",
+          "stem": "We often have fish ___ dinner.",
+          "cn": "我们晚饭经常吃鱼。",
+          "options": [
+            "for",
+            "about",
+            "by",
+            "of"
+          ],
+          "answer": "for",
+          "explain": "晚饭吃什么，用 for dinner。"
+        },
+        {
+          "id": "with-without-for.g2.q3",
+          "stem": "This seat is for ___.",
+          "cn": "这个座位是给他的。",
+          "options": [
+            "he",
+            "they",
+            "she",
+            "him"
+          ],
+          "answer": "him",
+          "explain": "for 后面用 him，不用 he。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    },
+    {
+      "id": "with-without-for.g3",
+      "title": "about 说话题，by 说作者和方式",
+      "explain": "about 是“关于”，说一本书、一段谈话讲的是什么。by 后面接人，说是谁写的、谁画的；接 bus、card 这类词，说用什么方式，中间不加 a 或 the。",
+      "pattern": "about + 话题；by + 作者 / 方式",
+      "examples": [
+        {
+          "en": "It's a film about two brothers.",
+          "cn": "这是一部讲两兄弟的电影。"
+        },
+        {
+          "en": "This poem is by a farmer.",
+          "cn": "这首诗是一位农民写的。"
+        },
+        {
+          "en": "We always go there by train.",
+          "cn": "我们总是坐火车去那里。"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "I go to work by the bus.",
+          "right": "I go to work by bus.",
+          "why": "by 说交通方式时，中间不加 the。"
+        },
+        {
+          "wrong": "This book is by dogs.",
+          "right": "This book is about dogs.",
+          "why": "书的内容用 about；by dogs 成了“狗写的”。"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "with-without-for.g3.q1",
+          "stem": "Do you have any books ___ China?",
+          "cn": "你有关于中国的书吗？",
+          "options": [
+            "by",
+            "for",
+            "without",
+            "about"
+          ],
+          "answer": "about",
+          "explain": "讲的内容用 about。"
+        },
+        {
+          "id": "with-without-for.g3.q2",
+          "stem": "This song is ___ my brother.",
+          "cn": "这首歌是我哥哥写的。",
+          "options": [
+            "about",
+            "by",
+            "without",
+            "with"
+          ],
+          "answer": "by",
+          "explain": "说作品是谁写的，用 by；用 about 就成了“歌里讲的是我哥哥”。"
+        },
+        {
+          "id": "with-without-for.g3.q3",
+          "stem": "Can we go there ___?",
+          "cn": "我们可以坐飞机去那里吗？",
+          "options": [
+            "by the plane",
+            "by a plane",
+            "by plane",
+            "with plane"
+          ],
+          "answer": "by plane",
+          "explain": "by 加交通工具，中间不加冠词。"
+        }
+      ],
+      "related": [
+        "介词"
+      ]
+    }
+  ]
+}
